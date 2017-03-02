@@ -1,0 +1,228 @@
+<?php
+/**
+ * @var $my_properties_columns
+ * @var $properties
+ * @var $max_num_pages
+ * @var $post_status
+ * @var $keywords
+ */
+if(!is_user_logged_in()){
+    echo ere_get_template_html('global/dashboard-login.php');
+    return;
+}
+$user_can_submit = ere_get_option('user_can_submit', 1);
+if ($user_can_submit!=1)
+{
+    wp_redirect(home_url());
+}
+ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_properties'));
+$post_status_all = ere_get_permalink('my_properties');
+$ere_property=new ERE_Property();
+$total_properties = $ere_property->get_total_my_properties(array('publish', 'pending', 'expired'));
+$post_status_approved = add_query_arg(array('post_status' => 'publish'));
+$total_approved = $ere_property->get_total_my_properties('publish');
+$post_status_pending = add_query_arg(array('post_status' => 'pending'));
+$total_pending = $ere_property->get_total_my_properties('pending');
+$post_status_expired = add_query_arg(array('post_status' => 'expired'));
+$total_expired = $ere_property->get_total_my_properties('expired');
+$paid_submission_type = ere_get_option('paid_submission_type', 'no');
+$ere_profile=new ERE_Profile();
+global $current_user;
+wp_get_current_user();
+$user_id = $current_user->ID;
+?>
+    <form method="get">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <ul class="ere-my-properties-filter">
+                    <li class="all<?php if (is_array($post_status)) echo ' active' ?>"><a
+                            href="<?php echo esc_url($post_status_all); ?>"><?php printf(__('All (%s)', 'essential-real-estate'),$total_properties);?></a>
+                    </li>
+                    <li class="publish<?php if ($post_status == 'publish') echo ' active' ?>"><a
+                            href="<?php echo esc_url($post_status_approved); ?>">
+                            <?php printf(__('Approved (%s)', 'essential-real-estate'),$total_approved);?></a>
+                    </li>
+                    <li class="pending<?php if ($post_status == 'pending') echo ' active' ?>"><a
+                            href="<?php echo esc_url($post_status_pending); ?>">
+                            <?php printf(__('Pending (%s)', 'essential-real-estate'),$total_pending);?></a>
+                    </li>
+                    <li class="expired<?php if ($post_status == 'expired') echo ' active' ?>"><a
+                            href="<?php echo esc_url($post_status_expired); ?>">
+                            <?php printf(__('Expired (%s)', 'essential-real-estate'),$total_expired);?></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-sm-12">
+                <div class="form-group input-group search-box"><input type="text" name="keywords"
+                                                           value="<?php echo esc_attr($keywords); ?>"
+                                                           class="form-control"
+                                                           placeholder="<?php esc_html_e('Search...', 'essential-real-estate'); ?>"> <span
+                        class="input-group-btn"> <input type="submit" class="button"
+                                                        value="<?php esc_html_e('Search', 'essential-real-estate'); ?>"> </span>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="ere-my-properties table">
+            <thead>
+            <tr>
+                <?php foreach ($my_properties_columns as $key => $column) : ?>
+                    <th class="<?php echo esc_attr($key); ?>"><?php echo esc_html($column); ?></th>
+                <?php endforeach; ?>
+            </tr>
+            </thead>
+            <tbody>
+            <?php if (!$properties) : ?>
+                <tr>
+                    <td colspan="5"><?php esc_html_e('You don\'t have any property.', 'essential-real-estate'); ?></td>
+                </tr>
+            <?php else : ?>
+                <?php foreach ($properties as $property) : ?>
+                    <tr>
+                        <?php foreach ($my_properties_columns as $key => $column) : ?>
+                            <td class="<?php echo esc_attr($key); ?>">
+                                <?php if ('picture' === $key) :
+                                    echo get_the_post_thumbnail($property->ID, 'thumbnail');
+                                elseif ('title' === $key) : ?>
+                                    <?php if ($property->post_status == 'publish') : ?>
+                                        <h4>
+                                            <a target="_blank" title="<?php echo $property->post_title; ?>" href="<?php echo get_permalink($property->ID); ?>"><?php echo $property->post_title; ?></a>
+                                        </h4>
+                                    <?php else : ?>
+                                        <h4><?php echo $property->post_title; ?></h4>
+                                    <?php endif; ?>
+                                    <p><i class="fa fa-map-marker accent-color"></i>
+                                        <?php echo get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true); ?>
+                                    </p>
+                                    <ul class="ere-dashboard-actions">
+                                        <?php
+                                        $actions = array();
+                                        $payment_status = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'payment_status', true);
+                                        switch ($property->post_status) {
+                                            case 'publish' :
+                                                $prop_featured = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_featured', true);
+                                                if ($paid_submission_type == 'per_package') {
+                                                    $current_package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
+                                                    $property_package_key = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'package_key', true);
+
+                                                    $check_package=$ere_profile->user_package_available($user_id);
+                                                    if(!empty($property_package_key) && $current_package_key==$property_package_key && $check_package==1)
+                                                    {
+                                                        $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                        if ($prop_featured != 1) {
+                                                            $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Mark featured property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark featured this property?', 'essential-real-estate'));
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    if ($paid_submission_type != 'no' && $prop_featured != 1) {
+                                                        $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Mark featured property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark featured this property?', 'essential-real-estate'));
+                                                    }
+                                                    $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                }
+
+                                                break;
+                                            case 'expired' :
+                                                if ($paid_submission_type == 'per_package') {
+                                                    $check_package=$ere_profile->user_package_available($user_id);
+                                                    if($check_package==1)
+                                                    {
+                                                        $actions['relist_per_package'] = array('label' => __('Reactivate listing', 'essential-real-estate'),'tooltip' => __('Reactivate Listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to reactivate this property?', 'essential-real-estate'));
+                                                    }
+                                                }
+                                                if ($paid_submission_type == 'per_listing' && $payment_status == 'paid') {
+                                                    $actions['relist_per_listing'] = array('label' => __('Resend for Approval', 'essential-real-estate'),'tooltip' => __('Resend for Approval this listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to resend for approval this property?', 'essential-real-estate'));
+                                                }
+                                                break;
+                                            case 'pending' :
+                                                $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                break;
+                                        }
+                                        $actions['delete'] = array('label' => __('Delete', 'essential-real-estate'),'tooltip' => __('Delete property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to delete?', 'essential-real-estate'));
+                                        if ($property->post_status != 'expired') {
+                                            $actions['expired'] = array('label' => __('Expired', 'essential-real-estate'),'tooltip' => __('Expired property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to expired this property?', 'essential-real-estate'));
+                                        }
+
+                                        if ($paid_submission_type == 'per_listing' && $payment_status != 'paid') {
+                                            $actions['payment_listing'] = array('label' => __('Pay now', 'essential-real-estate'),'tooltip' => __('Payment for this property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to payment this listing?', 'essential-real-estate'));
+                                        }
+
+                                        $actions = apply_filters('ere_my_properties_actions', $actions, $property);
+                                        foreach ($actions as $action => $value) {
+                                            $action_url = add_query_arg(array('action' => $action, 'property_id' => $property->ID));
+                                            if ($value['nonce']) {
+                                                $action_url = wp_nonce_url($action_url, 'ere_my_properties_actions');
+                                            }
+                                            ?>
+                                            <li>
+                                                <a <?php if (!empty($value['confirm'])): ?> onclick="return confirm('<?php echo esc_html($value['confirm']); ?>')" <?php endif; ?>
+                                                    href="<?php echo esc_url($action_url); ?>" data-toggle="tooltip"
+                                                    data-placement="bottom"
+                                                    title="<?php echo esc_html($value['tooltip']); ?>"
+                                                    class="btn-action ere-dashboard-action-<?php echo esc_attr($action); ?>"><?php echo esc_html($value['label']); ?></a>
+                                            </li>
+                                            <?php
+                                        }
+
+                                        ?>
+                                    </ul>
+                                <?php elseif ('date' === $key) :
+                                    echo date_i18n(get_option('date_format'), strtotime($property->post_date));
+                                    $listing_expire = ere_get_option('per_listing_expire_days');
+                                    if ($paid_submission_type == 'per_listing' && $listing_expire == 1) :
+                                        $number_expire_days = ere_get_option('number_expire_days');
+                                        $property_date=$property->post_date;
+                                        $expired_date = strtotime($property_date) + intval($number_expire_days) * 24 * 60 * 60;
+                                        $expired_date=date('Y-m-d H:i:s',$expired_date);
+                                        $expired_date = new DateTime($expired_date);
+                                        $now = new DateTime();
+                                        $interval = $now->diff($expired_date);
+                                        $days = $interval->d;
+                                        $hours = $interval->h;
+                                        $invert=$interval->invert;
+                                        if($invert==0)
+                                        {
+                                            if($days>0)
+                                            {
+                                                echo '<br><span class="badge">'. sprintf( __( 'Expire: %s days %s hours', 'essential-real-estate' ), $days, $hours).'</span>';
+                                            }
+                                            else
+                                            {
+                                                echo '<br><span class="badge">'. sprintf( __( 'Expire: %s hours', 'essential-real-estate' ), $hours).'</span>';
+                                            }
+                                        }
+                                        else
+                                        {
+                                            echo '<br><span class="badge">'. sprintf( __( 'Expire: -%s days', 'essential-real-estate' ), $days).'</span>';
+                                        }
+                                    endif;
+                                elseif ('status' === $key):
+                                    echo $property->post_status;
+                                elseif ('featured' === $key):
+                                    $prop_featured = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_featured', true);
+                                    if ($prop_featured == 1):?>
+                                        <span data-toggle="tooltip"
+                                              data-placement="bottom"
+                                              title="<?php esc_html_e('Featured', 'essential-real-estate') ?>"
+                                              class="fa fa-star accent-color"></span>
+                                    <?php else: ?>
+                                        <span data-toggle="tooltip"
+                                              data-placement="bottom"
+                                              title="<?php esc_html_e('Not Featured', 'essential-real-estate') ?>"
+                                              class="fa fa-minus"></span>
+                                    <?php endif;
+                                else:
+                                    do_action('ere_my_properties_column_' . $key, $property); ?>
+                                <?php endif; ?>
+                            </td>
+                        <?php endforeach; ?>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+<br>
+<?php ere_get_template('global/pagination.php', array('max_num_pages' => $max_num_pages)); ?>
