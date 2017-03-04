@@ -877,8 +877,9 @@ if (!function_exists('ere_get_number_text')) {
     }
 }
 
-
-/* Duc duong re get taxonomy*/
+/**
+ * ere_get_taxonomy_search
+ */
 if (!function_exists('ere_get_taxonomy_search')) {
     function ere_get_taxonomy_search($taxonomy_name, $target_term_slug='')
     {
@@ -894,7 +895,9 @@ if (!function_exists('ere_get_taxonomy_search')) {
         ere_get_taxonomy_target_by_slug_search($taxonomy_name, $top_level_terms, $target_term_slug,"");
     }
 }
-/* Ducduong get_taxonomy_target_by_name_search*/
+/**
+ * ere_get_taxonomy_target_by_slug_search
+ */
 if (!function_exists('ere_get_taxonomy_target_by_slug_search')) {
     function ere_get_taxonomy_target_by_slug_search($taxonomy_name, $taxonomy_terms, $target_term_slug, $prefix = " ")
     {

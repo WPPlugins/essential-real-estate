@@ -11,7 +11,7 @@ $max_area = $country = $states = $garage = $min_garage_area = $max_garage_area =
 $labels = $land_area_min = $land_area_max = $features = '';
 $title = isset($_GET['title']) ? $_GET['title'] : '';
 $location = isset($_GET['keyword']) ? $_GET['keyword'] : '';
-$cities = isset($_GET['cities']) ? $_GET['cities'] : $initial_city;
+$cities = isset($_GET['cities']) ? $_GET['cities'] : '';
 $status = isset($_GET['status']) ? $_GET['status'] : '';
 $type = isset($_GET['types']) ? $_GET['types'] : '';
 $bedrooms = isset($_GET['bedrooms']) ? $_GET['bedrooms'] : '';
@@ -53,7 +53,6 @@ $property_content_attributes = array();
 
 $wrapper_classes = array(
     'ere-property clearfix',
-    'container',
 );
 $custom_property_layout_style = ere_get_option( 'search_property_layout', 'property-grid' );
 $custom_property_items_amount = ere_get_option( 'search_item_amount', '6' );
@@ -497,7 +496,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
     </div>
     <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters));
     endif; ?>
-    <div class="archive-property container mg-top-60">
+    <div class="archive-property mg-top-60">
         <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">
             <div class="ere-heading">
                 <span></span>

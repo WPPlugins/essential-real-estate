@@ -82,7 +82,8 @@ if (!class_exists('ERE_Form_Submit_Property')) {
 		 */
 		public function submit_handler()
 		{
-			if (empty($submit_action = $_POST['property_form'])) {
+			$submit_action = $_POST['property_form'];
+			if (empty($submit_action)) {
 				return;
 			}
 			if (!is_user_logged_in()) {

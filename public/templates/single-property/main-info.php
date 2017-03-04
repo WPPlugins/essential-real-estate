@@ -19,7 +19,7 @@ $property_status    = get_the_terms( get_the_ID(), 'property-status' );
 			<div>
 				<?php if (!empty( $price ) ): ?>
 					<span class="property-price"><?php echo ere_get_format_money( $price ); ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-14 accent-color">/'.$price_postfix.'</span>';} ?></span>
-				<?php elseif (!empty( ere_get_option( 'empty_price_text', '' ) )): ?>
+				<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 					<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
 				<?php endif; ?>
 				<?php

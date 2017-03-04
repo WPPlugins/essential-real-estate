@@ -247,7 +247,11 @@ if (!class_exists('ERE_Login_Register')) {
          * @return bool
          */
         private function is_user_restricted() {
-            if (!current_user_can( 'manage_options' ) ) {
+            $user = wp_get_current_user();
+            if ( in_array( 'ere_customer', (array) $user->roles ) ) {
+                return true;
+            }
+            if ( in_array( 'subscriber', (array) $user->roles ) ) {
                 return true;
             }
             return false;

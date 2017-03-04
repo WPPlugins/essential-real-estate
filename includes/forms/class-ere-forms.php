@@ -24,10 +24,10 @@ if (!class_exists('ERE_Forms')) {
 		private function load_form_class($form_name)
 		{
 			if (!class_exists('ERE_Form')) {
-				include(ERE_PLUGIN_DIR . '/includes/abstracts/abstract-ere-form.php');
+				include(ERE_PLUGIN_DIR . 'includes/abstracts/abstract-ere-form.php');
 			}
 			$form_class = 'ERE_Form_' . str_replace('-', '_', $form_name);
-			$form_file = ERE_PLUGIN_DIR . '/includes/forms/class-ere-form-' . $form_name . '.php';
+			$form_file = ERE_PLUGIN_DIR . 'includes/forms/class-ere-form-' . $form_name . '.php';
 
 			if (class_exists($form_class)) {
 				return call_user_func(array($form_class, 'instance'));

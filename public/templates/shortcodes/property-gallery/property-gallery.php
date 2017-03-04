@@ -203,8 +203,8 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property-gallery');
 
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/property-gallery' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'isotope', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/isotope.min.js', array('jquery'), ERE_PLUGIN_VER, true);
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'image_loaded', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/imageLoaded.min.js', array('jquery'), ERE_PLUGIN_VER, true);
+wp_enqueue_script('isotope', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/isotope.min.js', array('jquery'), 'v2.2.0', true);
+wp_enqueue_script('imageLoaded', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/imageLoaded.min.js', array('jquery'), 'v3.1.8', true);
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
@@ -305,7 +305,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                     <div class="property-info">
                                         <?php if (!empty($price)): ?>
                                             <span class="property-price"><?php echo ere_get_format_money( $price ) ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-12 accent-color">/'.$price_postfix.'</span>';} ?></span>
-                                            <?php elseif (!empty(ere_get_option('empty_price_text', ''))): ?>
+                                            <?php elseif (ere_get_option('empty_price_text', '') !=''): ?>
                                             <span class="property-price"><?php echo ere_get_option('empty_price_text', '') ?></span>
                                         <?php endif; ?>
                                         <?php if (!empty($property_address)): ?>

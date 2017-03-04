@@ -90,7 +90,7 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			<div class="home-page-info pull-left">
 				<?php if(!empty( $image_src )): ?>
 					<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
-						 width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
+					     width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
 				<?php endif; ?>
 			</div>
 			<div class="invoice-info pull-right">
@@ -148,22 +148,22 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			<div class="billing-info">
 				<table>
 					<tbody>
-					<tr>
-						<th class="text-left"><?php esc_html_e( 'Item Name:', 'essential-real-estate' ); ?></th>
-						<td class="text-right"><?php echo esc_attr( $item_name ); ?></td>
-					</tr>
-					<tr>
-						<th class="text-left"><?php esc_html_e( 'Payment Type:', 'essential-real-estate' ); ?></th>
-						<td class="text-right"><?php echo esc_attr( $payment_type ); ?></td>
-					</tr>
-					<tr>
-						<th class="text-left"><?php esc_html_e( 'Payment Method:', 'essential-real-estate' ); ?></th>
-						<td class="text-right"><?php echo esc_attr( $payment_method ); ?></td>
-					</tr>
-					<tr>
-						<th class="text-left"><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
-						<td class="accent-color fw-bold text-right"><?php echo esc_attr( $total_price ); ?></td>
-					</tr>
+						<tr>
+							<th class="text-left"><?php esc_html_e( 'Item Name:', 'essential-real-estate' ); ?></th>
+							<td class="text-right"><?php echo esc_attr( $item_name ); ?></td>
+						</tr>
+						<tr>
+							<th class="text-left"><?php esc_html_e( 'Payment Type:', 'essential-real-estate' ); ?></th>
+							<td class="text-right"><?php echo esc_attr( $payment_type ); ?></td>
+						</tr>
+						<tr>
+							<th class="text-left"><?php esc_html_e( 'Payment Method:', 'essential-real-estate' ); ?></th>
+							<td class="text-right"><?php echo esc_attr( $payment_method ); ?></td>
+						</tr>
+						<tr>
+							<th class="text-left"><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
+							<td class="accent-color fw-bold text-right"><?php echo esc_attr( $total_price ); ?></td>
+						</tr>
 					</tbody>
 				</table>
 			</div>

@@ -1,4 +1,13 @@
 <?php
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 01/11/16
+ * Time: 5:11 PM
+ */
+/**
+ * @var $atts
+ */
 $initial_city = ere_get_option('search_initial_city', '');
 $search_styles = $search_title = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
 $number_bathrooms_enable = $price_enable = $area_enable = $map_search_enable = $advanced_search_enable =
@@ -30,7 +39,11 @@ extract(shortcode_atts(array(
     'el_class' => '',
     'is_page_search' => '0',
 ), $atts));
-$request_cities = isset($_GET['cities']) ? $_GET['cities'] : $initial_city;
+if($atts['is_page_search'] == '1'){
+    $request_cities = isset($_GET['cities']) ? $_GET['cities'] : '';
+}else{
+    $request_cities = isset($_GET['cities']) ? $_GET['cities'] : $initial_city;
+}
 $request_keyword_title = isset($_GET['title']) ? $_GET['title'] : '';
 $request_keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
 $request_type = isset($_GET['types']) ? $_GET['types'] : '';
@@ -57,7 +70,6 @@ if(!empty($request_features)) {
 }
 $request_advanced_search = isset($_GET['advanced']) ? $_GET['advanced'] : '0';
 $request_featured_search = isset($_GET['featured-search']) ? $_GET['featured-search'] : '0';
-
 $wrapper_classes = array(
     'ere-search-properties clearfix',
     $search_styles,
@@ -133,6 +145,7 @@ if (!empty($request_status)) {
     );
 }
 $data = new WP_Query($args);
+
 $price = $property_size = array();
 while ($data -> have_posts()) {
     $data->the_post();
@@ -140,7 +153,6 @@ while ($data -> have_posts()) {
     $price[] = get_post_meta($property_ID, ERE_METABOX_PREFIX . 'property_price', true);
     $property_size[] = get_post_meta($property_ID, ERE_METABOX_PREFIX . 'property_size', true);
 }
-
 $args = array(
     'post_type' => 'property',
     'posts_per_page' => -1,
@@ -158,7 +170,6 @@ foreach ($data as $property) {
     }
 }
 wp_reset_postdata();
-
 /*Min max price*/
 $min_price = 0;
 $max_price = 0;
@@ -267,13 +278,9 @@ $map_ID = 'ere_result_map-'.rand();
         <div class="col-scroll-vertical col-md-6 col-no-padding">
     <?php endif;?>
     <div class="form-search-wrap">
-        <?php if($search_styles === 'style-vertical'):?>
-            <?php $class_layout = 'full-width';?>
-        <?php else:?>
-            <?php $class_layout = 'container';?>
-        <?php endif;?>
-        <div class="<?php echo esc_html__($class_layout);?>">
-            <?php if (!empty($search_title && $search_styles == 'style-absolute')) {
+        <div class="form-search-inner">
+            <?php
+            if (!empty($search_title) && $search_styles == 'style-absolute') {
                 $class_pd_top = 'ere-pd-top-85';
             } else {
                 $class_pd_top = '';
@@ -314,7 +321,7 @@ $map_ID = 'ere_result_map-'.rand();
                             <div class="<?php echo esc_attr($class_col_input); ?>">
                                 <div class="form-group">
                                     <select name="cities" title="<?php esc_html_e('Property Cities', 'essential-real-estate'); ?>"
-                                        class="search-field" data-default-value="<?php echo esc_attr($initial_city); ?>">
+                                        class="search-field" data-default-value="">
                                         <?php if(!empty($request_cities)):?>
                                             <?php ere_get_taxonomy_search('property-city', $request_cities); ?>
                                             <option value="" >
@@ -386,7 +393,7 @@ $map_ID = 'ere_result_map-'.rand();
                                                 value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_bedrooms) {
                                                 echo esc_attr('selected');
                                             } ?>>
-                                                <?php echo esc_html__($i); ?>
+                                                <?php echo esc_attr($i); ?>
                                             </option>
                                         <?php endfor; ?>
                                     </select>
@@ -416,7 +423,7 @@ $map_ID = 'ere_result_map-'.rand();
                                                 value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_bathrooms) {
                                                 echo esc_attr('selected');
                                             } ?>>
-                                                <?php echo esc_html__($i); ?>
+                                                <?php echo esc_attr($i); ?>
                                             </option>
                                         <?php endfor; ?>
                                     </select>

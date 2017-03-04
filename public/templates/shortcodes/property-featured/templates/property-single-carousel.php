@@ -81,7 +81,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 										<div>
 											<?php if ( ! empty( $price ) ): ?>
 												<span class="property-price"><?php echo ere_get_format_money( $price ) ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-12 accent-color">/'.$price_postfix.'</span>';} ?></span>
-											<?php elseif (!empty( ere_get_option( 'empty_price_text', '' ) )): ?>
+											<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 												<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
 											<?php endif; ?>
 											<?php if ( $property_status ) : ?>

@@ -142,7 +142,7 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 							<div class="property-price">
 								<span><?php echo ere_get_format_money( $price ) ?></span>
 							</div>
-						<?php elseif (!empty( ere_get_option( 'empty_price_text', '' ) )): ?>
+						<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 							<div class="property-price">
 								<span><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
 							</div>
@@ -297,7 +297,7 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 							<th><?php esc_html_e( 'Price', 'essential-real-estate' ); ?></th>
 							<td><span><?php echo ere_get_format_money( $price ) ?></span></td>
 						</tr>
-					<?php elseif (!empty( ere_get_option( 'empty_price_text', '' ) )): ?>
+					<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 						<tr>
 							<th><?php esc_html_e( 'Price', 'essential-real-estate' ); ?></th>
 							<td><span><?php echo ere_get_option( 'empty_price_text', '' ) ?></span></td>

@@ -116,7 +116,7 @@ wp_enqueue_style('lightgallery-all-css', ERE_PLUGIN_URL . 'public/assets/package
                             <th><?php esc_html_e('Price', 'essential-real-estate'); ?></th>
                             <td><span><?php echo ere_get_format_money($price) ?><?php if(!empty( $price_postfix )) {echo '<span>/'.$price_postfix.'</span>';} ?></span></td>
                         </tr>
-                    <?php elseif (!empty(ere_get_option('empty_price_text', ''))): ?>
+                    <?php elseif (ere_get_option('empty_price_text', '')!=''): ?>
                         <tr>
                             <th><?php esc_html_e('Price', 'essential-real-estate'); ?></th>
                             <td><span><?php echo ere_get_option('empty_price_text', '') ?></span></td>

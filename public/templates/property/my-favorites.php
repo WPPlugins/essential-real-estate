@@ -121,7 +121,7 @@ $property_item_class = array(
                                     <div class="property-price">
                                         <span><?php echo ere_get_format_money($price) ?></span>
                                     </div>
-                                <?php elseif (!empty( ere_get_option( 'empty_price_text', '' ) )): ?>
+                                <?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
                                     <div class="property-price">
                                         <span><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
                                     </div>
