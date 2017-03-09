@@ -38,30 +38,30 @@ if (!class_exists('ERE_Public')) {
             }
 
             // shortcode
-            wp_register_style( ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/css/agency' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templates/shortcodes/agent/assets/css/agent' . $min_suffix . '.css');
-            wp_register_style( ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property/assets/css/property' . $min_suffix . '.css');
-            wp_register_style( ERE_PLUGIN_PREFIX . 'property_carousel', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-carousel/assets/css/property-carousel' . $min_suffix . '.css');
-            wp_register_style( ERE_PLUGIN_PREFIX. 'property-featured', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-featured/assets/css/property-featured' . $min_suffix . '.css', array( 'owl.carousel' ) );
-            wp_register_style(ERE_PLUGIN_PREFIX . 'property-gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/css/property-gallery' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'google-map-property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-map/assets/css/property-map' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'search_style', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/css/property-search' . $min_suffix . '.css', array(), false, 'all');
-            wp_register_style( ERE_PLUGIN_PREFIX . 'property_slider', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-slider/assets/css/property-slider' . $min_suffix . '.css');
-            wp_register_style( ERE_PLUGIN_PREFIX. 'property-type', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-type/assets/css/property-type' . $min_suffix . '.css');
+            wp_register_style( ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/css/agency' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templates/shortcodes/agent/assets/css/agent' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style( ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property/assets/css/property' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style( ERE_PLUGIN_PREFIX . 'property_carousel', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-carousel/assets/css/property-carousel' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style( ERE_PLUGIN_PREFIX. 'property-featured', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-featured/assets/css/property-featured' . $min_suffix . '.css', array( 'owl.carousel' ),ERE_PLUGIN_VER, 'all' );
+            wp_register_style(ERE_PLUGIN_PREFIX . 'property-gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/css/property-gallery' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'google-map-property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-map/assets/css/property-map' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'search_style', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/css/property-search' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style( ERE_PLUGIN_PREFIX . 'property_slider', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-slider/assets/css/property-slider' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style( ERE_PLUGIN_PREFIX. 'property-type', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-type/assets/css/property-type' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
 
             // Widget
-            wp_register_style(ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget', ERE_PLUGIN_URL . 'public/templates/widgets/listing-property-taxonomy/assets/css/listing-property-taxonomy' . $min_suffix . '.css', array('dashicons'));
-            wp_register_style(ERE_PLUGIN_PREFIX . 'mortgage-calculator', ERE_PLUGIN_URL . 'public/templates/widgets/mortgage-calculator/assets/css/mortgage-calculator' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'recent-properties', ERE_PLUGIN_URL . 'public/templates/widgets/recent-properties/assets/css/recent-properties' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'search-form-widget', ERE_PLUGIN_URL . 'public/templates/widgets/search-form/assets/css/search-form' . $min_suffix . '.css', array('dashicons'));
-            wp_register_style(ERE_PLUGIN_PREFIX . 'top-agents', ERE_PLUGIN_URL . 'public/templates/widgets/top-agents/assets/css/top-agents' . $min_suffix . '.css', array('dashicons'));
+            wp_register_style(ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget', ERE_PLUGIN_URL . 'public/templates/widgets/listing-property-taxonomy/assets/css/listing-property-taxonomy' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'mortgage-calculator', ERE_PLUGIN_URL . 'public/templates/widgets/mortgage-calculator/assets/css/mortgage-calculator' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'recent-properties', ERE_PLUGIN_URL . 'public/templates/widgets/recent-properties/assets/css/recent-properties' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'search-form-widget', ERE_PLUGIN_URL . 'public/templates/widgets/search-form/assets/css/search-form' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'top-agents', ERE_PLUGIN_URL . 'public/templates/widgets/top-agents/assets/css/top-agents' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
 
             // Archive, Single
-            wp_register_style(ERE_PLUGIN_PREFIX . 'archive-agent', ERE_PLUGIN_URL . 'public/assets/css/archive-agent' . $min_suffix . '.css', array('dashicons'));
-            wp_register_style(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/css/archive-property' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'single-agent', ERE_PLUGIN_URL . 'public/assets/css/single-agent' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'single-invoice', ERE_PLUGIN_URL . 'public/assets/css/single-invoice' . $min_suffix . '.css');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'public/assets/css/single-property' . $min_suffix . '.css');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'archive-agent', ERE_PLUGIN_URL . 'public/assets/css/archive-agent' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/css/archive-property' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'single-agent', ERE_PLUGIN_URL . 'public/assets/css/single-agent' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'single-invoice', ERE_PLUGIN_URL . 'public/assets/css/single-invoice' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'public/assets/css/single-property' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             
         }
 
@@ -73,22 +73,22 @@ if (!class_exists('ERE_Public')) {
             $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
             wp_enqueue_script('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.js', array('jquery'), '1.12.1', true);
             wp_enqueue_script('bootstrap', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js', array('jquery'), '3.3.7', true);
-            wp_register_script('moment', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/moment.min.js', array('jquery'), false, true);
-            wp_register_script('bootstrap-datetimepicker', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap-datetimepicker.min.js', array('moment'), false, true);
+            wp_register_script('moment', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/moment.min.js', array('jquery'), '2.11.1', true);
+            wp_register_script('bootstrap-datetimepicker', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap-datetimepicker.min.js', array('moment'), '4.17.42', true);
             wp_register_script('jquery-validate', ERE_PLUGIN_URL . 'public/assets/js/jquery.validate.min.js', array('jquery'), '1.14.0', true);
             wp_register_script('jquery-geocomplete', ERE_PLUGIN_URL . 'public/assets/js/jquery.geocomplete.min.js', array('jquery'), '1.7.0', true);
             $googlemap_ssl = ere_get_option('googlemap_ssl',0);
             $googlemap_api_key = ere_get_option('googlemap_api_key','AIzaSyAwey_47Cen4qJOjwHQ_sK1igwKPd74J18');
             $googlemap_pin_cluster = ere_get_option('googlemap_pin_cluster',1);
             if (esc_html($googlemap_ssl) == 1) {
-                wp_enqueue_script('google-map', 'https://maps-api-ssl.google.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'), '1.0', true);
+                wp_register_script('google-map', 'https://maps-api-ssl.google.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'));
             } else {
-                wp_enqueue_script('google-map', 'http://maps.googleapis.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'), '1.0', true);
+                wp_register_script('google-map', 'http://maps.googleapis.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'));
             }
-            wp_enqueue_script('infobox', ERE_PLUGIN_URL . 'public/assets/js/infobox.min.js', array('google-map'), '2.0', false);
             if ($googlemap_pin_cluster != 0) {
-                wp_enqueue_script('markerclusterer', ERE_PLUGIN_URL . 'public/assets/js/markerclusterer.min.js', array('google-map'), '2.1.1', true);
+                wp_register_script('markerclusterer', ERE_PLUGIN_URL . 'public/assets/js/markerclusterer.min.js', array('google-map'), '2.1.1', true);
             }
+            wp_enqueue_script('infobox', ERE_PLUGIN_URL . 'public/assets/js/infobox.min.js', array('google-map'), '1.1.13', true);
             wp_enqueue_script('jquery-core');
             wp_enqueue_script('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/owl.carousel.min.js', array('jquery'), '2.1.0', true);
             wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery','wp-util','bootstrap'), ERE_PLUGIN_VER, true);

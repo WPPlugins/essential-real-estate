@@ -10,7 +10,7 @@ if (!empty($location)) {
 } else {
 	return;
 }
-
+wp_enqueue_script('google-map');
 $map_id = 'map-' . uniqid();
 ?>
 <div class="ere-google-map-directions">

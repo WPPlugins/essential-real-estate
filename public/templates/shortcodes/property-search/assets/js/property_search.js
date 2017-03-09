@@ -1,11 +1,5 @@
 jQuery(document).ready(function ($) {
     "use strict";
-    $(window).resize(function(){
-        ere_full_screen();
-    });
-    $(window).on('orientationchange', function () {
-        ere_full_screen();
-    });
 
     function execute_url_search() {
         $('#search-btn', '.search-properties-form').on('click', function (e) {
@@ -71,52 +65,6 @@ jQuery(document).ready(function ($) {
     }
     execute_url_search();
 
-    function ere_check_scroll_result_by_title() {
-        var $this = $('ul.listing-item-by-name'),
-            max_height = 244,
-            height = $this.height();
-        if (height > max_height) {
-            $this.css('overflow-y', 'scroll');
-        } else {
-            $this.css('overflow-y', 'auto');
-        }
-    }
-    /* Setting full screen vertical search map */
-    function ere_full_screen(){
-        if($('.ere-search-properties.style-vertical').length > 0) {
-            var $window_height = $(window).outerHeight(),
-                admin_height = $('#wpadminbar').outerHeight();
-
-            if (admin_height == null) {
-                admin_height = 0;
-            }
-            var header_height = $('header').outerHeight(),
-                footer_height = $('footer').outerHeight(),
-                admin_bar_height = $('.wpadminbar').outerHeight(),
-                map_height = $window_height - admin_height - header_height - footer_height - admin_bar_height;
-            $('.ere-search-properties.style-vertical .ere-map-search').css('height', map_height);
-            $('.ere-search-properties.style-vertical .ere-map-search .ere-map-result').css('height', map_height);
-            $('.col-scroll-vertical').css({
-                'height': map_height,
-                'overflow-y': 'scroll',
-                'overflow-x': 'hidden'
-            });
-
-            var $container = $('.owl-carousel', '.list-property-result-ajax'),
-                $newElems = $('.property-item', $container);
-            $container.trigger('destroy.owl.carousel');
-            $container.css('opacity', 1);
-            $container.imagesLoaded(function () {
-                ERE.set_item_effect($newElems, 'hide');
-                ERE_Carousel.owlCarousel();
-                $newElems = $('.property-item', $container);
-                ERE.set_item_effect($newElems, 'show');
-            });
-        }
-    }
-    ere_full_screen();
-
-
     /* Slider filter use jquery UI*/
     function ere_set_slider_filter(elm){
         var $container = elm,
@@ -142,13 +90,9 @@ jQuery(document).ready(function ($) {
                 $container.find('span.max-value').html(y);
             },
             stop: function (event, ui) {
-                var $this = $(event.target),
-                    map_id = $this.parents('div.ere-search-properties').find('.ere-map-result').attr('id'),
-                    map_text = '#'+map_id;
-                if ($(map_text).length > 0) {
-                    var current_form = $(this).parents('.search-properties-form');
-                    ere_search_on_change(current_form,map_id);
-                }
+                var current_form = $(this).parents('.search-properties-form');
+                ere_search_on_change(current_form);
+
             }
         });
     }
@@ -196,8 +140,6 @@ jQuery(document).ready(function ($) {
         var button_click = $(this);
         button_click.on('click', function (event) {
             var $button = $(this),
-                map_id = $button.parents('div.ere-search-properties').find('.ere-map-result').attr('id'),
-                map_id_text = '#'+map_id,
                 $container = $button.parent().parent().parent(),
                 input = button_click.find('input[name="advanced"]'),
                 status = input.attr('value');
@@ -207,21 +149,19 @@ jQuery(document).ready(function ($) {
             } else {
                 input.attr('value', '0');
             }
-            if ($(map_id_text).length > 0) {
-                var current_form = $(this).parents('.search-properties-form');
-                ere_search_on_change_price(current_form);
-                ere_search_on_change(current_form,map_id);
-            }
+
+            var current_form = $(this).parents('.search-properties-form');
+            ere_search_on_change_price(current_form);
+            ere_search_on_change(current_form);
+
         });
     });
-    
+
     $('.other-featured .enable-featured .button-other-featured').each(function () {
         var button_click = $(this);
         button_click.on('click', function (event) {
             event.preventDefault();
             var $button = $(this),
-                map_id = $button.parents('div.ere-search-properties').find('.ere-map-result').attr('id'),
-                map_text = '#'+map_id,
                 $enable_button = $button.parent(),
                 $container = $button.parent().parent(),
                 input = $('input[name="featured-search"]',$enable_button);
@@ -236,14 +176,13 @@ jQuery(document).ready(function ($) {
                 $button.find('.show-featured-text').removeClass('hide');
                 input.attr('value', '0');
             }
-            if ($(map_text).length > 0) {
-                var current_form = $(this).parents('.search-properties-form');
-                ere_search_on_change_price(current_form);
-                ere_search_on_change(current_form,map_id);
-            }
+            var current_form = $(this).parents('.search-properties-form');
+            ere_search_on_change_price(current_form);
+            ere_search_on_change(current_form);
+
         });
     });
-    
+
     if (typeof ere_search_vars !== "undefined") {
         /*=========================================================
          * Auto complete get text input and search after change text
@@ -256,13 +195,10 @@ jQuery(document).ready(function ($) {
                 delay: 300,
                 minLength: 1,
                 change: function () {
-                    var map_id = $(this).parents('div.ere-search-properties').find('.ere-map-result').attr('id');
-                    var map_text = '#'+map_id;
-                    if ($(map_text).length > 0) {
-                        var current_form = $(this).parents('.search-properties-form');
-                        ere_search_on_change_price(current_form);
-                        ere_search_on_change(current_form,map_id);
-                    }
+                    var current_form = $(this).parents('.search-properties-form');
+                    ere_search_on_change_price(current_form);
+                    ere_search_on_change(current_form);
+
                 }
             });
             ere_auto.autocomplete('option', 'change');
@@ -324,126 +260,13 @@ jQuery(document).ready(function ($) {
         };
         ere_title_auto_complete();
 
-        var ere_map,
-            markers = [],
-            marker_cluster = null,
-            ajaxurl = ere_search_vars.ajax_url,
-            googlemap_default_zoom = ere_search_vars.googlemap_default_zoom,
-            google_map_needed = ere_search_vars.google_map_needed,
-            not_found = ere_search_vars.not_found,
-            clusterIcon = ere_search_vars.clusterIcon,
-            initial_city = ere_search_vars.initial_city,
-            google_map_style = ere_search_vars.google_map_style,
-            pin_cluster_enable = ere_search_vars.pin_cluster_enable;
-        if (google_map_needed == 'yes') {
-            var drgflag = true;
-            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-                drgflag = false;
-            }
+        var ajaxurl = ere_search_vars.ajax_url;
 
-            var ere_search_map_option = {
-                zoomControlOptions: {
-                    position: google.maps.ControlPosition.RIGHT_CENTER
-                },
-                scrollwheel: false,
-                scroll: {x: $(window).scrollLeft(), y: $(window).scrollTop()},
-                zoom: parseInt(googlemap_default_zoom),
-                mapTypeId: google.maps.MapTypeId.ROADMAP,
-                draggable: drgflag,
-                fullscreenControl: true,
-                fullscreenControlOptions: {
-                    position: google.maps.ControlPosition.RIGHT_CENTER
-                }
-            };
-
-            var infobox = new InfoBox({
-                disableAutoPan: true, //false
-                maxWidth: 310,
-                alignBottom: true,
-                pixelOffset: new google.maps.Size(-140, -55),
-                zIndex: null,
-                closeBoxMargin: "0 0 -16px -16px",
-                infoBoxClearance: new google.maps.Size(1, 1),
-                isHidden: false,
-                pane: "floatPane",
-                enableEventPropagation: false
-            });
-        }
-
-        var ere_add_markers = function (props, map) {
-            $.each(props, function (i, prop) {
-                var latlng = new google.maps.LatLng(prop.lat, prop.lng),
-                    marker_url = prop.marker_icon,
-                    marker_size = new google.maps.Size(44, 60);
-
-                var marker_icon = {
-                    url: marker_url,
-                    size: marker_size,
-                    scaledSize: new google.maps.Size(44, 60),
-                    origin: new google.maps.Point(0, 0),
-                    anchor: new google.maps.Point(7, 27)
-                };
-
-                var marker = new google.maps.Marker({
-                    position: latlng,
-                    map: map,
-                    icon: marker_icon,
-                    draggable: false,
-                    animation: google.maps.Animation.DROP
-                });
-
-                var prop_title = prop.data ? prop.data.post_title : prop.title,
-                    display_css = '';
-                if (prop.image_url == '' || typeof(prop.image_url) == 'undefined') {
-                    display_css = 'style="display: none;"';
-                }
-
-                var contentString = document.createElement("div");
-                contentString.className = 'marker-content clearfix';
-                contentString.innerHTML = '<div class="marker-content-inner clearfix">' +
-                    '<div class = "item-thumb" ' + display_css + '>' +
-                    '<a href="' + prop.url + '">' +
-                    '<img src="' + prop.image_url + '" alt="' + prop_title + '" style="width: 100px;">' +
-                    '</a>' +
-                    '</div>' +
-                    '<div class="item-body">' +
-                    '<a href="' + prop.url + '" class="title-marker">' + prop_title + '</a>' +
-                    '<div class="price-marker">' + prop.price + '</div>' +
-                    '<div class="address-marker"><i class="fa fa-map-marker"></i>' + prop.address + '</div>' +
-                    '</div>' +
-                    '</div>';
-                google.maps.event.addListener(marker, 'click', (function (marker, i) {
-                    return function () {
-                        var scale = Math.pow(2, map.getZoom()),
-                            offsety = ( (100 / scale) || 0 ),
-                            projection = map.getProjection(),
-                            markerPosition = marker.getPosition(),
-                            markerScreenPosition = projection.fromLatLngToPoint(markerPosition),
-                            pointHalfScreenAbove = new google.maps.Point(markerScreenPosition.x, markerScreenPosition.y - offsety),
-                            aboveMarkerLatLng = projection.fromPointToLatLng(pointHalfScreenAbove);
-                        map.setCenter(aboveMarkerLatLng);
-                        setTimeout(function () {
-                            infobox.setContent(contentString);
-                            infobox.open(map, marker);
-                        }, 300)
-                    }
-                })(marker, i));
-                markers.push(marker);
-            });
-        };
-
-        var ere_reload_markers = function () {
-            for (var i = 0; i < markers.length; i++) {
-                markers[i].setMap(null);
-            }
-            markers = [];
-        };
-
-        //Search on change and map result ajax
-        var ere_search_on_change = function (current_form,map_ID) {
+        //Search on change result ajax property
+        var ere_search_on_change = function (current_form) {
             var country, cities, state, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
                 advanced, min_area, max_area, keyword, garage, min_year, max_year, features, labels, min_garage_area,
-                max_garage_area, min_land_area, max_land_area, featured_enable,map_result;
+                max_garage_area, min_land_area, max_land_area, featured_enable;
             title = current_form.find('input[name="title"]').val();
             keyword = current_form.find('input[name="keyword"]').val();
             cities = current_form.find('select[name="cities"]').val();
@@ -478,20 +301,17 @@ jQuery(document).ready(function ($) {
                     }
                 }
             }
-            map_result = map_ID;
 
-            var search_type = 'map_only';
+            var search_type = '';
             if($(".list-property-result-ajax ").length > 0){
                 search_type = 'map_and_content';
             }
 
             ere_properties_search(title, keyword, cities, type, status, bedrooms, bathrooms, min_price, max_price,
                 min_area, max_area, country, state, min_year, max_year, labels, garage, min_garage_area,
-                max_garage_area, min_land_area, max_land_area, features, map_result, search_type);
+                max_garage_area, min_land_area, max_land_area, features, search_type);
         };
-        var ere_properties_search = function (title, address_keyword, cities, type, status, bedrooms, bathrooms, min_price, max_price, min_area, max_area, country, state, min_year, max_year, labels, garage, min_garage_area, max_garage_area, min_land_area, max_land_area, features, map_result, search_type) {
-            var ere_security_search_map = $('#ere_security_search_map').val(),
-                map_result_content = $('#'+map_result);
+        var ere_properties_search = function (title, address_keyword, cities, type, status, bedrooms, bathrooms, min_price, max_price, min_area, max_area, country, state, min_year, max_year, labels, garage, min_garage_area, max_garage_area, min_land_area, max_land_area, features, search_type) {
             $.ajax({
                 dataType: 'json',
                 url: ajaxurl,
@@ -520,10 +340,6 @@ jQuery(document).ready(function ($) {
                     'max_land_area': max_land_area,
                     'features': features,
                     'search_type': search_type,
-                    'ere_security_search_map': ere_security_search_map
-                },
-                beforeSend: function () {
-                    map_result_content.parents('div.ere-search-properties').find('#ere-map-loading').fadeIn();
                 },
                 success: function (data) {
                     if(search_type == 'map_and_content') {
@@ -557,58 +373,10 @@ jQuery(document).ready(function ($) {
                         ERE.ere_tooltip();
                         ERE_Compare.register_event_compare();
                     }
-                    ere_map = new google.maps.Map(document.getElementById(map_result), ere_search_map_option);
-                    google.maps.event.trigger(ere_map, 'resize');
-                    if (data.success === true) {
-                        if (data.properties) {
-                            var count_properties = data.properties.length;
-                        }
-                    }
-                    if (count_properties == 1) {
-                        var boundsListener = google.maps.event.addListener((ere_map), 'bounds_changed', function (event) {
-                            this.setZoom(parseInt(googlemap_default_zoom));
-                            google.maps.event.removeListener(boundsListener);
-                        });
-                    }
-                    if (google_map_style !== '') {
-                        var styles = JSON.parse(google_map_style);
-                        ere_map.setOptions({styles: styles});
-                    }
-                    var mapPosition = new google.maps.LatLng('', '');
-                    ere_map.setCenter(mapPosition);
-                    ere_map.setZoom(parseInt(googlemap_default_zoom));
-                    remove_map_loader(ere_map);
-
-                    if (data.success === true) {
-                        ere_reload_markers();
-                        ere_add_markers(data.properties, ere_map);
-                        ere_map.fitBounds(markers.reduce(function (bounds, marker) {
-                            return bounds.extend(marker.getPosition());
-                        }, new google.maps.LatLngBounds()));
-
-                        google.maps.event.trigger(ere_map, 'resize');
-                        if(pin_cluster_enable == '1'){
-                            marker_cluster = new MarkerClusterer(ere_map, markers, {
-                                gridSize: 60,
-                                styles: [
-                                    {
-                                        url: clusterIcon,
-                                        width: 48,
-                                        height: 48,
-                                        textColor: "#fff"
-                                    }
-                                ]
-                            });
-                        }
-                    } else {
-                        map_result_content.empty().html('<div class="map-notfound">' + not_found + '</div>');
-                    }
-                    map_result_content.closest('div.ere-search-properties').find('#ere-map-loading').fadeOut('slow');
                 },
                 error: function (xhr) {
                     var err = eval("(" + xhr.responseText + ")");
                     console.log(err.Message);
-                    map_result_content.closest('div.ere-search-properties').find('#ere-map-loading').fadeOut('slow');
                 }
             });
         };
@@ -671,33 +439,13 @@ jQuery(document).ready(function ($) {
                 }
             });
         };
-        var remove_map_loader = function (map) {
-            google.maps.event.addListener(map, 'tilesloaded', function () {
-                $('#ere-map-loading').fadeOut();
-            });
-        };
 
         $('.ere-search-properties').each(function(){
-            var this_form = $(this),
-                map_ID = $(this).find('.ere-map-result').attr('id'),
-                map_id_text = '#'+map_ID;
+            var this_form = $(this);
             $('select[name="status"] ,select[name="types"]',this_form).on('change', function ()   {
                 var current_form = $(this).parents('.search-properties-form');
                 ere_search_on_change_price(current_form);
             });
-            if ($(map_id_text).length > 0) {
-                $('select[name="bedrooms"], select[name="bathrooms"],select[name="types"],select[name="status"] , ' +
-                    'select[name="garage"], select[name="labels"],input[name="keyword"],input[name="title"], ' +
-                    'select[name="cities"], select[name="country"], select[name="states"]',this_form).on('change', function () {
-                    var current_form = $(this).parents('.search-properties-form');
-                    ere_search_on_change(current_form,map_ID);
-                });
-                $('input[name="other_feature"]',this_form).on('change', function () {
-                    var current_form = $(this).parents('.search-properties-form');
-                    ere_search_on_change(current_form,map_ID);
-                });
-                ere_properties_search('','',initial_city,'','','','','','','','','','','','','','','','','','','',map_ID, 'map_only');
-            }
         })
     }
 });

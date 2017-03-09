@@ -53,7 +53,8 @@ if(!is_user_logged_in()):?>
             <?php endif;
             endif; ?>
             <li>
-                <a href="<?php echo wp_logout_url( get_permalink() ); ?>"><i class="fa fa-sign-out accent-color"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
+                <?php $permalink=get_permalink(); ?>
+                <a href="<?php echo wp_logout_url( $permalink ); ?>"><i class="fa fa-sign-out accent-color"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
             </li>
         </ul>
     </div>

@@ -28,6 +28,7 @@ if (empty($near_place_radius)) {
 if (empty($set_map_height)) {
     $set_map_height = '475';
 }
+wp_enqueue_script('google-map');
 ?>
 
 <div class="row">

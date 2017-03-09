@@ -36,9 +36,10 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                 }
 
                 $property_link = get_the_permalink();
-                $property_label = get_the_terms(get_the_ID(), 'property-labels');
-                $price = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price', true);
-                $property_address = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_address', true);
+                $property_id= get_the_ID();
+                $property_label = get_the_terms($property_id, 'property-labels');
+                $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
+                $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
 
                 ?>
                 <div class="property-item">
@@ -73,11 +74,9 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                         </div>
                         <?php endif; ?>
                         <div class="property-item-content">
-                            <?php if (!empty(get_the_title())): ?>
                                 <h4 class="property-title fs-18"><a href="<?php echo esc_url($property_link); ?>"
                                                                     title="<?php the_title(); ?>"><?php the_title() ?></a>
                                 </h4>
-                            <?php endif; ?>
                             <div class="property-element-inline">
                                 <?php if (!empty($price)): ?>
                                     <div class="property-price">

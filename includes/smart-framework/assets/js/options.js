@@ -216,5 +216,8 @@
 	}
 	$(document).ready(function() {
 		GSF_THEME_OPTION.init();
+		setTimeout(function(){
+			$('.gsf-theme-options-save-options').removeClass('hidden');
+		}, 3000);
 	});
 })(jQuery);

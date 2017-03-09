@@ -13,15 +13,56 @@ if (!class_exists('ERE_Setup_Admin')) {
          */
         public function admin_menu()
         {
-            add_dashboard_page(__('Setup', 'essential-real-estate'), __('Setup', 'essential-real-estate'), 'manage_options', 'ere-setup', array($this, 'output'));
+            add_menu_page(
+                esc_html__( 'Essential Real Estate', 'essential-real-estate' ),
+                esc_html__('Essential Real Estate', 'essential-real-estate'),
+                'manage_options',
+                'ere_welcome',
+                array($this, 'menu_welcome_page_callback'),
+                'dashicons-building',
+                2
+            );
+            add_submenu_page(
+                'ere_welcome',
+                esc_html__('Welcome', 'essential-real-estate'),
+                esc_html__('Welcome', 'essential-real-estate'),
+                'manage_options',
+                'ere_welcome',
+                array($this, 'menu_welcome_page_callback')
+            );
+            add_submenu_page(
+                'ere_welcome',
+                esc_html__('Real Estate Options', 'essential-real-estate'),
+                esc_html__('Real Estate Options', 'essential-real-estate'),
+                'manage_options',
+                'admin.php?page=ere_options'
+            );
+            add_submenu_page(
+                'ere_welcome',
+                esc_html__('Setup Page', 'essential-real-estate'),
+                esc_html__('Setup Page', 'essential-real-estate'),
+                'manage_options',
+                'ere_setup',
+                array($this, 'output')
+            );
         }
-
-        /**
-         * admin_head
-         */
-        public function admin_head()
+        public function menu_welcome_page_callback()
         {
-            remove_submenu_page('index.php', 'ere-setup');
+            ?>
+            <div class="wrap about-wrap">
+                <h1><?php echo sprintf( __( 'Welcome to Essential Real Estate %s', 'essential-real-estate' ), ERE_PLUGIN_VER) ?></h1>
+                <div class="about-text">
+                    <?php esc_html_e( 'Essential Real Estate is a latest plugins of Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.', 'essential-real-estate' ) ?>
+                </div>
+                <div class="ere-badge">
+                    <img src="<?php echo ERE_PLUGIN_URL.'admin/assets/images/logo.png'; ?>" title="<?php esc_html_e('Logo', 'essential-real-estate' ) ?>">
+                </div>
+                <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_setup' ) ) ?>"
+                   class="button button-primary"><?php _e( 'Setup page', 'essential-real-estate' ) ?></a>
+                <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_options' ) ) ?>"
+                   class="button button-secondary"><?php _e( 'Settings', 'essential-real-estate' ) ?></a>
+            </div>
+            <?php
         }
 
         /**
@@ -50,7 +91,7 @@ if (!class_exists('ERE_Setup_Admin')) {
                 return;
             }
 
-            wp_redirect(admin_url('index.php?page=ere-setup'));
+            wp_redirect(admin_url('admin.php?page=ere_setup'));
             exit;
         }
 
@@ -124,14 +165,14 @@ if (!class_exists('ERE_Setup_Admin')) {
 
                     <h3><?php esc_html_e('Setup Wizard Introduction', 'essential-real-estate'); ?></h3>
                     <p><?php _e('Thanks for installing <em>Essential-Real-Estate</em>!', 'essential-real-estate'); ?></p>
-                    <p><?php esc_html_e('This setup wizard will help you get started by creating the pages for property submission, property management, profile management, listing property, listing agent, login, register.', 'essential-real-estate'); ?></p>
+                    <p><?php esc_html_e('This setup wizard will help you get started by creating the pages for property submission, property management, profile management, listing property, listing agent, packages, payment, login, register...', 'essential-real-estate'); ?></p>
                     <p><?php printf(__('If you want to skip the wizard and setup the pages and shortcodes yourself manually, the process is still relatively simple. Refer to the %sdocumentation%s for help.', 'essential-real-estate'), '<a href="http://document.g5plus.net/essential-real-estate">', '</a>'); ?></p>
 
                     <p class="submit">
                         <a href="<?php echo esc_url(add_query_arg('step', 2)); ?>"
                            class="button button-primary"><?php esc_html_e('Continue to page setup', 'essential-real-estate'); ?></a>
                         <a href="<?php echo esc_url(add_query_arg('skip-ere-setup', 1, admin_url('index.php?page=ere-setup&step=3'))); ?>"
-                           class="button"><?php esc_html_e('Skip setup. I will setup the plugin manually', 'essential-real-estate'); ?></a>
+                           class="button"><?php esc_html_e('Skip setup. I will setup the plugin manually (Not Recommended)', 'essential-real-estate'); ?></a>
                     </p>
 
                 <?php endif; ?>

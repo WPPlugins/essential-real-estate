@@ -44,21 +44,21 @@ if (!class_exists('ERE_Search')) {
             if ( sizeof( $data ) != 0 ) {
                 echo '<ul class="listing-item-by-name">';
                 foreach ( $data as $post ) {
-                    $ID = $post->ID;
-                    $number_beds = get_post_meta( $ID, ERE_METABOX_PREFIX.'property_bedrooms', true );
-                    $number_baths = get_post_meta( $ID, ERE_METABOX_PREFIX.'property_bathrooms', true );
-                    $size_area = get_post_meta($ID, ERE_METABOX_PREFIX . 'property_size', true);
-                    $thumnail_url = get_the_post_thumbnail_url( $ID, array ( 45, 45 ) );
+                    $property_id = $post->ID;
+                    $number_beds = get_post_meta( $property_id, ERE_METABOX_PREFIX.'property_bedrooms', true );
+                    $number_baths = get_post_meta( $property_id, ERE_METABOX_PREFIX.'property_bathrooms', true );
+                    $size_area = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_size', true);
+                    $thumnail_url = get_the_post_thumbnail_url( $property_id, array ( 45, 45 ) );
                     ?>
                     <li class="result-item-by-name clearfix" data-text="<?php echo $post->post_title; ?>">
                         <div class="result-thumbnail-by-name">
-                            <a href="<?php the_permalink( $ID ); ?>" class="media-object">
+                            <a href="<?php the_permalink( $property_id ); ?>" class="media-object">
                                 <img src="<?php echo $thumnail_url; ?>" width="45" height="45">
                             </a>
                         </div>
                         <div class="property-info-by-title">
                             <h4>
-                                <a href="<?php the_permalink( $ID ); ?>">
+                                <a href="<?php the_permalink( $property_id ); ?>">
                                     <?php echo $post->post_title; ?>
                                 </a>
                             </h4>
@@ -174,7 +174,6 @@ if (!class_exists('ERE_Search')) {
             }
             $search_type = isset($_REQUEST['search_type']) ? $_REQUEST['search_type'] : '';
 
-            /*Query get all property publish*/
             $query_args = array(
                 'post_type' => 'property',
                 'posts_per_page' => -1,
@@ -193,7 +192,6 @@ if (!class_exists('ERE_Search')) {
                 $query_args['post__in'] = $IDs;
             }
             $address_array = array();
-            //Query get properties with address keyword location
             if (!empty($address_keyword)) {
                 $address_array = array(
                     'key' => ERE_METABOX_PREFIX. 'property_address',
@@ -239,7 +237,7 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            //bathroom check
+            //bathroom
             if (!empty($bathrooms) && $bathrooms != 'any') {
                 $bathrooms = sanitize_text_field($bathrooms);
                 $meta_query[] = array(
@@ -250,7 +248,7 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            // bedrooms check
+            // bedrooms
             if (!empty($bedrooms) && $bedrooms != 'any') {
                 $bedrooms = sanitize_text_field($bedrooms);
                 $meta_query[] = array(
@@ -261,7 +259,7 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            // bedrooms check
+            // bedrooms
             if (!empty($garage) && $garage != 'any') {
                 $garage = sanitize_text_field($garage);
                 $meta_query[] = array(
@@ -630,9 +628,9 @@ if (!class_exists('ERE_Search')) {
                 );
                 $data = get_posts($args);
                 foreach ($data as $property):
-                    $property_ID = $property->ID;
-                    $property_price[] = get_post_meta($property_ID, ERE_METABOX_PREFIX . 'property_price', true);
-                    $property_area[] = get_post_meta($property_ID, ERE_METABOX_PREFIX . 'property_size', true);
+                    $property_id = $property->ID;
+                    $property_price[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
+                    $property_area[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_size', true);
                 endforeach;
             }
             wp_reset_postdata();

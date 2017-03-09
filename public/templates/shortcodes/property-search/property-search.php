@@ -12,7 +12,7 @@ $initial_city = ere_get_option('search_initial_city', '');
 $search_styles = $search_title = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
 $number_bathrooms_enable = $price_enable = $area_enable = $map_search_enable = $advanced_search_enable =
 $country_enable = $states_enable = $year_built_enable = $labels_enable = $number_garage_enable = $garage_area_enable =
-$land_area_enable = $other_features_enable = $color_styles = $el_class = $is_page_search ='';
+$land_area_enable = $other_features_enable = $color_styles = $el_class = $is_page_search = '';
 extract(shortcode_atts(array(
     'search_styles' => 'style-default',
     'search_title' => '',
@@ -39,7 +39,7 @@ extract(shortcode_atts(array(
     'el_class' => '',
     'is_page_search' => '0',
 ), $atts));
-if($atts['is_page_search'] == '1'){
+if($is_page_search == '1'){
     $request_cities = isset($_GET['cities']) ? $_GET['cities'] : '';
 }else{
     $request_cities = isset($_GET['cities']) ? $_GET['cities'] : $initial_city;
@@ -84,43 +84,59 @@ if ($geo_country_limit != 0) {
     $geocomplete_country = ere_get_option('geocomplete_country');
 }
 $enable_auto_complete = ere_get_option('auto_complete_enable');
-$googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
-$google_map_style = ere_get_option('googlemap_style', '');
-$pin_cluster_enable = ere_get_option('googlemap_pin_cluster', '1');
+
+$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+$min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 if ($enable_auto_complete != 0) {
     wp_enqueue_script('jquery-ui-autocomplete');
 }
-wp_enqueue_script('infobox');
-wp_enqueue_script('moment');
-wp_enqueue_script('markerclusterer');
-$google_map_needed = 'yes';
-wp_enqueue_script('jquery-geocomplete');
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property_search' . $min_suffix . '.js', array(), false, true);
+if ($map_search_enable == 'yes'){
+    $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
+    $pin_cluster_enable = ere_get_option('googlemap_pin_cluster', '1');
+    $google_map_style = ere_get_option('googlemap_style', '');
+    wp_enqueue_script('google-map');
+    //wp_enqueue_script('infobox');
+    //wp_enqueue_script('moment');
+    wp_enqueue_script('markerclusterer');
+    $google_map_needed = 'yes';
+    wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js_map', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property_search_map' . $min_suffix_js . '.js', array(), ERE_PLUGIN_VER, true);
+    wp_localize_script(ERE_PLUGIN_PREFIX . 'search_js_map', 'ere_search_vars',
+        array(
+            'ajax_url' => ERE_AJAX_URL,
+            'not_found' => esc_html__("We didn't find any results, you can retry with other keyword.", 'essential-real-estate'),
+            'googlemap_default_zoom' => $googlemap_zoom_level,
+            'clusterIcon' => ERE_PLUGIN_URL . 'public/assets/images/cluster-icon.png',
+            'google_map_needed' => $google_map_needed,
+            'initial_city' => $initial_city,
+            'keyword_auto_complete' => $ere_search->keyword_auto_complete_search(),
+            'geocomplete_country' => $geocomplete_country,
+            'google_map_style' => $google_map_style,
+            'pin_cluster_enable' => $pin_cluster_enable,
+        )
+    );
+}else{
+    wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property_search' . $min_suffix_js . '.js', array(), ERE_PLUGIN_VER, true);
+    wp_localize_script(ERE_PLUGIN_PREFIX . 'search_js', 'ere_search_vars',
+        array(
+            'ajax_url' => ERE_AJAX_URL,
+            'initial_city' => $initial_city,
+            'keyword_auto_complete' => $ere_search->keyword_auto_complete_search(),
+            'geocomplete_country' => $geocomplete_country,
+        )
+    );
+}
+
+
 wp_print_styles( ERE_PLUGIN_PREFIX . 'search_style');
 
-/*Set variable javascript search_js*/
-wp_localize_script(ERE_PLUGIN_PREFIX . 'search_js', 'ere_search_vars',
-    array(
-        'ajax_url' => ERE_AJAX_URL,
-        'not_found' => esc_html__("We didn't find any results, you can retry with other keyword.", 'essential-real-estate'),
-        'googlemap_default_zoom' => $googlemap_zoom_level,
-        'clusterIcon' => ERE_PLUGIN_URL . 'public/assets/images/cluster-icon.png',
-        'google_map_needed' => $google_map_needed,
-        'initial_city' => $initial_city,
-        'keyword_auto_complete' => $ere_search->keyword_auto_complete_search(),
-        'geocomplete_country' => $geocomplete_country,
-        'google_map_style' => $google_map_style,
-        'pin_cluster_enable' => $pin_cluster_enable,
-    )
-); // end ajax calls
+
 $args = array(
     'post_type' => 'property',
     'posts_per_page' => -1,
     'post_status' => 'publish'
 );
-
 $args['tax_query'] = array();
+
 if (!empty($request_type) && !empty($request_status)) {
     $args['tax_query'] = array(
         'relation' => 'AND'
@@ -275,545 +291,545 @@ $map_ID = 'ere_result_map-'.rand();
         </div>
     <?php endif; ?>
     <?php if($search_styles === 'style-vertical'):?>
-        <div class="col-scroll-vertical col-md-6 col-no-padding">
-    <?php endif;?>
-    <div class="form-search-wrap">
-        <div class="form-search-inner">
-            <?php
-            if (!empty($search_title) && $search_styles == 'style-absolute') {
-                $class_pd_top = 'ere-pd-top-85';
-            } else {
-                $class_pd_top = '';
-            } ?>
-            <div class="ere-search-content <?php if(!empty($search_title)) echo esc_attr('pd-top-title')?> <?php if (!empty($class_pd_top)) {
-                echo esc_attr($class_pd_top);
-            } ?>">
-                <?php if (!empty($search_title)) { ?>
-                    <h3 class="search-title"><i class="fa fa-search"></i> <?php echo esc_attr($search_title); ?></h3>
-                <?php } ?>
-                <?php $advanced_search = ere_get_permalink('advanced_search'); ?>
-                <div data-href="<?php echo esc_url($advanced_search) ?>" class="search-properties-form">
-                    <div class="row">
-                        <?php if ($title_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_input); ?>">
-                                <div class="form-group no-margin">
-                                    <input type="text" class="ere-title form-control search-field" data-default-value=""
-                                           value="<?php echo esc_attr($request_keyword_title); ?>"
-                                           name="title"
-                                           placeholder="<?php esc_html_e('Title', 'essential-real-estate') ?>">
-                                    <div id="ere_result_by_title" class="ere-result-by-title"></div>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($location_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_input); ?>">
-                                <div class="form-group no-margin">
-                                    <input type="text" class="ere-location form-control search-field" data-default-value=""
-                                           value="<?php echo esc_attr($request_keyword); ?>"
-                                           name="keyword"
-                                           placeholder="<?php esc_html_e('Address', 'essential-real-estate') ?>">
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($cities_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_input); ?>">
-                                <div class="form-group">
-                                    <select name="cities" title="<?php esc_html_e('Property Cities', 'essential-real-estate'); ?>"
-                                        class="search-field" data-default-value="">
-                                        <?php if(!empty($request_cities)):?>
-                                            <?php ere_get_taxonomy_search('property-city', $request_cities); ?>
-                                            <option value="" >
-                                                <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
-                                            </option>
-                                        <?php else:?>
-                                            <?php ere_get_taxonomy_search('property-city'); ?>
-                                            <option value="" selected="selected">
-                                                <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
-                                            </option>
-                                        <?php endif;?>
-                                    </select>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($types_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_input); ?>">
-                                <div class="form-group">
-                                    <select name="types" title="<?php esc_html_e('Property Types', 'essential-real-estate') ?>"
-                                            class="search-field" data-default-value="">
-                                        <?php ere_get_taxonomy_search('property-type', $request_type); ?>
-                                        <option
-                                            value="" <?php if (empty($request_type)) echo esc_attr('selected'); ?>>
-                                            <?php esc_html_e('All Types', 'essential-real-estate') ?>
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($status_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_input); ?>">
-                                <div class="form-group">
-                                    <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"
-                                            class="search-field" data-default-value="">
-                                        <?php ere_get_taxonomy_search('property-status', $request_status); ?>
-                                        <option
-                                            value="" <?php if (empty($request_status)) echo esc_attr('selected'); ?>>
-                                            <?php esc_html_e('All Status', 'essential-real-estate') ?>
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($number_bedrooms_enable == 'yes'): ?>
-                            <?php if ($search_styles == 'style-mini-line') {
-                                $class_col_input_mini = 'col-md-2';
-                            } ?>
-                            <div class="<?php if ($search_styles != 'style-mini-line') {
-                                echo esc_attr($class_col_input);
-                            } else {
-                                echo esc_attr($class_col_input_mini);
-                            } ?>">
-                                <div class="form-group">
-                                    <select name="bedrooms" title="<?php esc_html_e('Property Bedrooms', 'essential-real-estate') ?>"
-                                            class="search-field" data-default-value="any">
-                                        <option value="any">
-                                            <?php esc_html_e('Any Bedrooms', 'essential-real-estate') ?>
-                                        </option>
-                                        <?php
-                                        $max_bedrooms = '';
-                                        $max_bedrooms = ere_get_option('max_number_bedrooms');
-                                        $max_bedrooms = (int)$max_bedrooms;
-                                        ?>
-                                        <?php for ($i = 1; $i <= $max_bedrooms; $i++): ?>
-                                            <option
-                                                value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_bedrooms) {
-                                                echo esc_attr('selected');
-                                            } ?>>
-                                                <?php echo esc_attr($i); ?>
-                                            </option>
-                                        <?php endfor; ?>
-                                    </select>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($number_bathrooms_enable == 'yes'): ?>
-                            <div class="<?php if ($search_styles != 'style-mini-line') {
-                                echo esc_attr($class_col_input);
-                            } else {
-                                echo esc_attr($class_col_input_mini);
-                            } ?>">
-                                <div class="form-group">
-                                    <select name="bathrooms" title="<?php esc_html_e('Property Bathrooms', 'essential-real-estate') ?>"
-                                            class="search-field" data-default-value="any">
-                                        <option value="any">
-                                            <?php esc_html_e('Any Bathrooms', 'essential-real-estate') ?>
-                                        </option>
-                                        <?php
-                                        $max_bathrooms = '';
-                                        $max_bathrooms = ere_get_option('max_number_bathrooms');
-                                        $max_bathrooms = (int)$max_bathrooms;
-                                        ?>
-                                        <?php for ($i = 1; $i <= $max_bathrooms; $i++): ?>
-                                            <option
-                                                value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_bathrooms) {
-                                                echo esc_attr('selected');
-                                            } ?>>
-                                                <?php echo esc_attr($i); ?>
-                                            </option>
-                                        <?php endfor; ?>
-                                    </select>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-                        <?php if ($price_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_filter) ?>">
-                                <?php if (!empty($request_min_price) && !empty($request_max_price)) {
-                                    $min_price_change = $request_min_price;
-                                    $max_price_change = $request_max_price;
-                                } else {
-                                    $min_price_change = $min_price;
-                                    $max_price_change = $max_price;
-                                } ?>
-                                <div class="form-group sidebar-price ere-sidebar-filter"
-                                     data-min-default="<?php echo esc_attr($min_price) ?>"
-                                     data-max-default="<?php echo esc_attr($max_price); ?>"
-                                     data-min="<?php echo esc_attr($min_price_change) ?>"
-                                     data-max="<?php echo esc_attr($max_price_change); ?>">
-                                    <div class="title-slider-filter">
-                                        <?php esc_html_e('Price', 'essential-real-estate') ?> [<span
-                                            class="min-value"><?php echo esc_attr($min_price_change) ?></span> - <span
-                                            class="max-value"><?php echo esc_attr($max_price_change) ?></span>]<?php echo ere_get_option('currency_sign'); ?>
-                                        <input type="hidden" name="min-price" class="min-input-request"
-                                               value="<?php echo esc_attr($min_price_change) ?>">
-                                        <input type="hidden" name="max-price" class="max-input-request"
-                                               value="<?php echo esc_attr($max_price_change) ?>">
-                                    </div>
-                                    <div class="sidebar-filter">
+    <div class="col-scroll-vertical col-md-6 col-no-padding">
+        <?php endif;?>
+        <div class="form-search-wrap">
+            <div class="form-search-inner">
+                <?php
+                if (!empty($search_title) && $search_styles == 'style-absolute') {
+                    $class_pd_top = 'ere-pd-top-85';
+                } else {
+                    $class_pd_top = '';
+                } ?>
+                <div class="ere-search-content <?php if(!empty($search_title)) echo esc_attr('pd-top-title')?> <?php if (!empty($class_pd_top)) {
+                    echo esc_attr($class_pd_top);
+                } ?>">
+                    <?php if (!empty($search_title)) { ?>
+                        <h3 class="search-title"><i class="fa fa-search"></i> <?php echo esc_attr($search_title); ?></h3>
+                    <?php } ?>
+                    <?php $advanced_search = ere_get_permalink('advanced_search'); ?>
+                    <div data-href="<?php echo esc_url($advanced_search) ?>" class="search-properties-form">
+                        <div class="row">
+                            <?php if ($title_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <div class="form-group no-margin">
+                                        <input type="text" class="ere-title form-control search-field" data-default-value=""
+                                               value="<?php echo esc_attr($request_keyword_title); ?>"
+                                               name="title"
+                                               placeholder="<?php esc_html_e('Title', 'essential-real-estate') ?>">
+                                        <div id="ere_result_by_title" class="ere-result-by-title"></div>
                                     </div>
                                 </div>
-                            </div>
-                        <?php endif; ?>
+                            <?php endif; ?>
 
-                        <?php if ($area_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_filter) ?>">
-                                <?php if (!empty($request_min_area) && !empty($request_max_area)) {
-                                    $min_area_change = $request_min_area;
-                                    $max_area_change = $request_max_area;
-                                } else {
-                                    $min_area_change = $min_area;
-                                    $max_area_change = $max_area;
-                                } ?>
-                                <div class="form-group sidebar-area ere-sidebar-filter"
-                                     data-min-default="<?php echo esc_attr($min_area) ?>"
-                                     data-max-default="<?php echo esc_attr($max_area) ?>"
-                                     data-min="<?php echo esc_attr($min_area_change) ?>"
-                                     data-max="<?php echo esc_attr($max_area_change); ?>">
-                                    <div class="title-slider-filter">
-                                        <span><?php esc_html_e('Area', 'essential-real-estate') ?> [</span><span
-                                            class="min-value"><?php echo esc_attr($min_area_change) ?></span> - <span
-                                            class="max-value"><?php echo esc_attr($max_area_change) ?></span><span>]
-                                        <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
-                                        echo esc_html($measurement_units).'</span>'; ?>
-                                        <input type="hidden" name="min-area" class="min-input-request"
-                                               value="<?php echo esc_attr($min_area_change) ?>">
-                                        <input type="hidden" name="max-area" class="max-input-request"
-                                               value="<?php echo esc_attr($max_area_change) ?>">
-                                    </div>
-                                    <div class="sidebar-filter">
+                            <?php if ($location_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <div class="form-group no-margin">
+                                        <input type="text" class="ere-location form-control search-field" data-default-value=""
+                                               value="<?php echo esc_attr($request_keyword); ?>"
+                                               name="keyword"
+                                               placeholder="<?php esc_html_e('Address', 'essential-real-estate') ?>">
                                     </div>
                                 </div>
-                            </div>
-                        <?php endif; ?>
-                        <div class="<?php echo esc_attr($class_col_button); ?> pull-right submit-search-form">
-                            <div class="form-group">
-                                <button type="button" id="search-btn"><i class="fa fa-search"></i>
-                                    <?php esc_html_e('Go Search', 'essential-real-estate') ?>
-                                </button>
-                            </div>
-                        </div>
+                            <?php endif; ?>
 
-                        <?php if ($advanced_search_enable == 'yes'): ?>
-                            <div class="<?php echo esc_attr($class_col_button); ?> pull-right">
-                                <div class="form-group">
-                                    <button type="button" class="advanced-search-button btn-outline">
-                                        <?php esc_html_e('Advanced Option', 'essential-real-estate') ?>
-                                        <input type="hidden" name="advanced" class="search-field" data-default-value="0"
-                                               value="<?php if (!empty($request_advanced_search) && $request_advanced_search == '1') {
-                                                   echo esc_attr('1');
-                                               } else {
-                                                   echo esc_attr('0');
-                                               } ?>">
-                                    </button>
-                                </div>
-                            </div>
-                            <?php if ($search_styles == 'style-mini-line') {
-                                $class_col_input = $class_col_filter = $class_col_button = 'col-md-3';
-                            } ?>
-                            <?php if (!empty($request_advanced_search) && $request_advanced_search == '1') {
-                                $class_show = 'ere-display-block';
-                            } else {
-                                $class_show = '';
-                            } ?>
-                            <div class="search-advanced-info <?php if (!empty($class_show)) {
-                                echo esc_attr($class_show);
-                            }; ?>">
-                                <?php if ($country_enable == 'yes'): ?>
-                                    <div class="<?php echo esc_attr($class_col_input); ?>">
-                                        <div class="form-group">
-                                            <select name="country" title="<?php esc_html_e('Country', 'essential-real-estate'); ?>"
-                                                    class="search-field" data-default-value="">
-                                                <?php
-                                                $ere_search->get_property_countries($request_country); ?>
-                                                <option
-                                                    value="" <?php if (empty($request_country)) echo esc_attr('selected'); ?>>
-                                                    <?php esc_html_e('All Country', 'essential-real-estate'); ?>
-                                                </option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                <?php endif; ?>
-                                <?php if ($states_enable == 'yes'): ?>
-                                    <div class="<?php echo esc_attr($class_col_input); ?>">
-                                        <select name="states" title="<?php esc_html_e('Property States', 'essential-real-estate'); ?>"
+                            <?php if ($cities_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <div class="form-group">
+                                        <select name="cities" title="<?php esc_html_e('Property Cities', 'essential-real-estate'); ?>"
                                                 class="search-field" data-default-value="">
-                                            <?php ere_get_taxonomy_search('property-state', $request_states); ?>
-                                            <option value="" <?php if (empty($request_states)) echo esc_attr('selected'); ?>>
-                                                <?php esc_html_e('All States', 'essential-real-estate'); ?>
+                                            <?php if(!empty($request_cities)):?>
+                                                <?php ere_get_taxonomy_search('property-city', $request_cities); ?>
+                                                <option value="" >
+                                                    <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
+                                                </option>
+                                            <?php else:?>
+                                                <?php ere_get_taxonomy_search('property-city'); ?>
+                                                <option value="" selected="selected">
+                                                    <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
+                                                </option>
+                                            <?php endif;?>
+                                        </select>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($types_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <div class="form-group">
+                                        <select name="types" title="<?php esc_html_e('Property Types', 'essential-real-estate') ?>"
+                                                class="search-field" data-default-value="">
+                                            <?php ere_get_taxonomy_search('property-type', $request_type); ?>
+                                            <option
+                                                value="" <?php if (empty($request_type)) echo esc_attr('selected'); ?>>
+                                                <?php esc_html_e('All Types', 'essential-real-estate') ?>
                                             </option>
                                         </select>
                                     </div>
-                                <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
 
-                                <?php if ($year_built_enable == 'yes'): ?>
-                                    <?php if (!empty($request_min_year) && !empty($request_max_year)) {
-                                        $min_year_change = $request_min_year;
-                                        $max_year_change = $request_max_year;
-                                    } else {
-                                        $min_year_change = $min_year;
-                                        $max_year_change = $max_year;
-                                    } ?>
-                                    <div class="<?php echo esc_attr($class_col_filter); ?>">
-                                        <div class="form-group sidebar-year-built ere-sidebar-filter"
-                                             data-min-default="<?php echo esc_attr($min_year) ?>"
-                                             data-max-default="<?php echo esc_attr($max_year) ?>"
-                                             data-min="<?php echo esc_attr($min_year_change); ?>"
-                                             data-max="<?php echo esc_attr($max_year_change); ?>">
-                                            <div class="title-slider-filter">
-                                                <?php esc_html_e('Year Built ', 'essential-real-estate') ?>[<span
-                                                    class="min-value"><?php echo esc_html__($min_year_change); ?></span>
-                                                - <span
-                                                    class="max-value"><?php echo esc_html__($max_year_change); ?></span>]
-                                                <input type="hidden" name="min-year" class="min-input-request"
-                                                       value="<?php echo esc_attr($min_year_change) ?>">
-                                                <input type="hidden" name="max-year" class="max-input-request"
-                                                       value="<?php echo esc_attr($max_year_change) ?>">
-                                            </div>
-                                            <div class="sidebar-filter">
-                                            </div>
-                                        </div>
+                            <?php if ($status_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <div class="form-group">
+                                        <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"
+                                                class="search-field" data-default-value="">
+                                            <?php ere_get_taxonomy_search('property-status', $request_status); ?>
+                                            <option
+                                                value="" <?php if (empty($request_status)) echo esc_attr('selected'); ?>>
+                                                <?php esc_html_e('All Status', 'essential-real-estate') ?>
+                                            </option>
+                                        </select>
                                     </div>
-                                <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
 
-                                <?php if ($labels_enable == 'yes'): ?>
-                                    <div class="<?php echo esc_attr($class_col_input); ?>">
-                                        <div class="form-group">
-                                            <select name="labels" id="labels" title="<?php esc_html_e('Property Labels', 'essential-real-estate') ?>"
-                                                    class="search-field" data-default-value="">
-                                                <?php ere_get_taxonomy_search('property-labels', $request_labels); ?>
+                            <?php if ($number_bedrooms_enable == 'yes'): ?>
+                                <?php if ($search_styles == 'style-mini-line') {
+                                    $class_col_input_mini = 'col-md-2';
+                                } ?>
+                                <div class="<?php if ($search_styles != 'style-mini-line') {
+                                    echo esc_attr($class_col_input);
+                                } else {
+                                    echo esc_attr($class_col_input_mini);
+                                } ?>">
+                                    <div class="form-group">
+                                        <select name="bedrooms" title="<?php esc_html_e('Property Bedrooms', 'essential-real-estate') ?>"
+                                                class="search-field" data-default-value="any">
+                                            <option value="any">
+                                                <?php esc_html_e('Any Bedrooms', 'essential-real-estate') ?>
+                                            </option>
+                                            <?php
+                                            $max_bedrooms = '';
+                                            $max_bedrooms = ere_get_option('max_number_bedrooms');
+                                            $max_bedrooms = (int)$max_bedrooms;
+                                            ?>
+                                            <?php for ($i = 1; $i <= $max_bedrooms; $i++): ?>
                                                 <option
-                                                    value="" <?php if (empty($request_labels)) echo esc_attr('selected'); ?>>
-                                                    <?php esc_html_e('All Labels', 'essential-real-estate') ?></option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                <?php endif; ?>
-
-
-                                <?php if ($number_garage_enable == 'yes'): ?>
-                                    <div class="<?php echo esc_attr($class_col_input); ?>">
-                                        <div class="form-group">
-                                            <select name="garage" id="garage" title="<?php esc_html_e('Property Garages', 'essential-real-estate') ?>"
-                                                    class="search-field" data-default-value="any">
-                                                <option value="any">
-                                                    <?php esc_html_e('Any Garages', 'essential-real-estate') ?>
+                                                    value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_bedrooms) {
+                                                    echo esc_attr('selected');
+                                                } ?>>
+                                                    <?php echo esc_attr($i); ?>
                                                 </option>
-                                                <?php
-                                                $max_garage = '';
-                                                $max_garage = ere_get_option('max_number_garage');
-                                                $max_garage = (int)$max_garage;
-                                                ?>
-                                                <?php for ($i = 1; $i <= $max_garage; $i++): ?>
-                                                    <option
-                                                        value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_garage) {
-                                                        echo esc_attr('selected');
-                                                    } ?>>
-                                                        <?php echo esc_html__($i); ?>
-                                                    </option>
-                                                <?php endfor; ?>
-                                            </select>
+                                            <?php endfor; ?>
+                                        </select>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($number_bathrooms_enable == 'yes'): ?>
+                                <div class="<?php if ($search_styles != 'style-mini-line') {
+                                    echo esc_attr($class_col_input);
+                                } else {
+                                    echo esc_attr($class_col_input_mini);
+                                } ?>">
+                                    <div class="form-group">
+                                        <select name="bathrooms" title="<?php esc_html_e('Property Bathrooms', 'essential-real-estate') ?>"
+                                                class="search-field" data-default-value="any">
+                                            <option value="any">
+                                                <?php esc_html_e('Any Bathrooms', 'essential-real-estate') ?>
+                                            </option>
+                                            <?php
+                                            $max_bathrooms = '';
+                                            $max_bathrooms = ere_get_option('max_number_bathrooms');
+                                            $max_bathrooms = (int)$max_bathrooms;
+                                            ?>
+                                            <?php for ($i = 1; $i <= $max_bathrooms; $i++): ?>
+                                                <option
+                                                    value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_bathrooms) {
+                                                    echo esc_attr('selected');
+                                                } ?>>
+                                                    <?php echo esc_attr($i); ?>
+                                                </option>
+                                            <?php endfor; ?>
+                                        </select>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if ($price_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_filter) ?>">
+                                    <?php if (!empty($request_min_price) && !empty($request_max_price)) {
+                                        $min_price_change = $request_min_price;
+                                        $max_price_change = $request_max_price;
+                                    } else {
+                                        $min_price_change = $min_price;
+                                        $max_price_change = $max_price;
+                                    } ?>
+                                    <div class="form-group sidebar-price ere-sidebar-filter"
+                                         data-min-default="<?php echo esc_attr($min_price) ?>"
+                                         data-max-default="<?php echo esc_attr($max_price); ?>"
+                                         data-min="<?php echo esc_attr($min_price_change) ?>"
+                                         data-max="<?php echo esc_attr($max_price_change); ?>">
+                                        <div class="title-slider-filter">
+                                            <?php esc_html_e('Price', 'essential-real-estate') ?> [<span
+                                                class="min-value"><?php echo esc_attr($min_price_change) ?></span> - <span
+                                                class="max-value"><?php echo esc_attr($max_price_change) ?></span>]<?php echo ere_get_option('currency_sign'); ?>
+                                            <input type="hidden" name="min-price" class="min-input-request"
+                                                   value="<?php echo esc_attr($min_price_change) ?>">
+                                            <input type="hidden" name="max-price" class="max-input-request"
+                                                   value="<?php echo esc_attr($max_price_change) ?>">
+                                        </div>
+                                        <div class="sidebar-filter">
                                         </div>
                                     </div>
-                                <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
 
-                                <?php if ($garage_area_enable == 'yes'): ?>
-                                    <div class="<?php echo esc_attr($class_col_filter); ?>">
-                                        <?php if (!empty($request_min_garage_area) && !empty($request_max_garage_area)) {
-                                            $min_garage_area_change = $request_min_garage_area;
-                                            $max_garage_area_change = $request_max_garage_area;
-                                        } else {
-                                            $min_garage_area_change = $min_garage_area;
-                                            $max_garage_area_change = $max_garage_area;
-                                        } ?>
-                                        <div class="form-group sidebar-garage-area ere-sidebar-filter"
-                                             data-min-default="<?php echo esc_attr($min_garage_area) ?>"
-                                             data-max-default="<?php echo esc_attr($max_garage_area) ?>"
-                                             data-min="<?php echo esc_attr($min_garage_area_change); ?>"
-                                             data-max="<?php echo esc_attr($max_garage_area_change); ?>">
-                                            <div class="title-slider-filter">
-                                                <span><?php esc_html_e('Garage Area', 'essential-real-estate') ?> [</span><span
-                                                    class="min-value"><?php echo esc_html__($min_garage_area_change) ?></span>
-                                                - <span class="max-value"><?php echo esc_html__($max_garage_area_change) ?></span><span>]
-                                                <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
-                                                echo esc_html__($measurement_units).'</span>'; ?>
-                                                <input type="hidden" name="min-garage-area" class="min-input-request"
-                                                       value="<?php echo esc_attr($min_garage_area_change) ?>">
-                                                <input type="hidden" name="max-garage-area" class="max-input-request"
-                                                       value="<?php echo esc_attr($max_garage_area_change) ?>">
-                                            </div>
-                                            <div class="sidebar-filter">
-                                            </div>
-                                        </div>
-                                    </div>
-                                <?php endif; ?>
-
-                                <?php if ($land_area_enable == 'yes'): ?>
-                                    <div class="<?php echo esc_attr($class_col_filter); ?>">
-                                        <?php if (!empty($request_min_land_area) && !empty($request_max_land_area)) {
-                                            $min_land_area_change = $request_min_land_area;
-                                            $max_land_area_change = $request_max_land_area;
-                                        } else {
-                                            $min_land_area_change = $min_land_area;
-                                            $max_land_area_change = $max_land_area;
-                                        } ?>
-                                        <div class="form-group sidebar-land-area ere-sidebar-filter"
-                                             data-min-default="<?php echo esc_attr($min_land_area) ?>"
-                                             data-max-default="<?php echo esc_attr($max_land_area) ?>"
-                                             data-min="<?php echo esc_attr($min_land_area_change); ?>"
-                                             data-max="<?php echo esc_attr($max_land_area_change); ?>">
-                                            <div class="title-slider-filter">
-                                                <span><?php esc_html_e('Land Area', 'essential-real-estate') ?> [</span><span
-                                                    class="min-value"><?php echo esc_html($min_land_area_change) ?></span>
-                                                - <span
-                                                    class="max-value"><?php echo esc_html($max_land_area_change) ?></span><span>]
+                            <?php if ($area_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_filter) ?>">
+                                    <?php if (!empty($request_min_area) && !empty($request_max_area)) {
+                                        $min_area_change = $request_min_area;
+                                        $max_area_change = $request_max_area;
+                                    } else {
+                                        $min_area_change = $min_area;
+                                        $max_area_change = $max_area;
+                                    } ?>
+                                    <div class="form-group sidebar-area ere-sidebar-filter"
+                                         data-min-default="<?php echo esc_attr($min_area) ?>"
+                                         data-max-default="<?php echo esc_attr($max_area) ?>"
+                                         data-min="<?php echo esc_attr($min_area_change) ?>"
+                                         data-max="<?php echo esc_attr($max_area_change); ?>">
+                                        <div class="title-slider-filter">
+                                            <span><?php esc_html_e('Area', 'essential-real-estate') ?> [</span><span
+                                                class="min-value"><?php echo esc_attr($min_area_change) ?></span> - <span
+                                                class="max-value"><?php echo esc_attr($max_area_change) ?></span><span>]
                                                 <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
                                                 echo esc_html($measurement_units).'</span>'; ?>
-                                                <input type="hidden" name="min-land-area" class="min-input-request"
-                                                       value="<?php echo esc_attr($min_land_area_change) ?>">
-                                                <input type="hidden" name="max-land-area" class="max-input-request"
-                                                       value="<?php echo esc_attr($max_land_area_change) ?>">
-                                            </div>
-                                            <div class="sidebar-filter">
-                                            </div>
+                                                <input type="hidden" name="min-area" class="min-input-request"
+                                                       value="<?php echo esc_attr($min_area_change) ?>">
+                                        <input type="hidden" name="max-area" class="max-input-request"
+                                               value="<?php echo esc_attr($max_area_change) ?>">
+                                        </div>
+                                        <div class="sidebar-filter">
                                         </div>
                                     </div>
-                                <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                            <div class="<?php echo esc_attr($class_col_button); ?> pull-right submit-search-form">
+                                <div class="form-group">
+                                    <button type="button" id="search-btn"><i class="fa fa-search"></i>
+                                        <?php esc_html_e('Go Search', 'essential-real-estate') ?>
+                                    </button>
+                                </div>
+                            </div>
 
-                                <?php if ($other_features_enable == 'yes'): ?>
-                                    <div class="other-featured clearfix">
-                                        <div class="<?php echo esc_attr($class_col_button); ?> enable-featured">
-                                            <?php if (!empty($request_featured_search) && $request_featured_search == '1') {
-                                                $class_on_other_featured = 'show';
+                            <?php if ($advanced_search_enable == 'yes'): ?>
+                                <div class="<?php echo esc_attr($class_col_button); ?> pull-right">
+                                    <div class="form-group">
+                                        <button type="button" class="advanced-search-button btn-outline">
+                                            <?php esc_html_e('Advanced Option', 'essential-real-estate') ?>
+                                            <input type="hidden" name="advanced" class="search-field" data-default-value="0"
+                                                   value="<?php if (!empty($request_advanced_search) && $request_advanced_search == '1') {
+                                                       echo esc_attr('1');
+                                                   } else {
+                                                       echo esc_attr('0');
+                                                   } ?>">
+                                        </button>
+                                    </div>
+                                </div>
+                                <?php if ($search_styles == 'style-mini-line') {
+                                    $class_col_input = $class_col_filter = $class_col_button = 'col-md-3';
+                                } ?>
+                                <?php if (!empty($request_advanced_search) && $request_advanced_search == '1') {
+                                    $class_show = 'ere-display-block';
+                                } else {
+                                    $class_show = '';
+                                } ?>
+                                <div class="search-advanced-info <?php if (!empty($class_show)) {
+                                    echo esc_attr($class_show);
+                                }; ?>">
+                                    <?php if ($country_enable == 'yes'): ?>
+                                        <div class="<?php echo esc_attr($class_col_input); ?>">
+                                            <div class="form-group">
+                                                <select name="country" title="<?php esc_html_e('Country', 'essential-real-estate'); ?>"
+                                                        class="search-field" data-default-value="">
+                                                    <?php
+                                                    $ere_search->get_property_countries($request_country); ?>
+                                                    <option
+                                                        value="" <?php if (empty($request_country)) echo esc_attr('selected'); ?>>
+                                                        <?php esc_html_e('All Country', 'essential-real-estate'); ?>
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+                                    <?php if ($states_enable == 'yes'): ?>
+                                        <div class="<?php echo esc_attr($class_col_input); ?>">
+                                            <select name="states" title="<?php esc_html_e('Property States', 'essential-real-estate'); ?>"
+                                                    class="search-field" data-default-value="">
+                                                <?php ere_get_taxonomy_search('property-state', $request_states); ?>
+                                                <option value="" <?php if (empty($request_states)) echo esc_attr('selected'); ?>>
+                                                    <?php esc_html_e('All States', 'essential-real-estate'); ?>
+                                                </option>
+                                            </select>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($year_built_enable == 'yes'): ?>
+                                        <?php if (!empty($request_min_year) && !empty($request_max_year)) {
+                                            $min_year_change = $request_min_year;
+                                            $max_year_change = $request_max_year;
+                                        } else {
+                                            $min_year_change = $min_year;
+                                            $max_year_change = $max_year;
+                                        } ?>
+                                        <div class="<?php echo esc_attr($class_col_filter); ?>">
+                                            <div class="form-group sidebar-year-built ere-sidebar-filter"
+                                                 data-min-default="<?php echo esc_attr($min_year) ?>"
+                                                 data-max-default="<?php echo esc_attr($max_year) ?>"
+                                                 data-min="<?php echo esc_attr($min_year_change); ?>"
+                                                 data-max="<?php echo esc_attr($max_year_change); ?>">
+                                                <div class="title-slider-filter">
+                                                    <?php esc_html_e('Year Built ', 'essential-real-estate') ?>[<span
+                                                        class="min-value"><?php echo esc_html__($min_year_change); ?></span>
+                                                    - <span
+                                                        class="max-value"><?php echo esc_html__($max_year_change); ?></span>]
+                                                    <input type="hidden" name="min-year" class="min-input-request"
+                                                           value="<?php echo esc_attr($min_year_change) ?>">
+                                                    <input type="hidden" name="max-year" class="max-input-request"
+                                                           value="<?php echo esc_attr($max_year_change) ?>">
+                                                </div>
+                                                <div class="sidebar-filter">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($labels_enable == 'yes'): ?>
+                                        <div class="<?php echo esc_attr($class_col_input); ?>">
+                                            <div class="form-group">
+                                                <select name="labels" id="labels" title="<?php esc_html_e('Property Labels', 'essential-real-estate') ?>"
+                                                        class="search-field" data-default-value="">
+                                                    <?php ere_get_taxonomy_search('property-labels', $request_labels); ?>
+                                                    <option
+                                                        value="" <?php if (empty($request_labels)) echo esc_attr('selected'); ?>>
+                                                        <?php esc_html_e('All Labels', 'essential-real-estate') ?></option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+
+                                    <?php if ($number_garage_enable == 'yes'): ?>
+                                        <div class="<?php echo esc_attr($class_col_input); ?>">
+                                            <div class="form-group">
+                                                <select name="garage" id="garage" title="<?php esc_html_e('Property Garages', 'essential-real-estate') ?>"
+                                                        class="search-field" data-default-value="any">
+                                                    <option value="any">
+                                                        <?php esc_html_e('Any Garages', 'essential-real-estate') ?>
+                                                    </option>
+                                                    <?php
+                                                    $max_garage = '';
+                                                    $max_garage = ere_get_option('max_number_garage');
+                                                    $max_garage = (int)$max_garage;
+                                                    ?>
+                                                    <?php for ($i = 1; $i <= $max_garage; $i++): ?>
+                                                        <option
+                                                            value="<?php echo esc_attr($i) ?>" <?php if ($i == $request_garage) {
+                                                            echo esc_attr('selected');
+                                                        } ?>>
+                                                            <?php echo esc_html__($i); ?>
+                                                        </option>
+                                                    <?php endfor; ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($garage_area_enable == 'yes'): ?>
+                                        <div class="<?php echo esc_attr($class_col_filter); ?>">
+                                            <?php if (!empty($request_min_garage_area) && !empty($request_max_garage_area)) {
+                                                $min_garage_area_change = $request_min_garage_area;
+                                                $max_garage_area_change = $request_max_garage_area;
                                             } else {
-                                                $class_on_other_featured = '';
+                                                $min_garage_area_change = $min_garage_area;
+                                                $max_garage_area_change = $max_garage_area;
                                             } ?>
-                                            <a href="javascript:;" class="button-other-featured <?php echo esc_attr($class_on_other_featured);?>">
+                                            <div class="form-group sidebar-garage-area ere-sidebar-filter"
+                                                 data-min-default="<?php echo esc_attr($min_garage_area) ?>"
+                                                 data-max-default="<?php echo esc_attr($max_garage_area) ?>"
+                                                 data-min="<?php echo esc_attr($min_garage_area_change); ?>"
+                                                 data-max="<?php echo esc_attr($max_garage_area_change); ?>">
+                                                <div class="title-slider-filter">
+                                                    <span><?php esc_html_e('Garage Area', 'essential-real-estate') ?> [</span><span
+                                                        class="min-value"><?php echo esc_html__($min_garage_area_change) ?></span>
+                                                    - <span class="max-value"><?php echo esc_html__($max_garage_area_change) ?></span><span>]
+                                                        <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
+                                                        echo esc_html__($measurement_units).'</span>'; ?>
+                                                        <input type="hidden" name="min-garage-area" class="min-input-request"
+                                                               value="<?php echo esc_attr($min_garage_area_change) ?>">
+                                                <input type="hidden" name="max-garage-area" class="max-input-request"
+                                                       value="<?php echo esc_attr($max_garage_area_change) ?>">
+                                                </div>
+                                                <div class="sidebar-filter">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($land_area_enable == 'yes'): ?>
+                                        <div class="<?php echo esc_attr($class_col_filter); ?>">
+                                            <?php if (!empty($request_min_land_area) && !empty($request_max_land_area)) {
+                                                $min_land_area_change = $request_min_land_area;
+                                                $max_land_area_change = $request_max_land_area;
+                                            } else {
+                                                $min_land_area_change = $min_land_area;
+                                                $max_land_area_change = $max_land_area;
+                                            } ?>
+                                            <div class="form-group sidebar-land-area ere-sidebar-filter"
+                                                 data-min-default="<?php echo esc_attr($min_land_area) ?>"
+                                                 data-max-default="<?php echo esc_attr($max_land_area) ?>"
+                                                 data-min="<?php echo esc_attr($min_land_area_change); ?>"
+                                                 data-max="<?php echo esc_attr($max_land_area_change); ?>">
+                                                <div class="title-slider-filter">
+                                                    <span><?php esc_html_e('Land Area', 'essential-real-estate') ?> [</span><span
+                                                        class="min-value"><?php echo esc_html($min_land_area_change) ?></span>
+                                                    - <span
+                                                        class="max-value"><?php echo esc_html($max_land_area_change) ?></span><span>]
+                                                        <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
+                                                        echo esc_html($measurement_units).'</span>'; ?>
+                                                        <input type="hidden" name="min-land-area" class="min-input-request"
+                                                               value="<?php echo esc_attr($min_land_area_change) ?>">
+                                                <input type="hidden" name="max-land-area" class="max-input-request"
+                                                       value="<?php echo esc_attr($max_land_area_change) ?>">
+                                                </div>
+                                                <div class="sidebar-filter">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($other_features_enable == 'yes'): ?>
+                                        <div class="other-featured clearfix">
+                                            <div class="<?php echo esc_attr($class_col_button); ?> enable-featured">
                                                 <?php if (!empty($request_featured_search) && $request_featured_search == '1') {
-                                                    $class_hide_text = '';
-                                                    $class_show_text = 'hide';
+                                                    $class_on_other_featured = 'show';
                                                 } else {
-                                                    $class_hide_text = 'hide';
-                                                    $class_show_text = '';
+                                                    $class_on_other_featured = '';
                                                 } ?>
-                                                <span class="hide-featured-text <?php echo esc_attr($class_hide_text)?>">
+                                                <a href="javascript:;" class="button-other-featured <?php echo esc_attr($class_on_other_featured);?>">
+                                                    <?php if (!empty($request_featured_search) && $request_featured_search == '1') {
+                                                        $class_hide_text = '';
+                                                        $class_show_text = 'hide';
+                                                    } else {
+                                                        $class_hide_text = 'hide';
+                                                        $class_show_text = '';
+                                                    } ?>
+                                                    <span class="hide-featured-text <?php echo esc_attr($class_hide_text)?>">
                                                     <?php esc_html_e('Hide Featured', 'essential-real-estate');?>
                                                 </span>
                                                 <span class="show-featured-text <?php echo esc_attr($class_show_text)?>">
                                                     <?php esc_html_e('Show Featured', 'essential-real-estate');?>
                                                 </span>
-                                            </a>
-                                            <input type="hidden" name="featured-search" class="search-field" data-default-value="0"
-                                                   value="<?php if (!empty($request_featured_search) && $request_featured_search == '1') {
-                                                       echo esc_attr('1');
-                                                   } else {
-                                                       echo esc_attr('0');
-                                                   } ?>">
-                                        </div>
-                                        <?php if (!empty($request_featured_search) && $request_featured_search == '1') {
-                                            $class_featured_show = 'ere-display-block';
-                                        } else {
-                                            $class_featured_show = '';
-                                        } ?>
-                                        <div class="featured-list <?php echo esc_attr($class_featured_show); ?>">
-                                            <?php
-                                            $feature_terms = get_categories(array(
-                                                'hide_empty' => 0,
-                                                'taxonomy'  => 'property-feature'
-                                            ));
-                                            if (!empty($feature_terms)) {
-                                                $count = 1;
-                                                foreach ($feature_terms as $term) {
-                                                    echo '<div class="col-sm-2"><div class="checkbox"><label>';
-                                                    if (!empty($request_features) && in_array($term->slug, $request_features)) {
-                                                        echo '<input type="checkbox" name="other_feature" id="feature-' . esc_attr($count) . '" value="' . esc_attr($term->slug) . '" checked/>';
-                                                    } else {
-                                                        echo '<input type="checkbox" name="other_feature" id="feature-' . esc_attr($count) . '" value="' . esc_attr($term->slug) . '" />';
+                                                </a>
+                                                <input type="hidden" name="featured-search" class="search-field" data-default-value="0"
+                                                       value="<?php if (!empty($request_featured_search) && $request_featured_search == '1') {
+                                                           echo esc_attr('1');
+                                                       } else {
+                                                           echo esc_attr('0');
+                                                       } ?>">
+                                            </div>
+                                            <?php if (!empty($request_featured_search) && $request_featured_search == '1') {
+                                                $class_featured_show = 'ere-display-block';
+                                            } else {
+                                                $class_featured_show = '';
+                                            } ?>
+                                            <div class="featured-list <?php echo esc_attr($class_featured_show); ?>">
+                                                <?php
+                                                $feature_terms = get_categories(array(
+                                                    'hide_empty' => 0,
+                                                    'taxonomy'  => 'property-feature'
+                                                ));
+                                                if (!empty($feature_terms)) {
+                                                    $count = 1;
+                                                    foreach ($feature_terms as $term) {
+                                                        echo '<div class="col-sm-2"><div class="checkbox"><label>';
+                                                        if (!empty($request_features) && in_array($term->slug, $request_features)) {
+                                                            echo '<input type="checkbox" name="other_feature" id="feature-' . esc_attr($count) . '" value="' . esc_attr($term->slug) . '" checked/>';
+                                                        } else {
+                                                            echo '<input type="checkbox" name="other_feature" id="feature-' . esc_attr($count) . '" value="' . esc_attr($term->slug) . '" />';
+                                                        }
+                                                        echo esc_attr($term->name);
+                                                        echo '</label></div></div>';
+                                                        $count++;
                                                     }
-                                                    echo esc_attr($term->name);
-                                                    echo '</label></div></div>';
-                                                    $count++;
                                                 }
-                                            }
-                                            ?>
+                                                ?>
+                                            </div>
                                         </div>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-                        <?php endif; ?>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <?php if ($search_styles === 'style-vertical'): ?>
-        <div class="property-result-wrap">
-            <div class="list-property-result-ajax ">
-                <?php
-                $args_prop = $tax_query = array();
-                $args_prop = array(
-                    'post_type' => 'property',
-                    'posts_per_page' => -1,
-                    'post_status' => 'publish',
-                );
-                if (!empty($initial_city)) {
-                    $args_prop['tax_query'][] = array(
-                        'taxonomy' => 'property-city',
-                        'field' => 'slug',
-                        'terms' => $initial_city
-                    );
-                }
-                $data_vertical = new WP_Query($args_prop);
-                $total_post = $data_vertical->found_posts;
-                $custom_property_image_size = '370x220';
-                $property_item_class = array('property-item');
-                $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-                wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
-                ?>
-                <div class="title-result">
-                    <h2 class="uppercase">
-                        <span class="number-result"><?php echo esc_html($total_post) ?></span>
-                        <span class="text-result"><?php esc_html_e(' Results property', 'essential-real-estate') ?></span>
-                        <span class="text-no-result"><?php esc_html_e(' No property found', 'essential-real-estate') ?></span>
-                    </h2>
-                </div>
-                <div class="ere-property property-carousel">
+        <?php if ($search_styles === 'style-vertical'): ?>
+            <div class="property-result-wrap">
+                <div class="list-property-result-ajax ">
                     <?php
-                    $owl_responsive_attributes = array();
-                    $owl_responsive_attributes[] = '"0" : {"items" : 1}';
-                    $owl_responsive_attributes[] = '"600" : {"items" : 2}';
-                    $owl_responsive_attributes[] = '"992" : {"items" : 1}';
-                    $owl_responsive_attributes[] = '"1200" : {"items" : 2}';
-                    $owl_attributes = array(
-                        '"items":2',
-                        '"margin":30',
-                        '"nav": true',
-                        '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
+                    $args_prop = $tax_query = array();
+                    $args_prop = array(
+                        'post_type' => 'property',
+                        'posts_per_page' => -1,
+                        'post_status' => 'publish',
                     );
-                    $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_attributes ) . "}'";
+                    if (!empty($initial_city)) {
+                        $args_prop['tax_query'][] = array(
+                            'taxonomy' => 'property-city',
+                            'field' => 'slug',
+                            'terms' => $initial_city
+                        );
+                    }
+                    $data_vertical = new WP_Query($args_prop);
+                    $total_post = $data_vertical->found_posts;
+                    $custom_property_image_size = '370x220';
+                    $property_item_class = array('property-item');
+                    $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+                    wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                     ?>
-                    <div class="owl-carousel" <?php echo implode( ' ', $property_content_attributes ); ?>>
-                        <?php if ($data_vertical->have_posts()) :
-                            $index = 0;
-                            while ($data_vertical->have_posts()): $data_vertical->the_post();?>
-                                <?php ere_get_template('content-property.php', array(
-                                    'custom_property_image_size' => $custom_property_image_size,
-                                    'property_item_class' => $property_item_class,
-                                )); ?>
-                            <?php endwhile;
-                        else: ?>
-                            <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
-                        <?php endif; ?>
+                    <div class="title-result">
+                        <h2 class="uppercase">
+                            <span class="number-result"><?php echo esc_html($total_post) ?></span>
+                            <span class="text-result"><?php esc_html_e(' Results property', 'essential-real-estate') ?></span>
+                            <span class="text-no-result"><?php esc_html_e(' No property found', 'essential-real-estate') ?></span>
+                        </h2>
+                    </div>
+                    <div class="ere-property property-carousel">
+                        <?php
+                        $owl_responsive_attributes = array();
+                        $owl_responsive_attributes[] = '"0" : {"items" : 1}';
+                        $owl_responsive_attributes[] = '"600" : {"items" : 2}';
+                        $owl_responsive_attributes[] = '"992" : {"items" : 1}';
+                        $owl_responsive_attributes[] = '"1200" : {"items" : 2}';
+                        $owl_attributes = array(
+                            '"items":2',
+                            '"margin":30',
+                            '"nav": true',
+                            '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
+                        );
+                        $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_attributes ) . "}'";
+                        ?>
+                        <div class="owl-carousel" <?php echo implode( ' ', $property_content_attributes ); ?>>
+                            <?php if ($data_vertical->have_posts()) :
+                                $index = 0;
+                                while ($data_vertical->have_posts()): $data_vertical->the_post();?>
+                                    <?php ere_get_template('content-property.php', array(
+                                        'custom_property_image_size' => $custom_property_image_size,
+                                        'property_item_class' => $property_item_class,
+                                    )); ?>
+                                <?php endwhile;
+                            else: ?>
+                                <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <?php wp_reset_postdata();?>
-    <?php endif; ?>
-    <?php if($search_styles === 'style-vertical'):?>
-        </div>
-    <?php endif;?>
+            <?php wp_reset_postdata();?>
+        <?php endif; ?>
+        <?php if($search_styles === 'style-vertical'):?>
+    </div>
+<?php endif;?>
 </div>

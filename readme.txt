@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: agent, business, corporate, homes, houses, listing, offices, property, real estate, real estate agency, real estate agent, realtor
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,27 +19,35 @@ FREE plugins but already all PREMIUM FEATURES.
 </p>
 
 = Demo with premium theme =
+
 * Account: username: demo / password: demo
 * http://demo.g5plus.net/beyot/
+
+* Account Backend: username: agency / password: agency
+* http://demo.g5plus.net/beyot/wp-admin
 
 = Documents =
 * http://document.g5plus.net/essential-real-estate/
 
 #### Video how to
 
-1. Essential Real Estate plugin - The best Free WordPress Real Estate platform
-   [youtube https://www.youtube.com/watch?v=-yPzQ2rNbic&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=1]
-2. How User Create a new Property and Manage Properties list via frontend
+1. How User Create a new Property and Manage Properties list via frontend
    [youtube https://www.youtube.com/watch?v=ly5XPMeHNvc&index=6&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+2. How User Create a new Property via backend
+   [youtube https://www.youtube.com/watch?v=ATRF2oUUZac]
 3. User Profile Management
-   [youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=2]
-4. Setup NEAR PLACE in Real Estate Options
-   [youtube https://www.youtube.com/watch?v=x9ftJXllUwI&index=4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+   [youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+4. User Invoice Management
+   [youtube https://www.youtube.com/watch?v=YS-rNak-qI4]
 5. My Saved Search
-   [youtube https://www.youtube.com/watch?v=KTQdQgwFQQw&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=3]
-6. SHARE - COMPARE - FAVORITE PROPERTIES
-   [youtube https://www.youtube.com/watch?v=frEKrwDp8hw&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=5]
-7. More Video (Coming soon)
+   [youtube https://www.youtube.com/watch?v=KTQdQgwFQQw&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+6. Setup NEAR PLACE in Real Estate Options
+   [youtube https://www.youtube.com/watch?v=x9ftJXllUwI&index=4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+7. SHARE - COMPARE - FAVORITE PROPERTIES
+   [youtube https://www.youtube.com/watch?v=frEKrwDp8hw&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+8. How the users perform Payment Methods
+   [youtube https://www.youtube.com/watch?v=z9YXtFNRds0]
+9. More Video (Coming soon)
 = Includes =
 
 * Real Estate Options: all settings need for a Real Estate website.
@@ -146,6 +154,9 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.2 =
+* Optimize performance
+
 = 1.0.1 =
 * Support add shortcode from editor without page builder
 

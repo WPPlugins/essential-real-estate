@@ -49,8 +49,8 @@ abstract class ERE_Widget extends WP_Widget {
 
 	public function enqueue_resources(){
 		// base
-		wp_enqueue_style(ERE_PLUGIN_PREFIX.'widget', ERE_PLUGIN_URL . 'includes/widgets/assets/css/widget.css', array(), false, 'all');
-		wp_enqueue_script(ERE_PLUGIN_PREFIX.'widget',ERE_PLUGIN_URL . 'includes/widgets/assets/js/widget.js',array(),false,true);
+		wp_enqueue_style(ERE_PLUGIN_PREFIX.'widget', ERE_PLUGIN_URL . 'includes/widgets/assets/css/widget.css', array(), ERE_PLUGIN_VER, 'all');
+		wp_enqueue_script(ERE_PLUGIN_PREFIX.'widget',ERE_PLUGIN_URL . 'includes/widgets/assets/js/widget.js',array(),ERE_PLUGIN_VER,true);
 	}
 	/**
 	 * Get cached widget

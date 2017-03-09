@@ -73,7 +73,7 @@ abstract class ERE_Widget_Acf extends WP_Widget {
 
 	public function enqueue_resources(){
 		wp_enqueue_media();
-		wp_enqueue_style(ERE_PLUGIN_PREFIX . 'widget-acf', ERE_PLUGIN_URL . 'includes/widgets/assets/css/widget-acf.css', array(), false, 'all');
-		wp_enqueue_script(ERE_PLUGIN_PREFIX.'widget-acf',ERE_PLUGIN_URL . 'includes/widgets/assets/js/widget-acf.js',array(),false,true);
+		wp_enqueue_style(ERE_PLUGIN_PREFIX . 'widget-acf', ERE_PLUGIN_URL . 'includes/widgets/assets/css/widget-acf.css', array(), ERE_PLUGIN_VER, 'all');
+		wp_enqueue_script(ERE_PLUGIN_PREFIX.'widget-acf',ERE_PLUGIN_URL . 'includes/widgets/assets/js/widget-acf.js',array(),ERE_PLUGIN_VER,true);
 	}
 }

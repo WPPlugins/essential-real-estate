@@ -187,7 +187,6 @@ if (!class_exists('Essential_Real_Estate')) {
                 global $pagenow;
                 $setup_page = new ERE_Setup_Admin();
                 $this->loader->add_action('admin_menu', $setup_page, 'admin_menu', 12);
-                $this->loader->add_action('admin_head', $setup_page, 'admin_head');
                 $this->loader->add_action('admin_init', $setup_page, 'redirect');
 
                 // property custom columns

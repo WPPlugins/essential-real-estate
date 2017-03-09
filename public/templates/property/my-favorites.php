@@ -10,8 +10,8 @@ if (!is_user_logged_in()) {
 ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_favorites'));
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property/assets/css/property' . $min_suffix . '.css', array('dashicons'));
-wp_enqueue_style(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/css/archive-property' . $min_suffix . '.css', array('dashicons'));
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property', array('dashicons'));
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'archive-property');
 
 $wrapper_classes = array(
     'ere-property clearfix',

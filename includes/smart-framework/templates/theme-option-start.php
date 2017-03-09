@@ -11,7 +11,7 @@
 				<button class="button gsf-theme-options-import" type="button"><?php esc_html_e('Import/Export','smart-framework'); ?></button>
 				<button class="button gsf-theme-options-reset-section" type="button"><?php esc_html_e('Reset Section','smart-framework'); ?></button>
 				<button class="button gsf-theme-options-reset-options" type="button"><?php esc_html_e('Reset Options','smart-framework'); ?></button>
-				<button class="button button-primary gsf-theme-options-save-options" type="submit" name="gsf_save_option"><?php esc_html_e('Save Options','smart-framework'); ?></button>
+				<button class="button button-primary gsf-theme-options-save-options hidden" type="submit" name="gsf_save_option"><?php esc_html_e('Save Options','smart-framework'); ?></button>
 			</div>
 		</div>
 		<div class="gsf-meta-box-wrap">

@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.0.2 - March 6, 2017
+
+**Optimize performance**
 
 #### 1.0.1 - March 2, 2017
 

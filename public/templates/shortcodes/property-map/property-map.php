@@ -25,7 +25,8 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'google-map-property');
 
 $google_map_style = ere_get_option('googlemap_style', '');
 $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
-
+wp_enqueue_script('google-map');
+//wp_enqueue_script('infobox');
 /*Set variable javascript property*/
 wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
     array(

@@ -40,3 +40,13 @@
 .help-page-link {
     cursor: help;
 }
+.ere-badge
+{
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: center;
+    height: auto;
+    display: inline-block;
+    width: 130px;
+}

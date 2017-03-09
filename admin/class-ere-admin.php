@@ -17,8 +17,8 @@ if (!class_exists('ERE_Admin')) {
             if ($this->is_ere_admin()) {
                 wp_enqueue_style(ERE_PLUGIN_PREFIX . 'admin-css', ERE_PLUGIN_URL . 'admin/assets/css/admin' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             }
-            if (isset($_GET['page']) && $_GET['page'] == 'ere-setup') {
-                wp_enqueue_style(ERE_PLUGIN_PREFIX . 'setup_css', ERE_PLUGIN_URL . 'admin/assets/css/setup' . $min_suffix . '.css', array('dashicons'));
+            if (isset($_GET['page']) && (($_GET['page'] == 'ere_setup') || ($_GET['page'] == 'ere_welcome'))) {
+                wp_enqueue_style(ERE_PLUGIN_PREFIX . 'setup_css', ERE_PLUGIN_URL . 'admin/assets/css/setup' . $min_suffix . '.css', array('dashicons'), ERE_PLUGIN_VER,'all');
             }
             wp_enqueue_style('select2', ERE_PLUGIN_URL . 'admin/assets/packages/select2/css/select2' . $min_suffix . '.css', array());
             //selectize
@@ -32,8 +32,8 @@ if (!class_exists('ERE_Admin')) {
         public function enqueue_scripts()
         {
             $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-            wp_enqueue_script('jquery-tipTip', ERE_PLUGIN_URL . 'admin/assets/js/jquery-tiptip/jquery.tipTip' . $min_suffix . '.js', array('jquery', 'jquery-ui-sortable'), true, true);
-            wp_enqueue_script('select2', ERE_PLUGIN_URL . 'admin/assets/packages/select2/js/select2' . $min_suffix . '.js', array('jquery'));
+            wp_enqueue_script('jquery-tipTip', ERE_PLUGIN_URL . 'admin/assets/js/jquery-tiptip/jquery.tipTip' . $min_suffix . '.js', array('jquery', 'jquery-ui-sortable'), '1.3', true);
+            wp_enqueue_script('select2', ERE_PLUGIN_URL . 'admin/assets/packages/select2/js/select2' . $min_suffix . '.js', array('jquery'),'4.0.2',true);
             wp_enqueue_script(ERE_PLUGIN_PREFIX . 'admin_js', ERE_PLUGIN_URL . 'admin/assets/js/ere-admin' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
             wp_enqueue_script('selectize',ERE_PLUGIN_URL. 'admin/assets/packages/selectize/js/selectize'. $min_suffix .'.js',array('jquery'),'0.12.3',true);
         }
