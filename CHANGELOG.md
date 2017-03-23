@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.0.3 - March 11, 2017
+
+**Support RTL**
 
 #### 1.0.2 - March 6, 2017
 

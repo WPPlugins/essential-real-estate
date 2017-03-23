@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: agent, business, corporate, homes, houses, listing, offices, property, real estate, real estate agency, real estate agent, realtor
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,35 +19,44 @@ FREE plugins but already all PREMIUM FEATURES.
 </p>
 
 = Demo with premium theme =
-
 * Account: username: demo / password: demo
-* http://demo.g5plus.net/beyot/
-
+* http://demo.g5plus.net/?theme=beyot
 * Account Backend: username: agency / password: agency
 * http://demo.g5plus.net/beyot/wp-admin
+
+> **Sale off $39**
+> You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme) for only 39$.
+
+= Sample Data Demo =
+* http://document.g5plus.net/essential-real-estate/sample-data.xml
+* Download zip file: http://document.g5plus.net/essential-real-estate/sample-data.zip
 
 = Documents =
 * http://document.g5plus.net/essential-real-estate/
 
 #### Video how to
 
-1. How User Create a new Property and Manage Properties list via frontend
-   [youtube https://www.youtube.com/watch?v=ly5XPMeHNvc&index=6&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+1. How User Create a new Property with Paid Sumisstion Types
+[youtube https://www.youtube.com/watch?v=yJl4m9zsLVw&t=46s&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=6]
 2. How User Create a new Property via backend
-   [youtube https://www.youtube.com/watch?v=ATRF2oUUZac]
+[youtube https://www.youtube.com/watch?v=ATRF2oUUZac&index=12&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
 3. User Profile Management
-   [youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+[youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ&index=4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
 4. User Invoice Management
-   [youtube https://www.youtube.com/watch?v=YS-rNak-qI4]
-5. My Saved Search
-   [youtube https://www.youtube.com/watch?v=KTQdQgwFQQw&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
-6. Setup NEAR PLACE in Real Estate Options
-   [youtube https://www.youtube.com/watch?v=x9ftJXllUwI&index=4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
-7. SHARE - COMPARE - FAVORITE PROPERTIES
-   [youtube https://www.youtube.com/watch?v=frEKrwDp8hw&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
-8. How the users perform Payment Methods
-   [youtube https://www.youtube.com/watch?v=z9YXtFNRds0]
-9. More Video (Coming soon)
+[youtube https://www.youtube.com/watch?v=YS-rNak-qI4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=8]
+5. Admin Invoice Management
+[youtube https://www.youtube.com/watch?v=2F29T9zEKdE&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=15]
+6. Packages Management via backend
+[youtube https://www.youtube.com/watch?v=e3A2PnNRLbE&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=14]
+7. How the users perform Payment Methods
+[youtube https://www.youtube.com/watch?v=z9YXtFNRds0&index=7&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+8. My Saved Search
+[youtube https://www.youtube.com/watch?v=KTQdQgwFQQw&index=9&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+9. Setup NEAR PLACE in Real Estate Options
+[youtube https://www.youtube.com/watch?v=x9ftJXllUwI&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=16]
+10. SHARE - COMPARE - FAVORITE PROPERTIES
+[youtube https://www.youtube.com/watch?v=frEKrwDp8hw&index=10&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+11. More Video https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H
 = Includes =
 
 * Real Estate Options: all settings need for a Real Estate website.
@@ -154,6 +163,9 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.3 =
+* Support RTL
+
 = 1.0.2 =
 * Optimize performance
 

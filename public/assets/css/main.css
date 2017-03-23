@@ -768,43 +768,21 @@
 
 @media (max-width: 1380px) {
     .owl-carousel:hover .owl-nav .owl-prev {
-        left: -50px;
-    }
-
-    .owl-carousel:hover .owl-nav .owl-next {
-        right: -50px;
-    }
-}
-
-@media (max-width: 1269px) {
-    .owl-carousel:hover .owl-nav .owl-prev {
-        left: -20px;
-    }
-
-    .owl-carousel:hover .owl-nav .owl-next {
-        right: -20px;
-    }
-}
-
-@media (max-width: 1000px) {
-    .owl-carousel:hover .owl-nav .owl-prev {
-        left: -10px;
-    }
-
-    .owl-carousel:hover .owl-nav .owl-next {
-        right: -10px;
-    }
-}
-
-@media (max-width: 800px) {
-    .owl-carousel:hover .owl-nav .owl-prev {
         left: 0;
     }
 
     .owl-carousel:hover .owl-nav .owl-next {
         right: 0;
     }
+    .owl-nav .owl-prev {
+        left: 0;
+    }
+    .owl-nav .owl-next {
+        right: 0;
+    }
+}
 
+@media (max-width: 1200px) {
     .owl-nav .owl-prev,
     .owl-nav .owl-next {
         width: 40px;
@@ -818,16 +796,8 @@
         line-height: 50px;
     }
 
-    .owl-nav .owl-prev {
-        left: -80px;
-    }
-
     .owl-nav .owl-prev:after {
         border-top: solid 50px #f6f6f6;
-    }
-
-    .owl-nav .owl-next {
-        right: -80px;
     }
 
     .owl-nav .owl-next:after {

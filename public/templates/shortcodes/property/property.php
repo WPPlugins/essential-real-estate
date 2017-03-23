@@ -407,11 +407,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						</div>
 						<div class="property-item-content <?php echo join( ' ', $property_item_content_class ); ?>">
 							<div class="property-heading">
-								<?php if(!empty( get_the_title() )): ?>
-									<h4 class="property-title fs-18"><a href="<?php echo esc_url( $property_link ); ?>"
-									                                    title="<?php the_title(); ?>"><?php the_title() ?></a>
-									</h4>
-								<?php endif; ?>
+								<h4 class="property-title fs-18"><a href="<?php echo esc_url( $property_link ); ?>"
+																	title="<?php the_title(); ?>"><?php the_title() ?></a>
+								</h4>
 								<?php if ( ! empty( $price ) ): ?>
 									<div class="property-price">
 										<span><?php echo ere_get_format_money( $price ) ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-12 accent-color">/'.$price_postfix.'</span>';} ?></span>

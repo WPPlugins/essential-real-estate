@@ -1089,6 +1089,18 @@ if (!class_exists('ERE_Admin')) {
                         'icon' => 'dashicons-admin-multisite',
                         'fields' => array(
                             array(
+                                'id'       => 'enable_rtl_mode',
+                                'type'     => 'button_set',
+                                'title'    => esc_html__('Enable RTL mode', 'essential-real-estate'),
+                                'subtitle' => esc_html__('Enable/Disable RTL mode', 'essential-real-estate'),
+                                'desc'     => '',
+                                'options' => array(
+                                    '1' => esc_html__('On', 'essential-real-estate'),
+                                    '0' => esc_html__('Off', 'essential-real-estate'),
+                                ),
+                                'default'  => 0
+                            ),
+                            array(
                                 'id' => 'default_country',
                                 'type' => 'select',
                                 'title' => esc_html__('Country', 'essential-real-estate'),

@@ -153,7 +153,7 @@ if (!class_exists('GSF_SmartFramework')) {
 		{
 			add_action( 'plugins_loaded', array($this, 'plugins_loaded') );
 			add_action('init', array($this, 'theme_init'));
-			add_action('wp_head', array($this, 'load_google_fonts'));
+			add_action('wp_head', array($this, 'load_google_fonts'),1);
 			// Edit plugin metalinks
 			add_filter( 'plugin_row_meta', array( $this, 'plugin_metalinks' ), null, 2 );
 		}

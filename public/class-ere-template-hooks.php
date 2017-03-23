@@ -67,7 +67,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 <h2><?php esc_html_e('Search Property','essential-real-estate') ?></h2>
             </div>
             <?php
-            echo do_shortcode('[ere_property_search color_styles="light-color" title_enable="yes" cities_enable="yes" types_enable="yes" status_enable="yes" number_bedrooms_enable="yes" number_bathrooms_enable="yes" price_enable="yes" area_enable="yes" map_search_enable="" advanced_search_enable="yes" country_enable="yes" states_enable="yes" year_built_enable="yes" labels_enable="yes" number_garage_enable="yes" garage_area_enable="yes" land_area_enable="yes" other_features_enable="yes" is_page_search="1"]');
+            echo do_shortcode('[ere_property_search color_styles="light-color" title_enable="true" cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" other_features_enable="true" is_page_search="1"]');
         }
 
         /**

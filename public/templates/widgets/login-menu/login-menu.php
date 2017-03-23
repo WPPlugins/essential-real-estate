@@ -6,7 +6,7 @@
  * Time: 10:59 SA
  */
 if(!is_user_logged_in()):?>
-    <a class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user accent-color"></i><?php esc_html_e('Login or Register','essential-real-estate') ?></a>
+    <a class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user accent-color"></i><span class="hidden-xs"><?php esc_html_e('Login or Register','essential-real-estate') ?></span></a>
 <?php else:
     global $current_user;
     wp_get_current_user();
@@ -16,7 +16,7 @@ if(!is_user_logged_in()):?>
     $cur_menu='';
     ?>
     <div class="user-dropdown">
-        <span class="user-display-name"><i class="fa fa-user accent-color"></i><?php echo $user_login; ?></span>
+        <span class="user-display-name"><i class="fa fa-user accent-color"></i><span class="hidden-xs"><?php echo $user_login; ?></span></span>
         <ul class="user-dropdown-menu">
             <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
                 <li<?php if ($cur_menu == 'my_profile') echo ' class="active"' ?>>

@@ -240,6 +240,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $plugin_public = new ERE_Public();
 
             $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
+            $this->loader->add_action('wp_footer', $plugin_public, 'enqueue_styles_rtl');
             $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
             $this->loader->add_filter('template_include', $plugin_public, 'template_loader');
             $this->loader->add_action('pre_get_posts', $plugin_public, 'set_posts_per_page');

@@ -28,7 +28,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'payment');
 set_time_limit(700);
 $paid_submission_type = ere_get_option('paid_submission_type','no');
 ?>
-<div class="payment-wrap row">
+<div class="payment-wrap">
     <?php
     do_action('ere_payment_before');
     if ($paid_submission_type == 'per_package') {

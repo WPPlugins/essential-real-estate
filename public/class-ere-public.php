@@ -33,9 +33,6 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_style('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/assets/owl.carousel.min.css', array(), '2.1.0', 'all');
             wp_enqueue_style(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/css/main' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             wp_enqueue_style('ere-font-awesome', ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css', array(), '4.7.0', 'all');
-            if (is_rtl()){
-                wp_enqueue_style(ERE_PLUGIN_PREFIX . 'rtl', ERE_PLUGIN_URL . 'public/assets/css/rtl' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
-            }
 
             // shortcode
             wp_register_style( ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/css/agency' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
@@ -62,7 +59,19 @@ if (!class_exists('ERE_Public')) {
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-agent', ERE_PLUGIN_URL . 'public/assets/css/single-agent' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-invoice', ERE_PLUGIN_URL . 'public/assets/css/single-invoice' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'public/assets/css/single-property' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
-            
+
+        }
+
+        /**
+         * enqueue RTL css
+         */
+        public function enqueue_styles_rtl()
+        {
+            $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+            $enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
+            if (is_rtl() || ($enable_rtl_mode==1) || isset($_GET['RTL'])) {
+                wp_enqueue_style(ERE_PLUGIN_PREFIX . 'rtl', ERE_PLUGIN_URL . 'public/assets/css/rtl' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+            }
         }
 
         /**
@@ -80,7 +89,7 @@ if (!class_exists('ERE_Public')) {
             $googlemap_ssl = ere_get_option('googlemap_ssl',0);
             $googlemap_api_key = ere_get_option('googlemap_api_key','AIzaSyAwey_47Cen4qJOjwHQ_sK1igwKPd74J18');
             $googlemap_pin_cluster = ere_get_option('googlemap_pin_cluster',1);
-            if (esc_html($googlemap_ssl) == 1) {
+            if( esc_html( $googlemap_ssl ) == 1 || is_ssl() ) {
                 wp_register_script('google-map', 'https://maps-api-ssl.google.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'));
             } else {
                 wp_register_script('google-map', 'http://maps.googleapis.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'));
@@ -98,7 +107,6 @@ if (!class_exists('ERE_Public')) {
                 'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
                 'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
             ));
-            
             //Login
             wp_register_script(ERE_PLUGIN_PREFIX . 'login', ERE_PLUGIN_URL . 'public/assets/js/account/ere-login' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
             wp_localize_script(ERE_PLUGIN_PREFIX . 'login', 'ere_login_vars',

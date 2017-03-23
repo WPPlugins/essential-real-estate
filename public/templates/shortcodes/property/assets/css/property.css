@@ -311,6 +311,7 @@
 	border-radius: 17px;
 	background-clip: padding-box;
 	margin-top: 20px;
+	white-space: nowrap;
 }
 .ere-property .social-share-hover .social-share-list a {
 	color: #fb6a19;

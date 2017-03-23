@@ -486,15 +486,15 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-property');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-archive-property' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
-    <?php echo do_shortcode('[ere_property_search cities_enable="yes" types_enable="yes" status_enable="yes" number_bedrooms_enable="yes" number_bathrooms_enable="yes" price_enable="yes" area_enable="yes" map_search_enable="" advanced_search_enable="yes" country_enable="yes" states_enable="yes" year_built_enable="yes" labels_enable="yes" number_garage_enable="yes" garage_area_enable="yes" land_area_enable="yes" other_features_enable="yes" is_page_search="1"]');
+    <?php echo do_shortcode('[ere_property_search cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" other_features_enable="true" is_page_search="1"]');
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
     if($enable_saved_search==1): ?>
-    <div class="text-center">
-        <button type="button" class="btn btn-primary btn-xs btn-save-search" data-toggle="modal" data-target="#ere_save_search_modal">
-            <?php esc_html_e( 'Save Search', 'essential-real-estate' ) ?>
-        </button>
-    </div>
-    <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters));
+        <div class="text-center">
+            <button type="button" class="btn btn-primary btn-xs btn-save-search" data-toggle="modal" data-target="#ere_save_search_modal">
+                <?php esc_html_e( 'Save Search', 'essential-real-estate' ) ?>
+            </button>
+        </div>
+        <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters));
     endif; ?>
     <div class="archive-property mg-top-60">
         <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">

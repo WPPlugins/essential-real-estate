@@ -61,6 +61,11 @@ if (!class_exists('ERE_Setup_Admin')) {
                    class="button button-primary"><?php _e( 'Setup page', 'essential-real-estate' ) ?></a>
                 <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_options' ) ) ?>"
                    class="button button-secondary"><?php _e( 'Settings', 'essential-real-estate' ) ?></a>
+                <div style="margin-top: 50px;">
+                    <iframe width="420" height="315"
+                            src="https://www.youtube.com/embed/73Cahw3I7JM">
+                    </iframe>
+                </div>
             </div>
             <?php
         }

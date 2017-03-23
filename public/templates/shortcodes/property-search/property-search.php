@@ -16,8 +16,8 @@ $land_area_enable = $other_features_enable = $color_styles = $el_class = $is_pag
 extract(shortcode_atts(array(
     'search_styles' => 'style-default',
     'search_title' => '',
-    'title_enable' => 'yes',
-    'location_enable' => 'yes',
+    'title_enable' => 'true',
+    'location_enable' => 'true',
     'cities_enable' => '',
     'types_enable' => '',
     'status_enable' => '',
@@ -25,7 +25,7 @@ extract(shortcode_atts(array(
     'number_bathrooms_enable' => '',
     'price_enable' => '',
     'area_enable' => '',
-    'map_search_enable' => 'yes',
+    'map_search_enable' => 'true',
     'advanced_search_enable' => '',
     'country_enable' => '',
     'states_enable' => '',
@@ -90,7 +90,7 @@ $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 if ($enable_auto_complete != 0) {
     wp_enqueue_script('jquery-ui-autocomplete');
 }
-if ($map_search_enable == 'yes'){
+if ($map_search_enable == 'true'){
     $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
     $pin_cluster_enable = ere_get_option('googlemap_pin_cluster', '1');
     $google_map_style = ere_get_option('googlemap_style', '');
@@ -98,7 +98,7 @@ if ($map_search_enable == 'yes'){
     //wp_enqueue_script('infobox');
     //wp_enqueue_script('moment');
     wp_enqueue_script('markerclusterer');
-    $google_map_needed = 'yes';
+    $google_map_needed = 'true';
     wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js_map', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property_search_map' . $min_suffix_js . '.js', array(), ERE_PLUGIN_VER, true);
     wp_localize_script(ERE_PLUGIN_PREFIX . 'search_js_map', 'ere_search_vars',
         array(
@@ -274,7 +274,7 @@ if ($search_styles === 'style-vertical') {
 $map_ID = 'ere_result_map-'.rand();
 ?>
 <div class="<?php echo join(' ', $wrapper_classes) ?>">
-    <?php if ($map_search_enable === 'yes'): ?>
+    <?php if ($map_search_enable === 'true'): ?>
         <div class="ere-map-search clearfix <?php if (!empty($class_col_half_map)) echo esc_attr($class_col_half_map); ?>">
             <div class="search-map-inner clearfix">
                 <div id="<?php echo esc_attr($map_ID)?>" class="ere-map-result">
@@ -310,7 +310,7 @@ $map_ID = 'ere_result_map-'.rand();
                     <?php $advanced_search = ere_get_permalink('advanced_search'); ?>
                     <div data-href="<?php echo esc_url($advanced_search) ?>" class="search-properties-form">
                         <div class="row">
-                            <?php if ($title_enable == 'yes'): ?>
+                            <?php if ($title_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group no-margin">
                                         <input type="text" class="ere-title form-control search-field" data-default-value=""
@@ -322,7 +322,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($location_enable == 'yes'): ?>
+                            <?php if ($location_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group no-margin">
                                         <input type="text" class="ere-location form-control search-field" data-default-value=""
@@ -333,7 +333,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($cities_enable == 'yes'): ?>
+                            <?php if ($cities_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group">
                                         <select name="cities" title="<?php esc_html_e('Property Cities', 'essential-real-estate'); ?>"
@@ -354,7 +354,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($types_enable == 'yes'): ?>
+                            <?php if ($types_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group">
                                         <select name="types" title="<?php esc_html_e('Property Types', 'essential-real-estate') ?>"
@@ -369,7 +369,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($status_enable == 'yes'): ?>
+                            <?php if ($status_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group">
                                         <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"
@@ -384,7 +384,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($number_bedrooms_enable == 'yes'): ?>
+                            <?php if ($number_bedrooms_enable == 'true'): ?>
                                 <?php if ($search_styles == 'style-mini-line') {
                                     $class_col_input_mini = 'col-md-2';
                                 } ?>
@@ -417,7 +417,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($number_bathrooms_enable == 'yes'): ?>
+                            <?php if ($number_bathrooms_enable == 'true'): ?>
                                 <div class="<?php if ($search_styles != 'style-mini-line') {
                                     echo esc_attr($class_col_input);
                                 } else {
@@ -446,7 +446,7 @@ $map_ID = 'ere_result_map-'.rand();
                                     </div>
                                 </div>
                             <?php endif; ?>
-                            <?php if ($price_enable == 'yes'): ?>
+                            <?php if ($price_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_filter) ?>">
                                     <?php if (!empty($request_min_price) && !empty($request_max_price)) {
                                         $min_price_change = $request_min_price;
@@ -475,7 +475,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($area_enable == 'yes'): ?>
+                            <?php if ($area_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_filter) ?>">
                                     <?php if (!empty($request_min_area) && !empty($request_max_area)) {
                                         $min_area_change = $request_min_area;
@@ -513,7 +513,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             </div>
 
-                            <?php if ($advanced_search_enable == 'yes'): ?>
+                            <?php if ($advanced_search_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_button); ?> pull-right">
                                     <div class="form-group">
                                         <button type="button" class="advanced-search-button btn-outline">
@@ -538,7 +538,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 <div class="search-advanced-info <?php if (!empty($class_show)) {
                                     echo esc_attr($class_show);
                                 }; ?>">
-                                    <?php if ($country_enable == 'yes'): ?>
+                                    <?php if ($country_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_input); ?>">
                                             <div class="form-group">
                                                 <select name="country" title="<?php esc_html_e('Country', 'essential-real-estate'); ?>"
@@ -553,7 +553,7 @@ $map_ID = 'ere_result_map-'.rand();
                                             </div>
                                         </div>
                                     <?php endif; ?>
-                                    <?php if ($states_enable == 'yes'): ?>
+                                    <?php if ($states_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_input); ?>">
                                             <select name="states" title="<?php esc_html_e('Property States', 'essential-real-estate'); ?>"
                                                     class="search-field" data-default-value="">
@@ -565,7 +565,7 @@ $map_ID = 'ere_result_map-'.rand();
                                         </div>
                                     <?php endif; ?>
 
-                                    <?php if ($year_built_enable == 'yes'): ?>
+                                    <?php if ($year_built_enable == 'true'): ?>
                                         <?php if (!empty($request_min_year) && !empty($request_max_year)) {
                                             $min_year_change = $request_min_year;
                                             $max_year_change = $request_max_year;
@@ -595,7 +595,7 @@ $map_ID = 'ere_result_map-'.rand();
                                         </div>
                                     <?php endif; ?>
 
-                                    <?php if ($labels_enable == 'yes'): ?>
+                                    <?php if ($labels_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_input); ?>">
                                             <div class="form-group">
                                                 <select name="labels" id="labels" title="<?php esc_html_e('Property Labels', 'essential-real-estate') ?>"
@@ -610,7 +610,7 @@ $map_ID = 'ere_result_map-'.rand();
                                     <?php endif; ?>
 
 
-                                    <?php if ($number_garage_enable == 'yes'): ?>
+                                    <?php if ($number_garage_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_input); ?>">
                                             <div class="form-group">
                                                 <select name="garage" id="garage" title="<?php esc_html_e('Property Garages', 'essential-real-estate') ?>"
@@ -636,7 +636,7 @@ $map_ID = 'ere_result_map-'.rand();
                                         </div>
                                     <?php endif; ?>
 
-                                    <?php if ($garage_area_enable == 'yes'): ?>
+                                    <?php if ($garage_area_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_filter); ?>">
                                             <?php if (!empty($request_min_garage_area) && !empty($request_max_garage_area)) {
                                                 $min_garage_area_change = $request_min_garage_area;
@@ -667,7 +667,7 @@ $map_ID = 'ere_result_map-'.rand();
                                         </div>
                                     <?php endif; ?>
 
-                                    <?php if ($land_area_enable == 'yes'): ?>
+                                    <?php if ($land_area_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_filter); ?>">
                                             <?php if (!empty($request_min_land_area) && !empty($request_max_land_area)) {
                                                 $min_land_area_change = $request_min_land_area;
@@ -699,7 +699,7 @@ $map_ID = 'ere_result_map-'.rand();
                                         </div>
                                     <?php endif; ?>
 
-                                    <?php if ($other_features_enable == 'yes'): ?>
+                                    <?php if ($other_features_enable == 'true'): ?>
                                         <div class="other-featured clearfix">
                                             <div class="<?php echo esc_attr($class_col_button); ?> enable-featured">
                                                 <?php if (!empty($request_featured_search) && $request_featured_search == '1') {

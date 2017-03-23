@@ -329,13 +329,11 @@ jQuery(document).ready(function ($) {
             marker_cluster = null,
             ajaxurl = ere_search_vars.ajax_url,
             googlemap_default_zoom = ere_search_vars.googlemap_default_zoom,
-            google_map_needed = ere_search_vars.google_map_needed,
             not_found = ere_search_vars.not_found,
             clusterIcon = ere_search_vars.clusterIcon,
             initial_city = ere_search_vars.initial_city,
             google_map_style = ere_search_vars.google_map_style,
             pin_cluster_enable = ere_search_vars.pin_cluster_enable;
-        if (google_map_needed == 'yes') {
             var drgflag = true;
             if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
                 drgflag = false;
@@ -368,7 +366,6 @@ jQuery(document).ready(function ($) {
                 pane: "floatPane",
                 enableEventPropagation: false
             });
-        }
 
         var ere_add_markers = function (props, map) {
             $.each(props, function (i, prop) {
@@ -558,6 +555,7 @@ jQuery(document).ready(function ($) {
                         ERE_Compare.register_event_compare();
                     }
                     ere_map = new google.maps.Map(document.getElementById(map_result), ere_search_map_option);
+                    ere_map.set('scrollwheel', false);
                     google.maps.event.trigger(ere_map, 'resize');
                     if (data.success === true) {
                         if (data.properties) {

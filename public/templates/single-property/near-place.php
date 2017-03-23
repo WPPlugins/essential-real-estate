@@ -70,7 +70,7 @@ wp_enqueue_script('google-map');
                         center: pyrmont,
                         icon: map_icons_path_marker,
                         scrollwheel: false,
-                        fullscreenControl: true,
+                        fullscreenControl: true
 
                     });
                     var marker = new google.maps.Marker({
@@ -83,13 +83,13 @@ wp_enqueue_script('google-map');
                         request = {
                             location: pyrmont,
                             types: PlaceArray,
-                            rankBy: google.maps.places.RankBy.DISTANCE,
+                            rankBy: google.maps.places.RankBy.DISTANCE
                         };
                     } else {
                         request = {
                             location: pyrmont,
                             radius: '<?php echo $near_place_radius ?>',
-                            types: PlaceArray,
+                            types: PlaceArray
                         };
                     }
 
@@ -133,7 +133,7 @@ wp_enqueue_script('google-map');
                     var marker = new google.maps.Marker({
                         map: map,
                         position: place.geometry.location,
-                        icon: place_icon,
+                        icon: place_icon
                     });
                     google.maps.event.addListener(marker, 'click', function () {
                         infowindow.setContent('<strong>'+place_label+'</strong>' +'</br>'+place.name);
@@ -179,7 +179,7 @@ wp_enqueue_script('google-map');
                         });
                     }
                 }
-            },
+            }
         };
         $(document).ready(G5PlusGoogleMap.init);
     })

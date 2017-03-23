@@ -43,7 +43,7 @@ $current_user_meta = get_user_meta($user_id);
 $user_data = get_userdata($user_id);
 $role = $user_data->roles[0];
 $user_as_agent = ere_get_option('user_as_agent', 1);
-$user_as_seller = ere_get_option('user_as_seller', 1);
+$user_can_submit = ere_get_option('user_can_submit', 1);
 $paid_submission_type = ere_get_option('paid_submission_type', 'no');
 wp_enqueue_script('plupload');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
@@ -251,29 +251,31 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
         </div>
     </div>
     <?php
-    $is_agent = ere_is_agent();
-    $heading = $message = '';
-    if (!$is_agent) {
-        $heading = esc_html__('Become Agent Account', 'essential-real-estate');
-        $become_agent_terms_condition=ere_get_option('become_agent_terms_condition');
-        $message= sprintf(wp_kses(__('If you want to become an agent, please read <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), array(
-            'a' => array(
-                'target'=> array(),
-                'class'=> array(),
-                'href' => array()
-            )
-        )), get_permalink($become_agent_terms_condition));
-    } else {
-        $heading = esc_html__('Leave Agent Account', 'essential-real-estate');
-        $message = esc_html__('Your current account is an agent, if you want to leave agent account, to comeback normal account, you must click button below', 'essential-real-estate');
-    }
-    ?>
-    <div class="col-md-3 col-sm-6">
+    if($user_as_agent==1  && $user_can_submit==1) {
+        $is_agent = ere_is_agent();
+        $heading = $message = '';
+        if (!$is_agent) {
+            $heading = esc_html__('Become Agent Account', 'essential-real-estate');
+            $become_agent_terms_condition = ere_get_option('become_agent_terms_condition');
+            $message = sprintf(wp_kses(__('If you want to become an agent, please read <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), array(
+                'a' => array(
+                    'target' => array(),
+                    'class' => array(),
+                    'href' => array()
+                )
+            )), get_permalink($become_agent_terms_condition));
+        } else {
+            $heading = esc_html__('Leave Agent Account', 'essential-real-estate');
+            $message = esc_html__('Your current account is an agent, if you want to leave agent account, to comeback normal account, you must click button below', 'essential-real-estate');
+        }
+        ?>
+        <div class="col-md-3 col-sm-6">
             <div class="panel panel-default">
                 <div class="panel-heading"><?php echo($heading); ?> </div>
                 <div class="panel-body">
                     <div class="form-group">
                         <p class="ere-message alert alert-success"><?php echo($message); ?></p>
+
                         <div class="form-group">
                             <?php if (!$is_agent): ?>
                                 <?php wp_nonce_field('ere_become_agent_ajax_nonce', 'ere_security_become_agent'); ?>
@@ -290,8 +292,8 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                 </div>
             </div>
         </div>
-    <?php
-    $user_can_submit = ere_get_option('user_can_submit', 1);
+        <?php
+    }
     if ($paid_submission_type == 'per_package' && $user_can_submit==1): ?>
         <div class="col-md-3 col-sm-6">
             <div class="panel panel-default">
@@ -326,4 +328,3 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
         </div>
     </div>
 </div>
-

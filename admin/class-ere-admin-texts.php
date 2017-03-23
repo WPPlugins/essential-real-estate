@@ -19,28 +19,11 @@ if (!class_exists('ERE_Admin_Texts')) {
 		public function add_hooks()
 		{
 			global $pagenow;
-
-			add_filter('admin_footer_text', array($this, 'footer_text'));
 			// Hooks for Plugins overview page
 			if ($pagenow === 'plugins.php') {
 				add_filter('plugin_action_links_' . $this->plugin_file, array($this, 'add_plugin_settings_link'), 10, 2);
 				add_filter('plugin_row_meta', array($this, 'add_plugin_meta_links'), 10, 2);
 			}
-		}
-
-		/**
-		 * Ask for a plugin review in the WP Admin footer, if this is one of the plugin pages.
-		 *
-		 * @param $text
-		 *
-		 * @return string
-		 */
-		public function footer_text($text)
-		{
-			if (!empty($_GET['page']) && strpos($_GET['page'], 'essential-real-estate') === 0) {
-				$text = sprintf('If you enjoy using <strong>Essential Real Estate</strong>, please <a href="%s" target="_blank">leave us a ★★★★★ rating</a>. A <strong style="text-decoration: underline;">huge</strong> thank you in advance!', 'https://wordpress.org/plugins/essential-real-estate/');
-			}
-			return $text;
 		}
 		/**
 		 * Add the settings link to the Plugins overview
@@ -74,6 +57,7 @@ if (!class_exists('ERE_Admin_Texts')) {
 				return $links;
 			}
 			$links[] = '<a href="http://document.g5plus.net/essential-real-estate">' . __('Documentation', 'essential-real-estate') . '</a>';
+			$links[] = '<a href="https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme">' . __('Premium Theme', 'essential-real-estate') . '</a>';
 			$links = (array)apply_filters('ere_admin_plugin_meta_links', $links);
 			return $links;
 		}
