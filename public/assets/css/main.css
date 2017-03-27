@@ -1502,43 +1502,6 @@
     overflow: hidden;
 }
 
-/* near by place*/
-
-.near-location-info ul {
-    padding: 0;
-    margin-bottom: 5px;
-    position: relative;
-}
-
-.near-location-info li {
-    font-size: 18px;
-    font-weight: 600;
-    display: inline-block;
-    color: #222;
-    background: #fff;
-}
-.near-location-info li span {
-    position: relative;
-    z-index: 2;
-    background: #fff;
-    padding-left: 10px;
-}
-
-.near-location-info > span {
-    font-size: 14px;
-    color: #8f8f8f;
-}
-
-.near-location-info + .near-location-info {
-    margin-top: 25px;
-}
-
-@media (max-width: 991px) {
-    .near-by-place-detail {
-        margin-top: 20px;
-    }
-}
-
 li.left {
     float: right;
 }

@@ -725,11 +725,6 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 				'type' => 'custom',
 				'title' => __('Property Search', 'essential-real-estate'),
 				'attr' => array(
-					'search_title' => array(
-						'type' => 'text',
-						'title' => __('Search Form Title', 'essential-real-estate'),
-						'des' => __('Enter search title display top search form', 'essential-real-estate'),
-					),
 					'search_styles' => array(
 						'type' => 'select',
 						'title' => esc_html__('Search Form Style','essential-real-estate'),
@@ -796,6 +791,13 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'default' => 'true',
 						'required' => array( 'element' => 'search_styles', 'value' => array('style-mini-line', 'style-default','style-default-small'))
 					),
+					'show_status_tab' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Show status tab', 'essential-real-estate'),
+						'des' => __('Select property status field like tab', 'essential-real-estate'),
+						'default' => 'true',
+						'required' => array( 'element' => 'search_styles', 'value' => array('style-default', 'style-default-small','style-absolute','style-vertical'))
+					),
 					'advanced_search_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Advanced Option Enable', 'essential-real-estate'),
@@ -842,13 +844,13 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'title' => esc_html__('Other Features', 'essential-real-estate'),
 						'required' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
 					),
-					'color_styles' => array(
+					'color_scheme' => array(
 						'type' => 'select',
-						'title' => esc_html__('Color Styles','essential-real-estate'),
-						'des' => __('Select color style for form search', 'essential-real-estate'),
+						'title' => esc_html__('Color Scheme','essential-real-estate'),
+						'des' => __('Select color scheme for form search', 'essential-real-estate'),
 						'values' => array(
-							'dark-color' => esc_html__('Dark','essential-real-estate'),
-							'light-color' => esc_html__('Light','essential-real-estate')
+							'color-dark' => esc_html__('Dark','essential-real-estate'),
+							'color-light' => esc_html__('Light','essential-real-estate')
 						),
 					),
 					'el_class' => array(

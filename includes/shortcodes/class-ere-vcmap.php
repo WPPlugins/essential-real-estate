@@ -841,12 +841,6 @@ if (!class_exists('ERE_Vc_map')) {
 				'description' => __('You only should one form per page to it working best.', 'essential-real-estate'),
 				'params' => array(
 					array(
-						'type' => 'textfield',
-						'heading' => __('Search Form Title', 'essential-real-estate'),
-						'param_name' => 'search_title',
-						'description' => __('Enter search title display top search form', 'essential-real-estate'),
-					),
-					array(
 					    'type' => 'dropdown',
 					    'heading' => esc_html__('Search Form Style','essential-real-estate'),
 						'description' => __('Select one in styles below for search form. Almost, you should use layout full-width for search form to can display it best', 'essential-real-estate'),
@@ -936,6 +930,15 @@ if (!class_exists('ERE_Vc_map')) {
 					),
 					array(
 						'type' => 'checkbox',
+						'heading' => esc_html__('Show status tab', 'essential-real-estate'),
+						'description' => __('Select property status field like tab.', 'essential-real-estate'),
+						'param_name' => 'show_status_tab',
+						'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
+						'std' => 'true',
+						'dependency' => array( 'element' => 'search_styles', 'value' => array('style-default', 'style-default-small','style-absolute','style-vertical'))
+					),
+					array(
+						'type' => 'checkbox',
 						'heading' => esc_html__('Advanced Option Enable', 'essential-real-estate'),
 						'description' => __('Select to show advanced search and other fields.', 'essential-real-estate'),
 						'param_name' => 'advanced_search_enable',
@@ -1007,20 +1010,21 @@ if (!class_exists('ERE_Vc_map')) {
 						'dependency' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
 					),
 					array(
-					    'type' => 'dropdown',
-					    'heading' => esc_html__('Color Styles','essential-real-estate'),
-						'description' => __('Select color style for form search', 'essential-real-estate'),
-					    'param_name' => 'color_styles',
-					    'value' => array(
-					        esc_html__('Dark','essential-real-estate') => 'dark-color',
-					        esc_html__('Light','essential-real-estate') => 'light-color',
-					    ),
+						'type' => 'dropdown',
+						'heading' => esc_html__('Color Scheme', 'essential-real-estate'),
+						'param_name' => 'color_scheme',
+						'value' => array(
+							esc_html__('Dark', 'essential-real-estate') => 'color-dark',
+							esc_html__('Light', 'essential-real-estate') => 'color-light'
+						),
+						'std' => 'color-light',
+						'edit_field_class' => 'vc_col-sm-6 vc_column'
 					),
 					array(
 						'type' => 'textfield',
 						'heading' => __('Extra class name', 'essential-real-estate'),
 						'param_name' => 'el_class',
-						'description' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					),
 					array(
 						'type' => 'hidden',

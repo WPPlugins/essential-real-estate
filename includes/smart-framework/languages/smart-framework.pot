@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: smart-framework\n"
-"POT-Creation-Date: 2017-02-23 08:59+0700\n"
+"POT-Creation-Date: 2017-03-27 11:29+0700\n"
 "PO-Revision-Date: 2016-11-16 11:44+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Plus\n"
@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.9\n"
+"X-Generator: Poedit 1.8.12\n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -154,11 +154,11 @@ msgstr ""
 msgid "Google Webfonts"
 msgstr ""
 
-#: inc/functions.php:582
+#: inc/functions.php:588
 msgid "Dashicons"
 msgstr ""
 
-#: inc/functions.php:611
+#: inc/functions.php:617
 msgid "Select Images"
 msgstr ""
 

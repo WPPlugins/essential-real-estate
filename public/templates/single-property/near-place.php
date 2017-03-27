@@ -1,6 +1,8 @@
 
 <?php
-
+/**
+ * @var $property_id
+ */
 $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = $near_place_field = $PlaceArray = $near_place_field_type = $near_place_field_label = $near_place_field_icon = '';
@@ -30,7 +32,6 @@ if (empty($set_map_height)) {
 }
 wp_enqueue_script('google-map');
 ?>
-
 <div class="row">
     <div class="col-md-5 col-sm-12 col-xs-12 near-location-map" style="height:<?php echo $set_map_height?>px;">
         <div class="near-location-map" style="width:100%;height:100%;">

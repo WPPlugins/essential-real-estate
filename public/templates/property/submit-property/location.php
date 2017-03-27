@@ -20,7 +20,7 @@ $default_country = ere_get_option('default_country', 'US');
                     <label
                         for="geocomplete"><?php echo esc_html__('Address', 'essential-real-estate') . ere_required_field('property_map_address'); ?></label>
                     <input type="text" class="form-control" name="property_map_address" id="geocomplete"
-                           value="New York, NY, United States"
+                           value=""
                            placeholder="<?php esc_html_e('Property address', 'essential-real-estate'); ?>">
                 </div>
             </div>

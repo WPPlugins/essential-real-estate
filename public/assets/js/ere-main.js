@@ -411,9 +411,12 @@ var ERE = ERE || {};
             $('.ere-property-slider.navigation-middle').each(function () {
                 ERE.ere_calc_nav_top($('.owl-carousel', $(this)));
                 $('.owl-carousel', $(this)).on('owlInitialized',function() {
-                    var nav = $('.owl-nav', $(this));
+                    var this_elm = $(this),
+                        nav = $('.owl-nav', this_elm);
                     nav.addClass('container');
-                    ERE.ere_calc_nav_top($(this));
+                    setTimeout(function(){
+                        ERE.ere_calc_nav_top(this_elm);
+                    },20);
                 });
             });
         },

@@ -4,6 +4,7 @@
         if (typeof ere_property_vars !== "undefined") {
             var ajax_url = ere_property_vars.ajax_url,
                 geocomplete_country = ere_property_vars.geocomplete_country,
+                googlemap_zoom_level=ere_property_vars.googlemap_zoom_level,
                 upload_nonce = ere_property_vars.upload_nonce,
                 fileTypeTitle = ere_property_vars.fileTypeTitle,
                 msg_digits = ere_property_vars.msg_digits,
@@ -103,31 +104,41 @@
                 });
                 $('#submit_property_form').validate().settings.ignore = ':not(select:hidden, input:visible, textarea:visible)';
             }
-            $("#geocomplete").geocomplete({
-                map: ".map_canvas",
-                details: "form",
-                types: ["geocode", "establishment"],
-                country: geocomplete_country,
-                markerOptions: {
-                    draggable: true
-                }
-            });
 
-            $("#geocomplete").bind("geocode:dragged", function (event, latLng) {
-                $("input[name=lat]").val(latLng.lat());
-                $("input[name=lng]").val(latLng.lng());
-                $("#reset").show();
-            });
-            $("#reset").on('click', function () {
-                $("#geocomplete").geocomplete("resetMarker");
-                $("#reset").hide();
-                return false;
-            });
+            var geocomplete_map = function ()
+            {
+                $("#geocomplete").geocomplete({
+                    map: ".map_canvas",
+                    details: "form",
+                    types: ["geocode", "establishment"],
+                    mapOptions: {
+                        zoom: googlemap_zoom_level
+                    },
+                    markerOptions: {
+                        draggable: true
+                    }
+                }).one("geocode:result", function(){
+                    $("#geocomplete").val("");
+                });
+                $("#geocomplete").geocomplete("find", geocomplete_country);
+                $("#geocomplete").bind("geocode:dragged", function (event, latLng) {
+                    $("input[name=lat]").val(latLng.lat());
+                    $("input[name=lng]").val(latLng.lng());
+                    $("#reset").show();
+                });
+                $("#reset").on('click', function () {
+                    $("#geocomplete").geocomplete("resetMarker");
+                    $("#reset").hide();
+                    return false;
+                });
 
-            $("#find").on('click', function (e) {
-                e.preventDefault();
-                $("#geocomplete").trigger("geocode");
-            });
+                $("#find").on('click', function (e) {
+                    e.preventDefault();
+                    $("#geocomplete").trigger("geocode");
+                });
+            };
+            geocomplete_map();
+
             $("input[name='agent_display_option']").on('change', function () {
                 $("select[name='property_agent']").hide();
                 if ($(this).val() == 'other_info') {

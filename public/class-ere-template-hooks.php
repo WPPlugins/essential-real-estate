@@ -46,7 +46,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_floors', 20);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_map_directions', 25);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_near_place', 30);
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 35);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 35);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 40);
             //Single Agent
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_info', 5);
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 10);
@@ -67,7 +68,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 <h2><?php esc_html_e('Search Property','essential-real-estate') ?></h2>
             </div>
             <?php
-            echo do_shortcode('[ere_property_search color_styles="light-color" title_enable="true" cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" other_features_enable="true" is_page_search="1"]');
+            echo do_shortcode('[ere_property_search show_status_tab="false" color_scheme="color-dark" title_enable="false" cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" other_features_enable="true" is_page_search="1"]');
         }
 
         /**
@@ -380,7 +381,22 @@ if (!class_exists('ERE_Template_Hooks')) {
                 </div>
             <?php endif;
         }
-
+        /**
+         * single_property_walk_score
+         */
+        public function single_property_walk_score()
+        {
+            global $post;
+            $enable_walk_score = ere_get_option('enable_walk_score', 0);
+            if ($enable_walk_score == 1):?>
+                <div class="property-walk-score mg-bottom-60 sm-mg-bottom-40">
+                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                        <h2><?php esc_html_e('Walk Score', 'essential-real-estate'); ?></h2>
+                    </div>
+                    <?php ere_get_template('single-property/walk-score.php', array('property_id' => $post->ID)); ?>
+                </div>
+            <?php endif;
+        }
         /**
          * single_property_contact_agent
          */

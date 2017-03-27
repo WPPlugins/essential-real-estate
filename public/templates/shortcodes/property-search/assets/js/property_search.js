@@ -1,5 +1,10 @@
 jQuery(document).ready(function ($) {
     "use strict";
+    $('.ere-search-status-tab .btn-status-filter').click(function () {
+        $(this).parent().find('input').val($(this).data("value"));
+        $(this).parent().find('button').removeClass('active');
+        $(this).addClass('active');
+    });
 
     function execute_url_search() {
         $('#search-btn', '.search-properties-form').on('click', function (e) {
@@ -90,8 +95,6 @@ jQuery(document).ready(function ($) {
                 $container.find('span.max-value').html(y);
             },
             stop: function (event, ui) {
-                var current_form = $(this).parents('.search-properties-form');
-                ere_search_on_change(current_form);
 
             }
         });
@@ -152,8 +155,6 @@ jQuery(document).ready(function ($) {
 
             var current_form = $(this).parents('.search-properties-form');
             ere_search_on_change_price(current_form);
-            ere_search_on_change(current_form);
-
         });
     });
 
@@ -178,8 +179,6 @@ jQuery(document).ready(function ($) {
             }
             var current_form = $(this).parents('.search-properties-form');
             ere_search_on_change_price(current_form);
-            ere_search_on_change(current_form);
-
         });
     });
 
@@ -197,8 +196,6 @@ jQuery(document).ready(function ($) {
                 change: function () {
                     var current_form = $(this).parents('.search-properties-form');
                     ere_search_on_change_price(current_form);
-                    ere_search_on_change(current_form);
-
                 }
             });
             ere_auto.autocomplete('option', 'change');
@@ -232,7 +229,6 @@ jQuery(document).ready(function ($) {
                                 ere_result_by_title.show();
                                 if( data != '' ) {
                                     ere_result_by_title.empty().html(data).bind();
-                                    ere_check_scroll_result_by_title();
                                     ere_result_by_title.find('a.link-close').on('click',function(event){
                                         event.preventDefault();
                                         ere_result_by_title.fadeOut();
@@ -261,131 +257,14 @@ jQuery(document).ready(function ($) {
         ere_title_auto_complete();
 
         var ajaxurl = ere_search_vars.ajax_url;
-
-        //Search on change result ajax property
-        var ere_search_on_change = function (current_form) {
-            var country, cities, state, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
-                advanced, min_area, max_area, keyword, garage, min_year, max_year, features, labels, min_garage_area,
-                max_garage_area, min_land_area, max_land_area, featured_enable;
-            title = current_form.find('input[name="title"]').val();
-            keyword = current_form.find('input[name="keyword"]').val();
-            cities = current_form.find('select[name="cities"]').val();
-            type = current_form.find('select[name="types"]').val();
-            status = current_form.find('select[name="status"]').val();
-            bedrooms = current_form.find('select[name="bedrooms"]').val();
-            bathrooms = current_form.find('select[name="bathrooms"]').val();
-            min_price = current_form.find('.ere-sidebar-filter.sidebar-price').attr('data-min');
-            max_price = current_form.find('.ere-sidebar-filter.sidebar-price').attr('data-max');
-            min_area = current_form.find('.ere-sidebar-filter.sidebar-area').attr('data-min');
-            max_area = current_form.find('.ere-sidebar-filter.sidebar-area').attr('data-max');
-            advanced = current_form.find('input[name="advanced"]').val();
-            if(advanced == '1'){
-                state = current_form.find('select[name="states"]').val();
-                country = current_form.find('select[name="country"]').val();
-                min_year = current_form.find('.ere-sidebar-filter.sidebar-year-built').attr('data-min');
-                max_year = current_form.find('.ere-sidebar-filter.sidebar-year-built').attr('data-max');
-                labels = current_form.find('select[name="labels"]').val();
-                garage = current_form.find('select[name="garage"]').val();
-                min_garage_area = current_form.find('.ere-sidebar-filter.sidebar-garage-area').attr('data-min');
-                max_garage_area = current_form.find('.ere-sidebar-filter.sidebar-garage-area').attr('data-max');
-                min_land_area = current_form.find('.ere-sidebar-filter.sidebar-land-area').attr('data-min');
-                max_land_area = current_form.find('.ere-sidebar-filter.sidebar-land-area').attr('data-max');
-                featured_enable = current_form.find('input[name="featured-search"]').val();
-                if(featured_enable == '1'){
-                    features = '';
-                    current_form.find('.featured-list input[type=checkbox]:checked').each(function () {
-                        features += $(this).val() + ';';
-                    });
-                    if(features != '') {
-                        features = features.substring(0, features.length-1);
-                    }
-                }
-            }
-
-            var search_type = '';
-            if($(".list-property-result-ajax ").length > 0){
-                search_type = 'map_and_content';
-            }
-
-            ere_properties_search(title, keyword, cities, type, status, bedrooms, bathrooms, min_price, max_price,
-                min_area, max_area, country, state, min_year, max_year, labels, garage, min_garage_area,
-                max_garage_area, min_land_area, max_land_area, features, search_type);
-        };
-        var ere_properties_search = function (title, address_keyword, cities, type, status, bedrooms, bathrooms, min_price, max_price, min_area, max_area, country, state, min_year, max_year, labels, garage, min_garage_area, max_garage_area, min_land_area, max_land_area, features, search_type) {
-            $.ajax({
-                dataType: 'json',
-                url: ajaxurl,
-                data: {
-                    'action': 'ere_property_search_ajax',
-                    'title': title,
-                    'address_keyword': address_keyword,
-                    'cities': cities,
-                    'type': type,
-                    'status': status,
-                    'bedrooms': bedrooms,
-                    'bathrooms': bathrooms,
-                    'min_price': min_price,
-                    'max_price': max_price,
-                    'min_area': min_area,
-                    'max_area': max_area,
-                    'country': country,
-                    'state': state,
-                    'min_year': min_year,
-                    'max_year': max_year,
-                    'labels': labels,
-                    'garage': garage,
-                    'min_garage_area': min_garage_area,
-                    'max_garage_area': max_garage_area,
-                    'min_land_area': min_land_area,
-                    'max_land_area': max_land_area,
-                    'features': features,
-                    'search_type': search_type,
-                },
-                success: function (data) {
-                    if(search_type == 'map_and_content') {
-                        var $container = $('.owl-carousel', '.list-property-result-ajax'),
-                            $wrap = $('.list-property-result-ajax');
-                        $container.empty();
-                        if (data.success === false) {
-                            $wrap.find('.title-result h2 .number-result').hide();
-                            $wrap.find('.title-result h2 .text-no-result').show();
-                            $wrap.find('.title-result h2 .text-result').hide();
-                        } else {
-                            var $newElems = $('.property-item', data.property_html);
-                            $container.css('opacity', 0);
-                            $container.trigger('destroy.owl.carousel');
-                            $container.html($newElems);
-                            $container.css('opacity', 1);
-                            $container.imagesLoaded(function () {
-                                ERE.set_item_effect($newElems, 'hide');
-                                ERE_Carousel.owlCarousel();
-                                $newElems = $('.property-item', $container);
-                                ERE.set_item_effect($newElems, 'show');
-                            });
-                            if ($newElems.length != '0') {
-                                $wrap.find('.title-result h2 .number-result').html($newElems.length);
-                                $wrap.find('.title-result h2 .number-result').show();
-                                $wrap.find('.title-result h2 .text-no-result').hide();
-                                $wrap.find('.title-result h2 .text-result').show();
-                            }
-                        }
-                        ERE.favorite();
-                        ERE.ere_tooltip();
-                        ERE_Compare.register_event_compare();
-                    }
-                },
-                error: function (xhr) {
-                    var err = eval("(" + xhr.responseText + ")");
-                    console.log(err.Message);
-                }
-            });
-        };
-
         //Search on change price ajax
         var ere_search_on_change_price = function (current_form) {
-            var type, status = '';
-            type = current_form.find('select[name="types"]').val();
-            status = current_form.find('select[name="status"]').val();
+            var type = current_form.find('select[name="types"]').val();
+            var status = current_form.find('select[name="status"]').val();
+            if(status==undefined)
+            {
+                status = current_form.find('input[name="status"]').val();
+            }
             ere_ajax_change_price(type, status);
         };
         var ere_ajax_change_price = function (type, status) {
@@ -439,13 +318,5 @@ jQuery(document).ready(function ($) {
                 }
             });
         };
-
-        $('.ere-search-properties').each(function(){
-            var this_form = $(this);
-            $('select[name="status"] ,select[name="types"]',this_form).on('change', function ()   {
-                var current_form = $(this).parents('.search-properties-form');
-                ere_search_on_change_price(current_form);
-            });
-        })
     }
 });

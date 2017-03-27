@@ -153,7 +153,7 @@ if (!class_exists('GSF_SmartFramework')) {
 		{
 			add_action( 'plugins_loaded', array($this, 'plugins_loaded') );
 			add_action('init', array($this, 'theme_init'));
-			add_action('wp_head', array($this, 'load_google_fonts'),1);
+			add_action('wp_enqueue_scripts', array($this, 'load_google_fonts'),1);
 			// Edit plugin metalinks
 			add_filter( 'plugin_row_meta', array( $this, 'plugin_metalinks' ), null, 2 );
 		}
@@ -184,27 +184,8 @@ if (!class_exists('GSF_SmartFramework')) {
 			 * Enqueue Google Fonts if used in theme options
 			 */
 			$google_font_config = gsf_make_webfont_config();
-			?>
-			<?php if (!empty($google_font_config)): ?>
-			<script>
-				/* <![CDATA[ */
-				if (typeof WebFontConfig === 'undefined') {
-					WebFontConfig = new Object();
-				}
-				WebFontConfig['google'] = {families: [<?php echo ($google_font_config) ?>]};
-
-				(function () {
-					var wf = document.createElement('script');
-					wf.src = 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js';
-					wf.type = 'text/javascript';
-					wf.async = 'true';
-					var s = document.getElementsByTagName('script')[0];
-					s.parentNode.insertBefore(wf, s);
-				})();
-				/* ]]> */
-			</script>
-		<?php endif; ?>
-		<?php
+			$url = 'http://fonts.googleapis.com/css?family=' . $google_font_config;
+			wp_enqueue_style( 'ere-google-fonts', $url, false );
 		}
 
 		public function plugin_metalinks($links, $file) {

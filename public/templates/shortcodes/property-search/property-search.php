@@ -9,12 +9,13 @@
  * @var $atts
  */
 $initial_city = ere_get_option('search_initial_city', '');
-$search_styles = $search_title = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
+$search_styles = $show_status_tab = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
 $number_bathrooms_enable = $price_enable = $area_enable = $map_search_enable = $advanced_search_enable =
 $country_enable = $states_enable = $year_built_enable = $labels_enable = $number_garage_enable = $garage_area_enable =
-$land_area_enable = $other_features_enable = $color_styles = $el_class = $is_page_search = '';
+$land_area_enable = $other_features_enable = $color_scheme = $el_class = $is_page_search = '';
 extract(shortcode_atts(array(
     'search_styles' => 'style-default',
+    'show_status_tab' => 'true',
     'search_title' => '',
     'title_enable' => 'true',
     'location_enable' => 'true',
@@ -35,7 +36,7 @@ extract(shortcode_atts(array(
     'garage_area_enable' => '',
     'land_area_enable' => '',
     'other_features_enable' => '',
-    'color_styles' => 'dark-color',
+    'color_scheme' => 'color-light',
     'el_class' => '',
     'is_page_search' => '0',
 ), $atts));
@@ -70,19 +71,22 @@ if(!empty($request_features)) {
 }
 $request_advanced_search = isset($_GET['advanced']) ? $_GET['advanced'] : '0';
 $request_featured_search = isset($_GET['featured-search']) ? $_GET['featured-search'] : '0';
+$wrapper_class='ere-search-properties clearfix';
+if ($map_search_enable == 'true'){
+    $wrapper_class.=' ere-google-map-search';
+}
+if($show_status_tab=='true')
+{
+    $wrapper_class.=' ere-show-status-tab';
+}
 $wrapper_classes = array(
-    'ere-search-properties clearfix',
+    $wrapper_class,
     $search_styles,
-    $color_styles,
+    $color_scheme,
     $el_class,
 );
 
 $ere_search = new ERE_Search();
-$geo_country_limit = 1;//Limit Country on plugin Option
-$geocomplete_country = '';
-if ($geo_country_limit != 0) {
-    $geocomplete_country = ere_get_option('geocomplete_country');
-}
 $enable_auto_complete = ere_get_option('auto_complete_enable');
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
@@ -109,7 +113,6 @@ if ($map_search_enable == 'true'){
             'google_map_needed' => $google_map_needed,
             'initial_city' => $initial_city,
             'keyword_auto_complete' => $ere_search->keyword_auto_complete_search(),
-            'geocomplete_country' => $geocomplete_country,
             'google_map_style' => $google_map_style,
             'pin_cluster_enable' => $pin_cluster_enable,
         )
@@ -121,7 +124,6 @@ if ($map_search_enable == 'true'){
             'ajax_url' => ERE_AJAX_URL,
             'initial_city' => $initial_city,
             'keyword_auto_complete' => $ere_search->keyword_auto_complete_search(),
-            'geocomplete_country' => $geocomplete_country,
         )
     );
 }
@@ -295,20 +297,26 @@ $map_ID = 'ere_result_map-'.rand();
         <?php endif;?>
         <div class="form-search-wrap">
             <div class="form-search-inner">
-                <?php
-                if (!empty($search_title) && $search_styles == 'style-absolute') {
-                    $class_pd_top = 'ere-pd-top-85';
-                } else {
-                    $class_pd_top = '';
-                } ?>
-                <div class="ere-search-content <?php if(!empty($search_title)) echo esc_attr('pd-top-title')?> <?php if (!empty($class_pd_top)) {
-                    echo esc_attr($class_pd_top);
-                } ?>">
-                    <?php if (!empty($search_title)) { ?>
-                        <h3 class="search-title"><i class="fa fa-search"></i> <?php echo esc_attr($search_title); ?></h3>
-                    <?php } ?>
+                <div class="ere-search-content">
                     <?php $advanced_search = ere_get_permalink('advanced_search'); ?>
                     <div data-href="<?php echo esc_url($advanced_search) ?>" class="search-properties-form">
+                        <?php if($status_enable == 'true' && $show_status_tab=='true'):?>
+                            <div class="ere-search-status-tab">
+                                <span>
+                                    <i class="fa fa-search"></i>
+                                </span>
+                                <input class="search-field" type='hidden' name="status" value="<?php echo esc_attr($request_status); ?>" data-default-value=""/>
+                                <button type="button" data-value="" class="btn-status-filter<?php if(empty($request_status)) echo " active" ?>"><?php esc_html_e('All Listing','essential-real-estate') ?></button>
+                                <?php
+                                $property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1, 'orderby' => 'ASC'));
+                                if ($property_status) :
+                                    foreach ($property_status as $status):?>
+                                        <button type="button" data-value="<?php echo esc_attr($status->slug) ?>" class="btn-status-filter<?php if($request_status==$status->slug) echo " active" ?>"><?php echo esc_attr($status->name) ?></button>
+                                    <?php endforeach;
+                                endif;
+                                ?>
+                            </div>
+                        <?php endif;?>
                         <div class="row">
                             <?php if ($title_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
@@ -369,7 +377,7 @@ $map_ID = 'ere_result_map-'.rand();
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($status_enable == 'true'): ?>
+                            <?php if (($status_enable == 'true') && $show_status_tab!='true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group">
                                         <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"

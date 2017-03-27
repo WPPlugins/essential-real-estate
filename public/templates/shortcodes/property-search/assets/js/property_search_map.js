@@ -446,6 +446,10 @@ jQuery(document).ready(function ($) {
             cities = current_form.find('select[name="cities"]').val();
             type = current_form.find('select[name="types"]').val();
             status = current_form.find('select[name="status"]').val();
+            if(status==undefined)
+            {
+                status = current_form.find('input[name="status"]').val();
+            }
             bedrooms = current_form.find('select[name="bedrooms"]').val();
             bathrooms = current_form.find('select[name="bathrooms"]').val();
             min_price = current_form.find('.ere-sidebar-filter.sidebar-price').attr('data-min');
@@ -613,9 +617,12 @@ jQuery(document).ready(function ($) {
 
         //Search on change price ajax
         var ere_search_on_change_price = function (current_form) {
-            var type, status = '';
-            type = current_form.find('select[name="types"]').val();
-            status = current_form.find('select[name="status"]').val();
+            var type = current_form.find('select[name="types"]').val();
+            var status = current_form.find('select[name="status"]').val();
+            if(status==undefined)
+            {
+                status = current_form.find('input[name="status"]').val();
+            }
             ere_ajax_change_price(type, status);
         };
         var ere_ajax_change_price = function (type, status) {
@@ -679,19 +686,30 @@ jQuery(document).ready(function ($) {
             var this_form = $(this),
                 map_ID = $(this).find('.ere-map-result').attr('id'),
                 map_id_text = '#'+map_ID;
-            $('select[name="status"] ,select[name="types"]',this_form).on('change', function ()   {
+            $('.ere-search-status-tab .btn-status-filter',this_form).click(function () {
+                $(this).parent().find('input').val($(this).data("value"));
+                $(this).parent().find('button').removeClass('active');
+                $(this).addClass('active');
+                var current_form = $(this).parents('.search-properties-form');
+                ere_search_on_change_price(current_form);
+            });
+            $('select[name="status"] ,input[name="status"] ,select[name="types"]',this_form).on('change', function ()   {
                 var current_form = $(this).parents('.search-properties-form');
                 ere_search_on_change_price(current_form);
             });
             if ($(map_id_text).length > 0) {
-                $('select[name="bedrooms"], select[name="bathrooms"],select[name="types"],select[name="status"] , ' +
+                $('select[name="bedrooms"], select[name="bathrooms"],select[name="types"],select[name="status"],input[name="status"] , ' +
                     'select[name="garage"], select[name="labels"],input[name="keyword"],input[name="title"], ' +
                     'select[name="cities"], select[name="country"], select[name="states"]',this_form).on('change', function () {
-                    var current_form = $(this).parents('.search-properties-form');
+                    var current_form = this_form.find('.search-properties-form');
+                    ere_search_on_change(current_form,map_ID);
+                });
+                $('.ere-search-status-tab .btn-status-filter',this_form).click(function () {
+                    var current_form = this_form.find('.search-properties-form');
                     ere_search_on_change(current_form,map_ID);
                 });
                 $('input[name="other_feature"]',this_form).on('change', function () {
-                    var current_form = $(this).parents('.search-properties-form');
+                    var current_form = this_form.find('.search-properties-form');
                     ere_search_on_change(current_form,map_ID);
                 });
                 ere_properties_search('','',initial_city,'','','','','','','','','','','','','','','','','','','',map_ID, 'map_only');

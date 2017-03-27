@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: agent, business, corporate, homes, houses, listing, offices, property, real estate, real estate agency, real estate agent, realtor
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,6 +163,9 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.4 =
+* New Feature: Walk Score
+
 = 1.0.3 =
 * Support RTL
 

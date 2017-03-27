@@ -201,8 +201,8 @@
     .search-properties-form {
         button {
             width: 100%;
-            padding-left: 5px;
-            padding-right: 5px;
+            padding-left: 10px;
+            padding-right: 10px;
         }
     }
 
@@ -384,7 +384,7 @@
             }
         }
 
-        &.light-color {
+        &.color-dark {
             .form-search-wrap {
                 background-color: transparent;
                 input,
@@ -447,7 +447,7 @@
                 width: 100%;
             }
         }
-        &.light-color {
+        &.color-dark {
             .form-search-wrap {
                 background-color: transparent;
                 input,
@@ -921,5 +921,60 @@ p.hd-subtitle-spec {
     }
     .ere-search-properties.style-default .ere-search-content .search-title{
         display: none;
+    }
+}
+//search status like tab
+.ere-search-properties:not(.ere-google-map-search).ere-show-status-tab .form-search-wrap
+{
+    padding-top: 0 !important;
+}
+.ere-google-map-search.style-default
+{
+    .ere-search-status-tab
+    {
+        margin-top: -104px;
+    }
+}
+.ere-search-status-tab
+{
+    height: 44px;
+    margin-bottom: 30px;
+    background-color: #2C2C2C;
+    span{
+        height: 44px;
+        width: 44px;
+        text-align: center;
+        display: inline-block;
+        float: left;
+        background-color: #222222;
+        i{
+            font-size: 25px;
+            line-height: 44px;
+            color: #ffffff;
+        }
+    }
+    button
+    {
+        width: auto !important;
+        vertical-align: top;
+        height: 44px;
+        line-height: 1;
+        border: 0;
+        background-color: transparent;
+        float: left;
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #bababa;
+    }
+    button.active{
+        background-color: #FE6A00 !important;
+        color: #ffffff;
+    }
+}
+.ere-property-wrap
+{
+    .form-search-wrap
+    {
+        padding-top: 0 !important;
     }
 }

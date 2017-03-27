@@ -2932,3 +2932,9 @@ li.right {
 	margin-right: 77px;
 	margin-left: 0;
 }
+.ere-search-status-tab span {
+	float: right;
+}
+.ere-search-status-tab button {
+	float: right;
+}

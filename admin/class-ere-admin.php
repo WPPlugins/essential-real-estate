@@ -1859,6 +1859,32 @@ if (!class_exists('ERE_Admin')) {
                         ),
                     ),
                     array(
+                        'id' => 'ere_walk_score_option',
+                        'title' => esc_html__('Walk Score', 'essential-real-estate'),
+                        'icon' => 'dashicons-location',
+                        'fields' => array(
+                            array(
+                                'id' => 'enable_walk_score',
+                                'title' => esc_html__('Enable Walk Score', 'essential-real-estate'),
+                                'subtitle' => esc_html__('Enable Walk Score on single property page?', 'essential-real-estate'),
+                                'type' => 'button_set',
+                                'options' => array(
+                                    '1' => esc_html__('Yes', 'essential-real-estate'),
+                                    '0' => esc_html__('No', 'essential-real-estate'),
+                                ),
+                                'default' => '0',
+                            ),
+                            array(
+                                'id' => 'walk_score_api_key',
+                                'type' => 'text',
+                                'required' => array('enable_walk_score', '=', '1'),
+                                'title' => esc_html__('Walk Score API Key', 'essential-real-estate'),
+                                'subtitle' => '',
+                                'default' => '',
+                            ),
+                        ),
+                    ),
+                    array(
                         'id' => 'ere_payment_option',
                         'title' => esc_html__('Payment', 'essential-real-estate'),
                         'icon' => 'dashicons-cart',
@@ -2124,26 +2150,6 @@ if (!class_exists('ERE_Admin')) {
                                     '0' => esc_html__('No', 'essential-real-estate'),
                                 ),
                                 'default' => '0',
-                            ),
-                            array(
-                                'id' => 'geo_country_limit',
-                                'title' => esc_html__('Limit to Country', 'essential-real-estate'),
-                                'subtitle' => esc_html__('Geo autocomplete limit to specific country', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    '1' => esc_html__('Yes', 'essential-real-estate'),
-                                    '0' => esc_html__('No', 'essential-real-estate'),
-                                ),
-                                'default' => '0',
-                            ),
-                            array(
-                                'id' => 'geocomplete_country',
-                                'type' => 'select',
-                                'required' => array('geo_country_limit', '=', '1'),
-                                'title' => esc_html__('Geo Auto Complete Country', 'essential-real-estate'),
-                                'subtitle' => esc_html__('Limit Geo auto complete to specific country', 'essential-real-estate'),
-                                'options' => ere_get_countries(),
-                                'default' => 'US'
                             ),
                             array(
                                 'id' => 'googlemap_api_key',

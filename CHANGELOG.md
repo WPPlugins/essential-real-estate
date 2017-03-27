@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.0.4 - March 23, 2017
+
+**New Feature: Walk Score**
+
 #### 1.0.3 - March 11, 2017
 
 **Support RTL**
