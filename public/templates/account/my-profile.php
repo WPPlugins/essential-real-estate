@@ -49,7 +49,7 @@ wp_enqueue_script('plupload');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
 ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'));
 ?>
-<div class="row my-profile-wrap">
+<div class="row ere-my-profile-wrap">
     <div class="col-md-9 col-sm-12">
         <div class="panel panel-default">
             <div class="panel-heading"><?php esc_html_e('Information', 'essential-real-estate'); ?></div>

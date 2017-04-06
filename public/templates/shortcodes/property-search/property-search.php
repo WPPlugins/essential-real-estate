@@ -75,7 +75,7 @@ $wrapper_class='ere-search-properties clearfix';
 if ($map_search_enable == 'true'){
     $wrapper_class.=' ere-google-map-search';
 }
-if($show_status_tab=='true')
+if($show_status_tab=='true' && $search_styles!='style-mini-line')
 {
     $wrapper_class.=' ere-show-status-tab';
 }
@@ -244,6 +244,7 @@ switch ($search_styles) {
         $class_col_input = 'col-lg-3 col-md-6 col-sm-6 col-xs-12';
         $class_col_button = 'col-md-2 col-md-4 col-sm-12 col-xs-12';
         $class_col_filter = 'col-lg-2 col-md-4 col-sm-6 col-xs-12';
+        $show_status_tab='false';
         break;
     case 'style-default-small':
         $class_col_input = 'col-md-4 col-sm-6 col-xs-6 col-mb-12';
@@ -463,15 +464,15 @@ $map_ID = 'ere_result_map-'.rand();
                                         $min_price_change = $min_price;
                                         $max_price_change = $max_price;
                                     } ?>
-                                    <div class="form-group sidebar-price ere-sidebar-filter"
+                                    <div class="form-group ere-sliderbar-price ere-sliderbar-filter"
                                          data-min-default="<?php echo esc_attr($min_price) ?>"
                                          data-max-default="<?php echo esc_attr($max_price); ?>"
                                          data-min="<?php echo esc_attr($min_price_change) ?>"
                                          data-max="<?php echo esc_attr($max_price_change); ?>">
                                         <div class="title-slider-filter">
                                             <?php esc_html_e('Price', 'essential-real-estate') ?> [<span
-                                                class="min-value"><?php echo esc_attr($min_price_change) ?></span> - <span
-                                                class="max-value"><?php echo esc_attr($max_price_change) ?></span>]<?php echo ere_get_option('currency_sign'); ?>
+                                                class="min-value"><?php echo ere_get_format_number($min_price_change) ?></span> - <span
+                                                class="max-value"><?php echo ere_get_format_number($max_price_change) ?></span>]<?php echo ere_get_option('currency_sign'); ?>
                                             <input type="hidden" name="min-price" class="min-input-request"
                                                    value="<?php echo esc_attr($min_price_change) ?>">
                                             <input type="hidden" name="max-price" class="max-input-request"
@@ -492,15 +493,15 @@ $map_ID = 'ere_result_map-'.rand();
                                         $min_area_change = $min_area;
                                         $max_area_change = $max_area;
                                     } ?>
-                                    <div class="form-group sidebar-area ere-sidebar-filter"
+                                    <div class="form-group ere-sliderbar-area ere-sliderbar-filter"
                                          data-min-default="<?php echo esc_attr($min_area) ?>"
                                          data-max-default="<?php echo esc_attr($max_area) ?>"
                                          data-min="<?php echo esc_attr($min_area_change) ?>"
                                          data-max="<?php echo esc_attr($max_area_change); ?>">
                                         <div class="title-slider-filter">
                                             <span><?php esc_html_e('Area', 'essential-real-estate') ?> [</span><span
-                                                class="min-value"><?php echo esc_attr($min_area_change) ?></span> - <span
-                                                class="max-value"><?php echo esc_attr($max_area_change) ?></span><span>]
+                                                class="min-value"><?php echo ere_get_format_number($min_area_change) ?></span> - <span
+                                                class="max-value"><?php echo ere_get_format_number($max_area_change) ?></span><span>]
                                                 <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
                                                 echo esc_html($measurement_units).'</span>'; ?>
                                                 <input type="hidden" name="min-area" class="min-input-request"
@@ -582,16 +583,16 @@ $map_ID = 'ere_result_map-'.rand();
                                             $max_year_change = $max_year;
                                         } ?>
                                         <div class="<?php echo esc_attr($class_col_filter); ?>">
-                                            <div class="form-group sidebar-year-built ere-sidebar-filter"
+                                            <div class="form-group ere-sliderbar-year-built ere-sliderbar-filter"
                                                  data-min-default="<?php echo esc_attr($min_year) ?>"
                                                  data-max-default="<?php echo esc_attr($max_year) ?>"
                                                  data-min="<?php echo esc_attr($min_year_change); ?>"
                                                  data-max="<?php echo esc_attr($max_year_change); ?>">
                                                 <div class="title-slider-filter">
                                                     <?php esc_html_e('Year Built ', 'essential-real-estate') ?>[<span
-                                                        class="min-value"><?php echo esc_html__($min_year_change); ?></span>
+                                                        class="min-value not-format"><?php echo esc_html($min_year_change); ?></span>
                                                     - <span
-                                                        class="max-value"><?php echo esc_html__($max_year_change); ?></span>]
+                                                        class="max-value not-format"><?php echo esc_html($max_year_change); ?></span>]
                                                     <input type="hidden" name="min-year" class="min-input-request"
                                                            value="<?php echo esc_attr($min_year_change) ?>">
                                                     <input type="hidden" name="max-year" class="max-input-request"
@@ -653,15 +654,15 @@ $map_ID = 'ere_result_map-'.rand();
                                                 $min_garage_area_change = $min_garage_area;
                                                 $max_garage_area_change = $max_garage_area;
                                             } ?>
-                                            <div class="form-group sidebar-garage-area ere-sidebar-filter"
+                                            <div class="form-group ere-sliderbar-garage-area ere-sliderbar-filter"
                                                  data-min-default="<?php echo esc_attr($min_garage_area) ?>"
                                                  data-max-default="<?php echo esc_attr($max_garage_area) ?>"
                                                  data-min="<?php echo esc_attr($min_garage_area_change); ?>"
                                                  data-max="<?php echo esc_attr($max_garage_area_change); ?>">
                                                 <div class="title-slider-filter">
                                                     <span><?php esc_html_e('Garage Area', 'essential-real-estate') ?> [</span><span
-                                                        class="min-value"><?php echo esc_html__($min_garage_area_change) ?></span>
-                                                    - <span class="max-value"><?php echo esc_html__($max_garage_area_change) ?></span><span>]
+                                                        class="min-value"><?php echo ere_get_format_number($min_garage_area_change,0) ?></span>
+                                                    - <span class="max-value"><?php echo ere_get_format_number($max_garage_area_change,0) ?></span><span>]
                                                         <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
                                                         echo esc_html__($measurement_units).'</span>'; ?>
                                                         <input type="hidden" name="min-garage-area" class="min-input-request"
@@ -684,16 +685,16 @@ $map_ID = 'ere_result_map-'.rand();
                                                 $min_land_area_change = $min_land_area;
                                                 $max_land_area_change = $max_land_area;
                                             } ?>
-                                            <div class="form-group sidebar-land-area ere-sidebar-filter"
+                                            <div class="form-group ere-sliderbar-land-area ere-sliderbar-filter"
                                                  data-min-default="<?php echo esc_attr($min_land_area) ?>"
                                                  data-max-default="<?php echo esc_attr($max_land_area) ?>"
                                                  data-min="<?php echo esc_attr($min_land_area_change); ?>"
                                                  data-max="<?php echo esc_attr($max_land_area_change); ?>">
                                                 <div class="title-slider-filter">
                                                     <span><?php esc_html_e('Land Area', 'essential-real-estate') ?> [</span><span
-                                                        class="min-value"><?php echo esc_html($min_land_area_change) ?></span>
+                                                        class="min-value"><?php echo ere_get_format_number($min_land_area_change) ?></span>
                                                     - <span
-                                                        class="max-value"><?php echo esc_html($max_land_area_change) ?></span><span>]
+                                                        class="max-value"><?php echo ere_get_format_number($max_land_area_change) ?></span><span>]
                                                         <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
                                                         echo esc_html($measurement_units).'</span>'; ?>
                                                         <input type="hidden" name="min-land-area" class="min-input-request"

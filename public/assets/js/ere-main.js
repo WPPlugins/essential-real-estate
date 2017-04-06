@@ -4,7 +4,10 @@ var ERE = ERE || {};
     var ajax_url = ere_main_vars.ajax_url,
         confirm_yes_text = ere_main_vars.confirm_yes_text,
         confirm_no_text = ere_main_vars.confirm_no_text,
-        loading_text = ere_main_vars.loading_text;
+        loading_text = ere_main_vars.loading_text,
+        decimals= ere_main_vars.decimals,
+        dec_point= ere_main_vars.dec_point,
+        thousands_sep= ere_main_vars.thousands_sep;
     ERE = {
         init: function () {
             this.favorite();
@@ -21,6 +24,31 @@ var ERE = ERE || {};
             this.ere_execute_slider_nav();
             var $property_sync_wrap = $('.pagination-image.ere-property-slider');
             this.ere_sync_property_carousel($property_sync_wrap);
+        },
+        number_format: function(number,decimal) {
+            decimal = (typeof decimal !== 'undefined') ?  decimal : decimals;
+
+            // Strip all characters but numerical ones.
+            number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
+            var n = !isFinite(+number) ? 0 : +number,
+                prec = !isFinite(+decimal) ? 0 : Math.abs(decimal),
+                sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
+                dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
+                s = '',
+                toFixedFix = function (n, prec) {
+                    var k = Math.pow(10, prec);
+                    return '' + Math.round(n * k) / k;
+                };
+            // Fix for IE parseFloat(0.55).toFixed(0) = 0;
+            s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+            if (s[0].length > 3) {
+                s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+            }
+            if ((s[1] || '').length < prec) {
+                s[1] = s[1] || '';
+                s[1] += new Array(prec - s[1].length + 1).join('0');
+            }
+            return s.join(dec);
         },
         ere_tooltip: function () {
             $('[data-toggle="tooltip"]').tooltip();

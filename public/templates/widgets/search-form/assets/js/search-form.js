@@ -31,8 +31,15 @@ jQuery(document).ready(function ($) {
                     $container.attr('data-max', y);
                     $container.find('input.min-input-request').attr('value', x);
                     $container.find('input.max-input-request').attr('value', y);
-                    $container.find('span.min-value').html(x);
-                    $container.find('span.max-value').html(y);
+                    if ( $container.find('span').hasClass( "not-format" ) ) {
+                        $container.find('span.min-value').html(x);
+                        $container.find('span.max-value').html(y);
+                    }
+                    else
+                    {
+                        $container.find('span.min-value:not(.not-format)').html(ERE.number_format(x));
+                        $container.find('span.max-value:not(.not-format)').html(ERE.number_format(y));
+                    }
                 },
                 stop: function (event, ui) {
                     if ($("#ere_search_map_result").length > 0) {
@@ -43,18 +50,18 @@ jQuery(document).ready(function ($) {
                 }
             });
         };
-        $(".ere-sidebar-filter.sidebar-price").on('register.again', function () {
-            $(".ere-sidebar-filter.sidebar-price").each(function () {
+        $(".ere-sliderbar-filter.ere-sliderbar-price").on('register.again', function () {
+            $(".ere-sliderbar-filter.ere-sliderbar-price").each(function () {
                 var slider_filter = $(this);
                 set_slider_filter(slider_filter);
             });
-            $(".ere-sidebar-filter.sidebar-area").each(function () {
+            $(".ere-sliderbar-filter.ere-sliderbar-area").each(function () {
                 var slider_filter = $(this);
                 set_slider_filter(slider_filter);
             });
         });
         var register_slider_filter = function () {
-            $(".ere-sidebar-filter").each(function () {
+            $(".ere-sliderbar-filter").each(function () {
                 var slider_filter = $(this);
                 set_slider_filter(slider_filter);
             });

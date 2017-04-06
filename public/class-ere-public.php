@@ -100,12 +100,20 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_script('infobox', ERE_PLUGIN_URL . 'public/assets/js/infobox.min.js', array('google-map'), '1.1.13', true);
             wp_enqueue_script('jquery-core');
             wp_enqueue_script('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/owl.carousel.min.js', array('jquery'), '2.1.0', true);
+
+            $decimals = ere_get_option('number_of_decimals', 0);
+            $dec_point = ere_get_option('decimal_separator', '.');
+            $thousands_sep = ere_get_option('thousand_separator', ',');
+
             wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery','wp-util','bootstrap'), ERE_PLUGIN_VER, true);
             wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_main_vars', array(
                 'ajax_url' => ERE_AJAX_URL,
                 'confirm_yes_text' => esc_html__('Yes', 'essential-real-estate'),
                 'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
                 'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
+                'decimals' => $decimals,
+                'dec_point' => $dec_point,
+                'thousands_sep' => $thousands_sep,
             ));
             //Login
             wp_register_script(ERE_PLUGIN_PREFIX . 'login', ERE_PLUGIN_URL . 'public/assets/js/account/ere-login' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
@@ -142,7 +150,7 @@ if (!class_exists('ERE_Public')) {
                 'ere_site_url' => site_url(),
                 'confirm_delete_msg' => esc_html__('Are you sure you want to delete your account.', 'essential-real-estate'),
                 'confirm_become_agent_msg' => esc_html__('Are you sure you want to become an agent.', 'essential-real-estate'),
-                'confirm_leave_agent_msg' => esc_html__('Are you sure you want to leave agent account and comback normal account.', 'essential-real-estate'),
+                'confirm_leave_agent_msg' => esc_html__('Are you sure you want to leave agent account and comeback normal account.', 'essential-real-estate'),
             );
             wp_localize_script(ERE_PLUGIN_PREFIX . 'profile', 'ere_profile_vars', $user_profile_data);
             //Property

@@ -4,59 +4,52 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: agent, business, corporate, homes, houses, listing, offices, property, real estate, real estate agency, real estate agent, realtor
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Completely plugins Real Estate. Management system which allows you to own and maintain a real estate marketplace, intro website.
 
 == Description ==
-
-<p>The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
-
+The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
 FREE plugins but already all PREMIUM FEATURES.
 
-</p>
-
 = Demo with premium theme =
-* Account: username: demo / password: demo
-* http://demo.g5plus.net/?theme=beyot
-* Account Backend: username: agency / password: agency
-* http://demo.g5plus.net/beyot/wp-admin
+* [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
+* [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
+= Documents =
+* [http://document.g5plus.net/essential-real-estate/](http://document.g5plus.net/essential-real-estate/)
 
 > **Sale off $39**
 > You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme) for only 39$.
 
 = Sample Data Demo =
-* http://document.g5plus.net/essential-real-estate/sample-data.xml
-* Download zip file: http://document.g5plus.net/essential-real-estate/sample-data.zip
-
-= Documents =
-* http://document.g5plus.net/essential-real-estate/
+* Download xml file: [sample-data.xml](http://document.g5plus.net/essential-real-estate/sample-data.xml)
+* Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
 
 #### Video how to
 
 1. How User Create a new Property with Paid Sumisstion Types
-[youtube https://www.youtube.com/watch?v=yJl4m9zsLVw&t=46s&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=6]
+[youtube https://www.youtube.com/watch?v=yJl4m9zsLVw]
 2. How User Create a new Property via backend
-[youtube https://www.youtube.com/watch?v=ATRF2oUUZac&index=12&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+[youtube https://www.youtube.com/watch?v=ATRF2oUUZac]
 3. User Profile Management
-[youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ&index=4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+[youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ]
 4. User Invoice Management
-[youtube https://www.youtube.com/watch?v=YS-rNak-qI4&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=8]
+[youtube https://www.youtube.com/watch?v=YS-rNak-qI4]
 5. Admin Invoice Management
-[youtube https://www.youtube.com/watch?v=2F29T9zEKdE&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=15]
+[youtube https://www.youtube.com/watch?v=2F29T9zEKdE]
 6. Packages Management via backend
-[youtube https://www.youtube.com/watch?v=e3A2PnNRLbE&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=14]
+[youtube https://www.youtube.com/watch?v=e3A2PnNRLbE]
 7. How the users perform Payment Methods
-[youtube https://www.youtube.com/watch?v=z9YXtFNRds0&index=7&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+[youtube https://www.youtube.com/watch?v=z9YXtFNRds0]
 8. My Saved Search
-[youtube https://www.youtube.com/watch?v=KTQdQgwFQQw&index=9&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+[youtube https://www.youtube.com/watch?v=KTQdQgwFQQw]
 9. Setup NEAR PLACE in Real Estate Options
-[youtube https://www.youtube.com/watch?v=x9ftJXllUwI&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&index=16]
+[youtube https://www.youtube.com/watch?v=x9ftJXllUwI]
 10. SHARE - COMPARE - FAVORITE PROPERTIES
-[youtube https://www.youtube.com/watch?v=frEKrwDp8hw&index=10&list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
-11. More Video https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H
+[youtube https://www.youtube.com/watch?v=frEKrwDp8hw]
+11. [More Video](https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H)
 = Includes =
 
 * Real Estate Options: all settings need for a Real Estate website.
@@ -163,6 +156,11 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.5 =
+* Change search layout
+* Change default location with Google Maps on New Property page
+* Format number slider bar
+
 = 1.0.4 =
 * New Feature: Walk Score
 

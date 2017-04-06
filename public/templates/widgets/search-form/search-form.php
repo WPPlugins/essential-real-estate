@@ -143,15 +143,15 @@ if (!empty($property_size)) {
             <?php endif;?>
 
             <?php if($slider_filter_price === 1):?>
-                <div class="form-group sidebar-price ere-sidebar-filter"
+                <div class="form-group ere-sliderbar-price ere-sliderbar-filter"
                      data-min-default="<?php echo esc_attr($min_price) ?>"
                      data-max-default="<?php echo esc_attr($max_price); ?>"
                      data-min="<?php echo esc_attr($min_price) ?>"
                      data-max="<?php echo esc_attr($max_price); ?>">
                     <div class="title-slider-filter">
                         <span><?php esc_html_e('Price', 'essential-real-estate') ?> [</span><span
-                            class="min-value"><?php echo esc_attr($min_price) ?></span> - <span
-                            class="max-value"><?php echo esc_attr($max_price) ?></span><span>]<?php echo ere_get_option('currency_sign', '$').'</span>'; ?>
+                            class="min-value"><?php echo ere_get_format_number($min_price) ?></span> - <span
+                            class="max-value"><?php echo ere_get_format_number($max_price) ?></span><span>]<?php echo ere_get_option('currency_sign', '$').'</span>'; ?>
                         <input type="hidden" name="min-price" class="min-input-request" value="<?php echo esc_attr($min_price)?>">
                         <input type="hidden" name="max-price" class="max-input-request" value="<?php echo esc_attr($max_price)?>">
                     </div>
@@ -161,15 +161,15 @@ if (!empty($property_size)) {
             <?php endif;?>
 
             <?php if($slider_filter_area === 1):?>
-                <div class="form-group sidebar-area ere-sidebar-filter"
+                <div class="form-group ere-sliderbar-area ere-sliderbar-filter"
                      data-min-default="<?php echo esc_attr($min_area) ?>"
                      data-max-default="<?php echo esc_attr($max_area) ?>"
                      data-min="<?php echo esc_attr($min_area) ?>"
                      data-max="<?php echo esc_attr($max_area); ?>">
                     <div class="title-slider-filter">
                         <span><?php esc_html_e('Area', 'essential-real-estate') ?> [</span><span
-                            class="min-value"><?php echo esc_attr($min_area) ?></span> - <span
-                            class="max-value"><?php echo esc_attr($max_area) ?></span><span>]
+                            class="min-value"><?php echo ere_get_format_number($min_area) ?></span> - <span
+                            class="max-value"><?php echo ere_get_format_number($max_area) ?></span><span>]
                         <?php $measurement_units = ere_get_option('measurement_units','SqFt'); echo esc_attr($measurement_units).'</span>';?>
                         <input type="hidden" name="min-area" class="min-input-request" value="<?php echo esc_attr($min_area)?>">
                         <input type="hidden" name="max-area" class="max-input-request" value="<?php echo esc_attr($max_area)?>">

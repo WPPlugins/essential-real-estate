@@ -368,6 +368,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
 					'property_type' => $this-> add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
+					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' =>$this-> add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
 					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
@@ -421,6 +422,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'required' => array('element' => 'include_heading', 'value' => 'true')
 					),
 					'property_type' =>$this-> add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
+					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' =>$this-> add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
 					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
@@ -458,6 +460,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'default' => '280x180'
 					),
 					'property_type' => $this->add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
+					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' => $this->add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
 					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
@@ -566,6 +569,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
 					'property_type' => $this->add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
+					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' => $this->add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
 					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
@@ -636,6 +640,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'required' => array('element' => 'include_heading', 'value' => 'true')
 					),
 					'property_type' =>$this-> add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
+					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' => $this->add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
 					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),

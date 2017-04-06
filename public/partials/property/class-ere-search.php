@@ -572,7 +572,7 @@ if (!class_exists('ERE_Search')) {
             die();
         }
 
-        public function ere_search_ajax_on_change_price()
+        public function ere_ajax_search_on_change_value()
         {
             $type = isset($_POST['type']) ? $_POST['type'] : '';
             $status = isset($_POST['status']) ? $_POST['status'] : '';

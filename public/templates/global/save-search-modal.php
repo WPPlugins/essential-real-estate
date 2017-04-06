@@ -15,7 +15,7 @@
             <div class="modal-body">
                 <div class="alert alert-info" role="alert">
                     <i class="fa fa-info-circle accent-color"></i>
-                    <?php esc_html_e('With Save Search, You will receive an email notification when new properties matching your search will be published', 'essential-real-estate'); ?>
+                    <?php esc_html_e('With Saved Search, You will receive an email notification when new properties matching your search', 'essential-real-estate'); ?>
                 </div>
                 <form id="ere_save_search_form" method="post">
                     <div class="form-group">

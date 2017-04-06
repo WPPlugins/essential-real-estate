@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.0.5 - March 27, 2017
+**Change search layout**
+**Change default location with Google Maps on New Property page**
+**Format number slider bar**
+
 #### 1.0.4 - March 23, 2017
 
 **New Feature: Walk Score**
