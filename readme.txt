@@ -1,10 +1,10 @@
 === Plugin Name ===
 Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
-Tags: agent, business, corporate, homes, houses, listing, offices, property, real estate, real estate agency, real estate agent, realtor
+Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,8 +20,8 @@ FREE plugins but already all PREMIUM FEATURES.
 = Documents =
 * [http://document.g5plus.net/essential-real-estate/](http://document.g5plus.net/essential-real-estate/)
 
-> **Sale off $39**
-> You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme) for only 39$.
+> **Sale off $49**
+> You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme) for only 49$.
 
 = Sample Data Demo =
 * Download xml file: [sample-data.xml](http://document.g5plus.net/essential-real-estate/sample-data.xml)
@@ -156,6 +156,10 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.6 =
+* Allow input float number of property area, size,... via backend
+* Fix mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
+
 = 1.0.5 =
 * Change search layout
 * Change default location with Google Maps on New Property page

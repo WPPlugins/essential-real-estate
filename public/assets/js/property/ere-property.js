@@ -107,6 +107,7 @@
 
             var geocomplete_map = function ()
             {
+                var property_form=$('input[name="property_form"]').val();
                 $("#geocomplete").geocomplete({
                     map: ".map_canvas",
                     details: "form",
@@ -118,9 +119,15 @@
                         draggable: true
                     }
                 }).one("geocode:result", function(){
-                    $("#geocomplete").val("");
+                    if(property_form=="submit-property")
+                    {
+                        $("#geocomplete").val("");
+                    }
                 });
-                $("#geocomplete").geocomplete("find", geocomplete_country);
+                if(property_form=="submit-property")
+                {
+                    $("#geocomplete").geocomplete("find", geocomplete_country);
+                }
                 $("#geocomplete").bind("geocode:dragged", function (event, latLng) {
                     $("input[name=lat]").val(latLng.lat());
                     $("input[name=lng]").val(latLng.lng());

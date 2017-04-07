@@ -216,10 +216,10 @@ if (!class_exists('ERE_Admin')) {
                                 'fields' => array(
                                     array(
                                         'id' => "{$meta_prefix}property_price",
-                                        'title' => esc_html__('Sale or Rent Price ( Only digits )', 'essential-real-estate'),
+                                        'title' => esc_html__('Sale or Rent Price', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 435000', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'input_type' => 'number',
+                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                         'default' => '',
                                     ),
                                     array(
@@ -240,18 +240,18 @@ if (!class_exists('ERE_Admin')) {
                                 'fields' => array(
                                     array(
                                         'id' => "{$meta_prefix}property_size",
-                                        'title' => esc_html__('Area Size ( Only digits )', 'essential-real-estate'),
+                                        'title' => esc_html__('Area Size', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 2500', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'input_type' => 'number',
+                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                         'default' => '',
                                     ),
                                     array(
                                         'id' => "{$meta_prefix}property_land",
-                                        'title' => esc_html__('Land Area ( Only digits )', 'essential-real-estate'),
+                                        'title' => esc_html__('Land Area', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 2000', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'input_type' => 'number',
+                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                         'default' => '',
                                     ),
                                 )
@@ -266,7 +266,7 @@ if (!class_exists('ERE_Admin')) {
                                         'title' => esc_html__('Bedrooms', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 4', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'input_type' => 'number',
+                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                         'default' => '',
                                     ),
                                     array(
@@ -274,7 +274,7 @@ if (!class_exists('ERE_Admin')) {
                                         'title' => esc_html__('Bathrooms', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 2', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'input_type' => 'number',
+                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                         'default' => '',
                                     ),
                                 )
@@ -289,7 +289,7 @@ if (!class_exists('ERE_Admin')) {
                                         'title' => esc_html__('Garages', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 1', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'input_type' => 'number',
+                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                         'default' => '',
                                     ),
                                     array(
@@ -420,10 +420,10 @@ if (!class_exists('ERE_Admin')) {
                                         'fields' => array(
                                             array(
                                                 'id' => "{$meta_prefix}floor_price",
-                                                'title' => esc_html__('Floor Price ( Only digits )', 'essential-real-estate'),
+                                                'title' => esc_html__('Floor Price', 'essential-real-estate'),
                                                 'desc' => esc_html__('Example Value: 4200', 'essential-real-estate'),
                                                 'type' => 'text',
-                                                'input_type' => 'number',
+                                                'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                                 'default' => '',
                                             ),
                                             array(
@@ -441,10 +441,10 @@ if (!class_exists('ERE_Admin')) {
                                         'fields' => array(
                                             array(
                                                 'id' => "{$meta_prefix}floor_size",
-                                                'title' => esc_html__('Floor Size ( Only digits )', 'essential-real-estate'),
+                                                'title' => esc_html__('Floor Size', 'essential-real-estate'),
                                                 'desc' => esc_html__('Example Value: 4200', 'essential-real-estate'),
                                                 'type' => 'text',
-                                                'input_type' => 'number',
+                                                'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                                 'default' => '',
                                             ),
                                             array(
@@ -466,7 +466,7 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => esc_html__('Bedrooms', 'essential-real-estate'),
                                                 'desc' => esc_html__('Example Value: 4', 'essential-real-estate'),
                                                 'type' => 'text',
-                                                'input_type' => 'number',
+                                                'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                                 'default' => '',
                                             ),
                                             array(
@@ -474,7 +474,7 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => esc_html__('Bathrooms', 'essential-real-estate'),
                                                 'desc' => esc_html__('Example Value: 2', 'essential-real-estate'),
                                                 'type' => 'text',
-                                                'input_type' => 'number',
+                                                'pattern' => '^[0-9]+([\.,][0-9]+)?$',
                                                 'default' => '',
                                             ),
                                         )
@@ -3116,111 +3116,111 @@ Thank you!', 'essential-real-estate'),
                                 'default' => 12,
                                 'pattern' => '[0-9]*',
                             ),
-							array(
-								'type' => 'text',
-								'title' => esc_html__('Image Size', 'essential-real-estate'),
-								'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
-								'id' => 'archive_agent_image_size',
-								'default' => '270x340',
-							),
-							array(
-								'id' => 'archive_agent_columns',
-								'title' => esc_html__('Agent Columns', 'essential-real-estate'),
-								'type' => 'group',
-								'toggle_default' => false,
-								'required' => array('archive_agent_layout_style', '=', array('agent-grid')),
-								'fields' => array(
-									array(
-										'id' => 'archive_agent_column_lg',
-										'type' => 'select',
-										'title' => esc_html__('Column Desktop', 'essential-real-estate'),
-										'subtitle' => esc_html__('Browser Width >= 1199px', 'essential-real-estate'),
-										'options' => array(
-											'1' => esc_html__('1', 'essential-real-estate'),
-											'2' => esc_html__('2', 'essential-real-estate'),
-											'3' => esc_html__('3', 'essential-real-estate'),
-											'4' => esc_html__('4', 'essential-real-estate'),
-											'5' => esc_html__('5', 'essential-real-estate'),
-											'6' => esc_html__('6', 'essential-real-estate'),
-										),
-										'default' => '4',
-									),
-									array(
-										'id' => 'archive_agent_column_md',
-										'type' => 'select',
-										'title' => esc_html__('Column Desktop Small', 'essential-real-estate'),
-										'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
-										'options' => array(
-											'1' => esc_html__('1', 'essential-real-estate'),
-											'2' => esc_html__('2', 'essential-real-estate'),
-											'3' => esc_html__('3', 'essential-real-estate'),
-											'4' => esc_html__('4', 'essential-real-estate'),
-											'5' => esc_html__('5', 'essential-real-estate'),
-											'6' => esc_html__('6', 'essential-real-estate'),
-										),
-										'default' => '3',
-									),
-									array(
-										'id' => 'archive_agent_column_sm',
-										'type' => 'select',
-										'title' => esc_html__('Column Tablet', 'essential-real-estate'),
-										'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
-										'options' => array(
-											'1' => esc_html__('1', 'essential-real-estate'),
-											'2' => esc_html__('2', 'essential-real-estate'),
-											'3' => esc_html__('3', 'essential-real-estate'),
-											'4' => esc_html__('4', 'essential-real-estate'),
-											'5' => esc_html__('5', 'essential-real-estate'),
-											'6' => esc_html__('6', 'essential-real-estate'),
-										),
-										'default' => '2',
-									),
-									array(
-										'id' => 'archive_agent_column_xs',
-										'type' => 'select',
-										'title' => esc_html__('Column Tablet Small', 'essential-real-estate'),
-										'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
-										'options' => array(
-											'1' => esc_html__('1', 'essential-real-estate'),
-											'2' => esc_html__('2', 'essential-real-estate'),
-											'3' => esc_html__('3', 'essential-real-estate'),
-											'4' => esc_html__('4', 'essential-real-estate'),
-											'5' => esc_html__('5', 'essential-real-estate'),
-											'6' => esc_html__('6', 'essential-real-estate'),
-										),
-										'default' => '2',
-									),
-									array(
-										'id' => 'archive_agent_column_mb',
-										'type' => 'select',
-										'title' => esc_html__('Column Mobile', 'essential-real-estate'),
-										'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
-										'options' => array(
-											'1' => esc_html__('1', 'essential-real-estate'),
-											'2' => esc_html__('2', 'essential-real-estate'),
-											'3' => esc_html__('3', 'essential-real-estate'),
-											'4' => esc_html__('4', 'essential-real-estate'),
-											'5' => esc_html__('5', 'essential-real-estate'),
-											'6' => esc_html__('6', 'essential-real-estate'),
-										),
-										'default' => '1',
-									)
-								),
-							),
-						)
+                            array(
+                                'type' => 'text',
+                                'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                'id' => 'archive_agent_image_size',
+                                'default' => '270x340',
+                            ),
+                            array(
+                                'id' => 'archive_agent_columns',
+                                'title' => esc_html__('Agent Columns', 'essential-real-estate'),
+                                'type' => 'group',
+                                'toggle_default' => false,
+                                'required' => array('archive_agent_layout_style', '=', array('agent-grid')),
+                                'fields' => array(
+                                    array(
+                                        'id' => 'archive_agent_column_lg',
+                                        'type' => 'select',
+                                        'title' => esc_html__('Column Desktop', 'essential-real-estate'),
+                                        'subtitle' => esc_html__('Browser Width >= 1199px', 'essential-real-estate'),
+                                        'options' => array(
+                                            '1' => esc_html__('1', 'essential-real-estate'),
+                                            '2' => esc_html__('2', 'essential-real-estate'),
+                                            '3' => esc_html__('3', 'essential-real-estate'),
+                                            '4' => esc_html__('4', 'essential-real-estate'),
+                                            '5' => esc_html__('5', 'essential-real-estate'),
+                                            '6' => esc_html__('6', 'essential-real-estate'),
+                                        ),
+                                        'default' => '4',
+                                    ),
+                                    array(
+                                        'id' => 'archive_agent_column_md',
+                                        'type' => 'select',
+                                        'title' => esc_html__('Column Desktop Small', 'essential-real-estate'),
+                                        'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
+                                        'options' => array(
+                                            '1' => esc_html__('1', 'essential-real-estate'),
+                                            '2' => esc_html__('2', 'essential-real-estate'),
+                                            '3' => esc_html__('3', 'essential-real-estate'),
+                                            '4' => esc_html__('4', 'essential-real-estate'),
+                                            '5' => esc_html__('5', 'essential-real-estate'),
+                                            '6' => esc_html__('6', 'essential-real-estate'),
+                                        ),
+                                        'default' => '3',
+                                    ),
+                                    array(
+                                        'id' => 'archive_agent_column_sm',
+                                        'type' => 'select',
+                                        'title' => esc_html__('Column Tablet', 'essential-real-estate'),
+                                        'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
+                                        'options' => array(
+                                            '1' => esc_html__('1', 'essential-real-estate'),
+                                            '2' => esc_html__('2', 'essential-real-estate'),
+                                            '3' => esc_html__('3', 'essential-real-estate'),
+                                            '4' => esc_html__('4', 'essential-real-estate'),
+                                            '5' => esc_html__('5', 'essential-real-estate'),
+                                            '6' => esc_html__('6', 'essential-real-estate'),
+                                        ),
+                                        'default' => '2',
+                                    ),
+                                    array(
+                                        'id' => 'archive_agent_column_xs',
+                                        'type' => 'select',
+                                        'title' => esc_html__('Column Tablet Small', 'essential-real-estate'),
+                                        'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
+                                        'options' => array(
+                                            '1' => esc_html__('1', 'essential-real-estate'),
+                                            '2' => esc_html__('2', 'essential-real-estate'),
+                                            '3' => esc_html__('3', 'essential-real-estate'),
+                                            '4' => esc_html__('4', 'essential-real-estate'),
+                                            '5' => esc_html__('5', 'essential-real-estate'),
+                                            '6' => esc_html__('6', 'essential-real-estate'),
+                                        ),
+                                        'default' => '2',
+                                    ),
+                                    array(
+                                        'id' => 'archive_agent_column_mb',
+                                        'type' => 'select',
+                                        'title' => esc_html__('Column Mobile', 'essential-real-estate'),
+                                        'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
+                                        'options' => array(
+                                            '1' => esc_html__('1', 'essential-real-estate'),
+                                            '2' => esc_html__('2', 'essential-real-estate'),
+                                            '3' => esc_html__('3', 'essential-real-estate'),
+                                            '4' => esc_html__('4', 'essential-real-estate'),
+                                            '5' => esc_html__('5', 'essential-real-estate'),
+                                            '6' => esc_html__('6', 'essential-real-estate'),
+                                        ),
+                                        'default' => '1',
+                                    )
+                                ),
+                            ),
+                        )
                     ),
                     array(
                         'id' => 'ere_single_agent',
                         'title' => esc_html__('Single Agent', 'essential-real-estate'),
                         'type' => 'group',
                         'fields' => array(
-							array(
-								'type' => 'text',
-								'title' => esc_html__('Image Size', 'essential-real-estate'),
-								'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 370x490 (Not Include Unit, Space)).', 'essential-real-estate'),
-								'id' => 'single_agent_image_size',
-								'default' => '370x490',
-							),
+                            array(
+                                'type' => 'text',
+                                'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 370x490 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                'id' => 'single_agent_image_size',
+                                'default' => '370x490',
+                            ),
                             array(
                                 'id' => 'ere_property_of_agent',
                                 'title' => esc_html__('Property of Agent', 'essential-real-estate'),
@@ -3256,8 +3256,8 @@ Thank you!', 'essential-real-estate'),
                                         'required' => array('enable_property_of_agent', '=', array('1'))
                                     ),
                                     array(
-										'id' => 'property_of_agent_image_size',
-										'type' => 'text',
+                                        'id' => 'property_of_agent_image_size',
+                                        'type' => 'text',
                                         'title' => esc_html__('Property Image Size', 'essential-real-estate'),
                                         'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
                                         'default' => '280x180',
@@ -3289,93 +3289,93 @@ Thank you!', 'essential-real-estate'),
                                         'default' => array(),
                                         'required' => array('enable_property_of_agent', '=', array('1'))
                                     ),
-									array(
-										'id' => 'property_of_agent_columns',
-										'title' => esc_html__('Property Columns', 'essential-real-estate'),
-										'type' => 'group',
-										'toggle_default' => false,
-										'required' => array(
-											array('property_of_agent_layout_style', '=', array('property-grid')),
-											array('enable_property_of_agent', '=', array('1'))
-										),
-										'fields' => array(
-											array(
-												'id' => 'property_of_agent_column_lg',
-												'type' => 'select',
-												'title' => esc_html__('Column Desktop', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width >= 1199px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '3',
-											),
-											array(
-												'id' => 'property_of_agent_column_md',
-												'type' => 'select',
-												'title' => esc_html__('Column Desktop Small', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '3',
-											),
-											array(
-												'id' => 'property_of_agent_column_sm',
-												'type' => 'select',
-												'title' => esc_html__('Column Tablet', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '2',
-											),
-											array(
-												'id' => 'property_of_agent_column_xs',
-												'type' => 'select',
-												'title' => esc_html__('Column Tablet Small', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '2',
-											),
-											array(
-												'id' => 'property_of_agent_column_mb',
-												'type' => 'select',
-												'title' => esc_html__('Column Mobile', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '1',
-											)
-										),
-									),
+                                    array(
+                                        'id' => 'property_of_agent_columns',
+                                        'title' => esc_html__('Property Columns', 'essential-real-estate'),
+                                        'type' => 'group',
+                                        'toggle_default' => false,
+                                        'required' => array(
+                                            array('property_of_agent_layout_style', '=', array('property-grid')),
+                                            array('enable_property_of_agent', '=', array('1'))
+                                        ),
+                                        'fields' => array(
+                                            array(
+                                                'id' => 'property_of_agent_column_lg',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Desktop', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width >= 1199px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '3',
+                                            ),
+                                            array(
+                                                'id' => 'property_of_agent_column_md',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Desktop Small', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '3',
+                                            ),
+                                            array(
+                                                'id' => 'property_of_agent_column_sm',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Tablet', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '2',
+                                            ),
+                                            array(
+                                                'id' => 'property_of_agent_column_xs',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Tablet Small', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '2',
+                                            ),
+                                            array(
+                                                'id' => 'property_of_agent_column_mb',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Mobile', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '1',
+                                            )
+                                        ),
+                                    ),
                                 )
                             ),
                             array(
@@ -3412,16 +3412,16 @@ Thank you!', 'essential-real-estate'),
                                         'default' => 12,
                                         'required' => array('enable_other_agent', '=', array('1'))
                                     ),
-									array(
-										'type' => 'text',
-										'title' => esc_html__('Image Size', 'essential-real-estate'),
-										'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
-										'id' => 'other_agent_image_size',
-										'default' => '270x340',
-										'required' => array(
-											array('enable_other_agent', '=', array('1'))
-										)
-									),
+                                    array(
+                                        'type' => 'text',
+                                        'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                        'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                        'id' => 'other_agent_image_size',
+                                        'default' => '270x340',
+                                        'required' => array(
+                                            array('enable_other_agent', '=', array('1'))
+                                        )
+                                    ),
                                     array(
                                         'id' => 'other_agent_show_paging',
                                         'title' => esc_html__('Show Paging', 'essential-real-estate'),
@@ -3436,93 +3436,93 @@ Thank you!', 'essential-real-estate'),
                                             array('enable_other_agent', '=', array('1'))
                                         )
                                     ),
-									array(
-										'id' => 'other_agent_columns',
-										'type' => 'group',
-										'title' => esc_html__('Other Agent Columns', 'essential-real-estate'),
-										'toggle_default' => false,
-										'required' => array(
-											array('other_agent_layout_style', 'in', array('agent-grid','agent-slider')),
-											array('enable_other_agent', '=', array('1'))
-										),
-										'fields' => array(
-											array(
-												'id' => 'other_agent_column_lg',
-												'type' => 'select',
-												'title' => esc_html__('Column Desktop', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width >= 1199px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '4',
-											),
-											array(
-												'id' => 'other_agent_column_md',
-												'type' => 'select',
-												'title' => esc_html__('Column Desktop Small', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '3',
-											),
-											array(
-												'id' => 'other_agent_column_sm',
-												'type' => 'select',
-												'title' => esc_html__('Column Tablet', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '2',
-											),
-											array(
-												'id' => 'other_agent_column_xs',
-												'type' => 'select',
-												'title' => esc_html__('Column Tablet Small', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '2',
-											),
-											array(
-												'id' => 'other_agent_column_mb',
-												'type' => 'select',
-												'title' => esc_html__('Column Mobile', 'essential-real-estate'),
-												'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
-												'options' => array(
-													'1' => esc_html__('1', 'essential-real-estate'),
-													'2' => esc_html__('2', 'essential-real-estate'),
-													'3' => esc_html__('3', 'essential-real-estate'),
-													'4' => esc_html__('4', 'essential-real-estate'),
-													'5' => esc_html__('5', 'essential-real-estate'),
-													'6' => esc_html__('6', 'essential-real-estate'),
-												),
-												'default' => '1',
-											)
-										),
-									)
+                                    array(
+                                        'id' => 'other_agent_columns',
+                                        'type' => 'group',
+                                        'title' => esc_html__('Other Agent Columns', 'essential-real-estate'),
+                                        'toggle_default' => false,
+                                        'required' => array(
+                                            array('other_agent_layout_style', 'in', array('agent-grid','agent-slider')),
+                                            array('enable_other_agent', '=', array('1'))
+                                        ),
+                                        'fields' => array(
+                                            array(
+                                                'id' => 'other_agent_column_lg',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Desktop', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width >= 1199px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '4',
+                                            ),
+                                            array(
+                                                'id' => 'other_agent_column_md',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Desktop Small', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '3',
+                                            ),
+                                            array(
+                                                'id' => 'other_agent_column_sm',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Tablet', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '2',
+                                            ),
+                                            array(
+                                                'id' => 'other_agent_column_xs',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Tablet Small', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '2',
+                                            ),
+                                            array(
+                                                'id' => 'other_agent_column_mb',
+                                                'type' => 'select',
+                                                'title' => esc_html__('Column Mobile', 'essential-real-estate'),
+                                                'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
+                                                'options' => array(
+                                                    '1' => esc_html__('1', 'essential-real-estate'),
+                                                    '2' => esc_html__('2', 'essential-real-estate'),
+                                                    '3' => esc_html__('3', 'essential-real-estate'),
+                                                    '4' => esc_html__('4', 'essential-real-estate'),
+                                                    '5' => esc_html__('5', 'essential-real-estate'),
+                                                    '6' => esc_html__('6', 'essential-real-estate'),
+                                                ),
+                                                'default' => '1',
+                                            )
+                                        ),
+                                    )
                                 )
                             )
                         )
