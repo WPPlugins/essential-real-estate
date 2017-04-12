@@ -40,7 +40,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_loop_agent', $this, 'loop_agent', 10, 2);
 
             //Single Property
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_action', 5);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_header', 5);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_gallery', 10);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_tabs', 15);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_floors', 20);
@@ -48,6 +48,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_near_place', 30);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 35);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 40);
+            //Single Property property_info_header_main
+            $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
             //Single Agent
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_info', 5);
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 10);
@@ -309,15 +311,20 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('loop/agent.php', array('gf_item_wrap' => $gf_item_wrap, 'agent_layout_style' => $agent_layout_style));
         }
-
         /**
-         * single_property_info_action
+         * single_property_info_header
          */
-        public function single_property_info_action()
+        public function single_property_info_header()
         {
-            ere_get_template('single-property/info-action.php');
+            ere_get_template('single-property/info-header.php');
         }
-
+        /**
+         * single_property_info_header_title
+         */
+        public function single_property_info_header_title()
+        {
+            ere_get_template( 'single-property/info-header-title.php');
+        }
         /**
          * single_property_gallery
          */

@@ -16,38 +16,38 @@ global $property_data;
                     <?php
                     $property_img_arg = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', false );
                     $property_img=(isset($property_img_arg) && is_array($property_img_arg) && count( $property_img_arg ) > 0)? $property_img_arg[0]: '';
-                    $property_images = explode('|', $property_img, -1);
+                    $property_images = explode('|', $property_img);
                     $featured_image_id = get_post_thumbnail_id( $property_data->ID );
                     if($featured_image_id) {
                         $property_images[] = $featured_image_id;
                     }
                     $property_images = array_unique($property_images);
+                    if( !empty($property_images[0])) {
+                        foreach ($property_images as $prop_image_id) {
 
-                    foreach( $property_images as $prop_image_id ) {
-
-                        $is_featured_image =  ( $featured_image_id == $prop_image_id );
-                        $featured_icon = ( $is_featured_image ) ? 'fa-star' : 'fa-star-o';
-
-                        echo '<div class="col-sm-2">';
-                        echo '<figure class="gallery-thumb">';
-                        echo wp_get_attachment_image( $prop_image_id, 'thumbnail' );
-                        echo '<div class="gallery-item-actions">';
-                        echo '<a class="icon icon-delete" data-property-id="'.intval($property_data->ID).'" data-attachment-id="'.intval($prop_image_id).'" href="javascript:;">';
-                        echo '<i class="fa fa-trash-o"></i>';
-                        echo '</a>';
-                        echo '<a class="icon icon-fav icon-featured" data-property-id="'.intval($property_data->ID).'" data-attachment-id="'.intval($prop_image_id).'" href="javascript:;">';
-                        echo '<i class="fa '.esc_attr($featured_icon).'"></i>';
-                        echo '</a>';
-                        echo '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="'.intval($prop_image_id).'">';
-                        echo '<span style="display: none;" class="icon icon-loader">';
-                        echo '<i class="fa fa-spinner fa-spin"></i>';
-                        echo '</span>';
-                        echo '</div>';
-                        if ( $is_featured_image ) {
-                            echo '<input type="hidden" class="featured_image_id" name="featured_image_id" value="' . intval($prop_image_id ). '">';
+                            $is_featured_image = ($featured_image_id == $prop_image_id);
+                            $featured_icon = ($is_featured_image) ? 'fa-star' : 'fa-star-o';
+                            echo '<div class="col-sm-2 property-thumb">';
+                            echo '<figure class="gallery-thumb">';
+                            echo wp_get_attachment_image($prop_image_id, 'thumbnail');
+                            echo '<div class="gallery-item-actions">';
+                            echo '<a class="icon icon-delete" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($prop_image_id) . '" href="javascript:;">';
+                            echo '<i class="fa fa-trash-o"></i>';
+                            echo '</a>';
+                            echo '<a class="icon icon-fav icon-featured" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($prop_image_id) . '" href="javascript:;">';
+                            echo '<i class="fa ' . esc_attr($featured_icon) . '"></i>';
+                            echo '</a>';
+                            echo '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' . intval($prop_image_id) . '">';
+                            echo '<span style="display: none;" class="icon icon-loader">';
+                            echo '<i class="fa fa-spinner fa-spin"></i>';
+                            echo '</span>';
+                            echo '</div>';
+                            if ($is_featured_image) {
+                                echo '<input type="hidden" class="featured_image_id" name="featured_image_id" value="' . intval($prop_image_id) . '">';
+                            }
+                            echo '</figure>';
+                            echo '</div>';
                         }
-                        echo '</figure>';
-                        echo '</div>';
                     }
                     ?>
                 </div>

@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -156,9 +156,11 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.7 =
+* Fixed upload image and allow sort image via frontend
 = 1.0.6 =
 * Allow input float number of property area, size,... via backend
-* Fix mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
+* Fixed mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
 
 = 1.0.5 =
 * Change search layout

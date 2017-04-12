@@ -16,15 +16,8 @@ var ERE_POPUP = ERE_POPUP || {};
 					element_required = $('[name="'+required_element+'"]', shortcode_option);
 				var check_show_hide_elm = function (required_element, elm, elm_type) {
 					$('[data-required-element="'+required_element+'"]', shortcode_option).each(function () {
-						var option_name = $(this).attr('name'),
-							option_wrap = $(this).closest('.option-item-wrap'),
+						var option_wrap = $(this).closest('.option-item-wrap'),
 							required_value = $(this).attr('data-required-value');
-						if(required_element=='nav') {
-							console.log(option_name);
-							console.log(elm.closest('.option-item-wrap').css('display'));
-							console.log(elm.closest('.option-item-wrap').css('display')!='none');
-							console.log($('[data-required-element="'+option_name+'"]', shortcode_option).length);
-						}
 						if('checkbox' == elm_type) {
 							if(((elm.is(':checked') && required_value==='true') || (!elm.is(':checked') && required_value==='false')) && (elm.closest('.option-item-wrap').css('display')!='none')) {
 								option_wrap.show();
@@ -188,6 +181,23 @@ var ERE_POPUP = ERE_POPUP || {};
 			current_shortcode.find('.ere-image-screenshot').attr('src','');
 			current_shortcode.find('.ere-image-upload-remove').hide();
 			current_shortcode.find('.ere-image-upload').show();
+			current_shortcode.find('.ere-selectize-input').each(function(){
+				if ($(this)[0].selectize) {
+					$(this)[0].selectize.destroy();
+					$(this).val('');
+				}
+				$(this).selectize({
+					plugins: ['remove_button'],
+					delimiter: ',',
+					persist: false,
+					create: function(input) {
+						return {
+							value: input,
+							text: input
+						}
+					}
+				});
+			});
 		}
 	};
 	$(document).ready(function() {

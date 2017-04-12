@@ -1408,7 +1408,7 @@ if (!class_exists('ERE_Vc_map')) {
 		}
 
 		/**
-		 * List taxonomy as select2
+		 * List taxonomy as selectize
 		 * @param $taxonomy
 		 * @param $param_name
 		 * @param $heading
@@ -1425,10 +1425,10 @@ if (!class_exists('ERE_Vc_map')) {
                 }
             }
             return array(
-                'type'        => 'select2',
+                'type'        => 'ere_selectize',
                 'heading'     => esc_html__( 'Narrow ', 'essential-real-estate' ) . $heading,
                 'param_name'  => $param_name,
-                'options'     => $taxonomies,
+				'value' => $taxonomies,
                 'multiple' => true,
                 'std'         => '',
                 'description' => esc_html__('Enter ' . $heading . ' by names to narrow output.', 'essential-real-estate')

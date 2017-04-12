@@ -15,28 +15,26 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			if ( ! wp_verify_nonce( $nonce, 'property_allow_upload' ) ) {
 				$json_response = array(
 					'success'            => false,
-					'attachment_removed' => false,
-					'post_meta_removed'  => false,
 					'reason'             => esc_html__( 'Security check fails', 'essential-real-estate' )
 				);
 				echo json_encode( $json_response );
 				wp_die();
 			}
-			$post_meta_removed = $attachment_removed = false;
+			$success=false;
 			if ( isset( $_POST['property_id'] ) && isset( $_POST['thumbnail_id'] ) ) {
 				$property_id   = intval( $_POST['property_id'] );
 				$attachment_id = intval( $_POST['thumbnail_id'] );
 				if ( $property_id > 0 ) {
-					$post_meta_removed = delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_images', $attachment_id );
+					delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_images', $attachment_id );
+					$success=true;
 				}
 				if ( $attachment_id > 0 ) {
-					$attachment_removed = wp_delete_attachment( $attachment_id );
+					wp_delete_attachment( $attachment_id );
+					$success=true;
 				}
 			}
 			$ajax_response = array(
-				'success'            => ( $attachment_removed || $post_meta_removed ),
-				'attachment_removed' => $attachment_removed,
-				'post_meta_removed'  => $post_meta_removed,
+				'success'            => $success,
 			);
 			echo json_encode( $ajax_response );
 			wp_die();
@@ -90,7 +88,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				$attach_id   = wp_insert_attachment( $attachment_details, $uploaded_image['file'] );
 				$attach_data = wp_generate_attachment_metadata( $attach_id, $uploaded_image['file'] );
 				wp_update_attachment_metadata( $attach_id, $attach_data );
-				$thumbnail_url = ere_get_thumbnail_url( $attach_data );
+				$thumbnail_url = wp_get_attachment_thumb_url( $attach_id );
 				$fullimage_url = wp_get_attachment_image_src( $attach_id, 'full' );
 
 				$ajax_response = array(

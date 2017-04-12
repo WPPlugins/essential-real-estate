@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 1.0.7 - April 8, 2017
+**Fixed upload image and allow sort image via frontend**
 #### 1.0.6 - April 7, 2017
 **Allow input float number of property area, size,... via backend **
 **Fix mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend**

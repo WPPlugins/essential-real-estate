@@ -146,3 +146,8 @@
     max-width: 100%;
     height: auto;
 }
+.vc_element-icon.fa {
+    background-image: none;
+    color: #fb6a19;
+    font-size: 30px;
+}

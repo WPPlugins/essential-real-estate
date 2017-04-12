@@ -101,9 +101,10 @@ if (!class_exists('Essential_Real_Estate')) {
             /**
              * The class include all Shortcodes
              */
-            require_once ERE_PLUGIN_DIR . 'includes/shortcodes/ere-shortcodes.php';
+            require_once ERE_PLUGIN_DIR . 'includes/vc-params/ere-vc-params.php';
+            require_once ERE_PLUGIN_DIR . 'includes/shortcodes/class-ere-shortcodes.php';
             require_once ERE_PLUGIN_DIR . 'includes/shortcodes/class-ere-vcmap.php';
-            require_once ERE_PLUGIN_DIR . 'includes/insert-shortcode/insert-shortcode.php';
+            require_once ERE_PLUGIN_DIR . 'includes/insert-shortcode/class-ere-insert-shortcode.php';
             /**
              * The class responsible for defining all actions that occur in the public-facing
              * side of the site.

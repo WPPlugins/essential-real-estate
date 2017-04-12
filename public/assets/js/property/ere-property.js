@@ -113,7 +113,7 @@
                     details: "form",
                     types: ["geocode", "establishment"],
                     mapOptions: {
-                        zoom: googlemap_zoom_level
+                        zoom: parseInt(googlemap_zoom_level)
                     },
                     markerOptions: {
                         draggable: true
@@ -430,7 +430,7 @@
             };
             execute_floor();
             // Property Thumbnails
-            var property_images = function () {
+            var property_gallery_event = function () {
 
                 // Set Featured Image
                 $('.icon-featured', '.property-media').on('click', function () {
@@ -479,14 +479,12 @@
                 });
             };
 
-            property_images();
+            property_gallery_event();
 
             // Property Gallery images
             var property_gallery_images = function () {
 
-                $("#property-thumbs-container").sortable({
-                    placeholder: "sortable-placeholder"
-                });
+                $("#property-thumbs-container").sortable();
 
                 /* initialize uploader */
                 var uploader = new plupload.Uploader({
@@ -494,13 +492,14 @@
                     file_data_name: 'property_upload_file',
                     container: 'plupload-container',
                     drop_element: 'drag-and-drop',
+                    multi_selection: true,
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
                             {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
                         ],
                         max_file_size: image_max_file_size,
-                        prevent_duplicates: true
+                        prevent_duplicates: false
                     }
                 });
                 uploader.init();
@@ -514,7 +513,7 @@
                         return;
                     }
                     plupload.each(files, function (file) {
-                        propertyThumb += '<div id="holder-' + file.id + '" class="property-thumb"></div>';
+                        propertyThumb += '<div id="holder-' + file.id + '" class="col-sm-2 property-thumb"></div>';
                     });
                     document.getElementById('property-thumbs-container').innerHTML += propertyThumb;
                     up.refresh();
@@ -534,7 +533,7 @@
 
                     if (response.success) {
 
-                        var $html = '<div class="col-sm-2">' +
+                        var $html =
                             '<figure class="gallery-thumb">' +
                             '<img src="' + response.url + '" alt="" />' +
                             '<div class="gallery-item-actions">' +
@@ -543,15 +542,10 @@
                             '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
-                            '</figure>' +
-                            '</div>';
+                            '</figure>';
 
                         document.getElementById("holder-" + file.id).innerHTML = $html;
-
-                        property_images();
-
-                    } else {
-                        console.log(response);
+                        property_gallery_event();
                     }
                 });
             };

@@ -349,20 +349,6 @@ if (!function_exists('ere_image_resize ')) {
     }
 }
 /**
- * Get thumbnail url
- */
-if (!function_exists('ere_get_thumbnail_url')) {
-    function ere_get_thumbnail_url($attach_data)
-    {
-        $upload_dir = wp_upload_dir();
-        $image_path_array = explode('/', $attach_data['file']);
-        $image_path_array = array_slice($image_path_array, 0, count($image_path_array) - 1);
-        $image_path = implode('/', $image_path_array);
-        $thumbnail_name = $attach_data['sizes']['thumbnail']['file'];
-        return $upload_dir['baseurl'] . '/' . $image_path . '/' . $thumbnail_name;
-    }
-}
-/**
  * ere_admin_taxonomy_terms
  */
 if (!function_exists('ere_admin_taxonomy_terms')) {

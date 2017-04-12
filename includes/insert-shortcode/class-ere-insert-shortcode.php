@@ -100,10 +100,10 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					}
 					$option_element .= '</select>' . $desc . '</div>';
 					break;
-				case 'multi-select':
+				case 'ere_selectize':
 					$option_element .= '
 		<div class="label"><label for="' . $name . '"><strong>' . $attr_option['title'] . ': </strong></label></div>
-		<div class="content"><select '.$required_attr.' multiple="multiple" id="' . $name . '" name="'.$name.'">';
+		<div class="content"><select class="ere-selectize-input" '.$required_attr.' multiple="multiple" id="' . $name . '" name="'.$name.'">';
 					$values = $attr_option['values'];
 					foreach ($values as $k => $v) {
 						$option_element .= '<option value="' . $k . '">' . $v . '</option>';
@@ -158,7 +158,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 				}
 			}
 			return array(
-				'type' => 'multi-select',
+				'type' => 'ere_selectize',
 				'title' => esc_html__( 'Narrow ', 'essential-real-estate' ) . $title,
 				'desc' => __('Enter ' . $title . ' by names to narrow output.', 'essential-real-estate'),
 				'values' => $taxonomies

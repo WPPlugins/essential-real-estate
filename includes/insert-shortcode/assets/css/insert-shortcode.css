@@ -42,7 +42,6 @@
 }
 #ere-input-shortcode .two-option-wrap {
 	border-bottom: 1px solid #e5e5e5;
-	overflow: auto;
 	width: 100%;
 }
 #ere-input-shortcode .option-item-wrap {
@@ -64,14 +63,9 @@
 #ere-input-shortcode #insert-shortcode {
 	padding: 0 10px;
 	width: 99%;
-	height: 34px !important;
 	line-height: 34px;
 	font-family: Arial, Helvetica, sans-serif;
 	color: #555;
-}
-
-#ere-input-shortcode select[multiple="multiple"] {
-	height: 93px !important;
 }
 
 #ere-input-shortcode #insert-shortcode {
@@ -119,10 +113,6 @@
 	right: -45px;
 	top: -17px!important;
 	opacity: 1!important;
-}
-
-select[multiple="multiple"] {
-	height: 93px !important;
 }
 
 .ere-shortcode-generator img {

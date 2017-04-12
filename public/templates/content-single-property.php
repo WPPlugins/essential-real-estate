@@ -17,7 +17,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'single-property');
 	/**
 	* ere_single_property_summary hook.
 	*
-	* @hooked single_property_info_action - 5
+	* @hooked single_property_info_header - 5
 	* @hooked single_property_gallery - 10
 	* @hooked single_property_info_tabs - 15
 	* @hooked single_property_floors - 20

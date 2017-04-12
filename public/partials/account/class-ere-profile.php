@@ -39,7 +39,7 @@ if (!class_exists('ERE_Profile')) {
                 $attach_data = wp_generate_attachment_metadata($attach_id, $uploaded_image['file']);
                 wp_update_attachment_metadata($attach_id, $attach_data);
 
-                $thumbnail_url = ere_get_thumbnail_url($attach_data);
+                $thumbnail_url = wp_get_attachment_thumb_url($attach_id);
 
                 $ajax_response = array(
                     'success' => true,
