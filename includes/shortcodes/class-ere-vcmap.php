@@ -1034,6 +1034,28 @@ if (!class_exists('ERE_Vc_map')) {
 				)
 			));
 			vc_map(array(
+				'name' => esc_html__('Property Mini Search', 'essential-real-estate'),
+				'base' => 'ere_property_mini_search',
+				'icon' => 'fa fa-search',
+				'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
+				'description' => __('You only should one form per page to it working best.', 'essential-real-estate'),
+				'params' => array(
+					array(
+						'type' => 'checkbox',
+						'description' => __('Check to show status search field.', 'essential-real-estate'),
+						'param_name' => 'status_enable',
+						'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
+						'edit_field_class' => 'vc_col-sm-6 vc_column',
+					),
+					array(
+						'type' => 'textfield',
+						'heading' => __('Extra class name', 'essential-real-estate'),
+						'param_name' => 'el_class',
+						'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+					),
+				)
+			));
+			vc_map(array(
 				'name' => esc_html__('Agent', 'essential-real-estate'),
 				'base' => 'ere_agent',
 				'icon' => 'fa fa-user-plus',

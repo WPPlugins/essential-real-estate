@@ -83,11 +83,6 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
 $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 $property_country = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_country']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0] : '';
 $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0] : '';
-
-$min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_enqueue_script('lightgallery-all-js', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/js/lightgallery-all' . $min_suffix_js . '.js', array('jquery'), '2.18', true);
-wp_enqueue_style('lightgallery-all-css', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/css/lightgallery' . $min_suffix . '.css');
 ?>
 
 <div class="property-info-tabs property-tab mg-bottom-45 sm-mg-bottom-25">
@@ -312,15 +307,13 @@ wp_enqueue_style('lightgallery-all-css', ERE_PLUGIN_URL . 'public/assets/package
                                 $image_src = $image_src['url'];
                             }
                             if (!empty($image_src)):?>
-                                <div class="entry-thumbnail property-video">
-                                    <div class="entry-thumbnail-overlay">
-                                        <img class="img-responsive" src="<?php echo esc_url($image_src); ?>"
-                                             width="<?php echo esc_attr($width) ?>"
-                                             height="<?php echo esc_attr($height) ?>"
-                                             alt="<?php the_title_attribute(); ?>"/>
-                                    </div>
-                                    <a class="view-video fa fa-play-circle-o"
-                                       data-src="<?php echo esc_url($property_video); ?>"></a>
+                                <div class="entry-thumbnail property-video ere-light-gallery">
+                                    <img class="img-responsive" src="<?php echo esc_url($image_src); ?>"
+                                         width="<?php echo esc_attr($width) ?>"
+                                         height="<?php echo esc_attr($height) ?>"
+                                         alt="<?php the_title_attribute(); ?>"/>
+                                    <a class="ere-view-video"
+                                       data-src="<?php echo esc_url($property_video); ?>"><i class="fa fa-play-circle-o"></i></a>
                                 </div>
                             <?php else: ?>
                                 <div class="embed-responsive embed-responsive-16by9 embed-responsive-full">

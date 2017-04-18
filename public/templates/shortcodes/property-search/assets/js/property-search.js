@@ -7,7 +7,7 @@ jQuery(document).ready(function ($) {
         $(this).addClass('active');
     });
 
-    function execute_url_search() {
+    function ere_execute_url_search() {
         $('#search-btn', '.search-properties-form').on('click', function (e) {
             e.preventDefault();
             var search_form = $(this).closest('.search-properties-form'),
@@ -69,7 +69,7 @@ jQuery(document).ready(function ($) {
             window.location.href = search_url+query_string;
         });
     }
-    execute_url_search();
+    ere_execute_url_search();
 
     /* Slider filter use jquery UI*/
     function ere_set_slider_filter(elm){

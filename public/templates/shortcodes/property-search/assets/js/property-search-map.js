@@ -7,7 +7,7 @@ jQuery(document).ready(function ($) {
         ere_full_screen();
     });
 
-    function execute_url_search() {
+    function ere_execute_url_search() {
         $('#search-btn', '.search-properties-form').on('click', function (e) {
             e.preventDefault();
             var search_form = $(this).closest('.search-properties-form'),
@@ -69,7 +69,7 @@ jQuery(document).ready(function ($) {
             window.location.href = search_url+query_string;
         });
     }
-    execute_url_search();
+    ere_execute_url_search();
 
     function ere_check_scroll_result_by_title() {
         var $this = $('ul.listing-item-by-name'),
@@ -562,7 +562,7 @@ jQuery(document).ready(function ($) {
                             }
                         }
                         ERE.favorite();
-                        ERE.ere_tooltip();
+                        ERE.tooltip();
                         ERE_Compare.register_event_compare();
                     }
                     ere_map = new google.maps.Map(document.getElementById(map_result), ere_search_map_option);
@@ -586,7 +586,7 @@ jQuery(document).ready(function ($) {
                     var mapPosition = new google.maps.LatLng('', '');
                     ere_map.setCenter(mapPosition);
                     ere_map.setZoom(parseInt(googlemap_default_zoom));
-                    remove_map_loader(ere_map);
+                    ere_remove_map_loader(ere_map);
 
                     if (data.success === true) {
                         ere_reload_markers();
@@ -685,7 +685,7 @@ jQuery(document).ready(function ($) {
                 }
             });
         };
-        var remove_map_loader = function (map) {
+        var ere_remove_map_loader = function (map) {
             google.maps.event.addListener(map, 'tilesloaded', function () {
                 $('#ere-map-loading').fadeOut();
             });

@@ -865,6 +865,22 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 				)
 			);
+			$ere_shortcodes['ere_property_mini_search'] = array(
+				'type' => 'custom',
+				'title' => __('Property Mini Search', 'essential-real-estate'),
+				'attr' => array(
+					'status_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Status Enable','essential-real-estate'),
+						'des' => __('Check to show status search field.', 'essential-real-estate')
+					),
+					'el_class' => array(
+						'type' => 'text',
+						'title' => __('Extra class name', 'essential-real-estate'),
+						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+					),
+				)
+			);
 			$ere_shortcodes['ere_agent'] = array(
 				'type' => 'custom',
 				'title' => __('Agent', 'essential-real-estate'),

@@ -8,15 +8,19 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 <div class="property-gallery-wrap mg-bottom-60 sm-mg-bottom-40">
 	<div class="single-property-image-main owl-carousel manual ere-carousel-manual">
 		<?php
+		$gallery_id='ere_gallery-'.rand();
 		foreach ( $property_gallery as $image ):
 			$image_src = ere_image_resize( $image, null, 870, 420, true );
 			if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
 				$image_src = $image_src['url'];
 				?>
-				<div class="property-gallery-item">
+				<div class="property-gallery-item ere-light-gallery">
 					<img width="870" height="420"
 					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 					     title="<?php the_title(); ?>">
+					<a data-thumb-src="<?php echo esc_url($image_src); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
+					   data-rel="ere_light_gallery" href="<?php echo esc_url($image_src); ?>" class="zoomGallery"><i
+							class="fa fa-expand"></i></a>
 				</div>
 			<?php } ?>
 		<?php endforeach; ?>

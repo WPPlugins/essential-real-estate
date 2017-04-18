@@ -16,7 +16,7 @@
 						$this.css('height', $this.outerHeight());
 						$this.css('width', $this.outerWidth());
 						var href = $this.attr('href'),
-							data_paged = ERE.getPageNumberFromHref(href),
+							data_paged = ERE.get_page_number_from_href(href),
 							data_contain = $this.closest('.agent-paging-wrap'),
 							agent_content = $this.closest('.ere-agent');
 
@@ -48,7 +48,7 @@
 									paging.insertAfter(agent_content.children('div:last-child'));
 									paging.before('<div class="clearfix"></div>');
 									ere_agent_paging();
-									agent_paging_control();
+									ere_agent_paging_control();
 								});
 								$this.button('reset');
 								$this.css('height', 'auto');
@@ -67,7 +67,7 @@
 			});
 		}
 		ere_agent_paging();
-		function agent_paging_control() {
+		function ere_agent_paging_control() {
 			$('.paging-navigation', '.ere-agent').each(function () {
 				var $this = $(this);
 				if($this.find('a.next').length === 0) {

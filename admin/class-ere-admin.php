@@ -3045,6 +3045,16 @@ Thank you!', 'essential-real-estate'),
                                     '0' => esc_html__('No', 'essential-real-estate'),
                                 ),
                                 'default' => '1',
+                            ),
+                            array(
+                                'id' => 'hide_contact_information_if_not_login',
+                                'title' => esc_html__('Hide Contact Information if user not login', 'essential-real-estate'),
+                                'type' => 'button_set',
+                                'options' => array(
+                                    '1' => esc_html__('Yes', 'essential-real-estate'),
+                                    '0' => esc_html__('No', 'essential-real-estate'),
+                                ),
+                                'default' => '0',
                             )
                         )
                     )

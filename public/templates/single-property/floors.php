@@ -35,13 +35,17 @@
 			$floor_price_postfix = $floor[ ERE_METABOX_PREFIX . 'floor_price_postfix' ];
 			$floor_bedrooms      = $floor[ ERE_METABOX_PREFIX . 'floor_bedrooms' ];
 			$floor_description   = $floor[ ERE_METABOX_PREFIX . 'floor_description' ];
+			$gallery_id='ere_floor-'.rand();
 			?>
 			<div id="floor-<?php echo esc_attr( $index ) ?>"
 			     class="tab-pane fade<?php if ( $index === 0 ): ?> in active<?php endif; ?>">
 				<?php if(!empty( $image_src )): ?>
-					<div class="floor-image">
+					<div class="floor-image ere-light-gallery">
 						<img width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>"
 						     src="<?php echo esc_url( $image_src ); ?>" alt="<?php the_title_attribute(); ?>">
+						<a data-thumb-src="<?php echo esc_url($image_src); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
+						   data-rel="ere_light_gallery" href="<?php echo esc_url($image_src); ?>" class="zoomGallery"><i
+								class="fa fa-expand"></i></a>
 					</div>
 				<?php endif; ?>
 				<div class="floor-info row">

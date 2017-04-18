@@ -533,7 +533,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 			<div class="clearfix"></div>
 		<?php endif; ?>
 			<?php if ( ! empty( $view_all_link ) ): ?>
-				<div class="view-all-link text-center mg-top-60 sm-mg-top-40">
+				<div class="view-all-link text-center mg-top-20">
 					<a href="<?php echo esc_url( $view_all_link ) ?>"
 					   class="btn btn-xs btn-dark btn-classic"><?php esc_html_e( 'View All', 'essential-real-estate' ) ?></a>
 				</div>

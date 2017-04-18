@@ -11,7 +11,6 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 $additional_features = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_features', true);
 $additional_feature_title = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_feature_title', true);
 $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_feature_value', true);
-$additional_features_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_features_enable', true);
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">

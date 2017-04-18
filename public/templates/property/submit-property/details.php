@@ -111,7 +111,7 @@ $measurement_units = ere_get_option('measurement_units', 'SqFt');
                 <tr>
                     <td></td>
                     <td colspan="3">
-                        <button data-increment="0" class="add-additional-feature"><i
+                        <button data-increment="-1" class="add-additional-feature"><i
                                 class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
                     </td>
                 </tr>

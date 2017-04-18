@@ -501,7 +501,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
             <div class="ere-heading">
                 <span></span>
                 <p class="uppercase"><?php echo sprintf(__('%s results','essential-real-estate'), $total_post); ?></p>
-                <h2 class="uppercase"><?php esc_html_e( 'All properties listing', 'essential-real-estate' ) ?></h2>
+                <h2 class="uppercase"><?php esc_html_e( 'Search', 'essential-real-estate' ) ?></h2>
             </div>
             <div class="archive-property-action">
                 <div class="sort-property property-dropdown">

@@ -410,9 +410,22 @@ if (!class_exists('ERE_Template_Hooks')) {
         public function single_property_contact_agent()
         {
             $property_form_sections = ere_get_option('property_form_sections', array('title_des', 'location', 'type', 'price', 'features', 'details', 'media', 'floors', 'agent'));
-            if (in_array('contact', $property_form_sections)) {
-                ere_get_template('single-property/contact-agent.php');
+            $hide_contact_information_if_not_login = ere_get_option('hide_contact_information_if_not_login', 0);
+            if($hide_contact_information_if_not_login==0)
+            {
+                if (in_array('contact', $property_form_sections)) {
+                    ere_get_template('single-property/contact-agent.php');
+                }
             }
+            else
+            {
+                if(is_user_logged_in()){
+                    if (in_array('contact', $property_form_sections)) {
+                        ere_get_template('single-property/contact-agent.php');
+                    }
+                }
+            }
+
         }
 
         /**

@@ -1,7 +1,7 @@
 (function ($) {
 	'use strict';
 	$(document).ready(function ($) {
-		function archive_agent() {
+		function ere_archive_agent() {
 			$('.sort-by', '.archive-agent-action .sort-agent').on('click', function(event) {
 				var $this = $(this);
 				event.preventDefault();
@@ -93,8 +93,8 @@
 				});
 			});
 		}
-		archive_agent();
-		function agent_paging_control() {
+		ere_archive_agent();
+		function ere_archive_agent_paging_control() {
 			$('.paging-navigation', '.ere-archive-agent').each(function () {
 				var $this = $(this);
 				if($this.find('a.next').length === 0) {
@@ -104,6 +104,6 @@
 				}
 			});
 		}
-		agent_paging_control();
+		ere_archive_agent_paging_control();
 	});
 })(jQuery);

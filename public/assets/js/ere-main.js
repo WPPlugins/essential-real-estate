@@ -11,19 +11,20 @@ var ERE = ERE || {};
     ERE = {
         init: function () {
             this.favorite();
-            this.ere_tooltip();
+            this.tooltip();
 
             // Property Shortcode
-            this.ere_property_paging();
-            this.ere_move_link_to_carousel();
+            this.property_paging();
+            this.move_link_to_carousel();
 
             // Property Carousel
-            this.ere_execute_nav();
+            this.execute_nav();
 
             // Property Slider
-            this.ere_execute_slider_nav();
+            this.execute_slider_nav();
             var $property_sync_wrap = $('.pagination-image.ere-property-slider');
-            this.ere_sync_property_carousel($property_sync_wrap);
+            this.sync_property_carousel($property_sync_wrap);
+            this.light_gallery();
         },
         number_format: function(number,decimal) {
             decimal = (typeof decimal !== 'undefined') ?  decimal : decimals;
@@ -50,13 +51,13 @@ var ERE = ERE || {};
             }
             return s.join(dec);
         },
-        ere_tooltip: function () {
+        tooltip: function () {
             $('[data-toggle="tooltip"]').tooltip();
         },
         login_modal: function () {
             $("#ere_signin_modal").modal('show');
         },
-        getPageNumberFromHref:function($href) {
+        get_page_number_from_href:function($href) {
             var $href_default = '',
                 pattern = /paged=\d+/ig;
             if (new RegExp(pattern).test($href)) {
@@ -112,6 +113,58 @@ var ERE = ERE || {};
                         }
                     });
                 }
+            });
+        },
+        light_gallery: function () {
+            $("[data-rel='ere_light_gallery']").each(function () {
+                var $this = $(this),
+                    galleryId = $this.data('gallery-id');
+                $this.on('click', function (event) {
+                    event.preventDefault();
+                    var _data = [];
+                    var $index = 0;
+                    var $current_src = $(this).attr('href');
+                    var $current_thumb_src = $(this).data('thumb-src');
+
+                    if (typeof galleryId != 'undefined') {
+                        $('[data-gallery-id="' + galleryId + '"]').each(function (index) {
+                            var src = $(this).attr('href'),
+                                thumb = $(this).data('thumb-src'),
+                                subHtml = $(this).attr('title');
+                            if(src==$current_src && thumb==$current_thumb_src){
+                                $index = index;
+                            }
+                            if(typeof(subHtml)=='undefined')
+                                subHtml = '';
+                            _data.push({
+                                'src': src,
+                                'downloadUrl': src,
+                                'thumb': thumb,
+                                'subHtml': subHtml
+                            });
+                        });
+                        $this.lightGallery({
+                            hash: false,
+                            galleryId: galleryId,
+                            dynamic: true,
+                            dynamicEl: _data,
+                            thumbWidth: 80,
+                            index: $index
+                        })
+                    }
+                });
+            });
+            $('a.ere-view-video').on('click',function (event) {
+                event.preventDefault();
+                var $src = $(this).attr('data-src');
+                $(this).lightGallery({
+                    dynamic: true,
+                    dynamicEl: [{
+                        'src': $src,
+                        'thumb': '',
+                        'subHtml': ''
+                    }]
+                });
             });
         },
         show_loading: function ($text) {
@@ -296,7 +349,7 @@ var ERE = ERE || {};
             });
         },
 
-        ere_property_paging: function() {
+        property_paging: function() {
             var handle = true;
             $('.paging-navigation', '.property-paging-wrap').each(function () {
                 $('a', $(this)).button({
@@ -314,7 +367,7 @@ var ERE = ERE || {};
                         });
                         $this.button('loading');
                         var href = $this.attr('href'),
-                            data_paged = ERE.getPageNumberFromHref(href),
+                            data_paged = ERE.get_page_number_from_href(href),
                             data_contain = $this.closest('.property-paging-wrap'),
                             property_content = $this.closest('.ere-property').find('.property-content');
                         $.ajax({
@@ -346,10 +399,10 @@ var ERE = ERE || {};
                                     $newElems = $('.property-item', property_content);
                                     ERE.set_item_effect($newElems, 'show');
                                     property_content.closest('.ere-property').find('.property-paging-wrap').html(paging.html());
-                                    ERE.ere_property_paging();
-                                    ERE.ere_property_paging_control();
+                                    ERE.property_paging();
+                                    ERE.property_paging_control();
                                     ERE.favorite();
-                                    ERE.ere_tooltip();
+                                    ERE.tooltip();
                                     ERE_Compare.register_event_compare();
                                 });
                                 $this.css({
@@ -376,7 +429,7 @@ var ERE = ERE || {};
                 })
             });
         },
-        ere_property_paging_control: function() {
+        property_paging_control: function() {
             $('.paging-navigation', '.ere-property').each(function () {
                 var $this = $(this);
                 if($this.find('a.next').length === 0) {
@@ -386,7 +439,7 @@ var ERE = ERE || {};
                 }
             });
         },
-        ere_move_link_to_carousel: function() {
+        move_link_to_carousel: function() {
             $('.property-carousel').each(function () {
                 var this_elm = $(this);
                 $('.owl-carousel', this_elm).on('owlInitialized',function() {
@@ -409,7 +462,7 @@ var ERE = ERE || {};
             });
         },
 
-        ere_execute_nav: function() {
+        execute_nav: function() {
             $('.ere-property-carousel').each(function () {
                 var this_elm = $(this),
                     navigation_wrap = $('.navigation-wrap', this_elm),
@@ -435,7 +488,7 @@ var ERE = ERE || {};
             }
         },
 
-        ere_execute_slider_nav: function() {
+        execute_slider_nav: function() {
             $('.ere-property-slider.navigation-middle').each(function () {
                 ERE.ere_calc_nav_top($('.owl-carousel', $(this)));
                 $('.owl-carousel', $(this)).on('owlInitialized',function() {
@@ -455,7 +508,7 @@ var ERE = ERE || {};
                 top = Math.floor((wrap_height - content_height) / 2);
             nav.css('top', top + 'px');
         },
-        ere_sync_property_carousel: function($propertySyncWrap) {
+        sync_property_carousel: function($propertySyncWrap) {
             var isRTL = $('body').hasClass('rtl'),
                 $sliderMain = $propertySyncWrap.find('.property-content-slider'),
                 $sliderThumb = $propertySyncWrap.find('.property-image-slider');
@@ -530,11 +583,11 @@ var ERE = ERE || {};
         ERE.init();
     });
     $(window).resize(function () {
-        setTimeout( ERE.ere_execute_nav, 20);
+        setTimeout( ERE.execute_nav, 20);
         setTimeout( function(){
-            ERE.ere_execute_slider_nav();
+            ERE.execute_slider_nav();
             var $property_sync_wrap = $('.pagination-image.ere-property-slider');
-            ERE.ere_sync_property_carousel($property_sync_wrap);
+            ERE.sync_property_carousel($property_sync_wrap);
         }, 10);
     });
 })(jQuery);

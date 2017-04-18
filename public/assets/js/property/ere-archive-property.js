@@ -1,7 +1,7 @@
 (function ($) {
     'use strict';
     $(document).ready(function ($) {
-        function archive_property() {
+        function ere_archive_property() {
             $('.property-filter-placeholder', '.archive-property-action .sort-property').on('click', function(event) {
                 var $this = $(this);
                 event.preventDefault();
@@ -103,7 +103,7 @@
                 });
             });
         }
-        archive_property();
+        ere_archive_property();
         function ere_property_paging_control() {
             $('.paging-navigation', '.ere-property').each(function () {
                 var $this = $(this);

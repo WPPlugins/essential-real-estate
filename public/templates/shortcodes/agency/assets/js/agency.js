@@ -19,7 +19,7 @@
 						});
 						$this.button('loading');
 						var href = $this.attr('href'),
-							data_paged = ERE.getPageNumberFromHref(href),
+							data_paged = ERE.get_page_number_from_href(href),
 							data_contain = $this.closest('.agency-paging-wrap'),
 							agency_content = $this.closest('.ere-agency').find('.agency-content');
 						$.ajax({

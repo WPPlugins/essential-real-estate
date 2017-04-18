@@ -8,7 +8,7 @@ jQuery(document).ready(function ($) {
      * Slider Filter Jquery UI
      */
     $('.ere_widget_search_form').each(function () {
-        var set_slider_filter = function (elm) {
+        var ere_set_slider_filter = function (elm) {
             var $container = elm;
             var min = $container.attr('data-min-default');
             var max = $container.attr('data-max-default');
@@ -53,19 +53,19 @@ jQuery(document).ready(function ($) {
         $(".ere-sliderbar-filter.ere-sliderbar-price").on('register.again', function () {
             $(".ere-sliderbar-filter.ere-sliderbar-price").each(function () {
                 var slider_filter = $(this);
-                set_slider_filter(slider_filter);
+                ere_set_slider_filter(slider_filter);
             });
             $(".ere-sliderbar-filter.ere-sliderbar-area").each(function () {
                 var slider_filter = $(this);
-                set_slider_filter(slider_filter);
+                ere_set_slider_filter(slider_filter);
             });
         });
-        var register_slider_filter = function () {
+        var ere_register_slider_filter = function () {
             $(".ere-sliderbar-filter").each(function () {
                 var slider_filter = $(this);
-                set_slider_filter(slider_filter);
+                ere_set_slider_filter(slider_filter);
             });
         };
-        register_slider_filter();
+        ere_register_slider_filter();
     })
 }); // end document ready

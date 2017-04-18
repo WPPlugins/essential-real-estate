@@ -1,10 +1,16 @@
 Changelog
 =========
+#### 1.0.8 - April 12, 2017
+**New search layout: Mini Search layout**
+**Add option: Show/Hide Contact information if user not login (single property page)**
+
 #### 1.0.7 - April 8, 2017
 **Fixed upload image and allow sort image via frontend**
+
 #### 1.0.6 - April 7, 2017
 **Allow input float number of property area, size,... via backend **
 **Fix mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend**
+
 #### 1.0.5 - March 27, 2017
 **Change search layout**
 **Change default location with Google Maps on New Property page**

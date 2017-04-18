@@ -2938,3 +2938,17 @@ li.right {
 .ere-search-status-tab button {
 	float: right;
 }
+.ere-mini-search-properties .ere-status {
+	left: auto;
+	right: 0;
+}
+.ere-mini-search-properties button {
+	right: auto;
+	left: 0;
+}
+.ere-mini-search-properties select + input {
+	padding-right: 130px;
+}
+.ere-mini-search-properties input {
+	padding-left: 60px;
+}

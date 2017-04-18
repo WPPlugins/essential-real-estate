@@ -105,7 +105,7 @@
                 $('#submit_property_form').validate().settings.ignore = ':not(select:hidden, input:visible, textarea:visible)';
             }
 
-            var geocomplete_map = function ()
+            var ere_geocomplete_map = function ()
             {
                 var property_form=$('input[name="property_form"]').val();
                 $("#geocomplete").geocomplete({
@@ -144,7 +144,7 @@
                     $("#geocomplete").trigger("geocode");
                 });
             };
-            geocomplete_map();
+            ere_geocomplete_map();
 
             $("input[name='agent_display_option']").on('change', function () {
                 $("select[name='property_agent']").hide();
@@ -158,7 +158,7 @@
             /* ------------------------------------------------------------------------ */
             /*	Property additional Features
              /* ------------------------------------------------------------------------ */
-            var execute_additional_order = function () {
+            var ere_execute_additional_order = function () {
                 var $i = 0;
                 $('tr', '#ere_additional_details').each(function () {
                     var input_title = $('input[name*="additional_feature_title"]', $(this)),
@@ -176,7 +176,7 @@
                 handle: ".sort-additional-row",
                 cursor: "move",
                 stop: function (event, ui) {
-                    execute_additional_order();
+                    ere_execute_additional_order();
                 }
             });
 
@@ -203,10 +203,10 @@
                     '</td>' +
                     '</tr>';
                 $('#ere_additional_details').append(new_feature);
-                remove_additional_feature();
+                ere_remove_additional_feature();
             });
 
-            var remove_additional_feature = function () {
+            var ere_remove_additional_feature = function () {
                 $('.remove-additional-feature').on('click', function (event) {
                     event.preventDefault();
                     var $this = $(this),
@@ -217,15 +217,15 @@
                     $this.closest('tr').remove();
                     button_add.data('increment', increment);
                     button_add.attr('data-increment', increment);
-                    execute_additional_order();
+                    ere_execute_additional_order();
                 });
             };
-            remove_additional_feature();
+            ere_remove_additional_feature();
 
             /* ------------------------------------------------------------------------ */
             /*	Floors
              /* ------------------------------------------------------------------------ */
-            var execute_floor_order = function () {
+            var ere_execute_floor_order = function () {
                 var $i = 0;
                 $('tr', '#ere_floors').each(function () {
                     var label_name = $('label[for*="' + ere_metabox_prefix + 'floor_name_"]', $(this)),
@@ -298,7 +298,7 @@
                 handle: ".sort-floors-row",
                 cursor: "move",
                 stop: function (event, ui) {
-                    execute_floor_order();
+                    ere_execute_floor_order();
                 }
             });
 
@@ -388,11 +388,11 @@
                     '</tr>';
 
                 $('#ere_floors').append(new_floor);
-                remove_floor();
-                floor_images();
+                ere_remove_floor();
+                ere_floor_images();
             });
 
-            var remove_floor = function () {
+            var ere_remove_floor = function () {
                 $('.remove-floors-row').on('click', function (event) {
                     event.preventDefault();
                     var $this = $(this),
@@ -403,12 +403,12 @@
                     $this.closest('tr').remove();
                     button_add.data('increment', increment);
                     button_add.attr('data-increment', increment);
-                    execute_floor_order();
+                    ere_execute_floor_order();
                 });
             };
-            remove_floor();
+            ere_remove_floor();
 
-            var execute_floor = function () {
+            var ere_execute_floor = function () {
                 var $this = $('[name="floors_enable"][checked]', '.property-floors-control'),
                     enable_val = $this.val(),
                     floor_data = $this.closest('.property-floors-control').next('.property-floors-data');
@@ -428,9 +428,9 @@
                     });
                 });
             };
-            execute_floor();
+            ere_execute_floor();
             // Property Thumbnails
-            var property_gallery_event = function () {
+            var ere_property_gallery_event = function () {
 
                 // Set Featured Image
                 $('.icon-featured', '.property-media').on('click', function () {
@@ -479,10 +479,10 @@
                 });
             };
 
-            property_gallery_event();
+            ere_property_gallery_event();
 
             // Property Gallery images
-            var property_gallery_images = function () {
+            var ere_property_gallery_images = function () {
 
                 $("#property-thumbs-container").sortable();
 
@@ -545,14 +545,14 @@
                             '</figure>';
 
                         document.getElementById("holder-" + file.id).innerHTML = $html;
-                        property_gallery_event();
+                        ere_property_gallery_event();
                     }
                 });
             };
-            property_gallery_images();
+            ere_property_gallery_images();
 
             // Floor image
-            var floor_images = function () {
+            var ere_floor_images = function () {
 
                 var uploader_floor = new plupload.Uploader({
                     browse_button: '0',
@@ -598,7 +598,7 @@
                     uploader_floor.refresh();
                 });
             };
-            floor_images();
+            ere_floor_images();
         }
     });
     $(window).load(function () {

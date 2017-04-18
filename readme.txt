@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Completely plugins Real Estate. Management system which allows you to own and ma
 == Description ==
 The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
 FREE plugins but already all PREMIUM FEATURES.
+== Translate Language ==
+- Essential Real Estate has been translated into these 1 locales: Hungarian
 
 = Demo with premium theme =
 * [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
@@ -156,6 +158,9 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.8 =
+* New search layot: Mini Search layout
+* Add option: Show/Hide Contact information if user not login (single property page)
 = 1.0.7 =
 * Fixed upload image and allow sort image via frontend
 = 1.0.6 =

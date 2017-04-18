@@ -20,7 +20,7 @@ $text_submit = (!empty($instance['text_submit'])) ? ($instance['text_submit']) :
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_print_styles( ERE_PLUGIN_PREFIX . 'search-form-widget');
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search-form-widget-js', ERE_PLUGIN_URL . 'public/templates/widgets/search-form/assets/js/search-form' . $min_suffix_js . '.js', array(), ERE_PLUGIN_VER, true);
+wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search-form-widget-js', ERE_PLUGIN_URL . 'public/templates/widgets/search-form/assets/js/search-form' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 
 $args = array(
     'post_type' => 'property',
