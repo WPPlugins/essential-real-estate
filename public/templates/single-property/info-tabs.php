@@ -61,6 +61,8 @@ $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_
 
 $property_video = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0] : '';
 $property_video_image = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_image']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_image'][0] : '';
+$property_image_360 = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_image_360', true);
+$property_image_360 = (isset($property_image_360)&& is_array($property_image_360)) ? $property_image_360['url'] : '';
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
 $price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 $property_year = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0] : '';
@@ -99,6 +101,9 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
         <li><a data-toggle="tab" href="#location"><?php esc_html_e('Location', 'essential-real-estate'); ?></a></li>
         <?php if (!empty($property_video)) : ?>
             <li><a data-toggle="tab" href="#video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
+        <?php endif; ?>
+        <?php if (!empty($property_image_360)) : ?>
+            <li><a data-toggle="tab" href="#image360"><?php esc_html_e('Image 360', 'essential-real-estate'); ?></a></li>
         <?php endif; ?>
     </ul>
     <div class="tab-content">
@@ -327,6 +332,12 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                         <?php endif; ?>
                     </div>
                 </div>
+            </div>
+        <?php endif; ?>
+        <?php
+        if (!empty($property_image_360)) :?>
+            <div id="image360" class="tab-pane fade">
+                <iframe width="100%" height="600" scrolling="no" allowfullscreen src="<?php echo ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360); ?>"></iframe>
             </div>
         <?php endif; ?>
     </div>

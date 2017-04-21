@@ -245,7 +245,7 @@
                         label_image_url = $('label[for*="' + ere_metabox_prefix + 'floor_image_url_"]', $(this)),
                         input_image_url = $('input[id*="' + ere_metabox_prefix + 'floor_image_url"]', $(this)),
                         input_image_id = $('input[id*="' + ere_metabox_prefix + 'floor_image_id"]', $(this)),
-                        input_image_button = $('button[class*="floorsImg"]', $(this)),
+                        input_image_button = $('button[class*="ere_floorsImg"]', $(this)),
                         label_description = $('label[for*="' + ere_metabox_prefix + 'floor_description_"]', $(this)),
                         input_description = $('input[id*="' + ere_metabox_prefix + 'floor_description"]', $(this));
 
@@ -367,10 +367,10 @@
                     '<div class="file-upload-block">' +
                     '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_image][url]" type="text" id="' + ere_metabox_prefix + 'floor_image_url_' + row_num + '" class="ere_floor_image_url form-control">' +
                     '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_image][id]" type="hidden" id="' + ere_metabox_prefix + 'floor_image_id_' + row_num + '" class="ere_floor_image_id">' +
-                    '<button id="' + row_num + '" class="floorsImg btn btn-primary">' + floor_upload_text + '</button>' +
+                    '<button id="' + row_num + '" style="position: absolute" title="' + floor_upload_text + '" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>' +
                     '</div>' +
-                    '<div id="plupload-container"></div>' +
-                    '<div id="errors-log"></div>' +
+                    '<div id="ere-floor-plupload-container"></div>' +
+                    '<div id="ere-floor-errors-log"></div>' +
                     '</div>' +
                     '</div>' +
                     '<div class="col-sm-6">' +
@@ -490,7 +490,7 @@
                 var uploader = new plupload.Uploader({
                     browse_button: 'select-images',          // this can be an id of a DOM element or the DOM element itself
                     file_data_name: 'property_upload_file',
-                    container: 'plupload-container',
+                    container: 'ere-gallery-plupload-container',
                     drop_element: 'drag-and-drop',
                     multi_selection: true,
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
@@ -525,7 +525,7 @@
                 });
 
                 uploader.bind('Error', function (up, err) {
-                    document.getElementById('errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                    document.getElementById('ere-gallery-errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
                 });
 
                 uploader.bind('FileUploaded', function (up, file, ajax_response) {
@@ -550,14 +550,60 @@
                 });
             };
             ere_property_gallery_images();
+            // Image 360
+            var ere_image_360 = function () {
 
+                var uploader_image_360 = new plupload.Uploader({
+                    browse_button: 'select-images-360',
+                    file_data_name: 'property_upload_file',
+                    container: 'ere-image-360-plupload-container',
+                    drop_element: 'drag-and-drop',
+                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
+                    filters: {
+                        mime_types: [
+                            {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
+                        ],
+                        max_file_size: image_max_file_size,
+                        prevent_duplicates: true
+                    }
+                });
+                uploader_image_360.init();
+
+                uploader_image_360.bind('FilesAdded', function (up, files) {
+                    var maxfiles = max_property_images;
+                    if (up.files.length > maxfiles) {
+                        up.splice(maxfiles);
+                        alert('no more than ' + maxfiles + ' file(s)');
+                        return;
+                    }
+                    plupload.each(files, function (file) {
+
+                    });
+                    up.refresh();
+                    uploader_image_360.start();
+                });
+                uploader_image_360.bind('Error', function (up, err) {
+                    document.getElementById('ere-image-360-errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                });
+                uploader_image_360.bind('FileUploaded', function (up, file, ajax_response) {
+                    var response = $.parseJSON(ajax_response.response);
+                    if (response.success) {
+                        $('.ere_image_360_url').val(response.full_image);
+                        $('.ere_image_360_id').val(response.attachment_id);
+                        var plugin_url=$('#ere-property-image-360-view').attr('data-plugin-url');
+                        var _iframe='<iframe width="100%" height="200" scrolling="no" allowfullscreen src="'+ plugin_url +'public/assets/packages/vr-view/index.html?image='+ response.full_image+'"></iframe>';
+                        $('#ere-property-image-360-view').html(_iframe);
+                    }
+                });
+            };
+            ere_image_360();
             // Floor image
             var ere_floor_images = function () {
 
                 var uploader_floor = new plupload.Uploader({
                     browse_button: '0',
                     file_data_name: 'property_upload_file',
-                    container: 'plupload-container',
+                    container: 'ere-floor-plupload-container',
                     drop_element: 'drag-and-drop',
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
@@ -583,7 +629,9 @@
                     up.refresh();
                     uploader_floor.start();
                 });
-
+                uploader_floor.bind('Error', function (up, err) {
+                    document.getElementById('ere-floor-errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                });
                 var current_button_id;
                 uploader_floor.bind('FileUploaded', function (up, file, ajax_response) {
                     var response = $.parseJSON(ajax_response.response);
@@ -592,7 +640,7 @@
                         $('#' + current_button_id).parents('tr').find('.ere_floor_image_id').val(response.attachment_id);
                     }
                 });
-                $('.floorsImg').mouseenter(function () {
+                $('.ere_floorsImg').mouseenter(function () {
                     current_button_id = $(this).attr('id');
                     uploader_floor.setOption("browse_button", $(this).attr('id'));
                     uploader_floor.refresh();

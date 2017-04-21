@@ -205,7 +205,13 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				if ( isset( $_POST['property_video_url'] ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_video_url', sanitize_text_field( $_POST['property_video_url'] ) );
 				}
-
+				if ( isset( $_POST['property_image_360_id'] ) && isset( $_POST['property_image_360_url'] )) {
+					$property_image_360=array(
+						'id'=>$_POST['property_image_360_id'],
+						'url'=>$_POST['property_image_360_url'],
+					);
+					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_image_360', $property_image_360);
+				}
 				if ( isset( $_POST['property_image_ids'] ) ) {
 					if ( ! empty( $_POST['property_image_ids'] ) && is_array( $_POST['property_image_ids'] ) ) {
 						$property_image_ids = array();

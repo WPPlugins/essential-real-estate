@@ -179,7 +179,7 @@ if (!class_exists('ERE_Public')) {
                 'floor_price_postfix_text' => esc_html__('Floor Price Postfix', 'essential-real-estate'),
                 'floor_image_text' => esc_html__('Floor Image', 'essential-real-estate'),
                 'floor_description_text' => esc_html__('Floor Description', 'essential-real-estate'),
-                'floor_upload_text' => esc_html__('Upload', 'essential-real-estate'),
+                'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
                 'property_title' => isset ($property_req_fields['title']) ? $property_req_fields['title'] : "",
                 'property_type' => isset ($property_req_fields['property_type']) ? $property_req_fields['property_type'] : "",
                 'property_status' => isset ($property_req_fields['property_status']) ? $property_req_fields['property_status'] : "",

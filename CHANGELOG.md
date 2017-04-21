@@ -1,7 +1,12 @@
 Changelog
 =========
+#### 1.0.9 - April 20, 2017
+**New feature: Property Image 360**
+**Allow zoom image gallery, image floor on single property page**
+**Allow config show/hide register tab on Login & Register popup**
+
 #### 1.0.8 - April 12, 2017
-**New search layout: Mini Search layout**
+**New search layot: Mini Search layout**
 **Add option: Show/Hide Contact information if user not login (single property page)**
 
 #### 1.0.7 - April 8, 2017

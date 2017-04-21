@@ -1315,7 +1315,7 @@
     display: table-cell;
     width: 100%;
     text-align: right;
-	padding-left: 10px;
+    padding-left: 10px;
     font-weight: 400;
     color: #8f8f8f;
 }
@@ -2077,4 +2077,24 @@ li.right {
     display: inline-block;
     -webkit-font-smoothing: antialiased;
     font:400 20px/1 dashicons;
+}
+.file-upload-block
+{
+    position: relative;
+}
+.file-upload-block input
+{
+    padding-right: 44px !important;
+}
+.file-upload-block button
+{
+    top: 0;
+    right: 0;
+    height: 44px;
+    width: 44px;
+    padding: 0;
+}
+.file-upload-block button i
+{
+    font-size: 20px;
 }

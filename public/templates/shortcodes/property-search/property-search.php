@@ -43,7 +43,14 @@ extract(shortcode_atts(array(
 if($is_page_search == '1'){
     $request_cities = isset($_GET['cities']) ? $_GET['cities'] : '';
 }else{
-    $request_cities = isset($_GET['cities']) ? $_GET['cities'] : $initial_city;
+    if ($map_search_enable === 'true')
+    {
+        $request_cities=$initial_city;
+    }
+    else
+    {
+        $request_cities='';
+    }
 }
 $request_keyword_title = isset($_GET['title']) ? $_GET['title'] : '';
 $request_keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';

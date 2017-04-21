@@ -3,6 +3,11 @@
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                     aria-hidden="true">&times;</span></button>
+            <?php
+            $enable_register_tab = ere_get_option('enable_register_tab', 1);
+            if($enable_register_tab==0):
+                echo do_shortcode('[ere_login]');
+            else:?>
             <ul class="nav nav-tabs">
                 <li class="active">
                     <a href="#login" data-toggle="tab"><?php esc_html_e('Log in', 'essential-real-estate'); ?></a>
@@ -18,6 +23,7 @@
                     <?php echo do_shortcode('[ere_register]'); ?>
                 </div>
             </div>
+            <?php endif;?>
         </div>
     </div>
 </div>

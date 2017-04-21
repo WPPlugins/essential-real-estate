@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,6 @@ The latest plugins Real Estate you want. Completely all features, easy customize
 FREE plugins but already all PREMIUM FEATURES.
 == Translate Language ==
 - Essential Real Estate has been translated into these 1 locales: Hungarian
-
 = Demo with premium theme =
 * [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
 * [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
@@ -158,6 +157,10 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.0.9 =
+* New feature: Property Image 360
+* Allow zoom image gallery, image floor on single property page
+* Allow config show/hide register tab on Login & Register popup
 = 1.0.8 =
 * New search layot: Mini Search layout
 * Add option: Show/Hide Contact information if user not login (single property page)

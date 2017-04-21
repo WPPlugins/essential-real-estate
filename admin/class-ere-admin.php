@@ -524,7 +524,18 @@ if (!class_exists('ERE_Admin')) {
                             ),
                         )
                     ),
-
+                    array(
+                        'id' => "{$meta_prefix}image360_tab",
+                        'title' => esc_html__('Image 360', 'essential-real-estate'),
+                        'icon' => 'dashicons dashicons-format-image',
+                        'fields' => array(
+                            array(
+                                'id' => "{$meta_prefix}property_image_360",
+                                'title' => esc_html__('Property Image 360', 'essential-real-estate'),
+                                'type' => 'image',
+                            ),
+                        )
+                    ),
                     array(
                         'id' => "{$meta_prefix}agent_tab",
                         'title' => esc_html__('Agent', 'essential-real-estate'),
@@ -1437,7 +1448,7 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             array(
                                 'id' => 'become_agent_terms_condition',
-                                'title' => esc_html__('Become An Agent Terms & Conditions', 'essential-real-estate'),
+                                'title' => esc_html__('Become an agent Terms & Conditions', 'essential-real-estate'),
                                 'subtitle' => esc_html__('Select terms & conditions page', 'essential-real-estate'),
                                 'type' => 'select',
                                 'data' => 'page',
@@ -1486,6 +1497,16 @@ if (!class_exists('ERE_Admin')) {
                                     '0' => esc_html__('No', 'essential-real-estate'),
                                 ),
                                 'default' => '0',
+                            ),
+                            array(
+                                'id' => 'enable_register_tab',
+                                'title' => esc_html__('Enable Register tab on Login & Register popup', 'essential-real-estate'),
+                                'type' => 'button_set',
+                                'options' => array(
+                                    '1' => esc_html__('Yes', 'essential-real-estate'),
+                                    '0' => esc_html__('No', 'essential-real-estate'),
+                                ),
+                                'default' => '1',
                             ),
                         ),
                     ),
@@ -1592,6 +1613,7 @@ if (!class_exists('ERE_Admin')) {
                                     'property_garage_size' => esc_html__('Garage Size', 'essential-real-estate'),
                                     'property_year' => esc_html__('Year Build', 'essential-real-estate'),
                                     'property_video_url'=> esc_html__('Video Url', 'essential-real-estate'),
+                                    'property_image_360'=> esc_html__('Image 360', 'essential-real-estate'),
                                     'additional_details' => esc_html__('Additional Details', 'essential-real-estate'),
                                     //Location
                                     'property_map_address' => esc_html__('Map Address', 'essential-real-estate'),
@@ -2274,7 +2296,6 @@ if (!class_exists('ERE_Admin')) {
                                         'options' => array(
                                             'property-grid' => esc_html__('Grid', 'essential-real-estate'),
                                             'property-list' => esc_html__('List', 'essential-real-estate'),
-                                            'property-zigzac' => esc_html__('Zig Zac', 'essential-real-estate'),
                                         ),
                                         'default' => 'property-grid',
                                     ),

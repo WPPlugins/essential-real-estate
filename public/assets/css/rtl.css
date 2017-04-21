@@ -2952,3 +2952,11 @@ li.right {
 .ere-mini-search-properties input {
 	padding-left: 60px;
 }
+.file-upload-block input {
+	padding-right: 10px !important;
+	padding-left: 44px !important;
+}
+.file-upload-block button {
+	right: auto;
+	left: 0;
+}

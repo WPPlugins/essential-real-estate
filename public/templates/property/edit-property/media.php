@@ -5,10 +5,12 @@
  * Date: 18/11/16
  * Time: 5:44 PM
  */
-global $property_data;
+global $property_data,$hide_property_fields;
 ?>
 <div class="property-fields-wrap">
-    <h3 class="property-fields-title"><?php esc_html_e('Property media', 'essential-real-estate'); ?></h3>
+    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+        <h2><?php esc_html_e( 'Property Media', 'essential-real-estate' ); ?></h2>
+    </div>
     <div class="property-fields property-media">
         <div class="media-gallery">
             <div class="row">
@@ -61,7 +63,37 @@ global $property_data;
             <a id="select-images" href="javascript:;"
                class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></a>
         </div>
-        <div id="plupload-container"></div>
-        <div id="errors-log"></div>
+        <div id="ere-gallery-plupload-container"></div>
+        <div id="ere-gallery-errors-log"></div>
+        <?php if (!in_array("property_image_360", $hide_property_fields)) :
+            $property_image_360_arr = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_image_360', false );
+            $property_image_360_id=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['id']: '';
+            $property_image_360_url=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['url']: '';
+        ?>
+        <div class="property-image-360 mg-top-60 row">
+            <div class="col-md-8 col-sm-6">
+                <h4><?php esc_html_e('Image 360', 'essential-real-estate'); ?></h4>
+                <div class="file-upload-block">
+                    <input
+                        name="property_image_360_url"
+                        type="text"
+                        id="image_360_url"
+                        class="ere_image_360_url form-control" value="<?php echo esc_url($property_image_360_url); ?>">
+                    <button id="select-images-360" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_image360"><i class="fa fa-file-image-o"></i></button>
+                    <input type="hidden" class="ere_image_360_id"
+                           name="property_image_360_id"
+                           value="<?php echo esc_attr($property_image_360_id); ?>" id="ere_image_360_id"/>
+
+                </div>
+                <div id="ere-image-360-plupload-container"></div>
+                <div id="ere-image-360-errors-log"></div>
+            </div>
+            <?php if(!empty($property_image_360_url)):?>
+            <div class="col-md-4 col-sm-6" id="ere-property-image-360-view" data-plugin-url="<?php echo ERE_PLUGIN_URL; ?>">
+                <iframe width="100%" height="200" scrolling="no" allowfullscreen src="<?php echo ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360_url); ?>"></iframe>
+            </div>
+            <?php endif;?>
+        </div>
+        <?php endif; ?>
     </div>
 </div>
