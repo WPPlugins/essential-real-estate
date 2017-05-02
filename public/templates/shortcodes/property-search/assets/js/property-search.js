@@ -1,5 +1,6 @@
 jQuery(document).ready(function ($) {
     "use strict";
+    var ajaxurl = ere_search_vars.ajax_url;
     $('.btn-status-filter','.ere-search-status-tab').on('click', function (e) {
         e.preventDefault();
         $(this).parent().find('input').val($(this).data("value"));
@@ -160,9 +161,6 @@ jQuery(document).ready(function ($) {
             } else {
                 input.attr('value', '0');
             }
-
-            var current_form = $(this).parents('.search-properties-form');
-            ere_search_on_change_value(current_form);
         });
     });
 
@@ -185,8 +183,6 @@ jQuery(document).ready(function ($) {
                 $button.find('.show-featured-text').removeClass('hide');
                 input.attr('value', '0');
             }
-            var current_form = $(this).parents('.search-properties-form');
-            ere_search_on_change_value(current_form);
         });
     });
 
@@ -202,8 +198,7 @@ jQuery(document).ready(function ($) {
                 delay: 300,
                 minLength: 1,
                 change: function () {
-                    var current_form = $(this).parents('.search-properties-form');
-                    ere_search_on_change_value(current_form);
+
                 }
             });
             ere_auto.autocomplete('option', 'change');
@@ -263,68 +258,5 @@ jQuery(document).ready(function ($) {
             }).bind();
         };
         ere_title_auto_complete();
-
-        var ajaxurl = ere_search_vars.ajax_url;
-        //Search on change price ajax
-        var ere_search_on_change_value = function (current_form) {
-            var type = current_form.find('select[name="types"]').val();
-            var status = current_form.find('select[name="status"]').val();
-            if(status==undefined)
-            {
-                status = current_form.find('input[name="status"]').val();
-            }
-            ere_ajax_search_on_change_value(type, status);
-        };
-        var ere_ajax_search_on_change_value = function (type, status) {
-            $.ajax({
-                type: 'POST',
-                dataType: 'json',
-                url: ajaxurl,
-                data: {
-                    'action': 'ere_ajax_search_on_change_value',
-                    'type': type,
-                    'status': status
-                },
-                success: function (data) {
-                    if (data.success === true) {
-                        var price_array = data.property_price,
-                            area_array = data.property_area;
-
-                        /* Check and change price*/
-                        if (price_array !== '' && price_array != null && price_array.length > 1) {
-                            var min_price = Math.min.apply(null, price_array),
-                                max_price = Math.max.apply(null, price_array);
-                            $('.ere-sliderbar-price.ere-sliderbar-filter').attr('data-min-default', min_price);
-                            $('.ere-sliderbar-price.ere-sliderbar-filter').attr('data-max-default', max_price);
-                            $('.ere-sliderbar-price.ere-sliderbar-filter').attr('data-min', min_price);
-                            $('.ere-sliderbar-price.ere-sliderbar-filter').attr('data-max', max_price);
-                            $('.ere-sliderbar-price span.min-value').html(ERE.number_format(min_price));
-                            $('.ere-sliderbar-price span.max-value').html(ERE.number_format(max_price));
-                            $('.ere-sliderbar-price.ere-sliderbar-filter input[name="min-price"]').attr('value', min_price);
-                            $('.ere-sliderbar-price.ere-sliderbar-filter input[name="max-price"]').attr('value', max_price);
-                        }
-                        /* Check and change area*/
-                        if (area_array !== '' && area_array != null && area_array.length > 1) {
-                            var min_area = Math.min.apply(null, area_array),
-                                max_area = Math.max.apply(null, area_array);
-                            $('.ere-sliderbar-area.ere-sliderbar-filter').attr('data-min-default', min_area);
-                            $('.ere-sliderbar-area.ere-sliderbar-filter').attr('data-max-default', max_area);
-                            $('.ere-sliderbar-area.ere-sliderbar-filter').attr('data-min', min_area);
-                            $('.ere-sliderbar-area.ere-sliderbar-filter').attr('data-max', max_area);
-                            $('.ere-sliderbar-area span.min-value').html(ERE.number_format(min_area));
-                            $('.ere-sliderbar-area span.max-value').html(ERE.number_format(max_area));
-                            $('.ere-sliderbar-area.ere-sliderbar-filter input[name="min-area"]').attr('value', min_area);
-                            $('.ere-sliderbar-area.ere-sliderbar-filter input[name="max-area"]').attr('value', max_area);
-                        }
-                        var sliderPrice = $('.ere-sliderbar-filter');
-                        sliderPrice.trigger('register.again');
-                    }
-                },
-                error: function (xhr) {
-                    var err = eval("(" + xhr.responseText + ")");
-                    console.log(err.Message);
-                }
-            });
-        };
     }
 });

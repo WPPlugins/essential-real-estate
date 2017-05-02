@@ -24,8 +24,10 @@ wp_enqueue_style('lightgallery-all');
 	* @hooked single_property_info_tabs - 15
 	* @hooked single_property_floors - 20
 	* @hooked single_property_map_directions - 25
-	* @hooked single_property_near_place - 30
-	* @hooked single_property_contact_agent - 35
+	* @hooked single_property_nearby_places - 30
+	* @hooked single_property_walk_score - 35
+	* @hooked single_property_contact_agent - 40
+	* @hooked single_property_info_footer - 90
 	*/
 	do_action( 'ere_single_property_summary' ); ?>
 	<?php

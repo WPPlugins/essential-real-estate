@@ -45,7 +45,10 @@ if (!class_exists('ERE_User_Package_Admin')) {
             $expired_date = $ere_package->get_expired_date($package_id, $package_user_id);
             switch ($column) {
                 case 'user_id':
-                    echo esc_attr($user_info->display_name);
+                    if($user_info)
+                    {
+                        echo esc_attr($user_info->display_name);
+                    }
                     break;
                 case 'package':
                     echo esc_attr($package_name);
@@ -105,6 +108,47 @@ if (!class_exists('ERE_User_Package_Admin')) {
                 return $user_package_url_slug;
             }
             return $existing_slug;
+        }
+
+        /**
+         * filter_restrict_manage_user_package
+         */
+        public function filter_restrict_manage_user_package() {
+            global $typenow;
+            $post_type = 'user_package';
+            if ($typenow == $post_type){?>
+                <input type="text" placeholder="<?php esc_html_e('Buyer','essential-real-estate');?>" name="package_user" value="<?php echo (isset($_GET['package_user'])? $_GET['package_user']:'');?>">
+            <?php }
+        }
+
+        /**
+         * user_package_filter
+         * @param $query
+         */
+        public function user_package_filter($query) {
+            global $pagenow;
+            $post_type = 'user_package';
+            $q_vars    = &$query->query_vars;$filter_arr=array();
+            if ($pagenow == 'edit.php' && isset($q_vars['post_type']) && $q_vars['post_type'] == $post_type)
+            {
+                if(isset($_GET['package_user']) && $_GET['package_user'] != '')
+                {
+                    $user = get_user_by('login',$_GET['package_user']);
+                    $user_id=-1;
+                    if($user)
+                    {
+                        $user_id=$user->ID;
+                    }
+                    $filter_arr[] = array(
+                        'key' =>ERE_METABOX_PREFIX. 'package_user_id',
+                        'value' =>  $user_id,
+                        'compare' => 'IN',
+                    );
+                }
+                if (! empty($filter_arr) ) {
+                    $q_vars['meta_query'] = $filter_arr;
+                }
+            }
         }
     }
 }

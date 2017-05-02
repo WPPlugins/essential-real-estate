@@ -1,52 +1,12 @@
-.widefat .column-ere_actions {
-    text-align: right;
-    width: 128px;
-}
-.widefat .column-ere_actions strong {
-    display: block;
-    margin-bottom: .2em;
-}
-.widefat .column-ere_actions .actions {
-    padding-top: 2px;
-}
-.widefat .column-ere_actions a.button {
-    display: inline-block;
-    margin: 0 0 2px 4px;
-    cursor: pointer;
-    padding: 0 6px !important;
-    font-size: 1em !important;
-    line-height: 2em !important;
+.column-thumb
+{
+    width: 70px !important;
     overflow: hidden;
 }
-.widefat .column-ere_actions a.button-icon {
-    width: 2em !important;
-    padding: 0 !important;
-}
-.widefat .column-ere_actions a.button-icon:before {
-    float: left;
-    width: 2em !important;
-    line-height: 2em;
-    text-align: center;
-}
-.widefat .column-ere_actions .icon-view:before {
-    content: "\f177";
-    font-family: dashicons;
-}
-.widefat .column-ere_actions .icon-edit:before {
-    content: "\f464";
-    font-family: dashicons;
-}
-.widefat .column-ere_actions .icon-delete:before {
-    content: "\f182";
-    font-family: dashicons;
-}
-.widefat .column-ere_actions .icon-approve:before {
-    content: "\f147";
-    font-family: dashicons;
-}
-.widefat .column-ere_actions .icon-expired:before {
-    content: "\f160";
-    font-family: dashicons;
+.column-thumb img
+{
+    max-width: 70px;
+    height: auto;
 }
 .widefat .icon-star:before {
     content: "\f155";
@@ -150,4 +110,8 @@
     background-image: none;
     color: #fb6a19;
     font-size: 30px;
+}
+.accent-color
+{
+    color: #fb6a19 !important;
 }

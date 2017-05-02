@@ -45,9 +45,10 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_tabs', 15);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_floors', 20);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_map_directions', 25);
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_near_place', 30);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_nearby_places', 30);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 35);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 40);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_footer', 90);
             //Single Property property_info_header_main
             $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
             //Single Agent
@@ -319,6 +320,13 @@ if (!class_exists('ERE_Template_Hooks')) {
             ere_get_template('single-property/info-header.php');
         }
         /**
+         * single_property_info_footer
+         */
+        public function single_property_info_footer()
+        {
+            ere_get_template('single-property/info-footer.php');
+        }
+        /**
          * single_property_info_header_title
          */
         public function single_property_info_header_title()
@@ -373,18 +381,18 @@ if (!class_exists('ERE_Template_Hooks')) {
         }
 
         /**
-         * single_property_near_place
+         * single_property_nearby_places
          */
-        public function single_property_near_place()
+        public function single_property_nearby_places()
         {
             global $post;
-            $enable_near_place = ere_get_option('enable_near_place', 1);
-            if ($enable_near_place == 1):?>
-                <div class="property-near-place mg-bottom-60 sm-mg-bottom-40">
+            $enable_nearby_places = ere_get_option('enable_nearby_places', 1);
+            if ($enable_nearby_places == 1):?>
+                <div class="property-nearby-places mg-bottom-60 sm-mg-bottom-40">
                     <div class="ere-heading-style2 mg-bottom-35 text-left">
-                        <h2><?php esc_html_e('Near Place', 'essential-real-estate'); ?></h2>
+                        <h2><?php esc_html_e('Nearby Places', 'essential-real-estate'); ?></h2>
                     </div>
-                    <?php ere_get_template('single-property/near-place.php', array('property_id' => $post->ID)); ?>
+                    <?php ere_get_template('single-property/nearby-places.php', array('property_id' => $post->ID)); ?>
                 </div>
             <?php endif;
         }

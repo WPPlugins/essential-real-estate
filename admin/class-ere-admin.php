@@ -59,7 +59,7 @@ if (!class_exists('ERE_Admin')) {
          */
         public function image_default_dir($args)
         {
-            return array('url'=> ERE_PLUGIN_URL .'admin/assets/images/nearplace/', 'dir'=>ERE_PLUGIN_DIR.'admin/assets/images/nearplace/');
+            return array('url'=> ERE_PLUGIN_URL .'admin/assets/images/nearby-places/', 'dir'=>ERE_PLUGIN_DIR.'admin/assets/images/nearby-places/');
         }
         /**
          * Get user_package capabilities
@@ -70,6 +70,7 @@ if (!class_exists('ERE_Admin')) {
             $caps = array(
                 'create_posts' => 'do_not_allow',
                 'edit_post' => 'edit_user_packages',
+                'delete_posts'=>'do_not_allow'
             );
             return apply_filters('get_user_package_capabilities', $caps);
         }
@@ -83,6 +84,7 @@ if (!class_exists('ERE_Admin')) {
             $caps = array(
                 'create_posts' => 'do_not_allow',
                 'edit_post' => 'edit_invoices',
+                'delete_posts'=>'do_not_allow'
             );
             return apply_filters('get_invoice_capabilities', $caps);
         }
@@ -92,6 +94,7 @@ if (!class_exists('ERE_Admin')) {
             $caps = array(
                 'create_posts' => 'do_not_allow',
                 'edit_post' => 'edit_trans_logs',
+                'delete_posts'=>'do_not_allow'
             );
             return apply_filters('get_trans_log_capabilities', $caps);
         }
@@ -108,6 +111,15 @@ if (!class_exists('ERE_Admin')) {
                 'show_in_admin_all_list' => true,
                 'show_in_admin_status_list' => true,
                 'label_count' => _n_noop('Expired <span class="count">(%s)</span>', 'Expired <span class="count">(%s)</span>', 'essential-real-estate'),
+            ));
+            register_post_status('hidden', array(
+                'label' => _x('Hidden', 'post status', 'essential-real-estate'),
+                'public' => true,
+                'protected' => true,
+                'exclude_from_search' => true,
+                'show_in_admin_all_list' => true,
+                'show_in_admin_status_list' => true,
+                'label_count' => _n_noop('Hidden <span class="count">(%s)</span>', 'Hidden <span class="count">(%s)</span>', 'essential-real-estate'),
             ));
         }
         /**
@@ -525,14 +537,32 @@ if (!class_exists('ERE_Admin')) {
                         )
                     ),
                     array(
-                        'id' => "{$meta_prefix}image360_tab",
-                        'title' => esc_html__('Image 360', 'essential-real-estate'),
+                        'id' => "{$meta_prefix}virtual_tour_tab",
+                        'title' => esc_html__('Virtual Tour', 'essential-real-estate'),
                         'icon' => 'dashicons dashicons-format-image',
                         'fields' => array(
+                            array(
+                                'id' => "{$meta_prefix}property_virtual_tour_type",
+                                'title' => esc_html__('Virtual Tour', 'essential-real-estate'),
+                                'type' => 'button_set',
+                                'options' => array(
+                                    '1' => esc_html__('Embeded code', 'essential-real-estate'),
+                                    '0' => esc_html__('Upload image', 'essential-real-estate'),
+                                ),
+                                'default' => '0',
+                            ),
+                            array(
+                                'id' => "{$meta_prefix}property_virtual_tour",
+                                'title' => esc_html__('Enter virtual tour embeded code', 'essential-real-estate'),
+                                'type' => 'textarea',
+                                'default' => '',
+                                'required' => array("{$meta_prefix}property_virtual_tour_type", '=', '1')
+                            ),
                             array(
                                 'id' => "{$meta_prefix}property_image_360",
                                 'title' => esc_html__('Property Image 360', 'essential-real-estate'),
                                 'type' => 'image',
+                                'required' => array("{$meta_prefix}property_virtual_tour_type", '=', '0'),
                             ),
                         )
                     ),
@@ -1704,14 +1734,14 @@ if (!class_exists('ERE_Admin')) {
                         ),
                     ),
                     array(
-                        'id' => 'ere_near_place_option',
-                        'title' => esc_html__('Near Place', 'essential-real-estate'),
+                        'id' => 'ere_nearby_places_option',
+                        'title' => esc_html__('Nearby Places', 'essential-real-estate'),
                         'icon' => 'dashicons-location-alt',
                         'fields' => array(
                             array(
-                                'id' => 'enable_near_place',
-                                'title' => esc_html__('Enable Near Place', 'essential-real-estate'),
-                                'subtitle' => esc_html__('Enable near place on single property page?', 'essential-real-estate'),
+                                'id' => 'enable_nearby_places',
+                                'title' => esc_html__('Enable Nearby Places', 'essential-real-estate'),
+                                'subtitle' => esc_html__('Enable Nearby Places on single property page?', 'essential-real-estate'),
                                 'type' => 'button_set',
                                 'options' => array(
                                     '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -1720,7 +1750,7 @@ if (!class_exists('ERE_Admin')) {
                                 'default' => '1',
                             ),
                             array(
-                                'id' => 'near_place_rank_by',
+                                'id' => 'nearby_places_rank_by',
                                 'title' => esc_html__('Rank by', 'essential-real-estate'),
                                 'subtitle' => esc_html__('Select options', 'essential-real-estate'),
                                 'type' => 'select',
@@ -1728,18 +1758,18 @@ if (!class_exists('ERE_Admin')) {
                                     "default" => esc_html__('Prominence', 'essential-real-estate'),
                                     "distance" => esc_html__('Distance', 'essential-real-estate'),
                                 ),
-                                'required' => array('enable_near_place', '=', '1')
+                                'required' => array('enable_nearby_places', '=', '1')
                             ),
                             array(
-                                'id' => 'near_place_radius',
+                                'id' => 'nearby_places_radius',
                                 'title' => esc_html__('Radius', 'essential-real-estate'),
                                 'subtitle' => esc_html__('Radius', 'essential-real-estate'),
                                 'desc' => esc_html__('Enter radius (meter)', 'essential-real-estate'),
                                 'type' => 'text',
                                 'default' => '5000',
                                 'required' => array(
-                                    array('near_place_rank_by', '=', 'default'),
-                                    array('enable_near_place', '=', '1')
+                                    array('nearby_places_rank_by', '=', 'default'),
+                                    array('enable_nearby_places', '=', '1')
                                 )
                             ),
                             array(
@@ -1747,10 +1777,10 @@ if (!class_exists('ERE_Admin')) {
                                 'type' => 'text',
                                 'title' => esc_html__('Set Map Height', 'essential-real-estate'),
                                 'default' => '475',
-                                'required' => array('enable_near_place', '=', '1')
+                                'required' => array('enable_nearby_places', '=', '1')
                             ),
                             array(
-                                'id' => 'near_place_distance_in',
+                                'id' => 'nearby_places_distance_in',
                                 'title' => esc_html__('Near by places distance in', 'essential-real-estate'),
                                 'subtitle' => esc_html__('Select options', 'essential-real-estate'),
                                 'type' => 'select',
@@ -1759,11 +1789,11 @@ if (!class_exists('ERE_Admin')) {
                                     "km" => esc_html__('Km', 'essential-real-estate'),
                                     "mi" => esc_html__('Mile', 'essential-real-estate'),
                                 ),
-                                'required' => array('enable_near_place', '=', '1')
+                                'required' => array('enable_nearby_places', '=', '1')
                             ),
                             array(
-                                'id' => 'near_place_field',
-                                'title' => esc_html__('Near Place Field', 'essential-real-estate'),
+                                'id' => 'nearby_places_field',
+                                'title' => esc_html__('Nearby Places Field', 'essential-real-estate'),
                                 'type' => 'panel',
                                 'sort' => false,
                                 'fields' => array(
@@ -1772,7 +1802,7 @@ if (!class_exists('ERE_Admin')) {
                                         'col' => '12',
                                         'fields' => array(
                                             array(
-                                                'id' => 'near_place_select_field_type',
+                                                'id' => 'nearby_places_select_field_type',
                                                 'title' => esc_html__('Type Place', 'essential-real-estate'),
                                                 'subtitle' => esc_html__('Select options', 'essential-real-estate'),
                                                 'type' => 'select',
@@ -1854,7 +1884,7 @@ if (!class_exists('ERE_Admin')) {
                                                 'default' => 'school',
                                             ),
                                             array(
-                                                'id' => 'near_place_field_label',
+                                                'id' => 'nearby_places_field_label',
                                                 'title' => esc_html__('Label Place', 'essential-real-estate'),
                                                 'subtitle' => esc_html__('Enter label place', 'essential-real-estate'),
                                                 'type' => 'text',
@@ -1862,17 +1892,17 @@ if (!class_exists('ERE_Admin')) {
                                                 'panel_title' => true,
                                             ),
                                             array(
-                                                'id' => 'near_place_field_icon',
+                                                'id' => 'nearby_places_field_icon',
                                                 'title' => esc_html__('Image Icon Place', 'essential-real-estate'),
                                                 'subtitle' => esc_html__('Image field default options', 'essential-real-estate'),
                                                 'type' => 'image',
-                                                'images_select_text'=>esc_html__('Select Nearplace Images', 'essential-real-estate'),
+                                                'images_select_text'=>esc_html__('Select Nearbey places Images', 'essential-real-estate'),
                                                 'default' => ERE_PLUGIN_URL . 'public/assets/images/school-icon.png',
                                             ),
                                         ),
                                     ),
                                 ),
-                                'required' => array('enable_near_place', '=', '1')
+                                'required' => array('enable_nearby_places', '=', '1')
                             ),
                         ),
                     ),

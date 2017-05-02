@@ -63,6 +63,14 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
+                    array(
+                        'type' => 'checkbox',
+                        'heading' => esc_html__('Property Featured', 'essential-real-estate'),
+                        'param_name' => 'property_featured',
+                        'std' => 'false',
+                        'group' => esc_html__('Filter Property', 'essential-real-estate'),
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
 					array(
 						'type' => 'textfield',
 						'heading' => esc_html__('Items Amount', 'essential-real-estate'),
@@ -336,6 +344,14 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
+                    array(
+                        'type' => 'checkbox',
+                        'heading' => esc_html__('Property Featured', 'essential-real-estate'),
+                        'param_name' => 'property_featured',
+                        'std' => 'false',
+                        'group' => esc_html__('Filter Property', 'essential-real-estate'),
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
 					array(
 						'type' => 'textfield',
 						'heading' => esc_html__('Image Size', 'essential-real-estate'),
@@ -435,6 +451,14 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
+                    array(
+                        'type' => 'checkbox',
+                        'heading' => esc_html__('Property Featured', 'essential-real-estate'),
+                        'param_name' => 'property_featured',
+                        'std' => 'false',
+                        'group' => esc_html__('Filter Property', 'essential-real-estate'),
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
 					array(
 						'type' => 'textfield',
 						'heading' => esc_html__('Image Size', 'essential-real-estate'),
@@ -529,6 +553,14 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
+                    array(
+                        'type' => 'checkbox',
+                        'heading' => esc_html__('Property Featured', 'essential-real-estate'),
+                        'param_name' => 'property_featured',
+                        'std' => 'false',
+                        'group' => esc_html__('Filter Property', 'essential-real-estate'),
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
 					array(
 						'type' => 'textfield',
 						'heading' => esc_html__('Title', 'essential-real-estate'),

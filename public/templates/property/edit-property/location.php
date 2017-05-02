@@ -140,7 +140,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                        placeholder="<?php esc_html_e('Enter google maps longitude', 'essential-real-estate'); ?>">
             </div>
             <div class="form-group">
-                <input id="find" type="button" class="btn btn-primary btn-block" value="<?php esc_html_e('Place the pin the address above', 'essential-real-estate'); ?>">
+                <input id="find" type="button" class="btn btn-primary btn-block" title="<?php esc_html_e('Place the pin the address above', 'essential-real-estate'); ?>" value="<?php esc_html_e('Pin address', 'essential-real-estate'); ?>">
                 <a id="reset" href="#"
                    style="display:none;"><?php esc_html_e('Reset Marker', 'essential-real-estate'); ?></a>
             </div>

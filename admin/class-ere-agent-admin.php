@@ -15,14 +15,20 @@ if (!class_exists('ERE_Agent_Admin')) {
          */
         public function register_custom_column_titles($columns)
         {
-            $columns['cb'] = "<input type=\"checkbox\" />";
+            unset($columns['tags']);
+            $columns['thumb'] = esc_html__('Avatar', 'essential-real-estate');
             $columns['title'] = esc_html__('Name', 'essential-real-estate');
-            $columns['thumb'] = esc_html__('Picture', 'essential-real-estate');
             $columns['email'] =esc_html__('Email', 'essential-real-estate');
             $columns['mobile'] =  esc_html__('Mobile', 'essential-real-estate');
             $columns['agencies'] =esc_html__('Agencies', 'essential-real-estate');
-            $columns['ere_actions'] = esc_html__('Action', 'essential-real-estate');
-            return $columns;
+            $new_columns = array();
+            foreach ( $columns as $key => $value ) {
+                $new_columns[$key] = $value;
+                if ( $key == 'cb' ) {
+                    $new_columns['thumb'] = '<i class="dashicons dashicons-format-image"></i>';
+                }
+            }
+            return $new_columns;
         }
 
         /**
@@ -36,7 +42,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                 case 'thumb':
                     if (has_post_thumbnail()) {
                         the_post_thumbnail('thumbnail', array(
-                            'class' => 'attachment-thumbnail attachment-thumbnail-small',
+                            'class' => '',
                         ));
                     } else {
                         echo '&ndash;';
@@ -75,57 +81,23 @@ if (!class_exists('ERE_Agent_Admin')) {
                         echo '&ndash;';
                     }
                     break;
-                case 'ere_actions':
-                    echo '<div class="actions">';
-                    $admin_actions = array();
-
-                    if (in_array($post->post_status, array('pending')) && current_user_can('publish_agents', $post->ID)) {
-                        $admin_actions['approve'] = array(
-                            'action' => 'approve',
-                            'name' => esc_html__('Approve', 'essential-real-estate'),
-                            'url' => wp_nonce_url(add_query_arg('approve_agent', $post->ID), 'approve_agent')
-                        );
-                    }
-                    if ($post->post_status !== 'trash') {
-                        if (current_user_can('read_agent', $post->ID)) {
-                            $admin_actions['view'] = array(
-                                'action' => 'view',
-                                'name' => esc_html__('View', 'essential-real-estate'),
-                                'url' => get_permalink($post->ID)
-                            );
-                        }
-                        if (current_user_can('edit_agent', $post->ID)) {
-                            $admin_actions['edit'] = array(
-                                'action' => 'edit',
-                                'name' => esc_html__('Edit', 'essential-real-estate'),
-                                'url' => get_edit_post_link($post->ID)
-                            );
-                        }
-                        if (current_user_can('delete_agent', $post->ID)) {
-                            $admin_actions['delete'] = array(
-                                'action' => 'delete',
-                                'name' => esc_html__('Delete', 'essential-real-estate'),
-                                'url' => get_delete_post_link($post->ID)
-                            );
-                        }
-                    }
-
-                    $admin_actions = apply_filters('ere_admin_agent_actions', $admin_actions, $post);
-
-                    foreach ($admin_actions as $action) {
-                        if (is_array($action)) {
-                            printf('<a class="button button-icon tips icon-%1$s" href="%2$s" data-tip="%3$s">%4$s</a>', $action['action'], esc_url($action['url']), esc_attr($action['name']), esc_html($action['name']));
-                        } else {
-                            echo str_replace('class="', 'class="button ', $action);
-                        }
-                    }
-
-                    echo '</div>';
-
-                    break;
             }
         }
 
+        /**
+         * @param $actions
+         * @param $post
+         * @return mixed
+         */
+        public function modify_list_row_actions( $actions, $post ) {
+            // Check for your post type.
+            if ( $post->post_type == 'agent' ) {
+                if (in_array($post->post_status, array('pending')) && current_user_can('publish_agents', $post->ID)) {
+                    $actions['agent-approve']='<a href="'.wp_nonce_url(add_query_arg('approve_agent', $post->ID), 'approve_agent').'">'.esc_html__('Approve', 'essential-real-estate').'</a>';
+                }
+            }
+            return $actions;
+        }
         /**
          * Modify agent slug
          * @param $existing_slug
@@ -259,6 +231,45 @@ if (!class_exists('ERE_Agent_Admin')) {
                 ere_send_email($user_email, 'mail_approved_agent', $args);
                 wp_redirect(remove_query_arg('approve_agent', add_query_arg('approve_agent', $post_id, admin_url('edit.php?post_type=agent'))));
                 exit;
+            }
+        }
+        /**
+         * filter_restrict_manage_agent
+         */
+        public function filter_restrict_manage_agent() {
+            global $typenow;
+            $post_type = 'agent';
+            if ($typenow == $post_type) {
+                $taxonomy='agencies';
+                $selected      = isset($_GET[$taxonomy]) ? $_GET[$taxonomy] : '';
+                $info_taxonomy = get_taxonomy($taxonomy);
+                wp_dropdown_categories(array(
+                    'show_option_all' => __("All {$info_taxonomy->label}"),
+                    'taxonomy'        => $taxonomy,
+                    'name'            => $taxonomy,
+                    'orderby'         => 'name',
+                    'selected'        => $selected,
+                    'show_count'      => true,
+                    'hide_empty'      => true,
+                ));
+            };
+        }
+
+        /**
+         * agent_filter
+         * @param $query
+         */
+        public function agent_filter($query) {
+            global $pagenow;
+            $post_type = 'agent';
+            $q_vars    = &$query->query_vars;
+            if ($pagenow == 'edit.php' && isset($q_vars['post_type']) && $q_vars['post_type'] == $post_type)
+            {
+                $taxonomy='agencies';
+                if (isset($q_vars[$taxonomy]) && is_numeric($q_vars[$taxonomy]) && $q_vars[$taxonomy] != 0) {
+                    $term = get_term_by('id', $q_vars[$taxonomy], $taxonomy);
+                    $q_vars[$taxonomy] = $term->slug;
+                }
             }
         }
     }

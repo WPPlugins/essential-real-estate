@@ -193,7 +193,7 @@ $property_meta_data = get_post_custom(get_the_ID());
 
 			</div>
 		</div>
-		<div class="col-md-7 contact-agent sm-mg-top-40">
+		<div class="col-md-7 contact-agent sm-mg-top-60">
 			<?php if ( ! empty( $email ) ): ?>
 				<div class="contact-agent-title">
 					<span class="icon-mail-envelope-open6 accent-color"></span>

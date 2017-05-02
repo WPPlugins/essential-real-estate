@@ -63,7 +63,10 @@ if (!class_exists('ERE_Invoice_Admin')) {
                     break;
                 case 'invoice_user_id':
                     $user_info = get_userdata($invoice_meta['invoice_user_id']);
-                    echo esc_attr($user_info->display_name);
+                    if($user_info)
+                    {
+                        echo esc_attr($user_info->display_name);
+                    }
                     break;
                 case 'invoice_status':
                     $invoice_status = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'invoice_payment_status', true);
@@ -127,6 +130,140 @@ if (!class_exists('ERE_Invoice_Admin')) {
                 return $invoice_url_slug;
             }
             return $existing_slug;
+        }
+        /**
+         * filter_restrict_manage_invoice
+         */
+        public function filter_restrict_manage_invoice() {
+            global $typenow;
+            $post_type = 'invoice';
+
+            if ($typenow == $post_type){
+                //Invoice Status
+                $values=array(
+                    'not_paid'=>esc_html__('Not Paid','essential-real-estate'),
+                    'paid'=>esc_html__('Paid','essential-real-estate'),
+                );
+                ?>
+                <select name="invoice_status">
+                    <option value=""><?php _e('All Status', 'essential-real-estate'); ?></option>
+                    <?php $current_v = isset($_GET['invoice_status'])? $_GET['invoice_status']:'';
+                    foreach ($values as $value => $label) {
+                        printf
+                        (
+                            '<option value="%s"%s>%s</option>',
+                            $value,
+                            $value == $current_v? ' selected="selected"':'',
+                            $label
+                        );
+                    }
+                    ?>
+                </select>
+                <?php
+                //Payment method
+                $values=array(
+                    'Paypal'=>esc_html__('Paypal','essential-real-estate'),
+                    'Stripe'=>esc_html__('Stripe','essential-real-estate'),
+                    'Wire_Transfer'=>esc_html__('Wire Transfer','essential-real-estate'),
+                    'Free_Package'=>esc_html__('Free Package','essential-real-estate'),
+                );
+                ?>
+                <select name="invoice_payment_method">
+                    <option value=""><?php _e('All Payment Methods', 'essential-real-estate'); ?></option>
+                    <?php $current_v = isset($_GET['invoice_payment_method'])? $_GET['invoice_payment_method']:'';
+                    foreach ($values as $value => $label) {
+                        printf
+                        (
+                            '<option value="%s"%s>%s</option>',
+                            $value,
+                            $value == $current_v? ' selected="selected"':'',
+                            $label
+                        );
+                    }
+                    ?>
+                </select>
+                <?php
+                //Payment type
+                $values=array(
+                    'Package'=>esc_html__('Package','essential-real-estate'),
+                    'Listing'=>esc_html__('Listing','essential-real-estate'),
+                    'Upgrade_To_Featured'=>esc_html__('Upgrade to Featured','essential-real-estate'),
+                    'Listing_With_Featured'=>esc_html__('Listing with Featured','essential-real-estate'),
+                );
+                ?>
+                <select name="invoice_payment_type">
+                    <option value=""><?php _e('All Payment Types', 'essential-real-estate'); ?></option>
+                    <?php $current_v = isset($_GET['invoice_payment_type'])? $_GET['invoice_payment_type']:'';
+                    foreach ($values as $value => $label) {
+                        printf
+                        (
+                            '<option value="%s"%s>%s</option>',
+                            $value,
+                            $value == $current_v? ' selected="selected"':'',
+                            $label
+                        );
+                    }
+                    ?>
+                </select>
+                <input type="text" placeholder="<?php esc_html_e('Buyer','essential-real-estate');?>" name="invoice_user" value="<?php echo (isset($_GET['invoice_user'])? $_GET['invoice_user']:'');?>">
+            <?php }
+        }
+
+        /**
+         * invoice_filter
+         * @param $query
+         */
+        public function invoice_filter($query) {
+            global $pagenow;
+            $post_type = 'invoice';
+            $q_vars    = &$query->query_vars;$filter_arr=array();
+            if ($pagenow == 'edit.php' && isset($q_vars['post_type']) && $q_vars['post_type'] == $post_type)
+            {
+                if(isset($_GET['invoice_user']) && $_GET['invoice_user'] != '')
+                {
+                    $user = get_user_by('login',$_GET['invoice_user']);
+                    $user_id=-1;
+                    if($user)
+                    {
+                        $user_id=$user->ID;
+                    }
+                    $filter_arr[] = array(
+                        'key' =>ERE_METABOX_PREFIX. 'invoice_user_id',
+                        'value' =>  $user_id,
+                        'compare' => 'IN',
+                    );
+                }
+                if(isset($_GET['invoice_status']) && $_GET['invoice_status'] != '')
+                {
+                    $invoice_status=0;
+                    if($_GET['invoice_status']=='paid')
+                    {
+                        $invoice_status=1;
+                    }
+                    $filter_arr[] = array(
+                        'key' =>ERE_METABOX_PREFIX. 'invoice_payment_status',
+                        'value' => $invoice_status,
+                        'compare' => '=',
+                    );
+                }
+                if(isset($_GET['invoice_payment_method']) && $_GET['invoice_payment_method'] != '') {
+                    $filter_arr[] = array(
+                        'key' => ERE_METABOX_PREFIX . 'invoice_payment_method',
+                        'value' => $_GET['invoice_payment_method'],
+                        'compare' => '=',
+                    );
+                }
+                if(isset($_GET['invoice_payment_type']) && $_GET['invoice_payment_type'] != '') {
+                    $filter_arr[] = array(
+                        'key' => ERE_METABOX_PREFIX . 'invoice_payment_type',
+                        'value' => $_GET['invoice_payment_type'],
+                        'compare' => '=',
+                    );
+                }
+                if (! empty($filter_arr) ) {
+                    $q_vars['meta_query'] = $filter_arr;
+                }
+            }
         }
     }
 }

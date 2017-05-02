@@ -32,7 +32,7 @@ if (!class_exists('ERE_Package_Admin')) {
             $columns['cb'] = "<input type=\"checkbox\" />";
             $columns['title'] = esc_html__('Name', 'essential-real-estate');
             $columns['price'] = esc_html__('Price', 'essential-real-estate');
-            $columns['featured'] = '<span class="tips icon-star" data-tip="' . esc_html__("Featured?", 'essential-real-estate') . '"></span>';
+            $columns['featured'] = '<span data-tip="'.  esc_html__('Featured?', 'essential-real-estate') .'" class="tips dashicons dashicons-star-filled"></span>';
             return $columns;
         }
 
@@ -64,9 +64,9 @@ if (!class_exists('ERE_Package_Admin')) {
                 case 'featured':
                     $featured = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'package_featured', true);
                     if ($featured == 1) {
-                        echo '&#10004;';
+                        echo '<i data-tip="'.  esc_html__('Featured', 'essential-real-estate') .'" class="tips accent-color dashicons dashicons-star-filled"></i>';
                     } else {
-                        echo '&ndash;';
+                        echo '<i data-tip="'.  esc_html__('Not Feature', 'essential-real-estate') .'" class="tips dashicons dashicons-star-empty"></i>';
                     }
                     break;
             }

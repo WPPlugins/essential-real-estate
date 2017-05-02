@@ -151,9 +151,11 @@ if (!class_exists('Essential_Real_Estate')) {
 
             // Property Post Type
             $property_admin = new ERE_Property_Admin();
+            $this->loader->add_action('restrict_manage_posts', $property_admin, 'filter_restrict_manage_property');
+            $this->loader->add_filter('parse_query', $property_admin, 'property_filter');
             $this->loader->add_action('admin_init', $property_admin, 'approve_property');
             $this->loader->add_action('admin_init', $property_admin, 'expire_property');
-
+            $this->loader->add_action('admin_init', $property_admin, 'hidden_property');
             // Filters to modify URL slugs
             $this->loader->add_filter('ere_property_slug', $property_admin, 'modify_property_slug');
             $this->loader->add_filter('ere_property_type_slug', $property_admin, 'modify_property_type_slug');
@@ -167,6 +169,8 @@ if (!class_exists('Essential_Real_Estate')) {
             $agent_admin = new ERE_Agent_Admin();
             $this->loader->add_filter('ere_agent_slug', $agent_admin, 'modify_agent_slug');
             $this->loader->add_filter('ere_agencies_slug', $agent_admin, 'modify_agencies_slug');
+            $this->loader->add_action('restrict_manage_posts', $agent_admin, 'filter_restrict_manage_agent');
+            $this->loader->add_filter('parse_query', $agent_admin, 'agent_filter');
 
             $this->loader->add_action('save_post', $agent_admin, 'save_agent_meta', 10, 2);
             $this->loader->add_action('admin_init', $agent_admin, 'approve_agent');
@@ -177,13 +181,18 @@ if (!class_exists('Essential_Real_Estate')) {
             // Agent Packages Post Type
             $user_package_admin = new ERE_User_Package_Admin();
             $this->loader->add_filter('ere_user_package_slug', $user_package_admin, 'modify_user_package_slug');
-
+            $this->loader->add_action('restrict_manage_posts', $user_package_admin, 'filter_restrict_manage_user_package');
+            $this->loader->add_filter('parse_query', $user_package_admin, 'user_package_filter');
             // Invoice Post Type
             $invoice_admin = new ERE_Invoice_Admin();
             $this->loader->add_filter('ere_invoice_slug', $invoice_admin, 'modify_invoice_slug');
+            $this->loader->add_action('restrict_manage_posts', $invoice_admin, 'filter_restrict_manage_invoice');
+            $this->loader->add_filter('parse_query', $invoice_admin, 'invoice_filter');
             // Trans Log Post Type
             $trans_log_admin = new ERE_Trans_Log_Admin();
             $this->loader->add_filter('ere_trans_log_slug', $trans_log_admin, 'modify_trans_log_slug');
+            $this->loader->add_action('restrict_manage_posts', $trans_log_admin, 'filter_restrict_manage_trans_log');
+            $this->loader->add_filter('parse_query', $trans_log_admin, 'trans_log_filter');
             if (is_admin()) {
                 global $pagenow;
                 $setup_page = new ERE_Setup_Admin();
@@ -195,12 +204,15 @@ if (!class_exists('Essential_Real_Estate')) {
                     $this->loader->add_filter('manage_edit-property_columns', $property_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $property_admin, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-property_sortable_columns', $property_admin, 'sortable_columns');
+
+                    $this->loader->add_filter('post_row_actions', $property_admin, 'modify_list_row_actions',10,2);
                 }
 
                 // agent custom columns
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'agent') {
                     $this->loader->add_filter('manage_edit-agent_columns', $agent_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $agent_admin, 'display_custom_column');
+                    $this->loader->add_filter('post_row_actions', $agent_admin, 'modify_list_row_actions',10,2);
                 }
                 // package custom columns
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'package') {
@@ -291,6 +303,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_property_print_ajax', $property, 'property_print_ajax');
             $this->loader->add_action('wp_ajax_nopriv_property_print_ajax', $property, 'property_print_ajax');
             $this->loader->add_action('before_delete_post', $property, 'delete_property_images');
+            $this->loader->add_action('template_redirect', $property, 'set_views_counter',9999);
 
             $invoice=new ERE_Invoice();
             $this->loader->add_action('wp_ajax_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');

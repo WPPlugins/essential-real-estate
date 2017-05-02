@@ -4,7 +4,7 @@
  * @var $atts
  */
 $layout_style = $property_type = $property_status = $property_feature = $property_city = $property_state = $property_neighborhood =
-$property_labels = $item_amount = $columns_gap = $columns = $items_md = $items_sm = $items_xs = $items_mb =
+$property_labels = $property_featured = $item_amount = $columns_gap = $columns = $items_md = $items_sm = $items_xs = $items_mb =
 $view_all_link = $image_size = $show_paging = $include_heading = $heading_sub_title = $heading_title =
 $dots = $nav = $move_nav = $nav_position = $autoplay = $autoplaytimeout = $paged = $author_id = $agent_id = $el_class = '';
 extract( shortcode_atts( array(
@@ -16,6 +16,7 @@ extract( shortcode_atts( array(
 	'property_state' => '',
 	'property_neighborhood' => '',
 	'property_labels' => '',
+    'property_featured' => 'false',
 	'item_amount'       => '6',
 	'columns_gap'       => 'col-gap-30',
 	'columns'           => '3',
@@ -41,7 +42,6 @@ extract( shortcode_atts( array(
 	'agent_id'            => '',
 	'el_class'          => ''
 ), $atts ) );
-
 $property_item_class         = array( 'property-item' );
 $property_content_class      = array( 'property-content' );
 $property_content_attributes = array();
@@ -200,6 +200,7 @@ if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_
 		);
 	}
 }
+$args['meta_query'] = array();
 if ( ! empty( $author_id ) && !empty($agent_id)) {
 	$args['meta_query'] = array(
 		'relation' => 'OR',
@@ -230,6 +231,13 @@ else
 	}
 }
 
+if('true' == $property_featured) {
+    $args['meta_query'][] = array(
+        'key'       => ERE_METABOX_PREFIX.'property_featured',
+        'value'     => true,
+        'compare'   => '=',
+    );
+}
 $data = new WP_Query( $args );
 $total_post = $data->found_posts;
 

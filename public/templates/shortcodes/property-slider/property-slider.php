@@ -4,7 +4,7 @@
  * @var $atts
  */
 $layout_style = $property_type = $property_status = $property_feature = $property_city = $property_state = $property_neighborhood =
-$property_labels = $item_amount = $image_size = $el_class = '';
+$property_labels = $property_featured = $item_amount = $image_size = $el_class = '';
 extract( shortcode_atts( array(
 	'layout_style' => 'navigation-middle',
 	'property_type' => '',
@@ -14,6 +14,7 @@ extract( shortcode_atts( array(
 	'property_state' => '',
 	'property_neighborhood' => '',
 	'property_labels' => '',
+    'property_featured' => 'false',
 	'item_amount'       => '6',
 	'image_size'        => '280x180',
 	'el_class'          => ''
@@ -107,6 +108,16 @@ if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_
 			'operator' => 'IN'
 		);
 	}
+}
+
+if('true' == $property_featured) {
+    $args['meta_query'] = array(
+        array(
+            'key'       => ERE_METABOX_PREFIX.'property_featured',
+            'value'     => true,
+            'compare'   => '=',
+        )
+    );
 }
 
 $data = new WP_Query( $args );

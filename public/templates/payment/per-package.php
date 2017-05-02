@@ -16,6 +16,7 @@ else
 $package_listings = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_number_listings', true);
 $package_featured_listings = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_number_featured', true);
 $package_unlimited_listing = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_listing', true);
+$package_unlimited_time = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true);
 $package_time_unit = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_time_unit', true);
 $package_title = get_the_title($package_id);
 $package_billing_frquency = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_period', true);
@@ -49,7 +50,15 @@ $select_packages_link = ere_get_permalink('packages');
                 </li>
                 <li class="list-group-item">
             <span
-                class="badge"><?php echo esc_attr($package_billing_frquency) . ' ' . ERE_Package::get_time_unit($package_time_unit); ?></span><?php esc_html_e('Package Time:', 'essential-real-estate'); ?>
+                class="badge"><?php if($package_unlimited_time==1)
+                {
+                    esc_html_e('Unlimited', 'essential-real-estate');
+                }
+                else
+                {
+                    echo esc_attr($package_billing_frquency) . ' ' . ERE_Package::get_time_unit($package_time_unit);
+                }
+                ?></span><?php esc_html_e('Package Time:', 'essential-real-estate'); ?>
 
                 </li>
                 <li class="list-group-item">

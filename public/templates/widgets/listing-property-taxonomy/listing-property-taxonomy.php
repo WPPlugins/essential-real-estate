@@ -48,13 +48,16 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget');
             <?php foreach ($taxonomy_items as $item){
                 $term = get_term_by( 'slug', $item, 'property-'.$taxonomy, 'OBJECT' );
                 $count = '';
-                if($show_count) {
-                    $count = '<span class="item-count">('.$term->count.')</span>';
-                }
-                echo '<li>
+                if($term!=false)
+                {
+                    if($show_count) {
+                        $count = '<span class="item-count">('.$term->count.')</span>';
+                    }
+                    echo '<li>
                     <a href="'.get_term_link( $item, 'property-'.$taxonomy ).'">
                         <i class="fa fa-caret-right accent-color"></i> '.$term->name.$count.'</a>
                 </li>';
+                }
             }?>
         </ul>
     </div>

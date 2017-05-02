@@ -532,5 +532,58 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			}
 			ere_get_template( 'property/property-print.php', array('property_id'=>$property_id, 'isRTL'=>$isRTL));
 		}
+
+		/**
+		 *	set_views_counter
+		 */
+		public function set_views_counter()
+		{
+			global $post;
+			// Is it a single post
+			if (is_single() && (get_post_type() == 'property'))
+			{
+				// Check if user already visited this page
+				$visited_posts = array();
+				// Check cookie for list of visited posts
+				if (isset($_COOKIE['property_views'])) {
+					// We expect list of comma separated post ids in the cookie
+					$visited_posts = array_map('intval', explode(',', $_COOKIE['property_views']));
+				}
+				if (in_array($post->ID, $visited_posts)) {
+					// User already visited this post
+					return;
+				}
+				// The visitor is reading this post first time, so we count
+				// Get current view count
+				$views = (int)get_post_meta($post->ID, ERE_METABOX_PREFIX.'property_views_count', true);
+				// Increase by one and save
+				update_post_meta($post->ID, ERE_METABOX_PREFIX.'property_views_count', $views + 1);
+				// Add post id and set cookie
+				$visited_posts[] = $post->ID;
+				// Set cookie for one hour, it shoudl be set on all pages se we use / as path
+				setcookie('property_views', implode(',', $visited_posts), time() + 3600, '/');
+			}
+		}
+
+		/**
+		 * get_total_views
+		 * @param null $post_id
+		 * @return int
+		 */
+		public function get_total_views($post_id = null)
+		{
+			global $post;
+			/**
+			 * If no given post id, then current post
+			 */
+			if (!$post_id && isset($post->ID)) {
+				$post_id = $post->ID;
+			}
+			if (!$post_id) {
+				return 0;
+			}
+			$views = get_post_meta($post_id, ERE_METABOX_PREFIX.'property_views_count', true);
+			return intval($views);
+		}
 	}
 }

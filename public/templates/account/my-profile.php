@@ -239,7 +239,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                         <input type="hidden" name="ere_account_id" id="ere_account_id" value="<?php echo $user_id; ?>">
                         <?php wp_nonce_field('ere_delete_profile_ajax_nonce', 'ere_security_delete_profile'); ?>
                         <button class="btn btn-danger btn-dark"
-                                id="ere_delete_account"> <?php esc_html_e('Detele My Account', 'essential-real-estate'); ?> </button>
+                                id="ere_delete_account"> <?php esc_html_e('Delete My Account', 'essential-real-estate'); ?> </button>
                     </div>
                     <div class="col-sm-6 text-right">
                         <?php wp_nonce_field('ere_update_profile_ajax_nonce', 'ere_security_update_profile'); ?>

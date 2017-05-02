@@ -15,21 +15,23 @@ if (!class_exists('ERE_Property_Admin')) {
          */
         public function register_custom_column_titles($columns)
         {
-            $columns['cb'] = "<input type=\"checkbox\" />";
+            unset($columns['tags']);
+            $columns['thumb'] = esc_html__('Image', 'essential-real-estate');
             $columns['title'] = esc_html__('Property Title', 'essential-real-estate');
-            $columns['thumb'] = esc_html__('Thumbnail', 'essential-real-estate');
-            $columns['address'] =esc_html__('Address', 'essential-real-estate');
             $columns['type'] =  esc_html__('Type', 'essential-real-estate');
             $columns['status'] =esc_html__('Status', 'essential-real-estate');
             $columns['price'] = esc_html__('Price', 'essential-real-estate');
-            $columns['featured'] ='<span class="tips icon-star" data-tip="' . esc_html__("Featured?", 'essential-real-estate') . '"></span>';
+            $columns['featured'] = '<span data-tip="'.  esc_html__('Featured?', 'essential-real-estate') .'" class="tips dashicons dashicons-star-filled"></span>';
             $columns['author'] = esc_html__('Author', 'essential-real-estate');
-            $columns['post_date'] = esc_html__('Date', 'essential-real-estate');
-            $columns['ere_actions'] = esc_html__('Action', 'essential-real-estate');
-
-            return $columns;
+            $new_columns = array();
+            foreach ( $columns as $key => $value ) {
+                $new_columns[$key] = $value;
+                if ( $key == 'cb' ) {
+                    $new_columns['thumb'] = '<i class="dashicons dashicons-format-image"></i>';
+                }
+            }
+            return $new_columns;
         }
-
         /**
          * Display custom column for properties
          * @param $column
@@ -45,14 +47,6 @@ if (!class_exists('ERE_Property_Admin')) {
                         ));
                     } else {
                         echo '&ndash;';
-                    }
-                    break;
-                case 'address':
-                    $address = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'property_address', true);
-                    if (!empty($address)) {
-                        echo esc_html($address);
-                    } else {
-                        esc_html_e('No Address Provided!', 'essential-real-estate');
                     }
                     break;
                 case 'type':
@@ -72,75 +66,37 @@ if (!class_exists('ERE_Property_Admin')) {
                 case 'featured':
                     $featured = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'property_featured', true);
                     if ($featured == 1) {
-                        echo '&#10004;';
+                        echo '<i data-tip="'.  esc_html__('Featured', 'essential-real-estate') .'" class="tips accent-color dashicons dashicons-star-filled"></i>';
                     } else {
-                        echo '&ndash;';
+                        echo '<i data-tip="'.  esc_html__('Not Feature', 'essential-real-estate') .'" class="tips dashicons dashicons-star-empty"></i>';
                     }
                     break;
-                case "author" :
+                case 'author' :
                     echo '<a href="' . esc_url(add_query_arg('author', $post->post_author)) . '">' . get_the_author() . '</a>';
-                    break;
-                case "post_date" :
-                    $post_date = date_i18n(__('M j, Y', 'essential-real-estate'), strtotime($post->post_date));
-                    echo($post_date);
-                    break;
-                case 'ere_actions':
-                    echo '<div class="actions">';
-                    $admin_actions = array();
-                    if (in_array($post->post_status, array('pending','expired')) && current_user_can('publish_properties', $post->ID)) {
-                        $admin_actions['approve'] = array(
-                            'action' => 'approve',
-                            'name' => esc_html__('Approve', 'essential-real-estate'),
-                            'url' => wp_nonce_url(add_query_arg('approve_listing', $post->ID), 'approve_listing')
-                        );
-                    }
-                    if (in_array($post->post_status, array('publish', 'pending')) && current_user_can('publish_properties', $post->ID)) {
-                        $admin_actions['expired'] = array(
-                            'action' => 'expired',
-                            'name' => esc_html__('Expire', 'essential-real-estate'),
-                            'url' => wp_nonce_url(add_query_arg('expire_listing', $post->ID), 'expire_listing')
-                        );
-                    }
-                    if ($post->post_status !== 'trash') {
-                        if (current_user_can('read_property', $post->ID)) {
-                            $admin_actions['view'] = array(
-                                'action' => 'view',
-                                'name' => esc_html__('View', 'essential-real-estate'),
-                                'url' => get_permalink($post->ID)
-                            );
-                        }
-                        if (current_user_can('edit_property', $post->ID)) {
-                            $admin_actions['edit'] = array(
-                                'action' => 'edit',
-                                'name' => esc_html__('Edit', 'essential-real-estate'),
-                                'url' => get_edit_post_link($post->ID)
-                            );
-                        }
-                        if (current_user_can('delete_property', $post->ID)) {
-                            $admin_actions['delete'] = array(
-                                'action' => 'delete',
-                                'name' => esc_html__('Delete', 'essential-real-estate'),
-                                'url' => get_delete_post_link($post->ID)
-                            );
-                        }
-                    }
-
-                    $admin_actions = apply_filters('ere_admin_property_actions', $admin_actions, $post);
-
-                    foreach ($admin_actions as $action) {
-                        if (is_array($action)) {
-                            printf('<a class="button button-icon tips icon-%1$s" href="%2$s" data-tip="%3$s">%4$s</a>', $action['action'], esc_url($action['url']), esc_attr($action['name']), esc_html($action['name']));
-                        } else {
-                            echo str_replace('class="', 'class="button ', $action);
-                        }
-                    }
-
-                    echo '</div>';
-
                     break;
             }
         }
 
+        /**
+         * @param $actions
+         * @param $post
+         * @return mixed
+         */
+        public function modify_list_row_actions( $actions, $post ) {
+            // Check for your post type.
+            if ( $post->post_type == 'property' ) {
+                if (in_array($post->post_status, array('pending','expired')) && current_user_can('publish_propertys', $post->ID)) {
+                    $actions['property-approve']='<a href="'.wp_nonce_url(add_query_arg('approve_listing', $post->ID), 'approve_listing').'">'.esc_html__('Approve', 'essential-real-estate').'</a>';
+                }
+                if (in_array($post->post_status, array('publish', 'pending')) && current_user_can('publish_propertys', $post->ID)) {
+                    $actions['property-expired']='<a href="'.wp_nonce_url(add_query_arg('expire_listing', $post->ID), 'expire_listing').'">'.esc_html__('Expire', 'essential-real-estate').'</a>';
+                }
+                if (in_array($post->post_status, array('publish')) && current_user_can('publish_propertys', $post->ID)) {
+                    $actions['property-hidden']='<a href="'.wp_nonce_url(add_query_arg('hidden_listing', $post->ID), 'hidden_listing').'">'.esc_html__('Hidden', 'essential-real-estate').'</a>';
+                }
+            }
+            return $actions;
+        }
         /**
          * sortable_columns
          * @param $columns
@@ -321,6 +277,72 @@ if (!class_exists('ERE_Property_Admin')) {
 
                 wp_redirect(remove_query_arg('expire_listing', add_query_arg('expire_listing', $post_id, admin_url('edit.php?post_type=property'))));
                 exit;
+            }
+        }
+        /**
+         * Hidden property
+         */
+        public function hidden_property()
+        {
+            if (!empty($_GET['hidden_listing']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'hidden_listing') && current_user_can('publish_post', $_GET['hidden_listing'])) {
+                $post_id = absint($_GET['hidden_listing']);
+                $listing_data = array(
+                    'ID' => $post_id,
+                    'post_status' => 'hidden'
+                );
+                wp_update_post($listing_data);
+                wp_redirect(remove_query_arg('hidden_listing', add_query_arg('hidden_listing', $post_id, admin_url('edit.php?post_type=property'))));
+                exit;
+            }
+        }
+        /**
+         * filter_restrict_manage_property
+         */
+        public function filter_restrict_manage_property() {
+            global $typenow;
+            $post_type = 'property';
+            if ($typenow == $post_type) {
+                $taxonomy_arr  = array('property-status','property-type');
+                foreach($taxonomy_arr as $taxonomy){
+                    $selected      = isset($_GET[$taxonomy]) ? $_GET[$taxonomy] : '';
+                    $info_taxonomy = get_taxonomy($taxonomy);
+                    wp_dropdown_categories(array(
+                        'show_option_all' => __("All {$info_taxonomy->label}"),
+                        'taxonomy'        => $taxonomy,
+                        'name'            => $taxonomy,
+                        'orderby'         => 'name',
+                        'selected'        => $selected,
+                        'show_count'      => true,
+                        'hide_empty'      => true,
+                    ));
+                }
+                ?>
+                <input type="text" placeholder="<?php esc_html_e('Author','essential-real-estate');?>" name="property_author" value="<?php echo (isset($_GET['property_author'])? $_GET['property_author']:'');?>">
+                <?php
+            };
+        }
+
+        /**
+         * property_filter
+         * @param $query
+         */
+        public function property_filter($query) {
+            global $pagenow;
+            $post_type = 'property';
+            $q_vars    = &$query->query_vars;
+            if ($pagenow == 'edit.php' && isset($q_vars['post_type']) && $q_vars['post_type'] == $post_type)
+            {
+                $taxonomy_arr  = array('property-status','property-type');
+                foreach($taxonomy_arr as $taxonomy) {
+                    if (isset($q_vars[$taxonomy]) && is_numeric($q_vars[$taxonomy]) && $q_vars[$taxonomy] != 0) {
+                        $term = get_term_by('id', $q_vars[$taxonomy], $taxonomy);
+                        $q_vars[$taxonomy] = $term->slug;
+                    }
+                }
+                if(isset($_GET['property_author']) && $_GET['property_author'] != '')
+                {
+                    $q_vars['author_name'] = $_GET['property_author'];
+                }
             }
         }
     }

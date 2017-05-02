@@ -151,14 +151,14 @@ if (!class_exists('ERE_Shortcode_Property')) {
 							$return_link = add_query_arg(array('property_id' => $property_id), $payment_page_link);
 							wp_redirect($return_link);
 							break;
-						case 'expired' :
+						case 'hidden' :
 							$data = array(
 								'ID' => $property_id,
 								'post_type' => 'property',
-								'post_status' => 'expired'
+								'post_status' => 'hidden'
 							);
 							wp_update_post($data);
-							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been expired', 'essential-real-estate'), $property->post_title) . '</div>';
+							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been hidden', 'essential-real-estate'), $property->post_title) . '</div>';
 							break;
 						default :
 							do_action('ere_my_properties_do_action_' . $action);
@@ -204,7 +204,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 				}
 			}
 			if (empty($post_status)) {
-				$post_status = array('publish', 'expired', 'pending');
+				$post_status = array('publish', 'expired', 'pending', 'hidden');
 			}
 			if (!empty($_REQUEST['post_status'])) {
 				$post_status = sanitize_title($_REQUEST['post_status']);

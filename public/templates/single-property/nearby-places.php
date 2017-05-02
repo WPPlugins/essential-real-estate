@@ -5,27 +5,27 @@
  */
 $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
-$lat = $lng = $near_place_field = $PlaceArray = $near_place_field_type = $near_place_field_label = $near_place_field_icon = '';
+$lat = $lng = $nearby_places_field = $PlaceArray = $nearby_places_field_type = $nearby_places_field_label = $nearby_places_field_icon = '';
 if (!empty($location)) {
     list($lat, $lng) = explode(',', $location['location']);
 } else {
     return;
 }
-$near_place_radius = ere_get_option('near_place_radius');
-$near_place_rank_by = ere_get_option('near_place_rank_by');
+$nearby_places_radius = ere_get_option('nearby_places_radius');
+$nearby_places_rank_by = ere_get_option('nearby_places_rank_by');
 $set_map_height = ere_get_option('set_map_height');
-$near_place_distance_in = ere_get_option('near_place_distance_in');
-$near_place_field = ere_get_option('near_place_field');
-if ($near_place_field != "") {
-    foreach ($near_place_field as $data) {
-        $PlaceArray .= "'" . (isset($data['near_place_select_field_type']) ? $data['near_place_select_field_type'] : '') . "',";
-        $near_place_field_type .= (isset($data['near_place_select_field_type']) ? $data['near_place_select_field_type'] : '') . ",";
-        $near_place_field_label .= (isset($data['near_place_field_label']) ? $data['near_place_field_label'] : '') . ",";
-        $near_place_field_icon .= (isset($data['near_place_field_icon']['url']) ? $data['near_place_field_icon']['url'] : '') . ",";
+$nearby_places_distance_in = ere_get_option('nearby_places_distance_in');
+$nearby_places_field = ere_get_option('nearby_places_field');
+if ($nearby_places_field != "") {
+    foreach ($nearby_places_field as $data) {
+        $PlaceArray .= "'" . (isset($data['nearby_places_select_field_type']) ? $data['nearby_places_select_field_type'] : '') . "',";
+        $nearby_places_field_type .= (isset($data['nearby_places_select_field_type']) ? $data['nearby_places_select_field_type'] : '') . ",";
+        $nearby_places_field_label .= (isset($data['nearby_places_field_label']) ? $data['nearby_places_field_label'] : '') . ",";
+        $nearby_places_field_icon .= (isset($data['nearby_places_field_icon']['url']) ? $data['nearby_places_field_icon']['url'] : '') . ",";
     }
 }
-if (empty($near_place_radius)) {
-    $near_place_radius = '5000';
+if (empty($nearby_places_radius)) {
+    $nearby_places_radius = '5000';
 }
 if (empty($set_map_height)) {
     $set_map_height = '475';
@@ -39,7 +39,7 @@ wp_enqueue_script('google-map');
                  style="width:100%;height:100%;"></div>
         </div>
     </div>
-    <div class="col-md-7 col-sm-12 col-xs-12 near-by-place-detail" id="near-by-place-detail"></div>
+    <div class="col-md-7 col-sm-12 col-xs-12 nearby-places-detail" id="nearby-places-detail"></div>
 </div>
 <script>
     (function ($) {
@@ -52,13 +52,13 @@ wp_enqueue_script('google-map');
                 var map, lat = "<?php echo $lat ?>",lng = "<?php echo $lng ?>",infowindow, i;
                 var bounds = new google.maps.LatLngBounds();
                 var map_icons_path_marker = '<?php echo $map_icons_path_marker ?>';
-                var PlaceArray = [ <?php printf(esc_html__('%s', 'g5-read-estate'), $PlaceArray); ?> ];
-                var PlacePlaceArray = '<?php echo esc_js($near_place_field_type); ?>'.split(',');
-                var PlaceLabelArray = '<?php echo esc_js($near_place_field_label); ?>'.split(',');
-                var PlaceIconArray = '<?php echo esc_js($near_place_field_icon); ?>'.split(',');
-                var distance_in = '<?php echo $near_place_distance_in ?>';
+                var PlaceArray = [ <?php printf(esc_html__('%s', 'essential-real-estate'), $PlaceArray); ?> ];
+                var PlacePlaceArray = '<?php echo esc_js($nearby_places_field_type); ?>'.split(',');
+                var PlaceLabelArray = '<?php echo esc_js($nearby_places_field_label); ?>'.split(',');
+                var PlaceIconArray = '<?php echo esc_js($nearby_places_field_icon); ?>'.split(',');
+                var distance_in = '<?php echo $nearby_places_distance_in ?>';
                 var Place_Counter = 0;
-                var rank_by =  '<?php echo $near_place_rank_by ?>';
+                var rank_by =  '<?php echo $nearby_places_rank_by ?>';
                 var PlaceDetail = [];
                 for (var n = 0; n < PlacePlaceArray.length; n++) {
                     PlaceDetail[PlacePlaceArray[n]] = [PlaceLabelArray[n], PlaceIconArray[n]];
@@ -89,7 +89,7 @@ wp_enqueue_script('google-map');
                     } else {
                         request = {
                             location: pyrmont,
-                            radius: '<?php echo $near_place_radius ?>',
+                            radius: '<?php echo $nearby_places_radius ?>',
                             types: PlaceArray
                         };
                     }
@@ -106,8 +106,7 @@ wp_enqueue_script('google-map');
                         setScroll();
                     }
                     else {
-                        window.alert('No result!');
-                        $('.near-by-place-detail').append('<p>No result!</p>');
+                        $('.nearby-places-detail').append('<p>No result!</p>');
                     }
                 }
                 function createMarker(place) {
@@ -130,7 +129,7 @@ wp_enqueue_script('google-map');
                     var place_label = PlaceDetail[PlaceType][0];
                     var place_icon = PlaceDetail[PlaceType][1];
 
-                    jQuery("#near-by-place-detail").append("<div class='near-location-info'><ul><li class='right'>" + place_label + "</li><li class='left'><span>" + Distance + " " + distance_in + "</span></li></ul><span>" + place.name + "</span></div>");
+                    jQuery("#nearby-places-detail").append("<div class='near-location-info'><ul><li class='right'>" + place_label + "</li><li class='left'><span>" + Distance + " " + distance_in + "</span></li></ul><span>" + place.name + "</span></div>");
                     var marker = new google.maps.Marker({
                         map: map,
                         position: place.geometry.location,
@@ -166,7 +165,7 @@ wp_enqueue_script('google-map');
                     return Math.round(dist * 100) / 100;
                 }
                 function setScroll() {
-                    var $this = $('#near-by-place-detail');
+                    var $this = $('#nearby-places-detail');
                     var map_height = $('#googleMapNearestPlaces');
                     var height = $this.height();
                     if (height >= map_height.height()) {

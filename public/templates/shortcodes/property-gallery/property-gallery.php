@@ -1,6 +1,6 @@
 <?php
 $property_types = $property_status = $property_feature = $property_cities = $property_state =
-$property_neighborhood = $property_labels = $is_carousel = $color_scheme = $category_filter = $filter_style =
+$property_neighborhood = $property_labels = $property_featured = $is_carousel = $color_scheme = $category_filter = $filter_style =
 $include_heading = $heading_sub_title = $heading_title = $item_amount = $columns_gap = $columns =
 $dots = $nav = $autoplay = $autoplaytimeout = $property_type = $el_class = '';
 extract(shortcode_atts(array(
@@ -11,6 +11,7 @@ extract(shortcode_atts(array(
     'property_state' => '',
     'property_neighborhood' => '',
     'property_labels' => '',
+    'property_featured' => 'false',
     'is_carousel' => '',
     'color_scheme' => 'color-dark',
     'category_filter' => '',
@@ -193,6 +194,16 @@ if (!empty( $property_types ) || !empty( $property_status ) || !empty( $property
             'operator' => 'IN'
         );
     }
+}
+
+if('true' == $property_featured) {
+    $args['meta_query'] = array(
+        array(
+            'key'       => ERE_METABOX_PREFIX.'property_featured',
+            'value'     => true,
+            'compare'   => '=',
+        )
+    );
 }
 
 $data = new WP_Query($args);

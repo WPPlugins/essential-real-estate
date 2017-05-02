@@ -63,6 +63,12 @@ $property_video = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video
 $property_video_image = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_image']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_image'][0] : '';
 $property_image_360 = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_image_360', true);
 $property_image_360 = (isset($property_image_360)&& is_array($property_image_360)) ? $property_image_360['url'] : '';
+$property_virtual_tour = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_virtual_tour', true);
+$property_virtual_tour_type = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_virtual_tour_type', true);
+if(empty($property_virtual_tour_type))
+{
+    $property_virtual_tour_type='0';
+}
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
 $price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 $property_year = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0] : '';
@@ -102,8 +108,11 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
         <?php if (!empty($property_video)) : ?>
             <li><a data-toggle="tab" href="#video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
         <?php endif; ?>
-        <?php if (!empty($property_image_360)) : ?>
-            <li><a data-toggle="tab" href="#image360"><?php esc_html_e('Image 360', 'essential-real-estate'); ?></a></li>
+
+        <?php
+
+        if ((!empty($property_image_360)||!empty($property_virtual_tour))&& ($property_virtual_tour_type=='0' || $property_virtual_tour_type=='1')): ?>
+            <li><a data-toggle="tab" href="#virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a></li>
         <?php endif; ?>
     </ul>
     <div class="tab-content">
@@ -335,9 +344,13 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
             </div>
         <?php endif; ?>
         <?php
-        if (!empty($property_image_360)) :?>
-            <div id="image360" class="tab-pane fade">
+        if (!empty($property_image_360) && $property_virtual_tour_type=='0') :?>
+            <div id="virtual_tour_360" class="tab-pane fade">
                 <iframe width="100%" height="600" scrolling="no" allowfullscreen src="<?php echo ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360); ?>"></iframe>
+            </div>
+        <?php elseif(!empty($property_virtual_tour)&& $property_virtual_tour_type=='1'): ?>
+            <div id="virtual_tour_360" class="tab-pane fade">
+                <?php echo (!empty($property_virtual_tour)? $property_virtual_tour: '') ?>
             </div>
         <?php endif; ?>
     </div>

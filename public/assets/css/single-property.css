@@ -638,7 +638,7 @@
 }
 
 @media (max-width: 991px) {
-	.near-by-place-detail {
+	.nearby-places-detail {
 		margin-top: 20px;
 	}
 }
@@ -779,4 +779,14 @@ ul.walkscore-list li:last-child
 	-ms-transition: all .3s;
 	-o-transition: all .3s;
 	transition: all .3s;
+}
+.property-info-footer {
+	margin-top: 30px;
+	padding: 24px 0;
+	border-top: 1px solid #eee;
+	border-bottom: 1px solid #eee;
+	text-align: center;
+}
+.property-info-footer span i{
+	margin: 0 5px;
 }

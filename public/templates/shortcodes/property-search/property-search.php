@@ -12,7 +12,7 @@ $initial_city = ere_get_option('search_initial_city', '');
 $search_styles = $show_status_tab = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
 $number_bathrooms_enable = $price_enable = $area_enable = $map_search_enable = $advanced_search_enable =
 $country_enable = $states_enable = $year_built_enable = $labels_enable = $number_garage_enable = $garage_area_enable =
-$land_area_enable = $other_features_enable = $color_scheme = $el_class = $is_page_search = '';
+$land_area_enable = $other_features_enable = $color_scheme = $el_class = $is_page_search = $request_cities='';
 extract(shortcode_atts(array(
     'search_styles' => 'style-default',
     'show_status_tab' => 'true',
@@ -45,7 +45,10 @@ if($is_page_search == '1'){
 }else{
     if ($map_search_enable === 'true')
     {
-        $request_cities=$initial_city;
+        if ($cities_enable == 'true')
+        {
+            $request_cities=$initial_city;
+        }
     }
     else
     {
@@ -791,7 +794,7 @@ $map_ID = 'ere_result_map-'.rand();
                         'posts_per_page' => -1,
                         'post_status' => 'publish',
                     );
-                    if (!empty($initial_city)) {
+                    if ($cities_enable == 'true' && !empty($initial_city)) {
                         $args_prop['tax_query'][] = array(
                             'taxonomy' => 'property-city',
                             'field' => 'slug',

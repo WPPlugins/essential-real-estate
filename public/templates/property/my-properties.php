@@ -18,13 +18,17 @@ if ($user_can_submit!=1)
 ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_properties'));
 $post_status_all = ere_get_permalink('my_properties');
 $ere_property=new ERE_Property();
-$total_properties = $ere_property->get_total_my_properties(array('publish', 'pending', 'expired'));
+$total_properties = $ere_property->get_total_my_properties(array('publish', 'pending', 'expired', 'hidden'));
 $post_status_approved = add_query_arg(array('post_status' => 'publish'));
 $total_approved = $ere_property->get_total_my_properties('publish');
 $post_status_pending = add_query_arg(array('post_status' => 'pending'));
 $total_pending = $ere_property->get_total_my_properties('pending');
 $post_status_expired = add_query_arg(array('post_status' => 'expired'));
 $total_expired = $ere_property->get_total_my_properties('expired');
+
+$post_status_hidden = add_query_arg(array('post_status' => 'hidden'));
+$total_hidden = $ere_property->get_total_my_properties('hidden');
+
 $paid_submission_type = ere_get_option('paid_submission_type', 'no');
 $ere_profile=new ERE_Profile();
 global $current_user;
@@ -35,20 +39,24 @@ $user_id = $current_user->ID;
         <div class="row">
             <div class="col-md-8 col-sm-12">
                 <ul class="ere-my-properties-filter">
-                    <li class="all<?php if (is_array($post_status)) echo ' active' ?>"><a
+                    <li class="ere-status-all<?php if (is_array($post_status)) echo ' active' ?>"><a
                             href="<?php echo esc_url($post_status_all); ?>"><?php printf(__('All (%s)', 'essential-real-estate'),$total_properties);?></a>
                     </li>
-                    <li class="publish<?php if ($post_status == 'publish') echo ' active' ?>"><a
+                    <li class="ere-status-publish<?php if ($post_status == 'publish') echo ' active' ?>"><a
                             href="<?php echo esc_url($post_status_approved); ?>">
                             <?php printf(__('Approved (%s)', 'essential-real-estate'),$total_approved);?></a>
                     </li>
-                    <li class="pending<?php if ($post_status == 'pending') echo ' active' ?>"><a
+                    <li class="ere-status-pending<?php if ($post_status == 'pending') echo ' active' ?>"><a
                             href="<?php echo esc_url($post_status_pending); ?>">
                             <?php printf(__('Pending (%s)', 'essential-real-estate'),$total_pending);?></a>
                     </li>
-                    <li class="expired<?php if ($post_status == 'expired') echo ' active' ?>"><a
+                    <li class="ere-status-expired<?php if ($post_status == 'expired') echo ' active' ?>"><a
                             href="<?php echo esc_url($post_status_expired); ?>">
                             <?php printf(__('Expired (%s)', 'essential-real-estate'),$total_expired);?></a>
+                    </li>
+                    <li class="ere-status-hidden<?php if ($post_status == 'hidden') echo ' active' ?>"><a
+                            href="<?php echo esc_url($post_status_hidden); ?>">
+                            <?php printf(__('Hidden (%s)', 'essential-real-estate'),$total_hidden);?></a>
                     </li>
                 </ul>
             </div>
@@ -92,9 +100,22 @@ $user_id = $current_user->ID;
                                     <?php else : ?>
                                         <h4><?php echo $property->post_title; ?></h4>
                                     <?php endif; ?>
-                                    <p><i class="fa fa-map-marker accent-color"></i>
+                                    <span class="btn-block"><i class="fa fa-map-marker accent-color"></i>
                                         <?php echo get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true); ?>
-                                    </p>
+                                    </span>
+                                    <span class="btn-block mg-bottom-20"><i class="fa fa-eye accent-color"></i>
+                                        <?php
+                                        $total_views= $ere_property->get_total_views($property->ID);
+                                        if($total_views<2)
+                                        {
+                                            printf(esc_html__('%s view','essential-real-estate'),$total_views);
+                                        }
+                                        else
+                                        {
+                                            printf(esc_html__('%s views','essential-real-estate'),$total_views);
+                                        }
+                                        ?>
+                                    </span>
                                     <ul class="ere-dashboard-actions">
                                         <?php
                                         $actions = array();
@@ -141,11 +162,11 @@ $user_id = $current_user->ID;
                                                 break;
                                         }
                                         $actions['delete'] = array('label' => __('Delete', 'essential-real-estate'),'tooltip' => __('Delete property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to delete?', 'essential-real-estate'));
-                                        if ($property->post_status != 'expired') {
-                                            $actions['expired'] = array('label' => __('Expired', 'essential-real-estate'),'tooltip' => __('Expired property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to expired this property?', 'essential-real-estate'));
+                                        if ($property->post_status == 'publish') {
+                                            $actions['hidden'] = array('label' => __('Hidden', 'essential-real-estate'),'tooltip' => __('Hidden property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to hidden this property?', 'essential-real-estate'));
                                         }
 
-                                        if ($paid_submission_type == 'per_listing' && $payment_status != 'paid') {
+                                        if ($paid_submission_type == 'per_listing' && $payment_status != 'paid' && $property->post_status != 'hidden') {
                                             $actions['payment_listing'] = array('label' => __('Pay now', 'essential-real-estate'),'tooltip' => __('Payment for this property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to payment this listing?', 'essential-real-estate'));
                                         }
 

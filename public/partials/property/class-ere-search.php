@@ -609,44 +609,17 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            $data = new WP_Query($query_args);
-
             $property_price = array();
             $property_area = array();
-            while ($data->have_posts()){
-                $data->the_post();
-                $property_id = get_the_ID();
+            $data = get_posts($query_args);
+            foreach ($data as $property):
+                $property_id = $property->ID;
                 $property_price[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
                 $property_area[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_size', true);
-            }
-
-            if(count($property_price) == 0){
-                $args = array(
-                    'post_type' => 'property',
-                    'posts_per_page' => -1,
-                    'post_status' => 'publish'
-                );
-                $data = get_posts($args);
-                foreach ($data as $property):
-                    $property_id = $property->ID;
-                    $property_price[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
-                    $property_area[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_size', true);
-                endforeach;
-            }
+            endforeach;
             wp_reset_postdata();
-            if (count($property_price) > 0) {
-                if (count($property_area) > 0) {
-                    echo json_encode(array('success' => true, 'property_price' => $property_price, 'property_area' => $property_area));
-                } else {
-                    echo json_encode(array('success' => true, 'property_price' => $property_price));
-                }
-            } else {
-                if (count($property_area) > 0) {
-                    echo json_encode(array('success' => true, 'property_area' => $property_area));
-                } else {
-                    echo json_encode(array('success' => false));
-                }
-            }
+            echo json_encode(array('success' => true, 'property_price' => $property_price, 'property_area' => $property_area));
+
             die();
         }
     }

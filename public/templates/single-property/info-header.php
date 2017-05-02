@@ -11,7 +11,7 @@ $price = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ?
 $property_address     = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
 $property_status = get_the_terms( get_the_ID(), 'property-status' );
 ?>
-<div class="property-info-action mg-bottom-60 sm-mg-bottom-40">
+<div class="property-info-header property-info-action mg-bottom-60 sm-mg-bottom-40">
 	<?php
 	/**
 	 * ere_single_property_info_header_title hook.
