@@ -520,7 +520,7 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
  * get_taxonomy
  */
 if (!function_exists('ere_get_taxonomy')) {
-    function ere_get_taxonomy($taxonomy_name, $is_target_by_name = false, $show_default_none = false,$target_term_name='')
+    function ere_get_taxonomy($taxonomy_name, $is_target_by_name = false,$target_term_name='', $show_default_none = false)
     {
         $top_level_terms = get_terms(
             array(

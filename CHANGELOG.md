@@ -1,11 +1,14 @@
 Changelog
 =========
+#### 1.1.1 - May 03, 2017
+**Allow enter virtual tour embeded code
+**New feature: Allow hidden listing property
+**Fixed: Search Map, Submit property with location dropdowns, Package information on payment free package
+
 #### 1.1 - April 25, 2017
 **Improved filtering function in backend: Property, Agent, Invoice, Transaction Log, User Packages
 **Allow filter feature property for all property shortcode
 **New feature: Total Views count
-**Allow enter virtual tour embeded code
-**New feature: Allow hidden listing property
 
 #### 1.0.9 - April 20, 2017
 **New feature: Property Image 360**

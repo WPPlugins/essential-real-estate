@@ -11,8 +11,8 @@ if ($user_can_submit!=1) {
 <div class="container ere-package-wrap">
     <div class="ere-heading text-center mg-bottom-60 sm-mg-bottom-40">
         <span></span>
-        <h2 class="uppercase mg-bottom-0"><?php esc_html_e('Packages', 'essential-real-estate') ?></h2>
-        <p><?php esc_html_e('Select Your Package', 'essential-real-estate') ?></p>
+        <h2 class="uppercase mg-bottom-0"><?php esc_html_e('Listing Packages', 'essential-real-estate') ?></h2>
+        <p><?php esc_html_e('Please select a listing package', 'essential-real-estate') ?></p>
     </div>
     <div class="row">
         <?php
@@ -93,13 +93,13 @@ if ($user_can_submit!=1) {
                         <li class="list-group-item">
                             <span class="badge">
                                 <?php if ($package_unlimited_time == 1) {
-                                        esc_html_e('Unlimited', 'essential-real-estate');
+                                        esc_html_e('Never Expires', 'essential-real-estate');
                                     } else {
                                         echo esc_attr($package_period) . ' ' . ERE_Package::get_time_unit($package_time_unit);
                                     }
                                 ?>
                             </span>
-                            <?php esc_html_e('Expire date', 'essential-real-estate'); ?>
+                            <?php esc_html_e('Expiration Date', 'essential-real-estate'); ?>
                         </li>
                         <li class="list-group-item"><span class="badge">
                                     <?php if ($package_unlimited_listing == 1) {
@@ -107,7 +107,7 @@ if ($user_can_submit!=1) {
                                     } else {
                                         echo esc_attr($package_num_properties);
                                     } ?>
-                                </span><?php esc_html_e('Properties', 'essential-real-estate'); ?></li>
+                                </span><?php esc_html_e('Property Listing', 'essential-real-estate'); ?></li>
                         <li class="list-group-item"><span
                                 class="badge"><?php echo esc_attr($package_num_featured_listings); ?></span><?php esc_html_e('Featured Listings', 'essential-real-estate') ?>
                         </li>

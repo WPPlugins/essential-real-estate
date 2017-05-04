@@ -98,7 +98,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
 
         <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php echo sprintf(wp_kses(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'), $allowed_html), get_permalink($terms_conditions)); ?></p>
         <button id="ere_payment_listing" type="button"
-                class="btn btn-success btn-submit"> <?php esc_html_e('Pay now', 'essential-real-estate'); ?> </button>
+                class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>
     </div>
 </div>
 <script>

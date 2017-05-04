@@ -259,10 +259,10 @@ if (!class_exists('ERE_Setup_Admin')) {
                                 <td><input type="checkbox" checked="checked"
                                            name="ere-create-page[my_save_search]"/></td>
                                 <td><input type="text"
-                                           value="<?php echo esc_attr(_x('My Saved Search', 'Default page title (wizard)', 'essential-real-estate')); ?>"
+                                           value="<?php echo esc_attr(_x('My Saved Searches', 'Default page title (wizard)', 'essential-real-estate')); ?>"
                                            name="ere-page-title[my_save_search]"/></td>
                                 <td>
-                                    <p><?php esc_html_e('This page allows users to view their own "saved search" via the front-end.', 'essential-real-estate'); ?></p>
+                                    <p><?php esc_html_e('This page allows users to view their own "saved searches" via the front-end.', 'essential-real-estate'); ?></p>
                                 </td>
                                 <td><code>[ere_my_save_search]</code></td>
                             </tr>
@@ -392,7 +392,7 @@ if (!class_exists('ERE_Setup_Admin')) {
                         <?php endif; ?>
                         <?php if ($permalink = ere_get_permalink('my_save_search')) : ?>
                             <li>
-                                <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('View user saved search', 'essential-real-estate'); ?></a>
+                                <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('View user saved searches', 'essential-real-estate'); ?></a>
                             </li>
                         <?php endif; ?>
                         <?php if ($permalink = ere_get_permalink('my_profile')) : ?>

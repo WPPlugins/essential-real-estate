@@ -131,7 +131,7 @@ $select_packages_link = ere_get_permalink('packages');
         <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php echo sprintf(wp_kses(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'), $allowed_html), get_permalink($terms_conditions)); ?></p>
         <?php if ($package_price > 0): ?>
             <button id="ere_payment_package" type="submit"
-                    class="btn btn-success btn-submit"> <?php esc_html_e('Pay now', 'essential-real-estate'); ?> </button>
+                    class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>
         <?php else:
             $user_free_package = get_the_author_meta(ERE_METABOX_PREFIX . 'free_package', $user_id);
             if ($user_free_package == 'yes'):?>
@@ -139,7 +139,7 @@ $select_packages_link = ere_get_permalink('packages');
                      role="alert"><?php esc_html_e('You have already used your first free package, please choose different package.', 'essential-real-estate'); ?></div>
             <?php else: ?>
                 <button id="ere_free_package" type="submit"
-                        class="btn btn-success btn-submit"> <?php esc_html_e('Get Free Package', 'essential-real-estate'); ?> </button>
+                        class="btn btn-success btn-submit"> <?php esc_html_e('Get Free Listing Package', 'essential-real-estate'); ?> </button>
             <?php endif; ?>
         <?php endif; ?>
     </div>

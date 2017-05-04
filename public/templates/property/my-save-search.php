@@ -21,7 +21,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_save_searc
 <tbody>
 <?php if (!$save_seach) : ?>
     <tr>
-        <td><?php esc_html_e('You don\'t have any saved search.', 'essential-real-estate'); ?></td>
+        <td><?php esc_html_e('You don\'t have any saved searches listed.', 'essential-real-estate'); ?></td>
     </tr>
 <?php else : ?>
     <?php foreach ($save_seach as $item) :
@@ -39,10 +39,10 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_save_searc
                         <?php
                         $action_url = add_query_arg(array('action' => 'delete', 'save_id' => $item->id));
                         $action_url = wp_nonce_url($action_url, 'ere_my_save_search_actions');?>
-                        <a onclick="return confirm('<?php esc_html_e('Are you sure you want to delete?','essential-real-estate'); ?>')"
+                        <a onclick="return confirm('<?php esc_html_e('Are you sure you want to delete this saved search?','essential-real-estate'); ?>')"
                            href="<?php echo esc_url($action_url); ?>" data-toggle="tooltip"
                            data-placement="bottom"
-                           title="<?php esc_html_e('Delete saved search','essential-real-estate'); ?>"
+                           title="<?php esc_html_e('Delete this saved search','essential-real-estate'); ?>"
                            class="btn-action"><?php esc_html_e('Delete','essential-real-estate'); ?></a>
                         <a
                             href="<?php echo esc_url($item->url); ?>" data-toggle="tooltip"

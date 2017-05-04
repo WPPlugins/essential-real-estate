@@ -104,7 +104,7 @@ if (!class_exists('ERE_Package')) {
             $package_unlimited_time = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true);
             if($package_unlimited_time==1)
             {
-                $expired_date=esc_html__('Unlimited','essential-real-estate');
+                $expired_date=esc_html__('Never Expires','essential-real-estate');
             }
             else
             {

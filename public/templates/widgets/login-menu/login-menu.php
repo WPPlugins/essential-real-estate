@@ -36,7 +36,7 @@ if(!is_user_logged_in()):?>
                 <?php endif; ?>
                 <?php if ($permalink = ere_get_permalink('submit_property')) : ?>
                     <li>
-                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-plus-circle accent-color"></i><?php esc_html_e('New Property', 'essential-real-estate'); ?></a></li>
+                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-plus-circle accent-color"></i><?php esc_html_e('Add New Property', 'essential-real-estate'); ?></a></li>
                 <?php endif; ?>
             <?php endif; ?>
             <?php if ($permalink = ere_get_permalink('my_favorites')) : ?>
@@ -48,7 +48,7 @@ if(!is_user_logged_in()):?>
             if($enable_saved_search==1):
                 if ($permalink = ere_get_permalink('my_save_search')) : ?>
                     <li<?php if ($cur_menu == 'my_save_search') echo ' class="active"' ?>>
-                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-search accent-color"></i><?php esc_html_e('My Saved Search ', 'essential-real-estate'); ?></a>
+                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-search accent-color"></i><?php esc_html_e('My Saved Searches', 'essential-real-estate'); ?></a>
                     </li>
             <?php endif;
             endif; ?>

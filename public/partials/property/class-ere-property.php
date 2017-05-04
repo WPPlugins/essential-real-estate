@@ -251,8 +251,10 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				if ( isset( $_POST['locality'] ) ) {
 					$property_city = sanitize_text_field( $_POST['locality'] );
 					wp_set_object_terms( $property_id, $property_city, 'property-city' );
+				}elseif ( isset( $_POST['property_city'] ) ) {
+					$property_city = sanitize_text_field( $_POST['property_city'] );
+					wp_set_object_terms( $property_id, $property_city, 'property-city' );
 				}
-
 				if ( isset( $_POST['neighborhood'] ) ) {
 					$property_area = sanitize_text_field( $_POST['neighborhood'] );
 					wp_set_object_terms( $property_id, $property_area, 'property-neighborhood' );
@@ -328,7 +330,9 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				if ( isset( $_POST['country_short'] ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_country', sanitize_text_field( $_POST['country_short'] ) );
 				}
-
+				elseif ( isset( $_POST['property_country'] ) ) {
+					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_country', sanitize_text_field( $_POST['property_country'] ) );
+				}
 				if ( isset( $_POST['postal_code'] ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_zip', sanitize_text_field( $_POST['postal_code'] ) );
 				}
@@ -418,6 +422,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			$sender_phone = sanitize_text_field( $_POST['sender_phone'] );
 
 			$target_email = sanitize_email( $_POST['target_email'] );
+			$property_url = esc_url( $_POST['property_url'] );
 			$target_email = is_email( $target_email );
 			if ( ! $target_email ) {
 				esc_html_e( '%s Target Email address is not properly configured!', 'essential-real-estate' );
@@ -431,11 +436,14 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 
 			$email_subject = sprintf( esc_html__( 'New message sent by %s using contact form at %s', 'essential-real-estate' ), $sender_name, get_bloginfo( 'name' ) );
 
-			$email_body = esc_html__( "You have received a message from: ", 'essential-real-estate' ) . $sender_name . " <br/>";
+			$email_body = esc_html__( 'You have received a message from: ', 'essential-real-estate' ) . $sender_name . " <br/>";
 			if ( ! empty( $sender_phone ) ) {
-				$email_body .= esc_html__( "Phone Number : ", 'essential-real-estate' ) . $sender_phone . " <br/>";
+				$email_body .= esc_html__( 'Phone Number : ', 'essential-real-estate' ) . $sender_phone . " <br/>";
 			}
-			$email_body .= esc_html__( "Additional message is as follows.", 'essential-real-estate' ) . " <br/>";
+			if ( ! empty( $property_url ) ) {
+				$email_body .= esc_html__( 'Property Url: ', 'essential-real-estate' ) . '<a href="'. $property_url . '">'. $property_url . '</a><br/>';
+			}
+			$email_body .= esc_html__( 'Additional message is as follows.', 'essential-real-estate' ) . " <br/>";
 			$email_body .= wpautop( $sender_msg ) . " <br/>";
 			$email_body .= sprintf( esc_html__( 'You can contact %s via email %s', 'essential-real-estate' ), $sender_name, $sender_email );
 
@@ -444,9 +452,9 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			$header .= 'From: ' . $sender_name . " <" . $sender_email . "> \r\n";
 
 			if ( wp_mail( $target_email, $email_subject, $email_body, $header ) ) {
-				esc_html_e( "Message Sent Successfully!", 'essential-real-estate' );
+				esc_html_e( 'Message Sent Successfully!', 'essential-real-estate' );
 			} else {
-				esc_html_e( "Server Error: WordPress mail function failed!", 'essential-real-estate' );
+				esc_html_e( 'Server Error: WordPress mail function failed!', 'essential-real-estate' );
 			}
 			wp_die();
 		}

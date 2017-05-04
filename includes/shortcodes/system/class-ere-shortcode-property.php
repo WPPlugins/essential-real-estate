@@ -80,7 +80,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 							// Trash it
 							wp_trash_post($property_id);
 							// Message
-							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been deleted', 'essential-real-estate'), $property->post_title) . '</div>';
+							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been deleted', 'essential-real-estate'), $property->post_title) . '</div>';
 
 							break;
 						case 'mark_featured' :
@@ -99,9 +99,9 @@ if (!class_exists('ERE_Shortcode_Property')) {
 										update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_featured', $package_num_featured_listings - 1);
 									}
 									update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
-									$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been featured', 'essential-real-estate'), $property->post_title) . '</div>';
+									$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been featured', 'essential-real-estate'), $property->post_title) . '</div>';
 								} else {
-									$this->ere_message = '<div class="ere-message alert alert-danger" role="alert">' . sprintf(__('<strong>Warning!</strong> %s Can not mark featured', 'essential-real-estate'), $property->post_title) . '</div>';
+									$this->ere_message = '<div class="ere-message alert alert-danger" role="alert">' . sprintf(__('<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate'), $property->post_title) . '</div>';
 								}
 							} elseif ($paid_submission_type == 'per_listing') {
 								$payment_page_link = ere_get_permalink('payment');
@@ -126,7 +126,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 								if ($listing_avl != -1) {
 									update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', $listing_avl - 1);
 								}
-								$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been reactivate', 'essential-real-estate'), $property->post_title) . '</div>';
+								$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been reactivate', 'essential-real-estate'), $property->post_title) . '</div>';
 							} else {
 								$this->ere_message = '<div class="ere-message alert alert-danger" role="alert">' . __('<strong>Warning!</strong> Can not relist this property', 'essential-real-estate') . '</div>';
 							}
@@ -144,7 +144,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 								'submission_url' => get_permalink($property_id)
 							);
 							ere_send_email(get_option('admin_email'), 'admin_mail_relist_listing', $args);
-							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been resend for approval', 'essential-real-estate'), $property->post_title) . '</div>';
+							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been resend for approval', 'essential-real-estate'), $property->post_title) . '</div>';
 							break;
 						case 'payment_listing' :
 							$payment_page_link = ere_get_permalink('payment');
@@ -158,7 +158,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 								'post_status' => 'hidden'
 							);
 							wp_update_post($data);
-							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been hidden', 'essential-real-estate'), $property->post_title) . '</div>';
+							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been hidden', 'essential-real-estate'), $property->post_title) . '</div>';
 							break;
 						default :
 							do_action('ere_my_properties_do_action_' . $action);
@@ -279,7 +279,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 		 * Advanced Search shortcode
 		 */
 		/**
-		 * My Saved Search
+		 * My Saved Searches
 		 * @param $atts
 		 * @return null|string
 		 */
@@ -323,7 +323,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 							$results        = $wpdb->get_row( 'SELECT * FROM ' . $table_name . ' WHERE id = ' . $save_id );
 							if ( $user_id == $results->user_id ){
 								$wpdb->delete( $table_name, array( 'id' => $save_id ), array( '%d' ) );
-								$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Successfully!</strong> %s has been deleted', 'essential-real-estate'), $results->title) . '</div>';
+								$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been deleted', 'essential-real-estate'), $results->title) . '</div>';
 							}
 							break;
 						default :

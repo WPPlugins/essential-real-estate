@@ -85,10 +85,10 @@ if (!class_exists('ERE_Form_Edit_Property')) {
 				// Successful
 				switch (get_post_status($this->property_id)) {
 					case 'publish' :
-						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Successfully!</strong> Your changes have been saved.', 'essential-real-estate') . ' <a class="accent-color" href="' . get_permalink($this->property_id) . '">' . __('View &rarr;', 'essential-real-estate') . '</a>' . '</div>';
+						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved.', 'essential-real-estate') . ' <a class="accent-color" href="' . get_permalink($this->property_id) . '">' . __('View &rarr;', 'essential-real-estate') . '</a>' . '</div>';
 						break;
 					default :
-						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Successfully!</strong> Your changes have been saved.', 'essential-real-estate') . '</div>';
+						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved.', 'essential-real-estate') . '</div>';
 						break;
 				}
 

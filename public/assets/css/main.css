@@ -1993,7 +1993,7 @@ li.right {
     height: 0;
     z-index: -1;
     background-color: #fff;
-    min-width: 150px;
+    min-width: 200px;
 }
 .user-dropdown .user-dropdown-menu i {
     width: 20px;

@@ -101,7 +101,7 @@ if (function_exists('icl_translate')) {
         <tbody>
         <?php if (!$invoices) : ?>
             <tr>
-                <td colspan="7"><?php esc_html_e('You don\'t have any invoice.', 'essential-real-estate'); ?></td>
+                <td colspan="7"><?php esc_html_e('You don\'t have any invoices listed.', 'essential-real-estate'); ?></td>
             </tr>
         <?php else : ?>
             <?php foreach ($invoices as $invoice) :

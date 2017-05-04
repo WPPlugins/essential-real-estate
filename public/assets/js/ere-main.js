@@ -282,6 +282,7 @@ var ERE = ERE || {};
                     var $this = $(this),
                         $form = $this.closest('#contact-agent-form'),
                         target_email = $('[name="target-email"]', $form).val(),
+                        property_url = $('[name="property-url"]', $form).val(),
                         name = $('[name="name"]', $form).val(),
                         phone = $('[name="phone"]', $form).val(),
                         sender_email = $('[name="email"]', $form).val(),
@@ -331,6 +332,7 @@ var ERE = ERE || {};
                             data: {
                                 'action': 'ere_contact_agent_ajax',
                                 'target_email': target_email,
+                                'property_url': property_url,
                                 'sender_name': name,
                                 'sender_phone': phone,
                                 'sender_email': sender_email,

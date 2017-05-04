@@ -57,8 +57,8 @@ if (!empty($package_id)) :
 <?php else: ?>
     <div class="panel-body">
     <p class="ere-message alert alert-success"
-       role="alert"><?php esc_html_e('You don\'t have any package yet, to buy new package, please click button below', 'essential-real-estate'); ?></p>
+       role="alert"><?php esc_html_e('Before you can list properties on our site, you must subscribe to a package. Currently, you don\'t have a package. So, to select a new package, please click the button below', 'essential-real-estate'); ?></p>
     <a href="<?php echo esc_url($packages_link); ?>"
-       class="btn btn-primary btn-block"><?php esc_html_e('Buy new package', 'essential-real-estate'); ?></a>
+       class="btn btn-primary btn-block"><?php esc_html_e('Subscribe to a package', 'essential-real-estate'); ?></a>
     </div>
 <?php endif; ?>

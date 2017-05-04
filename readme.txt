@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.1
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,20 +13,24 @@ Completely plugins Real Estate. Management system which allows you to own and ma
 == Description ==
 The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
 FREE plugins but already all PREMIUM FEATURES.
-== Translate Language ==
-- Essential Real Estate has been translated into these 1 locales: Hungarian
-= Demo with premium theme =
-* [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
-* [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
+
+== Website Introduction ==
+* [http://plugins.g5plus.net/ere/](http://plugins.g5plus.net/ere/)
+
 = Documents =
 * [http://document.g5plus.net/essential-real-estate/](http://document.g5plus.net/essential-real-estate/)
-
-> **Sale off $49**
-> You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme) for only 49$.
-
 = Sample Data Demo =
 * Download xml file: [sample-data.xml](http://document.g5plus.net/essential-real-estate/sample-data.xml)
 * Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
+
+= Demo with premium theme =
+* [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
+* [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
+
+> You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme).
+
+== Translate Language ==
+- Essential Real Estate has been translated into these 1 locales: Hungarian
 
 #### Video how to
 
@@ -157,12 +161,14 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.1 =
+* Allow enter virtual tour embeded code
+* New feature: Allow hidden listing property
+* Fixed: Search Map, Submit property with location dropdowns, Package information on payment free package
 = 1.1 =
 * Improved filtering function in backend: Property, Agent, Invoice, Transaction Log, User Packages
 * Allow filter feature property for all property shortcode
 * New feature: Total Views count
-* Allow enter virtual tour embeded code
-* New feature: Allow hidden listing property
 = 1.0.9 =
 * New feature: Property Image 360
 * Allow zoom image gallery, image floor on single property page

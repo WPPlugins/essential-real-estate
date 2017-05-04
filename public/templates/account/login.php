@@ -26,7 +26,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login');
         </div>
         <?php wp_nonce_field('ere_login_nonce_ajax', 'ere_security_login'); ?>
         <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
-        <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lose password','essential-real-estate')?></a>
+        <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
         <button type="submit"
                 class="ere-login-button btn btn-primary btn-block"><?php esc_html_e('Login', 'essential-real-estate'); ?></button>
     </form>

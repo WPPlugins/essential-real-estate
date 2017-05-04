@@ -24,7 +24,7 @@ $user_can_submit = ere_get_option('user_can_submit', 1);
         <?php if ($permalink = ere_get_permalink('submit_property')) :
             if($user_can_submit==1):?>
             <a class="btn btn-default"
-               href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('New Property', 'essential-real-estate'); ?></a>
+               href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('Add New Property', 'essential-real-estate'); ?></a>
         <?php endif; endif; ?>
     </div>
 </div>
@@ -58,7 +58,7 @@ $user_can_submit = ere_get_option('user_can_submit', 1);
     if($enable_saved_search==1):?>
         <?php if ($permalink = ere_get_permalink('my_save_search')) : ?>
             <li<?php if ($cur_menu == 'my_save_search') echo ' class="active"' ?>>
-                <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Saved Search ', 'essential-real-estate');
+                <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Saved Searches ', 'essential-real-estate');
                     echo '<span class="badge">' .$total_save_search . '</span>'; ?></a>
             </li>
         <?php endif;?>

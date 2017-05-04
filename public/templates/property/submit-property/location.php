@@ -8,6 +8,7 @@
 global $hide_property_fields;
 $location_dropdowns = ere_get_option('location_dropdowns', 0);
 $default_country = ere_get_option('default_country', 'US');
+$default_city = ere_get_option('default_city', '');
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
@@ -21,7 +22,7 @@ $default_country = ere_get_option('default_country', 'US');
                         for="geocomplete"><?php echo esc_html__('Address', 'essential-real-estate') . ere_required_field('property_map_address'); ?></label>
                     <input type="text" class="form-control" name="property_map_address" id="geocomplete"
                            value=""
-                           placeholder="<?php esc_html_e('Property address', 'essential-real-estate'); ?>">
+                           placeholder="<?php esc_html_e('Enter property address', 'essential-real-estate'); ?>">
                 </div>
             </div>
         <?php } ?>
@@ -43,9 +44,9 @@ $default_country = ere_get_option('default_country', 'US');
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
-                    <?php if ($location_dropdowns == 1) { ?>
-                        <select name="locality" id="locality">
-                            <?php ere_get_taxonomy('property-city', true); ?>
+                    <?php if ($location_dropdowns == 1) {?>
+                        <select name="property_city" id="city">
+                            <?php ere_get_taxonomy_search('property-city',$default_city); ?>
                         </select>
                     <?php } else { ?>
                         <input type="text" class="form-control" name="locality" id="city">
@@ -64,13 +65,13 @@ $default_country = ere_get_option('default_country', 'US');
         <?php if (!in_array("state", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="countyState"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
+                    <label for="administrative_area_level_1"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="administrative_area_level_1" id="administrative_area_level_1">
                             <?php ere_get_taxonomy('property-state', true); ?>
                         </select>
                     <?php } else { ?>
-                        <input type="text" class="form-control" name="administrative_area_level_1" id="countyState">
+                        <input type="text" class="form-control" name="administrative_area_level_1" id="administrative_area_level_1">
                     <?php } ?>
                 </div>
             </div>
@@ -80,7 +81,7 @@ $default_country = ere_get_option('default_country', 'US');
                 <div class="form-group">
                     <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
-                        <select name="country" id="country">
+                        <select name="property_country" id="country">
                             <?php
                             $countries = ere_get_countries();
                             foreach ($countries as $key => $country):
@@ -100,7 +101,7 @@ $default_country = ere_get_option('default_country', 'US');
 </div>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-        <h2><?php esc_html_e('Google Map', 'essential-real-estate'); ?></h2>
+        <h2><?php esc_html_e('Google Map Location', 'essential-real-estate'); ?></h2>
     </div>
     <div class="property-fields property-location row">
         <div class="col-sm-9">
@@ -111,13 +112,11 @@ $default_country = ere_get_option('default_country', 'US');
         <div class="col-sm-3 xs-mg-top-30">
             <div class="form-group">
                 <label for="latitude"><?php esc_html_e('Google Maps latitude', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="lat" id="latitude"
-                       placeholder="<?php esc_html_e('Enter google maps latitude', 'essential-real-estate'); ?>">
+                <input type="text" class="form-control" name="lat" id="latitude">
             </div>
             <div class="form-group">
                 <label for="longitude"><?php esc_html_e('Google Maps longitude', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="lng" id="longitude"
-                       placeholder="<?php esc_html_e('Enter google maps longitude', 'essential-real-estate'); ?>">
+                <input type="text" class="form-control" name="lng" id="longitude">
             </div>
             <div class="form-group">
                 <input id="find" type="button" class="btn btn-primary btn-block" title="<?php esc_html_e('Place the pin the address above', 'essential-real-estate'); ?>"

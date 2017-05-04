@@ -5,7 +5,6 @@
  * Date: 10/01/2017
  * Time: 1:50 CH
  */
-$initial_city = ere_get_option('search_initial_city', '');
 $location = $city = $status = $type = $bedroom = $bathroom = $min_price = $max_price = $min_area =
 $max_area = $country = $states = $garage = $min_garage_area = $max_garage_area = $min_year = $max_year =
 $labels = $land_area_min = $land_area_max = $features = '';

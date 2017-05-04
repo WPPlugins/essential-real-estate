@@ -23,7 +23,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                     for="geocomplete"><?php echo esc_html__('Address', 'essential-real-estate') . ere_required_field('property_map_address'); ?></label>
                 <input type="text" class="form-control" name="property_map_address" id="geocomplete"
                        value="<?php echo sanitize_text_field($property_map_address); ?>"
-                       placeholder="<?php esc_html_e('Enter your property address', 'essential-real-estate'); ?>">
+                       placeholder="<?php esc_html_e('Enter property address', 'essential-real-estate'); ?>">
             </div>
         </div>
         <?php } ?>
@@ -38,8 +38,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                 <?php } else { ?>
                     <input type="text" class="form-control" name="neighborhood"
                            value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property_area'); ?>"
-                           id="neighborhood"
-                           placeholder="<?php esc_html_e('Enter your property neighborhood', 'essential-real-estate'); ?>">
+                           id="neighborhood">
                 <?php } ?>
             </div>
         </div>
@@ -49,14 +48,13 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
             <div class="form-group">
                 <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
                 <?php if ($location_dropdowns == 1) { ?>
-                    <select name="locality" id="city">
+                    <select name="property_city" id="city">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-city',true); ?>
                     </select>
                 <?php } else { ?>
                     <input type="text" class="form-control"
                            value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-city'); ?>"
-                           name="locality" id="city"
-                           placeholder="<?php esc_html_e('Enter your property city', 'essential-real-estate'); ?>">
+                           name="locality" id="city">
                 <?php } ?>
             </div>
         </div>
@@ -68,8 +66,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                 <input type="text" class="form-control" name="postal_code"
                        value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0])) {
                            echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0]);
-                       } ?>" id="zip"
-                       placeholder="<?php esc_html_e('Enter your property zip code', 'essential-real-estate'); ?>">
+                       } ?>" id="zip">
             </div>
         </div>
         <?php } ?>
@@ -84,8 +81,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                 <?php } else { ?>
                     <input type="text" class="form-control"
                            value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-state'); ?>"
-                           name="administrative_area_level_1" id="countyState"
-                           placeholder="<?php esc_html_e('Enter your property county/state', 'essential-real-estate'); ?>">
+                           name="administrative_area_level_1" id="countyState">
                 <?php } ?>
             </div>
         </div>
@@ -93,9 +89,9 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
         <?php if (!in_array("country", $hide_property_fields)) {?>
         <div class="col-sm-4 submit_country_field">
             <div class="form-group">
-                <label for="country_short"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
+                <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
                 <?php if ($location_dropdowns == 1) { ?>
-                    <select name="country_short" id="country_short">
+                    <select name="property_country" id="country">
                         <?php
                         $countries = ere_get_countries();
                         foreach ($countries as $key => $country):
@@ -106,8 +102,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                 <?php } else { ?>
                     <input type="text" class="form-control" name="country"
                            value="<?php echo ere_get_country_by_code($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>"
-                           id="country"
-                           placeholder="<?php esc_html_e('Enter your property country', 'essential-real-estate'); ?>">
+                           id="country">
                     <input name="country_short" type="hidden"
                            value="<?php echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>">
                 <?php } ?>
@@ -119,7 +114,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
 </div>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-        <h2><?php esc_html_e( 'Google Map', 'essential-real-estate' ); ?></h2>
+        <h2><?php esc_html_e( 'Google Map Location', 'essential-real-estate' ); ?></h2>
     </div>
     <div class="property-fields property-location row">
         <div class="col-sm-9">
@@ -130,14 +125,12 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
             <div class="form-group">
                 <label for="latitude"><?php esc_html_e('Google Maps latitude', 'essential-real-estate'); ?></label>
                 <input type="text" class="form-control" name="lat" id="latitude"
-                       value="<?php echo sanitize_text_field($lat); ?>"
-                       placeholder="<?php esc_html_e('Enter google maps latitude', 'essential-real-estate'); ?>">
+                       value="<?php echo sanitize_text_field($lat); ?>">
             </div>
             <div class="form-group">
                 <label for="longitude"><?php esc_html_e('Google Maps longitude', 'essential-real-estate'); ?></label>
                 <input type="text" class="form-control" name="lng" id="longitude"
-                       value="<?php echo sanitize_text_field($long); ?>"
-                       placeholder="<?php esc_html_e('Enter google maps longitude', 'essential-real-estate'); ?>">
+                       value="<?php echo sanitize_text_field($long); ?>">
             </div>
             <div class="form-group">
                 <input id="find" type="button" class="btn btn-primary btn-block" title="<?php esc_html_e('Place the pin the address above', 'essential-real-estate'); ?>" value="<?php esc_html_e('Pin address', 'essential-real-estate'); ?>">

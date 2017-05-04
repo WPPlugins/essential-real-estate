@@ -1109,6 +1109,7 @@ if (!class_exists('ERE_Admin')) {
             $cities = array();
             $all_cities = get_categories(array('taxonomy' => 'property-city', 'hide_empty' => 1, 'orderby' => 'ASC'));
             if (is_array($all_cities)) {
+                $cities[''] = esc_html__('None', 'essential-real-estate');
                 foreach ($all_cities as $city) {
                     $cities[$city->slug] = $city->name;
                 }
@@ -1144,6 +1145,14 @@ if (!class_exists('ERE_Admin')) {
                                 'subtitle' => esc_html__('Select default country', 'essential-real-estate'),
                                 'options' => ere_get_countries(),
                                 'default' => 'US'
+                            ),
+                            array(
+                                'id' => 'default_city',
+                                'type' => 'select',
+                                'title' => esc_html__('City', 'essential-real-estate'),
+                                'subtitle' => esc_html__('Select default city', 'essential-real-estate'),
+                                'options' => $cities,
+                                'default' => '',
                             ),
                             array(
                                 'id' => 'currency_code',
@@ -2272,7 +2281,7 @@ if (!class_exists('ERE_Admin')) {
                                         'title' => esc_html__('Initial City Search Map', 'essential-real-estate'),
                                         'subtitle' => esc_html__('Select city display in search map', 'essential-real-estate'),
                                         'options' => $cities,
-                                        'default' => 'property-grid',
+                                        'default' => '',
                                     ),
                                     array(
                                         'id' => 'max_number_bedrooms',
@@ -2920,7 +2929,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                             ),
                             array(
                                 'id' => 'email-matching-saved-search',
-                                'title' => esc_html__('Matching Submission With Saved Search', 'essential-real-estate'),
+                                'title' => esc_html__('Matching Submission With Saved Searches', 'essential-real-estate'),
                                 'type' => 'group',
                                 'toggle_default' => false,
                                 'fields' => array(
@@ -2934,14 +2943,14 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                         'id' => 'subject_mail_matching_saved_search',
                                         'type' => 'text',
                                         'title' => esc_html__('Subject', 'essential-real-estate'),
-                                        'default' => esc_html__('Your new listing matching with your saved search on %website_url', 'essential-real-estate'),
+                                        'default' => esc_html__('Your new listing matching with your saved searches on %website_url', 'essential-real-estate'),
                                     ),
                                     array(
                                         'id' => 'mail_matching_saved_search',
                                         'type' => 'textarea',
                                         'title' => esc_html__('Content', 'essential-real-estate'),
                                         'default' => esc_html__('Hi,
-You have new listings on %website_url matching with your saved search:
+You have new listings on %website_url matching with your saved searches:
 %listings
 If you do not wish to be notified anymore please login your dashboard and delete the saved search
 Thank you!', 'essential-real-estate'),

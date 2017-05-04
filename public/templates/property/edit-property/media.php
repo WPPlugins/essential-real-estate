@@ -9,7 +9,7 @@ global $property_data,$hide_property_fields;
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-        <h2><?php esc_html_e( 'Property Media', 'essential-real-estate' ); ?></h2>
+        <h2><?php esc_html_e( 'Property Images and Video', 'essential-real-estate' ); ?></h2>
     </div>
     <div class="property-fields property-media">
         <div class="media-gallery">

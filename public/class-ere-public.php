@@ -159,11 +159,9 @@ if (!class_exists('ERE_Public')) {
             wp_register_script(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property' . $min_suffix . '.js', array('jquery', 'plupload', 'jquery-ui-sortable', 'jquery-validate', 'jquery-geocomplete'), ERE_PLUGIN_VER, true);
 
             $property_req_fields = ere_get_option('required_fields',array());
-            $default_country = ere_get_option('default_country', 'US');
             $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
             $property_data = array(
                 'ajax_url' => ERE_AJAX_URL,
-                'geocomplete_country' => $default_country,
                 'googlemap_zoom_level'=>$googlemap_zoom_level,
                 'upload_nonce' => wp_create_nonce('property_allow_upload'),
                 'fileTypeTitle' => esc_html__('Valid file formats', 'essential-real-estate'),

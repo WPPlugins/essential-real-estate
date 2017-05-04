@@ -83,7 +83,7 @@ $user_id = $current_user->ID;
             <tbody>
             <?php if (!$properties) : ?>
                 <tr>
-                    <td colspan="5"><?php esc_html_e('You don\'t have any property.', 'essential-real-estate'); ?></td>
+                    <td colspan="5"><?php esc_html_e('You don\'t have any properties listed.', 'essential-real-estate'); ?></td>
                 </tr>
             <?php else : ?>
                 <?php foreach ($properties as $property) : ?>
@@ -132,14 +132,14 @@ $user_id = $current_user->ID;
                                                     {
                                                         $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
                                                         if ($prop_featured != 1) {
-                                                            $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Mark featured property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark featured this property?', 'essential-real-estate'));
+                                                            $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Make this a Featured Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark this property as Featured?', 'essential-real-estate'));
                                                         }
                                                     }
                                                 }
                                                 else
                                                 {
                                                     if ($paid_submission_type != 'no' && $prop_featured != 1) {
-                                                        $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Mark featured property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark featured this property?', 'essential-real-estate'));
+                                                        $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Make this a Featured Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark this property as Featured?', 'essential-real-estate'));
                                                     }
                                                     $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
                                                 }
@@ -150,24 +150,24 @@ $user_id = $current_user->ID;
                                                     $check_package=$ere_profile->user_package_available($user_id);
                                                     if($check_package==1)
                                                     {
-                                                        $actions['relist_per_package'] = array('label' => __('Reactivate listing', 'essential-real-estate'),'tooltip' => __('Reactivate Listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to reactivate this property?', 'essential-real-estate'));
+                                                        $actions['relist_per_package'] = array('label' => __('Reactivate Listing', 'essential-real-estate'),'tooltip' => __('Reactivate Listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to reactivate this property?', 'essential-real-estate'));
                                                     }
                                                 }
                                                 if ($paid_submission_type == 'per_listing' && $payment_status == 'paid') {
-                                                    $actions['relist_per_listing'] = array('label' => __('Resend for Approval', 'essential-real-estate'),'tooltip' => __('Resend for Approval this listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to resend for approval this property?', 'essential-real-estate'));
+                                                    $actions['relist_per_listing'] = array('label' => __('Resend this Listing for Approval', 'essential-real-estate'),'tooltip' => __('Resend this Listing for Approval', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to resend this property for approval?', 'essential-real-estate'));
                                                 }
                                                 break;
                                             case 'pending' :
-                                                $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit Property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
                                                 break;
                                         }
-                                        $actions['delete'] = array('label' => __('Delete', 'essential-real-estate'),'tooltip' => __('Delete property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to delete?', 'essential-real-estate'));
+                                        $actions['delete'] = array('label' => __('Delete', 'essential-real-estate'),'tooltip' => __('Delete Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to delete this property?', 'essential-real-estate'));
                                         if ($property->post_status == 'publish') {
-                                            $actions['hidden'] = array('label' => __('Hidden', 'essential-real-estate'),'tooltip' => __('Hidden property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to hidden this property?', 'essential-real-estate'));
+                                            $actions['hidden'] = array('label' => __('Hide', 'essential-real-estate'),'tooltip' => __('Hide Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to hide this property?', 'essential-real-estate'));
                                         }
 
                                         if ($paid_submission_type == 'per_listing' && $payment_status != 'paid' && $property->post_status != 'hidden') {
-                                            $actions['payment_listing'] = array('label' => __('Pay now', 'essential-real-estate'),'tooltip' => __('Payment for this property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to payment this listing?', 'essential-real-estate'));
+                                            $actions['payment_listing'] = array('label' => __('Pay Now', 'essential-real-estate'),'tooltip' => __('Pay for this property listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to pay for this listing?', 'essential-real-estate'));
                                         }
 
                                         $actions = apply_filters('ere_my_properties_actions', $actions, $property);
@@ -220,7 +220,22 @@ $user_id = $current_user->ID;
                                         }
                                     endif;
                                 elseif ('status' === $key):
-                                    echo $property->post_status;
+                                    switch ($property->post_status) {
+                                        case 'publish':
+                                            esc_html_e('Published','essential-real-estate');
+                                            break;
+                                        case 'expired':
+                                            esc_html_e('Expired','essential-real-estate');
+                                            break;
+                                        case 'pending':
+                                            esc_html_e('Pending','essential-real-estate');
+                                            break;
+                                        case 'hidden':
+                                            esc_html_e('Hidden','essential-real-estate');
+                                            break;
+                                        default:
+                                            echo $property->post_status;
+                                    }
                                 elseif ('featured' === $key):
                                     $prop_featured = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_featured', true);
                                     if ($prop_featured == 1):?>

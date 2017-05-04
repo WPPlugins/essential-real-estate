@@ -255,9 +255,9 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
         $is_agent = ere_is_agent();
         $heading = $message = '';
         if (!$is_agent) {
-            $heading = esc_html__('Become Agent Account', 'essential-real-estate');
+            $heading = esc_html__('Agent Account', 'essential-real-estate');
             $become_agent_terms_condition = ere_get_option('become_agent_terms_condition');
-            $message = sprintf(wp_kses(__('If you want to become an agent, please read <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), array(
+            $message = sprintf(wp_kses(__('If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), array(
                 'a' => array(
                     'target' => array(),
                     'class' => array(),
@@ -265,8 +265,8 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                 )
             )), get_permalink($become_agent_terms_condition));
         } else {
-            $heading = esc_html__('Leave Agent Account', 'essential-real-estate');
-            $message = esc_html__('Your current account is an agent, if you want to leave agent account, to comeback normal account, you must click button below', 'essential-real-estate');
+            $heading = esc_html__('Remove Agent Account', 'essential-real-estate');
+            $message = esc_html__('Your current account type is set to agent, if you want to remove your agent account, and return to normal account, you must click the button below', 'essential-real-estate');
         }
         ?>
         <div class="col-md-3 col-sm-6">
@@ -285,7 +285,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                             <?php else: ?>
                                 <?php wp_nonce_field('ere_leave_agent_ajax_nonce', 'ere_security_leave_agent'); ?>
                                 <button type="button" class="btn btn-primary btn-block"
-                                        id="ere_leave_agent"><?php esc_html_e('Leave Agent', 'essential-real-estate'); ?></button>
+                                        id="ere_leave_agent"><?php esc_html_e('Remove Agent Account', 'essential-real-estate'); ?></button>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -297,7 +297,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
     if ($paid_submission_type == 'per_package' && $user_can_submit==1): ?>
         <div class="col-md-3 col-sm-6">
             <div class="panel panel-default">
-                <div class="panel-heading"><?php esc_html_e('My Package', 'essential-real-estate'); ?></div>
+                <div class="panel-heading"><?php esc_html_e('My Listing Package', 'essential-real-estate'); ?></div>
                 <?php ere_get_template('widgets/my-package/my-package.php'); ?>
             </div>
         </div>

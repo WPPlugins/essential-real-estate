@@ -3,7 +3,6 @@
     $(document).ready(function ($) {
         if (typeof ere_property_vars !== "undefined") {
             var ajax_url = ere_property_vars.ajax_url,
-                geocomplete_country = ere_property_vars.geocomplete_country,
                 googlemap_zoom_level=ere_property_vars.googlemap_zoom_level,
                 upload_nonce = ere_property_vars.upload_nonce,
                 fileTypeTitle = ere_property_vars.fileTypeTitle,
@@ -119,15 +118,8 @@
                         draggable: true
                     }
                 }).one("geocode:result", function(){
-                    if(property_form=="submit-property")
-                    {
-                        $("#geocomplete").val("");
-                    }
+
                 });
-                if(property_form=="submit-property")
-                {
-                    $("#geocomplete").geocomplete("find", geocomplete_country);
-                }
                 $("#geocomplete").bind("geocode:dragged", function (event, latLng) {
                     $("input[name=lat]").val(latLng.lat());
                     $("input[name=lng]").val(latLng.lng());

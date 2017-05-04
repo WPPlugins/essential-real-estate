@@ -66,8 +66,8 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo intval($property_id); ?>">
         <p class="terms-conditions"
-           role="alert"><?php echo sprintf(wp_kses(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> before click "Pay now"', 'essential-real-estate'), $allowed_html), get_permalink($terms_conditions)); ?></p>
+           role="alert"><?php echo sprintf(wp_kses(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> before click "Pay Now"', 'essential-real-estate'), $allowed_html), get_permalink($terms_conditions)); ?></p>
         <button id="ere_upgrade_listing" type="button"
-                class="btn btn-success btn-submit"> <?php esc_html_e('Pay now', 'essential-real-estate'); ?> </button>
+                class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>
     </div>
 </div>

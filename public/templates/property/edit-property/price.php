@@ -19,7 +19,7 @@ global $hide_property_fields,$property_data, $property_meta_data;
                 <div class="form-group">
                     <label for="property_price"> <?php esc_html_e( 'Sale or Rent Price', 'essential-real-estate' ); echo ere_required_field( 'property_price' );
                         print esc_html(ere_get_option('currency_sign', '')) . ' ';?>  </label>
-                    <input type="text" id="property_price" class="form-control" name="property_price" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price'][0] ); } ?>" placeholder="<?php esc_html_e( 'Enter Sale or Rent Price', 'essential-real-estate' ); ?>">
+                    <input type="text" id="property_price" class="form-control" name="property_price" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price'][0] ); } ?>">
                 </div>
             </div>
         <?php } ?>
@@ -29,7 +29,7 @@ global $hide_property_fields,$property_data, $property_meta_data;
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="property_price_postfix"><?php esc_html_e( 'After Price Label (ex: monthly)', 'essential-real-estate' ); echo ere_required_field( 'property_price_postfix' ); ?></label>
-                    <input type="text" id="property_price_postfix" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_postfix'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_postfix'][0] ); } ?>" class="form-control" name="property_price_postfix" placeholder="<?php esc_html_e( 'Enter after price label', 'essential-real-estate' ); ?>" >
+                    <input type="text" id="property_price_postfix" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_postfix'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_postfix'][0] ); } ?>" class="form-control" name="property_price_postfix">
                 </div>
             </div>
         <?php } ?>
