@@ -92,7 +92,7 @@ if (!class_exists('ERE_Property_Admin')) {
                     $actions['property-expired']='<a href="'.wp_nonce_url(add_query_arg('expire_listing', $post->ID), 'expire_listing').'">'.esc_html__('Expire', 'essential-real-estate').'</a>';
                 }
                 if (in_array($post->post_status, array('publish')) && current_user_can('publish_propertys', $post->ID)) {
-                    $actions['property-hidden']='<a href="'.wp_nonce_url(add_query_arg('hidden_listing', $post->ID), 'hidden_listing').'">'.esc_html__('Hidden', 'essential-real-estate').'</a>';
+                    $actions['property-hidden']='<a href="'.wp_nonce_url(add_query_arg('hidden_listing', $post->ID), 'hidden_listing').'">'.esc_html__('Hide', 'essential-real-estate').'</a>';
                 }
             }
             return $actions;

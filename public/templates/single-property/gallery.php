@@ -15,7 +15,7 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 				$image_src = $image_src['url'];
 				?>
 				<div class="property-gallery-item ere-light-gallery">
-					<img width="870" height="420"
+					<img style="max-height: 420px"
 					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 					     title="<?php the_title(); ?>">
 					<a data-thumb-src="<?php echo esc_url($image_src); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
@@ -34,8 +34,7 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 			if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
 				$image_src = $image_src['url'];?>
 				<div class="property-gallery-item">
-					<img width="<?php echo esc_attr( $width ) ?>"
-					     height="<?php echo esc_attr( $height ) ?>"
+					<img style="max-height: 130px;"
 					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 					     title="<?php the_title(); ?>">
 				</div>

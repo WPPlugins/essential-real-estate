@@ -159,6 +159,9 @@ if (!class_exists('ERE_Public')) {
             wp_register_script(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property' . $min_suffix . '.js', array('jquery', 'plupload', 'jquery-ui-sortable', 'jquery-validate', 'jquery-geocomplete'), ERE_PLUGIN_VER, true);
 
             $property_req_fields = ere_get_option('required_fields',array());
+            if (!is_array($property_req_fields)) {
+                $property_req_fields = array();
+            }
             $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
             $property_data = array(
                 'ajax_url' => ERE_AJAX_URL,
@@ -178,19 +181,18 @@ if (!class_exists('ERE_Public')) {
                 'floor_image_text' => esc_html__('Floor Image', 'essential-real-estate'),
                 'floor_description_text' => esc_html__('Floor Description', 'essential-real-estate'),
                 'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
-                'property_title' => isset ($property_req_fields['title']) ? $property_req_fields['title'] : "",
-                'property_type' => isset ($property_req_fields['property_type']) ? $property_req_fields['property_type'] : "",
-                'property_status' => isset ($property_req_fields['property_status']) ? $property_req_fields['property_status'] : "",
-                'property_labels' => isset ($property_req_fields['property_labels']) ? $property_req_fields['property_labels'] : "",
-                'property_price' => isset ($property_req_fields['property_price']) ? $property_req_fields['property_price'] : "",
-                'property_price_postfix' => isset ($property_req_fields['property_price_postfix']) ? $property_req_fields['property_price_postfix'] : "",
-                'property_bedrooms' => isset ($property_req_fields['property_bedrooms']) ? $property_req_fields['property_bedrooms'] : "",
-                'property_bathrooms' => isset ($property_req_fields['property_bathrooms']) ? $property_req_fields['property_bathrooms'] : "",
-                'property_size' => isset ($property_req_fields['property_size']) ? $property_req_fields['property_size'] : "",
-                'property_land' => isset ($property_req_fields['property_land']) ? $property_req_fields['property_land'] : "",
-                'property_garage' => isset ($property_req_fields['property_garage']) ? $property_req_fields['property_garage'] : "",
-                'property_year' => isset ($property_req_fields['property_year']) ? $property_req_fields['property_year'] : "",
-                'property_address' => isset ($property_req_fields['property_address']) ? $property_req_fields['property_address'] : "",
+                'property_title' => in_array("property_title", $property_req_fields),
+                'property_type' => in_array("property_type", $property_req_fields),
+                'property_labels' => in_array("property_labels", $property_req_fields),
+                'property_price' => in_array("property_price", $property_req_fields),
+                'property_price_postfix' => in_array("property_price_postfix", $property_req_fields),
+                'property_bedrooms' => in_array("property_bedrooms", $property_req_fields),
+                'property_bathrooms' => in_array("property_bathrooms", $property_req_fields),
+                'property_size' => in_array("property_size", $property_req_fields),
+                'property_land' => in_array("property_land", $property_req_fields),
+                'property_garage' => in_array("property_garage", $property_req_fields),
+                'property_year' => in_array("property_year", $property_req_fields),
+                'property_address' => in_array("property_map_address", $property_req_fields),
                 'ere_metabox_prefix' => ERE_METABOX_PREFIX,
             );
             wp_localize_script(ERE_PLUGIN_PREFIX . 'property', 'ere_property_vars', $property_data);

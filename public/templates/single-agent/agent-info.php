@@ -7,6 +7,8 @@ $agent_id=get_the_ID();
 $agent_position = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position'][0] : '';
 
 $agent_description = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description'][0] : '';
+$agent_company = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_company']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_company'][0] : '';
+$agent_licenses = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_licenses']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_licenses'][0] : '';
 $agent_office_address = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_office_address']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_office_address'][0] : '';
 $agent_mobile_number = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_mobile_number']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_mobile_number'][0] : '';
 $agent_fax_number = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_fax_number']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_fax_number'][0] : '';
@@ -63,7 +65,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 		if (!empty($avatar_src)) {
 			list($width, $height) = getimagesize($avatar_src);
 		}?>
-		<div class="agent-avatar text-center col-md-4 col-sm-12">
+		<div class="agent-avatar text-center col-md-3 col-sm-12">
 			<img width="<?php echo esc_attr($width) ?>"
 				 height="<?php echo esc_attr($height) ?>"
 				 src="<?php echo esc_url($avatar_src) ?>"
@@ -73,7 +75,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 			<a class="btn btn-primary btn-block" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($agent_id); ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View All Properties' ); ?></a>
 			<?php endif;?>
 		</div>
-		<div class="agent-content col-md-4 col-sm-12">
+		<div class="agent-content col-md-6 col-sm-12">
 			<div class="agent-content-top agent-title">
 				<?php if (!empty($agent_name)): ?>
 					<h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_attr($agent_name) ?></h2>
@@ -131,7 +133,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 					<?php endif; ?>
 				</div>
 				<?php if (!empty($agent_position)): ?>
-					<span class="fs-16 fw-medium"><?php echo esc_attr($agent_position) ?></span>
+					<span class="fs-16 fw-medium"><?php echo esc_html($agent_position) ?></span>
 				<?php endif; ?>
 				<?php if($total_property>1):?>
 					<span class="fs-16 fw-medium btn-block accent-color"><?php echo sprintf(__('%s properties','essential-real-estate'),$total_property) ?></span>
@@ -139,44 +141,79 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 					<span class="fs-16 fw-medium btn-block accent-color"><?php echo sprintf(__('%s property','essential-real-estate'),$total_property) ?></span>
 				<?php endif; ?>
 			</div>
-			<?php if (!empty($agent_description)): ?>
-				<p class="fs-14 line-2x"><?php echo esc_attr($agent_description) ?></p>
-			<?php endif; ?>
-			<div class="agent-contact">
-				<h4 class="fs-18 uppercase fw-semi-bold"><i
-						class="fa fa-phone-square accent-color"></i><?php esc_html_e('contact info', 'essential-real-estate'); ?>
-				</h4>
-				<div class="agent-info">
+			<div class="agent-contact agent-info">
 					<?php if (!empty($agent_office_address)): ?>
 						<span class="fw-normal"><i
-								class="fa fa-map-marker accent-color"></i> <?php echo esc_attr($agent_office_address) ?></span>
+								class="fa fa-map-marker accent-color"></i> <?php esc_attr_e('Address:','essential-real-estate');  ?>
+							<strong>
+								<?php echo esc_html($agent_office_address) ?>
+							</strong>
+						</span>
 					<?php endif; ?>
 					<?php if (!empty($email)): ?>
 						<span class="fw-normal"><i
-								class="fa fa-envelope accent-color"></i> <?php echo esc_attr($email) ?></span>
+								class="fa fa-envelope accent-color"></i> <?php esc_attr_e('Email:','essential-real-estate');  ?>
+							<a style="display: inline;" href="mailto:<?php echo esc_attr($email) ?>" title="<?php esc_attr_e('Website:','essential-real-estate');?>">
+								<strong>
+									<?php echo esc_html($email) ?>
+								</strong>
+							</a>
+						</span>
 					<?php endif; ?>
-					<?php if ((!empty($agent_mobile_number)) || (!empty($agent_office_number))): ?>
+					<?php if (!empty($agent_mobile_number)): ?>
 						<span class="fw-normal"><i class="fa fa-phone accent-color"></i>
-						<?php if (!empty($agent_mobile_number)):
-							echo esc_attr($agent_mobile_number);
-						endif;
-						if ((empty($agent_mobile_number)) || (empty($agent_office_number))):
-							echo '';
-						else:
-							esc_html_e(' - ', 'essential-real-estate');
-						endif;
-						if (!empty($agent_office_number)):
-							echo esc_attr($agent_office_number) ?></span>
-						<?php endif;
-					endif;
-					if (!empty($agent_website_url)): ?>
-						<a href="<?php echo esc_url($agent_website_url) ?>" title="" class="fw-normal"><i
-								class="fa fa-link accent-color"></i> <?php echo esc_attr($agent_website_url) ?></a>
+							<?php esc_attr_e('Phone:','essential-real-estate');?>
+							<strong>
+								<?php echo esc_html($agent_mobile_number) ?>
+							</strong>
+						</span>
 					<?php endif; ?>
-				</div>
+					<?php if (!empty($agent_website_url)): ?>
+						<span class="fw-normal">
+							<i
+								class="fa fa-link accent-color"></i>
+							<?php esc_attr_e('Website:','essential-real-estate');?>
+							<a style="display: inline;" href="<?php echo esc_url($agent_website_url) ?>" title="<?php esc_attr_e('Website:','essential-real-estate');?>">
+								<strong><?php echo esc_url($agent_website_url); ?></strong>
+							</a>
+						</span>
+					<?php endif; ?>
+					<hr class="mg-top-20">
+					<?php if (!empty($agent_company)): ?>
+						<span class="fw-normal">
+							<?php esc_attr_e('Company:','essential-real-estate');?>
+							<strong>
+								<?php echo esc_html($agent_company); ?>
+							</strong>
+						</span>
+					<?php endif; ?>
+					<?php if (!empty($agent_licenses)): ?>
+						<span class="fw-normal">
+							<?php esc_attr_e('Licenses:','essential-real-estate');?>
+							<strong>
+								<?php echo esc_html($agent_licenses); ?>
+							</strong>
+						</span>
+					<?php endif; ?>
+					<?php if (!empty($agent_office_number)): ?>
+						<span class="fw-normal">
+							<?php esc_attr_e('Office Number:','essential-real-estate');?>
+							<strong>
+								<?php echo esc_html($agent_office_number);?>
+							</strong>
+						</span>
+					<?php endif; ?>
+					<?php  if (!empty($agent_office_address)): ?>
+						<span class="fw-normal">
+							<?php esc_attr_e('Office Address:','essential-real-estate');?>
+							<strong>
+								<?php echo esc_html($agent_office_address);?>
+							</strong>
+						</span>
+					<?php endif; ?>
 			</div>
 		</div>
-		<div class="contact-agent col-md-4 col-sm-12">
+		<div class="contact-agent col-md-3 col-sm-12">
 			<div class="contact-agent-title">
 				<h4 class="uppercase fw-semi-bold fs-18"><?php echo sprintf( '%s %s', esc_html__( 'Contact', 'essential-real-estate' ), esc_attr( $agent_name )); ?></h4>
 			</div>
@@ -212,5 +249,10 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 				<div class="form-messages"></div>
 			</form>
 		</div>
+		<?php if (!empty($agent_description)): ?>
+			<div class="col-md-12 mg-top-40">
+				<p class="fs-14 line-2x"><?php echo esc_attr($agent_description) ?></p>
+			</div>
+		<?php endif; ?>
 	</div>
 </div>

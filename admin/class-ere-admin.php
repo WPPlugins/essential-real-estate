@@ -309,6 +309,22 @@ if (!class_exists('ERE_Admin')) {
                                 )
                             ),
                             array(
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'id' => "{$meta_prefix}property_identity",
+                                        'title' => esc_html__('Property ID', 'essential-real-estate'),
+                                        'desc' => esc_html__('Property ID will help to search property directly (default=postId).', 'essential-real-estate'),
+                                        'type' => 'text',
+                                        'default' => '',
+                                    ),
+                                )
+                            ),
+                            array(
+                                'type' => 'divide'
+                            ),
+                            array(
                                 'id' => "{$meta_prefix}additional_features",
                                 'type' => 'repeater',
                                 'title' => esc_html__('Additional details:', 'essential-real-estate'),
@@ -709,6 +725,20 @@ if (!class_exists('ERE_Admin')) {
                         'col' => '6',
                         'fields' => array(
                             array(
+                                'title' => __('Licenses', 'essential-real-estate'),
+                                'id' => "{$meta_prefix}agent_licenses",
+                                'type' => 'text',
+                            ),
+                        )
+                    ),
+                    array(
+                        'type' => 'divide'
+                    ),
+                    array(
+                        'type' => 'row',
+                        'col' => '6',
+                        'fields' => array(
+                            array(
                                 'title' => __('Facebook URL', 'essential-real-estate'),
                                 'id' => "{$meta_prefix}agent_facebook_url",
                                 'type' => 'text',
@@ -763,9 +793,10 @@ if (!class_exists('ERE_Admin')) {
                         'col' => '6',
                         'fields' => array(
                             array(
-                                'title' => __('Skype', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_skype",
+                                'title' => __('Vimeo URL', 'essential-real-estate'),
+                                'id' => "{$meta_prefix}agent_vimeo_url",
                                 'type' => 'text',
+                                'input_type' => 'url',
                             ),
                             array(
                                 'title' => __('Youtube URL', 'essential-real-estate'),
@@ -780,10 +811,9 @@ if (!class_exists('ERE_Admin')) {
                         'col' => '6',
                         'fields' => array(
                             array(
-                                'title' => __('Vimeo URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_vimeo_url",
+                                'title' => __('Skype', 'essential-real-estate'),
+                                'id' => "{$meta_prefix}agent_skype",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                         )
                     ),
@@ -1632,9 +1662,9 @@ if (!class_exists('ERE_Admin')) {
                                 'id' => 'hide_property_fields',
                                 'type' => 'checkbox_list',
                                 'title' => esc_html__('Hide Submit Form Fields', 'essential-real-estate'),
-                                'desc' => '',
                                 'subtitle' => esc_html__('Choose which fields you want to hide on add property page?', 'essential-real-estate'),
                                 'options' => array(
+                                    'property_identity' => esc_html__('Property ID', 'essential-real-estate'),
                                     'property_des' => esc_html__('Description', 'essential-real-estate'),
                                     //Type
                                     'property_type' => esc_html__('Type', 'essential-real-estate'),
@@ -1666,7 +1696,9 @@ if (!class_exists('ERE_Admin')) {
                                     'other_info' => esc_html__('Other contact', 'essential-real-estate'),
                                 ),
                                 'value_inline' => false,
-                                'default' => array('agent_info')
+                                'default' => array(
+                                    'property_identity',
+                                )
                             ),
                             array(
                                 'id' => 'ere_required_fields',
@@ -1682,7 +1714,6 @@ if (!class_exists('ERE_Admin')) {
                                 'options' => array(
                                     'property_title' => esc_html__('Title', 'essential-real-estate'),
                                     'property_type' => esc_html__('Type', 'essential-real-estate'),
-                                    'property_status' => esc_html__('Status', 'essential-real-estate'),
                                     'property_labels' => esc_html__('Label', 'essential-real-estate'),
                                     'property_price' => esc_html__('Sale or Rent Price', 'essential-real-estate'),
                                     'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
@@ -1692,13 +1723,12 @@ if (!class_exists('ERE_Admin')) {
                                     'property_land' => esc_html__('Land Area', 'essential-real-estate'),
                                     'property_garage' => esc_html__('Garages', 'essential-real-estate'),
                                     'property_year' => esc_html__('Year Built', 'essential-real-estate'),
-                                    'property_map_address' => esc_html__('Map Address', 'essential-real-estate'),
+                                    'property_map_address' => esc_html__('Address', 'essential-real-estate'),
                                 ),
                                 'value_inline' => false,
                                 'default' => array(
                                     'property_title',
                                     'property_type',
-                                    'property_status',
                                     'property_price',
                                     'property_map_address',
                                 )

@@ -57,8 +57,6 @@ $property_link = get_the_permalink();
 	<div class="property-inner">
 		<div class="property-avatar">
 			<?php if ( ! empty( $image_src ) ): ?>
-				<a href="<?php echo esc_url( $property_link ); ?>"
-				   title="<?php the_title(); ?>"></a>
 				<img width="<?php echo esc_attr( $width ) ?>"
 				     height="<?php echo esc_attr( $height ) ?>"
 				     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
@@ -75,6 +73,8 @@ $property_link = get_the_permalink();
 						</a>
 						<?php endif;?>
 					</div>
+					<a class="property-link" href="<?php echo esc_url( $property_link ); ?>"
+					   title="<?php the_title(); ?>"></a>
 				</div>
 				<?php if( $property_label || $property_featured): ?>
 					<div class="property-labels property-featured">

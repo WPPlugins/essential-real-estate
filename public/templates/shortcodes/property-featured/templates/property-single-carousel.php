@@ -113,7 +113,17 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 											<div class="property-info-item-inner">
 												<span class="fa fa-barcode accent-color"></span>
 												<div class="content-property-info">
-													<p class="property-info-value"><?php the_ID() ?></p>
+													<p class="property-info-value"><?php
+														$property_id = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_id' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_id' ][0] : '';
+														if(!empty($property_id))
+														{
+															echo esc_html($property_id);
+														}
+														else
+														{
+															echo get_the_ID();
+														}
+														?></p>
 													<p class="property-info-title"><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></p>
 												</div>
 											</div>

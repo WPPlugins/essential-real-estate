@@ -2098,3 +2098,7 @@ li.right {
 {
     font-size: 20px;
 }
+#geocomplete-error
+{
+    position: absolute;
+}

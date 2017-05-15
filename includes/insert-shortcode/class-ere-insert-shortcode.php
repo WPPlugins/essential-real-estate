@@ -864,6 +864,11 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'title' => esc_html__('Land Area', 'essential-real-estate'),
 						'required' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
 					),
+					'property_identity_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Property ID', 'essential-real-estate'),
+						'required' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
+					),
 					'other_features_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Other Features', 'essential-real-estate'),
@@ -1139,7 +1144,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			);
 			$ere_shortcodes['ere_my_save_search'] = array(
 				'type' => 'custom',
-				'title' => __('My Save Search', 'essential-real-estate')
+				'title' => __('My Saved Searches', 'essential-real-estate')
 			);
 
 			//Shortcode html

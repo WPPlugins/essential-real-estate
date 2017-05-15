@@ -536,6 +536,11 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
             {
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_agent', '');
             }
+            $property_identity = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', true);
+            if(empty($property_identity))
+            {
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', $post_id);
+            }
             return true;
         }
 

@@ -117,6 +117,16 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             </div>
         </div>
         <?php } ?>
+        <?php if (!in_array("property_identity", $hide_property_fields)) { ?>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="property_identity"><?php esc_html_e('Property ID', 'essential-real-estate'); ?></label>
+                    <input type="text" class="form-control" name="property_identity" id="property_identity" value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_identity'])) {
+                               echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_identity'][0]);
+                           } ?>">
+                </div>
+            </div>
+        <?php } ?>
     </div>
     <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
         <div class="add-tab-row">

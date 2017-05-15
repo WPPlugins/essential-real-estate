@@ -35,74 +35,75 @@
                 property_year = ere_property_vars.property_year,
                 property_address = ere_property_vars.property_address,
                 ere_metabox_prefix = ere_property_vars.ere_metabox_prefix;
-            var ere_validation = function (field_required) {
-                return field_required != 0;
-            };
 
+            var ere_validation = function (field_required) {
+                return (field_required==1);
+            };
             /* Validate Submit Property Form */
-            if (jQuery().validate) {
-                $('#submit_property_form').validate({
-                    rules: {
-                        property_title: {
-                            required: ere_validation(property_title)
-                        },
-                        property_price: {
-                            required: ere_validation(property_price)
-                        },
-                        property_type: {
-                            required: ere_validation(property_type)
-                        },
-                        property_status: {
-                            required: ere_validation(property_status)
-                        },
-                        property_labels: {
-                            required: ere_validation(property_labels)
-                        },
-                        property_price_postfix: {
-                            required: ere_validation(property_price_postfix)
-                        },
-                        property_size: {
-                            required: ere_validation(property_size),
-                            number: true
-                        },
-                        property_land: {
-                            required: ere_validation(property_land)
-                        },
-                        property_bedrooms: {
-                            required: ere_validation(property_bedrooms)
-                        },
-                        property_bathrooms: {
-                            required: ere_validation(property_bathrooms)
-                        },
-                        property_garage: {
-                            required: ere_validation(property_garage)
-                        },
-                        property_year: {
-                            required: ere_validation(property_year)
-                        },
-                        property_address: {
-                            required: ere_validation(property_address)
-                        }
+
+            $('#submit_property_form').validate({
+                ignore: ":not(select:hidden, input:visible, textarea:visible)",
+                rules: {
+                    property_title: {
+                        required: ere_validation(property_title)
                     },
-                    messages: {
-                        property_title: "",
-                        property_des: "",
-                        property_price: "",
-                        property_bedrooms: msg_digits,
-                        property_bathrooms: msg_digits,
-                        property_size: msg_digits,
-                        property_address: "",
-                        property_type: "",
-                        property_status: "",
-                        property_labels: "",
-                        property_price_postfix: "",
-                        property_land: "",
-                        property_garage: "",
-                        property_year: ""
+                    property_price: {
+                        required: ere_validation(property_price),
+                        number: true
+                    },
+                    property_type: {
+                        required: ere_validation(property_type)
+                    },
+                    property_labels: {
+                        required: ere_validation(property_labels)
+                    },
+                    property_price_postfix: {
+                        required: ere_validation(property_price_postfix)
+                    },
+                    property_size: {
+                        required: ere_validation(property_size),
+                        number: true
+                    },
+                    property_land: {
+                        required: ere_validation(property_land),
+                        number: true
+                    },
+                    property_bedrooms: {
+                        required: ere_validation(property_bedrooms),
+                        number: true
+                    },
+                    property_bathrooms: {
+                        required: ere_validation(property_bathrooms),
+                        number: true
+                    },
+                    property_garage: {
+                        required: ere_validation(property_garage),
+                        number: true
+                    },
+                    property_year: {
+                        required: ere_validation(property_year),
+                        number: true
+                    },
+                    property_map_address: {
+                        required: ere_validation(property_address)
                     }
-                });
-                $('#submit_property_form').validate().settings.ignore = ':not(select:hidden, input:visible, textarea:visible)';
-            }
+                },
+                messages: {
+                    property_title: "",
+                    property_des: "",
+                    property_price: "",
+                    property_bedrooms: "",
+                    property_bathrooms: "",
+                    property_size: "",
+                    property_map_address: "",
+                    property_type: "",
+                    property_labels: "",
+                    property_price_postfix: "",
+                    property_land: "",
+                    property_garage: "",
+                    property_year: ""
+                }
+            });
 
             var ere_geocomplete_map = function ()
             {
@@ -491,7 +492,7 @@
                             {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
                         ],
                         max_file_size: image_max_file_size,
-                        prevent_duplicates: false
+                        prevent_duplicates: true
                     }
                 });
                 uploader.init();

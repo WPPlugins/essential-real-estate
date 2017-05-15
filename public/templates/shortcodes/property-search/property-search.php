@@ -12,7 +12,7 @@ $initial_city = ere_get_option('search_initial_city', '');
 $search_styles = $show_status_tab = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
 $number_bathrooms_enable = $price_enable = $area_enable = $map_search_enable = $advanced_search_enable =
 $country_enable = $states_enable = $year_built_enable = $labels_enable = $number_garage_enable = $garage_area_enable =
-$land_area_enable = $other_features_enable = $color_scheme = $el_class = $is_page_search = $request_cities='';
+$land_area_enable = $property_identity_enable=$other_features_enable = $color_scheme = $el_class = $is_page_search = $request_cities='';
 extract(shortcode_atts(array(
     'search_styles' => 'style-default',
     'show_status_tab' => 'true',
@@ -35,6 +35,7 @@ extract(shortcode_atts(array(
     'number_garage_enable' => '',
     'garage_area_enable' => '',
     'land_area_enable' => '',
+    'property_identity_enable' => '',
     'other_features_enable' => '',
     'color_scheme' => 'color-light',
     'el_class' => '',
@@ -70,6 +71,7 @@ $request_country = isset($_GET['country']) ? $_GET['country'] : '';
 $request_min_year = isset($_GET['min-year']) ? $_GET['min-year'] : '';
 $request_max_year = isset($_GET['max-year']) ? $_GET['max-year'] : '';
 $request_labels = isset($_GET['labels']) ? $_GET['labels'] : '';
+$request_property_identity = isset($_GET['property_identity']) ? $_GET['property_identity'] : '';
 $request_garage = isset($_GET['garage']) ? $_GET['garage'] : '';
 $request_min_garage_area = isset($_GET['min-garage-area']) ? $_GET['min-garage-area'] : '';
 $request_max_garage_area = isset($_GET['max-garage-area']) ? $_GET['max-garage-area'] : '';
@@ -714,6 +716,17 @@ $map_ID = 'ere_result_map-'.rand();
                                                 </div>
                                                 <div class="sidebar-filter">
                                                 </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($property_identity_enable == 'true'): ?>
+                                        <div class="<?php echo esc_attr($class_col_input); ?>">
+                                            <div class="form-group no-margin">
+                                                <input type="text" class="ere-property-identity form-control search-field" data-default-value=""
+                                                       value="<?php echo esc_attr($request_property_identity); ?>"
+                                                       name="property_identity"
+                                                       placeholder="<?php esc_html_e('Property ID', 'essential-real-estate') ?>">
                                             </div>
                                         </div>
                                     <?php endif; ?>

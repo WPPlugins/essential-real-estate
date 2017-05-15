@@ -18,7 +18,7 @@ switch ($taxonomy) {
         $taxonomy_items = array_key_exists('features', $extra) ? $extra['features'] : array();
         break;
     case 'neighborhood':
-        $taxonomy_items = array_key_exists('neighborhood', $extra) ? $extra['neighborhood'] : array();
+        $taxonomy_items = array_key_exists('neighborhoods', $extra) ? $extra['neighborhoods'] : array();
         break;
     case 'state':
         $taxonomy_items = array_key_exists('states', $extra) ? $extra['states'] : array();

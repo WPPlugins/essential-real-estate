@@ -218,7 +218,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
 						<div class="property-inner">
 							<div class="property-avatar">
 								<?php if (!empty($image_src)):?>
-									<a href="<?php echo esc_url( $property_link ); ?>" title="<?php the_title(); ?>"></a>
 									<img width="240" height="180"
 									     src="<?php echo esc_url($image_src) ?>" alt="<?php the_title(); ?>"
 									     title="<?php the_title(); ?>">
@@ -232,6 +231,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
 											</a>
 											<?php endif;?>
 										</div>
+										<a class="property-link" href="<?php echo esc_url( $property_link ); ?>"
+										   title="<?php the_title(); ?>"></a>
 									</div>
 									<?php if( $property_label || $property_featured): ?>
 										<div class="property-labels property-featured">

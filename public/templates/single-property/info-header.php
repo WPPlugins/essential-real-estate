@@ -1,6 +1,7 @@
 <?php
 global $post;
 $property_meta_data = get_post_custom( get_the_ID() );
+$property_identity         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ][0] : '';
 $property_size         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ][0] : '';
 $property_bedrooms    = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ][0] : '0';
 $property_bathrooms   = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bathrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bathrooms' ][0] : '0';
@@ -23,7 +24,16 @@ $property_status = get_the_terms( get_the_ID(), 'property-status' );
 		<div class="property-id">
 			<span class="fa fa-barcode accent-color"></span>
 			<div class="content-property-info">
-				<p class="property-info-value"><?php the_ID() ?></p>
+				<p class="property-info-value"><?php
+					if(!empty($property_identity))
+					{
+						echo esc_html($property_identity);
+					}
+					else
+					{
+						echo get_the_ID();
+					}
+					?></p>
 				<p class="property-info-title"><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></p>
 			</div>
 		</div>

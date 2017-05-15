@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.1.2 - May 05, 2017
+**New feature: Allow input Property ID,
+**New: Add property url via mail from contact information, Add New Field: Agent Licenses
+**Fixed: Correct some typos
+
 #### 1.1.1 - May 03, 2017
 **Allow enter virtual tour embeded code
 **New feature: Allow hidden listing property

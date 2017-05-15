@@ -171,6 +171,19 @@
 .ere-property img {
 	width: 100%;
 }
+.ere-property .block-center-inner {
+	z-index: 11;
+}
+.ere-property .property-link {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 10;
+}
 .ere-property .property-type,
 .ere-property .property-position,
 .ere-property .property-agent,

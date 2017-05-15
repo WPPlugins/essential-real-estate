@@ -46,7 +46,6 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                     <div class="property-inner">
                         <?php if (!empty($image_src)): ?>
                         <div class="property-avatar">
-                            <a href="<?php echo esc_url($property_link); ?>" title="<?php the_title(); ?>"></a>
                             <img width="370" height="180"
                                  src="<?php echo esc_url($image_src) ?>" alt="<?php the_title(); ?>"
                                  title="<?php the_title(); ?>">
@@ -63,6 +62,8 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                                         </a>
                                     <?php endif;?>
                                 </div>
+                                <a class="property-link" href="<?php echo esc_url( $property_link ); ?>"
+                                   title="<?php the_title(); ?>"></a>
                             </div>
                             <?php if ($property_label): ?>
                                 <div class="property-labels">

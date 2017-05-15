@@ -58,7 +58,7 @@ if ($property_state) {
 }
 
 $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
-
+$property_identity = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_identity']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_identity'][0] : '';
 $property_video = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0] : '';
 $property_video_image = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_image']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_image'][0] : '';
 $property_image_360 = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_image_360', true);
@@ -182,7 +182,16 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                     <tbody>
                     <tr>
                         <th><?php esc_html_e('Property ID', 'essential-real-estate'); ?></th>
-                        <td><span>#<?php the_ID() ?></span></td>
+                        <td><span><?php
+                                if(!empty($property_identity))
+                                {
+                                    echo esc_html($property_identity);
+                                }
+                                else
+                                {
+                                    echo get_the_ID();
+                                }
+                                ?></span></td>
                     </tr>
                     <?php if (count($property_status_arr) > 0): ?>
                         <tr>
@@ -350,7 +359,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
             </div>
         <?php elseif(!empty($property_virtual_tour)&& $property_virtual_tour_type=='1'): ?>
             <div id="virtual_tour_360" class="tab-pane fade">
-                <?php echo (!empty($property_virtual_tour)? $property_virtual_tour: '') ?>
+                <?php echo (!empty($property_virtual_tour)?  do_shortcode($property_virtual_tour): '') ?>
             </div>
         <?php endif; ?>
     </div>

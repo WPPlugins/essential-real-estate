@@ -28,10 +28,9 @@ global $property_data, $property_meta_data, $hide_property_fields;
         <?php if (!in_array("property_status", $hide_property_fields)) {?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');
-                        echo ere_required_field('property_status'); ?></label>
-                    <select name="property_status" id="property_status">
-                        <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-status'); ?>
+                    <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');?></label>
+                    <select  name="property_status" id="property_status">
+                        <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-status',false,false); ?>
                     </select>
                 </div>
             </div>

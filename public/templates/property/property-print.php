@@ -70,7 +70,7 @@ if ( $property_types ) {
 		$property_type_arr[] = $property_type->name;
 	}
 }
-
+$property_identity    = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ][0] : '';
 $price                = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
 $property_address     = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
 $property_bedrooms    = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ][0] : '0';
@@ -159,7 +159,16 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 					<div class="property-id">
 						<span class="fa fa-barcode"></span>
 						<div class="content-property-info">
-							<p class="property-info-value"><?php echo esc_attr( $property_id ) ?></p>
+							<p class="property-info-value"><?php
+								if(!empty($property_identity))
+								{
+									echo esc_html($property_identity);
+								}
+								else
+								{
+									echo esc_html($property_id);
+								}
+								?></p>
 							<p class="property-info-title"><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></p>
 						</div>
 					</div>
@@ -352,7 +361,15 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 					<tbody>
 					<tr>
 						<th><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></th>
-						<td><span>#<?php echo esc_attr( $property_id ); ?></span></td>
+						<td><span><?php
+								if(!empty($property_identity))
+								{
+									echo esc_html($property_identity);
+								}
+								else
+								{
+									echo esc_html($property_id);
+								}?></span></td>
 					</tr>
 					<?php if ( $property_label ): ?>
 						<tr>

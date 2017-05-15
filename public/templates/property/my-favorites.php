@@ -59,7 +59,6 @@ $property_item_class = array(
                         <div class="property-inner">
                             <div class="property-avatar <?php echo join(' ', $property_avatar_class); ?>">
                                 <?php if (!empty($image_src)): ?>
-                                <a href="<?php echo esc_url($property_link); ?>" title="<?php the_title(); ?>"></a>
                             <img width="330" height="180"
                                  src="<?php echo esc_url($image_src) ?>" alt="<?php the_title(); ?>"
                                  title="<?php the_title(); ?>">
@@ -75,6 +74,8 @@ $property_item_class = array(
                                             </a>
                                         <?php endif;?>
                                     </div>
+                                    <a class="property-link" href="<?php echo esc_url( $property_link ); ?>"
+                                       title="<?php the_title(); ?>"></a>
                                 </div>
                                     <?php if( $property_label || $property_featured): ?>
                                         <div class="property-labels property-featured">

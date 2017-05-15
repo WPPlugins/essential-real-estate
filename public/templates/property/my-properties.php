@@ -135,6 +135,10 @@ $user_id = $current_user->ID;
                                                             $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Make this a Featured Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark this property as Featured?', 'essential-real-estate'));
                                                         }
                                                     }
+                                                    elseif( $current_package_key!=$property_package_key && $check_package==1)
+                                                    {
+                                                        $actions['relist_per_package'] = array('label' => __('Allow Editing', 'essential-real-estate'),'tooltip' => __('This property listing belongs to an expired Package therefore if you wish to edit it, it will be charged as a new listing from your current Package.', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to allow editing this property listing?', 'essential-real-estate'));
+                                                    }
                                                 }
                                                 else
                                                 {

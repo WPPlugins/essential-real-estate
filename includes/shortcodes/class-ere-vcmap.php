@@ -870,7 +870,6 @@ if (!class_exists('ERE_Vc_map')) {
 				'base' => 'ere_property_search',
 				'icon' => 'fa fa-search',
 				'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
-				'description' => __('You only should one form per page to it working best.', 'essential-real-estate'),
 				'params' => array(
 					array(
 					    'type' => 'dropdown',
@@ -1035,6 +1034,14 @@ if (!class_exists('ERE_Vc_map')) {
 					),
 					array(
 						'type' => 'checkbox',
+						'heading' => esc_html__('Property ID', 'essential-real-estate'),
+						'param_name' => 'property_identity_enable',
+						'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
+						'edit_field_class' => 'vc_col-sm-4 vc_column',
+						'dependency' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
+					),
+					array(
+						'type' => 'checkbox',
 						'heading' => esc_html__('Other Features', 'essential-real-estate'),
 						'param_name' => 'other_features_enable',
 						'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
@@ -1070,7 +1077,6 @@ if (!class_exists('ERE_Vc_map')) {
 				'base' => 'ere_property_mini_search',
 				'icon' => 'fa fa-search',
 				'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
-				'description' => __('You only should one form per page to it working best.', 'essential-real-estate'),
 				'params' => array(
 					array(
 						'type' => 'checkbox',
@@ -1430,7 +1436,7 @@ if (!class_exists('ERE_Vc_map')) {
 				'category' => esc_html__('ERE Shortcode', 'essential-real-estate')
 			));
 			vc_map(array(
-				'name' => esc_html__('My Save Search', 'essential-real-estate'),
+				'name' => esc_html__('My Saved Searches', 'essential-real-estate'),
 				'base' => 'ere_my_save_search',
 				'icon' => 'fa fa-save',
 				'category' => esc_html__('ERE Shortcode', 'essential-real-estate')

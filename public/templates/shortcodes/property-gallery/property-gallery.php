@@ -329,6 +329,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                         <?php endif; ?>
                                     </div>
                                 </div>
+                                <a class="property-link" href="<?php echo esc_url($property_link); ?>"
+                                   title="<?php the_title(); ?>"></a>
                             </div>
                         </div>
                     </div>

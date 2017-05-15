@@ -305,7 +305,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 			return ob_get_clean();
 		}
 		/**
-		 * Save Search Handler
+		 * Saved Search Handler
 		 */
 		public function my_save_search_handler()
 		{

@@ -23,14 +23,12 @@ global $hide_property_fields;
                 </div>
             </div>
         <?php } ?>
-
         <?php if (!in_array("property_status", $hide_property_fields)) {?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');
-                        echo ere_required_field('property_status'); ?></label>
+                    <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');?></label>
                     <select name="property_status" id="property_status">
-                        <?php ere_get_taxonomy('property-status'); ?>
+                        <?php ere_get_taxonomy('property-status',false,'',true); ?>
                     </select>
                 </div>
             </div>

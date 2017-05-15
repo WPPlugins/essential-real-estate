@@ -32,6 +32,7 @@ if($advanced_search == '1'){
     $labels = isset($_GET['labels']) ? $_GET['labels'] : '';
     $land_area_min = isset($_GET['min-land-area']) ? $_GET['min-land-area'] : '';
     $land_area_max = isset($_GET['max-land-area']) ? $_GET['max-land-area'] : '';
+    $property_identity = isset($_GET['property_identity']) ? $_GET['property_identity'] : '';
     $featured_search = isset($_GET['featured-search']) ? $_GET['featured-search'] : '';
     if($featured_search == '1'){
         $features = isset($_GET['other_feature']) ? $_GET['other_feature'] : '';
@@ -425,8 +426,7 @@ if (!empty($min_land_area) && !empty($max_land_area)) {
     }
 }
 /*Country*/
-if (!empty($country)) {//check value
-    $country = ere_get_code_country_by_name($country);
+if (!empty($country)) {
     $meta_query[] = array(
         'key' => ERE_METABOX_PREFIX. 'property_country',
         'value' => $country,
@@ -445,7 +445,16 @@ if (!empty($states)) {
     );
     $parameters.=sprintf( __('States: <strong>%s</strong>; ', 'essential-real-estate'), $states);
 }
-
+if (!empty($property_identity)) {
+    $property_identity = sanitize_text_field($property_identity);
+    $meta_query[] = array(
+        'key' => ERE_METABOX_PREFIX. 'property_identity',
+        'value' => $property_identity,
+        'type' => 'CHAR',
+        'compare' => '=',
+    );
+    $parameters.=sprintf( __('Property ID: <strong>%s</strong>; ', 'essential-real-estate'), $bathrooms );
+}
 /* other featured query*/
 if (!empty($features)) {
     foreach($features as $feature){
@@ -485,7 +494,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-property');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-archive-property' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
-    <?php echo do_shortcode('[ere_property_search color_scheme="color-light" cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" other_features_enable="true" is_page_search="1"]');
+    <?php echo do_shortcode('[ere_property_search color_scheme="color-light" cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" property_identity_enable="true" other_features_enable="true" is_page_search="1"]');
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
     if($enable_saved_search==1): ?>
         <div class="text-center">

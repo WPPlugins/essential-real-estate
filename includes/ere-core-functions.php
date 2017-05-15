@@ -471,7 +471,7 @@ if (!function_exists('ere_get_taxonomy_target_by_name')) {
  * get_taxonomy_by_post_id
  */
 if (!function_exists('ere_get_taxonomy_by_post_id')) {
-    function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false)
+    function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false, $show_default_none = true)
     {
         $top_level_terms = get_terms(
             array(
@@ -494,10 +494,12 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                     break;
                 }
             }
-            if (empty($target_by_name)) {
-                echo '<option value="" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
-            } else {
-                echo '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
+            if($show_default_none) {
+                if (empty($target_by_name)) {
+                    echo '<option value="" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
+                } else {
+                    echo '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
+                }
             }
             ere_get_taxonomy_target_by_name($taxonomy_name, $top_level_terms, $target_by_name);
         } else {
@@ -507,10 +509,13 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                     break;
                 }
             }
-            if ($target_by_id == 0 || empty($target_by_id)) {
-                echo '<option value="-1" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
-            } else {
-                echo '<option value="-1">' . esc_html__('None', 'essential-real-estate') . '</option>';
+            if($show_default_none)
+            {
+                if ($target_by_id == 0 || empty($target_by_id)) {
+                    echo '<option value="-1" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
+                } else {
+                    echo '<option value="-1">' . esc_html__('None', 'essential-real-estate') . '</option>';
+                }
             }
             ere_get_taxonomy_target_by_id($taxonomy_name, $top_level_terms, $target_by_id);
         }

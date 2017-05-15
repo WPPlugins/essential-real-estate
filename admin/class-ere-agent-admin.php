@@ -150,6 +150,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                 $agent_mobile_number = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_mobile_number'], $allowed_html);
                 $agent_fax_number = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_fax_number'], $allowed_html);
                 $agent_company = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_company'], $allowed_html);
+                $agent_licenses = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_licenses'], $allowed_html);
                 $agent_office_number = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_office_number'], $allowed_html);
                 $agent_office_address = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_office_address'], $allowed_html);
                 $agent_facebook_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_facebook_url'], $allowed_html);
@@ -169,6 +170,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                 update_user_meta($user_id, 'aim', '/' . $full_img[0] . '/');
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_position', $agent_position);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_company', $agent_company);
+                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_licenses', $agent_licenses);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_office_number', $agent_office_number);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_fax_number', $agent_fax_number);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_mobile_number', $agent_mobile_number);
@@ -183,6 +185,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_youtube_url', $agent_youtube_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_pinterest_url', $agent_pinterest_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_instagram_url', $agent_instagram_url);
+
                 if (!empty($agent_description)) {
                     $args = array(
                         'ID' => $user_id,

@@ -28,6 +28,7 @@
                         'user_mobile_number': $("#user_mobile_number").val(),
                         'user_fax_number': $("#user_fax_number").val(),
                         'user_company': $("#user_company").val(),
+                        'user_licenses': $("#user_licenses").val(),
                         'user_office_number': $("#user_office_number").val(),
                         'user_office_address': $("#user_office_address").val(),
                         'user_facebook_url': $("#user_facebook_url").val(),

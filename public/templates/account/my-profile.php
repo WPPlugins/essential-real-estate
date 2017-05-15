@@ -19,6 +19,7 @@ $user_email = get_the_author_meta('user_email', $user_id);
 $user_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $user_id);
 $user_fax_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_fax_number', $user_id);
 $user_company = get_the_author_meta(ERE_METABOX_PREFIX . 'author_company', $user_id);
+$user_licenses = get_the_author_meta(ERE_METABOX_PREFIX . 'author_licenses', $user_id);
 $user_office_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_number', $user_id);
 $user_office_address = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user_id);
 $user_des = get_the_author_meta('description', $user_id);
@@ -100,7 +101,8 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                             </div>
                             <div class="col-sm-12">
                                 <div class="form-group">
-                                    <label for="user_email"><?php esc_html_e('Email', 'essential-real-estate'); ?></label>
+                                    <label
+                                        for="user_email"><?php esc_html_e('Email', 'essential-real-estate'); ?></label>
                                     <input type="text" name="user_email" id="user_email" class="form-control"
                                            value="<?php echo esc_attr($user_email); ?>">
                                 </div>
@@ -118,7 +120,8 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="form-group">
-                            <label for="user_mobile_number"><?php esc_html_e('Mobile', 'essential-real-estate'); ?></label>
+                            <label
+                                for="user_mobile_number"><?php esc_html_e('Mobile', 'essential-real-estate'); ?></label>
                             <input type="text" id="user_mobile_number" class="form-control"
                                    value="<?php echo esc_attr($user_mobile_number); ?>" name="usermobile">
                         </div>
@@ -130,18 +133,23 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                                    value="<?php echo esc_attr($user_fax_number); ?>" name="usermobile">
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                </div>
+                <?php if(ere_is_agent()):?>
+                <div class="row ere-agent-company">
+                    <div class="col-sm-12">
                         <div class="form-group">
-                            <label for="user_position"><?php esc_html_e('Position', 'essential-real-estate'); ?></label>
-                            <input type="text" id="user_position" name="title"
-                                   value="<?php echo esc_attr($user_position); ?>" class="form-control">
+                            <label
+                                for="user_company"><?php esc_html_e('Company', 'essential-real-estate'); ?></label>
+                            <input type="text" id="user_company" class="form-control"
+                                   value="<?php echo esc_attr($user_company); ?>" name="userphone">
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
-                            <label for="user_company"><?php esc_html_e('Company', 'essential-real-estate'); ?></label>
-                            <input type="text" id="user_company" class="form-control"
-                                   value="<?php echo esc_attr($user_company); ?>" name="userphone">
+                            <label
+                                for="user_position"><?php esc_html_e('Position', 'essential-real-estate'); ?></label>
+                            <input type="text" id="user_position" name="title"
+                                   value="<?php echo esc_attr($user_position); ?>" class="form-control">
                         </div>
                     </div>
                     <div class="col-sm-6">
@@ -162,6 +170,17 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
+                            <label
+                                for="user_licenses"><?php esc_html_e('Licenses', 'essential-real-estate'); ?></label>
+                            <input type="text" name="user_licenses" id="user_licenses" class="form-control"
+                                   value="<?php echo esc_attr($user_licenses); ?>">
+                        </div>
+                    </div>
+                </div>
+                <?php endif;?>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
                             <label for="user_skype"><?php esc_html_e('Skype', 'essential-real-estate'); ?></label>
                             <input type="text" id="user_skype" class="form-control"
                                    value="<?php echo esc_attr($user_skype); ?>" name="userskype">
@@ -177,7 +196,8 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
-                            <label for="user_twitter_url"><?php esc_html_e('Twitter URL', 'essential-real-estate'); ?></label>
+                            <label
+                                for="user_twitter_url"><?php esc_html_e('Twitter URL', 'essential-real-estate'); ?></label>
                             <input type="text" id="user_twitter_url" class="form-control"
                                    value="<?php echo esc_url($user_twitter_url); ?>">
                         </div>
@@ -216,25 +236,30 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
-                            <label for="user_youtube_url"><?php esc_html_e('Youtube Url', 'essential-real-estate'); ?></label>
+                            <label
+                                for="user_youtube_url"><?php esc_html_e('Youtube Url', 'essential-real-estate'); ?></label>
                             <input type="text" id="user_youtube_url" class="form-control"
                                    value="<?php echo esc_url($user_youtube_url); ?>" name="youtube">
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
-                            <label for="user_vimeo_url"><?php esc_html_e('Vimeo Url', 'essential-real-estate'); ?></label>
+                            <label
+                                for="user_vimeo_url"><?php esc_html_e('Vimeo Url', 'essential-real-estate'); ?></label>
                             <input type="text" id="user_vimeo_url" class="form-control"
                                    value="<?php echo esc_url($user_vimeo_url); ?>" name="vimeo">
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group">
-                            <label for="user_website_url"><?php esc_html_e('Website URL', 'essential-real-estate'); ?></label>
+                            <label
+                                for="user_website_url"><?php esc_html_e('Website URL', 'essential-real-estate'); ?></label>
                             <input type="text" id="user_website_url" class="form-control"
                                    value="<?php echo esc_url($user_website_url); ?>">
                         </div>
                     </div>
+                </div>
+                <div class="row">
                     <div class="col-sm-6 text-left">
                         <input type="hidden" name="ere_account_id" id="ere_account_id" value="<?php echo $user_id; ?>">
                         <?php wp_nonce_field('ere_delete_profile_ajax_nonce', 'ere_security_delete_profile'); ?>
@@ -251,7 +276,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
         </div>
     </div>
     <?php
-    if($user_as_agent==1  && $user_can_submit==1) {
+    if ($user_as_agent == 1 && $user_can_submit == 1) {
         $is_agent = ere_is_agent();
         $heading = $message = '';
         if (!$is_agent) {
@@ -294,7 +319,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
         </div>
         <?php
     }
-    if ($paid_submission_type == 'per_package' && $user_can_submit==1): ?>
+    if ($paid_submission_type == 'per_package' && $user_can_submit == 1): ?>
         <div class="col-md-3 col-sm-6">
             <div class="panel panel-default">
                 <div class="panel-heading"><?php esc_html_e('My Listing Package', 'essential-real-estate'); ?></div>
@@ -316,7 +341,8 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                     <input id="newpass" value="" class="form-control" name="newpass" type="password">
                 </div>
                 <div class="form-group">
-                    <label for="confirmpass"><?php esc_html_e('Confirm New Password', 'essential-real-estate'); ?></label>
+                    <label
+                        for="confirmpass"><?php esc_html_e('Confirm New Password', 'essential-real-estate'); ?></label>
                     <input id="confirmpass" value="" class="form-control" name="confirmpass" type="password">
                 </div>
                 <div class="form-group">

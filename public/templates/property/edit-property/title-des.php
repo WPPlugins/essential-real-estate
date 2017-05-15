@@ -12,7 +12,7 @@ global $property_data, $property_meta_data,$hide_property_fields;
         <div class="col-sm-12 mg-bottom-50">
             <div class="form-group">
                 <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-                    <h2><?php esc_html_e( 'Property Title', 'essential-real-estate' ); ?></h2>
+                    <h2><?php esc_html_e( 'Property Title', 'essential-real-estate' ); echo ere_required_field( 'property_title' );?></h2>
                 </div>
                 <input type="text" id="property_title" class="form-control" name="property_title" value="<?php print sanitize_text_field( $property_data->post_title ); ?>"/>
             </div>

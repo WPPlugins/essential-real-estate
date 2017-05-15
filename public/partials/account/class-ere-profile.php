@@ -86,26 +86,33 @@ if (!class_exists('ERE_Profile')) {
                 delete_user_meta($user_id, 'last_name');
             }
 
-            // Update Title
+            // Update author_position
             if (!empty($_POST['user_position'])) {
                 $user_position = sanitize_text_field($_POST['user_position']);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_position', $user_position);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_position');
             }
-            // Update fax
+            // Update author_fax_number
             if (!empty($_POST['user_fax_number'])) {
                 $user_fax_number = sanitize_text_field($_POST['user_fax_number']);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_fax_number', $user_fax_number);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_fax_number');
             }
-            // Update fax
+            // Update author_company
             if (!empty($_POST['user_company'])) {
                 $user_company = sanitize_text_field($_POST['user_company']);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_company', $user_company);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_company');
+            }
+            // Update author_company
+            if (!empty($_POST['user_licenses'])) {
+                $user_licenses = sanitize_text_field($_POST['user_licenses']);
+                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_licenses', $user_licenses);
+            } else {
+                delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_licenses');
             }
             if (!empty($_POST['user_office_address'])) {
                 $user_office_address = sanitize_text_field($_POST['user_office_address']);
@@ -351,6 +358,7 @@ if (!class_exists('ERE_Profile')) {
                     $agent_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $user_id);
                     $agent_fax_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_fax_number', $user_id);
                     $agent_company = get_the_author_meta(ERE_METABOX_PREFIX . 'author_company', $user_id);
+                    $agent_licenses = get_the_author_meta(ERE_METABOX_PREFIX . 'author_licenses', $user_id);
                     $agent_office_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_number', $user_id);
                     $agent_office_address = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user_id);
                     $agent_facebook_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_facebook_url', $user_id);
@@ -372,6 +380,7 @@ if (!class_exists('ERE_Profile')) {
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_mobile_number', $agent_mobile_number);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_fax_number', $agent_fax_number);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_company', $agent_company);
+                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_licenses', $agent_licenses);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_number', $agent_office_number);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_address', $agent_office_address);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $agent_facebook_url);
