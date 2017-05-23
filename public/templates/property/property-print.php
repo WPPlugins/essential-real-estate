@@ -314,13 +314,13 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 					<?php endif; ?>
 					<?php if ( $property_types ): ?>
 						<tr>
-							<th><?php esc_html_e( 'Property type', 'essential-real-estate' ); ?></th>
+							<th><?php esc_html_e( 'Property Type', 'essential-real-estate' ); ?></th>
 							<td><span><?php echo join( ', ', $property_type_arr ) ?></span></td>
 						</tr>
 					<?php endif; ?>
 					<?php if ( !empty($property_year) ): ?>
 						<tr>
-							<th><?php esc_html_e( 'Year build', 'essential-real-estate' ); ?></th>
+							<th><?php esc_html_e( 'Year Built', 'essential-real-estate' ); ?></th>
 							<td><span><?php echo esc_attr( $property_year ) ?></span></td>
 						</tr>
 					<?php endif; ?>

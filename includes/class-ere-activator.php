@@ -25,9 +25,9 @@ if (!class_exists('ERE_Activator')) {
 		 */
 		public static function activate()
 		{
-		 ERE_Role::create_roles();
+		 	ERE_Role::create_roles();
 			self::setup_page();
-		 ERE_Save_Search::create_table_save_search();
+		 	ERE_Save_Search::create_table_save_search();
 		}
 
 		private static function setup_page()

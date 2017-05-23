@@ -112,7 +112,6 @@ if (!class_exists('ERE_Schedule')) {
 			if ($paid_submission_type == 'per_listing') {
 				$per_listing_expire_days = ere_get_option('per_listing_expire_days',0);
 				if ($per_listing_expire_days == 1) {
-					wp_clear_scheduled_hook('ere_per_listing_check_expire');
 					if (!wp_next_scheduled('ere_per_listing_check_expire')) {
 						//twicedaily
 						wp_schedule_event(time(), 'twicedaily', 'ere_per_listing_check_expire');
@@ -122,7 +121,6 @@ if (!class_exists('ERE_Schedule')) {
 			$enable_saved_search = ere_get_option('enable_saved_search', 1);
 			if($enable_saved_search==1)
 			{
-				wp_clear_scheduled_hook('ere_saved_search_check_result');
 				if (!wp_next_scheduled('ere_saved_search_check_result')) {
 					wp_schedule_event(time(), 'daily', 'ere_saved_search_check_result');
 				}

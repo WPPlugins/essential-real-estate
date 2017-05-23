@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,11 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.3 =
+* Fixed: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
+* Allow user edit property if it belongs to an expired package
+* Allow click the image to view single property page not only title
+
 = 1.1.2 =
 * New feature: Allow input Property ID,
 * New: Add property url via mail from contact information, Add New Field: Agent Licenses

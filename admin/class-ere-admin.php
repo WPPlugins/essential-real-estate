@@ -313,6 +313,12 @@ if (!class_exists('ERE_Admin')) {
                                 'col' => '6',
                                 'fields' => array(
                                     array(
+                                        'id' => "{$meta_prefix}property_year",
+                                        'title' => esc_html__('Year Built', 'essential-real-estate'),
+                                        'type' => 'text',
+                                        'default' => '',
+                                    ),
+                                    array(
                                         'id' => "{$meta_prefix}property_identity",
                                         'title' => esc_html__('Property ID', 'essential-real-estate'),
                                         'desc' => esc_html__('Property ID will help to search property directly (default=postId).', 'essential-real-estate'),
@@ -1680,7 +1686,7 @@ if (!class_exists('ERE_Admin')) {
                                     'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
                                     'property_garage' => esc_html__('Garage', 'essential-real-estate'),
                                     'property_garage_size' => esc_html__('Garage Size', 'essential-real-estate'),
-                                    'property_year' => esc_html__('Year Build', 'essential-real-estate'),
+                                    'property_year' => esc_html__('Year Built', 'essential-real-estate'),
                                     'property_video_url'=> esc_html__('Video Url', 'essential-real-estate'),
                                     'property_image_360'=> esc_html__('Image 360', 'essential-real-estate'),
                                     'additional_details' => esc_html__('Additional Details', 'essential-real-estate'),
@@ -2881,24 +2887,24 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                             ),
                             array(
                                 'id' => 'email-free-perlisting',
-                                'title' => esc_html__('Free Submission Listing', 'essential-real-estate'),
+                                'title' => esc_html__('New Submission Listing', 'essential-real-estate'),
                                 'type' => 'group',
                                 'toggle_default' => false,
                                 'fields' => array(
                                     array(
-                                        'id' => 'ere_user_mail_free_submission_listing',
+                                        'id' => 'ere_user_mail_new_submission_listing',
                                         'type' => 'info',
                                         'style' => 'info',
                                         'title' => esc_html__('User Email', 'essential-real-estate'),
                                     ),
                                     array(
-                                        'id' => 'subject_mail_free_submission_listing',
+                                        'id' => 'subject_mail_new_submission_listing',
                                         'type' => 'text',
                                         'title' => esc_html__('Subject', 'essential-real-estate'),
                                         'default' => esc_html__('Your new listing on %website_url', 'essential-real-estate'),
                                     ),
                                     array(
-                                        'id' => 'mail_free_submission_listing',
+                                        'id' => 'mail_new_submission_listing',
                                         'type' => 'textarea',
                                         'title' => esc_html__('Content', 'essential-real-estate'),
                                         'default' => esc_html__('Hi,
@@ -2907,19 +2913,19 @@ Listing Title: %listing_title
 Listing ID:  %listing_id', 'essential-real-estate'),
                                     ),
                                     array(
-                                        'id' => 'ere_admin_mail_free_submission_listing',
+                                        'id' => 'ere_admin_mail_new_submission_listing',
                                         'type' => 'info',
                                         'style' => 'info',
                                         'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                     ),
                                     array(
-                                        'id' => 'subject_admin_mail_free_submission_listing',
+                                        'id' => 'subject_admin_mail_new_submission_listing',
                                         'type' => 'text',
                                         'title' => esc_html__('Subject', 'essential-real-estate'),
                                         'default' => esc_html__('New submission on %website_url', 'essential-real-estate'),
                                     ),
                                     array(
-                                        'id' => 'admin_mail_free_submission_listing',
+                                        'id' => 'admin_mail_new_submission_listing',
                                         'type' => 'textarea',
                                         'title' => esc_html__('Content', 'essential-real-estate'),
                                         'default' => esc_html__('Hi,

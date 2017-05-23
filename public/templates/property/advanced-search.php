@@ -502,7 +502,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
                 <?php esc_html_e( 'Save Search', 'essential-real-estate' ) ?>
             </button>
         </div>
-        <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters));
+        <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters,'search_query'=>$search_query));
     endif; ?>
     <div class="archive-property mg-top-60">
         <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">

@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.1.3 - May 15, 2017
+**Fixed: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
+**Allow user edit property if it belongs to an expired package
+**Allow click the image to view single property page not only title
+
 #### 1.1.2 - May 05, 2017
 **New feature: Allow input Property ID,
 **New: Add property url via mail from contact information, Add New Field: Agent Licenses

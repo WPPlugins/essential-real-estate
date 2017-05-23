@@ -133,13 +133,13 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                     <?php endif; ?>
                     <?php if (count($property_type_arr) > 0): ?>
                         <tr>
-                            <th><?php esc_html_e('Property type', 'essential-real-estate'); ?></th>
+                            <th><?php esc_html_e('Property Type', 'essential-real-estate'); ?></th>
                             <td><span><?php echo join(', ', $property_type_arr) ?></span></td>
                         </tr>
                     <?php endif; ?>
                     <?php if (!empty($property_year)): ?>
                         <tr>
-                            <th><?php esc_html_e('Year build', 'essential-real-estate'); ?></th>
+                            <th><?php esc_html_e('Year Built', 'essential-real-estate'); ?></th>
                             <td><span><?php echo esc_attr($property_year) ?></span></td>
                         </tr>
                     <?php endif; ?>

@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var $parameters
  * @var $search_query
  */
 ?>

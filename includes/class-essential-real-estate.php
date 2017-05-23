@@ -375,9 +375,9 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_ere_save_search_ajax', $save_search, 'save_search_ajax');
 
             $schedule = new ERE_Schedule();
+            $this->loader->add_action('init', $schedule, 'scheduled_hook');
             $this->loader->add_action('ere_per_listing_check_expire', $schedule, 'per_listing_check_expire');
             $this->loader->add_action('ere_saved_search_check_result', $schedule, 'saved_search_check_result');
-            $this->loader->add_action('init', $schedule, 'scheduled_hook');
         }
         /**
          * Run the loader to execute all of the hooks with WordPress

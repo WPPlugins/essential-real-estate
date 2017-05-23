@@ -92,7 +92,7 @@ $property_meta_data = get_post_custom(get_the_ID());
 					   href="<?php echo esc_url( $agent_link ) ?>"></a><?php endif; ?>
 				</div>
 			<?php endif; ?>
-			<div class="agent-content">
+			<div class="agent-content mg-bottom-60">
 				<div class="agent-heading">
 					<?php if ( ! empty( $agent_name ) ): ?>
 						<h4><?php if ( ! empty( $agent_link ) ): ?><a title="<?php echo esc_attr( $agent_name ) ?>" href="<?php echo esc_url( $agent_link ) ?>"><?php endif; ?><?php echo esc_attr( $agent_name ) ?><?php if ( ! empty( $agent_link ) ): ?></a><?php endif; ?></h4>
@@ -123,7 +123,7 @@ $property_meta_data = get_post_custom(get_the_ID());
 						</a>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_skype ) ): ?>
-						<a title="Skype" href="<?php echo esc_url( $agent_skype ); ?>">
+						<a title="Skype" href="skype:<?php echo esc_attr( $agent_skype ); ?>?chat">
 							<i class="fa fa-skype"></i>
 						</a>
 					<?php endif; ?>

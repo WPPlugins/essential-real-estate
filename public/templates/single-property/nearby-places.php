@@ -159,7 +159,7 @@ wp_enqueue_script('google-map');
                     dist = dist * 60 * 1.1515;
                     if (distance_in == "km") {
                         dist = dist * 1.609344;
-                    } else {
+                    } else if (distance_in == "m"){
                         dist = dist * 1.609344 * 1000;
                     }
                     return Math.round(dist * 100) / 100;
