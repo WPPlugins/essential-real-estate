@@ -554,7 +554,7 @@ if (!function_exists('gsf_make_webfont_config')) {
 						}
 					}
 					foreach ($font_items as $font_family => $subsets) {
-						$google_font_config[] = sprintf('%s:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i%s'
+						$google_font_config[] = sprintf('"%s:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i%s"'
 							, $font_family
 							, count($subsets) > 0 ? ':' . join(',', $subsets) : '');
 					}

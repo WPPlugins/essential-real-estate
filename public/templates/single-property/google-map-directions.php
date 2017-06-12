@@ -10,6 +10,12 @@ if (!empty($location)) {
 } else {
 	return;
 }
+$map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
+$default_marker=ere_get_option('marker_icon','');
+if($default_marker!='')
+{
+	$map_icons_path_marker=$default_marker['url'];
+}
 wp_enqueue_script('google-map');
 $map_id = 'map-' . uniqid();
 ?>
@@ -44,7 +50,8 @@ $map_id = 'map-' . uniqid();
 			position: property_position,
 			map: map,
 			title: '<?php echo esc_html($title) ?>',
-			animation: google.maps.Animation.DROP
+			animation: google.maps.Animation.DROP,
+			icon: '<?php echo esc_html($map_icons_path_marker) ?>'
 		});
 		google.maps.event.addListener(marker, 'click', (function (marker) {
 			return function () {

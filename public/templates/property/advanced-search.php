@@ -494,7 +494,27 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-property');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-archive-property' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
-    <?php echo do_shortcode('[ere_property_search color_scheme="color-light" cities_enable="true" types_enable="true" status_enable="true" number_bedrooms_enable="true" number_bathrooms_enable="true" price_enable="true" area_enable="true" map_search_enable="" advanced_search_enable="true" country_enable="true" states_enable="true" year_built_enable="true" labels_enable="true" number_garage_enable="true" garage_area_enable="true" land_area_enable="true" property_identity_enable="true" other_features_enable="true" is_page_search="1"]');
+    <?php
+    $title_enable = ere_get_option( 'search_title_enable', 'true' );
+    $location_enable = ere_get_option( 'search_location_enable', 'true' );
+    $cities_enable = ere_get_option( 'search_cities_enable', 'true' );
+    $types_enable = ere_get_option( 'search_types_enable', 'true' );
+    $status_enable = ere_get_option( 'search_status_enable', 'true' );
+    $number_bedrooms_enable = ere_get_option( 'search_number_bedrooms_enable', 'true' );
+    $number_bathrooms_enable = ere_get_option( 'search_number_bathrooms_enable', 'true' );
+    $price_enable = ere_get_option( 'search_price_enable', 'true' );
+    $area_enable = ere_get_option( 'search_area_enable', 'true' );
+    $country_enable = ere_get_option( 'search_country_enable', 'true' );
+    $states_enable = ere_get_option( 'search_states_enable', 'true' );
+    $year_built_enable = ere_get_option( 'search_year_built_enable', 'true' );
+    $labels_enable = ere_get_option( 'search_labels_enable', 'true' );
+    $number_garage_enable = ere_get_option( 'search_number_garage_enable', 'true' );
+    $garage_area_enable = ere_get_option( 'search_garage_area_enable', 'true' );
+    $land_area_enable = ere_get_option( 'search_land_area_enable', 'true' );
+    $property_identity_enable = ere_get_option( 'search_property_identity_enable', 'true' );
+    $other_features_enable = ere_get_option( 'search_other_features_enable', 'true' );
+
+    echo do_shortcode('[ere_property_search color_scheme="color-light" title_enable="'.$title_enable.'"  location_enable="'.$location_enable.'"  cities_enable="'.$cities_enable.'" types_enable="'.$types_enable.'" status_enable="'.$status_enable.'" number_bedrooms_enable="'.$number_bedrooms_enable.'" number_bathrooms_enable="'.$number_bathrooms_enable.'" price_enable="'.$price_enable.'" area_enable="'.$area_enable.'" map_search_enable="" advanced_search_enable="true" country_enable="'.$country_enable.'" states_enable="'.$states_enable.'" year_built_enable="'.$year_built_enable.'" labels_enable="'.$labels_enable.'" number_garage_enable="'.$number_garage_enable.'" garage_area_enable="'.$garage_area_enable.'" land_area_enable="'.$land_area_enable.'" property_identity_enable="'.$property_identity_enable.'" other_features_enable="'.$other_features_enable.'" is_page_search="1"]');
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
     if($enable_saved_search==1): ?>
         <div class="text-center">

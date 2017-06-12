@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,13 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.5 =
+* New: Allow to config add/remove search field (Advanced Search Page and Archive Property Page)
+* New: Allow change default icon marker (Google Map Directions and Nearby Places)
+* New: Validations when user buy the same package with curently package
+* New: Allow search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
+* Fixed: Contact with Skype problems
+
 = 1.1.4 =
 * Fixed: Allow upload image with Safari on mobile and ipad
 * Add notification email to admin and user when user post a new property

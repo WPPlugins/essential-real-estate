@@ -4,6 +4,11 @@
  * @var $property_id
  */
 $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
+$default_marker=ere_get_option('marker_icon','');
+if($default_marker!='')
+{
+    $map_icons_path_marker=$default_marker['url'];
+}
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = $nearby_places_field = $PlaceArray = $nearby_places_field_type = $nearby_places_field_label = $nearby_places_field_icon = '';
 if (!empty($location)) {
@@ -65,30 +70,30 @@ wp_enqueue_script('google-map');
                 }
                 function initialize() {
                     "use strict";
-                    var pyrmont = new google.maps.LatLng(lat,lng);
+                    var myLatLng = new google.maps.LatLng(lat,lng);
                     infowindow = new google.maps.InfoWindow();
                     map = new google.maps.Map(document.getElementById('googleMapNearestPlaces'), {
-                        center: pyrmont,
+                        center: myLatLng,
                         icon: map_icons_path_marker,
                         scrollwheel: false,
                         fullscreenControl: true
 
                     });
                     var marker = new google.maps.Marker({
-                        position: pyrmont,
+                        position: myLatLng,
                         icon: map_icons_path_marker
                     });
                     marker.setMap(map);
                     var request = '';
                     if(rank_by == 'distance') {
                         request = {
-                            location: pyrmont,
+                            location: myLatLng,
                             types: PlaceArray,
                             rankBy: google.maps.places.RankBy.DISTANCE
                         };
                     } else {
                         request = {
-                            location: pyrmont,
+                            location: myLatLng,
                             radius: '<?php echo $nearby_places_radius ?>',
                             types: PlaceArray
                         };

@@ -547,6 +547,11 @@ if (!class_exists('ERE_Search')) {
                     $prop->address = $property_address;
                     if ($property_url == '') {
                         $property_url = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
+                        $default_marker=ere_get_option('marker_icon','');
+                        if($default_marker!='')
+                        {
+                            $property_url=$default_marker['url'];
+                        }
                     }
                     $prop->marker_icon = $property_url;
                     array_push($properties, $prop);

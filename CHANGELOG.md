@@ -1,5 +1,12 @@
 Changelog
 =========
+#### 1.1.5 - June 10, 2017
+**New: Allow to config add/remove search field (Advanced Search Page and Archive Property Page)
+**New: Allow change default icon marker (Google Map Directions and Nearby Places)
+**New: Validations when user buy the same package with curently package
+**New: Allow search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
+**Fixed: Contact with Skype problems
+
 #### 1.1.4 - May 23, 2017
 **Fixed: Allow upload image with Safari on mobile and ipad
 **Add notification email to admin and user when user post a new property

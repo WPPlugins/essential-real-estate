@@ -184,8 +184,27 @@ if (!class_exists('GSF_SmartFramework')) {
 			 * Enqueue Google Fonts if used in theme options
 			 */
 			$google_font_config = gsf_make_webfont_config();
-			$url = 'http://fonts.googleapis.com/css?family=' . $google_font_config;
-			wp_enqueue_style( 'ere-google-fonts', $url, false );
+			?>
+			<?php if (!empty($google_font_config)): ?>
+			<script>
+				/* <![CDATA[ */
+				if (typeof WebFontConfig === 'undefined') {
+					WebFontConfig = new Object();
+				}
+				WebFontConfig['google'] = {families: [<?php echo ($google_font_config) ?>]};
+
+				(function () {
+					var wf = document.createElement('script');
+					wf.src = 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js';
+					wf.type = 'text/javascript';
+					wf.async = 'true';
+					var s = document.getElementsByTagName('script')[0];
+					s.parentNode.insertBefore(wf, s);
+				})();
+				/* ]]> */
+			</script>
+		<?php endif; ?>
+			<?php
 		}
 
 		public function plugin_metalinks($links, $file) {
