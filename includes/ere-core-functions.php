@@ -421,7 +421,7 @@ if (!function_exists('ere_required_field')) {
  * get_taxonomy_target_by_id
  */
 if (!function_exists('ere_get_taxonomy_target_by_id')) {
-    function ere_get_taxonomy_target_by_id($taxonomy_name, $taxonomy_terms, $target_term_id, $prefix = " ")
+    function ere_get_taxonomy_target_by_id( $taxonomy_terms, $target_term_id, $prefix = "")
     {
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
@@ -429,14 +429,6 @@ if (!function_exists('ere_get_taxonomy_target_by_id')) {
                     echo '<option value="' . $term->term_id . '" selected>' . $prefix . $term->name . '</option>';
                 } else {
                     echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
-                }
-                $child_terms = get_terms($taxonomy_name, array(
-                    'hide_empty' => false,
-                    'parent' => $term->term_id
-                ));
-
-                if (!empty($child_terms)) {
-                    ere_get_taxonomy_target_by_id($taxonomy_name, $child_terms, $target_term_id, "- " . $prefix);
                 }
             }
         }
@@ -446,22 +438,14 @@ if (!function_exists('ere_get_taxonomy_target_by_id')) {
  * get_taxonomy_target_by_name
  */
 if (!function_exists('ere_get_taxonomy_target_by_name')) {
-    function ere_get_taxonomy_target_by_name($taxonomy_name, $taxonomy_terms, $target_term_name, $prefix = " ")
+    function ere_get_taxonomy_target_by_name($taxonomy_terms, $target_term_name, $prefix = "")
     {
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
                 if ($target_term_name == $term->name) {
-                    echo '<option value="' . $term->name . '" selected>' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
                 } else {
-                    echo '<option value="' . $term->name . '">' . $prefix . $term->name . '</option>';
-                }
-                $child_terms = get_terms($taxonomy_name, array(
-                    'hide_empty' => false,
-                    'parent' => $term->term_id
-                ));
-
-                if (!empty($child_terms)) {
-                    ere_get_taxonomy_target_by_name($taxonomy_name, $child_terms, $target_term_name, "- " . $prefix);
+                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
                 }
             }
         }
@@ -473,11 +457,9 @@ if (!function_exists('ere_get_taxonomy_target_by_name')) {
 if (!function_exists('ere_get_taxonomy_by_post_id')) {
     function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false, $show_default_none = true)
     {
-        $top_level_terms = get_terms(
+        $taxonomy_terms = get_categories(
             array(
-                $taxonomy_name
-            ),
-            array(
+                'taxonomy'=>$taxonomy_name,
                 'orderby' => 'name',
                 'order' => 'ASC',
                 'hide_empty' => false,
@@ -501,7 +483,7 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                     echo '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
                 }
             }
-            ere_get_taxonomy_target_by_name($taxonomy_name, $top_level_terms, $target_by_name);
+            ere_get_taxonomy_target_by_name($taxonomy_terms, $target_by_name);
         } else {
             if (!empty($tax_terms)) {
                 foreach ($tax_terms as $tax_term) {
@@ -517,7 +499,7 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                     echo '<option value="-1">' . esc_html__('None', 'essential-real-estate') . '</option>';
                 }
             }
-            ere_get_taxonomy_target_by_id($taxonomy_name, $top_level_terms, $target_by_id);
+            ere_get_taxonomy_target_by_id( $taxonomy_terms, $target_by_id);
         }
     }
 }
@@ -525,26 +507,30 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
  * get_taxonomy
  */
 if (!function_exists('ere_get_taxonomy')) {
-    function ere_get_taxonomy($taxonomy_name, $is_target_by_name = false,$target_term_name='', $show_default_none = false)
+    function ere_get_taxonomy($taxonomy_name, $value_as_slug = false, $show_default_none = true)
     {
-        $top_level_terms = get_terms(
+        $taxonomy_terms = get_categories(
             array(
-                $taxonomy_name
-            ),
-            array(
+                'taxonomy'=>$taxonomy_name,
                 'orderby' => 'name',
                 'order' => 'ASC',
                 'hide_empty' => false,
                 'parent' => 0
             )
         );
-        if (!$show_default_none) {
+        if ($show_default_none) {
             echo '<option value="" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
         }
-        if ($is_target_by_name) {
-            ere_get_taxonomy_target_by_name($taxonomy_name, $top_level_terms, $target_term_name,"");
-        } else {
-            ere_get_taxonomy_target_by_id($taxonomy_name, $top_level_terms, -1);
+        if (!empty($taxonomy_terms)) {
+            if ($value_as_slug) {
+                foreach ($taxonomy_terms as $term) {
+                    echo '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                }
+            } else {
+                foreach ($taxonomy_terms as $term) {
+                    echo '<option value="' . $term->term_id . '">' . $term->name . '</option>';
+                }
+            }
         }
     }
 }
@@ -565,6 +551,32 @@ if (!function_exists('ere_get_taxonomy_name_by_post_id')) {
             }
         }
         return $tax_name;
+    }
+}
+/**
+ * ere_get_taxonomy_slug
+ */
+if (!function_exists('ere_get_taxonomy_slug')) {
+    function ere_get_taxonomy_slug($taxonomy_name, $target_term_slug='',$prefix='')
+    {
+        $taxonomy_terms = get_categories(
+            array(
+                'taxonomy'=>$taxonomy_name,
+                'orderby' => 'name',
+                'order' => 'ASC',
+                'hide_empty' => false,
+                'parent' => 0
+            )
+        );
+        if (!empty($taxonomy_terms)) {
+            foreach ($taxonomy_terms as $term) {
+                if ($target_term_slug == $term->slug) {
+                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+                } else {
+                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+                }
+            }
+        }
     }
 }
 /**
@@ -880,51 +892,6 @@ if (!function_exists('ere_get_number_text')) {
             return $many_text;
         } else {
             return $singular_text;
-        }
-    }
-}
-
-/**
- * ere_get_taxonomy_search
- */
-if (!function_exists('ere_get_taxonomy_search')) {
-    function ere_get_taxonomy_search($taxonomy_name, $target_term_slug='')
-    {
-        $top_level_terms = get_categories(
-            array(
-                'taxonomy'=>$taxonomy_name,
-                'orderby' => 'name',
-                'order' => 'ASC',
-                'hide_empty' => false,
-                'parent' => 0
-            )
-        );
-        ere_get_taxonomy_target_by_slug_search($taxonomy_name, $top_level_terms, $target_term_slug,"");
-    }
-}
-/**
- * ere_get_taxonomy_target_by_slug_search
- */
-if (!function_exists('ere_get_taxonomy_target_by_slug_search')) {
-    function ere_get_taxonomy_target_by_slug_search($taxonomy_name, $taxonomy_terms, $target_term_slug, $prefix = " ")
-    {
-        if (!empty($taxonomy_terms)) {
-            foreach ($taxonomy_terms as $term) {
-                if ($target_term_slug == $term->slug) {
-                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
-                } else {
-                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
-                }
-                $child_terms = get_categories( array(
-                    'taxonomy'=>$taxonomy_name,
-                    'hide_empty' => false,
-                    'parent' => $term->term_id
-                ));
-
-                if (!empty($child_terms)) {
-                    ere_get_taxonomy_target_by_slug_search($taxonomy_name, $child_terms, $target_term_slug, "- " . $prefix);
-                }
-            }
         }
     }
 }

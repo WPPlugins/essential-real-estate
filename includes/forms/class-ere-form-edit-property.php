@@ -11,7 +11,7 @@ if (!class_exists('ERE_Form_Edit_Property')) {
 		protected static $_instance = null;
 		/**
 		 * Main Instance
-		 * @return null|RE_Form_Edit_Property
+		 * @return null|ERE_Form_Edit_Property
 		 */
 		public static function instance()
 		{

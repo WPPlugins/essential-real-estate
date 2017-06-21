@@ -28,7 +28,7 @@ global $hide_property_fields;
                 <div class="form-group">
                     <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');?></label>
                     <select name="property_status" id="property_status">
-                        <?php ere_get_taxonomy('property-status',false,'',true); ?>
+                        <?php ere_get_taxonomy('property-status',false,false); ?>
                     </select>
                 </div>
             </div>

@@ -109,20 +109,33 @@ if (!class_exists('ERE_Shortcode_Property')) {
 								wp_redirect($return_link);
 							}
 							break;
+						case 'allow_edit' :
+							$listing_avl = get_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', true);
+							$check_package=$ere_profile->user_package_available($user_id);
+							if (($listing_avl > 0 || $listing_avl == -1)&&($check_package==1)) {
+								if ($listing_avl != -1) {
+									update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', $listing_avl - 1);
+								}
+								$package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
+								update_post_meta( $property_id, ERE_METABOX_PREFIX . 'package_key', $package_key );
+								$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been allow edit', 'essential-real-estate'), $property->post_title) . '</div>';
+							} else {
+								$this->ere_message = '<div class="ere-message alert alert-danger" role="alert">' . __('<strong>Warning!</strong> Can not make "Allow Edit" this property', 'essential-real-estate') . '</div>';
+							}
+							break;
 						case 'relist_per_package' :
-							$package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
-							update_post_meta( $property_id, ERE_METABOX_PREFIX . 'package_key', $package_key );
 							$listing_avl = get_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', true);
 							$check_package=$ere_profile->user_package_available($user_id);
 							if (($listing_avl > 0 || $listing_avl == -1)&&($check_package==1)) {
 								$data = array(
 									'ID' => $property_id,
 									'post_type' => 'property',
-									'post_status' => 'publish'
+									'post_status' => 'pending'
 								);
 								wp_update_post($data);
 								update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 0);
-
+								$package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
+								update_post_meta( $property_id, ERE_METABOX_PREFIX . 'package_key', $package_key );
 								if ($listing_avl != -1) {
 									update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', $listing_avl - 1);
 								}
@@ -159,6 +172,21 @@ if (!class_exists('ERE_Shortcode_Property')) {
 							);
 							wp_update_post($data);
 							$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been hidden', 'essential-real-estate'), $property->post_title) . '</div>';
+							break;
+						case 'show' :
+							if($property->post_status=='hidden')
+							{
+								$data = array(
+									'ID' => $property_id,
+									'post_type' => 'property',
+									'post_status' => 'publish'
+								);
+								wp_update_post($data);
+								$this->ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been publish', 'essential-real-estate'), $property->post_title) . '</div>';
+							}
+							else{
+								$this->ere_message = '<div class="ere-message alert alert-danger" role="alert">' . __('<strong>Warning!</strong> Can not publish this property', 'essential-real-estate') . '</div>';
+							}
 							break;
 						default :
 							do_action('ere_my_properties_do_action_' . $action);

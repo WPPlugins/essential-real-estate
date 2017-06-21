@@ -981,6 +981,7 @@ if (!class_exists('ERE_Admin')) {
         {
             $taxonomies['property-type'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('Property Types', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Type', 'essential-real-estate'),
                 'rewrite' => array(
@@ -989,6 +990,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-status'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('Property Status', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Status', 'essential-real-estate'),
                 'rewrite' => array(
@@ -997,6 +999,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-feature'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('Property Features', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Feature', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1005,6 +1008,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-city'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('Property Cities', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property City', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1013,6 +1017,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-neighborhood'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'singular_name' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1021,6 +1026,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-state'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('County / State', 'essential-real-estate'),
                 'singular_name' => esc_html__('County / State', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1029,6 +1035,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-labels'] = array(
                 'post_type' => 'property',
+                'hierarchical' => false,
                 'label' => esc_html__('Property Labels', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Labels', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1037,6 +1044,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['agencies'] = array(
                 'post_type' => 'agent',
+                'hierarchical' => false,
                 'label' => esc_html__('Agencies', 'essential-real-estate'),
                 'singular_name' => esc_html__('Agencies', 'essential-real-estate'),
                 'rewrite' => array(
@@ -4478,6 +4486,31 @@ Thank you!', 'essential-real-estate'),
                     ),
                 )
             );
+            /*$configs['property-city-settings'] = array(
+                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
+                'layout' => 'horizontal',
+                'taxonomy' => array('property-city'),
+                'fields' => array(
+                    array(
+                        'id' => 'property_city_state',
+                        'title' => esc_html__('County / State', 'essential-real-estate'),
+                        'subtitle' => esc_html__('Select County/State for this city', 'essential-real-estate'),
+                        'type' => 'selectize',
+                        'multiple'=>false,
+                        'data'=>'taxonomy',
+                        'data_args'=> array('taxonomy' => 'property-state', 'hide_empty'=>0)
+                    ),
+                    array(
+                        'id' => 'property_city_neighborhood',
+                        'title' => esc_html__('Neighborhoods', 'essential-real-estate'),
+                        'subtitle' => esc_html__('Select all neighborhood for this city', 'essential-real-estate'),
+                        'type' => 'selectize',
+                        'multiple'=>true,
+                        'data'=>'taxonomy',
+                        'data_args'=> array('taxonomy' => 'property-neighborhood', 'hide_empty'=>0)
+                    ),
+                )
+            );*/
             $configs['property-labels-settings'] = array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',

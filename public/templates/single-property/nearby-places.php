@@ -35,6 +35,13 @@ if (empty($nearby_places_radius)) {
 if (empty($set_map_height)) {
     $set_map_height = '475';
 }
+$google_map_style = ere_get_option('googlemap_style', '');
+$googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
+wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
+    array(
+        'google_map_style' => $google_map_style
+    )
+);
 wp_enqueue_script('google-map');
 ?>
 <div class="row">
@@ -147,6 +154,11 @@ wp_enqueue_script('google-map');
                     bounds.extend(marker.position);
                     //now fit the map to the newly inclusive bounds
                     map.fitBounds(bounds);
+                    var google_map_style = ere_property_map_vars.google_map_style;
+                    if (google_map_style !== '') {
+                        var styles = JSON.parse(google_map_style);
+                        map.setOptions({styles: styles});
+                    }
                 }
                 google.maps.event.addDomListener(window, 'load', initialize);
                 function distance(latitude, longitude) {

@@ -156,6 +156,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('admin_init', $property_admin, 'approve_property');
             $this->loader->add_action('admin_init', $property_admin, 'expire_property');
             $this->loader->add_action('admin_init', $property_admin, 'hidden_property');
+            $this->loader->add_action('admin_init', $property_admin, 'show_property');
             // Filters to modify URL slugs
             $this->loader->add_filter('ere_property_slug', $property_admin, 'modify_property_slug');
             $this->loader->add_filter('ere_property_type_slug', $property_admin, 'modify_property_type_slug');
@@ -304,6 +305,10 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_nopriv_property_print_ajax', $property, 'property_print_ajax');
             $this->loader->add_action('before_delete_post', $property, 'delete_property_images');
             $this->loader->add_action('template_redirect', $property, 'set_views_counter',9999);
+
+            //$this->loader->add_action('wp_ajax_ere_get_cities_by_state_ajax', $property, 'get_cities_by_state_ajax');
+            //$this->loader->add_action('wp_ajax_nopriv_ere_get_cities_by_state_ajax', $property, 'get_cities_by_state_ajax');
+
 
             $invoice=new ERE_Invoice();
             $this->loader->add_action('wp_ajax_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');

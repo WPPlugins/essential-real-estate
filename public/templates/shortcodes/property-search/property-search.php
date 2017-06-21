@@ -360,12 +360,12 @@ $map_ID = 'ere_result_map-'.rand();
                                         <select name="cities" title="<?php esc_html_e('Property Cities', 'essential-real-estate'); ?>"
                                                 class="search-field" data-default-value="">
                                             <?php if(!empty($request_cities)):?>
-                                                <?php ere_get_taxonomy_search('property-city', $request_cities); ?>
+                                                <?php ere_get_taxonomy_slug('property-city', $request_cities); ?>
                                                 <option value="" >
                                                     <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
                                                 </option>
                                             <?php else:?>
-                                                <?php ere_get_taxonomy_search('property-city'); ?>
+                                                <?php ere_get_taxonomy_slug('property-city'); ?>
                                                 <option value="" selected="selected">
                                                     <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
                                                 </option>
@@ -380,7 +380,7 @@ $map_ID = 'ere_result_map-'.rand();
                                     <div class="form-group">
                                         <select name="types" title="<?php esc_html_e('Property Types', 'essential-real-estate') ?>"
                                                 class="search-field" data-default-value="">
-                                            <?php ere_get_taxonomy_search('property-type', $request_type); ?>
+                                            <?php ere_get_taxonomy_slug('property-type', $request_type); ?>
                                             <option
                                                 value="" <?php if (empty($request_type)) echo esc_attr('selected'); ?>>
                                                 <?php esc_html_e('All Types', 'essential-real-estate') ?>
@@ -395,7 +395,7 @@ $map_ID = 'ere_result_map-'.rand();
                                     <div class="form-group">
                                         <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"
                                                 class="search-field" data-default-value="">
-                                            <?php ere_get_taxonomy_search('property-status', $request_status); ?>
+                                            <?php ere_get_taxonomy_slug('property-status', $request_status); ?>
                                             <option
                                                 value="" <?php if (empty($request_status)) echo esc_attr('selected'); ?>>
                                                 <?php esc_html_e('All Status', 'essential-real-estate') ?>
@@ -578,7 +578,7 @@ $map_ID = 'ere_result_map-'.rand();
                                         <div class="<?php echo esc_attr($class_col_input); ?>">
                                             <select name="states" title="<?php esc_html_e('Property States', 'essential-real-estate'); ?>"
                                                     class="search-field" data-default-value="">
-                                                <?php ere_get_taxonomy_search('property-state', $request_states); ?>
+                                                <?php ere_get_taxonomy_slug('property-state', $request_states); ?>
                                                 <option value="" <?php if (empty($request_states)) echo esc_attr('selected'); ?>>
                                                     <?php esc_html_e('All States', 'essential-real-estate'); ?>
                                                 </option>
@@ -621,7 +621,7 @@ $map_ID = 'ere_result_map-'.rand();
                                             <div class="form-group">
                                                 <select name="labels" id="labels" title="<?php esc_html_e('Property Labels', 'essential-real-estate') ?>"
                                                         class="search-field" data-default-value="">
-                                                    <?php ere_get_taxonomy_search('property-labels', $request_labels); ?>
+                                                    <?php ere_get_taxonomy_slug('property-labels', $request_labels); ?>
                                                     <option
                                                         value="" <?php if (empty($request_labels)) echo esc_attr('selected'); ?>>
                                                         <?php esc_html_e('All Labels', 'essential-real-estate') ?></option>
@@ -824,7 +824,7 @@ $map_ID = 'ere_result_map-'.rand();
                     <div class="title-result">
                         <h2 class="uppercase">
                             <span class="number-result"><?php echo esc_html($total_post) ?></span>
-                            <span class="text-result"><?php esc_html_e(' Results property', 'essential-real-estate') ?></span>
+                            <span class="text-result"><?php esc_html_e(' Properties', 'essential-real-estate') ?></span>
                             <span class="text-no-result"><?php esc_html_e(' No property found', 'essential-real-estate') ?></span>
                         </h2>
                     </div>

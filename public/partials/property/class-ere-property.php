@@ -156,7 +156,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 					$property_package_key = get_post_meta($new_property['ID'], ERE_METABOX_PREFIX . 'package_key', true);
 					$ere_profile=new ERE_Profile();
 					$check_package=$ere_profile->user_package_available($user_id);
-					if(empty($property_package_key)||($current_package_key!=$property_package_key)||($check_package!=1))
+					if(empty($property_package_key)||($current_package_key!=$property_package_key)||($check_package==-1) || ($check_package==0))
 					{
 						return -1;
 					}
@@ -263,12 +263,18 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 					wp_set_object_terms( $property_id, $property_city, 'property-city' );
 				}
 				if ( isset( $_POST['neighborhood'] ) ) {
-					$property_area = sanitize_text_field( $_POST['neighborhood'] );
-					wp_set_object_terms( $property_id, $property_area, 'property-neighborhood' );
+					$property_neighborhood = sanitize_text_field( $_POST['neighborhood'] );
+					wp_set_object_terms( $property_id, $property_neighborhood, 'property-neighborhood' );
+				}elseif ( isset( $_POST['property_neighborhood'] ) ) {
+					$property_neighborhood = sanitize_text_field( $_POST['property_neighborhood'] );
+					wp_set_object_terms( $property_id, $property_neighborhood, 'property-neighborhood' );
 				}
 
 				if ( isset( $_POST['administrative_area_level_1'] ) ) {
 					$property_state = sanitize_text_field( $_POST['administrative_area_level_1'] );
+					wp_set_object_terms( $property_id, $property_state, 'property-state' );
+				}elseif ( isset( $_POST['property_state'] ) ) {
+					$property_state = sanitize_text_field( $_POST['property_state'] );
 					wp_set_object_terms( $property_id, $property_state, 'property-state' );
 				}
 
@@ -599,6 +605,37 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			}
 			$views = get_post_meta($post_id, ERE_METABOX_PREFIX.'property_views_count', true);
 			return intval($views);
+		}
+
+		public function get_cities_by_state_ajax()
+		{
+			if ( ! isset( $_POST['state'] ) || ! is_numeric( $_POST['state'] ) ) {
+				return;
+			}
+			$state = intval( $_POST['state'] );
+			$taxonomy_terms = get_categories(
+				array(
+					'taxonomy'=>'property-city',
+					'orderby' => 'name',
+					'order' => 'ASC',
+					'hide_empty' => false,
+					'parent' => 0
+				)
+			);
+			$html= array();
+			if (!empty($taxonomy_terms)) {
+				foreach ($taxonomy_terms as $term) {
+					$property_city_state = get_term_meta( $term-> term_id, 'property_city_state', true );
+					$property_state = get_term_by( 'id', $property_city_state, 'property_state' );
+
+					if($property_state==$state)
+					{
+						$html.= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+					}
+				}
+			}
+			echo json_encode($html);
+			wp_die();
 		}
 	}
 }

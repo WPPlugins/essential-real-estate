@@ -17,6 +17,13 @@ if($default_marker!='')
 	$map_icons_path_marker=$default_marker['url'];
 }
 wp_enqueue_script('google-map');
+$google_map_style = ere_get_option('googlemap_style', '');
+$googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
+wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
+	array(
+		'google_map_style' => $google_map_style
+	)
+);
 $map_id = 'map-' . uniqid();
 ?>
 <div class="ere-google-map-directions">
@@ -38,8 +45,7 @@ $map_id = 'map-' . uniqid();
 		var mapOptions = {
 			mapTypeId: 'roadmap',
 			draggable: isDraggable,
-			scrollwheel: false,
-			zoom: 15
+			scrollwheel: false
 		};
 		var map = new google.maps.Map(document.getElementById("<?php echo $map_id ?>"), mapOptions);
 
@@ -60,11 +66,13 @@ $map_id = 'map-' . uniqid();
 			}
 		})(marker));
 		map.fitBounds(bounds);
+		var google_map_style = ere_property_map_vars.google_map_style;
+		if (google_map_style !== '') {
+			var styles = JSON.parse(google_map_style);
+			map.setOptions({styles: styles});
+		}
 		var boundsListener = google.maps.event.addListener((map), 'bounds_changed', function (event) {
-			this.setZoom(map.getZoom() - 1);
-			if (this.getZoom() > 15) {
-				this.setZoom(15);
-			}
+			this.setZoom(<?php echo $googlemap_zoom_level; ?>);
 			google.maps.event.removeListener(boundsListener);
 		});
 
@@ -94,8 +102,6 @@ $map_id = 'map-' . uniqid();
 				if (status === google.maps.DirectionsStatus.OK) {
 					marker.setVisible(false);
 					directionsDisplay.setDirections(response);
-				} else {
-					//window.alert('Could not display directions due to: ' + status);
 				}
 			});
 		}
@@ -108,7 +114,7 @@ $map_id = 'map-' . uniqid();
 			}
 			total = total / 1000;
 			total=total.toLocaleString().replace(/[^\d.]/ig, "<?php echo ere_get_option('decimal_separator', '.'); ?>");
-			document.getElementById('total').innerHTML = 'Total Distance: ' + total + ' km';
+			document.getElementById('total').innerHTML = '<?php esc_html_e('Total Distance:','essential-real-estate'); ?> ' + total + ' km';
 		}
 	});
 </script>

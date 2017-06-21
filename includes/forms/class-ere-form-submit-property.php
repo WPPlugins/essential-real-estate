@@ -10,7 +10,7 @@ if (!class_exists('ERE_Form_Submit_Property')) {
 		protected static $_instance = null;
 		/**
 		 * Main Instance
-		 * @return null|RE_Form_Submit_Property
+		 * @return null|ERE_Form_Submit_Property
 		 */
 		public static function instance()
 		{

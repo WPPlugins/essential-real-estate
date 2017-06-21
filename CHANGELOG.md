@@ -1,31 +1,34 @@
 Changelog
 =========
+#### 1.1.6 - June 15, 2017
+**Fix: Allow edit property when current package has only 1 listing remain
+
 #### 1.1.5 - June 10, 2017
 **New: Allow to config add/remove search field (Advanced Search Page and Archive Property Page)
 **New: Allow change default icon marker (Google Map Directions and Nearby Places)
 **New: Validations when user buy the same package with curently package
 **New: Allow search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
-**Fixed: Contact with Skype problems
+**Fix: Contact with Skype problems
 
 #### 1.1.4 - May 23, 2017
-**Fixed: Allow upload image with Safari on mobile and ipad
+**Fix: Allow upload image with Safari on mobile and ipad
 **Add notification email to admin and user when user post a new property
-**Fixed: nearby places with calculator mile
+**Fix: nearby places with calculator mile
 
 #### 1.1.3 - May 15, 2017
-**Fixed: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
+**Fix: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
 **Allow user edit property if it belongs to an expired package
 **Allow click the image to view single property page not only title
 
 #### 1.1.2 - May 05, 2017
 **New feature: Allow input Property ID,
 **New: Add property url via mail from contact information, Add New Field: Agent Licenses
-**Fixed: Correct some typos
+**Fix: Correct some typos
 
 #### 1.1.1 - May 03, 2017
 **Allow enter virtual tour embeded code
 **New feature: Allow hidden listing property
-**Fixed: Search Map, Submit property with location dropdowns, Package information on payment free package
+**Fix: Search Map, Submit property with location dropdowns, Package information on payment free package
 
 #### 1.1 - April 25, 2017
 **Improved filtering function in backend: Property, Agent, Invoice, Transaction Log, User Packages
@@ -42,7 +45,7 @@ Changelog
 **Add option: Show/Hide Contact information if user not login (single property page)**
 
 #### 1.0.7 - April 8, 2017
-**Fixed upload image and allow sort image via frontend**
+**Fix: upload image and allow sort image via frontend**
 
 #### 1.0.6 - April 7, 2017
 **Allow input float number of property area, size,... via backend **

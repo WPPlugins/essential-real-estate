@@ -73,7 +73,7 @@ if (!empty($property_size)) {
             <?php if($cities === 1):?>
                 <div class="form-group">
                     <select name="cities">
-                        <?php ere_get_taxonomy_search('property-city'); ?>
+                        <?php ere_get_taxonomy_slug('property-city'); ?>
                         <option value="" selected>
                             <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
                         </option>
@@ -83,7 +83,7 @@ if (!empty($property_size)) {
             <?php if($types === 1):?>
                 <div class="form-group">
                     <select name="types">
-                        <?php ere_get_taxonomy_search('property-type'); ?>
+                        <?php ere_get_taxonomy_slug('property-type'); ?>
                         <option value="" selected>
                             <?php esc_html_e('All Types', 'essential-real-estate') ?>
                         </option>
@@ -93,7 +93,7 @@ if (!empty($property_size)) {
             <?php if($status === 1):?>
                 <div class="form-group">
                     <select name="status">
-                        <?php ere_get_taxonomy_search('property-status'); ?>
+                        <?php ere_get_taxonomy_slug('property-status'); ?>
                         <option value="" selected>
                             <?php esc_html_e('All Status', 'essential-real-estate') ?>
                         </option>

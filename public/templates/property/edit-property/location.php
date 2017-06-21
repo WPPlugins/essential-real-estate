@@ -27,34 +27,73 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
             </div>
         </div>
         <?php } ?>
+        <?php if (!in_array("country", $hide_property_fields)) {?>
+            <div class="col-sm-4 submit_country_field">
+                <div class="form-group">
+                    <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
+                    <?php if ($location_dropdowns == 1) { ?>
+                        <select name="property_country" id="country">
+                            <?php
+                            $countries = ere_get_countries();
+                            foreach ($countries as $key => $country):
+                                echo '<option ' . selected($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0], $key, false) . ' value="' . $key . '">' . $country . '</option>';
+                            endforeach;
+                            ?>
+                        </select>
+                    <?php } else { ?>
+                        <input type="text" class="form-control" name="country"
+                               value="<?php echo ere_get_country_by_code($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>"
+                               id="country">
+                        <input name="country_short" type="hidden"
+                               value="<?php echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>">
+                    <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if (!in_array("state", $hide_property_fields)) {?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="countyState"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
+                    <?php if ($location_dropdowns == 1) { ?>
+                        <select name="property_state" id="countyState">
+                            <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-state',true); ?>
+                        </select>
+                    <?php } else { ?>
+                        <input type="text" class="form-control"
+                               value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-state'); ?>"
+                               name="administrative_area_level_1" id="countyState">
+                    <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if (!in_array("city", $hide_property_fields)) {?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
+                    <?php if ($location_dropdowns == 1) { ?>
+                        <select name="property_city" id="city">
+                            <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-city',true); ?>
+                        </select>
+                    <?php } else { ?>
+                        <input type="text" class="form-control"
+                               value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-city'); ?>"
+                               name="locality" id="city">
+                    <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
         <?php if (!in_array("neighborhood", $hide_property_fields)) {?>
         <div class="col-sm-4">
             <div class="form-group">
                 <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
                 <?php if ($location_dropdowns == 1) { ?>
-                    <select name="neighborhood" id="neighborhood">
+                    <select name="property_neighborhood" id="neighborhood">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-neighborhood',true); ?>
                     </select>
                 <?php } else { ?>
                     <input type="text" class="form-control" name="neighborhood"
                            value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property_area'); ?>"
                            id="neighborhood">
-                <?php } ?>
-            </div>
-        </div>
-        <?php } ?>
-        <?php if (!in_array("city", $hide_property_fields)) {?>
-        <div class="col-sm-4">
-            <div class="form-group">
-                <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
-                <?php if ($location_dropdowns == 1) { ?>
-                    <select name="property_city" id="city">
-                        <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-city',true); ?>
-                    </select>
-                <?php } else { ?>
-                    <input type="text" class="form-control"
-                           value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-city'); ?>"
-                           name="locality" id="city">
                 <?php } ?>
             </div>
         </div>
@@ -67,45 +106,6 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                        value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0])) {
                            echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0]);
                        } ?>" id="zip">
-            </div>
-        </div>
-        <?php } ?>
-        <?php if (!in_array("state", $hide_property_fields)) {?>
-        <div class="col-sm-4">
-            <div class="form-group">
-                <label for="countyState"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
-                <?php if ($location_dropdowns == 1) { ?>
-                    <select name="administrative_area_level_1" id="countyState">
-                        <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-state',true); ?>
-                    </select>
-                <?php } else { ?>
-                    <input type="text" class="form-control"
-                           value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-state'); ?>"
-                           name="administrative_area_level_1" id="countyState">
-                <?php } ?>
-            </div>
-        </div>
-        <?php } ?>
-        <?php if (!in_array("country", $hide_property_fields)) {?>
-        <div class="col-sm-4 submit_country_field">
-            <div class="form-group">
-                <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
-                <?php if ($location_dropdowns == 1) { ?>
-                    <select name="property_country" id="country">
-                        <?php
-                        $countries = ere_get_countries();
-                        foreach ($countries as $key => $country):
-                            echo '<option ' . selected($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0], $key, false) . ' value="' . $key . '">' . $country . '</option>';
-                        endforeach;
-                        ?>
-                    </select>
-                <?php } else { ?>
-                    <input type="text" class="form-control" name="country"
-                           value="<?php echo ere_get_country_by_code($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>"
-                           id="country">
-                    <input name="country_short" type="hidden"
-                           value="<?php echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>">
-                <?php } ?>
             </div>
         </div>
         <?php } ?>

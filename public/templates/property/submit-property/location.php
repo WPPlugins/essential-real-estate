@@ -26,56 +26,6 @@ $default_city = ere_get_option('default_city', '');
                 </div>
             </div>
         <?php } ?>
-        <?php if (!in_array("neighborhood", $hide_property_fields)) { ?>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
-                    <?php if ($location_dropdowns == 1) { ?>
-                        <select name="neighborhood" id="neighborhood">
-                            <?php ere_get_taxonomy('property-neighborhood', true); ?>
-                        </select>
-                    <?php } else { ?>
-                        <input type="text" class="form-control" name="neighborhood" id="neighborhood">
-                    <?php } ?>
-                </div>
-            </div>
-        <?php } ?>
-        <?php if (!in_array("city", $hide_property_fields)) { ?>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
-                    <?php if ($location_dropdowns == 1) {?>
-                        <select name="property_city" id="city">
-                            <?php ere_get_taxonomy_search('property-city',$default_city); ?>
-                        </select>
-                    <?php } else { ?>
-                        <input type="text" class="form-control" name="locality" id="city">
-                    <?php } ?>
-                </div>
-            </div>
-        <?php } ?>
-        <?php if (!in_array("postal_code", $hide_property_fields)) { ?>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="zip"><?php esc_html_e('Postal Code / Zip', 'essential-real-estate'); ?></label>
-                    <input type="text" class="form-control" name="postal_code" id="zip">
-                </div>
-            </div>
-        <?php } ?>
-        <?php if (!in_array("state", $hide_property_fields)) { ?>
-            <div class="col-sm-4">
-                <div class="form-group">
-                    <label for="administrative_area_level_1"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
-                    <?php if ($location_dropdowns == 1) { ?>
-                        <select name="administrative_area_level_1" id="administrative_area_level_1">
-                            <?php ere_get_taxonomy('property-state', true); ?>
-                        </select>
-                    <?php } else { ?>
-                        <input type="text" class="form-control" name="administrative_area_level_1" id="administrative_area_level_1">
-                    <?php } ?>
-                </div>
-            </div>
-        <?php } ?>
         <?php if (!in_array("country", $hide_property_fields)) { ?>
             <div class="col-sm-4 submit_country_field">
                 <div class="form-group">
@@ -93,6 +43,56 @@ $default_city = ere_get_option('default_city', '');
                         <input type="text" class="form-control" name="country" id="country">
                         <input name="country_short" type="hidden" value="">
                     <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if (!in_array("state", $hide_property_fields)) { ?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="administrative_area_level_1"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
+                    <?php if ($location_dropdowns == 1) { ?>
+                        <select name="administrative_area_level_1" id="administrative_area_level_1">
+                            <?php ere_get_taxonomy('property-state', true); ?>
+                        </select>
+                    <?php } else { ?>
+                        <input type="text" class="form-control" name="administrative_area_level_1" id="administrative_area_level_1">
+                    <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if (!in_array("city", $hide_property_fields)) { ?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
+                    <?php if ($location_dropdowns == 1) {?>
+                        <select name="locality" id="city">
+                            <?php ere_get_taxonomy_slug('property-city',$default_city); ?>
+                        </select>
+                    <?php } else { ?>
+                        <input type="text" class="form-control" name="locality" id="city">
+                    <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if (!in_array("neighborhood", $hide_property_fields)) { ?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
+                    <?php if ($location_dropdowns == 1) { ?>
+                        <select name="neighborhood" id="neighborhood">
+                            <?php ere_get_taxonomy('property-neighborhood', true); ?>
+                        </select>
+                    <?php } else { ?>
+                        <input type="text" class="form-control" name="neighborhood" id="neighborhood">
+                    <?php } ?>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if (!in_array("postal_code", $hide_property_fields)) { ?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="zip"><?php esc_html_e('Postal Code / Zip', 'essential-real-estate'); ?></label>
+                    <input type="text" class="form-control" name="postal_code" id="zip">
                 </div>
             </div>
         <?php } ?>

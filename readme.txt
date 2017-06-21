@@ -3,8 +3,8 @@ Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 4.7.2
-Stable tag: 1.1.5
+Tested up to: 4.8
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,32 +158,35 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.6 =
+* Fix: Allow edit property when current package has only 1 listing remain
+
 = 1.1.5 =
 * New: Allow to config add/remove search field (Advanced Search Page and Archive Property Page)
 * New: Allow change default icon marker (Google Map Directions and Nearby Places)
 * New: Validations when user buy the same package with curently package
 * New: Allow search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
-* Fixed: Contact with Skype problems
+* Fix: Contact with Skype problems
 
 = 1.1.4 =
-* Fixed: Allow upload image with Safari on mobile and ipad
+* Fix: Allow upload image with Safari on mobile and ipad
 * Add notification email to admin and user when user post a new property
-* Fixed: nearby places with calculator mile
+* Fix: nearby places with calculator mile
 
 = 1.1.3 =
-* Fixed: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
+* Fix: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
 * Allow user edit property if it belongs to an expired package
 * Allow click the image to view single property page not only title
 
 = 1.1.2 =
 * New feature: Allow input Property ID,
 * New: Add property url via mail from contact information, Add New Field: Agent Licenses
-* Fixed: Correct some typos
+* Fix: Correct some typos
 
 = 1.1.1 =
 * Allow enter virtual tour embeded code
 * New feature: Allow hidden listing property
-* Fixed: Search Map, Submit property with location dropdowns, Package information on payment free package
+* Fix: Search Map, Submit property with location dropdowns, Package information on payment free package
 = 1.1 =
 * Improved filtering function in backend: Property, Agent, Invoice, Transaction Log, User Packages
 * Allow filter feature property for all property shortcode
@@ -196,10 +199,10 @@ Yes! it's always will be free.
 * New search layot: Mini Search layout
 * Add option: Show/Hide Contact information if user not login (single property page)
 = 1.0.7 =
-* Fixed upload image and allow sort image via frontend
+* Fix: upload image and allow sort image via frontend
 = 1.0.6 =
 * Allow input float number of property area, size,... via backend
-* Fixed mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
+* Fix: mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
 
 = 1.0.5 =
 * Change search layout

@@ -94,6 +94,9 @@ if (!class_exists('ERE_Property_Admin')) {
                 if (in_array($post->post_status, array('publish')) && current_user_can('publish_propertys', $post->ID)) {
                     $actions['property-hidden']='<a href="'.wp_nonce_url(add_query_arg('hidden_listing', $post->ID), 'hidden_listing').'">'.esc_html__('Hide', 'essential-real-estate').'</a>';
                 }
+                if (in_array($post->post_status, array('hidden')) && current_user_can('publish_propertys', $post->ID)) {
+                    $actions['property-show']='<a href="'.wp_nonce_url(add_query_arg('show_listing', $post->ID), 'show_listing').'">'.esc_html__('Show', 'essential-real-estate').'</a>';
+                }
             }
             return $actions;
         }
@@ -292,6 +295,22 @@ if (!class_exists('ERE_Property_Admin')) {
                 );
                 wp_update_post($listing_data);
                 wp_redirect(remove_query_arg('hidden_listing', add_query_arg('hidden_listing', $post_id, admin_url('edit.php?post_type=property'))));
+                exit;
+            }
+        }
+        /**
+         * Show property
+         */
+        public function show_property()
+        {
+            if (!empty($_GET['show_listing']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'show_listing') && current_user_can('publish_post', $_GET['show_listing'])) {
+                $post_id = absint($_GET['show_listing']);
+                $listing_data = array(
+                    'ID' => $post_id,
+                    'post_status' => 'publish'
+                );
+                wp_update_post($listing_data);
+                wp_redirect(remove_query_arg('show_listing', add_query_arg('show_listing', $post_id, admin_url('edit.php?post_type=property'))));
                 exit;
             }
         }

@@ -130,7 +130,7 @@ $user_id = $current_user->ID;
                                                     $check_package=$ere_profile->user_package_available($user_id);
                                                     if(!empty($property_package_key) && $current_package_key==$property_package_key)
                                                     {
-                                                        if($check_package==1)
+                                                        if($check_package!=-1 && $check_package!=0)
                                                         {
                                                             $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
                                                         }
@@ -141,7 +141,7 @@ $user_id = $current_user->ID;
                                                     }
                                                     elseif( $current_package_key!=$property_package_key && $check_package==1)
                                                     {
-                                                        $actions['relist_per_package'] = array('label' => __('Allow Editing', 'essential-real-estate'),'tooltip' => __('This property listing belongs to an expired Package therefore if you wish to edit it, it will be charged as a new listing from your current Package.', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to allow editing this property listing?', 'essential-real-estate'));
+                                                        $actions['allow_edit'] = array('label' => __('Allow Editing', 'essential-real-estate'),'tooltip' => __('This property listing belongs to an expired Package therefore if you wish to edit it, it will be charged as a new listing from your current Package.', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to allow editing this property listing?', 'essential-real-estate'));
                                                     }
                                                 }
                                                 else
@@ -149,7 +149,7 @@ $user_id = $current_user->ID;
                                                     if ($paid_submission_type != 'no' && $prop_featured != 1) {
                                                         $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Make this a Featured Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark this property as Featured?', 'essential-real-estate'));
                                                     }
-                                                    $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                    $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit Property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
                                                 }
 
                                                 break;
@@ -167,6 +167,9 @@ $user_id = $current_user->ID;
                                                 break;
                                             case 'pending' :
                                                 $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit Property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                break;
+                                            case 'hidden' :
+                                                $actions['show'] = array('label' => __('Show', 'essential-real-estate'),'tooltip' => __('Show Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to show this property?', 'essential-real-estate'));
                                                 break;
                                         }
                                         $actions['delete'] = array('label' => __('Delete', 'essential-real-estate'),'tooltip' => __('Delete Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to delete this property?', 'essential-real-estate'));

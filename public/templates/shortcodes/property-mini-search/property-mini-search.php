@@ -48,7 +48,7 @@ $advanced_search = ere_get_permalink('advanced_search');
         <?php if ($status_enable == 'true'): ?>
             <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"
                     class="ere-status search-field" data-default-value="">
-                <?php ere_get_taxonomy_search('property-status', $request_status); ?>
+                <?php ere_get_taxonomy_slug('property-status', $request_status); ?>
             </select>
         <?php endif; ?>
         <input type="text" class="ere-location search-field" data-default-value=""
