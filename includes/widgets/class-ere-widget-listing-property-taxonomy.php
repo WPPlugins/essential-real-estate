@@ -35,7 +35,7 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                             'city' => esc_html__( 'City', 'essential-real-estate' ),
                             'features' => esc_html__( 'Features', 'essential-real-estate' ),
                             'neighborhood' => esc_html__( 'Neighborhood', 'essential-real-estate' ),
-                            'state' => esc_html__( 'County/State', 'essential-real-estate' ),
+                            'state' => esc_html__( 'Province/State', 'essential-real-estate' ),
                             'labels' => esc_html__( 'Label', 'essential-real-estate' )
                         )
                     ),
@@ -83,7 +83,7 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'name' => 'states',
                         'type' => 'select',
                         'multiple'=>true,
-                        'title' => esc_html__('Select County/States:', 'essential-real-estate'),
+                        'title' => esc_html__('Select Province/States:', 'essential-real-estate'),
                         'options' => $this->get_all_taxonomies('property-state'),
                         'require' => array('element' => 'taxonomy', 'compare'=>'=','value' => array('state'))
                     ),

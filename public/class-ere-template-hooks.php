@@ -70,15 +70,18 @@ if (!class_exists('ERE_Template_Hooks')) {
             if($enable_archive_search=='1'):
             $title_enable = ere_get_option( 'archive_search_title_enable', 'true' );
             $location_enable = ere_get_option( 'archive_search_location_enable', 'true' );
+            $countries_enable = ere_get_option( 'archive_search_countries_enable', 'false' );
+            $states_enable = ere_get_option( 'archive_search_states_enable', 'false' );
             $cities_enable = ere_get_option( 'archive_search_cities_enable', 'true' );
+            $neighborhoods_enable = ere_get_option( 'archive_search_neighborhoods_enable', 'false' );
+
             $types_enable = ere_get_option( 'archive_search_types_enable', 'true' );
             $status_enable = ere_get_option( 'archive_search_status_enable', 'true' );
             $number_bedrooms_enable = ere_get_option( 'archive_search_number_bedrooms_enable', 'true' );
             $number_bathrooms_enable = ere_get_option( 'archive_search_number_bathrooms_enable', 'true' );
             $price_enable = ere_get_option( 'archive_search_price_enable', 'true' );
             $area_enable = ere_get_option( 'archive_search_area_enable', 'true' );
-            $country_enable = ere_get_option( 'archive_search_country_enable', 'true' );
-            $states_enable = ere_get_option( 'archive_search_states_enable', 'true' );
+
             $year_built_enable = ere_get_option( 'archive_search_year_built_enable', 'true' );
             $labels_enable = ere_get_option( 'archive_search_labels_enable', 'true' );
             $number_garage_enable = ere_get_option( 'archive_search_number_garage_enable', 'true' );
@@ -91,7 +94,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 <h2><?php esc_html_e('Search Property','essential-real-estate') ?></h2>
             </div>
             <?php
-            echo do_shortcode('[ere_property_search show_status_tab="true" color_scheme="color-dark" title_enable="'.$title_enable.'"  location_enable="'.$location_enable.'"  cities_enable="'.$cities_enable.'" types_enable="'.$types_enable.'" status_enable="'.$status_enable.'" number_bedrooms_enable="'.$number_bedrooms_enable.'" number_bathrooms_enable="'.$number_bathrooms_enable.'" price_enable="'.$price_enable.'" area_enable="'.$area_enable.'" map_search_enable="" advanced_search_enable="true" country_enable="'.$country_enable.'" states_enable="'.$states_enable.'" year_built_enable="'.$year_built_enable.'" labels_enable="'.$labels_enable.'" number_garage_enable="'.$number_garage_enable.'" garage_area_enable="'.$garage_area_enable.'" land_area_enable="'.$land_area_enable.'" property_identity_enable="'.$property_identity_enable.'" other_features_enable="'.$other_features_enable.'" is_page_search="1"]');
+            echo do_shortcode('[ere_property_search show_status_tab="true" color_scheme="color-dark" title_enable="'.$title_enable.'"  location_enable="'.$location_enable.'"  countries_enable="'.$countries_enable.'" states_enable="'.$states_enable.'" cities_enable="'.$cities_enable.'" neighborhoods_enable="'.$neighborhoods_enable.'" types_enable="'.$types_enable.'" status_enable="'.$status_enable.'" number_bedrooms_enable="'.$number_bedrooms_enable.'" number_bathrooms_enable="'.$number_bathrooms_enable.'" price_enable="'.$price_enable.'" area_enable="'.$area_enable.'" map_search_enable="" advanced_search_enable="true" year_built_enable="'.$year_built_enable.'" labels_enable="'.$labels_enable.'" number_garage_enable="'.$number_garage_enable.'" garage_area_enable="'.$garage_area_enable.'" land_area_enable="'.$land_area_enable.'" property_identity_enable="'.$property_identity_enable.'" other_features_enable="'.$other_features_enable.'" is_page_search="1"]');
             endif;
         }
 

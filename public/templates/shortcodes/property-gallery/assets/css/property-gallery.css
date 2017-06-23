@@ -84,9 +84,8 @@
 .ere-property-gallery .property-avatar .property-item-content {
 	position: absolute;
 	left: 15px;
-	bottom: 17px;
+	top: 15px;
 	right: 15px;
-	margin-bottom: 50px;
 	opacity: 0;
 	visibility: hidden;
 	-webkit-transition: all 0.3s;
@@ -128,18 +127,11 @@
 	display: table;
 	width: 100%;
 }
-.ere-property-gallery .property-price,
-.ere-property-gallery .property-position {
-	display: table-cell;
-}
 .ere-property-gallery .property-price {
 	font-weight: 600;
 	color: #bababa;
 	white-space: nowrap;
 	padding-right: 15px;
-}
-.ere-property-gallery .property-position {
-	text-align: right;
 }
 .ere-property-gallery .property-position span {
 	color: #bababa;
@@ -147,7 +139,6 @@
 }
 .ere-property-gallery .property-position-inner {
 	max-height: 21px;
-	overflow: hidden;
 }
 .ere-property-gallery.color-dark .property-avatar {
 	position: relative;

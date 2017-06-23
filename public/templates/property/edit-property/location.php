@@ -6,7 +6,7 @@
  * Time: 5:45 PM
  */
 global $property_meta_data, $property_data,$hide_property_fields;
-$location_dropdowns = ere_get_option('location_dropdowns',0);
+$location_dropdowns = ere_get_option('location_dropdowns',1);
 $property_location = get_post_meta( $property_data->ID, ERE_METABOX_PREFIX . 'property_location', true );
 $property_map_address = isset($property_location['address']) ? $property_location['address'] : '';
 list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $property_location['location'] ) : array('', '');
@@ -32,7 +32,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                 <div class="form-group">
                     <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
-                        <select name="property_country" id="country">
+                        <select name="property_country" id="country" class="ere-property-country-ajax">
                             <?php
                             $countries = ere_get_countries();
                             foreach ($countries as $key => $country):
@@ -53,15 +53,15 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
         <?php if (!in_array("state", $hide_property_fields)) {?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="countyState"><?php esc_html_e('County / State', 'essential-real-estate'); ?></label>
+                    <label for="state"><?php esc_html_e('Province / State', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
-                        <select name="property_state" id="countyState">
+                        <select name="property_state" id="state" class="ere-property-state-ajax" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-state'); ?>">
                             <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-state',true); ?>
                         </select>
                     <?php } else { ?>
                         <input type="text" class="form-control"
                                value="<?php echo ere_get_taxonomy_name_by_post_id($property_data->ID, 'property-state'); ?>"
-                               name="administrative_area_level_1" id="countyState">
+                               name="administrative_area_level_1" id="state">
                     <?php } ?>
                 </div>
             </div>
@@ -71,7 +71,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                 <div class="form-group">
                     <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
-                        <select name="property_city" id="city">
+                        <select name="property_city" id="city" class="ere-property-city-ajax" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-city'); ?>">
                             <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-city',true); ?>
                         </select>
                     <?php } else { ?>
@@ -87,7 +87,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
             <div class="form-group">
                 <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
                 <?php if ($location_dropdowns == 1) { ?>
-                    <select name="property_neighborhood" id="neighborhood">
+                    <select name="property_neighborhood" id="neighborhood" class="ere-property-neighborhood-ajax" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-neighborhood'); ?>">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-neighborhood',true); ?>
                     </select>
                 <?php } else { ?>

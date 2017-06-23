@@ -1,6 +1,102 @@
 jQuery(document).ready(function ($) {
     "use strict";
-    var ajaxurl = ere_search_vars.ajax_url;
+    var ajax_url = ere_search_vars.ajax_url;
+    var ere_get_states_by_country = function () {
+        if( $(".ere-property-country-ajax").length )
+        {
+            var selected_country = $(".ere-property-country-ajax").val();
+            if(selected_country!='')
+            {
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_states_by_country_ajax',
+                        'country': selected_country,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-state-ajax").html(response);
+                        var val_selected = $(".ere-property-state-ajax").attr('data-selected');
+                        if(val_selected!='undefined')
+                        {
+                            $(".ere-property-state-ajax").val(val_selected);
+                        }
+                    }
+                });
+            }
+        }
+    };
+    ere_get_states_by_country();
+
+    $(".ere-property-country-ajax").on('change', function (){
+        ere_get_states_by_country();
+    });
+
+    var ere_get_cities_by_state = function () {
+        if( $(".ere-property-state-ajax").length )
+        {
+            var selected_state = $(".ere-property-state-ajax").val();
+            if(selected_state!='')
+            {
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_cities_by_state_ajax',
+                        'state': selected_state,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-city-ajax").html(response);
+                        var val_selected = $(".ere-property-city-ajax").attr('data-selected');
+                        if(val_selected!='undefined')
+                        {
+                            $(".ere-property-city-ajax").val(val_selected);
+                        }
+                    }
+                });
+            }
+        }
+    };
+    ere_get_cities_by_state();
+
+    $(".ere-property-state-ajax").on('change', function (){
+        ere_get_cities_by_state();
+    });
+
+    var ere_get_neighborhoods_by_city = function () {
+        if( $(".ere-property-city-ajax").length )
+        {
+            var selected_city = $(".ere-property-city-ajax").val();
+            if(selected_city!='')
+            {
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_neighborhoods_by_city_ajax',
+                        'city': selected_city,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-neighborhood-ajax").html(response);
+                        var val_selected = $(".ere-property-neighborhood-ajax").attr('data-selected');
+                        if(val_selected!='undefined')
+                        {
+                            $(".ere-property-neighborhood-ajax").val(val_selected);
+                        }
+                    }
+                });
+            }
+        }
+    };
+    ere_get_neighborhoods_by_city();
+
+    $(".ere-property-city-ajax").on('change', function (){
+        ere_get_neighborhoods_by_city();
+    });
+
     $('.btn-status-filter','.ere-search-status-tab').on('click', function (e) {
         e.preventDefault();
         $(this).parent().find('input').val($(this).data("value"));
@@ -215,7 +311,7 @@ jQuery(document).ready(function ($) {
                     ere_result_by_title.fadeIn();
                     $.ajax({
                         type: 'POST',
-                        url: ajaxurl,
+                        url: ajax_url,
                         data: {
                             'action': 'ere_title_auto_complete_search',
                             'title': $( this ).val()

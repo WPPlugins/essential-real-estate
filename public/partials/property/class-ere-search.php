@@ -148,7 +148,7 @@ if (!class_exists('ERE_Search')) {
             $tax_query = array();
 
             $title = isset($_REQUEST['title']) ? $_REQUEST['title'] : '';
-            $cities = isset($_REQUEST['cities']) ? $_REQUEST['cities'] : '';
+            $city = isset($_REQUEST['city']) ? $_REQUEST['city'] : '';
             $address_keyword = isset($_REQUEST['address_keyword']) ? $_REQUEST['address_keyword'] : '';
             $type = isset($_REQUEST['type']) ? $_REQUEST['type'] : '';
             $status = isset($_REQUEST['status']) ? $_REQUEST['status'] : '';
@@ -158,11 +158,12 @@ if (!class_exists('ERE_Search')) {
             $max_area = isset($_REQUEST['max_area']) ? $_REQUEST['max_area'] : '';
             $min_price = isset($_REQUEST['min_price']) ? $_REQUEST['min_price'] : '';
             $max_price = isset($_REQUEST['max_price']) ? $_REQUEST['max_price'] : '';
-            $states = isset($_REQUEST['state']) ? $_REQUEST['state'] : '';
+            $state = isset($_REQUEST['state']) ? $_REQUEST['state'] : '';
             $country = isset($_REQUEST['country']) ? $_REQUEST['country'] : '';
+            $neighborhood = isset($_REQUEST['neighborhood']) ? $_REQUEST['neighborhood'] : '';
             $min_year = isset($_REQUEST['min_year']) ? $_REQUEST['min_year'] : '';
             $max_year = isset($_REQUEST['max_year']) ? $_REQUEST['max_year'] : '';
-            $labels = isset($_REQUEST['labels']) ? $_REQUEST['labels'] : '';
+            $label = isset($_REQUEST['label']) ? $_REQUEST['label'] : '';
             $garage = isset($_REQUEST['garage']) ? $_REQUEST['garage'] : '';
             $min_garage_area = isset($_REQUEST['min_garage_area']) ? $_REQUEST['min_garage_area'] : '';
             $max_garage_area = isset($_REQUEST['max_garage_area']) ? $_REQUEST['max_garage_area'] : '';
@@ -220,20 +221,20 @@ if (!class_exists('ERE_Search')) {
             }
 
             //tax query property labels
-            if (!empty($labels)) {
+            if (!empty($label)) {
                 $tax_query[] = array(
                     'taxonomy' => 'property-labels',
                     'field' => 'slug',
-                    'terms' => $labels
+                    'terms' => $label
                 );
             }
 
             //city
-            if (!empty($cities)) {
+            if (!empty($city)) {
                 $tax_query[] = array(
                     'taxonomy' => 'property-city',
                     'field' => 'slug',
-                    'terms' => $cities
+                    'terms' => $city
                 );
             }
 
@@ -458,15 +459,22 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            /*Search advanced by county/state*/
-            if (!empty($states)) {
+            /*Search advanced by province/state*/
+            if (!empty($state)) {
                 $tax_query[] = array(
                     'taxonomy' => 'property-state',
                     'field' => 'slug',
-                    'terms' => $states
+                    'terms' => $state
                 );
             }
-
+            /*Search advanced by neighborhood*/
+            if (!empty($neighborhood)) {
+                $tax_query[] = array(
+                    'taxonomy' => 'property-neighborhood',
+                    'field' => 'slug',
+                    'terms' => $neighborhood
+                );
+            }
             /* other featured query*/
             if (!empty($features)) {
                 foreach($features as $feature){

@@ -1,5 +1,12 @@
 Changelog
 =========
+#### 1.1.7 - June 23, 2017
+** New: Make link between country, state, neighborhood
+** New: Add neighborhood search field
+** New: Move country search field, state search field, neighborhood search field to main search (not advanced search)
+** New: Make the same style and zoom for all google map
+** New: Allow show the hidden property
+
 #### 1.1.6 - June 15, 2017
 **Fix: Allow edit property when current package has only 1 listing remain
 

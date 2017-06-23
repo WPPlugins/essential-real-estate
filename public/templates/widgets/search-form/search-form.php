@@ -7,9 +7,9 @@
  */
 
 $location = (!empty($instance['location'])) ? ($instance['location']) : '0';
-$cities = (!empty($instance['cities'])) ? ($instance['cities']) : '0';
+$city = (!empty($instance['city'])) ? ($instance['city']) : '0';
 $status = (!empty($instance['status'])) ? ($instance['status']) : '0';
-$types = (!empty($instance['types'])) ? ($instance['types']) : '0';
+$type = (!empty($instance['type'])) ? ($instance['type']) : '0';
 $number_bedroom = (!empty($instance['number_bedroom'])) ? ($instance['number_bedroom']) : '0';
 $number_bathroom = (!empty($instance['number_bathroom'])) ? ($instance['number_bathroom']) : '0';
 $slider_filter_price = (!empty($instance['slider_filter_price'])) ? ($instance['slider_filter_price']) : '0';
@@ -70,9 +70,9 @@ if (!empty($property_size)) {
                            name="keyword" placeholder="<?php esc_html_e('Location', 'essential-real-estate') ?>">
                 </div>
             <?php endif;?>
-            <?php if($cities === 1):?>
+            <?php if($city === 1):?>
                 <div class="form-group">
-                    <select name="cities">
+                    <select name="city">
                         <?php ere_get_taxonomy_slug('property-city'); ?>
                         <option value="" selected>
                             <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
@@ -80,9 +80,9 @@ if (!empty($property_size)) {
                     </select>
                 </div>
             <?php endif;?>
-            <?php if($types === 1):?>
+            <?php if($type === 1):?>
                 <div class="form-group">
-                    <select name="types">
+                    <select name="type">
                         <?php ere_get_taxonomy_slug('property-type'); ?>
                         <option value="" selected>
                             <?php esc_html_e('All Types', 'essential-real-estate') ?>

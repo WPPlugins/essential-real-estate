@@ -27,7 +27,7 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                     'std' => true,
                     'label' => esc_html__('Location', 'essential-real-estate')
                 ),
-                'cities' => array(
+                'city' => array(
                     'type' => 'checkbox',
                     'std' => true,
                     'label' => esc_html__('Cities', 'essential-real-estate')
@@ -37,7 +37,7 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                     'std' => true,
                     'label' => esc_html__('Status', 'essential-real-estate')
                 ),
-                'types' => array(
+                'type' => array(
                     'type' => 'checkbox',
                     'std' => true,
                     'label' => esc_html__('Types', 'essential-real-estate')

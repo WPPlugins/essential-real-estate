@@ -607,34 +607,174 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			return intval($views);
 		}
 
-		public function get_cities_by_state_ajax()
+		public function get_states_by_country_ajax()
 		{
-			if ( ! isset( $_POST['state'] ) || ! is_numeric( $_POST['state'] ) ) {
+			if ( ! isset( $_POST['country'] ) ) {
 				return;
 			}
-			$state = intval( $_POST['state'] );
-			$taxonomy_terms = get_categories(
-				array(
-					'taxonomy'=>'property-city',
-					'orderby' => 'name',
-					'order' => 'ASC',
-					'hide_empty' => false,
-					'parent' => 0
-				)
-			);
-			$html= array();
+			$country =  $_POST['country'];
+			$type =  $_POST['type'];
+			if(!empty($country))
+			{
+				$taxonomy_terms = get_categories(
+					array(
+						'taxonomy'=>'property-state',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0,
+						'meta_query' => array(
+							array(
+								'key'     => 'property_state_country',
+								'value'   => $country,
+								'compare' => '=',
+							)
+						)
+					)
+				);
+			}
+			else{
+				$taxonomy_terms = get_categories(
+					array(
+						'taxonomy'=>'property-state',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0,
+					)
+				);
+			}
+
+			$html= '';
+			if($type==0)
+			{
+				$html= '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
+			}
 			if (!empty($taxonomy_terms)) {
 				foreach ($taxonomy_terms as $term) {
-					$property_city_state = get_term_meta( $term-> term_id, 'property_city_state', true );
-					$property_state = get_term_by( 'id', $property_city_state, 'property_state' );
-
-					if($property_state==$state)
-					{
-						$html.= '<option value="' . $term->slug . '">' . $term->name . '</option>';
-					}
+					$html.= '<option value="' . $term->slug . '">' . $term->name . '</option>';
 				}
 			}
-			echo json_encode($html);
+			if($type==1)
+			{
+				$html.= '<option value="" selected="selected">' . esc_html__('All States', 'essential-real-estate') . '</option>';
+			}
+			echo $html;
+			wp_die();
+		}
+
+		public function get_cities_by_state_ajax()
+		{
+			if ( ! isset( $_POST['state'] ) ) {
+				return;
+			}
+			$state =  $_POST['state'];
+			$type =  $_POST['type'];
+			$property_state = get_term_by('slug', $state, 'property-state');
+			if(!empty($state) && $property_state)
+			{
+				$taxonomy_terms = get_categories(
+					array(
+						'taxonomy'=>'property-city',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0,
+						'meta_query' => array(
+							array(
+								'key'     => 'property_city_state',
+								'value'   => $property_state->term_id,
+								'compare' => '=',
+							)
+						)
+					)
+				);
+			}
+			else
+			{
+				$taxonomy_terms = get_categories(
+					array(
+						'taxonomy'=>'property-city',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0,
+					)
+				);
+			}
+			$html= '';
+			if($type==0)
+			{
+				$html= '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
+			}
+			if (!empty($taxonomy_terms)) {
+				foreach ($taxonomy_terms as $term) {
+					$html.= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+				}
+			}
+			if($type==1)
+			{
+				$html.= '<option value="" selected="selected">' . esc_html__('All Cities', 'essential-real-estate') . '</option>';
+			}
+			echo $html;
+			wp_die();
+		}
+
+		public function get_neighborhoods_by_city_ajax()
+		{
+			if ( ! isset( $_POST['city'] ) ) {
+				return;
+			}
+			$city =  $_POST['city'];
+			$type =  $_POST['type'];
+			$property_city = get_term_by('slug', $city, 'property-city');
+			if(!empty($city) && $property_city)
+			{
+				$taxonomy_terms = get_categories(
+					array(
+						'taxonomy'=>'property-neighborhood',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0,
+						'meta_query' => array(
+							array(
+								'key'     => 'property_neighborhood_city',
+								'value'   => $property_city->term_id,
+								'compare' => '=',
+							)
+						)
+					)
+				);
+			}
+			else
+			{
+				$taxonomy_terms = get_categories(
+					array(
+						'taxonomy'=>'property-neighborhood',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0,
+					)
+				);
+			}
+
+			$html= '';
+			if($type==0)
+			{
+				$html= '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
+			}
+			if (!empty($taxonomy_terms)) {
+				foreach ($taxonomy_terms as $term) {
+					$html.= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+				}
+			}
+			if($type==1)
+			{
+				$html.= '<option value="" selected="selected">' . esc_html__('All Neighborhoods', 'essential-real-estate') . '</option>';
+			}
+			echo $html;
 			wp_die();
 		}
 	}

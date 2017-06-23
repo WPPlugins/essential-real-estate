@@ -306,16 +306,22 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('before_delete_post', $property, 'delete_property_images');
             $this->loader->add_action('template_redirect', $property, 'set_views_counter',9999);
 
-            //$this->loader->add_action('wp_ajax_ere_get_cities_by_state_ajax', $property, 'get_cities_by_state_ajax');
-            //$this->loader->add_action('wp_ajax_nopriv_ere_get_cities_by_state_ajax', $property, 'get_cities_by_state_ajax');
+            $this->loader->add_action('wp_ajax_ere_get_states_by_country_ajax', $property, 'get_states_by_country_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_get_states_by_country_ajax', $property, 'get_states_by_country_ajax');
 
+            $this->loader->add_action('wp_ajax_ere_get_cities_by_state_ajax', $property, 'get_cities_by_state_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_get_cities_by_state_ajax', $property, 'get_cities_by_state_ajax');
+
+            $this->loader->add_action('wp_ajax_ere_get_neighborhoods_by_city_ajax', $property, 'get_neighborhoods_by_city_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_get_neighborhoods_by_city_ajax', $property, 'get_neighborhoods_by_city_ajax');
+
+            //favorites
+            $this->loader->add_action('wp_ajax_ere_favorite_ajax', $property, 'favorite_ajax');
 
             $invoice=new ERE_Invoice();
             $this->loader->add_action('wp_ajax_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');
 
-            //favorites
-            $this->loader->add_action('wp_ajax_ere_favorite_ajax', $property, 'favorite_ajax');
             //compare
             $compare = new ERE_Compare();
             $this->loader->add_action('init', $compare, 'open_session', 1);

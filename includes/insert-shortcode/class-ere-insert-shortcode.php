@@ -371,7 +371,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' =>$this-> add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
-					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
+					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'Province/State', 'essential-real-estate')),
 					'property_neighborhood' => $this->add_narrow_taxonomy('property-neighborhood', esc_html__( 'Neighborhood', 'essential-real-estate')),
 					'property_labels' =>$this-> add_narrow_taxonomy('property-labels', esc_html__( 'Label', 'essential-real-estate')),
                     'property_featured' => array(
@@ -430,7 +430,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' =>$this-> add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
-					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
+					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'Province/State', 'essential-real-estate')),
 					'property_neighborhood' =>$this-> add_narrow_taxonomy('property-neighborhood', esc_html__( 'Neighborhood', 'essential-real-estate')),
 					'property_labels' => $this->add_narrow_taxonomy('property-labels', esc_html__( 'Label', 'essential-real-estate')),
                     'property_featured' => array(
@@ -473,7 +473,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' => $this->add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
-					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
+					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'Province/State', 'essential-real-estate')),
 					'property_neighborhood' => $this->add_narrow_taxonomy('property-neighborhood', esc_html__( 'Neighborhood', 'essential-real-estate')),
 					'property_labels' => $this->add_narrow_taxonomy('property-labels', esc_html__( 'Label', 'essential-real-estate')),
                     'property_featured' => array(
@@ -587,7 +587,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' => $this->add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
-					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
+					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'Province/State', 'essential-real-estate')),
 					'property_neighborhood' => $this->add_narrow_taxonomy('property-neighborhood', esc_html__( 'Neighborhood', 'essential-real-estate')),
 					'property_labels' => $this->add_narrow_taxonomy('property-labels', esc_html__( 'Label', 'essential-real-estate')),
                     'property_featured' => array(
@@ -663,7 +663,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
 					'property_feature' => $this->add_narrow_taxonomy('property-feature', esc_html__( 'Feature', 'essential-real-estate')),
 					'property_city' => $this->add_narrow_taxonomy('property-city', esc_html__( 'City', 'essential-real-estate')),
-					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'County/State', 'essential-real-estate')),
+					'property_state' => $this->add_narrow_taxonomy('property-state', esc_html__( 'Province/State', 'essential-real-estate')),
 					'property_neighborhood' =>$this-> add_narrow_taxonomy('property-neighborhood', esc_html__( 'Neighborhood', 'essential-real-estate')),
 					'property_labels' => $this->add_narrow_taxonomy('property-labels', esc_html__( 'Label', 'essential-real-estate')),
 					'el_class' => array(
@@ -774,10 +774,23 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'des' => __('Check to show address search field.', 'essential-real-estate'),
 						'default' => 'true',
 					),
+					'countries_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Countries', 'essential-real-estate'),
+					),
+					'states_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Province/States', 'essential-real-estate'),
+					),
 					'cities_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('City Enable','essential-real-estate'),
 						'des' => __('Check to show cities search field.', 'essential-real-estate')
+					),
+					'neighborhoods_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Neighborhoods Enable','essential-real-estate'),
+						'des' => __('Check to show neighborhoods search field.', 'essential-real-estate')
 					),
 					'types_enable' => array(
 						'type' => 'checkbox',
@@ -828,16 +841,6 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'title' => esc_html__('Advanced Option Enable', 'essential-real-estate'),
 						'des' => __('Select to show advanced search and other fields.', 'essential-real-estate'),
 						'required' => array( 'element' => 'search_styles', 'value' => array('style-mini-line', 'style-default','style-default-small'))
-					),
-					'country_enable' => array(
-						'type' => 'checkbox',
-						'title' => esc_html__('Country', 'essential-real-estate'),
-						'required' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
-					),
-					'states_enable' => array(
-						'type' => 'checkbox',
-						'title' => esc_html__('County/States', 'essential-real-estate'),
-						'required' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
 					),
 					'year_built_enable' => array(
 						'type' => 'checkbox',

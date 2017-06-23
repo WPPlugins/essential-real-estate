@@ -6,30 +6,30 @@
  * Time: 1:50 CH
  */
 $location = $city = $status = $type = $bedroom = $bathroom = $min_price = $max_price = $min_area =
-$max_area = $country = $states = $garage = $min_garage_area = $max_garage_area = $min_year = $max_year =
+$max_area = $country = $state = $garage = $min_garage_area = $max_garage_area = $min_year = $max_year =
 $labels = $land_area_min = $land_area_max = $features = '';
 $title = isset($_GET['title']) ? $_GET['title'] : '';
 $location = isset($_GET['keyword']) ? $_GET['keyword'] : '';
-$cities = isset($_GET['cities']) ? $_GET['cities'] : '';
+$city = isset($_GET['city']) ? $_GET['city'] : '';
 $status = isset($_GET['status']) ? $_GET['status'] : '';
-$type = isset($_GET['types']) ? $_GET['types'] : '';
+$type = isset($_GET['type']) ? $_GET['type'] : '';
 $bedrooms = isset($_GET['bedrooms']) ? $_GET['bedrooms'] : '';
 $bathrooms = isset($_GET['bathrooms']) ? $_GET['bathrooms'] : '';
 $min_price = isset($_GET['min-price']) ? $_GET['min-price'] : '';
 $max_price = isset($_GET['max-price']) ? $_GET['max-price'] : '';
 $min_area = isset($_GET['min-area']) ? $_GET['min-area'] : '';
 $max_area = isset($_GET['max-area']) ? $_GET['max-area'] : '';
-
+$country = isset($_GET['country']) ? $_GET['country'] : '';
+$state = isset($_GET['state']) ? $_GET['state'] : '';
+$neighborhood = isset($_GET['neighborhood']) ? $_GET['neighborhood'] : '';
 $advanced_search = isset($_GET['advanced']) ? $_GET['advanced'] : '';
 if($advanced_search == '1'){
-    $country = isset($_GET['country']) ? $_GET['country'] : '';
-    $states = isset($_GET['states']) ? $_GET['states'] : '';
     $garage = isset($_GET['garage']) ? $_GET['garage'] : '';
     $min_garage_area = isset($_GET['min-garage-area']) ? $_GET['min-garage-area'] : '';
     $max_garage_area = isset($_GET['max-garage-area']) ? $_GET['max-garage-area'] : '';
     $min_year = isset($_GET['min-year']) ? $_GET['min-year'] : '';
     $max_year = isset($_GET['max-year']) ? $_GET['max-year'] : '';
-    $labels = isset($_GET['labels']) ? $_GET['labels'] : '';
+    $label = isset($_GET['label']) ? $_GET['label'] : '';
     $land_area_min = isset($_GET['min-land-area']) ? $_GET['min-land-area'] : '';
     $land_area_max = isset($_GET['max-land-area']) ? $_GET['max-land-area'] : '';
     $property_identity = isset($_GET['property_identity']) ? $_GET['property_identity'] : '';
@@ -175,24 +175,24 @@ if (isset($status) && !empty($status)) {
 }
 
 //tax query property labels
-if (isset($labels) && !empty($labels)) {
+if (isset($label) && !empty($label)) {
     $tax_query[] = array(
         'taxonomy' => 'property-labels',
         'field' => 'slug',
-        'terms' => $labels
+        'terms' => $label
     );
-    $parameters.=sprintf( __('Labels: <strong>%s</strong>; ', 'essential-real-estate'), $labels );
+    $parameters.=sprintf( __('Labels: <strong>%s</strong>; ', 'essential-real-estate'), $label );
 }
 
 //initial cities and cities search
 
-if (!empty($cities)) {
+if (!empty($city)) {
     $tax_query[] = array(
         'taxonomy' => 'property-city',
         'field' => 'slug',
-        'terms' => $cities
+        'terms' => $city
     );
-    $parameters.=sprintf( __('City: <strong>%s</strong>; ', 'essential-real-estate'), $cities );
+    $parameters.=sprintf( __('City: <strong>%s</strong>; ', 'essential-real-estate'), $city );
 }
 
 //bathroom check
@@ -436,14 +436,23 @@ if (!empty($country)) {
     $parameters.=sprintf( __('Country: <strong>%s</strong>; ', 'essential-real-estate'), $country);
 }
 
-/*Search advanced by county/state*/
-if (!empty($states)) {
+/*Search advanced by province/state*/
+if (!empty($state)) {
     $tax_query[] = array(
         'taxonomy' => 'property-state',
         'field' => 'slug',
-        'terms' => $states
+        'terms' => $state
     );
-    $parameters.=sprintf( __('States: <strong>%s</strong>; ', 'essential-real-estate'), $states);
+    $parameters.=sprintf( __('State: <strong>%s</strong>; ', 'essential-real-estate'), $state);
+}
+/*Search advanced by neighborhood*/
+if (!empty($neighborhood)) {
+    $tax_query[] = array(
+        'taxonomy' => 'property-neighborhood',
+        'field' => 'slug',
+        'terms' => $neighborhood
+    );
+    $parameters.=sprintf( __('Neighborhood: <strong>%s</strong>; ', 'essential-real-estate'), $neighborhood);
 }
 if (!empty($property_identity)) {
     $property_identity = sanitize_text_field($property_identity);
@@ -497,15 +506,16 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
     <?php
     $title_enable = ere_get_option( 'search_title_enable', 'true' );
     $location_enable = ere_get_option( 'search_location_enable', 'true' );
+    $countries_enable = ere_get_option( 'search_countries_enable', 'false' );
+    $states_enable = ere_get_option( 'search_states_enable', 'false' );
     $cities_enable = ere_get_option( 'search_cities_enable', 'true' );
+    $neighborhoods_enable = ere_get_option( 'search_neighborhoods_enable', 'false' );
     $types_enable = ere_get_option( 'search_types_enable', 'true' );
     $status_enable = ere_get_option( 'search_status_enable', 'true' );
     $number_bedrooms_enable = ere_get_option( 'search_number_bedrooms_enable', 'true' );
     $number_bathrooms_enable = ere_get_option( 'search_number_bathrooms_enable', 'true' );
     $price_enable = ere_get_option( 'search_price_enable', 'true' );
     $area_enable = ere_get_option( 'search_area_enable', 'true' );
-    $country_enable = ere_get_option( 'search_country_enable', 'true' );
-    $states_enable = ere_get_option( 'search_states_enable', 'true' );
     $year_built_enable = ere_get_option( 'search_year_built_enable', 'true' );
     $labels_enable = ere_get_option( 'search_labels_enable', 'true' );
     $number_garage_enable = ere_get_option( 'search_number_garage_enable', 'true' );
@@ -514,7 +524,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
     $property_identity_enable = ere_get_option( 'search_property_identity_enable', 'true' );
     $other_features_enable = ere_get_option( 'search_other_features_enable', 'true' );
 
-    echo do_shortcode('[ere_property_search color_scheme="color-light" title_enable="'.$title_enable.'"  location_enable="'.$location_enable.'"  cities_enable="'.$cities_enable.'" types_enable="'.$types_enable.'" status_enable="'.$status_enable.'" number_bedrooms_enable="'.$number_bedrooms_enable.'" number_bathrooms_enable="'.$number_bathrooms_enable.'" price_enable="'.$price_enable.'" area_enable="'.$area_enable.'" map_search_enable="" advanced_search_enable="true" country_enable="'.$country_enable.'" states_enable="'.$states_enable.'" year_built_enable="'.$year_built_enable.'" labels_enable="'.$labels_enable.'" number_garage_enable="'.$number_garage_enable.'" garage_area_enable="'.$garage_area_enable.'" land_area_enable="'.$land_area_enable.'" property_identity_enable="'.$property_identity_enable.'" other_features_enable="'.$other_features_enable.'" is_page_search="1"]');
+    echo do_shortcode('[ere_property_search color_scheme="color-light" title_enable="'.$title_enable.'"  location_enable="'.$location_enable.'" countries_enable="'.$countries_enable.'" states_enable="'.$states_enable.'"  cities_enable="'.$cities_enable.'"  neighborhoods_enable="'.$neighborhoods_enable.'" types_enable="'.$types_enable.'" status_enable="'.$status_enable.'" number_bedrooms_enable="'.$number_bedrooms_enable.'" number_bathrooms_enable="'.$number_bathrooms_enable.'" price_enable="'.$price_enable.'" area_enable="'.$area_enable.'" map_search_enable="" advanced_search_enable="true" year_built_enable="'.$year_built_enable.'" labels_enable="'.$labels_enable.'" number_garage_enable="'.$number_garage_enable.'" garage_area_enable="'.$garage_area_enable.'" land_area_enable="'.$land_area_enable.'" property_identity_enable="'.$property_identity_enable.'" other_features_enable="'.$other_features_enable.'" is_page_search="1"]');
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
     if($enable_saved_search==1): ?>
         <div class="text-center">

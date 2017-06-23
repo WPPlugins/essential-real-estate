@@ -11,15 +11,18 @@
 $initial_city = ere_get_option('search_initial_city', '');
 $search_styles = $show_status_tab = $title_enable = $location_enable = $cities_enable = $types_enable = $status_enable = $number_bedrooms_enable =
 $number_bathrooms_enable = $price_enable = $area_enable = $map_search_enable = $advanced_search_enable =
-$country_enable = $states_enable = $year_built_enable = $labels_enable = $number_garage_enable = $garage_area_enable =
-$land_area_enable = $property_identity_enable=$other_features_enable = $color_scheme = $el_class = $is_page_search = $request_cities='';
+$countries_enable = $states_enable =$neighborhoods_enable= $year_built_enable = $labels_enable = $number_garage_enable = $garage_area_enable =
+$land_area_enable = $property_identity_enable=$other_features_enable = $color_scheme = $el_class = $is_page_search = $request_city='';
 extract(shortcode_atts(array(
     'search_styles' => 'style-default',
     'show_status_tab' => 'true',
     'search_title' => '',
     'title_enable' => 'true',
     'location_enable' => 'true',
+    'countries_enable' => '',
+    'states_enable' => '',
     'cities_enable' => '',
+    'neighborhoods_enable' => '',
     'types_enable' => '',
     'status_enable' => '',
     'number_bedrooms_enable' => '',
@@ -28,8 +31,6 @@ extract(shortcode_atts(array(
     'area_enable' => '',
     'map_search_enable' => 'true',
     'advanced_search_enable' => '',
-    'country_enable' => '',
-    'states_enable' => '',
     'year_built_enable' => '',
     'labels_enable' => '',
     'number_garage_enable' => '',
@@ -42,23 +43,23 @@ extract(shortcode_atts(array(
     'is_page_search' => '0',
 ), $atts));
 if($is_page_search == '1'){
-    $request_cities = isset($_GET['cities']) ? $_GET['cities'] : '';
+    $request_city = isset($_GET['city']) ? $_GET['city'] : '';
 }else{
     if ($map_search_enable === 'true')
     {
         if ($cities_enable == 'true')
         {
-            $request_cities=$initial_city;
+            $request_city=$initial_city;
         }
     }
     else
     {
-        $request_cities='';
+        $request_city='';
     }
 }
 $request_keyword_title = isset($_GET['title']) ? $_GET['title'] : '';
 $request_keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
-$request_type = isset($_GET['types']) ? $_GET['types'] : '';
+$request_type = isset($_GET['type']) ? $_GET['type'] : '';
 $request_status = isset($_GET['status']) ? $_GET['status'] : '';
 $request_bathrooms = isset($_GET['bathrooms']) ? $_GET['bathrooms'] : '';
 $request_bedrooms = isset($_GET['bedrooms']) ? $_GET['bedrooms'] : '';
@@ -66,11 +67,12 @@ $request_min_area = isset($_GET['min-area']) ? $_GET['min-area'] : '';
 $request_max_area = isset($_GET['max-area']) ? $_GET['max-area'] : '';
 $request_min_price = isset($_GET['min-price']) ? $_GET['min-price'] : '';
 $request_max_price = isset($_GET['max-price']) ? $_GET['max-price'] : '';
-$request_states = isset($_GET['states']) ? $_GET['states'] : '';
+$request_state = isset($_GET['state']) ? $_GET['state'] : '';
 $request_country = isset($_GET['country']) ? $_GET['country'] : '';
+$request_neighborhood = isset($_GET['neighborhood']) ? $_GET['neighborhood'] : '';
 $request_min_year = isset($_GET['min-year']) ? $_GET['min-year'] : '';
 $request_max_year = isset($_GET['max-year']) ? $_GET['max-year'] : '';
-$request_labels = isset($_GET['labels']) ? $_GET['labels'] : '';
+$request_label = isset($_GET['label']) ? $_GET['label'] : '';
 $request_property_identity = isset($_GET['property_identity']) ? $_GET['property_identity'] : '';
 $request_garage = isset($_GET['garage']) ? $_GET['garage'] : '';
 $request_min_garage_area = isset($_GET['min-garage-area']) ? $_GET['min-garage-area'] : '';
@@ -353,14 +355,36 @@ $map_ID = 'ere_result_map-'.rand();
                                     </div>
                                 </div>
                             <?php endif; ?>
-
+                            <?php if ($countries_enable == 'true'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <div class="form-group">
+                                        <select name="country" class="ere-property-country-ajax search-field" title="<?php esc_html_e('Countries', 'essential-real-estate'); ?>" data-selected="<?php echo esc_attr($request_country); ?>" data-default-value="">
+                                            <?php
+                                            $ere_search->get_property_countries($request_country); ?>
+                                            <option
+                                                value="" <?php if (empty($request_country)) echo esc_attr('selected'); ?>>
+                                                <?php esc_html_e('All Countries', 'essential-real-estate'); ?>
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if ($states_enable == 'true'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <select name="state" class="ere-property-state-ajax search-field" title="<?php esc_html_e('States', 'essential-real-estate'); ?>" data-selected="<?php echo esc_attr($request_state); ?>" data-default-value="">
+                                        <?php ere_get_taxonomy_slug('property-state', $request_state); ?>
+                                        <option value="" <?php if (empty($request_state)) echo esc_attr('selected'); ?>>
+                                            <?php esc_html_e('All States', 'essential-real-estate'); ?>
+                                        </option>
+                                    </select>
+                                </div>
+                            <?php endif; ?>
                             <?php if ($cities_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group">
-                                        <select name="cities" title="<?php esc_html_e('Property Cities', 'essential-real-estate'); ?>"
-                                                class="search-field" data-default-value="">
-                                            <?php if(!empty($request_cities)):?>
-                                                <?php ere_get_taxonomy_slug('property-city', $request_cities); ?>
+                                        <select name="city" class="ere-property-city-ajax search-field" title="<?php esc_html_e('Cities', 'essential-real-estate'); ?>" data-selected="<?php echo esc_attr($request_city); ?>" data-default-value="">
+                                            <?php if(!empty($request_city)):?>
+                                                <?php ere_get_taxonomy_slug('property-city', $request_city); ?>
                                                 <option value="" >
                                                     <?php esc_html_e('All Cities', 'essential-real-estate'); ?>
                                                 </option>
@@ -374,11 +398,20 @@ $map_ID = 'ere_result_map-'.rand();
                                     </div>
                                 </div>
                             <?php endif; ?>
-
+                            <?php if ($neighborhoods_enable == 'true'): ?>
+                                <div class="<?php echo esc_attr($class_col_input); ?>">
+                                    <select name="neighborhood" class="ere-property-neighborhood-ajax search-field" title="<?php esc_html_e('Property Neighborhoods', 'essential-real-estate'); ?>" data-selected="<?php echo esc_attr($request_neighborhood); ?>" data-default-value="">
+                                        <?php ere_get_taxonomy_slug('property-neighborhood', $request_neighborhood); ?>
+                                        <option value="" <?php if (empty($request_neighborhood)) echo esc_attr('selected'); ?>>
+                                            <?php esc_html_e('All Neighborhoods', 'essential-real-estate'); ?>
+                                        </option>
+                                    </select>
+                                </div>
+                            <?php endif; ?>
                             <?php if ($types_enable == 'true'): ?>
                                 <div class="<?php echo esc_attr($class_col_input); ?>">
                                     <div class="form-group">
-                                        <select name="types" title="<?php esc_html_e('Property Types', 'essential-real-estate') ?>"
+                                        <select name="type" title="<?php esc_html_e('Property Types', 'essential-real-estate') ?>"
                                                 class="search-field" data-default-value="">
                                             <?php ere_get_taxonomy_slug('property-type', $request_type); ?>
                                             <option
@@ -559,33 +592,6 @@ $map_ID = 'ere_result_map-'.rand();
                                 <div class="search-advanced-info <?php if (!empty($class_show)) {
                                     echo esc_attr($class_show);
                                 }; ?>">
-                                    <?php if ($country_enable == 'true'): ?>
-                                        <div class="<?php echo esc_attr($class_col_input); ?>">
-                                            <div class="form-group">
-                                                <select name="country" title="<?php esc_html_e('Country', 'essential-real-estate'); ?>"
-                                                        class="search-field" data-default-value="">
-                                                    <?php
-                                                    $ere_search->get_property_countries($request_country); ?>
-                                                    <option
-                                                        value="" <?php if (empty($request_country)) echo esc_attr('selected'); ?>>
-                                                        <?php esc_html_e('All Country', 'essential-real-estate'); ?>
-                                                    </option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    <?php endif; ?>
-                                    <?php if ($states_enable == 'true'): ?>
-                                        <div class="<?php echo esc_attr($class_col_input); ?>">
-                                            <select name="states" title="<?php esc_html_e('Property States', 'essential-real-estate'); ?>"
-                                                    class="search-field" data-default-value="">
-                                                <?php ere_get_taxonomy_slug('property-state', $request_states); ?>
-                                                <option value="" <?php if (empty($request_states)) echo esc_attr('selected'); ?>>
-                                                    <?php esc_html_e('All States', 'essential-real-estate'); ?>
-                                                </option>
-                                            </select>
-                                        </div>
-                                    <?php endif; ?>
-
                                     <?php if ($year_built_enable == 'true'): ?>
                                         <?php if (!empty($request_min_year) && !empty($request_max_year)) {
                                             $min_year_change = $request_min_year;
@@ -619,11 +625,11 @@ $map_ID = 'ere_result_map-'.rand();
                                     <?php if ($labels_enable == 'true'): ?>
                                         <div class="<?php echo esc_attr($class_col_input); ?>">
                                             <div class="form-group">
-                                                <select name="labels" id="labels" title="<?php esc_html_e('Property Labels', 'essential-real-estate') ?>"
+                                                <select name="label" id="label" title="<?php esc_html_e('Property Labels', 'essential-real-estate') ?>"
                                                         class="search-field" data-default-value="">
-                                                    <?php ere_get_taxonomy_slug('property-labels', $request_labels); ?>
+                                                    <?php ere_get_taxonomy_slug('property-labels', $request_label); ?>
                                                     <option
-                                                        value="" <?php if (empty($request_labels)) echo esc_attr('selected'); ?>>
+                                                        value="" <?php if (empty($request_label)) echo esc_attr('selected'); ?>>
                                                         <?php esc_html_e('All Labels', 'essential-real-estate') ?></option>
                                                 </select>
                                             </div>

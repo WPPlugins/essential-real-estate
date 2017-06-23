@@ -302,7 +302,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                     <?php endif; ?>
                     <?php if (count($property_state_arr) > 0): ?>
                         <tr>
-                            <th><?php esc_html_e('County / State', 'essential-real-estate'); ?></th>
+                            <th><?php esc_html_e('Province / State', 'essential-real-estate'); ?></th>
                             <td><span><?php echo join(', ', $property_state_arr); ?></span></td>
                         </tr>
                     <?php endif; ?>

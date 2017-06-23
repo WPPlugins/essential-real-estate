@@ -503,6 +503,18 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
         }
     }
 }
+if (!function_exists('ere_get_taxonomy_slug_by_post_id')) {
+    function ere_get_taxonomy_slug_by_post_id($post_id, $taxonomy_name)
+    {
+        $tax_terms = get_the_terms($post_id, $taxonomy_name);
+        if (!empty($tax_terms)) {
+            foreach ($tax_terms as $tax_term) {
+                return $tax_term->slug;
+            }
+        }
+        return null;
+    }
+}
 /**
  * get_taxonomy
  */

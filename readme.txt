@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,13 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.7 =
+* New: Make link between country, state, neighborhood
+* New: Add neighborhood search field
+* New: Move country search field, state search field, neighborhood search field to main search (not advanced search)
+* New: Make the same style and zoom for all google map
+* New: Allow show the hidden property
+
 = 1.1.6 =
 * Fix: Allow edit property when current package has only 1 listing remain
 

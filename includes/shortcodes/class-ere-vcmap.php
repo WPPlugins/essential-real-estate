@@ -51,7 +51,7 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
-					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'County/State', 'essential-real-estate' )), array(
+					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'Province/State', 'essential-real-estate' )), array(
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
@@ -332,7 +332,7 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
-					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'County/State', 'essential-real-estate' )), array(
+					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'Province/State', 'essential-real-estate' )), array(
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
@@ -439,7 +439,7 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
-					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'County/State', 'essential-real-estate' )), array(
+					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'Province/State', 'essential-real-estate' )), array(
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
@@ -541,7 +541,7 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
-					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'County/State', 'essential-real-estate' )), array(
+					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'Province/State', 'essential-real-estate' )), array(
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
@@ -695,7 +695,7 @@ if (!class_exists('ERE_Vc_map')) {
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
-					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'County/State', 'essential-real-estate' )), array(
+					array_merge( $this->vc_map_add_narrow_taxonomy('property-state', 'property_state', esc_html__( 'Province/State', 'essential-real-estate' )), array(
 						'group' => esc_html__('Filter Property', 'essential-real-estate'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					)),
@@ -902,9 +902,30 @@ if (!class_exists('ERE_Vc_map')) {
 					),
 					array(
 						'type' => 'checkbox',
+						'description' => __('Check to show country search field.', 'essential-real-estate'),
+						'param_name' => 'countries_enable',
+						'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
+						'edit_field_class' => 'vc_col-sm-6 vc_column',
+					),
+					array(
+						'type' => 'checkbox',
+						'description' => __('Check to show province/states search field.', 'essential-real-estate'),
+						'param_name' => 'states_enable',
+						'value' => array(esc_html__('Province/States', 'essential-real-estate') => 'true'),
+						'edit_field_class' => 'vc_col-sm-6 vc_column',
+					),
+					array(
+						'type' => 'checkbox',
 						'description' => __('Check to show cities search field.', 'essential-real-estate'),
 						'param_name' => 'cities_enable',
 						'value' => array(esc_html__('Cities', 'essential-real-estate') => 'true'),
+						'edit_field_class' => 'vc_col-sm-6 vc_column',
+					),
+					array(
+						'type' => 'checkbox',
+						'description' => __('Check to show neighborhoods search field.', 'essential-real-estate'),
+						'param_name' => 'neighborhoods_enable',
+						'value' => array(esc_html__('Neighborhoods', 'essential-real-estate') => 'true'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					),
 					array(
@@ -975,22 +996,6 @@ if (!class_exists('ERE_Vc_map')) {
 						'param_name' => 'advanced_search_enable',
 						'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
 						'dependency' => array( 'element' => 'search_styles', 'value' => array('style-mini-line', 'style-default','style-default-small'))
-					),
-					array(
-						'type' => 'checkbox',
-						'heading' => esc_html__('Country', 'essential-real-estate'),
-						'param_name' => 'country_enable',
-						'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
-						'edit_field_class' => 'vc_col-sm-4 vc_column',
-						'dependency' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
-					),
-					array(
-						'type' => 'checkbox',
-						'heading' => esc_html__('County/States', 'essential-real-estate'),
-						'param_name' => 'states_enable',
-						'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
-						'edit_field_class' => 'vc_col-sm-4 vc_column',
-						'dependency' => array( 'element' => 'advanced_search_enable', 'value' => array('true'))
 					),
 					array(
 						'type' => 'checkbox',
