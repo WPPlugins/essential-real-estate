@@ -58,9 +58,9 @@ if (!class_exists('ERE_Setup_Admin')) {
                     <img src="<?php echo ERE_PLUGIN_URL.'admin/assets/images/logo.png'; ?>" title="<?php esc_html_e('Logo', 'essential-real-estate' ) ?>">
                 </div>
                 <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_setup' ) ) ?>"
-                   class="button button-primary"><?php _e( 'Setup page', 'essential-real-estate' ) ?></a>
+                   class="button button-primary"><?php esc_html_e( 'Setup page', 'essential-real-estate' ) ?></a>
                 <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_options' ) ) ?>"
-                   class="button button-secondary"><?php _e( 'Settings', 'essential-real-estate' ) ?></a>
+                   class="button button-secondary"><?php esc_html_e( 'Settings', 'essential-real-estate' ) ?></a>
                 <div style="margin-top: 50px;">
                     <iframe width="420" height="315"
                             src="https://www.youtube.com/embed/73Cahw3I7JM">
@@ -347,7 +347,7 @@ if (!class_exists('ERE_Setup_Admin')) {
                             <tfoot>
                             <tr>
                                 <th colspan="4">
-                                    <input type="submit" class="button button-primary" value="Create selected pages"/>
+                                    <input type="submit" class="button button-primary" value="<?php esc_html_e('Create selected pages', 'essential-real-estate'); ?>"/>
                                     <a href="<?php echo esc_url(add_query_arg('step', 3)); ?>"
                                        class="button"><?php esc_html_e('Skip this step', 'essential-real-estate'); ?></a>
                                 </th>

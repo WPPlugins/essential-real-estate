@@ -52,15 +52,15 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
 
                             <div class="property-action block-center">
                                 <div class="block-center-inner">
-                                    <?php echo ere_get_template_html('global/social-share.php'); ?>
-                                    <?php echo ere_get_template_html('property/favorite.php', array('property_id' => get_the_ID())); ?>
-                                    <?php if (ere_get_option('enable_compare_properties', '1') == '1'): ?>
-                                        <a class="compare-property" href="javascript:;"
-                                           data-property-id="<?php the_ID() ?>" data-toggle="tooltip"
-                                           title="<?php esc_html_e('Compare', 'essential-real-estate') ?>">
-                                            <i class="fa fa-plus"></i>
-                                        </a>
-                                    <?php endif;?>
+                                    <?php
+                                    /**
+                                     * ere_property_action hook.
+                                     *
+                                     * @hooked property_social_share - 5
+                                     * @hooked property_favorite - 10
+                                     * @hooked property_compare - 15
+                                     */
+                                    do_action( 'ere_property_action' ); ?>
                                 </div>
                                 <a class="property-link" href="<?php echo esc_url( $property_link ); ?>"
                                    title="<?php the_title(); ?>"></a>

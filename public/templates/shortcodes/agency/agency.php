@@ -172,31 +172,31 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 									<div class="agency-info-inner fw-normal">
 										<?php if (!empty($agencies_office_number)): ?>
 											<div class="agency-info-item agency-office-number">
-												<span class="agency-info-title heading-color"><i class="fa fa-phone accent-color"></i> <?php esc_html_e( 'Phone' ) ?>: </span>
+												<span class="agency-info-title heading-color"><i class="fa fa-phone accent-color"></i> <?php esc_html_e( 'Phone', 'essential-real-estate' ) ?>: </span>
 												<span class="agency-info-value"><?php echo esc_attr($agencies_office_number) ?></span>
 											</div>
 										<?php endif; ?>
 										<?php if (!empty($agencies_mobile_number)):?>
 											<div class="agency-info-item agency-mobile-number">
-												<span class="agency-info-title heading-color"><i class="fa fa-mobile-phone accent-color"></i> <?php esc_html_e( 'Mobile' ) ?>: </span>
+												<span class="agency-info-title heading-color"><i class="fa fa-mobile-phone accent-color"></i> <?php esc_html_e( 'Mobile', 'essential-real-estate' ) ?>: </span>
 												<span class="agency-info-value"><?php echo esc_attr($agencies_mobile_number) ?></span>
 											</div>
 										<?php endif;?>
 										<?php if (!empty($agencies_fax_number)):?>
 											<div class="agency-info-item agency-fax-number">
-												<span class="agency-info-title heading-color"><i class="fa fa-print accent-color"></i> <?php esc_html_e( 'Fax' ) ?>: </span>
+												<span class="agency-info-title heading-color"><i class="fa fa-print accent-color"></i> <?php esc_html_e( 'Fax', 'essential-real-estate' ) ?>: </span>
 												<span class="agency-info-value"><?php echo esc_attr($agencies_fax_number) ?></span>
 											</div>
 										<?php endif;?>
 										<?php if (!empty($agencies_email)): ?>
 											<div class="agency-info-item agency-email">
-												<span class="agency-info-title heading-color"><i class="fa fa-envelope accent-color"></i> <?php esc_html_e( 'Email' ) ?>: </span>
+												<span class="agency-info-title heading-color"><i class="fa fa-envelope accent-color"></i> <?php esc_html_e( 'Email', 'essential-real-estate' ) ?>: </span>
 												<span class="agency-info-value"><?php echo esc_attr($agencies_email) ?></span>
 											</div>
 										<?php endif; ?>
 										<?php if (!empty($agencies_website_url)): ?>
 											<div class="agency-info-item agency-website">
-												<span class="agency-info-title heading-color"><i class="fa fa-external-link-square accent-color"></i> <?php esc_html_e( 'Website' ) ?>: </span>
+												<span class="agency-info-title heading-color"><i class="fa fa-external-link-square accent-color"></i> <?php esc_html_e( 'Website', 'essential-real-estate' ) ?>: </span>
 												<a href="<?php echo esc_url($agencies_website_url) ?>" title="" class="agency-info-value"><?php echo esc_url($agencies_website_url) ?></a>
 											</div>
 										<?php endif; ?>

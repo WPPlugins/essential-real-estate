@@ -4,13 +4,13 @@
  * User: trungpq
  * Date: 30/12/2016
  * Time: 8:20 SA
- * $var $property_id
  */
 global $current_user;
 wp_get_current_user();
 $key = false;
 $user_id = $current_user->ID;
 $my_favorites = get_user_meta($user_id, ERE_METABOX_PREFIX . 'favorites_property', true);
+$property_id= get_the_ID();
 if (!empty($my_favorites)) {
     $key = array_search($property_id, $my_favorites);
 }

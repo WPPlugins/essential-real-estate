@@ -189,6 +189,5 @@ if (!empty($property_size)) {
             </div>
         </form>
     </div>
-
 <?php
 wp_reset_postdata();

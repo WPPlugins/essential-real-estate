@@ -185,10 +185,10 @@ $property_meta_data = get_post_custom(get_the_ID());
 					</div>
 				<?php endif; ?>
 				<?php if ( ! empty( $property_agent ) ): ?>
-					<a class="view-single-agent" href="<?php echo esc_url( $agent_link ) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View Profile' ); ?></a>
-					<a class="view-my-properties" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($property_agent) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View Other Properties' ); ?></a>
+					<a class="view-single-agent" href="<?php echo esc_url( $agent_link ) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View Profile', 'essential-real-estate' ); ?></a>
+					<a class="view-my-properties" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($property_agent) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'Other Properties', 'essential-real-estate' ); ?></a>
 				<?php else:?>
-					<a class="view-my-properties" href="<?php echo get_post_type_archive_link( 'property' ); ?>?user_id=<?php echo esc_attr($user_id) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View Other Properties' ); ?></a>
+					<a class="view-my-properties" href="<?php echo get_post_type_archive_link( 'property' ); ?>?user_id=<?php echo esc_attr($user_id) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'Other Properties', 'essential-real-estate' ); ?></a>
 				<?php endif; ?>
 
 			</div>
@@ -197,7 +197,7 @@ $property_meta_data = get_post_custom(get_the_ID());
 			<?php if ( ! empty( $email ) ): ?>
 				<div class="contact-agent-title">
 					<span class="icon-mail-envelope-open6 accent-color"></span>
-					<h4 class="fs-18"><?php echo sprintf( '%s %s', esc_html__( 'Contact', 'essential-real-estate' ), esc_html( $agent_type )); ?></h4>
+					<h4 class="fs-18"><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h4>
 				</div>
 				<form method="post" action="<?php echo ERE_AJAX_URL; ?>"
 				      id="contact-agent-form">

@@ -61,6 +61,10 @@ if (!class_exists('ERE_Template_Hooks')) {
             //Taxonomy
             $this->loader->add_action('ere_taxonomy_agencies_summary', $this, 'taxonomy_agencies_detail', 10);
             $this->loader->add_action('ere_taxonomy_agencies_agents', $this, 'taxonomy_agencies_agents', 10, 1);
+            //Property Action
+            $this->loader->add_action('ere_property_action', $this, 'property_social_share', 5);
+            $this->loader->add_action('ere_property_action', $this, 'property_favorite', 10);
+            $this->loader->add_action('ere_property_action', $this, 'property_compare', 15);
             $this->loader->run();
         }
 
@@ -523,6 +527,40 @@ if (!class_exists('ERE_Template_Hooks')) {
         public function taxonomy_agencies_agents($agencies_term_slug)
         {
             ere_get_template('taxonomy/agencies-agents.php', array('agencies_term_slug' => $agencies_term_slug));
+        }
+
+        /**
+         * Social Share
+         */
+        public function property_social_share()
+        {
+            if (ere_get_option('enable_social_share', '1') == '1') {
+                ere_get_template('global/social-share.php');
+            }
+        }
+
+        /**
+         * Favorite
+         */
+        public function property_favorite()
+        {
+            if (ere_get_option('enable_favorite_property', '1') == '1') {
+                ere_get_template('property/favorite.php');
+            }
+        }
+
+        /**
+         * Compare
+         */
+        public function property_compare()
+        {
+            if (ere_get_option('enable_compare_properties', '1') == '1'):?>
+                <a class="compare-property" href="javascript:;"
+                   data-property-id="<?php the_ID() ?>" data-toggle="tooltip"
+                   title="<?php esc_html_e('Compare', 'essential-real-estate') ?>">
+                    <i class="fa fa-plus"></i>
+                </a>
+            <?php endif;
         }
     }
 

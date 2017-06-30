@@ -15,7 +15,7 @@ $wrapper_classes = array(
 );
 
 $property_type = get_term_by( 'slug', $property_type, 'property-type', 'OBJECT' );
-
+if(!$property_type) return;
 $type_name = $property_type->name;
 $type_slug = $property_type->slug;
 $type_count = $property_type->count;
@@ -52,9 +52,11 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property-type');
 	<div class="property-type-inner">
 		<div class="property-type-image">
 			<?php if (!empty($type_image)):?>
-				<img width="<?php echo esc_attr( $width )?>" height="<?php echo esc_attr( $height )?>"
+				<a href="<?php echo esc_url( get_term_link( $type_slug, 'property-type' ) ); ?>" title="<?php echo esc_attr( $type_name ) ?>">
+					<img width="<?php echo esc_attr( $width )?>" height="<?php echo esc_attr( $height )?>"
 				     src="<?php echo esc_url($image_src) ?>" alt="<?php echo esc_attr( $type_name ) ?>"
 				     title="<?php echo esc_attr( $type_name ) ?>">
+				</a>
 			<?php endif;?>
 		</div>
 		<div class="property-type-info">

@@ -258,6 +258,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 			$my_properties_columns = apply_filters('ere_my_properties_columns', array(
 				'picture' => esc_html__('Picture', 'essential-real-estate'),
 				'title' => esc_html__('Title', 'essential-real-estate'),
+				'id' => esc_html__('ID Number', 'essential-real-estate'),
 				'date' => esc_html__('Date Posted', 'essential-real-estate'),
 				'status' => esc_html__('Status', 'essential-real-estate'),
 				'featured' => esc_html__('Featured', 'essential-real-estate'),

@@ -2960,3 +2960,7 @@ li.right {
 	right: auto;
 	left: 0;
 }
+.ere-my-properties .property-status {
+	left: auto;
+	right: 0;
+}

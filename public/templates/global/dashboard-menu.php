@@ -48,12 +48,16 @@ $user_can_submit = ere_get_option('user_can_submit', 1);
             </li>
         <?php endif; ?>
     <?php endif; ?>
-    <?php if ($permalink = ere_get_permalink('my_favorites')) : ?>
-        <li<?php if ($cur_menu == 'my_favorites') echo ' class="active"' ?>>
-            <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Favorites ', 'essential-real-estate');
-                    echo '<span class="badge">' .$total_favorite . '</span>'; ?></a>
-        </li>
-    <?php endif;
+    <?php
+    $enable_favorite = ere_get_option('enable_favorite_property', 1);
+    if($enable_favorite==1):?>
+        <?php if ($permalink = ere_get_permalink('my_favorites')) : ?>
+            <li<?php if ($cur_menu == 'my_favorites') echo ' class="active"' ?>>
+                <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Favorites ', 'essential-real-estate');
+                        echo '<span class="badge">' .$total_favorite . '</span>'; ?></a>
+            </li>
+        <?php endif;
+    endif;
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
     if($enable_saved_search==1):?>
         <?php if ($permalink = ere_get_permalink('my_save_search')) : ?>

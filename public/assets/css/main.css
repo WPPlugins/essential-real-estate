@@ -886,20 +886,16 @@
 
 .btn-action {
     text-decoration: none;
-    font-size: 13px;
-    height: 24px;
+    font-size: 12px;
     margin: 0;
-    padding: 2px 5px 0;
+    padding: 0 5px;
     cursor: pointer;
     border: 1px solid #ccc;
     -webkit-appearance: none;
-    -webkit-border-radius: 3px;
-    border-radius: 3px;
     white-space: nowrap;
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
     box-sizing: border-box;
-    color: #555;
     background: #f7f7f7;
     margin-right: 3px;
 }
@@ -910,9 +906,26 @@
     border-color: #fb6a19;
 }
 .ere-my-properties td.picture {
-    width: 150px;
+    width: 180px;
+    position: relative;
 }
-
+.ere-my-properties td.picture img{
+    width: 100%;
+}
+.ere-my-properties .property-status {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.ere-my-properties .property-status-bg {
+    padding: 0 5px;
+    color: #ffffff;
+    font-size: 12px;
+}
+.ere-my-properties td.title .btn-block i{
+    width: 20px;
+    text-align: center;
+}
 .ere-my-invoices td.action, .ere-my-invoices th.action,.ere-my-save-search td.action,.ere-my-save-search th.action{
     text-align: right;
 }
@@ -1447,7 +1460,9 @@
     padding-top: 6px;
     padding-bottom: 6px;
 }
-
+.ere-google-map-directions #get-direction:hover {
+    background-color: #fff;
+}
 .ere-google-map-directions #directions-input {
     background-color: #fff;
     padding: 0 11px 0 13px;
@@ -1467,7 +1482,6 @@
     background: #fff;
     color: #222;
     font-weight: 500;
-    padding: 5px 21px;
 }
 
 @media (max-width: 767px) {
@@ -1583,7 +1597,9 @@ li.right {
 .accent-color {
     color: #fb6a19;
 }
-
+.bg-accent{
+    background-color: #fb6a19;
+}
 .heading-color {
     color: #222;
 }

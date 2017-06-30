@@ -11,6 +11,7 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 		$gallery_id='ere_gallery-'.rand();
 		foreach ( $property_gallery as $image ):
 			$image_src = ere_image_resize( $image, null, 870, 420, true );
+			$image_full_src = wp_get_attachment_image_src($image, 'full');
 			if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
 				$image_src = $image_src['url'];
 				?>
@@ -18,8 +19,8 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 					<img style="max-height: 420px"
 					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 					     title="<?php the_title(); ?>">
-					<a data-thumb-src="<?php echo esc_url($image_src); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
-					   data-rel="ere_light_gallery" href="<?php echo esc_url($image_src); ?>" class="zoomGallery"><i
+					<a data-thumb-src="<?php echo esc_url($image_full_src[0]); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
+					   data-rel="ere_light_gallery" href="<?php echo esc_url($image_full_src[0]); ?>" class="zoomGallery"><i
 							class="fa fa-expand"></i></a>
 				</div>
 			<?php } ?>

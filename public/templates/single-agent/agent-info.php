@@ -72,7 +72,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 				 alt="<?php echo esc_attr($agent_name) ?>"
 				 title="<?php echo esc_attr($agent_name) ?>">
 			<?php if($total_property>0):?>
-			<a class="btn btn-primary btn-block" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($agent_id); ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View All Properties' ); ?></a>
+			<a class="btn btn-primary btn-block" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($agent_id); ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View All Properties', 'essential-real-estate' ); ?></a>
 			<?php endif;?>
 		</div>
 		<div class="agent-content col-md-6 col-sm-12">
@@ -215,7 +215,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 		</div>
 		<div class="contact-agent col-md-3 col-sm-12">
 			<div class="contact-agent-title">
-				<h4 class="uppercase fw-semi-bold fs-18"><?php echo sprintf( '%s %s', esc_html__( 'Contact', 'essential-real-estate' ), esc_attr( $agent_name )); ?></h4>
+				<h4 class="uppercase fw-semi-bold fs-18"><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h4>
 			</div>
 			<form method="post" action="<?php echo ERE_AJAX_URL; ?>" id="contact-agent-form">
 				<input type="hidden" name="target-email" value="<?php echo esc_attr( $email ); ?>">

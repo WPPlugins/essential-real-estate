@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.1.8 - June 24, 2017
+** New: Allow Enable/Disable Favorite Property
+** New: Allow Enable/Disable Social Share
+** New: Allow Enable/Disable Print Property, Print Invoice
+
 #### 1.1.7 - June 23, 2017
 ** New: Make link between country, state, neighborhood
 ** New: Add neighborhood search field

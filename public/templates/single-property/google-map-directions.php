@@ -19,6 +19,7 @@ if($default_marker!='')
 wp_enqueue_script('google-map');
 $google_map_style = ere_get_option('googlemap_style', '');
 $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
+$map_directions_distance_units = ere_get_option('map_directions_distance_units', 'metre');
 wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 	array(
 		'google_map_style' => $google_map_style
@@ -107,14 +108,25 @@ $map_id = 'map-' . uniqid();
 		}
 
 		function ereGetTotalDistance(result) {
-			var total = 0;
+			var total = 0;var unit="metre";
 			var myroute = result.routes[0];
 			for (var i = 0; i < myroute.legs.length; i++) {
 				total += myroute.legs[i].distance.value;
 			}
-			total = total / 1000;
-			total=total.toLocaleString().replace(/[^\d.]/ig, "<?php echo ere_get_option('decimal_separator', '.'); ?>");
-			document.getElementById('total').innerHTML = '<?php esc_html_e('Total Distance:','essential-real-estate'); ?> ' + total + ' km';
+			unit = "<?php echo esc_html($map_directions_distance_units); ?>";
+			if(unit=="kilometre")
+			{
+				total = total / 1000 ;
+				document.getElementById('total').innerHTML = '<?php esc_html_e('Distance:','essential-real-estate'); ?> ' + total+' km';
+			}
+			else if(unit=="mile"){
+				total=total*0.000621371;
+				document.getElementById('total').innerHTML = '<?php esc_html_e('Distance:','essential-real-estate'); ?> ' + total + ' mi';
+			}
+			else{
+				//total=total.toLocaleString().replace(/[^\d.]/ig, "<?php echo ere_get_option('decimal_separator', '.'); ?>");
+				document.getElementById('total').innerHTML = '<?php esc_html_e('Distance:','essential-real-estate'); ?> ' + total+' m';
+			}
 		}
 	});
 </script>

@@ -91,7 +91,26 @@ $user_id = $current_user->ID;
                         <?php foreach ($my_properties_columns as $key => $column) : ?>
                             <td class="<?php echo esc_attr($key); ?>">
                                 <?php if ('picture' === $key) :
-                                    echo get_the_post_thumbnail($property->ID, 'thumbnail');
+                                    $property_item_status = get_the_terms( $property->ID, 'property-status' );
+                                    if( $property_item_status ): ?>
+                                    <div class="property-status">
+                                        <?php foreach ( $property_item_status as $status ): ?>
+                                            <?php $status_color = get_term_meta( $status->term_id, 'property_status_color', true ); ?>
+                                            <p class="status-item">
+                                                <span class="property-status-bg"
+                                                      style="background-color: <?php echo esc_attr( $status_color ) ?>"><?php echo esc_attr( $status->name ) ?>
+                                                </span>
+                                            </p>
+                                        <?php endforeach; ?>
+                                    </div>
+                                    <?php endif;
+                                    if ($property->post_status == 'publish') : ?>
+                                        <a target="_blank" title="<?php echo $property->post_title; ?>" href="<?php echo get_permalink($property->ID); ?>">
+                                            <?php echo get_the_post_thumbnail($property->ID, 'thumbnail'); ?>
+                                        </a>
+                                    <?php else :
+                                            echo get_the_post_thumbnail($property->ID, 'thumbnail');
+                                    endif;
                                 elseif ('title' === $key) : ?>
                                     <?php if ($property->post_status == 'publish') : ?>
                                         <h4>
@@ -100,10 +119,18 @@ $user_id = $current_user->ID;
                                     <?php else : ?>
                                         <h4><?php echo $property->post_title; ?></h4>
                                     <?php endif; ?>
+                                    <?php
+                                    $price = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price', true);
+                                    $price_postfix=get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_postfix', true);
+                                    if ( ! empty( $price ) ): ?>
+                                        <span class="btn-block fw-bold"><?php echo ere_get_format_money( $price ) ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-12 accent-color">/'.$price_postfix.'</span>';} ?></span>
+                                    <?php elseif (ere_get_option( 'empty_price_text', '' ) != '' ): ?>
+                                        <span class="btn-block fw-bold"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
+                                    <?php endif; ?>
                                     <span class="btn-block"><i class="fa fa-map-marker accent-color"></i>
                                         <?php echo get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true); ?>
                                     </span>
-                                    <span class="btn-block mg-bottom-20"><i class="fa fa-eye accent-color"></i>
+                                    <span class="btn-block mg-bottom-10"><i class="fa fa-eye accent-color"></i>
                                         <?php
                                         $total_views= $ere_property->get_total_views($property->ID);
                                         if($total_views<2)
@@ -200,6 +227,10 @@ $user_id = $current_user->ID;
 
                                         ?>
                                     </ul>
+                                <?php elseif ('id' === $key):
+                                    $property_identity = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_identity', true);
+                                    echo $property_identity;
+                                ?>
                                 <?php elseif ('date' === $key) :
                                     echo date_i18n(get_option('date_format'), strtotime($property->post_date));
                                     $listing_expire = ere_get_option('per_listing_expire_days');
