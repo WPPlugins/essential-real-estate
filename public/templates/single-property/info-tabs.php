@@ -323,12 +323,9 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                     <div class="entry-thumb-wrap">
                         <?php if (wp_oembed_get($property_video)) : ?>
                             <?php
-                            $image_src = ere_image_resize($property_video_image, null, 870, 420, true);
+                            $image_src = ere_image_resize_id($property_video_image, 870, 420, true);
                             $width = '870';
                             $height = '420';
-                            if (sizeof($image_src) > 0 && !empty($image_src)) {
-                                $image_src = $image_src['url'];
-                            }
                             if (!empty($image_src)):?>
                                 <div class="entry-thumbnail property-video ere-light-gallery">
                                     <img class="img-responsive" src="<?php echo esc_url($image_src); ?>"

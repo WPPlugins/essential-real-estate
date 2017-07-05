@@ -59,11 +59,8 @@ if (!empty($property_ids)) {
 		$property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0] : '';
 
 		$attach_id = get_post_thumbnail_id();
-		$avatar_src = ere_image_resize($attach_id, null, 332, 180, true);
+		$avatar_src = ere_image_resize_id($attach_id, 332, 180, true);
 
-		if (sizeof($avatar_src) > 0 && !empty($avatar_src)) {
-			$avatar_src = $avatar_src['url'];
-		}
 		$price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
 		$property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 

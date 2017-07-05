@@ -142,10 +142,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 						$image_sizes = explode('x', $image_size);
 						$width = $image_sizes[0];
 						$height = $image_sizes[1];
-						$avatar_src = ere_image_resize($avatar_id, null, $image_sizes[0], $image_sizes[1], true);
-						if (sizeof($avatar_src) > 0 && !empty($avatar_src)) {
-							$avatar_src = $avatar_src['url'];
-						} else {
+						$avatar_src = ere_image_resize_id($avatar_id, $image_sizes[0], $image_sizes[1], true);
+						if (empty($avatar_src)) {
 							$default_avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
 						}
 					} else {

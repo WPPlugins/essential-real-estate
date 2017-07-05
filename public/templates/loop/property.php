@@ -6,13 +6,12 @@
 $attach_id  = get_post_thumbnail_id();
 $width = $height = '';
 if(empty( $custom_property_image_size )){
-	$image_src  = ere_image_resize( $attach_id, null, 330, 180, true );
+	$image_src  = ere_image_resize_id( $attach_id, 330, 180, true );
 } else {
 	$image_sizes = explode( 'x', $custom_property_image_size );
-	$image_src  = ere_image_resize( $attach_id, null, $image_sizes[0], $image_sizes[1], true );
+	$image_src  = ere_image_resize_id( $attach_id, $image_sizes[0], $image_sizes[1], true );
 }
-if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-	$image_src = $image_src['url'];
+if ( ! empty( $image_src ) ) {
 	list( $width, $height ) = getimagesize( $image_src );
 }
 

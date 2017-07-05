@@ -35,10 +35,7 @@ $property_item_class = array('property-item');
 				<div class="property-content-carousel owl-carousel manual ere-carousel-manual">
 				<?php while ($data->have_posts()): $data->the_post();
 					$attach_id = get_post_thumbnail_id();
-					$image_src = ere_image_resize( $attach_id, null, 945, 605, true );
-					if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-						$image_src = $image_src['url'];
-					}
+					$image_src = ere_image_resize_id( $attach_id, 945, 605, true );
 					$list_property_img_html[] = '<img width="945" height="605"
 					     src="'.$image_src.'" alt="'.get_the_title().'"
 					     title="'.get_the_title().'">';

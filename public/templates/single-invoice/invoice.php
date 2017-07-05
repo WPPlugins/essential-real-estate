@@ -53,10 +53,7 @@ $height     = '';
 if($attach_id) {
 	if ( preg_match( '/\d+x\d+/', $image_size ) ) {
 		$image_sizes = explode( 'x', $image_size );
-		$image_src  = ere_image_resize( $attach_id, null, $image_sizes[0], $image_sizes[1], true );
-		if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-			$image_src = $image_src['url'];
-		}
+		$image_src  = ere_image_resize_id( $attach_id, $image_sizes[0], $image_sizes[1], true );
 	} else {
 		if ( ! in_array( $image_size, array( 'full', 'thumbnail' ) ) ) {
 			$image_size = 'full';

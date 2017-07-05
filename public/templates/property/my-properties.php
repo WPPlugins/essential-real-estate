@@ -4,7 +4,9 @@
  * @var $properties
  * @var $max_num_pages
  * @var $post_status
- * @var $keywords
+ * @var $title
+ * @var $property_id
+ * @var $property_status
  */
 if(!is_user_logged_in()){
     echo ere_get_template_html('global/dashboard-login.php');
@@ -35,41 +37,53 @@ global $current_user;
 wp_get_current_user();
 $user_id = $current_user->ID;
 ?>
-    <form method="get">
-        <div class="row">
-            <div class="col-md-8 col-sm-12">
-                <ul class="ere-my-properties-filter">
-                    <li class="ere-status-all<?php if (is_array($post_status)) echo ' active' ?>"><a
-                            href="<?php echo esc_url($post_status_all); ?>"><?php printf(__('All (%s)', 'essential-real-estate'),$total_properties);?></a>
-                    </li>
-                    <li class="ere-status-publish<?php if ($post_status == 'publish') echo ' active' ?>"><a
-                            href="<?php echo esc_url($post_status_approved); ?>">
-                            <?php printf(__('Approved (%s)', 'essential-real-estate'),$total_approved);?></a>
-                    </li>
-                    <li class="ere-status-pending<?php if ($post_status == 'pending') echo ' active' ?>"><a
-                            href="<?php echo esc_url($post_status_pending); ?>">
-                            <?php printf(__('Pending (%s)', 'essential-real-estate'),$total_pending);?></a>
-                    </li>
-                    <li class="ere-status-expired<?php if ($post_status == 'expired') echo ' active' ?>"><a
-                            href="<?php echo esc_url($post_status_expired); ?>">
-                            <?php printf(__('Expired (%s)', 'essential-real-estate'),$total_expired);?></a>
-                    </li>
-                    <li class="ere-status-hidden<?php if ($post_status == 'hidden') echo ' active' ?>"><a
-                            href="<?php echo esc_url($post_status_hidden); ?>">
-                            <?php printf(__('Hidden (%s)', 'essential-real-estate'),$total_hidden);?></a>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-md-4 col-sm-12">
-                <div class="form-group input-group search-box"><input type="text" name="keywords"
-                                                           value="<?php echo esc_attr($keywords); ?>"
-                                                           class="form-control"
-                                                           placeholder="<?php esc_html_e('Search...', 'essential-real-estate'); ?>"> <span
-                        class="input-group-btn"> <input type="submit" class="button"
-                                                        value="<?php esc_html_e('Search', 'essential-real-estate'); ?>"> </span>
-                </div>
-            </div>
+    <ul class="ere-my-properties-filter">
+        <li class="ere-status-all<?php if (is_array($post_status)) echo ' active' ?>"><a
+                href="<?php echo esc_url($post_status_all); ?>"><?php printf(__('All (%s)', 'essential-real-estate'),$total_properties);?></a>
+        </li>
+        <li class="ere-status-publish<?php if ($post_status == 'publish') echo ' active' ?>"><a
+                href="<?php echo esc_url($post_status_approved); ?>">
+                <?php printf(__('Approved (%s)', 'essential-real-estate'),$total_approved);?></a>
+        </li>
+        <li class="ere-status-pending<?php if ($post_status == 'pending') echo ' active' ?>"><a
+                href="<?php echo esc_url($post_status_pending); ?>">
+                <?php printf(__('Pending (%s)', 'essential-real-estate'),$total_pending);?></a>
+        </li>
+        <li class="ere-status-expired<?php if ($post_status == 'expired') echo ' active' ?>"><a
+                href="<?php echo esc_url($post_status_expired); ?>">
+                <?php printf(__('Expired (%s)', 'essential-real-estate'),$total_expired);?></a>
+        </li>
+        <li class="ere-status-hidden<?php if ($post_status == 'hidden') echo ' active' ?>"><a
+                href="<?php echo esc_url($post_status_hidden); ?>">
+                <?php printf(__('Hidden (%s)', 'essential-real-estate'),$total_hidden);?></a>
+        </li>
+    </ul>
+    <form method="get" class="form-inline ere-my-properties-search">
+        <div class="form-group">
+            <label class="sr-only" for="property_status"><?php esc_html_e('Property Status', 'essential-real-estate');?></label>
+            <select name="property_status" id="property_status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>">
+                <?php ere_get_taxonomy_slug('property-status',$property_status); ?>
+                <option
+                    value="" <?php if (empty($property_status)) echo esc_attr('selected'); ?>>
+                    <?php esc_html_e('All Status', 'essential-real-estate') ?>
+                </option>
+            </select>
         </div>
+        <div class="form-group">
+            <label class="sr-only" for="property_id"><?php esc_html_e('Property ID', 'essential-real-estate');?></label>
+            <input type="text" name="property_id" id="property_id"
+                   value="<?php echo esc_attr($property_id); ?>"
+                   class="form-control"
+                   placeholder="<?php esc_html_e('Property ID', 'essential-real-estate'); ?>">
+        </div>
+        <div class="form-group">
+            <label class="sr-only" for="title"><?php esc_html_e('Title', 'essential-real-estate');?></label>
+            <input type="text" name="title" id="title"
+                   value="<?php echo esc_attr($title); ?>"
+                   class="form-control"
+                   placeholder="<?php esc_html_e('Title', 'essential-real-estate'); ?>">
+        </div>
+        <button type="submit" class="btn btn-default"><?php esc_html_e('Search', 'essential-real-estate'); ?></button>
     </form>
     <div class="table-responsive">
         <table class="ere-my-properties table">
@@ -83,7 +97,7 @@ $user_id = $current_user->ID;
             <tbody>
             <?php if (!$properties) : ?>
                 <tr>
-                    <td colspan="5"><?php esc_html_e('You don\'t have any properties listed.', 'essential-real-estate'); ?></td>
+                    <td colspan="6"><?php esc_html_e('You don\'t have any properties listed.', 'essential-real-estate'); ?></td>
                 </tr>
             <?php else : ?>
                 <?php foreach ($properties as $property) : ?>

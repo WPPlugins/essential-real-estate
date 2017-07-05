@@ -43,9 +43,65 @@ if (!class_exists('ERE_Setup_Admin')) {
                 esc_html__('Setup Page', 'essential-real-estate'),
                 'manage_options',
                 'ere_setup',
-                array($this, 'output')
+                array($this, 'setup_page')
             );
+            if ( apply_filters( 'ere_show_addons_page', true ) )
+                add_submenu_page(
+                    'ere_welcome',
+                    esc_html__( 'ERE Add-ons', 'essential-real-estate' ),
+                    esc_html__( 'Add-ons', 'essential-real-estate' ) ,
+                    'manage_options',
+                    'ere_addons',
+                    array( $this, 'addons_page' ) );
         }
+
+        /**
+         * Get list addons
+         */
+        public function addons_page() {
+            //delete_transient('ere_addons_html');
+            if (false === ($addons = get_transient('ere_addons_html'))) {
+
+                $raw_addons = wp_remote_get(
+                    'http://plugins.g5plus.net/ere/add-ons/',
+                    array(
+                        'timeout' => 10,
+                        'redirection' => 5,
+                        'sslverify' => false
+                    )
+                );
+
+                if (!is_wp_error($raw_addons)) {
+
+                    $raw_addons = wp_remote_retrieve_body($raw_addons);
+
+                    // Get list addons
+                    $dom = new DOMDocument();
+                    libxml_use_internal_errors(true);
+                    $dom->loadHTML($raw_addons);
+
+                    $xpath = new DOMXPath($dom);
+                    $tags = $xpath->query('//div[@class="entry-content clearfix"]');
+                    foreach ($tags as $tag) {
+                        $addons = $tag->ownerDocument->saveXML($tag);
+                        break;
+                    }
+
+                    $addons = wp_kses_post($addons);
+
+                    if ($addons) {
+                        //set_transient('ere_addons_html', $addons, 60 * 60 * 24 * 7);
+                    }
+                }
+            }
+            ?>
+            <div class="wrap ere_addons_wrap">
+                <h2><?php esc_html_e('Essential Real Estate Add-ons', 'essential-real-estate'); ?></h2>
+                <?php echo $addons; ?>
+            </div>
+            <?php
+        }
+
         public function menu_welcome_page_callback()
         {
             ?>
@@ -129,7 +185,7 @@ if (!class_exists('ERE_Setup_Admin')) {
         /**
          * Output page setup
          */
-        public function output()
+        public function setup_page()
         {
             $step = !empty($_GET['step']) ? absint($_GET['step']) : 1;
             if (3 === $step && !empty($_POST)) {

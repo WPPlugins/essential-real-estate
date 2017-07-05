@@ -5,7 +5,7 @@
  * Date: 18/11/16
  * Time: 5:44 PM
  */
-global $property_data,$hide_property_fields;
+global $property_data,$hide_property_fields,$property_meta_data;
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
@@ -16,7 +16,7 @@ global $property_data,$hide_property_fields;
             <div class="row">
                 <div id="property-thumbs-container">
                     <?php
-                    $property_img_arg = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', false );
+                    $property_img_arg =  get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', false );
                     $property_img=(isset($property_img_arg) && is_array($property_img_arg) && count( $property_img_arg ) > 0)? $property_img_arg[0]: '';
                     $property_images = explode('|', $property_img);
                     $featured_image_id = get_post_thumbnail_id( $property_data->ID );
@@ -64,12 +64,22 @@ global $property_data,$hide_property_fields;
                class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></a>
         </div>
         <div id="ere-gallery-errors-log"></div>
+        <?php if (!in_array("property_video_url", $hide_property_fields)) {?>
+            <div class="property-video-url mg-top-40">
+                <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
+                <input type="text" class="form-control" name="property_video_url" id="property_video_url"
+                       placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>"
+                       value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'])) {
+                           echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0]);
+                       } ?>">
+            </div>
+        <?php } ?>
         <?php if (!in_array("property_image_360", $hide_property_fields)) :
             $property_image_360_arr = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_image_360', false );
             $property_image_360_id=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['id']: '';
             $property_image_360_url=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['url']: '';
         ?>
-        <div class="property-image-360 mg-top-60 row">
+        <div class="property-image-360 mg-top-40 row">
             <div class="col-md-8 col-sm-6">
                 <h4><?php esc_html_e('Image 360', 'essential-real-estate'); ?></h4>
                 <div id="ere-image-360-plupload-container" class="file-upload-block">

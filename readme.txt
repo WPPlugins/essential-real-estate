@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,12 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.9 =
+* New: Allow search by Property Status, Property ID via "My Properties" (user dashboard)
+* New: Allow click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)
+* New: Move Video URL field from Property Details group to Property Images and Video group via "Add New Property"
+* Fix: Missing some text domain for translate language
+
 = 1.1.8 =
 * New: Allow Enable/Disable Favorite Property
 * New: Allow Enable/Disable Social Share

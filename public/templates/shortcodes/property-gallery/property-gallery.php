@@ -283,10 +283,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
             <?php if ($data->have_posts()) :
                 while ($data->have_posts()): $data->the_post();
                     $attach_id = get_post_thumbnail_id();
-                    $image_src = ere_image_resize($attach_id, null, 540, 320, true);
-                    if (sizeof($image_src) > 0 && !empty($image_src)) {
-                        $image_src = $image_src['url'];
-                    }
+                    $image_src = ere_image_resize_id($attach_id, 540, 320, true);
                     $price = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price', true);
                     $price_postfix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_postfix', true);
                     $property_address = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_address', true);

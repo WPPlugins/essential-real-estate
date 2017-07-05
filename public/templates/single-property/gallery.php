@@ -10,10 +10,9 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 		<?php
 		$gallery_id='ere_gallery-'.rand();
 		foreach ( $property_gallery as $image ):
-			$image_src = ere_image_resize( $image, null, 870, 420, true );
+			$image_src = ere_image_resize_id( $image, 870, 420, true );
 			$image_full_src = wp_get_attachment_image_src($image, 'full');
-			if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-				$image_src = $image_src['url'];
+			if ( ! empty( $image_src ) ) {
 				?>
 				<div class="property-gallery-item ere-light-gallery">
 					<img style="max-height: 420px"
@@ -29,11 +28,10 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 	<div class="single-property-image-thumb owl-carousel manual ere-carousel-manual">
 		<?php
 		foreach ( $property_gallery as $image ):
-			$image_src = ere_image_resize( $image, null, 250, 130, true );
+			$image_src = ere_image_resize_id( $image, 250, 130, true );
 			$width = '250';
 			$height = '130';
-			if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-				$image_src = $image_src['url'];?>
+			if (! empty( $image_src ) ) {?>
 				<div class="property-gallery-item">
 					<img style="max-height: 130px;"
 					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"

@@ -196,10 +196,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
 					$attach_id = get_post_thumbnail_id();
 					$image_src = '';
 
-					$image_src = ere_image_resize( $attach_id, null, 240, 180, true );
-					if(sizeof( $image_src) > 0 && !empty( $image_src )) {
-						$image_src = $image_src['url'];
-					}
+					$image_src = ere_image_resize_id( $attach_id, 240, 180, true );
 					$excerpt = get_the_excerpt();
 
 					$property_meta_data = get_post_custom( get_the_ID() );

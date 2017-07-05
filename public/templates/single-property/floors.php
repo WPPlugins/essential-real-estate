@@ -21,12 +21,9 @@
 		<?php $index = 0; ?>
 		<?php foreach ( $property_floors as $floor ):
 			$image_id = $floor[ ERE_METABOX_PREFIX . 'floor_image' ]['id'];
-			$image_src = ere_image_resize( $image_id, null, 870, 420, true );
+			$image_src = ere_image_resize_id( $image_id, 870, 420, true );
 			$width = '870';
 			$height = '420';
-			if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-				$image_src = $image_src['url'];
-			}
 			$floor_name          = $floor[ ERE_METABOX_PREFIX . 'floor_name' ];
 			$floor_size          = $floor[ ERE_METABOX_PREFIX . 'floor_size' ];
 			$floor_size_postfix  = $floor[ ERE_METABOX_PREFIX . 'floor_size_postfix' ];

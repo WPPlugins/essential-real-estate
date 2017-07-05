@@ -27,10 +27,7 @@ $height = '';
 if(!empty( $type_image )) {
 	if ( preg_match( '/\d+x\d+/', $image_size ) ) {
 		$image_size = explode( 'x', $image_size );
-		$image_src  = ere_image_resize( $type_image, null, $image_size[0], $image_size[1], true );
-		if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-			$image_src = $image_src['url'];
-		}
+		$image_src  = ere_image_resize_id( $type_image, $image_size[0], $image_size[1], true );
 	} else {
 		if ( ! in_array( $image_size, array( 'full', 'thumbnail' ) ) ) {
 			$image_size = 'full';

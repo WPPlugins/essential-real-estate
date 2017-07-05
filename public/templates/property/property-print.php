@@ -35,10 +35,7 @@ $height     = '';
 if($attach_id) {
 	if ( preg_match( '/\d+x\d+/', $image_size ) ) {
 		$image_sizes = explode( 'x', $image_size );
-		$image_src  = ere_image_resize( $attach_id, null, $image_sizes[0], $image_sizes[1], true );
-		if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-			$image_src = $image_src['url'];
-		}
+		$image_src  = ere_image_resize_id( $attach_id, $image_sizes[0], $image_sizes[1], true );
 	} else {
 		if ( ! in_array( $image_size, array( 'full', 'thumbnail' ) ) ) {
 			$image_size = 'full';
@@ -216,9 +213,8 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 					$attach_id = get_post_thumbnail_id( $property_id );
 					$image_src = '';
 
-					$image_src = ere_image_resize( $attach_id, null, 1160, 500, true );
-					if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-						$image_src = $image_src['url']; ?>
+					$image_src = ere_image_resize_id( $attach_id, 1160, 500, true );
+					if (! empty( $image_src ) ) {?>
 						<img width="1160" height="500"
 						     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 						     title="<?php the_title(); ?>">
@@ -244,10 +240,7 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 
 					// Show Property Author Info (Get info via User. Apply for User, Agent, Seller)
 					$author_picture_id = get_the_author_meta( ERE_METABOX_PREFIX . 'author_picture_id', $user_id );
-					$avatar_src        = ere_image_resize( $author_picture_id, $img_url = null, 110, 110, true );
-					if ( is_array( $avatar_src ) && count( $avatar_src ) > 0 ) {
-						$avatar_src = $avatar_src['url'];
-					}
+					$avatar_src        = ere_image_resize_id( $author_picture_id, 110, 110, true );
 					$agent_name = $user_info->first_name . ' ' . $user_info->last_name;
 
 					$agent_mobile_number  = get_the_author_meta( ERE_METABOX_PREFIX . 'author_mobile_number', $user_id );
@@ -476,12 +469,9 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 				<?php $index = 0; ?>
 				<?php foreach ( $property_floors as $floor ):
 					$image_id = $floor[ ERE_METABOX_PREFIX . 'floor_image' ]['id'];
-					$image_src     = ere_image_resize( $image_id, null, 870, 420, true );
 					$width         = '870';
 					$height        = '420';
-					if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-						$image_src = $image_src['url'];
-					}
+					$image_src     = ere_image_resize_id( $image_id, 870, 420, true );
 					$floor_name          = $floor[ ERE_METABOX_PREFIX . 'floor_name' ];
 					$floor_size          = $floor[ ERE_METABOX_PREFIX . 'floor_size' ];
 					$floor_size_postfix  = $floor[ ERE_METABOX_PREFIX . 'floor_size_postfix' ];

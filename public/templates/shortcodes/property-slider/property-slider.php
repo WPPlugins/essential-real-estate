@@ -141,10 +141,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 					$height     = '';
 					if ( preg_match( '/\d+x\d+/', $image_size ) ) {
 						$image_sizes = explode( 'x', $image_size );
-						$image_src  = ere_image_resize( $attach_id, null, $image_sizes[0], $image_sizes[1], true );
-						if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-							$image_src = $image_src['url'];
-						}
+						$image_src  = ere_image_resize_id( $attach_id, $image_sizes[0], $image_sizes[1], true );
 					} else {
 						if ( ! in_array( $image_size, array( 'full', 'thumbnail' ) ) ) {
 							$image_size = 'full';
@@ -282,10 +279,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						$height     = '';
 						if ( preg_match( '/\d+x\d+/', $image_size ) ) {
 							$image_sizes = explode( 'x', $image_size );
-							$image_src  = ere_image_resize( $attach_id, null, $image_sizes[0], $image_sizes[1], true );
-							if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-								$image_src = $image_src['url'];
-							}
+							$image_src  = ere_image_resize_id( $attach_id, $image_sizes[0], $image_sizes[1], true );
 						} else {
 							if ( ! in_array( $image_size, array( 'full', 'thumbnail' ) ) ) {
 								$image_size = 'full';
@@ -399,10 +393,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						<?php
 						while ( $data->have_posts() ): $data->the_post();
 							$attach_id  = get_post_thumbnail_id();
-							$image_src  = ere_image_resize( $attach_id, null, 170, 90, true );
-							if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-								$image_src = $image_src['url'];
-							}
+							$image_src  = ere_image_resize_id( $attach_id, 170, 90, true );
 							if(!empty( $image_src )) : ?>
 								<div class="property-item">
 									<img width="170" height="90"

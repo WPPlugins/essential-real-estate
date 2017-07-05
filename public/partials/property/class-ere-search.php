@@ -169,6 +169,7 @@ if (!class_exists('ERE_Search')) {
             $max_garage_area = isset($_REQUEST['max_garage_area']) ? $_REQUEST['max_garage_area'] : '';
             $min_land_area = isset($_REQUEST['min_land_area']) ? $_REQUEST['min_land_area'] : '';
             $max_land_area = isset($_REQUEST['max_land_area']) ? $_REQUEST['max_land_area'] : '';
+            $property_identity = isset($_REQUEST['property_identity']) ? $_REQUEST['property_identity'] : '';
             $features = isset($_REQUEST['features']) ? $_REQUEST['features'] : '';
             if($features != '') {
                 $features = explode( ';',$features );
@@ -194,6 +195,7 @@ if (!class_exists('ERE_Search')) {
             }
             $address_array = array();
             if (!empty($address_keyword)) {
+                $address_keyword = sanitize_text_field($address_keyword);
                 $address_array = array(
                     'key' => ERE_METABOX_PREFIX. 'property_address',
                     'value' => $address_keyword,
@@ -458,7 +460,15 @@ if (!class_exists('ERE_Search')) {
                     'compare' => '=',
                 );
             }
-
+            if (!empty($property_identity)) {
+                $property_identity = sanitize_text_field($property_identity);
+                $meta_query[] = array(
+                    'key' => ERE_METABOX_PREFIX. 'property_identity',
+                    'value' => $property_identity,
+                    'type' => 'CHAR',
+                    'compare' => '=',
+                );
+            }
             /*Search advanced by province/state*/
             if (!empty($state)) {
                 $tax_query[] = array(
@@ -525,12 +535,9 @@ if (!class_exists('ERE_Search')) {
                     $width = 103;
                     $height = 97;
                     if (!empty($attach_id)) {
-                        $image_src = ere_image_resize($attach_id, null, $height, $width, true);
+                        $image_src = ere_image_resize_id($attach_id, $height, $width, true);
                     } else {
                         $image_src = '';
-                    }
-                    if (sizeof($image_src) > 0 && !empty($image_src)) {
-                        $image_src = $image_src['url'];
                     }
                     $property_type = get_the_terms($property_id, 'property-type');
                     $property_url = '';

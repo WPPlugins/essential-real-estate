@@ -82,15 +82,6 @@ $measurement_units = ere_get_option('measurement_units', 'SqFt');
                 </div>
             </div>
         <?php } ?>
-        <?php if (!in_array("property_video_url", $hide_property_fields)) { ?>
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
-                    <input type="text" class="form-control" name="property_video_url" id="property_video_url"
-                           placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>">
-                </div>
-            </div>
-        <?php } ?>
         <?php if (!in_array("property_identity", $hide_property_fields)) { ?>
             <div class="col-sm-3">
                 <div class="form-group">

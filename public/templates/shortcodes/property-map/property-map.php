@@ -48,10 +48,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
             $property_id = isset($property_id) ? $property_id : '';
             if (!empty($property_id)) {
                 $attach_id = get_post_thumbnail_id($property_id);
-                $image_src = ere_image_resize($attach_id, null, 100, 100, true);
-                if (sizeof($image_src) > 0 && !empty($image_src)) {
-                    $img_src = $image_src['url'];
-                }
+                $image_src = ere_image_resize_id($attach_id, 100, 100, true);
                 $title = get_the_title($property_id);
                 $link = get_the_permalink($property_id);
                 $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);

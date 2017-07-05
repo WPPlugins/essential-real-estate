@@ -26,6 +26,7 @@ var GSF_GalleryClass = function($container) {
 					var valInput = $input.val();
 					var arrInput = valInput.split('|');
 					var imgHtml = '';
+					var url_image='';
 					attachments.each(function(attachment) {
 						attachment = attachment.toJSON();
 
@@ -39,13 +40,17 @@ var GSF_GalleryClass = function($container) {
 							valInput = '' + attachment.id;
 						}
 						arrInput.push('' + attachment.id);
-
-						imgHtml += '<div class="gsf-image-preview" data-id="' + attachment.id + '">';
-						imgHtml +='<div class="centered">';
-						imgHtml += '<img src="' + attachment.sizes.thumbnail.url + '" alt=""/>';
-						imgHtml += '</div>';
-						imgHtml += '<span class="gsf-gallery-remove dashicons dashicons dashicons-no-alt"></span>';
-						imgHtml += '</div>';
+						if( attachment.sizes){
+							if(   attachment.sizes.thumbnail !== undefined  ) url_image=attachment.sizes.thumbnail.url;
+							else if( attachment.sizes.medium !== undefined ) url_image=attachment.sizes.medium.url;
+							else url_image=attachment.sizes.full.url;
+							imgHtml += '<div class="gsf-image-preview" data-id="' + attachment.id + '">';
+							imgHtml +='<div class="centered">';
+							imgHtml += '<img src="' + url_image + '" alt=""/>';
+							imgHtml += '</div>';
+							imgHtml += '<span class="gsf-gallery-remove dashicons dashicons dashicons-no-alt"></span>';
+							imgHtml += '</div>';
+						}
 					});
 					$input.val(valInput);
 					$this.before(imgHtml);

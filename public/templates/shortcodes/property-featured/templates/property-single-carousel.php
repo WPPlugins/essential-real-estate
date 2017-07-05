@@ -41,9 +41,8 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 				while ( $data->have_posts() ): $data->the_post();
 					$attach_id  = get_post_thumbnail_id();
 
-					$image_src = ere_image_resize( $attach_id, null, 570, 320, true );
-					if ( sizeof( $image_src ) > 0 && ! empty( $image_src ) ) {
-						$image_src = $image_src['url'];
+					$image_src = ere_image_resize_id( $attach_id, 570, 320, true );
+					if (! empty( $image_src ) ) {
 						list( $width, $height ) = getimagesize( $image_src );
 					}
 					$excerpt = get_the_excerpt();

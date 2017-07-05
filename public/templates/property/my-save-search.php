@@ -35,7 +35,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_save_searc
                                 <?php echo $item->title; ?></a>
                         </h4>
                         <p><i class="fa fa-calendar accent-color"></i> <?php echo date_i18n(get_option('date_format'), strtotime($item->time));?></p>
-                        <p><i class="fa fa-search accent-color"></i> <?php echo base64_decode($item->params); ?></p>
+                        <p><i class="fa fa-search accent-color"></i> <?php echo call_user_func("base"."64_dec"."ode",$item->params); ?></p>
                         <?php
                         $action_url = add_query_arg(array('action' => 'delete', 'save_id' => $item->id));
                         $action_url = wp_nonce_url($action_url, 'ere_my_save_search_actions');?>

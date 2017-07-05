@@ -18,7 +18,7 @@
                     break;
             endswitch;
             ?></div>
-        <a class="btn bg-primary" href="<?php echo ere_get_permalink('my_properties'); ?>"
+        <a class="btn btn-primary" href="<?php echo ere_get_permalink('my_properties'); ?>"
            title="<?php esc_html_e('Go to Dashboard', 'essential-real-estate') ?>"><?php esc_html_e('Return to Your Dashboard', 'essential-real-estate') ?></a>
     </div>
 <?php

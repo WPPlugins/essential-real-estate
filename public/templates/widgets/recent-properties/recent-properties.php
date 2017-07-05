@@ -30,10 +30,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
         <?php if ($data->have_posts()):
             while ($data->have_posts()): $data->the_post();
                 $attach_id = get_post_thumbnail_id();
-                $image_src = ere_image_resize($attach_id, null, 370, 180, true);
-                if (sizeof($image_src) > 0 && !empty($image_src)) {
-                    $image_src = $image_src['url'];
-                }
+                $image_src = ere_image_resize_id($attach_id, 370, 180, true);
 
                 $property_link = get_the_permalink();
                 $property_id= get_the_ID();

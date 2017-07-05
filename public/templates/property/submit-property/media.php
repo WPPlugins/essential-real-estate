@@ -27,8 +27,15 @@ global $hide_property_fields;
                class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></a>
         </div>
         <div id="ere-gallery-errors-log"></div>
+        <?php if (!in_array("property_video_url", $hide_property_fields)) { ?>
+        <div class="property-video-url mg-top-40">
+            <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
+            <input type="text" class="form-control" name="property_video_url" id="property_video_url"
+                   placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>">
+        </div>
+        <?php } ?>
         <?php if (!in_array("property_image_360", $hide_property_fields)) : ?>
-        <div class="property-image-360 mg-top-60 row">
+        <div class="property-image-360 mg-top-40 row">
             <div class="col-md-8 col-sm-6">
                 <h4><?php esc_html_e('Image 360', 'essential-real-estate'); ?></h4>
                 <div id="ere-image-360-plupload-container" class="file-upload-block">

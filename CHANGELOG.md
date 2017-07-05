@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.1.9 - July 03, 2017
+** New: Allow search by Property Status, Property ID via "My Properties" (user dashboard)
+** New: Allow click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)
+** New: Move Video URL field from Property Details group to Property Images and Video group via "Add New Property"
+** Fix: Missing some text domain for translate language
+
 #### 1.1.8 - June 24, 2017
 ** New: Allow Enable/Disable Favorite Property
 ** New: Allow Enable/Disable Social Share

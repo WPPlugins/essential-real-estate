@@ -45,10 +45,8 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 		$height = '';
 		if (preg_match('/\d+x\d+/', $custom_agent_image_size_single)) {
 			$image_size = explode('x', $custom_agent_image_size_single);
-			$avatar_src = ere_image_resize($avatar_id, null, $image_size[0], $image_size[1], true);
-			if (sizeof($avatar_src) > 0 && !empty($avatar_src)) {
-				$avatar_src = $avatar_src['url'];
-			} else {
+			$avatar_src = ere_image_resize_id($avatar_id, $image_size[0], $image_size[1], true);
+			if (empty($avatar_src)) {
 				$avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
 			}
 		} else {

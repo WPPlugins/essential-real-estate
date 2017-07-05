@@ -32,10 +32,7 @@ $property_item_class = array(
             <?php if ($favorites->have_posts()) :
                 while ($favorites->have_posts()): $favorites->the_post();
                     $attach_id = get_post_thumbnail_id();
-                    $image_src = ere_image_resize($attach_id, null, 330, 180, true);
-                    if (sizeof($image_src) > 0 && !empty($image_src)) {
-                        $image_src = $image_src['url'];
-                    }
+                    $image_src = ere_image_resize_id($attach_id, 330, 180, true);
 
                     $property_meta_data = get_post_custom(get_the_ID());
                     $excerpt = get_the_excerpt();

@@ -29,10 +29,7 @@ if(empty($user))
 }
 $ere_property = new ERE_Property();
 $avatar_id = get_post_thumbnail_id($agent_id);
-$avatar_src = ere_image_resize($avatar_id, null, 270, 340, true);
-if (sizeof($avatar_src) > 0 && !empty($avatar_src)) {
-    $avatar_src = $avatar_src['url'];
-}
+$avatar_src = ere_image_resize_id($avatar_id, 270, 340, true);
 if (empty($avatar_src)) {
     $default_avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
 }
