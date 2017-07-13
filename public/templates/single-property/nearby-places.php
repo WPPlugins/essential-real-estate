@@ -159,6 +159,10 @@ wp_enqueue_script('google-map');
                         var styles = JSON.parse(google_map_style);
                         map.setOptions({styles: styles});
                     }
+                    var boundsListener = google.maps.event.addListener((map), 'bounds_changed', function (event) {
+                        this.setZoom(<?php echo $googlemap_zoom_level; ?>);
+                        google.maps.event.removeListener(boundsListener);
+                    });
                 }
                 google.maps.event.addDomListener(window, 'load', initialize);
                 function distance(latitude, longitude) {

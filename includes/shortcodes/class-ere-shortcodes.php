@@ -218,11 +218,25 @@ if (!class_exists('ERE_Shortcode')) {
 			$image_size = $_REQUEST['image_size'];
 			$columns_gap = $_REQUEST['columns_gap'];
 			$view_all_link = $_REQUEST['view_all_link'];
+
+			$property_type= $_REQUEST['property_type'];
+			$property_status= $_REQUEST['property_status'];
+			$property_feature= $_REQUEST['property_feature'];
+			$property_city= $_REQUEST['property_city'];
+			$property_state= $_REQUEST['property_state'];
+			$property_neighborhood= $_REQUEST['property_neighborhood'];
+			$property_labels= $_REQUEST['property_labels'];
+			$property_featured= $_REQUEST['property_featured'];
+
 			$author_id = $_REQUEST['author_id'];
 			$agent_id = $_REQUEST['agent_id'];
 			$short_code = '[ere_property item_amount="' . $items_amount . '" layout_style="' . $layout . '"
 					view_all_link="' . $view_all_link . '" show_paging="true" columns="' . $columns . '"
 					image_size="' . $image_size . '" columns_gap="' . $columns_gap . '" paged="' . $paged . '"
+					property_type="' . $property_type . '" property_status="' . $property_status . '"
+					property_feature="' . $property_feature . '" property_city="' . $property_city . '"
+					property_state="' . $property_state . '" property_neighborhood="' . $property_neighborhood . '"
+					property_labels="' . $property_labels . '" property_featured="' . $property_featured . '"
 				    author_id="' . $author_id . '" agent_id="' . $agent_id . '"]';
 			echo do_shortcode($short_code);
 			wp_die();

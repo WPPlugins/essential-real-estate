@@ -231,7 +231,7 @@ else
 	}
 }
 
-if('true' == $property_featured) {
+if($property_featured) {
     $args['meta_query'][] = array(
         'key'       => ERE_METABOX_PREFIX.'property_featured',
         'value'     => true,
@@ -479,9 +479,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 									<?php if ( ! empty( $property_size ) ): ?>
 										<div class="property-area">
 											<div class="property-area-inner property-info-item-tooltip" data-toggle="tooltip"
-											     title="<?php esc_html_e( 'Area', 'essential-real-estate' ); ?>">
+											     title="<?php esc_html_e( 'Size', 'essential-real-estate' ); ?>">
 												<span class="fa fa-arrows"></span>
-												<span class="hidden-md fs-12"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?>: </span>
+												<span class="hidden-md fs-12"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?>: </span>
 	                                            <span class="property-info-value"><?php
 												$measurement_units = ere_get_option('measurement_units','SqFt');
 												echo esc_attr( $property_size.' '.$measurement_units ) ?>
@@ -552,6 +552,14 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 				     data-image-size="<?php echo esc_attr( $image_size ); ?>"
 				     data-columns-gap="<?php echo esc_attr( $columns_gap ); ?>"
 				     data-view-all-link="<?php echo esc_attr( $view_all_link ); ?>"
+					 data-property-type="<?php echo esc_attr( $property_type ); ?>"
+					 data-property-status="<?php echo esc_attr( $property_status ); ?>"
+					 data-property-feature="<?php echo esc_attr( $property_feature ); ?>"
+					 data-property-city="<?php echo esc_attr( $property_city ); ?>"
+					 data-property-state="<?php echo esc_attr( $property_state ); ?>"
+					 data-property-neighborhood="<?php echo esc_attr( $property_neighborhood ); ?>"
+					 data-property-labels="<?php echo esc_attr( $property_labels ); ?>"
+					 data-property-featured="<?php echo esc_attr( $property_featured ); ?>"
 				     data-author-id="<?php echo esc_attr( $author_id ); ?>"
 				     data-agent-id="<?php echo esc_attr( $agent_id ); ?>">
 					<?php $max_num_pages = $data->max_num_pages;

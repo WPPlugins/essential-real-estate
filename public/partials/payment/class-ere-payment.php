@@ -582,7 +582,7 @@ if (!class_exists('ERE_Payment')) {
             }
             $payment_for = 0;
             $paymentId = 0;
-            if (isset($_POST['payment_for']) && $_POST['payment_for'] == 1) {
+            if (isset($_POST['payment_for'])) {
                 $payment_for = intval($_POST['payment_for']);
             }
             try {
@@ -736,9 +736,13 @@ if (!class_exists('ERE_Payment')) {
                     $payerId = wp_kses($_GET['PayerID'], $allowed_html);
                     $paymentId = wp_kses($_GET['paymentId'], $allowed_html);
                     $transfered_data = get_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', true);
+                    if(empty($transfered_data))
+                    {
+                        return;
+                    }
                     $payment_execute_url = $transfered_data['payment_execute_url'];
                     $token = $transfered_data['access_token'];
-                    $payment_for = $transfered_data['payment_for'];
+
                     $payment_execute = array(
                         'payer_id' => $payerId
                     );
@@ -747,6 +751,7 @@ if (!class_exists('ERE_Payment')) {
                     delete_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer');
                     if ($json_response['state'] == 'approved') {
                         if ($paid_submission_type == 'per_listing') {
+                            $payment_for = $transfered_data['payment_for'];
                             $property_id = $transfered_data['property_id'];
                             if ($payment_for == 3) {
                                 $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId);
@@ -807,6 +812,7 @@ if (!class_exists('ERE_Payment')) {
                     } else {
                         $message = esc_html__('Transaction failed', 'essential-real-estate');
                         if ($paid_submission_type == 'per_listing') {
+                            $payment_for = $transfered_data['payment_for'];
                             $property_id = $transfered_data['property_id'];
                             if ($payment_for == 3) {
                                 $this->ere_trans_log->insert_trans_log('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 0, $paymentId, $payerId,0, $message);

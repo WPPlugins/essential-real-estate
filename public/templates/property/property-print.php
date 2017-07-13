@@ -176,7 +176,7 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 								<p class="property-info-value"><?php echo esc_attr( $property_size ) ?>
 										<span><?php echo esc_attr( $measurement_units ) ?></span>
 								</p>
-								<p class="property-info-title"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?></p>
+								<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 							</div>
 						</div>
 					<?php endif; ?>
@@ -333,7 +333,7 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 					<?php endif; ?>
 					<?php if ( !empty($property_size) ): ?>
 						<tr>
-							<th><?php esc_html_e( 'Area size', 'essential-real-estate' ); ?></th>
+							<th><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></th>
 							<td>
 								<span><?php echo sprintf( "%s %s", $property_size, $measurement_units ); ?></span>
 							</td>

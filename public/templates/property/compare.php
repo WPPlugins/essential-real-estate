@@ -204,7 +204,7 @@ if (!empty($property_ids)) {
 
 				<?php if (!empty($size)) { ?>
 					<tr>
-						<td class="title-list-check"><?php esc_html_e('Area Size', 'essential-real-estate'); ?></td>
+						<td class="title-list-check"><?php esc_html_e('Size', 'essential-real-estate'); ?></td>
 						<?php echo $size; ?>
 					</tr>
 				<?php } ?>

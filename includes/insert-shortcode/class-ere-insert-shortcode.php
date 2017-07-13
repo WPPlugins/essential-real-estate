@@ -23,7 +23,6 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			if (self::$instance == NULL) {
 				self::$instance = new self();
 			}
-
 			return self::$instance;
 		}
 		/**
@@ -815,12 +814,12 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'price_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Price Enable','essential-real-estate'),
-						'des' => __('Check to show slider filter price properties.', 'essential-real-estate')
+						'des' => __('Check to show slider filter price.', 'essential-real-estate')
 					),
 					'area_enable' => array(
 						'type' => 'checkbox',
-						'title' => esc_html__('Area Enable','essential-real-estate'),
-						'des' => __('Check to show slider filter area properties.', 'essential-real-estate')
+						'title' => esc_html__('Size Enable','essential-real-estate'),
+						'des' => __('Check to show slider filter property size.', 'essential-real-estate')
 					),
 					'map_search_enable' => array(
 						'type' => 'checkbox',

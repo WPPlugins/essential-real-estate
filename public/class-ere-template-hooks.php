@@ -207,6 +207,11 @@ if (!class_exists('ERE_Template_Hooks')) {
                                 echo esc_url($pot_link_sortby) ?>"
                                    title="<?php esc_html_e('Featured', 'essential-real-estate'); ?>"><?php esc_html_e('Featured', 'essential-real-estate'); ?></a>
                             </li>
+                            <li><a data-sortby="most_viewed" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'most_viewed'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Most Viewed', 'essential-real-estate'); ?>"><?php esc_html_e('Most Viewed', 'essential-real-estate'); ?></a>
+                            </li>
                             <li><a data-sortby="a_price" href="<?php
                                 $pot_link_sortby = add_query_arg(array('sortby' => 'a_price'));
                                 echo esc_url($pot_link_sortby) ?>"

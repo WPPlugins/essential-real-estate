@@ -21,7 +21,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             <div class="col-sm-3">
                 <div class="form-group">
                     <label
-                        for="property_size"><?php printf(__('Area Size ( %s ) %s', 'essential-real-estate'),$measurement_units,ere_required_field('property_size')); ?></label>
+                        for="property_size"><?php printf(__('Size ( %s ) %s', 'essential-real-estate'),$measurement_units,ere_required_field('property_size')); ?></label>
                     <input type="text" id="property_size" class="form-control" name="property_size"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0]);

@@ -967,7 +967,7 @@ if (!class_exists('ERE_Vc_map')) {
 						'type' => 'checkbox',
 						'description' => __('Check to show slider filter area properties.', 'essential-real-estate'),
 						'param_name' => 'area_enable',
-						'value' => array(esc_html__('Area slider', 'essential-real-estate') => 'true'),
+						'value' => array(esc_html__('Size slider', 'essential-real-estate') => 'true'),
 						'edit_field_class' => 'vc_col-sm-6 vc_column',
 					),
 					array(

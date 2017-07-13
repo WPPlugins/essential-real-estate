@@ -104,7 +104,7 @@ $property_item_class = array('property-item');
 																echo esc_html($measurement_units); ?></span>
 														<?php endif; ?>
 													</p>
-													<p class="property-info-title"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?></p>
+													<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 												</div>
 											</div>
 										</div>

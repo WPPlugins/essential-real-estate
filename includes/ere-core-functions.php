@@ -1117,4 +1117,4 @@ if (!function_exists('ere_get_number_text')) {
         }
     }
 }
-add_filter('ere_show_addons_page', '__return_false');
+//add_filter('ere_show_addons_page', '__return_false');

@@ -60,7 +60,7 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                 'slider_filter_area' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Filter Area', 'essential-real-estate')
+                    'label' => esc_html__('Filter Size', 'essential-real-estate')
                 ),
                 'new_tab' => array(
                     'type' => 'checkbox',

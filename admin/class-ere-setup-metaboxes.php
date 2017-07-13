@@ -14,7 +14,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
         public function meta_boxes_setup()
         {
             global $typenow;
-            $paid_submission_type = ere_get_option('paid_submission_type','no');
+            $paid_submission_type = ere_get_option('paid_submission_type', 'no');
 
             if ($typenow == 'user_package') {
                 add_action('add_meta_boxes', array($this, 'render_user_package_meta_boxes'));
@@ -79,7 +79,8 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Number Listings:', 'essential-real-estate'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Number Listings:', 'essential-real-estate'); ?></label>
+                    </th>
                     <td><strong><?php echo esc_attr($package_number_listings); ?></strong>
                     </td>
                 </tr>
@@ -293,8 +294,8 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <th scope="row"><?php esc_html_e('Transaction Status:', 'essential-real-estate'); ?></th>
                     <td><strong><?php
                             $trans_log_status = get_post_meta($object->ID, ERE_METABOX_PREFIX . 'trans_log_status', true);
-                            if ($trans_log_status == 0) {
-                               esc_html_e('Succeeded', 'essential-real-estate');
+                            if ($trans_log_status == 1) {
+                                esc_html_e('Succeeded', 'essential-real-estate');
                             } else {
                                 esc_html_e('Failed', 'essential-real-estate');
                             }
@@ -390,10 +391,12 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <strong>
                             <?php
                             $user_info = get_userdata($ere_meta['trans_log_user_id']);
-                            if (current_user_can('edit_users')) {
-                                echo '<a href="' . get_edit_user_link($ere_meta['trans_log_user_id']) . '">' . esc_attr($user_info->display_name) . '</a>';
-                            } else {
-                                echo esc_attr($user_info->display_name);
+                            if ($user_info) {
+                                if (current_user_can('edit_users')) {
+                                    echo '<a href="' . get_edit_user_link($ere_meta['trans_log_user_id']) . '">' . esc_attr($user_info->display_name) . '</a>';
+                                } else {
+                                    echo esc_attr($user_info->display_name);
+                                }
                             }
                             ?>
                         </strong>
@@ -414,7 +417,11 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <th scope="row"><?php esc_html_e('Buyer Email:', 'essential-real-estate'); ?></th>
                     <td>
                         <strong>
-                            <?php echo esc_attr($user_info->user_email); ?>
+                            <?php
+                            if ($user_info) {
+                                echo esc_attr($user_info->user_email);
+                            }
+                            ?>
                         </strong>
                     </td>
                 </tr>
@@ -532,13 +539,11 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
             } else {
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_author', '');
             }
-            if($agent_display_option!='agent_info')
-            {
+            if ($agent_display_option != 'agent_info') {
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_agent', '');
             }
             $property_identity = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', true);
-            if(empty($property_identity))
-            {
+            if (empty($property_identity)) {
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', $post_id);
             }
             return true;

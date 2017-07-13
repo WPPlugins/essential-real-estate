@@ -544,7 +544,7 @@ $map_ID = 'ere_result_map-'.rand();
                                          data-min="<?php echo esc_attr($min_area_change) ?>"
                                          data-max="<?php echo esc_attr($max_area_change); ?>">
                                         <div class="title-slider-filter">
-                                            <span><?php esc_html_e('Area', 'essential-real-estate') ?> [</span><span
+                                            <span><?php esc_html_e('Size', 'essential-real-estate') ?> [</span><span
                                                 class="min-value"><?php echo ere_get_format_number($min_area_change) ?></span> - <span
                                                 class="max-value"><?php echo ere_get_format_number($max_area_change) ?></span><span>]
                                                 <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');

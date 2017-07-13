@@ -51,7 +51,7 @@ $args = array(
     'ignore_sticky_posts' => 1,
     'post_status' => 'publish'
 );
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date', 'd_date', 'featured'))) {
+if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
     if ($_GET['sortby'] == 'a_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
@@ -63,7 +63,13 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
     } else if ($_GET['sortby'] == 'featured') {
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
         $args['meta_value'] = '1';
-    } else if ($_GET['sortby'] == 'a_date') {
+    }
+    else if ($_GET['sortby'] == 'most_viewed') {
+        $args['orderby'] = 'meta_value_num';
+        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_views_count';
+        $args['order'] = 'DESC';
+    }
+    else if ($_GET['sortby'] == 'a_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'ASC';
     } else if ($_GET['sortby'] == 'd_date') {

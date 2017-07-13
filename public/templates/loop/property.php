@@ -179,9 +179,9 @@ $property_link = get_the_permalink();
 				<div class="property-info-inner">
 					<?php if ( ! empty( $property_size ) ): ?>
 						<div class="property-area">
-							<div class="property-area-inner property-info-item-tooltip" data-toggle="tooltip" title="<?php esc_html_e( 'Area', 'essential-real-estate' ); ?>">
+							<div class="property-area-inner property-info-item-tooltip" data-toggle="tooltip" title="<?php esc_html_e( 'Size', 'essential-real-estate' ); ?>">
 								<span class="fa fa-arrows"></span>
-								<span class="hidden-md fs-12"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?>: </span>
+								<span class="hidden-md fs-12"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?>: </span>
 	                            <span class="property-info-value"><?php
 									$measurement_units = ere_get_option('measurement_units','SqFt');
 									echo esc_attr( $property_size.' '.$measurement_units ) ?>

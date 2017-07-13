@@ -167,7 +167,7 @@ if (!empty($property_size)) {
                      data-min="<?php echo esc_attr($min_area) ?>"
                      data-max="<?php echo esc_attr($max_area); ?>">
                     <div class="title-slider-filter">
-                        <span><?php esc_html_e('Area', 'essential-real-estate') ?> [</span><span
+                        <span><?php esc_html_e('Size', 'essential-real-estate') ?> [</span><span
                             class="min-value"><?php echo ere_get_format_number($min_area) ?></span> - <span
                             class="max-value"><?php echo ere_get_format_number($max_area) ?></span><span>]
                         <?php $measurement_units = ere_get_option('measurement_units','SqFt'); echo esc_attr($measurement_units).'</span>';?>

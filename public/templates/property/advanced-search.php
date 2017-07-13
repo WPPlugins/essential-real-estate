@@ -118,7 +118,7 @@ if(!empty($IDs)){
     $args['post__in'] = $IDs;
 }
 
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date','d_date', 'featured'))) {
+if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date','d_date', 'featured', 'most_viewed'))) {
     if ($_GET['sortby'] == 'a_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
@@ -130,7 +130,13 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
     } else if ($_GET['sortby'] == 'featured') {
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
         $args['meta_value'] = '1';
-    } else if ($_GET['sortby'] == 'a_date') {
+    }
+    else if ($_GET['sortby'] == 'most_viewed') {
+        $args['orderby'] = 'meta_value_num';
+        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_views_count';
+        $args['order'] = 'DESC';
+    }
+    else if ($_GET['sortby'] == 'a_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'ASC';
     } else if ($_GET['sortby'] == 'd_date') {
@@ -282,7 +288,7 @@ if (!empty($min_area) && !empty($max_area)) {
             'type' => 'NUMERIC',
             'compare' => 'BETWEEN',
         );
-        $parameters.=sprintf( __('Size Area: <strong>%s - %s</strong>; ', 'essential-real-estate'), $min_area, $max_area);
+        $parameters.=sprintf( __('Size: <strong>%s - %s</strong>; ', 'essential-real-estate'), $min_area, $max_area);
     }
 
 } else if (!empty($max_area)) {
@@ -554,6 +560,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
                             $pot_link_sortby = add_query_arg( array( 'sortby' => 'featured' ) );
                             echo esc_url( $pot_link_sortby ) ?>"
                                title="<?php esc_html_e( 'Featured', 'essential-real-estate' ); ?>"><?php esc_html_e( 'Featured', 'essential-real-estate' ); ?></a>
+                        </li>
+                        <li><a data-sortby="most_viewed" href="<?php
+                            $pot_link_sortby = add_query_arg( array( 'sortby' => 'most_viewed' ) );
+                            echo esc_url( $pot_link_sortby ) ?>"
+                               title="<?php esc_html_e( 'Most Viewed', 'essential-real-estate' ); ?>"><?php esc_html_e( 'Most Viewed', 'essential-real-estate' ); ?></a>
                         </li>
                         <li><a data-sortby="a_price" href="<?php
                             $pot_link_sortby = add_query_arg( array( 'sortby' => 'a_price' ) );

@@ -159,7 +159,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                     <?php endif; ?>
                     <?php if (!empty($property_size)): ?>
                         <tr>
-                            <th><?php esc_html_e('Area size', 'essential-real-estate'); ?></th>
+                            <th><?php esc_html_e('Size', 'essential-real-estate'); ?></th>
                             <td>
                                 <span><?php echo sprintf("%s %s", $property_size, $measurement_units); ?></span>
                             </td>

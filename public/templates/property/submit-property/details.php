@@ -17,7 +17,7 @@ $measurement_units = ere_get_option('measurement_units', 'SqFt');
             <div class="col-sm-3">
                 <div class="form-group">
                     <label
-                        for="property_size"><?php printf(__('Area Size ( %s ) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size')); ?></label>
+                        for="property_size"><?php printf(__('Size ( %s ) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size')); ?></label>
                     <input type="text" id="property_size" class="form-control" name="property_size" value="">
                 </div>
             </div>

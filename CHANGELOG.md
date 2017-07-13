@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.2 - July 06, 2017
+** Fix: Problems with upload image via backend and Optimize crop image function
+** New: Add-ons ERE Colors
+** New: Allow disable/enable Add Shortcode tool for editor
+
 #### 1.1.9 - July 03, 2017
 ** New: Allow search by Property Status, Property ID via "My Properties" (user dashboard)
 ** New: Allow click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)

@@ -251,7 +251,7 @@ if (!class_exists('ERE_Admin')) {
                                 'fields' => array(
                                     array(
                                         'id' => "{$meta_prefix}property_size",
-                                        'title' => esc_html__('Area Size', 'essential-real-estate'),
+                                        'title' => esc_html__('Size', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 2500', 'essential-real-estate'),
                                         'type' => 'text',
                                         'pattern' => '^[0-9]+([\.,][0-9]+)?$',
@@ -1274,6 +1274,17 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             'default' => '1',
                         ),
+                        array(
+                            'id' => 'enable_add_shortcode_tool',
+                            'title' => esc_html__('Enable Add Shortcode Tool', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Enable/Disable Add Shortcode Tool For Editor', 'essential-real-estate'),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('On', 'essential-real-estate'),
+                                '0' => esc_html__('Off', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
+                        ),
                     ),
                     apply_filters('ere_register_option_general_bottom', array())
                 )
@@ -1755,7 +1766,7 @@ if (!class_exists('ERE_Admin')) {
                                 'property_price' => esc_html__('Sale or Rent Price', 'essential-real-estate'),
                                 'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
                                 //Detail
-                                'property_size' => esc_html__('Area Size', 'essential-real-estate'),
+                                'property_size' => esc_html__('Size', 'essential-real-estate'),
                                 'property_land' => esc_html__('Land Area', 'essential-real-estate'),
                                 'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
                                 'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
@@ -1800,7 +1811,7 @@ if (!class_exists('ERE_Admin')) {
                                 'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
                                 'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
                                 'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                'property_size' => esc_html__('Area Size', 'essential-real-estate'),
+                                'property_size' => esc_html__('Size', 'essential-real-estate'),
                                 'property_land' => esc_html__('Land Area', 'essential-real-estate'),
                                 'property_garage' => esc_html__('Garages', 'essential-real-estate'),
                                 'property_year' => esc_html__('Year Built', 'essential-real-estate'),
@@ -2252,7 +2263,7 @@ if (!class_exists('ERE_Admin')) {
                                 'property_price' => esc_html__('Sale or Rent Price', 'essential-real-estate'),
                                 'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
                                 'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                'property_size' => esc_html__('Area Size', 'essential-real-estate'),
+                                'property_size' => esc_html__('Size', 'essential-real-estate'),
                                 'property_land' => esc_html__('Land Area', 'essential-real-estate'),
                                 'property_garage' => esc_html__('Garages', 'essential-real-estate'),
                                 'property_year' => esc_html__('Year Built', 'essential-real-estate'),
@@ -3263,7 +3274,7 @@ if (!class_exists('ERE_Admin')) {
                                                 ),
                                                 array(
                                                     'id' => 'archive_search_area_enable',
-                                                    'title' => esc_html__('Area Size Field', 'essential-real-estate'),
+                                                    'title' => esc_html__('Size Field', 'essential-real-estate'),
                                                     'type' => 'button_set',
                                                     'options' => array(
                                                         'true' => esc_html__('Enabled', 'essential-real-estate'),

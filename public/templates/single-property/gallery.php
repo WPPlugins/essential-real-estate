@@ -15,8 +15,7 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 			if ( ! empty( $image_src ) ) {
 				?>
 				<div class="property-gallery-item ere-light-gallery">
-					<img style="max-height: 420px"
-					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
+					<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 					     title="<?php the_title(); ?>">
 					<a data-thumb-src="<?php echo esc_url($image_full_src[0]); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
 					   data-rel="ere_light_gallery" href="<?php echo esc_url($image_full_src[0]); ?>" class="zoomGallery"><i
@@ -33,8 +32,7 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 			$height = '130';
 			if (! empty( $image_src ) ) {?>
 				<div class="property-gallery-item">
-					<img style="max-height: 130px;"
-					     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
+					<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
 					     title="<?php the_title(); ?>">
 				</div>
 			<?php } ?>

@@ -226,7 +226,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 															$measurement_units = ere_get_option('measurement_units','SqFt');
 															echo esc_html($measurement_units); ?></span>
 													</p>
-													<p class="property-info-title"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?></p>
+													<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 												</div>
 											</div>
 										<?php endif; ?>
@@ -350,7 +350,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 																$measurement_units = ere_get_option('measurement_units','SqFt');
 																echo esc_html($measurement_units); ?></span>
 														</p>
-														<p class="property-info-title"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?></p>
+														<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 													</div>
 												</div>
 											<?php endif; ?>

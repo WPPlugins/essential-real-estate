@@ -278,9 +278,9 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
     <?php
     if ($user_as_agent == 1 && $user_can_submit == 1) {
         $is_agent = ere_is_agent();
-        $heading = $message = '';
+        $heading = esc_html__('Agent Account', 'essential-real-estate');
+        $message = '';
         if (!$is_agent) {
-            $heading = esc_html__('Agent Account', 'essential-real-estate');
             $become_agent_terms_condition = ere_get_option('become_agent_terms_condition');
             $message = sprintf(wp_kses(__('If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), array(
                 'a' => array(
@@ -290,8 +290,15 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                 )
             )), get_permalink($become_agent_terms_condition));
         } else {
-            $heading = esc_html__('Remove Agent Account', 'essential-real-estate');
-            $message = esc_html__('Your current account type is set to agent, if you want to remove your agent account, and return to normal account, you must click the button below', 'essential-real-estate');
+            $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
+            $agent_status=get_post_status( $agent_id );
+            if($agent_status=='publish')
+            {
+                $message = esc_html__('Your current account type is set to agent, if you want to remove your agent account, and return to normal account, you must click the button below', 'essential-real-estate');
+            }
+            else{
+                $message = esc_html__('Your account need to be approved by admin to become an agent, if you want to return to normal account, you must click the button below', 'essential-real-estate');
+            }
         }
         ?>
         <div class="col-md-3 col-sm-6">

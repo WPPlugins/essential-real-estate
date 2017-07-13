@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.1.9
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,9 @@ FREE plugins but already all PREMIUM FEATURES.
 = Sample Data Demo =
 * Download xml file: [sample-data.xml](http://document.g5plus.net/essential-real-estate/sample-data.xml)
 * Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
+
+== Add-ons ==
+* [ERE Colors - Addons Free](http://plugins.g5plus.net/ere/add-ons/)
 
 = Demo with premium theme =
 * [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
@@ -158,6 +161,11 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.2 =
+* Fix: Problems with upload image via backend and Optimize crop image function
+* New: Add-ons ERE Colors
+* New: Allow disable/enable Add Shortcode tool for editor
+
 = 1.1.9 =
 * New: Allow search by Property Status, Property ID via "My Properties" (user dashboard)
 * New: Allow click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)

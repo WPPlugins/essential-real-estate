@@ -157,7 +157,7 @@ $property_content_attributes[] = 'data-layout="filter"';
 																	$measurement_units = ere_get_option('measurement_units','SqFt');
 																	echo esc_html($measurement_units); ?></span>
 														</p>
-														<p class="property-info-title"><?php esc_html_e( 'Area', 'essential-real-estate' ); ?></p>
+														<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 													</div>
 												</div>
 											</div>
