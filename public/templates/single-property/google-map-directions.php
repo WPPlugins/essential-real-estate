@@ -66,19 +66,19 @@ $map_id = 'map-' . uniqid();
 		directionsDisplay.setMap(map);
 
 		directionsDisplay.addListener('directions_changed', function () {
-			computeTotalDistance(directionsDisplay.getDirections());
+			ereGetTotalDistance(directionsDisplay.getDirections());
 		});
 
-		var get_directions = function () {
-			displayRoute(directionsService, directionsDisplay, marker);
+		var ere_get_directions = function () {
+			ereDisplayRoute(directionsService, directionsDisplay, marker);
 		};
 
-		document.getElementById('get-direction').addEventListener('click', get_directions);
+		document.getElementById('get-direction').addEventListener('click', ere_get_directions);
 
 		var autocomplete = new google.maps.places.Autocomplete(document.getElementById('directions-input'));
 		autocomplete.bindTo('bounds', map);
 
-		function displayRoute(directionsService, directionsDisplay, marker) {
+		function ereDisplayRoute(directionsService, directionsDisplay, marker) {
 			directionsService.route({
 				origin: property_position,
 				destination: document.getElementById('directions-input').value,
@@ -93,13 +93,14 @@ $map_id = 'map-' . uniqid();
 			});
 		}
 
-		function computeTotalDistance(result) {
+		function ereGetTotalDistance(result) {
 			var total = 0;
 			var myroute = result.routes[0];
 			for (var i = 0; i < myroute.legs.length; i++) {
 				total += myroute.legs[i].distance.value;
 			}
 			total = total / 1000;
+			total=total.toLocaleString().replace(/[^\d.]/ig, "<?php echo ere_get_option('decimal_separator', '.'); ?>");
 			document.getElementById('total').innerHTML = 'Total Distance: ' + total + ' km';
 		}
 	});

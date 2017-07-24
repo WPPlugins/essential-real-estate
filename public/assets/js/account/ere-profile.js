@@ -214,7 +214,7 @@
             var uploader = new plupload.Uploader({
                 browse_button: 'select-profile-image',
                 file_data_name: 'ere_upload_file',
-                container: 'plupload-container',
+                container: 'ere-profile-plupload-container',
                 multi_selection: false,
                 url: ajax_url + "?action=ere_profile_image_upload_ajax&nonce=" + upload_nonce,
                 filters: {

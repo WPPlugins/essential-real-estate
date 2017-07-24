@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.7.2
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,9 +28,6 @@ FREE plugins but already all PREMIUM FEATURES.
 * [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
 
 > You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme).
-
-== Translate Language ==
-- Essential Real Estate has been translated into these 1 locales: Hungarian
 
 #### Video how to
 
@@ -161,6 +158,11 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.1.4 =
+* Fixed: Allow upload image with Safari on mobile and ipad
+* Add notification email to admin and user when user post a new property
+* Fixed: nearby places with calculator mile
+
 = 1.1.3 =
 * Fixed: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
 * Allow user edit property if it belongs to an expired package

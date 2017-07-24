@@ -94,7 +94,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 
 								$check_package=$ere_profile->user_package_available($user_id);
 
-								if ($package_num_featured_listings > 0 && $check_package==1) {
+								if ($package_num_featured_listings > 0 && ($check_package!=-1)  && ($check_package!= 0)) {
 									if ($package_num_featured_listings - 1 >= 0) {
 										update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_featured', $package_num_featured_listings - 1);
 									}

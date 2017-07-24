@@ -162,7 +162,9 @@ wp_enqueue_script('google-map');
                     } else if (distance_in == "m"){
                         dist = dist * 1.609344 * 1000;
                     }
-                    return Math.round(dist * 100) / 100;
+                    var result=Math.round(dist * 100) / 100;
+                    result=result.toLocaleString().replace(/[^\d.]/ig, '<?php echo ere_get_option('decimal_separator', '.'); ?>');
+                    return result;
                 }
                 function setScroll() {
                     var $this = $('#nearby-places-detail');

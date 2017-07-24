@@ -470,7 +470,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<?php echo !empty( $agent_link ) ? ('</a>') : ''; ?>
 										</div>
 									<?php endif; ?>
-									<div class="property-date"><?php printf( _x( '<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'g5plus-real-estate' ), human_time_diff( get_the_time( 'U' ), current_time( 'timestamp' ) ) ); ?></div>
+									<div class="property-date"><?php printf( _x( '<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate' ), human_time_diff( get_the_time( 'U' ), current_time( 'timestamp' ) ) ); ?></div>
 								</div>
 							<?php endif; ?>
 							<?php if ( isset( $excerpt ) && ! empty( $excerpt ) ): ?>

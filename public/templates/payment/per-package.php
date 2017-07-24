@@ -3,6 +3,10 @@ global $current_user;
 $current_user = wp_get_current_user();
 $user_id = $current_user->ID;
 $package_id = isset($_GET['package_id']) ? $_GET['package_id'] : '';
+$user_package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user_id);
+$ere_profile=new ERE_Profile();
+$check_package=$ere_profile->user_package_available($user_id);
+
 $package_free = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_free', true);
 if($package_free==1)
 {
@@ -88,6 +92,9 @@ $select_packages_link = ere_get_permalink('packages');
         </div>
     </div>
     <div class="col-md-8 col-sm-6">
+        <?php if(($package_id==$user_package_id) && $check_package==1):?>
+            <div class="alert alert-warning" role="alert"><?php echo sprintf( __( 'You currently have "%s" package. The package hasn\'t expired yet, so you cannot buy it at this time. If you would like, you can buy another package.', 'essential-real-estate' ), $package_title); ?></div>
+        <?php else:?>
         <?php if ($package_price > 0): ?>
             <div class="ere-payment-method-wrap">
                 <div class="ere-heading mg-bottom-40">
@@ -142,5 +149,6 @@ $select_packages_link = ere_get_permalink('packages');
                         class="btn btn-success btn-submit"> <?php esc_html_e('Get Free Listing Package', 'essential-real-estate'); ?> </button>
             <?php endif; ?>
         <?php endif; ?>
+        <?php endif;?>
     </div>
 </div>

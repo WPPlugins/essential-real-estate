@@ -91,7 +91,7 @@ $measurement_units = ere_get_option('measurement_units', 'SqFt');
                 </div>
             </div>
         <?php } ?>
-        <?php if (!in_array("property_id", $hide_property_fields)) { ?>
+        <?php if (!in_array("property_identity", $hide_property_fields)) { ?>
             <div class="col-sm-3">
                 <div class="form-group">
                     <label for="property_identity"><?php esc_html_e('Property ID', 'essential-real-estate'); ?></label>

@@ -318,6 +318,7 @@ if (!class_exists('ERE_Property_Admin')) {
                 }
                 ?>
                 <input type="text" placeholder="<?php esc_html_e('Author','essential-real-estate');?>" name="property_author" value="<?php echo (isset($_GET['property_author'])? $_GET['property_author']:'');?>">
+                <input type="text" placeholder="<?php esc_html_e('Property ID','essential-real-estate');?>" name="property_identity" value="<?php echo (isset($_GET['property_identity'])? $_GET['property_identity']:'');?>">
                 <?php
             };
         }
@@ -342,6 +343,12 @@ if (!class_exists('ERE_Property_Admin')) {
                 if(isset($_GET['property_author']) && $_GET['property_author'] != '')
                 {
                     $q_vars['author_name'] = $_GET['property_author'];
+                }
+                if(isset($_GET['property_identity']) && $_GET['property_identity'] != '')
+                {
+                    $q_vars['meta_key'] = ERE_METABOX_PREFIX.'property_identity';
+                    $q_vars['meta_value'] =  $_GET['property_identity'];
+                    $q_vars['meta_compare'] = '=';
                 }
             }
         }

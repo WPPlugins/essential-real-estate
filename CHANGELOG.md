@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.1.4 - May 23, 2017
+**Fixed: Allow upload image with Safari on mobile and ipad
+**Add notification email to admin and user when user post a new property
+**Fixed: nearby places with calculator mile
+
 #### 1.1.3 - May 15, 2017
 **Fixed: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
 **Allow user edit property if it belongs to an expired package

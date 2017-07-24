@@ -109,7 +109,7 @@ if (!class_exists('ERE_Package')) {
             else
             {
                 $expired_date =$this->get_expired_time($package_id,$package_user_id);
-                $expired_date = date_i18n(get_option('date_format'), strtotime($expired_date));
+                $expired_date = date_i18n(get_option('date_format'), $expired_date);
             }
             return $expired_date;
         }

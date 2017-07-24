@@ -357,12 +357,11 @@
                     '<div class="col-sm-6">' +
                     '<div class="form-group">' +
                     '<label for="' + ere_metabox_prefix + 'floor_image_url_' + row_num + '">' + floor_image_text + '</label>' +
-                    '<div class="file-upload-block">' +
+                    '<div id="ere-floor-plupload-container" class="file-upload-block">' +
                     '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_image][url]" type="text" id="' + ere_metabox_prefix + 'floor_image_url_' + row_num + '" class="ere_floor_image_url form-control">' +
                     '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_image][id]" type="hidden" id="' + ere_metabox_prefix + 'floor_image_id_' + row_num + '" class="ere_floor_image_id">' +
                     '<button id="' + row_num + '" style="position: absolute" title="' + floor_upload_text + '" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>' +
                     '</div>' +
-                    '<div id="ere-floor-plupload-container"></div>' +
                     '<div id="ere-floor-errors-log"></div>' +
                     '</div>' +
                     '</div>' +
@@ -484,7 +483,7 @@
                     browse_button: 'select-images',          // this can be an id of a DOM element or the DOM element itself
                     file_data_name: 'property_upload_file',
                     container: 'ere-gallery-plupload-container',
-                    drop_element: 'drag-and-drop',
+                    drop_element: 'ere-gallery-plupload-container',
                     multi_selection: true,
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
@@ -550,7 +549,6 @@
                     browse_button: 'select-images-360',
                     file_data_name: 'property_upload_file',
                     container: 'ere-image-360-plupload-container',
-                    drop_element: 'drag-and-drop',
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
@@ -597,7 +595,6 @@
                     browse_button: '0',
                     file_data_name: 'property_upload_file',
                     container: 'ere-floor-plupload-container',
-                    drop_element: 'drag-and-drop',
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [

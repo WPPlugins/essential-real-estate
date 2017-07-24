@@ -72,14 +72,14 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                                 ?>
                             </div>
                         </div>
-                        <!-- end of user profile image -->
+
                         <div class="profile-img-controls">
                             <div id="errors-log"></div>
-                            <div id="plupload-container"></div>
                         </div>
-                        <!-- end of profile image controls -->
-                        <a id="select-profile-image" class="btn btn-primary"
-                           href="javascript:;"><?php esc_html_e('Update Profile Picture', 'essential-real-estate'); ?></a>
+                        <div id="ere-profile-plupload-container">
+                            <a id="select-profile-image" class="btn btn-primary"
+                               href="javascript:;"><?php esc_html_e('Update Profile Picture', 'essential-real-estate'); ?></a>
+                        </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="row">

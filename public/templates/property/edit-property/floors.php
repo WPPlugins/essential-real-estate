@@ -124,7 +124,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                 <label
                                                     for="<?php echo ERE_METABOX_PREFIX ?>floor_image_url_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Image', 'essential-real-estate'); ?></label>
 
-                                                <div class="file-upload-block">
+                                                <div id="ere-floor-plupload-container" class="file-upload-block">
                                                     <input
                                                         name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_image][url]"
                                                         type="text"
@@ -135,9 +135,8 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                            name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_image][id]"
                                                            value="<?php echo sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_image']['id']); ?>"
                                                            id="<?php echo ERE_METABOX_PREFIX ?>floor_image_id_<?php echo intval($row_num); ?>"/>
-                                                    <button id="0" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
+                                                    <button id="<?php echo intval($row_num); ?>" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
                                                 </div>
-                                                <div id="ere-floor-plupload-container"></div>
                                                 <div id="ere-floor-errors-log"></div>
                                             </div>
                                         </div>

@@ -55,7 +55,7 @@ global $property_data,$hide_property_fields;
                 </div>
             </div>
         </div>
-        <div id="drag-and-drop" class="media-drag-drop">
+        <div id="ere-gallery-plupload-container" class="media-drag-drop">
             <h4>
                 <i class="fa fa-cloud-upload"></i> <?php esc_html_e('Drag and drop images here', 'essential-real-estate'); ?>
             </h4>
@@ -63,7 +63,6 @@ global $property_data,$hide_property_fields;
             <a id="select-images" href="javascript:;"
                class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></a>
         </div>
-        <div id="ere-gallery-plupload-container"></div>
         <div id="ere-gallery-errors-log"></div>
         <?php if (!in_array("property_image_360", $hide_property_fields)) :
             $property_image_360_arr = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_image_360', false );
@@ -73,7 +72,7 @@ global $property_data,$hide_property_fields;
         <div class="property-image-360 mg-top-60 row">
             <div class="col-md-8 col-sm-6">
                 <h4><?php esc_html_e('Image 360', 'essential-real-estate'); ?></h4>
-                <div class="file-upload-block">
+                <div id="ere-image-360-plupload-container" class="file-upload-block">
                     <input
                         name="property_image_360_url"
                         type="text"
@@ -85,7 +84,6 @@ global $property_data,$hide_property_fields;
                            value="<?php echo esc_attr($property_image_360_id); ?>" id="ere_image_360_id"/>
 
                 </div>
-                <div id="ere-image-360-plupload-container"></div>
                 <div id="ere-image-360-errors-log"></div>
             </div>
             <?php if(!empty($property_image_360_url)):?>

@@ -128,10 +128,14 @@ $user_id = $current_user->ID;
                                                     $property_package_key = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'package_key', true);
 
                                                     $check_package=$ere_profile->user_package_available($user_id);
-                                                    if(!empty($property_package_key) && $current_package_key==$property_package_key && $check_package==1)
+                                                    if(!empty($property_package_key) && $current_package_key==$property_package_key)
                                                     {
-                                                        $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
-                                                        if ($prop_featured != 1) {
+                                                        if($check_package==1)
+                                                        {
+                                                            $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'),'tooltip' => __('Edit property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
+                                                        }
+                                                        $package_num_featured_listings = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_featured', $user_id);
+                                                        if ($package_num_featured_listings > 0 && ($prop_featured != 1) && ($check_package!=-1)  && ($check_package!= 0)) {
                                                             $actions['mark_featured'] = array('label' => __('Mark featured', 'essential-real-estate'),'tooltip' => __('Make this a Featured Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to mark this property as Featured?', 'essential-real-estate'));
                                                         }
                                                     }
