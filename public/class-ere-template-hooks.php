@@ -34,6 +34,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_archive_property_heading', $this, 'archive_property_heading', 10, 4);
             $this->loader->add_action('ere_archive_property_action', $this, 'archive_property_action', 10, 1);
             $this->loader->add_action('ere_loop_property', $this, 'loop_property', 10, 2);
+            //Advanced Search
+            $this->loader->add_action('ere_advanced_search_before_main_content', $this, 'advanced_property_search', 10);
             //Archive Agent
             $this->loader->add_action('ere_archive_agent_heading', $this, 'archive_agent_heading', 10, 1);
             $this->loader->add_action('ere_archive_agent_action', $this, 'archive_agent_action', 10, 1);
@@ -70,38 +72,55 @@ if (!class_exists('ERE_Template_Hooks')) {
 
         public function archive_property_search()
         {
-            $enable_archive_search = ere_get_option( 'enable_archive_search', '1' );
-            if($enable_archive_search=='1'):
-            $title_enable = ere_get_option( 'archive_search_title_enable', 'true' );
-            $location_enable = ere_get_option( 'archive_search_location_enable', 'true' );
-            $countries_enable = ere_get_option( 'archive_search_countries_enable', 'false' );
-            $states_enable = ere_get_option( 'archive_search_states_enable', 'false' );
-            $cities_enable = ere_get_option( 'archive_search_cities_enable', 'true' );
-            $neighborhoods_enable = ere_get_option( 'archive_search_neighborhoods_enable', 'false' );
-
-            $types_enable = ere_get_option( 'archive_search_types_enable', 'true' );
-            $status_enable = ere_get_option( 'archive_search_status_enable', 'true' );
-            $number_bedrooms_enable = ere_get_option( 'archive_search_number_bedrooms_enable', 'true' );
-            $number_bathrooms_enable = ere_get_option( 'archive_search_number_bathrooms_enable', 'true' );
-            $price_enable = ere_get_option( 'archive_search_price_enable', 'true' );
-            $area_enable = ere_get_option( 'archive_search_area_enable', 'true' );
-
-            $year_built_enable = ere_get_option( 'archive_search_year_built_enable', 'true' );
-            $labels_enable = ere_get_option( 'archive_search_labels_enable', 'true' );
-            $number_garage_enable = ere_get_option( 'archive_search_number_garage_enable', 'true' );
-            $garage_area_enable = ere_get_option( 'archive_search_garage_area_enable', 'true' );
-            $land_area_enable = ere_get_option( 'archive_search_land_area_enable', 'true' );
-            $property_identity_enable = ere_get_option( 'archive_search_property_identity_enable', 'true' );
-            $other_features_enable = ere_get_option( 'archive_search_other_features_enable', 'true' );
+            $enable_archive_search_form = ere_get_option( 'enable_archive_search_form', '0' );
+            if($enable_archive_search_form=='1'):
+                $hide_archive_search_fields = ere_get_option('hide_archive_search_fields', array('property_country','property_state','property_neighborhood','property_labels'));
+                if(!is_array($hide_archive_search_fields))
+                {
+                    $hide_archive_search_fields=array();
+                }
+                $status_enable = !in_array("property_status", $hide_archive_search_fields);
+                $type_enable = !in_array("property_type", $hide_archive_search_fields);
+                $title_enable = !in_array("property_title", $hide_archive_search_fields);
+                $address_enable = !in_array("property_address", $hide_archive_search_fields);
+                $country_enable =!in_array("property_country", $hide_archive_search_fields);
+                $state_enable =!in_array("property_state", $hide_archive_search_fields);
+                $city_enable = !in_array("property_city", $hide_archive_search_fields);
+                $neighborhood_enable = !in_array("property_neighborhood", $hide_archive_search_fields);
+                $bedrooms_enable = !in_array("property_bedrooms", $hide_archive_search_fields);
+                $bathrooms_enable = !in_array("property_bathrooms", $hide_archive_search_fields);
+                $price_enable = !in_array("property_price", $hide_archive_search_fields);
+                $area_enable = !in_array("property_size", $hide_archive_search_fields);
+                $land_area_enable = !in_array("property_land", $hide_archive_search_fields);
+                $labels_enable = !in_array("property_labels", $hide_archive_search_fields);
+                $garage_enable = !in_array("property_garage", $hide_archive_search_fields);
+                $property_identity_enable = !in_array("property_identity", $hide_archive_search_fields);
+                $other_features_enable = !in_array("property_feature", $hide_archive_search_fields);
             ?>
             <div class="ere-heading-style2 mg-bottom-35 text-left">
                 <h2><?php esc_html_e('Search Property','essential-real-estate') ?></h2>
             </div>
             <?php
-            echo do_shortcode('[ere_property_search show_status_tab="true" color_scheme="color-dark" title_enable="'.$title_enable.'"  location_enable="'.$location_enable.'"  countries_enable="'.$countries_enable.'" states_enable="'.$states_enable.'" cities_enable="'.$cities_enable.'" neighborhoods_enable="'.$neighborhoods_enable.'" types_enable="'.$types_enable.'" status_enable="'.$status_enable.'" number_bedrooms_enable="'.$number_bedrooms_enable.'" number_bathrooms_enable="'.$number_bathrooms_enable.'" price_enable="'.$price_enable.'" area_enable="'.$area_enable.'" map_search_enable="" advanced_search_enable="true" year_built_enable="'.$year_built_enable.'" labels_enable="'.$labels_enable.'" number_garage_enable="'.$number_garage_enable.'" garage_area_enable="'.$garage_area_enable.'" land_area_enable="'.$land_area_enable.'" property_identity_enable="'.$property_identity_enable.'" other_features_enable="'.$other_features_enable.'" is_page_search="1"]');
+                $property_price_field_layout= ere_get_option( 'archive_search_price_field_layout', '0' );
+                $property_size_field_layout= ere_get_option( 'archive_search_size_field_layout', '0' );
+                $property_land_field_layout= ere_get_option( 'archive_search_land_field_layout', '0' );
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="'.($status_enable?'true':'false').'" type_enable="'.($type_enable?'true':'false').'" title_enable="'.($title_enable?'true':'false').'" address_enable="'.($address_enable?'true':'false').'" country_enable="'.($country_enable?'true':'false').'" state_enable="'.($state_enable?'true':'false').'"  city_enable="'.($city_enable?'true':'false').'"  neighborhood_enable="'.($neighborhood_enable?'true':'false').'" bedrooms_enable="'.($bedrooms_enable?'true':'false').'" bathrooms_enable="'.($bathrooms_enable?'true':'false').'" price_enable="'.($price_enable?'true':'false').'" price_is_slider="'.($property_price_field_layout==1).'" area_enable="'.($area_enable?'true':'false').'" area_is_slider="'.($property_size_field_layout==1).'" land_area_enable="'.($land_area_enable?'true':'false').'" land_area_is_slider="'.($property_land_field_layout==1).'" labels_enable="'.($labels_enable?'true':'false').'" garage_enable="'.($garage_enable?'true':'false').'" property_identity_enable="'.($property_identity_enable?'true':'false').'" other_features_enable="'.($other_features_enable?'true':'false').'"]');
             endif;
         }
 
+        /**
+         * advanced_property_search
+         */
+        public function advanced_property_search()
+        {
+            $enable_advanced_search_form = ere_get_option( 'enable_advanced_search_form', '1' );
+            if($enable_advanced_search_form=='1'){
+                $property_price_field_layout= ere_get_option( 'advanced_search_price_field_layout', '0' );
+                $property_size_field_layout= ere_get_option( 'advanced_search_size_field_layout', '0' );
+                $property_land_field_layout= ere_get_option( 'advanced_search_land_field_layout', '0' );
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="true" type_enable="true" title_enable="true" address_enable="true" country_enable="true" state_enable="true"  city_enable="true"  neighborhood_enable="true" bedrooms_enable="true" bathrooms_enable="true" price_enable="true" price_is_slider="'.($property_price_field_layout==1).'" area_enable="true" area_is_slider="'.($property_size_field_layout==1).'" land_area_enable="true" land_area_is_slider="'.($property_land_field_layout==1).'" labels_enable="true" garage_enable="true" property_identity_enable="true" other_features_enable="true"]');
+            }
+        }
         /**
          * property_sidebar
          */

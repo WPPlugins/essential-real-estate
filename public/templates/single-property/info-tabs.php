@@ -77,7 +77,7 @@ $property_bedrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_be
 $property_garage_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'][0] : '';
 $property_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0] : '';
 $additional_features = isset($property_meta_data[ERE_METABOX_PREFIX . 'additional_features']) ? $property_meta_data[ERE_METABOX_PREFIX . 'additional_features'][0] : '';
-$measurement_units = ere_get_option('measurement_units', 'SqFt');
+$measurement_units = ere_get_measurement_units();
 
 $half_additional_features = 0;
 $additional_feature_title = $additional_feature_value = null;
@@ -223,7 +223,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
                         <tr>
                             <th><?php esc_html_e('Land area', 'essential-real-estate'); ?></th>
                             <td>
-							<span><?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
+							<span><?php $measurement_units = ere_get_measurement_units();
                                 echo sprintf("%s %s", $property_land, $measurement_units); ?></span>
                             </td>
                         </tr>

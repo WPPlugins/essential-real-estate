@@ -35,87 +35,6 @@ if (!class_exists('ERE_Search')) {
             return $response;
         }
 
-        public function ere_title_auto_complete_search()
-        {
-            global $wpdb;
-            $table = $wpdb->posts;
-            $key = $_POST['title'];
-            $data = $wpdb->get_results( "SELECT DISTINCT * FROM $table WHERE post_type='property' and post_status='publish' and (post_title LIKE '%$key%' OR post_content LIKE '%$key%')" );
-            if ( sizeof( $data ) != 0 ) {
-                echo '<ul class="listing-item-by-name">';
-                foreach ( $data as $post ) {
-                    $property_id = $post->ID;
-                    $number_beds = get_post_meta( $property_id, ERE_METABOX_PREFIX.'property_bedrooms', true );
-                    $number_baths = get_post_meta( $property_id, ERE_METABOX_PREFIX.'property_bathrooms', true );
-                    $size_area = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_size', true);
-                    $thumnail_url = get_the_post_thumbnail_url( $property_id, array ( 45, 45 ) );
-                    ?>
-                    <li class="result-item-by-name clearfix" data-text="<?php echo $post->post_title; ?>">
-                        <div class="result-thumbnail-by-name">
-                            <a href="<?php the_permalink( $property_id ); ?>" class="media-object">
-                                <img src="<?php echo $thumnail_url; ?>" width="45" height="45">
-                            </a>
-                        </div>
-                        <div class="property-info-by-title">
-                            <h4>
-                                <a href="<?php the_permalink( $property_id ); ?>">
-                                    <?php echo $post->post_title; ?>
-                                </a>
-                            </h4>
-                            <ul class="property-meta">
-                                <?php if ( !empty( $size_area ) ) : ?>
-                                    <li class="area-size-info">
-                                        <i class="fa fa-arrows"></i>
-                                        <?php echo $size_area; ?>
-                                        <?php $measurement_units = ere_get_option('measurement_units', 'SqFt');
-                                        echo esc_html(' '.$measurement_units); ?>
-                                    </li>
-                                <?php endif; ?>
-                                <?php if ( !empty( $number_beds ) ) : ?>
-                                    <li class="bed-info">
-                                        <i class="fa fa-hotel"></i>
-                                        <?php echo $number_beds; ?>
-                                    </li>
-                                <?php endif; ?>
-                                <?php if ( !empty( $number_baths ) ) : ?>
-                                    <li class="bath-info">
-                                        <i class="fa fa-bath"></i>
-                                        <?php echo $number_baths; ?>
-                                    </li>
-                                <?php endif; ?>
-                            </ul>
-                        </div>
-                    </li>
-                    <?php
-                }
-                echo '</ul>';?>
-                <div class="mes-and-link-result">
-                    <span class="total-result">
-                        <?php echo sizeof($data);?>
-                        <?php echo esc_html__(' result.','essential-real-estate');?>
-                    </span>
-                    <div class="link-area">
-                        <?php
-                        $advanced_search = ere_get_permalink('advanced_search');
-                        $link_result = $advanced_search.'?title='.$key;
-                        ?>
-                        <a href="<?php echo esc_url($link_result);?>" class="link-go-search">
-                            <?php echo esc_html__('View result','essential-real-estate');?>
-                        </a>
-                        <a href="javascript:;" class="link-close">
-                            <i class="icon-cross"></i>
-                        </a>
-                    </div>
-                </div>
-                <?php wp_die();
-            }else{
-            ?>
-                <div class="result">
-                   <p> <?php esc_html_e('No result by your title','essential-real-estate'); ?> </p>
-                </div>
-            <?php }
-        }
-
         public function get_property_countries($country_target_code)
         {
             $data = array(
@@ -148,10 +67,22 @@ if (!class_exists('ERE_Search')) {
             $tax_query = array();
 
             $title = isset($_REQUEST['title']) ? $_REQUEST['title'] : '';
-            $city = isset($_REQUEST['city']) ? $_REQUEST['city'] : '';
-            $address_keyword = isset($_REQUEST['address_keyword']) ? $_REQUEST['address_keyword'] : '';
+            $address = isset($_REQUEST['address']) ? $_REQUEST['address'] : '';
             $type = isset($_REQUEST['type']) ? $_REQUEST['type'] : '';
-            $status = isset($_REQUEST['status']) ? $_REQUEST['status'] : '';
+            $city = (isset($_REQUEST['city'])&&!empty($_REQUEST['city'])) ? $_REQUEST['city'] : '';
+            $property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1));
+            $property_status_arr = array();
+            if ($property_status) {
+                foreach ($property_status as $property_stt) {
+                    $property_status_arr[] = $property_stt->slug;
+                }
+            }
+            $status_default='';
+            if(is_array($property_status_arr))
+            {
+                $status_default=$property_status_arr[0];
+            }
+            $status = (isset($_REQUEST['status'])&&!empty($_REQUEST['status'])) ? $_REQUEST['status'] : $status_default;
             $bathrooms = isset($_REQUEST['bathrooms']) ? $_REQUEST['bathrooms'] : '';
             $bedrooms = isset($_REQUEST['bedrooms']) ? $_REQUEST['bedrooms'] : '';
             $min_area = isset($_REQUEST['min_area']) ? $_REQUEST['min_area'] : '';
@@ -161,12 +92,8 @@ if (!class_exists('ERE_Search')) {
             $state = isset($_REQUEST['state']) ? $_REQUEST['state'] : '';
             $country = isset($_REQUEST['country']) ? $_REQUEST['country'] : '';
             $neighborhood = isset($_REQUEST['neighborhood']) ? $_REQUEST['neighborhood'] : '';
-            $min_year = isset($_REQUEST['min_year']) ? $_REQUEST['min_year'] : '';
-            $max_year = isset($_REQUEST['max_year']) ? $_REQUEST['max_year'] : '';
             $label = isset($_REQUEST['label']) ? $_REQUEST['label'] : '';
             $garage = isset($_REQUEST['garage']) ? $_REQUEST['garage'] : '';
-            $min_garage_area = isset($_REQUEST['min_garage_area']) ? $_REQUEST['min_garage_area'] : '';
-            $max_garage_area = isset($_REQUEST['max_garage_area']) ? $_REQUEST['max_garage_area'] : '';
             $min_land_area = isset($_REQUEST['min_land_area']) ? $_REQUEST['min_land_area'] : '';
             $max_land_area = isset($_REQUEST['max_land_area']) ? $_REQUEST['max_land_area'] : '';
             $property_identity = isset($_REQUEST['property_identity']) ? $_REQUEST['property_identity'] : '';
@@ -181,29 +108,18 @@ if (!class_exists('ERE_Search')) {
                 'posts_per_page' => -1,
                 'post_status' => 'publish',
             );
-            $IDs = array();
-            if(!empty($title)){
-                global $wpdb;
-                $table = $wpdb->posts;
-                $data = $wpdb->get_results( "SELECT DISTINCT * FROM $table WHERE post_type='property' and post_status='publish' and (post_title LIKE '%$title%' OR post_content LIKE '%$title%')" );
-                foreach($data as $prop){
-                    $IDs[] = $prop->ID;
-                }
-            }
-            if(!empty($IDs)){
-                $query_args['post__in'] = $IDs;
-            }
-            $address_array = array();
-            if (!empty($address_keyword)) {
-                $address_keyword = sanitize_text_field($address_keyword);
-                $address_array = array(
+            if (!empty($address)) {
+                $address = sanitize_text_field($address);
+                $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_address',
-                    'value' => $address_keyword,
+                    'value' => $address,
                     'type' => 'CHAR',
                     'compare' => 'LIKE',
                 );
             }
-
+            if (!empty($title)) {
+                $query_args['s'] = $title;
+            }
             //tax query property type
             if (!empty($type)) {
                 $tax_query[] = array(
@@ -241,7 +157,7 @@ if (!class_exists('ERE_Search')) {
             }
 
             //bathroom
-            if (!empty($bathrooms) && $bathrooms != 'any') {
+            if (!empty($bathrooms)) {
                 $bathrooms = sanitize_text_field($bathrooms);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_bathrooms',
@@ -252,7 +168,7 @@ if (!class_exists('ERE_Search')) {
             }
 
             // bedrooms
-            if (!empty($bedrooms) && $bedrooms != 'any') {
+            if (!empty($bedrooms)) {
                 $bedrooms = sanitize_text_field($bedrooms);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_bedrooms',
@@ -263,7 +179,7 @@ if (!class_exists('ERE_Search')) {
             }
 
             // bedrooms
-            if (!empty($garage) && $garage != 'any') {
+            if (!empty($garage)) {
                 $garage = sanitize_text_field($garage);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_garage',
@@ -338,78 +254,6 @@ if (!class_exists('ERE_Search')) {
                     $meta_query[] = array(
                         'key' => ERE_METABOX_PREFIX. 'property_size',
                         'value' => $min_area,
-                        'type' => 'NUMERIC',
-                        'compare' => '>=',
-                    );
-                }
-            }
-
-            // min and max year built logic
-            if (!empty($min_year) && !empty($max_year)) {
-                $min_year = intval($min_year);
-                $max_year = intval($max_year);
-
-                if ($min_year >= 0 && $max_year >= $min_year) {
-                    $meta_query[] = array(
-                        'key' => ERE_METABOX_PREFIX. 'property_year',
-                        'value' => array($min_year, $max_year),
-                        'type' => 'NUMERIC',
-                        'compare' => 'BETWEEN',
-                    );
-                }
-
-            } else if (!empty($max_year)) {
-                $max_year = intval($max_year);
-                if ($max_year >= 0) {
-                    $meta_query[] = array(
-                        'key' => ERE_METABOX_PREFIX. 'property_year',
-                        'value' => $max_year,
-                        'type' => 'NUMERIC',
-                        'compare' => '<=',
-                    );
-                }
-            } else if (!empty($min_year)) {
-                $min_year = intval($min_year);
-                if ($min_year >= 0) {
-                    $meta_query[] = array(
-                        'key' => ERE_METABOX_PREFIX. 'property_year',
-                        'value' => $min_year,
-                        'type' => 'NUMERIC',
-                        'compare' => '>=',
-                    );
-                }
-            }
-
-            // min and max garage area logic
-            if (!empty($min_garage_area) && !empty($max_garage_area)) {
-                $min_garage_area = intval($min_garage_area);
-                $max_garage_area = intval($max_garage_area);
-
-                if ($min_garage_area >= 0 && $max_garage_area >= $min_garage_area) {
-                    $meta_query[] = array(
-                        'key' => ERE_METABOX_PREFIX. 'property_garage_size',
-                        'value' => array($min_garage_area, $max_garage_area),
-                        'type' => 'NUMERIC',
-                        'compare' => 'BETWEEN',
-                    );
-                }
-
-            } else if (!empty($max_garage_area)) {
-                $max_garage_area = intval($max_garage_area);
-                if ($max_garage_area >= 0) {
-                    $meta_query[] = array(
-                        'key' => ERE_METABOX_PREFIX. 'property_garage_size',
-                        'value' => $max_garage_area,
-                        'type' => 'NUMERIC',
-                        'compare' => '<=',
-                    );
-                }
-            } else if (!empty($min_garage_area)) {
-                $min_garage_area = intval($min_garage_area);
-                if ($min_garage_area >= 0) {
-                    $meta_query[] = array(
-                        'key' => ERE_METABOX_PREFIX. 'property_garage_size',
-                        'value' => $min_garage_area,
                         'type' => 'NUMERIC',
                         'compare' => '>=',
                     );
@@ -498,11 +342,7 @@ if (!class_exists('ERE_Search')) {
 
             $query_args['meta_query'] = array(
                 'relation' => 'AND',
-                $address_array,
-                array(
-                    'relation' => 'AND',
-                    $meta_query
-                ),
+                $meta_query
             );
 
             $tax_count = count($tax_query);
@@ -582,63 +422,82 @@ if (!class_exists('ERE_Search')) {
                     $property_html .= '</div>';
                 }
             }
-            wp_reset_postdata();
-
             if (count($properties) > 0) {
                 echo json_encode(array('success' => true, 'properties' => $properties, 'property_html' => $property_html));
             } else {
                 echo json_encode(array('success' => false));
             }
+            wp_reset_postdata();
             die();
         }
 
-        public function ere_ajax_search_on_change_value()
+        public function ere_ajax_change_price_on_status_change()
         {
-            $type = isset($_POST['type']) ? $_POST['type'] : '';
-            $status = isset($_POST['status']) ? $_POST['status'] : '';
-
-            /*Query all property publish*/
-            $query_args = array(
-                'post_type' => 'property',
-                'posts_per_page' => -1,
-                'post_status' => 'publish',
-            );
-
-            $query_args['tax_query'] = array();
-            if (!empty($type) && !empty($status)) {
-                $query_args['tax_query'] = array(
-                    'relation' => 'AND'
-                );
+            $slide_html=$min_price_html=$max_price_html='';
+            $request_status = isset($_POST['status']) ? $_POST['status'] : '';
+            $price_is_slider = isset($_POST['price_is_slider']) ? $_POST['price_is_slider'] : '';
+            if (!empty($price_is_slider)&& $price_is_slider=='true') {
+                $min_price = 0;
+                $max_price = 1000;
+                $property_price_slider_search_field = ere_get_option('property_price_slider_search_field', '');
+                if ($property_price_slider_search_field != '') {
+                    foreach ($property_price_slider_search_field as $data) {
+                        $term_id = (isset($data['property_price_slider_property_status']) ? $data['property_price_slider_property_status'] : '');
+                        $term = get_term_by('id', $term_id, 'property-status');
+                        if ($term->slug == $request_status) {
+                            $min_price = (isset($data['property_price_slider_min']) ? $data['property_price_slider_min'] : $min_price);
+                            $max_price = (isset($data['property_price_slider_max']) ? $data['property_price_slider_max'] : $max_price);
+                            break;
+                        }
+                    }
+                }
+                $min_price_change = $min_price;
+                $max_price_change = $max_price;
+                $slide_html='<div class="ere-sliderbar-price ere-sliderbar-filter" data-min-default="'. $min_price.'" data-max-default="'.$max_price.'" data-min="'.$min_price_change.'" data-max="'.$max_price_change.'">
+                    <div class="title-slider-filter">'. esc_html__('Price', 'essential-real-estate').'[<span class="min-value">'. ere_get_format_number($min_price_change).'</span> - <span class="max-value">'. ere_get_format_number($max_price_change).'</span>]'. ere_get_option('currency_sign').'
+                        <input type="hidden" name="min-price" class="min-input-request"
+                               value="'. esc_attr($min_price_change) .'">
+                        <input type="hidden" name="max-price" class="max-input-request"
+                               value="'. esc_attr($max_price_change).'">
+                    </div>
+                    <div class="sidebar-filter"></div>
+                </div>';
             }
-
-            //tax query property type
-            if (!empty($type)) {
-                $query_args['tax_query'][] = array(
-                    'taxonomy' => 'property-type',
-                    'field' => 'slug',
-                    'terms' => $type
-                );
+            else
+            {
+                $property_price_dropdown_min='0,100,300,500,700,900,1100,1300,1500,1700,1900';
+                $property_price_dropdown_max='200,400,600,800,1000,1200,1400,1600,1800,2000';
+                $property_price_dropdown_search_field = ere_get_option('property_price_dropdown_search_field','');
+                if ($property_price_dropdown_search_field != '') {
+                    foreach ($property_price_dropdown_search_field as $data) {
+                        $term_id =(isset($data['property_price_dropdown_property_status']) ? $data['property_price_dropdown_property_status'] : '');
+                        $term = get_term_by('id', $term_id, 'property-status');
+                        if($term->slug==$request_status)
+                        {
+                            $property_price_dropdown_min = (isset($data['property_price_dropdown_min']) ? $data['property_price_dropdown_min'] : $property_price_dropdown_min);
+                            $property_price_dropdown_max = (isset($data['property_price_dropdown_max']) ? $data['property_price_dropdown_max'] : $property_price_dropdown_max);
+                            break;
+                        }
+                    }
+                }
+                $min_price_html='<option value="">'.esc_html__('Min Price', 'essential-real-estate').'</option>';
+                $property_price_array_min = explode(',', $property_price_dropdown_min);
+                if (is_array($property_price_array_min) && !empty($property_price_array_min)) {
+                    foreach ($property_price_array_min as $n) {
+                        $min_price_html.='<option value="'. esc_attr($n) .'">';
+                        $min_price_html.=ere_get_format_number($n).'<span class="price-currency-sign">'.ere_get_option('currency_sign').'</span></option>';
+                    }
+                }
+                $max_price_html='<option value="">'.esc_html__('Max Price', 'essential-real-estate').'</option>';
+                $property_price_array_max = explode(',', $property_price_dropdown_max);
+                if (is_array($property_price_array_max) && !empty($property_price_array_max)) {
+                    foreach ($property_price_array_max as $n) {
+                        $max_price_html.='<option value="'. esc_attr($n) .'">';
+                        $max_price_html.=ere_get_format_number($n).'<span class="price-currency-sign">'.ere_get_option('currency_sign').'</span></option>';
+                    }
+                }
             }
-
-            //tax query property status
-            if (!empty($status)) {
-                $query_args['tax_query'][] = array(
-                    'taxonomy' => 'property-status',
-                    'field' => 'slug',
-                    'terms' => $status
-                );
-            }
-
-            $property_price = array();
-            $property_area = array();
-            $data = get_posts($query_args);
-            foreach ($data as $property):
-                $property_id = $property->ID;
-                $property_price[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
-                $property_area[] = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_size', true);
-            endforeach;
-            wp_reset_postdata();
-            echo json_encode(array('success' => true, 'property_price' => $property_price, 'property_area' => $property_area));
+            echo json_encode(array('slide_html' => $slide_html, 'min_price_html' => $min_price_html, 'max_price_html' => $max_price_html));
 
             die();
         }

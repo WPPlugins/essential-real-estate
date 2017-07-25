@@ -13,7 +13,7 @@ extract( shortcode_atts( array(
 	'property_state' => '',
 	'property_neighborhood' => '',
 	'property_labels' => '',
-    'property_featured' => 'false',
+    'property_featured' => '',
 	'item_amount'       => '6',
 	'image_size'        => '280x180',
 	'color_scheme'      => 'color-dark',
@@ -123,7 +123,7 @@ if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_
 	}
 }
 
-if('true' == $property_featured) {
+if($property_featured=='true') {
     $args['meta_query'] = array(
         array(
             'key'       => ERE_METABOX_PREFIX.'property_featured',
@@ -137,7 +137,7 @@ $data = new WP_Query( $args );
 $total_post = $data->found_posts;
 
 $min_suffix = ere_get_option( 'enable_min_css', 0 ) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property_carousel');
+wp_print_styles( ERE_PLUGIN_PREFIX . 'property-carousel');
 wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
 
 $min_suffix_js = ere_get_option( 'enable_min_js', 0 ) == 1 ? '.min' : '';
@@ -295,7 +295,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											     title="<?php esc_html_e( 'Size', 'essential-real-estate' ); ?>">
 												<span class="fa fa-arrows"></span>
 	                                            <span class="property-info-value"><?php
-												$measurement_units = ere_get_option('measurement_units','SqFt');
+												$measurement_units = ere_get_measurement_units();
 												echo esc_attr( $property_size.' '.$measurement_units ) ?>
 												</span>
 											</div>

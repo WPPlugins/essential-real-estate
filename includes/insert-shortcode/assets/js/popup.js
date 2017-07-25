@@ -72,8 +72,15 @@ var ERE_POPUP = ERE_POPUP || {};
 
             //checkbox
             $('#options-'+name+' input[type=checkbox]').each(function(){
-                if($(this).is(':checked') && $(this).closest('.option-item-wrap').css('display') != 'none') {
-                    code += ' ' + $(this).attr('name')+'="true"';
+                if( $(this).closest('.option-item-wrap').css('display') != 'none') {
+                    if($(this).is(':checked'))
+                    {
+                        code += ' ' + $(this).attr('name')+'="true"';
+                    }
+                    else
+                    {
+                        code += ' ' + $(this).attr('name')+'="false"';
+                    }
                 }
             });
 

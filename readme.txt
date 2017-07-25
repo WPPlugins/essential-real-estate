@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.2
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,17 +64,18 @@ FREE plugins but already all PREMIUM FEATURES.
 = Features =
 
 * Already define pages for Real Estate website like: Search Page, Listing Properties, Listing Agent, Payment...etc
-* Add new, edit, delete, listing all attributes of Property: Type, Status, Features, Cities, Neighborhood, Country/State, Label
+* Add new, edit, delete, listing all attributes of Property: Type, Status, Features, City, Neighborhood, Country/State, Label
 * Add new, edit, delete, listing for Agent. Propably group more than 2 Agent become a Agency
 * Have more type for payment: free, pay for package, pay per submission and uer can define features.
 * Can define package for members
 * Can buy package become a Agent or leave it to normal account
 * Can management properties submited
-* Submit Property from front end
+* Submit Property via frontend
+* Submit Property via backend
 * Boomark properties favourites
-* Save Searched feature
-* Filter display for Types, Citis, Status, County/State, Features
-* Management invoices from front end
+* Saved Searches feature
+* Filter display for Types, City, Status, County/State, Features,...
+* Management invoices from frontend and backend
 
 **For Real Estate Options(plugin options)**
 
@@ -161,6 +162,13 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.2.1 =
+* New: Show/Hide/Arrange Search Fields
+* New: Support Slider/Dropdown layout for Price, Size, Land Area Search Field
+* New: Add new Shortcode Property Advanced Search
+* New: Allow config Bedrooms List, Bathrooms List, Garage List on Search Field
+* New: Allow Show/Hide Search Form in Advanced Search page and Archive Property page
+
 = 1.2 =
 * Fix: Problems with upload image via backend and Optimize crop image function
 * New: Add-ons ERE Colors

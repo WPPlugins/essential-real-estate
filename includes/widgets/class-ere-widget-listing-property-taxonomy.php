@@ -114,8 +114,8 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'type' => 'select',
                         'title' => esc_html__('Color Scheme:', 'essential-real-estate'),
                         'options' => array(
-                            'scheme-dark' => esc_html__( 'Dark', 'essential-real-estate' ),
-                            'scheme-light' => esc_html__( 'Light', 'essential-real-estate' )
+                            'scheme-dark' => esc_html__( 'Color Light', 'essential-real-estate' ),
+                            'scheme-light' => esc_html__( 'Color Dark', 'essential-real-estate' )
                         ),
                         'std' => 'scheme-dark'
                     )

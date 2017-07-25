@@ -14,7 +14,7 @@ extract( shortcode_atts( array(
 	'property_state' => '',
 	'property_neighborhood' => '',
 	'property_labels' => '',
-    'property_featured' => 'false',
+    'property_featured' => '',
 	'item_amount'       => '6',
 	'image_size'        => '280x180',
 	'el_class'          => ''
@@ -110,7 +110,7 @@ if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_
 	}
 }
 
-if('true' == $property_featured) {
+if($property_featured=='true') {
     $args['meta_query'] = array(
         array(
             'key'       => ERE_METABOX_PREFIX.'property_featured',
@@ -124,7 +124,7 @@ $data = new WP_Query( $args );
 $total_post = $data->found_posts;
 
 $min_suffix = ere_get_option( 'enable_min_css', 0 ) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property_slider');
+wp_print_styles( ERE_PLUGIN_PREFIX . 'property-slider');
 
 $min_suffix_js = ere_get_option( 'enable_min_js', 0 ) == 1 ? '.min' : '';
 wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array( 'jquery' ), ERE_PLUGIN_VER, true );
@@ -223,7 +223,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<p class="property-info-value"><?php
 														echo esc_attr( $property_size ) ?>
 														<span><?php
-															$measurement_units = ere_get_option('measurement_units','SqFt');
+															$measurement_units = ere_get_measurement_units();
 															echo esc_html($measurement_units); ?></span>
 													</p>
 													<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
@@ -347,7 +347,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 														<p class="property-info-value"><?php
 															echo esc_attr( $property_size ) ?>
 															<span><?php
-																$measurement_units = ere_get_option('measurement_units','SqFt');
+																$measurement_units = ere_get_measurement_units();
 																echo esc_html($measurement_units); ?></span>
 														</p>
 														<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>

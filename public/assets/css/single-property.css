@@ -542,11 +542,8 @@
 
 .single-property-area .contact-agent input,
 .single-property-area .contact-agent textarea {
-	-webkit-border-radius: 0;
 	-webkit-background-clip: padding-box;
-	-moz-border-radius: 0;
 	-moz-background-clip: padding;
-	border-radius: 0;
 	background-clip: padding-box;
 	padding-left: 25px;
 	padding-right: 25px;

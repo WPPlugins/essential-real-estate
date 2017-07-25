@@ -32,20 +32,4 @@ jQuery(document).ready(function ($) {
         });
     }
     ere_execute_url_mini_search();
-
-    if (typeof ere_mini_search_vars !== "undefined") {
-        /*=========================================================
-         * Auto complete get text input and search after change text
-         * =========================================================*/
-        var keyword_auto_complete = ere_mini_search_vars.keyword_auto_complete;
-        var ere_auto_complete_mini_search = function () {
-            var ere_source = $.parseJSON(keyword_auto_complete);
-            $('input[name="keyword"]').autocomplete({
-                source: ere_source,
-                delay: 300,
-                minLength: 1
-            });
-        };
-        ere_auto_complete_mini_search();
-    }
 });

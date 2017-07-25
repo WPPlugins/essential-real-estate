@@ -54,7 +54,7 @@ if ($agencies != '') {
     $args['tax_query'] = array(
         array(
             'taxonomy' => 'agencies',
-            'field' => 'slug',
+            'field' => 'term_id',
             'terms' => $agencies,
             'operator' => 'IN'
         )

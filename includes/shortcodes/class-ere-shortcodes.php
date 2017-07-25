@@ -48,6 +48,7 @@ if (!class_exists('ERE_Shortcode')) {
 			add_shortcode('ere_property_featured', array($this, 'property_featured_shortcode'));
 			add_shortcode('ere_property_type', array($this, 'property_type_shortcode'));
 			add_shortcode('ere_property_search', array($this, 'property_search_shortcode'));
+			add_shortcode('ere_property_advanced_search', array($this, 'property_advanced_search_shortcode'));
 			add_shortcode('ere_property_mini_search', array($this, 'property_mini_search_shortcode'));
 			add_shortcode('ere_property_map', array($this, 'property_map_shortcode'));
 			add_shortcode('ere_agent', array($this, 'agent_shortcode'));
@@ -85,7 +86,6 @@ if (!class_exists('ERE_Shortcode')) {
 		public function property_slider_shortcode($atts) {
 			return ere_get_template_html('shortcodes/property-slider/property-slider.php', array('atts' => $atts));
 		}
-
 		/**
 		 * Property Search
 		 * @param $atts
@@ -95,7 +95,14 @@ if (!class_exists('ERE_Shortcode')) {
 		public function property_search_shortcode($atts) {
 			return ere_get_template_html('shortcodes/property-search/property-search.php', array('atts' => $atts));
 		}
-
+		/**
+		 * Property Full Search
+		 * @param $atts
+		 * @return string
+		 */
+		public function property_advanced_search_shortcode($atts) {
+			return ere_get_template_html('shortcodes/property-advanced-search/property-advanced-search.php', array('atts' => $atts));
+		}
 		/**
 		 * Mini Search
 		 * @param $atts

@@ -6,7 +6,7 @@
  * Time: 5:46 PM
  */
 global $hide_property_fields;
-$measurement_units = ere_get_option('measurement_units', 'SqFt');
+$measurement_units = ere_get_measurement_units();
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">

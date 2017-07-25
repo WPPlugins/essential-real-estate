@@ -16,7 +16,7 @@ extract( shortcode_atts( array(
 	'property_state' => '',
 	'property_neighborhood' => '',
 	'property_labels' => '',
-    'property_featured' => 'false',
+    'property_featured' => '',
 	'item_amount'       => '6',
 	'columns_gap'       => 'col-gap-30',
 	'columns'           => '3',
@@ -231,7 +231,7 @@ else
 	}
 }
 
-if($property_featured) {
+if($property_featured=='true') {
     $args['meta_query'][] = array(
         'key'       => ERE_METABOX_PREFIX.'property_featured',
         'value'     => true,
@@ -420,7 +420,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 										<?php if(empty( $price_postfix ) && !empty( $property_size )):?>
 											<span class="price-per-unit">
 												<?php
-												$measurement_units = ere_get_option('measurement_units','SqFt');
+												$measurement_units = ere_get_measurement_units();
 												echo ere_get_format_money(round( $price / $property_size, 2 )).'/'.$measurement_units;
 												?>
 											</span>
@@ -466,7 +466,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<?php echo !empty( $agent_link ) ? ('</a>') : ''; ?>
 										</div>
 									<?php endif; ?>
-									<div class="property-date"><?php printf( _x( '<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate' ), human_time_diff( get_the_time( 'U' ), current_time( 'timestamp' ) ) ); ?></div>
+									<div class="property-date"><i class="fa fa-calendar accent-color"></i><?php printf( _x(' %s ago', '%s = human-readable time difference', 'essential-real-estate' ), human_time_diff( get_the_time( 'U' ), current_time( 'timestamp' ) ) ); ?></div>
 								</div>
 							<?php endif; ?>
 							<?php if ( isset( $excerpt ) && ! empty( $excerpt ) ): ?>
@@ -481,9 +481,8 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<div class="property-area-inner property-info-item-tooltip" data-toggle="tooltip"
 											     title="<?php esc_html_e( 'Size', 'essential-real-estate' ); ?>">
 												<span class="fa fa-arrows"></span>
-												<span class="hidden-md fs-12"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?>: </span>
 	                                            <span class="property-info-value"><?php
-												$measurement_units = ere_get_option('measurement_units','SqFt');
+												$measurement_units = ere_get_measurement_units();
 												echo esc_attr( $property_size.' '.$measurement_units ) ?>
 												</span>
 											</div>
@@ -494,7 +493,6 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<div class="property-bedrooms-inner property-info-item-tooltip" data-toggle="tooltip"
 										     title="<?php echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' )); ?>">
 												<span class="fa fa-hotel"></span>
-												<span class="hidden-md fs-12"><?php esc_html__( 'Bedroom', 'essential-real-estate' ); ?>: </span>
 	                                            <span class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></span>
 											</div>
 										</div>
@@ -504,7 +502,6 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<div class="property-bathrooms-inner property-info-item-tooltip" data-toggle="tooltip"
 										     title="<?php echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' )); ?>">
 												<span class="fa fa-bath"></span>
-												<span class="hidden-md fs-12"><?php esc_html_e( 'Bathroom', 'essential-real-estate' ); ?>: </span>
 	                                            <span class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></span>
 											</div>
 										</div>
@@ -514,7 +511,6 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<div class="property-garage-inner property-info-item-tooltip" data-toggle="tooltip"
 										     title="<?php echo ere_get_number_text($property_garage, esc_html__( 'Garages', 'essential-real-estate' ), esc_html__( 'Garage', 'essential-real-estate' )); ?>">
 												<span class="fa fa-car"></span>
-												<span class="hidden-md fs-12"><?php esc_html_e( 'Garage', 'essential-real-estate' ); ?>: </span>
 	                                            <span class="property-info-value"><?php echo esc_attr( $property_garage ) ?></span>
 											</div>
 										</div>

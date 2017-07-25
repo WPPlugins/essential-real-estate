@@ -380,10 +380,8 @@ if (!class_exists('Essential_Real_Estate')) {
             $search=new ERE_Search();
             $this->loader->add_action('wp_ajax_ere_property_search_ajax', $search, 'ere_property_search_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_property_search_ajax', $search, 'ere_property_search_ajax');
-            $this->loader->add_action('wp_ajax_ere_ajax_search_on_change_value', $search, 'ere_ajax_search_on_change_value');
-            $this->loader->add_action('wp_ajax_nopriv_ere_ajax_search_on_change_value', $search, 'ere_ajax_search_on_change_value');
-            $this->loader->add_action('wp_ajax_ere_title_auto_complete_search', $search, 'ere_title_auto_complete_search');
-            $this->loader->add_action('wp_ajax_nopriv_ere_title_auto_complete_search', $search, 'ere_title_auto_complete_search');
+            $this->loader->add_action('wp_ajax_ere_ajax_change_price_on_status_change', $search, 'ere_ajax_change_price_on_status_change');
+            $this->loader->add_action('wp_ajax_nopriv_ere_ajax_change_price_on_status_change', $search, 'ere_ajax_change_price_on_status_change');
 
             $save_search=new ERE_Save_Search();
             $this->loader->add_action('wp_ajax_ere_save_search_ajax', $save_search, 'save_search_ajax');

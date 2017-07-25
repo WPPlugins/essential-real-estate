@@ -8,7 +8,7 @@ extract(shortcode_atts(array(
 	'item_amount'     => '12',
 	'items'           => '4',
 	'image_size'      => '270x340',
-	'show_paging'     => 'false',
+	'show_paging'     => '',
 	'dots'            => '',
 	'nav'             => 'true',
 	'nav_position'    => 'center',

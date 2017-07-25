@@ -44,7 +44,7 @@ $property_status = get_the_terms( get_the_ID(), 'property-status' );
 					<p class="property-info-value"><?php
 						echo esc_attr( $property_size ) ?>
 							<span><?php
-								$measurement_units = ere_get_option('measurement_units','SqFt');
+								$measurement_units = ere_get_measurement_units();
 								echo esc_html($measurement_units); ?></span>
 					</p>
 					<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>

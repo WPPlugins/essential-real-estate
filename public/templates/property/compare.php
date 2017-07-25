@@ -65,7 +65,7 @@ if (!empty($property_ids)) {
 		$property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 
 		$property_link = get_the_permalink();
-		$measurement_units = ere_get_option('measurement_units','SqFt');
+		$measurement_units = ere_get_measurement_units();
 		$property_item .= '<th><div class="property-inner">';
 		if (!empty($avatar_src)) {
 			$property_item .= '<div class="property-avatar">
@@ -156,7 +156,7 @@ if (!empty($property_ids)) {
 		}
 		if (!in_array("property_land", $hide_compare_fields)) {
 			if (!empty($property_land)) {
-				$measurement_units = ere_get_option('measurement_units','SqFt');
+				$measurement_units = ere_get_measurement_units();
 				$land .= '<td>' . $property_land . ' ' . $measurement_units . '</td>';
 			} else {
 				$land .= $empty_field;

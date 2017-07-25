@@ -620,7 +620,7 @@ if (!function_exists('ere_send_email')) {
 if (!function_exists('ere_required_field')) {
     function ere_required_field($field)
     {
-        $required_fields = ere_get_option('required_fields', array());
+        $required_fields = ere_get_option('required_fields', array('property_title', 'property_type', 'property_price', 'property_map_address'));
         if (is_array($required_fields) && in_array($field, $required_fields)) {
             return '*';
         }
@@ -1097,11 +1097,13 @@ if (!function_exists('ere_clean')) {
 if (!function_exists('ere_get_measurement_units')) {
     function ere_get_measurement_units()
     {
-        $measurement_units = ere_get_option('measurement_units','SqFt');
-        if ($measurement_units == 'SqFt') {
-            return esc_html__('Square Feet', 'essential-real-estate');
-        } else {
-            return esc_html__('Square Meters', 'essential-real-estate');
+        $measurement_units = ere_get_option('measurement_units', 'SqFt');
+        if ($measurement_units == 'custom') {
+            return ere_get_option('custom_measurement_units', 'SqFt');
+        }
+        else
+        {
+            return $measurement_units;
         }
     }
 }

@@ -1,5 +1,12 @@
 Changelog
 =========
+#### 1.2.1 - July 22, 2017
+** New: Show/Hide/Arrange Search Fields
+** New: Support Slider/Dropdown layout for Price, Size, Land Area Search Field
+** New: Add new Shortcode Property Advanced Search
+** New: Allow config Bedrooms List, Bathrooms List, Garage List on Search Field
+** New: Allow Show/Hide Search Form in Advanced Search page and Archive Property page
+
 #### 1.2 - July 06, 2017
 ** Fix: Problems with upload image via backend and Optimize crop image function
 ** New: Add-ons ERE Colors

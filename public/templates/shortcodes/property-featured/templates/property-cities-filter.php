@@ -66,7 +66,7 @@ $property_content_attributes[] = 'data-layout="filter"';
 			} ?>
 		</div>
 		<div class="visible-mb">
-			<select class="property-filter-mb">
+			<select class="property-filter-mb form-control">
 				<?php
 				if (!empty($property_cities)) {
 					$property_city_arr = explode( ',',$property_cities );
@@ -154,7 +154,7 @@ $property_content_attributes[] = 'data-layout="filter"';
 														<p class="property-info-value"><?php
 															echo esc_attr( $property_size ) ?>
 																<span><?php
-																	$measurement_units = ere_get_option('measurement_units','SqFt');
+																	$measurement_units = ere_get_measurement_units();
 																	echo esc_html($measurement_units); ?></span>
 														</p>
 														<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>

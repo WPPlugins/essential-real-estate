@@ -1,4 +1,7 @@
 <?php
+/**
+ * @var $atts
+ */
 $property_types = $property_status = $property_feature = $property_cities = $property_state =
 $property_neighborhood = $property_labels = $property_featured = $is_carousel = $color_scheme = $category_filter = $filter_style =
 $include_heading = $heading_sub_title = $heading_title = $item_amount = $columns_gap = $columns =
@@ -11,7 +14,7 @@ extract(shortcode_atts(array(
     'property_state' => '',
     'property_neighborhood' => '',
     'property_labels' => '',
-    'property_featured' => 'false',
+    'property_featured' => '',
     'is_carousel' => '',
     'color_scheme' => 'color-dark',
     'category_filter' => '',
@@ -24,7 +27,7 @@ extract(shortcode_atts(array(
     'columns' => '4',
     'dots' => '',
     'nav' => '',
-    'autoplay' => '',
+    'autoplay' => 'true',
     'autoplaytimeout' => '',
     'property_type' => '',
     'el_class' => ''
@@ -196,7 +199,7 @@ if (!empty( $property_types ) || !empty( $property_status ) || !empty( $property
     }
 }
 
-if('true' == $property_featured) {
+if($property_featured=='true') {
     $args['meta_query'] = array(
         array(
             'key'       => ERE_METABOX_PREFIX.'property_featured',
@@ -254,7 +257,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                             } ?>
                         </div>
                         <div class="visible-mb">
-                            <select class="property-filter-mb" title="">
+                            <select class="property-filter-mb form-control" title="">
                                 <?php
                                 if (!empty($property_types)) {
                                     $index = 1;

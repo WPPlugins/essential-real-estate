@@ -22,55 +22,110 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                     'std' => esc_html__('Search Form', 'essential-real-estate'),
                     'label' => esc_html__('Title:', 'essential-real-estate')
                 ),
-                'location' => array(
-                    'type' => 'checkbox',
-                    'std' => true,
-                    'label' => esc_html__('Location', 'essential-real-estate')
+                'layout'  => array(
+                    'type'    => 'select',
+                    'std'     => 'tab',
+                    'label'   => esc_html__( 'Source', 'essential-real-estate' ),
+                    'options' => array(
+                        'tab' => esc_html__('Status As Tab','essential-real-estate'),
+                        'dropdown' => esc_html__('Status As Dropdown','essential-real-estate')
+                    )
                 ),
-                'city' => array(
-                    'type' => 'checkbox',
-                    'std' => true,
-                    'label' => esc_html__('Cities', 'essential-real-estate')
-                ),
-                'status' => array(
+                'status_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
                     'label' => esc_html__('Status', 'essential-real-estate')
                 ),
-                'type' => array(
+                'type_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Types', 'essential-real-estate')
+                    'label' => esc_html__('Type', 'essential-real-estate')
                 ),
-                'number_bedroom' => array(
+                'title_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Number Bedrooms', 'essential-real-estate')
+                    'label' => esc_html__('Property Title', 'essential-real-estate')
                 ),
-                'number_bathroom' => array(
+                'address_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Number Bathrooms', 'essential-real-estate')
+                    'label' => esc_html__('Address', 'essential-real-estate')
                 ),
-                'slider_filter_price' => array(
+                'country_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Filter Price', 'essential-real-estate')
+                    'label' => esc_html__('Country', 'essential-real-estate')
                 ),
-                'slider_filter_area' => array(
+                'state_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Filter Size', 'essential-real-estate')
+                    'label' => esc_html__('Province/States', 'essential-real-estate')
                 ),
-                'new_tab' => array(
+                'city_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Open new tab after submit.', 'essential-real-estate')
+                    'label' => esc_html__('City', 'essential-real-estate')
                 ),
-                'text_submit' => array(
-                    'type' => 'text',
-                    'std' => esc_html__('Go Search', 'essential-real-estate'),
-                    'label' => esc_html__('Text button submit:', 'essential-real-estate')
+                'neighborhood_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Neighborhood', 'essential-real-estate')
+                ),
+
+                'bedrooms_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Bedrooms', 'essential-real-estate')
+                ),
+                'bathrooms_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Bathrooms', 'essential-real-estate')
+                ),
+                'price_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Price', 'essential-real-estate')
+                ),
+                'price_is_slider' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Show Slider for Price?', 'essential-real-estate')
+                ),
+                'area_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Size', 'essential-real-estate')
+                ),
+                'area_is_slider' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Show Slider for Size?', 'essential-real-estate')
+                ),
+                'land_area_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Land Area', 'essential-real-estate')
+                ),
+                'land_area_is_slider' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Show Slider for Land Area?', 'essential-real-estate')
+                ),
+                'labels_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Lables', 'essential-real-estate')
+                ),
+                'garage_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Number Garage', 'essential-real-estate')
+                ),
+                'property_identity_enable' => array(
+                    'type' => 'checkbox',
+                    'std' => true,
+                    'label' => esc_html__('Property ID', 'essential-real-estate')
                 ),
             );
 

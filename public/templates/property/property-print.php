@@ -111,7 +111,7 @@ if ( $additional_features > 0 ) {
 	$additional_feature_value = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_feature_value', true );
 	$half_additional_features = floor( $additional_features / 2 );
 }
-$measurement_units = ere_get_option('measurement_units','SqFt');
+$measurement_units = ere_get_measurement_units();
 ?>
 
 	<div id="property-print-wrap">
@@ -389,7 +389,7 @@ $measurement_units = ere_get_option('measurement_units','SqFt');
 							<th><?php esc_html_e( 'Land area', 'essential-real-estate' ); ?></th>
 							<td>
 								<span><?php
-									$measurement_units = ere_get_option('measurement_units','SqFt');
+									$measurement_units = ere_get_measurement_units();
 									echo sprintf( "%s %s", $property_land, $measurement_units ); ?></span>
 							</td>
 						</tr>

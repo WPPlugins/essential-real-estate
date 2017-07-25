@@ -18,7 +18,7 @@ global $property_data, $property_meta_data, $hide_property_fields;
 
                     <label for="property_type"><?php esc_html_e('Type', 'essential-real-estate');
                         echo ere_required_field('property_type'); ?></label>
-                    <select name="property_type" id="property_type">
+                    <select name="property_type" id="property_type" class="form-control">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-type'); ?>
                     </select>
                 </div>
@@ -29,7 +29,7 @@ global $property_data, $property_meta_data, $hide_property_fields;
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');?></label>
-                    <select  name="property_status" id="property_status">
+                    <select  name="property_status" id="property_status" class="form-control">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-status',false,false); ?>
                     </select>
                 </div>
@@ -42,7 +42,7 @@ global $property_data, $property_meta_data, $hide_property_fields;
                 <div class="form-group">
                     <label for="property_labels"><?php esc_html_e('Label', 'essential-real-estate');
                         echo ere_required_field('property_labels'); ?></label>
-                    <select name="property_labels" id="property_labels">
+                    <select name="property_labels" id="property_labels" class="form-control">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-labels'); ?>
                     </select>
                 </div>

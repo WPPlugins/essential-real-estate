@@ -123,7 +123,7 @@ $property_link = get_the_permalink();
 						<?php if(empty( $price_postfix ) && !empty( $property_size )):?>
 							<span class="price-per-unit">
 								<?php
-								$measurement_units = ere_get_option('measurement_units','SqFt');
+								$measurement_units = ere_get_measurement_units();
 								echo ere_get_format_money(round( $price / $property_size, 2 )).'/'.$measurement_units;
 								?>
 							</span>
@@ -181,9 +181,8 @@ $property_link = get_the_permalink();
 						<div class="property-area">
 							<div class="property-area-inner property-info-item-tooltip" data-toggle="tooltip" title="<?php esc_html_e( 'Size', 'essential-real-estate' ); ?>">
 								<span class="fa fa-arrows"></span>
-								<span class="hidden-md fs-12"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?>: </span>
 	                            <span class="property-info-value"><?php
-									$measurement_units = ere_get_option('measurement_units','SqFt');
+									$measurement_units = ere_get_measurement_units();
 									echo esc_attr( $property_size.' '.$measurement_units ) ?>
 		                                            </span>
 							</div>
@@ -194,7 +193,6 @@ $property_link = get_the_permalink();
 							<div class="property-bedrooms-inner property-info-item-tooltip" data-toggle="tooltip"
 							     title="<?php echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' )); ?>">
 								<span class="fa fa-hotel"></span>
-								<span class="hidden-md fs-12"><?php esc_html_e( 'Bedroom', 'essential-real-estate' ); ?>: </span>
 								<span class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></span>
 							</div>
 						</div>
@@ -204,7 +202,6 @@ $property_link = get_the_permalink();
 							<div class="property-bathrooms-inner property-info-item-tooltip" data-toggle="tooltip"
 						     title="<?php echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' )); ?>">
 								<span class="fa fa-bath"></span>
-								<span class="hidden-md fs-12"><?php esc_html_e( 'Bathroom', 'essential-real-estate' ); ?>: </span>
 	                            <span class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></span>
 							</div>
 						</div>
@@ -214,7 +211,6 @@ $property_link = get_the_permalink();
 							<div class="property-garage-inner property-info-item-tooltip" data-toggle="tooltip"
 						     title="<?php echo ere_get_number_text($property_garage, esc_html__( 'Garages', 'essential-real-estate' ), esc_html__( 'Garage', 'essential-real-estate' )); ?>">
 								<span class="fa fa-car"></span>
-								<span class="hidden-md fs-12"><?php esc_html_e( 'Garage', 'essential-real-estate' ); ?>: </span>
 	                            <span class="property-info-value"><?php echo esc_attr( $property_garage ) ?></span>
 							</div>
 						</div>

@@ -100,7 +100,7 @@ $property_item_class = array('property-item');
 													<p class="property-info-value"><?php echo esc_attr( $property_size ) ?>
 														<?php if ( isset( $property_size ) && ! empty( $property_size ) ): ?>
 															<span><?php
-																$measurement_units = ere_get_option('measurement_units','SqFt');
+																$measurement_units = ere_get_measurement_units();
 																echo esc_html($measurement_units); ?></span>
 														<?php endif; ?>
 													</p>

@@ -7,7 +7,7 @@
  */
 global $property_data, $property_meta_data, $hide_property_fields;
 $auto_property_id = ere_get_option('auto_property_id',0);
-$measurement_units = ere_get_option('measurement_units','SqFt');
+$measurement_units = ere_get_measurement_units();
 $additional_features = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_features', true);
 $additional_feature_title = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_feature_title', true);
 $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_feature_value', true);

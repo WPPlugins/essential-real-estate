@@ -48,7 +48,7 @@ $property_item_class = array(
                     $property_item_status = get_the_terms( get_the_ID(), 'property-status' );
 
                     $property_link = get_the_permalink();
-                    $measurement_units = ere_get_option('measurement_units', 'SqFt');
+                    $measurement_units = ere_get_measurement_units();
                     $property_avatar_class = array();
                     $property_item_content_class = array();
                     ?>

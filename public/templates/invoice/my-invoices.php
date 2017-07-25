@@ -53,7 +53,7 @@ if (function_exists('icl_translate')) {
         <div class="col-sm-2">
             <div class="form-group">
                 <label for="invoice_type"><?php esc_html_e('Invoice Type', 'essential-real-estate'); ?></label>
-                <select class="selectpicker" id="invoice_type" name="invoice_type">
+                <select class="selectpicker form-control" id="invoice_type" name="invoice_type">
                     <option
                         value="" <?php if ($invoice_type == '') echo ' selected' ?>><?php esc_html_e('All', 'essential-real-estate'); ?></option>
                     <option
@@ -70,7 +70,7 @@ if (function_exists('icl_translate')) {
         <div class="col-sm-2">
             <div class="form-group">
                 <label for="invoice_status"><?php esc_html_e('Payment Status', 'essential-real-estate'); ?></label>
-                <select class="selectpicker" id="invoice_status" name="invoice_status">
+                <select class="selectpicker form-control" id="invoice_status" name="invoice_status">
                     <option
                         value="" <?php if ($invoice_status == '') echo ' selected' ?>><?php esc_html_e('All', 'essential-real-estate'); ?></option>
                     <option
