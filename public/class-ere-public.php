@@ -164,12 +164,20 @@ if (!class_exists('ERE_Public')) {
                 $property_req_fields = array();
             }
             $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
+            $google_map_style = ere_get_option('googlemap_style', '');
+            $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
+            $default_marker=ere_get_option('marker_icon','');
+            if($default_marker!='')
+            {
+                $map_icons_path_marker=$default_marker['url'];
+            }
             $property_data = array(
                 'ajax_url' => ERE_AJAX_URL,
                 'googlemap_zoom_level'=>$googlemap_zoom_level,
+                'google_map_style'=>$google_map_style,
+                'googlemap_marker_icon'=>$map_icons_path_marker,
                 'upload_nonce' => wp_create_nonce('property_allow_upload'),
                 'fileTypeTitle' => esc_html__('Valid file formats', 'essential-real-estate'),
-                'msg_digits' => esc_html__('Please enter only digits', 'essential-real-estate'),
                 'max_property_images' => ere_get_option('max_property_images','10'),
                 'image_max_file_size' => ere_get_option('image_max_file_size','1000kb'),
                 'floor_name_text' => esc_html__('Floor Name', 'essential-real-estate'),

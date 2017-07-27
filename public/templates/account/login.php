@@ -4,8 +4,18 @@
  * User: trungpq
  * Date: 01/01/16
  * Time: 5:11 PM
+ * @var $atts
  */
+$redirect='my_profile';
+extract( shortcode_atts( array(
+    'redirect'       => 'my_profile'
+), $atts ) );
 wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login');
+$redirect_url = ere_get_permalink('my_profile');
+if($redirect!='my_profile')
+{
+    $redirect_url='';
+}
 ?>
 <div class="ere-login-wrap">
     <div id="ere_messages_login" class="ere_messages message"></div>
@@ -27,7 +37,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login');
         <?php wp_nonce_field('ere_login_nonce_ajax', 'ere_security_login'); ?>
         <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
         <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
-        <button type="submit"
+        <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
                 class="ere-login-button btn btn-primary btn-block"><?php esc_html_e('Login', 'essential-real-estate'); ?></button>
     </form>
     <hr>

@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.2.2 - July 25, 2017
+** New: Allow custom Measurement units
+** Fix: Problem with WPML plugin
+** New: Change style
+
 #### 1.2.1 - July 22, 2017
 ** New: Show/Hide/Arrange Search Fields
 ** New: Support Slider/Dropdown layout for Price, Size, Land Area Search Field

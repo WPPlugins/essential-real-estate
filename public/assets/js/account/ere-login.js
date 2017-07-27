@@ -7,6 +7,7 @@
             $('.ere-login-button').on('click', function (e) {
                 e.preventDefault();
                 var $form = $(this).parents('form');
+                var $redirect_url=$(this).data('redirect-url');
                 var $messages = $(this).parents('.ere-login-wrap').find('.ere_messages');
                 $.ajax({
                     type: 'post',
@@ -19,7 +20,14 @@
                     success: function (response) {
                         if (response.success) {
                             $messages.empty().append('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
-                            window.location.reload();
+                            if($redirect_url=='')
+                            {
+                                window.location.reload();
+                            }
+                            else
+                            {
+                                window.location.href = $redirect_url;
+                            }
                         } else {
                             $messages.empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                         }

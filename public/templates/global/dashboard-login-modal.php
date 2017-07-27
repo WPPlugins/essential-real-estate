@@ -6,7 +6,7 @@
             <?php
             $enable_register_tab = ere_get_option('enable_register_tab', 1);
             if($enable_register_tab==0):
-                echo do_shortcode('[ere_login]');
+                echo do_shortcode('[ere_login redirect="current_page"]');
             else:?>
             <ul class="nav nav-tabs">
                 <li class="active">
@@ -17,7 +17,7 @@
             </ul>
             <div class="tab-content ">
                 <div class="tab-pane active" id="login">
-                    <?php echo do_shortcode('[ere_login]'); ?>
+                    <?php echo do_shortcode('[ere_login redirect="current_page"]'); ?>
                 </div>
                 <div class="tab-pane" id="register">
                     <?php echo do_shortcode('[ere_register]'); ?>

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2017-07-25 09:56+0700\n"
+"POT-Creation-Date: 2017-07-27 10:22+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -89,8 +89,8 @@ msgstr ""
 #: admin/class-ere-admin.php:161 admin/class-ere-invoice-admin.php:188
 #: admin/class-ere-trans-log-admin.php:148
 #: admin/class-ere-user-package-admin.php:21
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1238
-#: includes/shortcodes/class-ere-vcmap.php:1553
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1249
+#: includes/shortcodes/class-ere-vcmap.php:1565
 #: public/partials/invoice/class-ere-invoice.php:152
 #: public/templates/invoice/my-invoices.php:60
 #: public/templates/payment/per-package.php:53
@@ -443,7 +443,7 @@ msgstr ""
 msgid "Floor"
 msgstr ""
 
-#: admin/class-ere-admin.php:444 public/class-ere-public.php:175
+#: admin/class-ere-admin.php:444 public/class-ere-public.php:183
 #: public/templates/property/edit-property/floors.php:40
 #: public/templates/property/submit-property/floors.php:33
 msgid "Floor Name"
@@ -453,7 +453,7 @@ msgstr ""
 msgid "Example Value: Ground Floor"
 msgstr ""
 
-#: admin/class-ere-admin.php:456 public/class-ere-public.php:180
+#: admin/class-ere-admin.php:456 public/class-ere-public.php:188
 msgid "Floor Price"
 msgstr ""
 
@@ -461,7 +461,7 @@ msgstr ""
 msgid "Example Value: 4200"
 msgstr ""
 
-#: admin/class-ere-admin.php:477 public/class-ere-public.php:176
+#: admin/class-ere-admin.php:477 public/class-ere-public.php:184
 msgid "Floor Size"
 msgstr ""
 
@@ -981,8 +981,8 @@ msgid "My Properties Page"
 msgstr ""
 
 #: admin/class-ere-admin.php:1334
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1254
-#: includes/shortcodes/class-ere-vcmap.php:1577
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1265
+#: includes/shortcodes/class-ere-vcmap.php:1589
 msgid "Advanced Search Page"
 msgstr ""
 
@@ -1914,8 +1914,8 @@ msgid "Kilometre"
 msgstr ""
 
 #: admin/class-ere-admin.php:2245
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1258
-#: includes/shortcodes/class-ere-vcmap.php:1583
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1269
+#: includes/shortcodes/class-ere-vcmap.php:1595
 #: public/class-ere-template-hooks.php:584
 #: public/templates/property/compare-listing.php:3
 msgid "Compare"
@@ -4892,8 +4892,8 @@ msgid "Done"
 msgstr ""
 
 #: includes/forms/class-ere-form-submit-property.php:76
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1246
-#: includes/shortcodes/class-ere-vcmap.php:1565
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1257
+#: includes/shortcodes/class-ere-vcmap.php:1577
 msgid "Submit Property"
 msgstr ""
 
@@ -4910,22 +4910,22 @@ msgid "Remove Upload"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:161
-#: includes/shortcodes/class-ere-vcmap.php:1639
+#: includes/shortcodes/class-ere-vcmap.php:1651
 msgid "Narrow "
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:162
-#: includes/shortcodes/class-ere-vcmap.php:1644
+#: includes/shortcodes/class-ere-vcmap.php:1656
 msgid "Enter "
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:182
-#: includes/shortcodes/class-ere-vcmap.php:1611
+#: includes/shortcodes/class-ere-vcmap.php:1623
 msgid "Narrow Type"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:184
-#: includes/shortcodes/class-ere-vcmap.php:1616
+#: includes/shortcodes/class-ere-vcmap.php:1628
 msgid "Enter type by names to narrow output."
 msgstr ""
 
@@ -5488,58 +5488,80 @@ msgstr ""
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1218
 #: includes/shortcodes/class-ere-vcmap.php:1523
 #: public/class-ere-template-hooks.php:492
-#: public/templates/account/login.php:31
+#: public/templates/account/login.php:41
 #: public/templates/global/dashboard-login.php:3
 msgid "Login"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1222
-#: includes/shortcodes/class-ere-vcmap.php:1529
+#: includes/shortcodes/class-ere-vcmap.php:1530
+msgid "Redirect Page"
+msgstr ""
+
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1223
+#: includes/shortcodes/class-ere-vcmap.php:1532
+msgid "After Login Redirect Page."
+msgstr ""
+
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1225
+#: includes/shortcodes/class-ere-vcmap.php:1534
+#: public/templates/global/dashboard-menu.php:34
+#: public/templates/widgets/login-menu/login-menu.php:23
+msgid "My Profile"
+msgstr ""
+
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1226
+#: includes/shortcodes/class-ere-vcmap.php:1535
+msgid "Current Page"
+msgstr ""
+
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1233
+#: includes/shortcodes/class-ere-vcmap.php:1541
 #: public/templates/account/register.php:50
 #: public/templates/global/dashboard-login-modal.php:15
 msgid "Register"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1226
-#: includes/shortcodes/class-ere-vcmap.php:1535
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1237
+#: includes/shortcodes/class-ere-vcmap.php:1547
 msgid "Profile"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1230
-#: includes/shortcodes/class-ere-vcmap.php:1541
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1241
+#: includes/shortcodes/class-ere-vcmap.php:1553
 msgid "Reset Password"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1234
-#: includes/shortcodes/class-ere-vcmap.php:1547
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1245
+#: includes/shortcodes/class-ere-vcmap.php:1559
 msgid "My Invoice"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1242
-#: includes/shortcodes/class-ere-vcmap.php:1559
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1253
+#: includes/shortcodes/class-ere-vcmap.php:1571
 msgid "My Properties"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1250
-#: includes/shortcodes/class-ere-vcmap.php:1571
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1261
+#: includes/shortcodes/class-ere-vcmap.php:1583
 msgid "My Favorites"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1262
-#: includes/shortcodes/class-ere-vcmap.php:1589
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1273
+#: includes/shortcodes/class-ere-vcmap.php:1601
 #: public/templates/widgets/login-menu/login-menu.php:54
 msgid "My Saved Searches"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1272
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1283
 msgid "ERE Shortcodes"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1274
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1285
 msgid "Choose a shortcode"
 msgstr ""
 
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:1306
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:1317
 msgid "Insert Shortcode"
 msgstr ""
 
@@ -5556,8 +5578,6 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1250
 #: includes/shortcodes/class-ere-vcmap.php:1459
 #: includes/shortcodes/class-ere-vcmap.php:1526
-#: includes/shortcodes/class-ere-vcmap.php:1532
-#: includes/shortcodes/class-ere-vcmap.php:1538
 #: includes/shortcodes/class-ere-vcmap.php:1544
 #: includes/shortcodes/class-ere-vcmap.php:1550
 #: includes/shortcodes/class-ere-vcmap.php:1556
@@ -5567,6 +5587,8 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1580
 #: includes/shortcodes/class-ere-vcmap.php:1586
 #: includes/shortcodes/class-ere-vcmap.php:1592
+#: includes/shortcodes/class-ere-vcmap.php:1598
+#: includes/shortcodes/class-ere-vcmap.php:1604
 msgid "ERE Shortcode"
 msgstr ""
 
@@ -6338,7 +6360,7 @@ msgstr ""
 msgid "'"
 msgstr ""
 
-#: public/class-ere-public.php:116 public/class-ere-public.php:205
+#: public/class-ere-public.php:116 public/class-ere-public.php:213
 msgid "Processing, Please wait..."
 msgstr ""
 
@@ -6358,7 +6380,7 @@ msgstr ""
 msgid "Compare Page Not Found!"
 msgstr ""
 
-#: public/class-ere-public.php:152 public/class-ere-public.php:171
+#: public/class-ere-public.php:152 public/class-ere-public.php:180
 msgid "Valid file formats"
 msgstr ""
 
@@ -6375,37 +6397,33 @@ msgid ""
 "Are you sure you want to leave agent account and comeback normal account."
 msgstr ""
 
-#: public/class-ere-public.php:172
-msgid "Please enter only digits"
-msgstr ""
-
-#: public/class-ere-public.php:177
+#: public/class-ere-public.php:185
 msgid "Floor Size Postfix"
 msgstr ""
 
-#: public/class-ere-public.php:178
+#: public/class-ere-public.php:186
 msgid "Floor Bedrooms"
 msgstr ""
 
-#: public/class-ere-public.php:179
+#: public/class-ere-public.php:187
 msgid "Floor Bathrooms"
 msgstr ""
 
-#: public/class-ere-public.php:181
+#: public/class-ere-public.php:189
 msgid "Floor Price Postfix"
 msgstr ""
 
-#: public/class-ere-public.php:182
+#: public/class-ere-public.php:190
 #: public/templates/property/edit-property/floors.php:125
 #: public/templates/property/submit-property/floors.php:107
 msgid "Floor Image"
 msgstr ""
 
-#: public/class-ere-public.php:183
+#: public/class-ere-public.php:191
 msgid "Floor Description"
 msgstr ""
 
-#: public/class-ere-public.php:184
+#: public/class-ere-public.php:192
 #: public/templates/property/edit-property/floors.php:138
 #: public/templates/property/edit-property/media.php:91
 #: public/templates/property/submit-property/floors.php:118
@@ -6890,35 +6908,35 @@ msgstr ""
 msgid "Max Price"
 msgstr ""
 
-#: public/templates/account/login.php:15
+#: public/templates/account/login.php:25
 #: public/templates/account/register.php:17
 msgid "Username"
 msgstr ""
 
-#: public/templates/account/login.php:19
+#: public/templates/account/login.php:29
 #: public/templates/account/register.php:27
 msgid "Password"
 msgstr ""
 
-#: public/templates/account/login.php:24
+#: public/templates/account/login.php:34
 msgid "Remember me"
 msgstr ""
 
-#: public/templates/account/login.php:29
+#: public/templates/account/login.php:39
 msgid "Lost password"
 msgstr ""
 
-#: public/templates/account/login.php:41
+#: public/templates/account/login.php:51
 #: public/templates/account/reset-password.php:15
 msgid "Enter your username or email"
 msgstr ""
 
-#: public/templates/account/login.php:44
+#: public/templates/account/login.php:54
 #: public/templates/account/reset-password.php:18
 msgid "Get new password"
 msgstr ""
 
-#: public/templates/account/login.php:47
+#: public/templates/account/login.php:57
 msgid "Back to Login"
 msgstr ""
 
@@ -7086,11 +7104,6 @@ msgstr ""
 #: public/templates/global/dashboard-menu.php:27
 #: public/templates/widgets/login-menu/login-menu.php:39
 msgid "Add New Property"
-msgstr ""
-
-#: public/templates/global/dashboard-menu.php:34
-#: public/templates/widgets/login-menu/login-menu.php:23
-msgid "My Profile"
 msgstr ""
 
 #: public/templates/global/dashboard-menu.php:40

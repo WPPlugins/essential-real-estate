@@ -1215,7 +1215,18 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			);
 			$ere_shortcodes['ere_login'] = array(
 				'type' => 'custom',
-				'title' => __('Login', 'essential-real-estate')
+				'title' => __('Login', 'essential-real-estate'),
+				'attr' => array(
+					'redirect' => array(
+						'type' => 'select',
+						'title' => esc_html__('Redirect Page', 'essential-real-estate'),
+						'des' => esc_html__('After Login Redirect Page.', 'essential-real-estate'),
+						'values' => array(
+							'my_profile' => esc_html__('My Profile', 'essential-real-estate'),
+							'current_page' => esc_html__('Current Page', 'essential-real-estate')
+						)
+					)
+				)
 			);
 			$ere_shortcodes['ere_register'] = array(
 				'type' => 'custom',

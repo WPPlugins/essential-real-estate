@@ -24,9 +24,9 @@ if (!class_exists('ERE_Shortcode_Account')) {
 		/**
 		 * Login shortcode
 		 */
-		public function login_shortcode()
+		public function login_shortcode($atts)
 		{
-			return ere_get_template_html('account/login.php');
+			return ere_get_template_html('account/login.php', array('atts' => $atts));
 		}
 
 		/**

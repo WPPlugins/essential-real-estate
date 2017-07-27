@@ -1748,7 +1748,7 @@ li.right {
 .ere-reset-password-wrap .btn-primary:hover,
 .ere-reset-password-wrap .btn-primary:active,
 .ere-reset-password-wrap .btn-primary:focus {
-    background: transparent;
+    background: transparent !important;
     color: #fb6a19;
     border-color: #fb6a19;
 }

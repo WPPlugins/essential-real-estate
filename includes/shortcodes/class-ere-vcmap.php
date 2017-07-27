@@ -1523,7 +1523,19 @@ if (!class_exists('ERE_Vc_map')) {
                 'name' => esc_html__('Login', 'essential-real-estate'),
                 'base' => 'ere_login',
                 'icon' => 'fa fa-user',
-                'category' => esc_html__('ERE Shortcode', 'essential-real-estate')
+                'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
+                'params' => array(
+                    array(
+                        'type' => 'dropdown',
+                        'heading' => esc_html__('Redirect Page', 'essential-real-estate'),
+                        'param_name' => 'redirect',
+                        'description' => esc_html__('After Login Redirect Page.', 'essential-real-estate'),
+                        'value' => array(
+                            esc_html__('My Profile', 'essential-real-estate') => 'my_profile',
+                            esc_html__('Current Page', 'essential-real-estate') => 'current_page',
+                        ),
+                    ),
+                )
             ));
             vc_map(array(
                 'name' => esc_html__('Register', 'essential-real-estate'),
