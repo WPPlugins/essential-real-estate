@@ -97,10 +97,10 @@ $measurement_units = ere_get_measurement_units();
             <table class="additional-block">
                 <thead>
                 <tr>
-                    <td></td>
+                    <td class="ere-column-action"></td>
                     <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
                     <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
-                    <td></td>
+                    <td class="ere-column-action"></td>
                 </tr>
                 </thead>
                 <tbody id="ere_additional_details">

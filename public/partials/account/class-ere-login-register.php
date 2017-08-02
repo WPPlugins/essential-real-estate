@@ -35,7 +35,8 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid username', 'essential-real-estate') ) );
                 wp_die();
             }
-
+            //recaptcha
+            if (ere_enable_captcha('login')) {do_action('ere_verify_recaptcha');}
             wp_clear_auth_cookie();
 
             $remember = ($remember == 'on') ? true : false;
@@ -116,7 +117,8 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid email address.', 'essential-real-estate') ) );
                 wp_die();
             }
-
+            //recaptcha
+            if (ere_enable_captcha('register')) {do_action('ere_verify_recaptcha');}
             if( $enable_password==1){
                 $user_pass         = trim( sanitize_text_field(wp_kses( $_POST['register_pass'] ,$allowed_html) ) );
                 $user_pass_retype  = trim( sanitize_text_field(wp_kses( $_POST['register_pass_retype'] ,$allowed_html) ) );
@@ -193,6 +195,8 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode(array( 'success' => false, 'message' => esc_html__('Enter a username or email address.', 'essential-real-estate') ) );
                 wp_die();
             }
+            //recaptcha
+            if (ere_enable_captcha('reset_password')) {do_action('ere_verify_recaptcha');}
             if ( strpos( $user_login, '@' ) ) {
                 $user_data = get_user_by( 'email', trim( $user_login ) );
                 if ( empty( $user_data ) ) {
@@ -239,7 +243,6 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode(array('success' => true, 'message' => esc_html__('Please, Check your email', 'essential-real-estate') ));
                 wp_die();
             }
-            return true;
         }
 
         /**

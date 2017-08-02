@@ -164,8 +164,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td class="row-sort"></td>
-                    <td class="sort-middle">
+                    <td colspan="3">
                         <div class="row">
                             <div class="col-sm-12 text-center">
                                 <button id="add-floors-row" data-increment="<?php echo esc_attr($row_num - 1); ?>"
@@ -175,7 +174,6 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                             </div>
                         </div>
                     </td>
-                    <td class="row-remove"></td>
                 </tr>
                 </tfoot>
             </table>

@@ -280,21 +280,19 @@ var ERE = ERE || {};
                 $(this).on('click', function (event) {
                     event.preventDefault();
                     var $this = $(this),
-                        $form = $this.closest('#contact-agent-form'),
-                        target_email = $('[name="target-email"]', $form).val(),
-                        property_url = $('[name="property-url"]', $form).val(),
-                        name = $('[name="name"]', $form).val(),
-                        phone = $('[name="phone"]', $form).val(),
-                        sender_email = $('[name="email"]', $form).val(),
-                        message = $('[name="message"]', $form).val(),
+                        $form = $(this).parents('form'),
+                        name = $('[name="sender_name"]', $form).val(),
+                        phone = $('[name="sender_phone"]', $form).val(),
+                        sender_email = $('[name="sender_email"]', $form).val(),
+                        message = $('[name="sender_msg"]', $form).val(),
                         error = false;
-                    if(name.trim().length === 0) {
+                    if(name == null || name.length === 0) {
                         $('.name-error', $form).removeClass('hidden');
                         error = true;
                     } else if(!$('.name-error', $form).hasClass('hidden')) {
                         $('.name-error', $form).addClass('hidden');
                     }
-                    if(phone.trim().length === 0) {
+                    if(phone == null || phone.length === 0) {
                         $('.phone-error', $form).removeClass('hidden');
                         error = true;
                     } else if(!$('.phone-error', $form).hasClass('hidden')) {
@@ -303,7 +301,7 @@ var ERE = ERE || {};
 
                     var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
-                    if(sender_email.trim().length === 0 || !re.test(sender_email)) {
+                    if(sender_email==null || sender_email.length === 0 || !re.test(sender_email)) {
                         $('.email-error', $form).removeClass('hidden');
                         if(sender_email.trim().length !== 0 && !re.test(sender_email)) {
                             $('.email-error', $form).text($('.email-error', $form).data('not-valid'));
@@ -314,7 +312,7 @@ var ERE = ERE || {};
                     } else if(!$('.email-error', $form).hasClass('hidden')) {
                         $('.email-error', $form).addClass('hidden');
                     }
-                    if(message.trim().length === 0) {
+                    if(message==null || message.length === 0) {
                         $('.message-error', $form).removeClass('hidden');
                         error = true;
                     } else if(!$('.message-error', $form).hasClass('hidden')) {
@@ -323,27 +321,27 @@ var ERE = ERE || {};
                     $this.button({
                         loadingText: '<span class="fa fa-spinner fa-spin"></span>'
                     });
-
                     if(!error) {
                         $this.button('loading');
                         $.ajax({
                             type: 'post',
-                            url: $form.attr('action'),
-                            data: {
-                                'action': 'ere_contact_agent_ajax',
-                                'target_email': target_email,
-                                'property_url': property_url,
-                                'sender_name': name,
-                                'sender_phone': phone,
-                                'sender_email': sender_email,
-                                'sender_msg': message
-                            },
-                            success: function( html ) {
-                                $('.form-messages', $form).text(html);
+                            url: ajax_url,
+                            dataType: 'json',
+                            data: $form.serialize(),
+                            success: function (response) {
+                                if (response.success) {
+                                } else {
+                                    if (typeof ere_reset_recaptcha == 'function') {
+                                        ere_reset_recaptcha();
+                                    }
+                                }
+                                $('.form-messages', $form).html(response.message);
                                 $this.button('reset');
                             },
-                            error: function() {
+                            error: function (xhr) {
                                 $this.button('reset');
+                                var err = eval("(" + xhr.responseText + ")");
+                                console.log(err.Message);
                             }
                         });
                     }

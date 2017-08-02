@@ -11,7 +11,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
 ?>
 <div class="ere-register-wrap">
     <div id="ere_messages_register" class="ere_messages message"></div>
-    <form>
+    <form method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
             <input id="register_username" name="username" class="form-control control-icon" type="text"
                    placeholder="<?php esc_html_e('Username', 'essential-real-estate'); ?>"/>
@@ -44,6 +44,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
                 </label>
             </div>
         </div>
+        <?php if (ere_enable_captcha('register')) {do_action('ere_generate_form_recaptcha');} ?>
         <?php wp_nonce_field('ere_register_nonce', 'ere_register_security'); ?>
         <input type="hidden" name="action" value="ere_register_ajax" id="register_action">
         <button type="submit"

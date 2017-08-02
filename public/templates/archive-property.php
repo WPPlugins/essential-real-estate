@@ -164,7 +164,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
     <div class="ere-property-wrap">
         <?php do_action('ere_archive_property_before_main_content'); ?>
         <div class="archive-property">
-            <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">
+            <div class="above-archive-property">
                 <?php do_action('ere_archive_property_heading', $total_post, $taxonomy_title, $agent_id, $author_id); ?>
                 <?php do_action('ere_archive_property_action', $taxonomy_name); ?>
             </div>

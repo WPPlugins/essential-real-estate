@@ -1,23 +1,9 @@
-.above-archive-property {
-	position: relative;
-}
-
-.archive-property-action {
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	z-index: 6;
-}
-.above-archive-property {
-	display: table;
-	width: 100%;
-}
-.above-archive-property > div {
-	display: table-cell;
-	vertical-align: bottom;
-}
 .above-archive-property .archive-property-action {
 	text-align: right;
+	margin-bottom: 30px;
+}
+.above-archive-property .ere-heading {
+	margin-bottom: 10px;
 }
 .above-archive-property .archive-property-action .archive-property-action-item {
 	display: inline-block;
@@ -205,7 +191,7 @@
 }
 @media ( max-width: 991px ) {
 	.above-archive-property .ere-heading {
-		margin-bottom: 40px !important;
+		margin-bottom: 30px !important;
 	}
 	.archive-property-action {
 		position: relative;
@@ -215,7 +201,6 @@
 		-o-transform: translateY(0);
 		-ms-transform: translateY(0);
 		transform: translateY(0);
-		margin-bottom: 60px;
 	}
 	.above-archive-property {
 		display: block;

@@ -91,13 +91,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property');
     endif;
     ?>
     <?php do_action('ere_after_submit_property'); ?>
-    <p>
-        <?php wp_nonce_field('ere_submit_property_action', 'ere_submit_property_nonce_field'); ?>
-        <input type="hidden" name="property_form" value="<?php echo esc_attr($form); ?>"/>
-        <input type="hidden" name="property_action" value="<?php echo esc_attr($action) ?>"/>
-        <input type="hidden" name="property_id" value="<?php echo esc_attr($property_id); ?>"/>
-        <input type="hidden" name="step" value="<?php echo esc_attr($step); ?>"/>
-        <input type="submit" name="submit_property" class="button"
-               value="<?php esc_attr_e($submit_button_text); ?>"/>
-    </p>
+    <?php wp_nonce_field('ere_submit_property_action', 'ere_submit_property_nonce_field'); ?>
+    <input type="hidden" name="property_form" value="<?php echo esc_attr($form); ?>"/>
+    <input type="hidden" name="property_action" value="<?php echo esc_attr($action) ?>"/>
+    <input type="hidden" name="property_id" value="<?php echo esc_attr($property_id); ?>"/>
+    <input type="hidden" name="step" value="<?php echo esc_attr($step); ?>"/>
+    <input type="submit" name="submit_property" class="button"
+           value="<?php esc_attr_e($submit_button_text); ?>"/>
 </form>

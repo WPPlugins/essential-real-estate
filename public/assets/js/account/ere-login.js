@@ -29,6 +29,9 @@
                                 window.location.href = $redirect_url;
                             }
                         } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
+                            }
                             $messages.empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                         }
                     },
@@ -41,17 +44,12 @@
 
             $('#ere_forgetpass').on('click',function (e) {
                 e.preventDefault();
-                var user_login = $('#username_or_email').val(),
-                    security = $('#ere_security_reset_password').val();
+                var $form = $(this).parents('form');
                 $.ajax({
                     type: 'post',
                     url: ajax_url,
                     dataType: 'json',
-                    data: {
-                        'action': 'ere_reset_password_ajax',
-                        'user_login': user_login,
-                        'ere_security_reset_password': security
-                    },
+                    data: $form.serialize(),
                     beforeSend: function () {
                         $('#ere_messages_reset_password').empty().append('<span class="success text-success"> ' + loading + '</span>');
                     },
@@ -59,6 +57,9 @@
                         if (response.success) {
                             $('#ere_messages_reset_password').empty().append('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
                         } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
+                            }
                             $('#ere_messages_reset_password').empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                         }
                     },
@@ -76,7 +77,7 @@
                     $reset_password_wrap = $login_wrap.next('.ere-reset-password-wrap');
                 setTimeout(function () {
                     $reset_password_wrap.slideDown('slow');
-                    $reset_password_wrap.find('#username_or_email').focus();
+                    $reset_password_wrap.find('#user_login').focus();
                     if($this.closest('.modal-dialog').length == 0) {
                         var contentTop = $reset_password_wrap.offset().top - 30;
                         $('html,body').animate({scrollTop: +contentTop + 'px'});

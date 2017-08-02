@@ -1,5 +1,5 @@
 .ere-property-slider .owl-carousel .owl-nav .owl-next:hover i {
-	color: #FFFFFF;
+	color: #FFFFFF !important;
 }
 .ere-property-slider .property-inner {
 	position: relative;

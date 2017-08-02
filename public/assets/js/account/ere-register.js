@@ -21,6 +21,9 @@
                         if (response.success) {
                             $messages.empty().append('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
                         } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
+                            }
                             $messages.empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                         }
                     },

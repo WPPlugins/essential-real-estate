@@ -28,7 +28,7 @@ $user_can_submit = ere_get_option('user_can_submit', 1);
         <?php endif; endif; ?>
     </div>
 </div>
-<ul class="nav nav-tabs">
+<ul class="nav nav-tabs mg-bottom-20">
     <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
         <li<?php if ($cur_menu == 'my_profile') echo ' class="active"' ?>>
             <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Profile', 'essential-real-estate'); ?></a>

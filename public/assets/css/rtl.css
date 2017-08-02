@@ -1670,10 +1670,6 @@ select {
 		padding-right: 0;
 	}
 }
-.archive-property-action {
-	left: 0;
-	right: auto;
-}
 .above-archive-property .archive-property-action {
 	text-align: left;
 }

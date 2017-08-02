@@ -19,7 +19,7 @@ if($redirect!='my_profile')
 ?>
 <div class="ere-login-wrap">
     <div id="ere_messages_login" class="ere_messages message"></div>
-    <form>
+    <form method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
             <input id="login_username" name="username" class="form-control control-icon"
                    placeholder="<?php esc_html_e('Username', 'essential-real-estate'); ?>" type="text"/>
@@ -37,6 +37,8 @@ if($redirect!='my_profile')
         <?php wp_nonce_field('ere_login_nonce_ajax', 'ere_security_login'); ?>
         <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
         <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
+
+        <?php if (ere_enable_captcha('login')) {do_action('ere_generate_form_recaptcha');} ?>
         <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
                 class="ere-login-button btn btn-primary btn-block"><?php esc_html_e('Login', 'essential-real-estate'); ?></button>
     </form>
@@ -44,15 +46,6 @@ if($redirect!='my_profile')
     <?php if( has_action('wordpress_social_login') ){ do_action( 'wordpress_social_login' ); } ?>
 </div>
 <div class="ere-reset-password-wrap" style="display: none">
-    <div id="ere_msg_reset" class="ere_messages message"></div>
-    <form>
-        <div class="form-group control-username">
-            <input name="username_or_email" id="username_or_email" class="form-control control-icon"
-                   placeholder="<?php esc_html_e('Enter your username or email', 'essential-real-estate'); ?>">
-            <?php wp_nonce_field('ere_reset_password_ajax_nonce', 'ere_security_reset_password'); ?>
-            <button type="button" id="ere_forgetpass"
-                    class="btn btn-primary btn-block"><?php esc_html_e('Get new password', 'essential-real-estate'); ?></button>
-        </div>
-    </form>
+    <?php echo ere_get_template_html('account/reset-password.php'); ?>
     <a href="javascript:;" class="ere-back-to-login"><?php esc_html_e('Back to Login','essential-real-estate')?></a>
 </div>

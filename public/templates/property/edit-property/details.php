@@ -122,10 +122,10 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             <table class="additional-block">
                 <thead>
                 <tr>
-                    <td>&nbsp</td>
+                    <td class="ere-column-action"></td>
                     <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
                     <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
-                    <td>&nbsp</td>
+                    <td class="ere-column-action"></td>
                 </tr>
                 </thead>
                 <tbody id="ere_additional_details">

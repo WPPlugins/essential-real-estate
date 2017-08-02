@@ -73,7 +73,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 			<a class="btn btn-primary btn-block" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($agent_id); ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View All Properties', 'essential-real-estate' ); ?></a>
 			<?php endif;?>
 		</div>
-		<div class="agent-content col-md-6 col-sm-12">
+		<div class="agent-content col-md-5 col-sm-12">
 			<div class="agent-content-top agent-title">
 				<?php if (!empty($agent_name)): ?>
 					<h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_attr($agent_name) ?></h2>
@@ -211,37 +211,40 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 					<?php endif; ?>
 			</div>
 		</div>
-		<div class="contact-agent col-md-3 col-sm-12">
+		<div class="contact-agent col-md-4 col-sm-12">
 			<div class="contact-agent-title">
-				<h4 class="uppercase fw-semi-bold fs-18"><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h4>
+				<h4 class="uppercase fw-semi-bold fs-18 mg-bottom-20"><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h4>
 			</div>
-			<form method="post" action="<?php echo ERE_AJAX_URL; ?>" id="contact-agent-form">
-				<input type="hidden" name="target-email" value="<?php echo esc_attr( $email ); ?>">
+			<form action="" method="POST" id="contact-agent-form">
+				<input type="hidden" name="target_email" value="<?php echo esc_attr( $email ); ?>">
 				<div class="form-group">
-					<input class="form-control" name="name" type="text"
+					<input class="form-control" name="sender_name" type="text"
 					       placeholder="<?php esc_html_e( 'Full Name', 'essential-real-estate' ); ?> *">
 					<div
 						class="hidden name-error form-error"><?php esc_html_e( 'Please enter your Name!', 'essential-real-estate' ); ?></div>
 				</div>
 				<div class="form-group">
-					<input class="form-control" name="phone" type="text"
+					<input class="form-control" name="sender_phone" type="text"
 					       placeholder="<?php esc_html_e( 'Phone Number', 'essential-real-estate' ); ?> *">
 					<div
 						class="hidden phone-error form-error"><?php esc_html_e( 'Please enter your Phone!', 'essential-real-estate' ); ?></div>
 				</div>
 				<div class="form-group">
-					<input class="form-control" name="email" type="email"
+					<input class="form-control" name="sender_email" type="email"
 					       placeholder="<?php esc_html_e( 'Email Adress', 'essential-real-estate' ); ?> *">
 					<div class="hidden email-error form-error"
 					     data-not-valid="<?php esc_html_e( 'Your Email address is not Valid!', 'essential-real-estate' ) ?>"
 					     data-error="<?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ) ?>"><?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ); ?></div>
 				</div>
 				<div class="form-group">
-						<textarea class="form-control" name="message" rows="5"
+						<textarea class="form-control" name="sender_msg" rows="5"
 						          placeholder="<?php esc_html_e( 'Message', 'essential-real-estate' ); ?> *"></textarea>
 					<div
 						class="hidden message-error form-error"><?php esc_html_e( 'Please enter your Message!', 'essential-real-estate' ); ?></div>
 				</div>
+				<?php wp_nonce_field('ere_contact_agent_ajax_nonce', 'ere_security_contact_agent'); ?>
+				<input type="hidden" name="action" id="contact_agent_action" value="ere_contact_agent_ajax">
+				<?php if (ere_enable_captcha('contact_agent')) {do_action('ere_generate_form_recaptcha');} ?>
 				<button type="submit"
 				        class="agent-contact-btn btn btn-block"><?php esc_html_e( 'Submit Request', 'essential-real-estate' ); ?></button>
 				<div class="form-messages"></div>

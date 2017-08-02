@@ -139,8 +139,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td class="row-sort"></td>
-                    <td class="sort-middle">
+                    <td colspan="3">
                         <div class="row">
                             <div class="col-sm-12 text-center">
                                 <button id="add-floors-row" data-increment="0" class="btn btn-primary"><i
@@ -149,7 +148,6 @@
                             </div>
                         </div>
                     </td>
-                    <td class="row-remove"></td>
                 </tr>
                 </tfoot>
             </table>

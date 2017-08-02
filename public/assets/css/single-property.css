@@ -4,11 +4,15 @@
 
 .property-info-action {
 	background-color: #f6f6f6;
-	padding: 9px 20px 1px;
 }
 
 .property-info-action > div {
 	display: inline-block;
+}
+
+.property-info-action .property-info, .property-info-action .property-action
+{
+	padding: 10px;
 }
 
 .property-info-action .property-info > div {
@@ -51,7 +55,7 @@
 .property-info-action .property-action {
 	float: right;
 	position: relative;
-	top: 3px;
+	top: 6px;
 }
 
 .property-info-action .property-action .property-action-inner {
@@ -157,6 +161,7 @@
 }
 .single-property .single-property-area .property-info-action .property-main-info {
 	position: static;
+	width: 100%;
 }
 .property-info-action .property-main-info {
 	padding: 19px 20px 10px 23px;
@@ -217,6 +222,8 @@
 	padding-left: 20px;
 	padding-right: 15px;
 	position: relative;
+	line-height: 23px;
+	height: 23px;
 }
 .property-info-action .property-main-info .property-status span:before {
 	position: absolute;

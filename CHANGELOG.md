@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.2.3 - July 31, 2017
+** New: Enable/Disable Google Captcha
+** New: Allow config Marker icon, MapStyle with google map on New Property page
+
 #### 1.2.2 - July 25, 2017
 ** New: Allow custom Measurement units
 ** Fix: Problem with WPML plugin

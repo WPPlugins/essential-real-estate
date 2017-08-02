@@ -43,6 +43,8 @@
 .above-archive-agent .archive-agent-action .search-box button {
 	padding: 7px 19px;
 	border-width: 1px;
+	line-height: 1;
+	height: 34px;
 }
 .above-archive-agent .archive-agent-action .search-box button:hover {
 	border-color: #222;
@@ -124,7 +126,7 @@
 .archive-agent-action .view-as {
 	display: inline-block;
 	position: relative;
-	top: 2px;
+	vertical-align: bottom;
 }
 
 .archive-agent-action .view-as span {

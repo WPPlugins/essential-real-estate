@@ -51,7 +51,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
 ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'));
 ?>
 <div class="row ere-my-profile-wrap">
-    <div class="col-md-9 col-sm-12">
+    <div class="col-md-8 col-sm-12">
         <div class="panel panel-default">
             <div class="panel-heading"><?php esc_html_e('Information', 'essential-real-estate'); ?></div>
             <div class="panel-body profile-wrap update-profile">
@@ -301,7 +301,7 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
             }
         }
         ?>
-        <div class="col-md-3 col-sm-6">
+        <div class="col-md-4 col-sm-6">
             <div class="panel panel-default">
                 <div class="panel-heading"><?php echo($heading); ?> </div>
                 <div class="panel-body">
@@ -327,14 +327,14 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
         <?php
     }
     if ($paid_submission_type == 'per_package' && $user_can_submit == 1): ?>
-        <div class="col-md-3 col-sm-6">
+        <div class="col-md-4 col-sm-6">
             <div class="panel panel-default">
                 <div class="panel-heading"><?php esc_html_e('My Listing Package', 'essential-real-estate'); ?></div>
                 <?php ere_get_template('widgets/my-package/my-package.php'); ?>
             </div>
         </div>
     <?php endif; ?>
-    <div class="col-md-3 col-sm-6">
+    <div class="col-md-4 col-sm-6">
         <div class="panel panel-default">
             <div class="panel-heading"><?php esc_html_e('Change password', 'essential-real-estate'); ?></div>
             <div class="panel-body profile-wrap change-password">

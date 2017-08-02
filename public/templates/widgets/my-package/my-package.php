@@ -23,7 +23,7 @@ if (!empty($package_id)) :
     $ere_package = new ERE_Package();
     $expired_date = $ere_package->get_expired_date($package_id, $user_id);
     ?>
-    <ul class="list-group">
+    <ul class="list-group ere-my-package">
         <li class="list-group-item"><span
                 class="badge"><?php echo esc_html($package_title) ?></span><?php esc_html_e('Package Name: ', 'essential-real-estate') ?>
         </li>

@@ -214,6 +214,22 @@ if (!class_exists('ERE_Public')) {
             );
             wp_localize_script(ERE_PLUGIN_PREFIX . 'payment', 'ere_payment_vars', $payment_data);
             wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix . '.js', array( 'jquery'), ERE_PLUGIN_VER, true );
+            $enable_captcha = ere_get_option('enable_captcha', array());
+            if (is_array($enable_captcha) && count($enable_captcha)>0) {
+                $recaptcha_src = esc_url_raw(add_query_arg(array(
+                    'render' => 'explicit',
+                    'onload' => 'ere_recaptcha_onload_callback'
+                ), 'https://www.google.com/recaptcha/api.js'));
+
+                // enqueue google reCAPTCHA API
+                wp_register_script(
+                    'ere-google-recaptcha',
+                    $recaptcha_src,
+                    array(),
+                    ERE_PLUGIN_VER,
+                    true
+                );
+            }
         }
 
         /**

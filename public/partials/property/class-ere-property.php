@@ -432,16 +432,20 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 		 * Contact agent
 		 */
 		public function contact_agent_ajax() {
+			check_ajax_referer('ere_contact_agent_ajax_nonce', 'ere_security_contact_agent');
 			$sender_phone = sanitize_text_field( $_POST['sender_phone'] );
 
 			$target_email = sanitize_email( $_POST['target_email'] );
 			$property_url = esc_url( $_POST['property_url'] );
 			$target_email = is_email( $target_email );
 			if ( ! $target_email ) {
-				esc_html_e( '%s Target Email address is not properly configured!', 'essential-real-estate' );
+				echo json_encode(array( 'success' => false, 'message' => esc_html__('Target Email address is not properly configured!', 'essential-real-estate') ) );
 				wp_die();
 			}
-
+			//recaptcha
+			if (ere_enable_captcha('contact_agent')||ere_enable_captcha('contact_agency')) {
+				do_action('ere_verify_recaptcha');
+			}
 			$sender_email = sanitize_email( $_POST['sender_email'] );
 
 			$sender_name = sanitize_text_field( $_POST['sender_name'] );
@@ -465,9 +469,9 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			$header .= 'From: ' . $sender_name . " <" . $sender_email . "> \r\n";
 
 			if ( wp_mail( $target_email, $email_subject, $email_body, $header ) ) {
-				esc_html_e( 'Message Sent Successfully!', 'essential-real-estate' );
+				echo json_encode(array('success' => true, 'message' => esc_html__('Message Sent Successfully!', 'essential-real-estate') ));
 			} else {
-				esc_html_e( 'Server Error: WordPress mail function failed!', 'essential-real-estate' );
+				echo json_encode(array( 'success' => false, 'message' => esc_html__('Server Error: WordPress mail function failed!', 'essential-real-estate') ) );
 			}
 			wp_die();
 		}

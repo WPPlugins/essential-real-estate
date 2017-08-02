@@ -628,6 +628,19 @@ if (!function_exists('ere_required_field')) {
     }
 }
 /**
+ * Required field
+ */
+if (!function_exists('ere_enable_captcha')) {
+    function ere_enable_captcha($form_submit)
+    {
+        $enable_captcha = ere_get_option('enable_captcha', array());
+        if (is_array($enable_captcha) && in_array($form_submit, $enable_captcha)) {
+            return true;
+        }
+        return false;
+    }
+}
+/**
  * get_taxonomy_target_by_id
  */
 if (!function_exists('ere_get_taxonomy_target_by_id')) {

@@ -1098,6 +1098,7 @@ if (!class_exists('ERE_Admin')) {
                         $this->payment_complete_option(),
                         $this->invoices_option(),
                         $this->google_map_option(),
+                        $this->captcha_option(),
                         $this->search_option($cities),
                         $this->property_page_option(),
                         $this->agent_page_option(),
@@ -2234,7 +2235,6 @@ if (!class_exists('ERE_Admin')) {
                 )
             ));
         }
-
         /**
          * @return mixed|void
          */
@@ -2637,7 +2637,10 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'googlemap_style',
                             'type' => 'ace_editor',
                             'title' => esc_html__('Style for Google Map', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Use https://snazzymaps.com/ to create styles', 'essential-real-estate'),
+                            'subtitle' => sprintf( __( 'Use %s https://snazzymaps.com/ %s to create styles', 'framework' ),
+                                '<a href="https://snazzymaps.com/" target="_blank">',
+                                '</a>'
+                            ),
                             'default' => '',
                             'mode' => 'plain'
                         ),
@@ -2657,6 +2660,56 @@ if (!class_exists('ERE_Admin')) {
                         ),
                     ),
                     apply_filters('ere_register_option_google_map_bottom', array())
+                )
+            ));
+        }
+
+        /**
+         * @return mixed|void
+         */
+        private function captcha_option()
+        {
+            return apply_filters('ere_register_option_captcha', array(
+                'id' => 'ere_captcha_option',
+                'title' => esc_html__('Google Captcha', 'essential-real-estate'),
+                'icon' => 'dashicons-lock',
+                'fields' => array_merge(
+                //https://perishablepress.com/integrating-google-no-captcha-recaptcha-wordpress-forms/
+                    apply_filters('ere_register_option_captcha_top', array()),
+                    array(
+                        array(
+                            'id' => 'enable_captcha',
+                            'title' => esc_html__('Enable Google Captcha', 'essential-real-estate'),
+                            'subtitle' => sprintf( __( 'Enable Google Captcha for submit form. To get reCAPTCHA site key and secret key for your website by %s signing up here %s', 'essential-real-estate' ),
+                                '<a href="https://www.google.com/recaptcha/admin" target="_blank">',
+                                '</a>'),
+                            'type' => 'checkbox_list',
+                            'options' => array(
+                                'login' => esc_html__('Login', 'essential-real-estate'),
+                                'register' => esc_html__('Register', 'essential-real-estate'),
+                                'reset_password' => esc_html__('Reset Password', 'essential-real-estate'),
+                                'contact_agent' => esc_html__('Contact Agent', 'essential-real-estate'),
+                                'contact_agency' => esc_html__('Contact Agency', 'essential-real-estate'),
+                            ),
+                            'value_inline' => false,
+                            'default' => array()
+                        ),
+                        array(
+                            'id' => 'captcha_site_key',
+                            'type' => 'text',
+                            'title' => esc_html__('Site Key', 'essential-real-estate'),
+                            'subtitle' => '',
+                            'default' => '',
+                        ),
+                        array(
+                            'id' => 'captcha_secret_key',
+                            'type' => 'text',
+                            'title' => esc_html__('Secret Key', 'essential-real-estate'),
+                            'subtitle' => '',
+                            'default' => '',
+                        ),
+                    ),
+                    apply_filters('ere_register_option_captcha_bottom', array())
                 )
             ));
         }

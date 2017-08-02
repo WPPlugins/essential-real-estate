@@ -116,6 +116,8 @@ if (!class_exists('Essential_Real_Estate')) {
 
             require_once ERE_PLUGIN_DIR . 'includes/class-ere-schedule.php';
 
+            require_once ERE_PLUGIN_DIR . 'includes/class-ere-captcha.php';
+
             $this->forms = new ERE_Forms();
         }
         /**
@@ -390,6 +392,11 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('init', $schedule, 'scheduled_hook');
             $this->loader->add_action('ere_per_listing_check_expire', $schedule, 'per_listing_check_expire');
             $this->loader->add_action('ere_saved_search_check_result', $schedule, 'saved_search_check_result');
+
+            $captcha= new ERE_Captcha();
+            $this->loader->add_action('wp_footer', $captcha, 'render_recaptcha');
+            $this->loader->add_action('ere_verify_recaptcha', $captcha, 'verify_recaptcha');
+            $this->loader->add_action('ere_generate_form_recaptcha', $captcha, 'form_recaptcha');
         }
         /**
          * Run the loader to execute all of the hooks with WordPress

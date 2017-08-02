@@ -18,7 +18,7 @@ global $hide_property_fields;
                 </div>
             </div>
         </div>
-        <div id="ere-gallery-plupload-container" class="media-drag-drop">
+        <div id="ere-gallery-plupload-container" class="media-drag-drop mg-bottom-20">
             <h4>
                 <i class="fa fa-cloud-upload"></i> <?php esc_html_e('Drag and drop images here', 'essential-real-estate'); ?>
             </h4>
@@ -28,16 +28,16 @@ global $hide_property_fields;
         </div>
         <div id="ere-gallery-errors-log"></div>
         <?php if (!in_array("property_video_url", $hide_property_fields)) { ?>
-        <div class="property-video-url mg-top-40">
+        <div class="property-video-url mg-bottom-20">
             <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
             <input type="text" class="form-control" name="property_video_url" id="property_video_url"
                    placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>">
         </div>
         <?php } ?>
         <?php if (!in_array("property_image_360", $hide_property_fields)) : ?>
-        <div class="property-image-360 mg-top-40 row">
+        <div class="property-image-360 mg-bottom-20 row">
             <div class="col-md-8 col-sm-6">
-                <h4><?php esc_html_e('Image 360', 'essential-real-estate'); ?></h4>
+                <label for="image_360_url"><?php esc_html_e('Image 360', 'essential-real-estate'); ?></label>
                 <div id="ere-image-360-plupload-container" class="file-upload-block">
                     <input
                         name="property_image_360_url"
