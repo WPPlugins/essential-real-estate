@@ -69,34 +69,21 @@
                     }
                 });
             });
-            $('.ere-reset-password-wrap').slideUp('slow');
             $('.ere-reset-password').off('click').on('click', function (event) {
                 event.preventDefault();
                 var $this = $(this),
                     $login_wrap = $this.closest('.ere-login-wrap').slideUp('slow'),
                     $reset_password_wrap = $login_wrap.next('.ere-reset-password-wrap');
-                setTimeout(function () {
                     $reset_password_wrap.slideDown('slow');
                     $reset_password_wrap.find('#user_login').focus();
-                    if($this.closest('.modal-dialog').length == 0) {
-                        var contentTop = $reset_password_wrap.offset().top - 30;
-                        $('html,body').animate({scrollTop: +contentTop + 'px'});
-                    }
-                }, 500);
             });
             $('.ere-back-to-login').off('click').on('click', function (event) {
                 event.preventDefault();
                 var $this = $(this),
                     $reset_password_wrap = $this.closest('.ere-reset-password-wrap').slideUp('slow'),
                     $login_wrap = $reset_password_wrap.prev('.ere-login-wrap');
-                setTimeout(function () {
                     $login_wrap.slideDown('slow');
                     $login_wrap.find('#login_username').focus();
-                    if($this.closest('#ere_signin_modal').length == 0) {
-                        var contentTop = $login_wrap.offset().top - 30;
-                        $('html,body').animate({scrollTop: +contentTop + 'px'});
-                    }
-                }, 500);
             });
             $('#ere_signin_modal').on('shown.bs.modal', function () {
                 $('.ere-back-to-login', $('#ere_signin_modal')).click();

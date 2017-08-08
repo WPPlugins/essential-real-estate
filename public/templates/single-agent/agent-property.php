@@ -7,7 +7,7 @@ $agent_post_meta_data = get_post_custom( get_the_ID());
 $agent_id = get_the_ID();
 $property_of_agent_layout_style = ere_get_option('property_of_agent_layout_style', 'property-grid');
 $property_of_agent_items_amount = ere_get_option('property_of_agent_items_amount', 6);
-$property_of_agent_image_size = ere_get_option('property_of_agent_image_size', '280x180');
+$property_of_agent_image_size = ere_get_option('property_of_agent_image_size', '330x180');
 $property_of_agent_show_paging = ere_get_option('property_of_agent_show_paging', array());
 
 $property_of_agent_column_lg = ere_get_option('property_of_agent_column_lg', '3');

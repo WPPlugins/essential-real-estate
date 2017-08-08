@@ -1,8 +1,5 @@
 
 .ere-property-slider {
-    .owl-carousel .owl-nav .owl-next:hover i{
-	  color: #FFFFFF !important;
-	}
 	.property-inner {
 		position: relative;
 		.block-center {
@@ -36,7 +33,7 @@
 			.property-price {
 				font-weight: 700;
 			}
-			.property-position {
+			.property-location {
 				i {
 					margin-right: 5px;
 				}
@@ -116,14 +113,14 @@
 				.property-status {
 					display: inline-block;
 				}
-				.property-position {
+				.property-location {
 					text-align: right;
 					padding-left: 20px;
 					span {
 						color: #fff;
 					}
 				}
-				.property-position
+				.property-location
 				.property-status {
 					position: relative;
 					top: -3px;
@@ -195,6 +192,13 @@
 				right: auto;
 				left: 9px;
 				background-color: #f6f6f6;
+			    &:hover
+				{
+				  background-color: #FFFFFF !important;
+				  &:after {
+					border-bottom-color: #FFFFFF !important;
+				  }
+				}
 				&:after {
 					border-bottom-color: #f6f6f6;
 				}
@@ -241,12 +245,12 @@
 				.property-status {
 					display: inline-block;
 				}
-				.property-position {
+				.property-location {
 					span {
 						color: #bababa;
 					}
 				}
-				.property-position
+				.property-location
 				.property-status {
 					position: relative;
 					top: -3px;
@@ -371,11 +375,11 @@
 					.property-status {
 						display: inline-block;
 					}
-					.property-position {
+					.property-location {
 						text-align: left;
 						padding-left: 0;
 					}
-					.property-position
+					.property-location
 					.property-status {
 						position: static;
 					}

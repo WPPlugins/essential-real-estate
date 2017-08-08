@@ -37,9 +37,20 @@ $user_website_url = get_the_author_meta('user_url', $user_id);
 $user_position = get_the_author_meta(ERE_METABOX_PREFIX . 'author_position', $user_id);
 $user_custom_picture = get_the_author_meta(ERE_METABOX_PREFIX . 'author_custom_picture', $user_id);
 $author_picture_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_picture_id', $user_id);
-if (empty($user_custom_picture)) {
-    $user_custom_picture = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+$no_avatar_src= ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+$width = get_option('thumbnail_size_w'); $height = get_option('thumbnail_size_h');
+$default_avatar=ere_get_option('default_user_avatar','');
+if($default_avatar!='')
+{
+    if(is_array($default_avatar)&& $default_avatar['url']!='')
+    {
+        $resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+        if ($resize != null && is_array($resize)) {
+            $no_avatar_src = $resize['url'];
+        }
+    }
 }
+
 $current_user_meta = get_user_meta($user_id);
 $user_data = get_userdata($user_id);
 $role = $user_data->roles[0];
@@ -63,11 +74,16 @@ ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_profile'))
                                 if (!empty($author_picture_id)) {
                                     $author_picture_id = intval($author_picture_id);
                                     if ($author_picture_id) {
-                                        echo wp_get_attachment_image($author_picture_id);
-                                        echo '<input type="hidden" class="profile-pic-id" id="profile-pic-id" name="profile-pic-id" value="' . esc_attr($author_picture_id) . '"/>';
+                                        $avatar_src = ere_image_resize_id($author_picture_id, $width, $height, true);
+                                        ?>
+                                        <img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>" id="profile-image" src="<?php echo esc_url($avatar_src); ?>" onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';" alt="<?php esc_attr_e('User Avatar','essential-real-estate') ?>" >
+                                        <input type="hidden" class="profile-pic-id" id="profile-pic-id" name="profile-pic-id" value="<?php echo esc_attr($author_picture_id); ?>"/>
+                                        <?php
                                     }
                                 } else {
-                                    print '<img width="' . get_option('thumbnail_size_w') . '" height="' . get_option('thumbnail_size_h') . '" id="profile-image" src="' . esc_url($user_custom_picture) . '" alt="user image" >';
+                                    ?>
+                                    <img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>" id="profile-image" src="<?php echo esc_url($user_custom_picture); ?>" onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';" alt="<?php esc_attr_e('User Avatar','essential-real-estate') ?>" >
+                                    <?php
                                 }
                                 ?>
                             </div>

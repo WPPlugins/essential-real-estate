@@ -68,7 +68,7 @@ if (!empty($property_ids)) {
 		$measurement_units = ere_get_measurement_units();
 		$property_item .= '<th><div class="property-inner">';
 		if (!empty($avatar_src)) {
-			$property_item .= '<div class="property-avatar">
+			$property_item .= '<div class="property-image">
 									<a href="' . $property_link . '" title="' . get_the_title() . '"></a>
 									<img src="' . $avatar_src . '" alt="' . get_the_title() . '" title="' . get_the_title() . '">
 								</div>';
@@ -91,7 +91,7 @@ if (!empty($property_ids)) {
 								<h4 class="property-title fs-18"><a href="' . $property_link . '" title="' . get_the_title() . '">' . get_the_title() . '</a></h4>
 								<div class="property-info">
 									<span class="property-price fs-16">' . ere_get_format_money( $price ) . '</span>
-									<div class="property-position">
+									<div class="property-location" title="' . $property_address . '">
 										<i class="fa fa-map-marker"></i>
 										<span>' . $property_address . '</span>
 									</div>

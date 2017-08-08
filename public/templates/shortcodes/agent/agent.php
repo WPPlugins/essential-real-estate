@@ -1,4 +1,7 @@
 <?php
+/**
+ * @var $atts
+ */
 $agencies = $layout_style = $item_amount = $items = $image_size = $show_paging = $dots = $nav = $nav_position = $autoplay = $autoplaytimeout =
 $items_md = $items_sm = $items_xs = $items_mb = $paged = $post_not_in = $el_class = '';
 
@@ -109,6 +112,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 		<?php if ($data->have_posts()): ?>
 			<div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
 				<?php
+				$no_avatar_src= ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+				$default_avatar=ere_get_option('default_user_avatar','');
 				while ($data->have_posts()): $data->the_post();
 					$agent_id = get_the_ID();
 					$agent_name = get_the_title();
@@ -136,15 +141,22 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 					$avatar_id = get_post_thumbnail_id($agent_id);
 					$avatar_src = $default_avatar_src = '';
 					$item_class = '';
-					$width = '';
-					$height = '';
+					$width = 270;
+					$height = 340;
 					if (preg_match('/\d+x\d+/', $image_size)) {
 						$image_sizes = explode('x', $image_size);
 						$width = $image_sizes[0];
 						$height = $image_sizes[1];
-						$avatar_src = ere_image_resize_id($avatar_id, $image_sizes[0], $image_sizes[1], true);
-						if (empty($avatar_src)) {
-							$default_avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+						$avatar_src = ere_image_resize_id($avatar_id, $width, $height, true);
+						if($default_avatar!='')
+						{
+							if(is_array($default_avatar)&& $default_avatar['url']!='')
+							{
+								$resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+								if ($resize != null && is_array($resize)) {
+									$no_avatar_src = $resize['url'];
+								}
+							}
 						}
 					} else {
 						if (!in_array($image_size, array('full', 'thumbnail'))) {
@@ -153,34 +165,31 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 						$avatar_src = wp_get_attachment_image_src($avatar_id, $image_size);
 						if ($avatar_src && !empty($avatar_src[0])) {
 							$avatar_src = $avatar_src[0];
-							list( $width, $height ) = getimagesize( $avatar_src );
-						} else {
-							$default_avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
 						}
-					}
-					$padding_bottom = '';
-					if(!empty( $default_avatar_src )) {
-						if(empty( $width ) || empty( $height )) {
-							$padding_bottom = 'padding-bottom: 125.93%';
-						} else {
-							$padding_bottom = 'padding-bottom: '.round(($height/$width)*100, 2).'%';
+						if (!empty($avatar_src)) {
+							list($width, $height) = getimagesize($avatar_src);
+						}
+						if($default_avatar!='')
+						{
+							if(is_array($default_avatar)&& $default_avatar['url']!='')
+							{
+								$no_avatar_src = $default_avatar['url'];
+							}
 						}
 					}
 
 					?>
 					<div class="agent-item <?php echo esc_attr($gf_item_wrap) ?>">
 						<div class="agent-item-inner">
-							<?php if(!empty( $avatar_src )) : ?>
-								<div class="agent-avatar text-center">
-									<img width="<?php echo esc_attr($width) ?>"
-										 height="<?php echo esc_attr($height) ?>"
-										 src="<?php echo esc_url($avatar_src) ?>"
-										 alt="<?php echo esc_attr($agent_name) ?>"
-										 title="<?php echo esc_attr($agent_name) ?>">
-								</div>
-							<?php else: ?>
-								<div class="agent-avatar agent-avatar-bg" style="background-image: url(<?php echo esc_url($default_avatar_src) ?>);<?php echo esc_attr( $padding_bottom ) ?>"></div>
-							<?php endif; ?>
+							<div class="agent-avatar text-center">
+								<a title="<?php echo esc_attr($agent_name) ?>"
+								   href="<?php echo esc_url($agent_link) ?>"><img width="<?php echo esc_attr($width) ?>"
+									 height="<?php echo esc_attr($height) ?>"
+									 onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
+									 src="<?php echo esc_url($avatar_src) ?>"
+									 alt="<?php echo esc_attr($agent_name) ?>"
+									 title="<?php echo esc_attr($agent_name) ?>"></a>
+							</div>
 							<div class="agent-content">
 							<div class="agent-info">
 								<?php if (!empty($agent_name)): ?>
@@ -264,6 +273,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 					<div class="agent-paging-wrap" data-admin-url="<?php echo ERE_AJAX_URL; ?>"
 						 data-layout="<?php echo esc_attr($layout_style); ?>"
 						 data-item-amount="<?php echo esc_attr($item_amount); ?>"
+						 data-image-size="<?php echo esc_attr($image_size); ?>"
 						 data-items="<?php echo esc_attr($items); ?>"
 						 data-show-paging="<?php echo esc_attr($show_paging); ?>"
 						 data-post-not-in="<?php echo esc_attr($post_not_in); ?>">

@@ -14,7 +14,10 @@ $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.
 $default_marker=ere_get_option('marker_icon','');
 if($default_marker!='')
 {
-	$map_icons_path_marker=$default_marker['url'];
+	if(is_array($default_marker)&& $default_marker['url']!='')
+	{
+		$map_icons_path_marker=$default_marker['url'];
+	}
 }
 wp_enqueue_script('google-map');
 $google_map_style = ere_get_option('googlemap_style', '');

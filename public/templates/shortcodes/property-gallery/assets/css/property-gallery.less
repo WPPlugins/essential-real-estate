@@ -14,7 +14,7 @@
 	padding-left: 0;
 	padding-right: 0;
   }
-  .property-inner, .property-avatar {
+  .property-inner, .property-image {
 	height: 100%;
   }
   img {
@@ -60,7 +60,7 @@
 	  margin-top: 40px;
 	}
   }
-  .property-avatar {
+  .property-image {
 	position: relative;
 	overflow: hidden;
 	&:before {
@@ -109,8 +109,6 @@
   }
   .property-title {
 	margin-bottom: 10px;
-	max-height: 21px;
-	overflow: hidden;
 	a {
 	  font-weight: 500;
 	  color: #fff;
@@ -134,17 +132,14 @@
 	white-space: nowrap;
 	padding-right: 15px;
   }
-  .property-position {
+  .property-location {
 	span {
 	  color: #bababa;
 	  font-weight: 400;
 	}
   }
-  .property-position-inner {
-	max-height: 21px;
-  }
   &.color-dark {
-	.property-avatar {
+	.property-image {
 	  position: relative;
 	  &:before {
 		background-color: rgba(255,255,255, 0.8);
@@ -153,7 +148,7 @@
 	.property-title a {
 	  color: #222;
 	}
-	.property-price, .property-position span {
+	.property-price, .property-location span {
 	  color: #333;
 	}
   }

@@ -6,6 +6,7 @@
                 googlemap_zoom_level=ere_property_vars.googlemap_zoom_level,
                 google_map_style=ere_property_vars.google_map_style,
                 googlemap_marker_icon=ere_property_vars.googlemap_marker_icon,
+                googlemap_default_country=ere_property_vars.googlemap_default_country,
                 upload_nonce = ere_property_vars.upload_nonce,
                 fileTypeTitle = ere_property_vars.fileTypeTitle,
                 max_property_images = ere_property_vars.max_property_images,
@@ -116,6 +117,8 @@
                 $("#geocomplete").geocomplete({
                     map: ".map_canvas",
                     details: "form",
+                    country: googlemap_default_country,
+                    geocodeAfterResult: true,
                     types: ["geocode", "establishment"],
                     mapOptions: {
                         zoom: parseInt(googlemap_zoom_level),

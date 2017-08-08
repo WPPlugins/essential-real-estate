@@ -11,6 +11,6 @@
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <select name="status" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>"
             class="search-field form-control" data-default-value="">
-        <?php ere_get_taxonomy_slug('property-status', $request_status); ?>
+        <?php ere_get_property_status_search_slug($request_status); ?>
     </select>
 </div>

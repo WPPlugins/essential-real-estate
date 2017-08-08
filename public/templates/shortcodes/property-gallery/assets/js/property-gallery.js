@@ -112,6 +112,7 @@
 									columns: thisObject.parent().data('columns'),
 									property_type: thisObject.data('filter'),
 									item_amount: thisObject.parent().data('item-amount'),
+									image_size: thisObject.parent().data('image-size'),
 									color_scheme: thisObject.parent().data('color_scheme')
 								},
 								success: function (html) {

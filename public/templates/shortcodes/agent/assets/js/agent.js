@@ -27,6 +27,7 @@
 								layout: data_contain.data('layout'),
 								items: data_contain.data('items'),
 								item_amount: data_contain.data('item-amount'),
+								image_size: data_contain.data('image-size'),
 								show_paging: data_contain.data('show-paging'),
 								post_not_in: data_contain.data('post-not-in'),
 								paged: data_paged

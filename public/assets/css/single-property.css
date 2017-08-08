@@ -199,14 +199,14 @@
 .property-info-action .property-main-info .property-status {
 	display: inline-block;
 }
-.property-info-action .property-main-info .property-position {
+.property-info-action .property-main-info .property-location {
 	text-align: right;
 	padding-left: 20px;
 }
-.property-info-action .property-main-info .property-position i {
+.property-info-action .property-main-info .property-location i {
 	margin-right: 5px;
 }
-.property-info-action .property-main-info .property-position span {
+.property-info-action .property-main-info .property-location span {
 	color: #bababa;
 	font-weight: 400;
 }
@@ -241,7 +241,7 @@
 	.property-info-action .property-main-info .property-heading .property-info-block-inline > div {
 		display: block;
 	}
-	.property-info-action .property-main-info .property-position {
+	.property-info-action .property-main-info .property-location {
 		text-align: left;
 		padding-left: 0;
 	}
@@ -289,7 +289,7 @@
 	color: #fff;
 }
 
-.single-property-area .single-property-area-image-main .owl-next:after {
+.single-property-area .single-property-image-main .owl-next:after {
 	border-bottom-color: #fb6a19;
 }
 
@@ -384,28 +384,14 @@
 .single-property-area .property-tab .floor-info {
 	padding-top: 30px;
 }
-
-.single-property-area .agent-avatar {
-	background-position: center;
-	padding-bottom: 54%;
-	background-repeat: no-repeat;
-	background-size: contain;
-	position: relative;
+.single-property-area .agent-avatar
+{
+	text-align: center;
 }
-.single-property-area .agent-avatar a {
-	position: absolute;
-	top: 0;
-	left: 0;
+.single-property-area .agent-avatar img{
 	width: 100%;
-	height: 100%;
-}
-
-.single-property-area .agent-content {
-	background-color: #f6f6f6;
-	padding-left: 20px;
-	padding-right: 20px;
-	padding-bottom: 20px;
-	position: relative;
+	max-width: 300px;
+	height: auto;
 }
 
 .single-property-area .agent-content .agent-heading {
@@ -472,57 +458,14 @@
 .single-property-area .agent-content .agent_info > div {
 	margin-bottom: 9px;
 }
-
-.single-property-area .agent-content .agent_info > div:last-child {
-	margin-bottom: auto;
+.single-property-area .agent-content .agent_info
+{
+	margin-bottom: 40px;
 }
-
 .single-property-area .agent-content .description {
 	margin-top: 15px;
 }
 
-.single-property-area .agent-content .view-single-agent,
-.single-property-area .agent-content .view-my-properties{
-	position: absolute;
-	top: 100%;
-	padding: 8.5px 0;
-	color: #fff;
-	text-align: center;
-	font-weight: 400;
-	-webkit-transition: all 0.3s;
-	-moz-transition: all 0.3s;
-	-ms-transition: all 0.3s;
-	-o-transition: all 0.3s;
-	transition: all 0.3s;
-}
-.single-property-area .agent-content .view-single-agent
-{
-	left: 0;
-	width: 50%;
-	background-color: #222;
-	border: 2px solid #222;
-}
-.single-property-area .agent-content .view-my-properties
-{
-	right: 0;
-	width: 100%;
-	background-color: #fb6a19;
-	border: 2px solid #fb6a19;
-}
-
-.single-property-area .agent-content .view-single-agent + .view-my-properties {
-	width: 50%;
-}
-.single-property-area .agent-content .view-single-agent:hover {
-	color: #222;
-	background-color: transparent;
-	text-decoration: none;
-}
-.single-property-area .agent-content .view-my-properties:hover {
-	color: #fb6a19;
-	background-color: transparent;
-	text-decoration: none;
-}
 .single-property-area .contact-agent .contact-agent-title {
 	margin-bottom: 32px;
 }
@@ -543,10 +486,6 @@
 	margin-bottom: 0;
 }
 
-.single-property-area .contact-agent .form-group {
-	margin-bottom: 30px;
-}
-
 .single-property-area .contact-agent input,
 .single-property-area .contact-agent textarea {
 	-webkit-background-clip: padding-box;
@@ -557,9 +496,7 @@
 }
 
 .single-property-area .contact-agent textarea {
-	min-height: 151px;
 	max-width: 100%;
-	padding-top: 16px;
 }
 
 .single-property-area .contact-agent .agent-contact-btn:focus {
@@ -572,7 +509,6 @@
 
 .single-property-area .contact-agent .form-messages {
 	margin-top: 10px;
-	text-align: center;
 	font-weight: 500;
 	text-transform: uppercase;
 	color: #fb6a19;

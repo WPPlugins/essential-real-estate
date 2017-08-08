@@ -130,7 +130,7 @@ $measurement_units = ere_get_measurement_units();
 							<h3 class="property-title fs-24"><?php echo esc_attr( $title ); ?></h3>
 						<?php endif; ?>
 						<?php if ( ! empty( $property_address ) ): ?>
-							<div class="property-position">
+							<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 								<i class="fa fa-map-marker accent_color"></i>
 								<span><?php echo esc_attr( $property_address ) ?></span>
 							</div>

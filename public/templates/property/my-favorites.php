@@ -54,7 +54,7 @@ $property_item_class = array(
                     ?>
                     <div class="<?php echo join(' ', $property_item_class); ?>">
                         <div class="property-inner">
-                            <div class="property-avatar <?php echo join(' ', $property_avatar_class); ?>">
+                            <div class="property-image <?php echo join(' ', $property_avatar_class); ?>">
                                 <?php if (!empty($image_src)): ?>
                             <img width="330" height="180"
                                  src="<?php echo esc_url($image_src) ?>" alt="<?php the_title(); ?>"
@@ -124,7 +124,7 @@ $property_item_class = array(
                                         <span><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
                                     </div>
                                 <?php endif; ?>
-                                <div class="property-position">
+                                <div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
                                     <i class="fa fa-map-marker accent-color"></i>
                                     <span><?php echo esc_attr($property_address) ?></span>
                                 </div>

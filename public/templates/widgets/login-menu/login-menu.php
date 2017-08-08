@@ -22,26 +22,29 @@ if(!is_user_logged_in()):?>
                 <li<?php if ($cur_menu == 'my_profile') echo ' class="active"' ?>>
                     <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-info-circle accent-color"></i><?php esc_html_e('My Profile', 'essential-real-estate'); ?></a>
                 </li>
-            <?php endif; ?>
-            <?php if ($user_can_submit==1) : ?>
-                <?php if ($permalink = ere_get_permalink('my_properties')) : ?>
+            <?php endif;
+            if ($user_can_submit==1) :
+                if ($permalink = ere_get_permalink('my_properties')) : ?>
                     <li<?php if ($cur_menu == 'my_properties') echo ' class="active"' ?>>
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-list-alt accent-color"></i><?php esc_html_e('My Properties ', 'essential-real-estate');?></a>
                     </li>
-                <?php endif; ?>
-                <?php if ($permalink = ere_get_permalink('my_invoices')) : ?>
-                    <li<?php if ($cur_menu == 'my_invoices') echo ' class="active"' ?>>
-                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-credit-card accent-color"></i><?php esc_html_e('My Invoices ', 'essential-real-estate'); ?></a>
-                    </li>
-                <?php endif; ?>
-                <?php if ($permalink = ere_get_permalink('submit_property')) : ?>
+                <?php endif;
+                $paid_submission_type = ere_get_option( 'paid_submission_type','no');
+                if($paid_submission_type!='no'):
+                    if ($permalink = ere_get_permalink('my_invoices')) : ?>
+                        <li<?php if ($cur_menu == 'my_invoices') echo ' class="active"' ?>>
+                            <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-credit-card accent-color"></i><?php esc_html_e('My Invoices ', 'essential-real-estate'); ?></a>
+                        </li>
+                    <?php endif;
+                endif;
+                if ($permalink = ere_get_permalink('submit_property')) : ?>
                     <li>
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-plus-circle accent-color"></i><?php esc_html_e('Add New Property', 'essential-real-estate'); ?></a></li>
-                <?php endif; ?>
-            <?php endif;
+                <?php endif;
+            endif;
             $enable_favorite = ere_get_option('enable_favorite_property', 1);
-            if($enable_favorite==1):?>
-                <?php if ($permalink = ere_get_permalink('my_favorites')) : ?>
+            if($enable_favorite==1):
+                if ($permalink = ere_get_permalink('my_favorites')) : ?>
                     <li<?php if ($cur_menu == 'my_favorites') echo ' class="active"' ?>>
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-heart accent-color"></i><?php esc_html_e('My Favorites ', 'essential-real-estate');?></a>
                     </li>

@@ -38,13 +38,21 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 	<div class="property-content-inner">
 		<div class="property-content owl-carousel manual" <?php echo join( ' ', $property_content_attributes ); ?>>
 			<?php if ( $data->have_posts() ) :
+				$width = 570;
+				$height = 320;
+				$no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+				$default_image = ere_get_option('default_property_image', '');
+				if ($default_image != '') {
+					if (is_array($default_image) && $default_image['url'] != '') {
+						$resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+						if ($resize != null && is_array($resize)) {
+							$no_image_src = $resize['url'];
+						}
+					}
+				}
 				while ( $data->have_posts() ): $data->the_post();
 					$attach_id  = get_post_thumbnail_id();
-
-					$image_src = ere_image_resize_id( $attach_id, 570, 320, true );
-					if (! empty( $image_src ) ) {
-						list( $width, $height ) = getimagesize( $image_src );
-					}
+					$image_src = ere_image_resize_id($attach_id, $width, $height, true);
 					$excerpt = get_the_excerpt();
 
 					$property_meta_data = get_post_custom( get_the_ID() );
@@ -63,21 +71,20 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 					?>
 					<div class="<?php echo join( ' ', $property_item_class ); ?>">
 						<div class="property-inner row">
-							<div class="property-avatar col-md-6">
-								<?php if ( ! empty( $image_src ) ): ?>
-									<a href="<?php echo esc_url( $property_link ); ?>"
-									   title="<?php the_title(); ?>"></a>
-									<img width="570" height="320"
-									     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
-									     title="<?php the_title(); ?>">
-								<?php endif; ?>
+							<div class="property-image col-md-6">
+								<a href="<?php echo esc_url( $property_link ); ?>"
+								   title="<?php the_title(); ?>"></a>
+								<img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>"
+									 src="<?php echo esc_url($image_src) ?>"
+									 onerror="this.src = '<?php echo esc_url($no_image_src) ?>';"
+									 alt="<?php the_title(); ?>"
+									 title="<?php the_title(); ?>">
 							</div>
 							<div class="property-item-content col-md-6">
 								<div class="property-heading">
 									<h4><a href="<?php echo esc_url( $property_link ); ?>"
 									       title="<?php the_title(); ?>"><?php the_title(); ?></a></h4>
-									<div class="property-element-inline">
-										<div>
+
 											<?php if ( ! empty( $price ) ): ?>
 												<span class="property-price"><?php echo ere_get_format_money( $price ) ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-12 accent-color">/'.$price_postfix.'</span>';} ?></span>
 											<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
@@ -90,16 +97,15 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 													<?php endforeach; ?>
 												</div>
 											<?php endif; ?>
+
+
+
+									<?php if ( ! empty( $property_address ) ): ?>
+										<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
+											<i class="fa fa-map-marker accent-color"></i>
+											<span><?php echo esc_attr( $property_address ) ?></span>
 										</div>
-										<?php if ( ! empty( $property_address ) ): ?>
-											<div class="property-position" title="<?php echo esc_attr( $property_address ) ?>">
-												<div class="property-position-inner">
-													<i class="fa fa-map-marker accent-color"></i>
-													<span><?php echo esc_attr( $property_address ) ?></span>
-												</div>
-											</div>
-										<?php endif; ?>
-									</div>
+									<?php endif; ?>
 								</div>
 								<?php if ( isset( $excerpt ) && ! empty( $excerpt ) ): ?>
 									<div class="property-excerpt">

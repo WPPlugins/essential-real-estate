@@ -12,17 +12,13 @@
 	-o-transition: all 0.3s;
 	transition: all 0.3s;
 }
+.ere-property-featured.property-list-two-columns .property-excerpt {
+	max-height: 5.1em;
+}
 .ere-property-featured.property-list-two-columns .ere-heading,
 .ere-property-featured.property-cities-filter .ere-heading,
 .ere-property-featured.property-single-carousel .ere-heading {
 	margin-bottom: 60px;
-}
-.ere-property-featured.property-list-two-columns .property-position {
-	vertical-align: middle;
-}
-.ere-property-featured.property-list-two-columns .property-position-inner {
-	max-height: 21px;
-	overflow: hidden;
 }
 .ere-property-featured.property-cities-filter .property-content-wrap {
 	margin-left: 0;
@@ -97,8 +93,9 @@
 .ere-property-featured.property-sync-carousel .property-heading h4 {
 	position: relative;
 	top: -5px;
-	max-height: 38px;
 	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	margin-bottom: 5px;
 }
 .ere-property-featured.property-single-carousel .property-heading a,
@@ -111,20 +108,6 @@
 .ere-property-featured.property-single-carousel .property-heading a:hover,
 .ere-property-featured.property-sync-carousel .property-heading a:hover {
 	color: #fb6a19;
-}
-.ere-property-featured.property-single-carousel .property-heading .property-element-inline > div:not(.property-position),
-.ere-property-featured.property-sync-carousel .property-heading .property-element-inline > div:not(.property-position) {
-	padding-right: 20px;
-	white-space: nowrap;
-}
-.ere-property-featured.property-single-carousel .property-heading .property-position,
-.ere-property-featured.property-sync-carousel .property-heading .property-position {
-	vertical-align: middle;
-}
-.ere-property-featured.property-single-carousel .property-heading .property-position-inner,
-.ere-property-featured.property-sync-carousel .property-heading .property-position-inner {
-	max-height: 21px;
-	overflow: hidden;
 }
 .ere-property-featured.property-single-carousel .property-price,
 .ere-property-featured.property-sync-carousel .property-price {
@@ -163,22 +146,14 @@
 	border-right-color: #fb6a19;
 	border-left-color: #fb6a19;
 }
-.ere-property-featured.property-single-carousel .property-position i,
-.ere-property-featured.property-sync-carousel .property-position i {
+.ere-property-featured.property-single-carousel .property-location i,
+.ere-property-featured.property-sync-carousel .property-location i {
 	margin-right: 5px;
 }
-.ere-property-featured.property-single-carousel .property-position span,
-.ere-property-featured.property-sync-carousel .property-position span {
+.ere-property-featured.property-single-carousel .property-location span,
+.ere-property-featured.property-sync-carousel .property-location span {
 	color: #333;
 	font-weight: 400;
-}
-.ere-property-featured.property-single-carousel .property-excerpt,
-.ere-property-featured.property-sync-carousel .property-excerpt {
-	font-size: 13px;
-	font-weight: 400;
-	color: inherit;
-	line-height: 24px;
-	overflow: hidden;
 }
 .ere-property-featured.property-single-carousel.color-light .property-heading a,
 .ere-property-featured.property-sync-carousel.color-light .property-heading a {
@@ -188,8 +163,8 @@
 .ere-property-featured.property-sync-carousel.color-light .property-price {
 	color: #fff;
 }
-.ere-property-featured.property-single-carousel.color-light .property-position span,
-.ere-property-featured.property-sync-carousel.color-light .property-position span {
+.ere-property-featured.property-single-carousel.color-light .property-location span,
+.ere-property-featured.property-sync-carousel.color-light .property-location span {
 	color: #bababa;
 }
 .ere-property-featured.property-single-carousel.color-light .property-excerpt,
@@ -205,11 +180,11 @@
 	color: #bababa;
 }
 .ere-property-featured.property-single-carousel .property-excerpt {
-	height: 120px;
-	margin-top: 44px;
+	height: 8.5em;
+	margin-top: 20px;
 }
 .ere-property-featured.property-single-carousel .property-info {
-	margin-top: 36px;
+	margin-top: 15px;
 }
 .ere-property-featured.property-single-carousel .owl-dots {
 	padding-top: 46px;
@@ -269,11 +244,11 @@
 	font-weight: 600;
 }
 .ere-property-featured.property-sync-carousel .property-excerpt {
-	height: 48px;
-	margin-top: 30px;
+	height: 6.8em;
+	margin-top: 20px;
 }
 .ere-property-featured.property-sync-carousel .property-info {
-	margin-top: 30px;
+	margin-top: 20px;
 }
 .ere-property-featured.property-sync-carousel .property-info .property-info-inner > div {
 	width: 25%;
@@ -320,15 +295,21 @@
 	display: inline-block;
 	text-align: left;
 }
+.ere-property-featured .property-location {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ere-property-featured .property-excerpt {
+	font-size: 13px;
+	font-weight: 400;
+	color: inherit;
+	line-height: 1.7;
+	overflow: hidden;
+}
 @media (min-width: 1520px) {
 	.ere-property-featured.property-sync-carousel .ere-heading {
 		margin-bottom: 55px;
-	}
-	.ere-property-featured.property-sync-carousel .property-excerpt {
-		margin-top: 44px;
-	}
-	.ere-property-featured.property-sync-carousel .property-info {
-		margin-top: 50px;
 	}
 }
 @media (max-width: 1199px) {
@@ -350,11 +331,7 @@
 }
 @media (min-width: 992px) and (max-width: 1199px) {
 	.ere-property-featured.property-single-carousel .property-excerpt {
-		margin-top: 22px;
-		height: 96px;
-	}
-	.ere-property-featured.property-single-carousel .property-info {
-		margin-top: 30px;
+		height: 6.8em;
 	}
 	.ere-property-featured.property-single-carousel .owl-dots {
 		padding-top: 30px;
@@ -379,12 +356,6 @@
 	}
 	.ere-property-featured.property-sync-carousel .ere-heading {
 		margin-bottom: 55px;
-	}
-	.ere-property-featured.property-sync-carousel .property-excerpt {
-		margin-top: 44px;
-	}
-	.ere-property-featured.property-sync-carousel .property-info {
-		margin-top: 50px;
 	}
 }
 @media (max-width: 991px) {
@@ -439,11 +410,7 @@
 		transition: all 0.5s;
 	}
 	.ere-property-featured.property-single-carousel .property-excerpt {
-		margin-top: 22px;
-		height: 96px;
-	}
-	.ere-property-featured.property-single-carousel .property-info {
-		margin-top: 30px;
+		height: 6.8em;
 	}
 	.ere-property-featured.property-single-carousel .owl-dots {
 		padding-top: 30px;
@@ -494,7 +461,7 @@
 	}
 }
 @media (max-width: 479px) {
-	.ere-property-featured.property-sync-carousel .property-position {
+	.ere-property-featured.property-sync-carousel .property-location {
 		float: none;
 	}
 	.ere-property-featured.property-sync-carousel .property-info .property-info-inner {

@@ -44,6 +44,19 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'top-agents');
 	<div class="ere-list-top-agents-wrap">
 		<div class="ere-list-top-agents">
 			<?php if ($data->have_posts()):
+				$width = 270; $height = 340;
+				$no_avatar_src= ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+				$default_avatar=ere_get_option('default_user_avatar','');
+				if($default_avatar!='')
+				{
+					if(is_array($default_avatar)&& $default_avatar['url']!='')
+					{
+						$resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+						if ($resize != null && is_array($resize)) {
+							$no_avatar_src = $resize['url'];
+						}
+					}
+				}
 				for ($i = 0; $i < $number; $i++) {
 					$agent_id = $agent_id_arr[$i];
 					$agent_name = get_the_title($agent_id);
@@ -52,16 +65,19 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'top-agents');
 					$agent_position = get_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_position', true);
 
 					$avatar_id = get_post_thumbnail_id($agent_id);
-					$avatar_src = ere_image_resize_id($avatar_id, 70, 70, true);
+					$avatar_src = ere_image_resize_id($avatar_id, $width, $height, true);
 					$total_property = $total_property_arr[$i];
 
 					?>
 					<div class="agent-item">
-						<?php if (!empty($avatar_src)): ?>
-							<div class="agent-avatar">
-								<img alt="<?php echo esc_attr($agent_name) ?>" src="<?php echo esc_url($avatar_src) ?>">
-							</div>
-						<?php endif; ?>
+						<div class="agent-avatar"><a title="<?php echo esc_attr($agent_name) ?>"
+													 href="<?php echo esc_url($agent_link) ?>">
+							<img width="70px" height="auto"
+								 src="<?php echo esc_url($avatar_src) ?>"
+								 onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
+								 alt="<?php echo esc_attr($agent_name) ?>"
+								 title="<?php echo esc_attr($agent_name) ?>"></a>
+						</div>
 						<div class="agent-info">
 							<?php if (!empty($agent_name)): ?>
 								<h4 class="agent_name"><a title="<?php echo esc_attr($agent_name) ?>"

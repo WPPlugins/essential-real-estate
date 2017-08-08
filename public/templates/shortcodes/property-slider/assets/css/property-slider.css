@@ -1,6 +1,3 @@
-.ere-property-slider .owl-carousel .owl-nav .owl-next:hover i {
-	color: #FFFFFF !important;
-}
 .ere-property-slider .property-inner {
 	position: relative;
 }
@@ -34,10 +31,10 @@
 .ere-property-slider .property-inner .property-main-info .property-price {
 	font-weight: 700;
 }
-.ere-property-slider .property-inner .property-main-info .property-position i {
+.ere-property-slider .property-inner .property-main-info .property-location i {
 	margin-right: 5px;
 }
-.ere-property-slider .property-inner .property-main-info .property-position span {
+.ere-property-slider .property-inner .property-main-info .property-location span {
 	font-weight: 400;
 }
 .ere-property-slider .property-inner .property-info {
@@ -107,14 +104,14 @@
 .ere-property-slider.navigation-middle .property-inner .property-main-info .property-status {
 	display: inline-block;
 }
-.ere-property-slider.navigation-middle .property-inner .property-main-info .property-position {
+.ere-property-slider.navigation-middle .property-inner .property-main-info .property-location {
 	text-align: right;
 	padding-left: 20px;
 }
-.ere-property-slider.navigation-middle .property-inner .property-main-info .property-position span {
+.ere-property-slider.navigation-middle .property-inner .property-main-info .property-location span {
 	color: #fff;
 }
-.ere-property-slider.navigation-middle .property-inner .property-main-info .property-position .property-status {
+.ere-property-slider.navigation-middle .property-inner .property-main-info .property-location .property-status {
 	position: relative;
 	top: -3px;
 }
@@ -183,6 +180,12 @@
 	left: 9px;
 	background-color: #f6f6f6;
 }
+.ere-property-slider.navigation-middle .owl-nav .owl-next:hover {
+	background-color: #FFFFFF !important;
+}
+.ere-property-slider.navigation-middle .owl-nav .owl-next:hover:after {
+	border-bottom-color: #FFFFFF !important;
+}
 .ere-property-slider.navigation-middle .owl-nav .owl-next:after {
 	border-bottom-color: #f6f6f6;
 }
@@ -221,10 +224,10 @@
 .ere-property-slider.pagination-image .property-inner .property-main-info .property-status {
 	display: inline-block;
 }
-.ere-property-slider.pagination-image .property-inner .property-main-info .property-position span {
+.ere-property-slider.pagination-image .property-inner .property-main-info .property-location span {
 	color: #bababa;
 }
-.ere-property-slider.pagination-image .property-inner .property-main-info .property-position .property-status {
+.ere-property-slider.pagination-image .property-inner .property-main-info .property-location .property-status {
 	position: relative;
 	top: -3px;
 }
@@ -335,11 +338,11 @@
 	.ere-property-slider.navigation-middle .property-inner .property-main-info .property-status {
 		display: inline-block;
 	}
-	.ere-property-slider.navigation-middle .property-inner .property-main-info .property-position {
+	.ere-property-slider.navigation-middle .property-inner .property-main-info .property-location {
 		text-align: left;
 		padding-left: 0;
 	}
-	.ere-property-slider.navigation-middle .property-inner .property-main-info .property-position .property-status {
+	.ere-property-slider.navigation-middle .property-inner .property-main-info .property-location .property-status {
 		position: static;
 	}
 	.ere-property-slider.navigation-middle .property-inner .property-info {

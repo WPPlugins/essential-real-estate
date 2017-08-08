@@ -91,10 +91,10 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 							<?php if ( ! empty( $logo_src ) ): ?>
 								<?php list( $width, $height ) = getimagesize( $logo_src ); ?>
 								<div class="agency-avatar">
-									<img width="<?php echo esc_attr( $width ) ?>"
+									<a href="<?php echo esc_url( $agency_link ); ?>" title="<?php echo esc_attr( $agency->name ); ?>"><img width="<?php echo esc_attr( $width ) ?>"
 									     height="<?php echo esc_attr( $height ) ?>"
 									     src="<?php echo esc_url( $logo_src ) ?>" alt="<?php echo esc_attr( $agency->name ); ?>"
-									     title="<?php echo esc_attr( $agency->name ); ?>">
+									     title="<?php echo esc_attr( $agency->name ); ?>"></a>
 								</div>
 							<?php endif; ?>
 							<div class="agency-item-content">

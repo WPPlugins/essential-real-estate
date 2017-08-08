@@ -70,18 +70,7 @@ if (!class_exists('ERE_Search')) {
             $address = isset($_REQUEST['address']) ? $_REQUEST['address'] : '';
             $type = isset($_REQUEST['type']) ? $_REQUEST['type'] : '';
             $city = (isset($_REQUEST['city'])&&!empty($_REQUEST['city'])) ? $_REQUEST['city'] : '';
-            $property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1));
-            $property_status_arr = array();
-            if ($property_status) {
-                foreach ($property_status as $property_stt) {
-                    $property_status_arr[] = $property_stt->slug;
-                }
-            }
-            $status_default='';
-            if(is_array($property_status_arr))
-            {
-                $status_default=$property_status_arr[0];
-            }
+            $status_default=ere_get_property_status_default_value();
             $status = (isset($_REQUEST['status'])&&!empty($_REQUEST['status'])) ? $_REQUEST['status'] : $status_default;
             $bathrooms = isset($_REQUEST['bathrooms']) ? $_REQUEST['bathrooms'] : '';
             $bedrooms = isset($_REQUEST['bedrooms']) ? $_REQUEST['bedrooms'] : '';
@@ -358,7 +347,7 @@ if (!class_exists('ERE_Search')) {
             $total_post = $query_args->found_posts;
             $property_html = '';
             if($total_post > 0){
-                $custom_property_image_size = '370x220';
+                $custom_property_image_size = ere_get_option( 'search_property_image_size', '330x180' );
                 $property_item_class = array('property-item');
                 if($search_type == 'map_and_content') {
                     $property_html = '<div class="ere-ajax-property-wrap">';
@@ -372,12 +361,17 @@ if (!class_exists('ERE_Search')) {
                         $lat_lng = array();
                     }
                     $attach_id = get_post_thumbnail_id();
-                    $width = 103;
-                    $height = 97;
+                    $width = 330;
+                    $height = 180;
                     if (!empty($attach_id)) {
                         $image_src = ere_image_resize_id($attach_id, $height, $width, true);
                     } else {
-                        $image_src = '';
+                        $image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+                        $default_image=ere_get_option('default_property_image','');
+                        if($default_image!='')
+                        {
+                            $image_src=$default_image['url'];
+                        }
                     }
                     $property_type = get_the_terms($property_id, 'property-type');
                     $property_url = '';
@@ -405,7 +399,10 @@ if (!class_exists('ERE_Search')) {
                         $default_marker=ere_get_option('marker_icon','');
                         if($default_marker!='')
                         {
-                            $property_url=$default_marker['url'];
+                            if(is_array($default_marker)&& $default_marker['url']!='')
+                            {
+                                $property_url=$default_marker['url'];
+                            }
                         }
                     }
                     $prop->marker_icon = $property_url;

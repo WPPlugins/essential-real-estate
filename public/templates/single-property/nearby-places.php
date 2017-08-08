@@ -7,7 +7,10 @@ $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.
 $default_marker=ere_get_option('marker_icon','');
 if($default_marker!='')
 {
-    $map_icons_path_marker=$default_marker['url'];
+    if(is_array($default_marker)&& $default_marker['url']!='')
+    {
+        $map_icons_path_marker=$default_marker['url'];
+    }
 }
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = $nearby_places_field = $PlaceArray = $nearby_places_field_type = $nearby_places_field_label = $nearby_places_field_icon = '';

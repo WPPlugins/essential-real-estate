@@ -10,9 +10,9 @@
             else:?>
             <ul class="nav nav-tabs">
                 <li class="active">
-                    <a href="#login" data-toggle="tab"><?php esc_html_e('Log in', 'essential-real-estate'); ?></a>
+                    <a id="ere_login_modal_tab" href="#login" data-toggle="tab"><?php esc_html_e('Log in', 'essential-real-estate'); ?></a>
                 </li>
-                <li><a href="#register" data-toggle="tab"><?php esc_html_e('Register', 'essential-real-estate'); ?></a>
+                <li><a id="ere_register_modal_tab" href="#register" data-toggle="tab"><?php esc_html_e('Register', 'essential-real-estate'); ?></a>
                 </li>
             </ul>
             <div class="tab-content ">
@@ -20,7 +20,7 @@
                     <?php echo do_shortcode('[ere_login redirect="current_page"]'); ?>
                 </div>
                 <div class="tab-pane" id="register">
-                    <?php echo do_shortcode('[ere_register]'); ?>
+                    <?php echo do_shortcode('[ere_register redirect="login_tab"]'); ?>
                 </div>
             </div>
             <?php endif;?>

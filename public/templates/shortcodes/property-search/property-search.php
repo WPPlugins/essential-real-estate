@@ -39,18 +39,8 @@ extract(shortcode_atts(array(
     'color_scheme' => 'color-light',
     'el_class' => '',
 ), $atts));
-$property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1));
-$property_status_arr = array();
-if ($property_status) {
-    foreach ($property_status as $property_stt) {
-        $property_status_arr[] = $property_stt->slug;
-    }
-}
-$status_default='';
-if(is_array($property_status_arr))
-{
-    $status_default=$property_status_arr[0];
-}
+
+$status_default=ere_get_property_status_default_value();
 $request_status = isset($_GET['status']) ? $_GET['status'] : $status_default;
 $request_city = isset($_GET['city']) ? $_GET['city'] : '';
 $request_title = isset($_GET['title']) ? $_GET['title'] : '';
@@ -116,7 +106,10 @@ if ($map_search_enable=='true'){
     $default_cluster=ere_get_option('cluster_icon','');
     if($default_cluster!='')
     {
-        $map_cluster_icon_url=$default_cluster['url'];
+        if(is_array($default_cluster)&& $default_cluster['url']!='')
+        {
+            $map_cluster_icon_url=$default_cluster['url'];
+        }
     }
 
     wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js_map', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property-search-map' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
@@ -194,7 +187,7 @@ $map_ID = 'ere_result_map-'.rand();
                             <div class="ere-search-status-tab">
                                 <input class="search-field" type='hidden' name="status" value="<?php echo esc_attr($request_status); ?>" data-default-value=""/>
                                 <?php
-                                $property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1, 'orderby' => 'ASC'));
+                                $property_status = ere_get_property_status_search();
                                 if ($property_status) :
                                     foreach ($property_status as $status):?>
                                         <button type="button" data-value="<?php echo esc_attr($status->slug) ?>" class="btn-status-filter<?php if($request_status==$status->slug) echo " active" ?>"><?php echo esc_attr($status->name) ?></button>
@@ -394,7 +387,7 @@ $map_ID = 'ere_result_map-'.rand();
                     }
                     $data_vertical = new WP_Query($args_prop);
                     $total_post = $data_vertical->found_posts;
-                    $custom_property_image_size = '370x220';
+                    $custom_property_image_size = '330x180';
                     $property_item_class = array('property-item');
                     $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
                     wp_print_styles( ERE_PLUGIN_PREFIX . 'property');

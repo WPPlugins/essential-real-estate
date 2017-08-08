@@ -285,7 +285,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
 						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
-						'default' => '280x180',
+						'default' => '330x180',
 						'required' => array('element' => 'layout_style', 'value' => array('property-grid', 'property-carousel'))
 					),
 					'columns_gap' => array(
@@ -398,7 +398,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
 						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
-						'default' => '280x180'
+						'default' => '330x180'
 					),
 					'color_scheme' => array(
 						'type' => 'select',
@@ -465,8 +465,8 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
-						'default' => '280x180'
+						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 1200x600 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '1200x600'
 					),
 					'property_type' => $this->add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
 					'property_status' =>$this-> add_narrow_taxonomy('property-status', esc_html__( 'Status', 'essential-real-estate')),
@@ -538,6 +538,12 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'text',
 						'title' => esc_html__('Items Amount', 'essential-real-estate'),
 						'default' => '6'
+					),
+					'image_size' => array(
+						'type' => 'text',
+						'title' => esc_html__('Image Size', 'essential-real-estate'),
+						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 290x270 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '290x270'
 					),
 					'columns' => array(
 						'type' => 'select',

@@ -22,18 +22,29 @@ $args = array(
 $data = new WP_Query($args);
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'recent-properties');
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
+wp_print_styles(ERE_PLUGIN_PREFIX . 'recent-properties');
+wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
 
 ?>
     <div class="list-recent-properties">
         <?php if ($data->have_posts()):
             while ($data->have_posts()): $data->the_post();
                 $attach_id = get_post_thumbnail_id();
-                $image_src = ere_image_resize_id($attach_id, 370, 180, true);
-
+                $width = 370;
+                $height = 180;
+                $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+                $default_image = ere_get_option('default_property_image', '');
+                if ($default_image != '') {
+                    if (is_array($default_image) && $default_image['url'] != '') {
+                        $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                        if ($resize != null && is_array($resize)) {
+                            $no_image_src = $resize['url'];
+                        }
+                    }
+                }
                 $property_link = get_the_permalink();
-                $property_id= get_the_ID();
+                $property_id = get_the_ID();
                 $property_label = get_the_terms($property_id, 'property-labels');
                 $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
                 $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
@@ -41,10 +52,11 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                 ?>
                 <div class="property-item">
                     <div class="property-inner">
-                        <?php if (!empty($image_src)): ?>
-                        <div class="property-avatar">
-                            <img width="370" height="180"
-                                 src="<?php echo esc_url($image_src) ?>" alt="<?php the_title(); ?>"
+                        <div class="property-image">
+                            <img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>"
+                                 src="<?php echo esc_url($image_src) ?>"
+                                 onerror="this.src = '<?php echo esc_url($no_image_src) ?>';"
+                                 alt="<?php the_title(); ?>"
                                  title="<?php the_title(); ?>">
 
                             <div class="property-action block-center">
@@ -57,43 +69,39 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
                                      * @hooked property_favorite - 10
                                      * @hooked property_compare - 15
                                      */
-                                    do_action( 'ere_property_action' ); ?>
+                                    do_action('ere_property_action'); ?>
                                 </div>
-                                <a class="property-link" href="<?php echo esc_url( $property_link ); ?>"
+                                <a class="property-link" href="<?php echo esc_url($property_link); ?>"
                                    title="<?php the_title(); ?>"></a>
                             </div>
                             <?php if ($property_label): ?>
                                 <div class="property-labels">
                                     <?php foreach ($property_label as $label_item): ?>
-                                        <p class="label-item"><span><?php echo esc_attr($label_item->name) ?></span></p>
+                                        <p class="label-item"><span><?php echo esc_attr($label_item->name) ?></span>
+                                        </p>
                                     <?php endforeach; ?>
                                 </div>
                             <?php endif; ?>
                         </div>
-                        <?php endif; ?>
                         <div class="property-item-content">
-                                <h4 class="property-title fs-18"><a href="<?php echo esc_url($property_link); ?>"
-                                                                    title="<?php the_title(); ?>"><?php the_title() ?></a>
-                                </h4>
-                            <div class="property-element-inline">
-                                <?php if (!empty($price)): ?>
-                                    <div class="property-price">
-                                        <span><?php echo ere_get_format_money($price) ?></span>
-                                    </div>
-                                <?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
-                                    <div class="property-price">
-                                        <span><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
-                                    </div>
-                                <?php endif; ?>
-                                <?php if (!empty($property_address)): ?>
-                                    <div class="property-position">
-                                        <p title="<?php echo esc_attr($property_address) ?>">
-                                            <i class="fa fa-map-marker accent-color"></i>
-                                            <span><?php echo esc_attr($property_address) ?></span>
-                                        </p>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
+                            <h4 class="property-title fs-18"><a href="<?php echo esc_url($property_link); ?>"
+                                                                title="<?php the_title(); ?>"><?php the_title() ?></a>
+                            </h4>
+                            <?php if (!empty($price)): ?>
+                                <div class="property-price">
+                                    <span><?php echo ere_get_format_money($price) ?></span>
+                                </div>
+                            <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
+                                <div class="property-price">
+                                    <span><?php echo ere_get_option('empty_price_text', '') ?></span>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!empty($property_address)): ?>
+                                <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
+                                    <i class="fa fa-map-marker accent-color"></i>
+                                    <span><?php echo esc_attr($property_address) ?></span>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

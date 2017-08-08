@@ -9,18 +9,7 @@ $features = '';
 $title = isset($_GET['title']) ? $_GET['title'] : '';
 $address = isset($_GET['address']) ? $_GET['address'] : '';
 $city = isset($_GET['city']) ? $_GET['city'] : '';
-$property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1));
-$property_status_arr = array();
-if ($property_status) {
-    foreach ($property_status as $property_stt) {
-        $property_status_arr[] = $property_stt->slug;
-    }
-}
-$status_default='';
-if(is_array($property_status_arr))
-{
-    $status_default=$property_status_arr[0];
-}
+$status_default=ere_get_property_status_default_value();
 $status = isset($_GET['status']) ? $_GET['status'] :$status_default;
 $type = isset($_GET['type']) ? $_GET['type'] : '';
 $bedrooms = isset($_GET['bedrooms']) ? $_GET['bedrooms'] : '';
@@ -55,14 +44,15 @@ $property_content_attributes = array();
 $wrapper_classes = array(
     'ere-property clearfix',
 );
-$custom_property_layout_style = ere_get_option( 'search_property_layout', 'property-grid' );
-$custom_property_items_amount = ere_get_option( 'search_item_amount', '6' );
+$custom_property_layout_style = ere_get_option( 'search_property_layout_style', 'property-grid' );
+$custom_property_items_amount = ere_get_option( 'search_property_items_amount', '6' );
+$custom_property_image_size = ere_get_option( 'search_property_image_size', '330x180' );
 $custom_property_columns      = ere_get_option( 'search_property_columns', '3' );
-$custom_property_columns_gap  = ere_get_option( 'search_columns_gap', 'col-gap-30' );
-$custom_property_items_md = ere_get_option( 'search_items_md', '3' );
-$custom_property_items_sm = ere_get_option( 'search_items_sm', '2' );
-$custom_property_items_xs = ere_get_option( 'search_items_xs', '1' );
-$custom_property_items_mb = ere_get_option( 'search_items_mb', '1' );
+$custom_property_columns_gap  = ere_get_option( 'search_property_columns_gap', 'col-gap-30' );
+$custom_property_items_md = ere_get_option( 'search_property_items_md', '3' );
+$custom_property_items_sm = ere_get_option( 'search_property_items_sm', '2' );
+$custom_property_items_xs = ere_get_option( 'search_property_items_xs', '1' );
+$custom_property_items_mb = ere_get_option( 'search_property_items_mb', '1' );
 
 if(isset( $_SESSION["property_view_as"] ) && !empty( $_SESSION["property_view_as"] ) && in_array($_SESSION["property_view_as"], array('property-list', 'property-grid'))) {
     $custom_property_layout_style = $_SESSION["property_view_as"];
@@ -487,7 +477,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
                 while ( $data->have_posts() ): $data->the_post(); ?>
 
                     <?php ere_get_template( 'content-property.php', array(
-                        'custom_property_image_size' => '',
+                        'custom_property_image_size' => $custom_property_image_size,
                         'property_item_class' => $property_item_class
                     )); ?>
 

@@ -8,6 +8,7 @@
             $('.ere-register-button').on('click',function (e) {
                 e.preventDefault();
                 var $form = $(this).parents('form');
+                var $redirect_url=$(this).data('redirect-url');
                 var $messages = $(this).parents('.ere-register-wrap').find('.ere_messages');
                 $.ajax({
                     type: 'post',
@@ -20,6 +21,16 @@
                     success: function (response) {
                         if (response.success) {
                             $messages.empty().append('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
+                            if($redirect_url=='')
+                            {
+                                setTimeout(function () {
+                                    $("#ere_login_modal_tab").click();
+                                }, 4000);
+                            }
+                            else
+                            {
+                                window.location.href = $redirect_url;
+                            }
                         } else {
                             if (typeof ere_reset_recaptcha == 'function') {
                                 ere_reset_recaptcha();

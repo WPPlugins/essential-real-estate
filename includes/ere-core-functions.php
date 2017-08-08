@@ -803,8 +803,74 @@ if (!function_exists('ere_get_taxonomy_slug')) {
                 'parent' => 0
             )
         );
+
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
+                if ($target_term_slug == $term->slug) {
+                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+                } else {
+                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+                }
+            }
+        }
+    }
+}
+/**
+ * ere_get_property_status_search
+ */
+if (!function_exists('ere_get_property_status_search')) {
+    function ere_get_property_status_search()
+    {
+        $property_status = get_categories(array(
+            'taxonomy' => 'property-status',
+            'hide_empty' => true,
+            'meta_key'=>'property_status_order_number',
+            'orderby'=>'meta_value_num',
+            'order' => 'ASC'
+        ));
+        if(count($property_status)==0)
+        {
+            $property_status = get_categories(array(
+                'taxonomy' => 'property-status',
+                'hide_empty' =>true,
+                'orderby' => 'name',
+                'order' => 'ASC',
+                'parent' => 0
+            ));
+        }
+        return $property_status;
+    }
+}
+/**
+ * ere_get_property_status_default_value
+ */
+if (!function_exists('ere_get_property_status_default_value')) {
+    function ere_get_property_status_default_value()
+    {
+        $property_status = ere_get_property_status_search();
+        $property_status_arr = array();
+        if ($property_status) {
+            foreach ($property_status as $property_stt) {
+                $property_status_arr[] = $property_stt->slug;
+            }
+        }
+        $status_default='';
+        if(is_array($property_status_arr))
+        {
+            $status_default=$property_status_arr[0];
+        }
+        return $status_default;
+    }
+}
+/**
+ * ere_get_property_status_search_slug
+ */
+if (!function_exists('ere_get_property_status_search_slug')) {
+    function ere_get_property_status_search_slug($target_term_slug='',$prefix='')
+    {
+        $property_status = ere_get_property_status_search();
+        if (!empty($property_status)) {
+            foreach ($property_status as $term) {
                 if ($target_term_slug == $term->slug) {
                     echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
                 } else {

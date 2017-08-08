@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,28 +33,7 @@ FREE plugins but already all PREMIUM FEATURES.
 > You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme).
 
 #### Video how to
-
-1. How User Create a new Property with Paid Sumisstion Types
-[youtube https://www.youtube.com/watch?v=yJl4m9zsLVw]
-2. How User Create a new Property via backend
-[youtube https://www.youtube.com/watch?v=ATRF2oUUZac]
-3. User Profile Management
-[youtube https://www.youtube.com/watch?v=2e0PIcPE3eQ]
-4. User Invoice Management
-[youtube https://www.youtube.com/watch?v=YS-rNak-qI4]
-5. Admin Invoice Management
-[youtube https://www.youtube.com/watch?v=2F29T9zEKdE]
-6. Packages Management via backend
-[youtube https://www.youtube.com/watch?v=e3A2PnNRLbE]
-7. How the users perform Payment Methods
-[youtube https://www.youtube.com/watch?v=z9YXtFNRds0]
-8. My Saved Search
-[youtube https://www.youtube.com/watch?v=KTQdQgwFQQw]
-9. Setup NEAR PLACE in Real Estate Options
-[youtube https://www.youtube.com/watch?v=x9ftJXllUwI]
-10. SHARE - COMPARE - FAVORITE PROPERTIES
-[youtube https://www.youtube.com/watch?v=frEKrwDp8hw]
-11. [More Video](https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H)
+[youtube https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
 = Includes =
 
 * Real Estate Options: all settings need for a Real Estate website.
@@ -162,6 +141,15 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.2.4 =
+* New: Allow Arrange value of Property Status field
+* New: Allow choose "No Image" for property image and for User/Agent avatar
+* New: After Register goto Login page / Tab Login (Popup)
+* New: Optimization layout style of Property listing, Contact agent/author
+* New: Allow config Image size on Archive Property Page and shortcode Property Gallery
+* New: Allow hide "My Invoices" menu if paid submission type as free submit
+* Fix: Problems with paging ajax
+
 = 1.2.3 =
 * New: Enable/Disable Google Captcha
 * New: Allow config Marker icon, MapStyle with google map on New Property page

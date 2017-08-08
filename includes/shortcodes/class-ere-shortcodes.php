@@ -188,10 +188,11 @@ if (!class_exists('ERE_Shortcode')) {
 			$columns_gap = $_REQUEST['columns_gap'];
 			$columns = $_REQUEST['columns'];
 			$item_amount = $_REQUEST['item_amount'];
+			$image_size = $_REQUEST['image_size'];
 			$color_scheme = $_REQUEST['color_scheme'];
 
 			$short_code = '[ere_property_gallery is_carousel="' . $is_carousel . '" color_scheme="' . $color_scheme . '"
-		columns="' . $columns . '" item_amount="' . $item_amount . '" columns_gap="' . $columns_gap . '"
+		columns="' . $columns . '" item_amount="' . $item_amount . '" image_size="' . $image_size . '" columns_gap="' . $columns_gap . '"
 		category_filter="true" property_type="' . $property_type . '"]';
 			echo do_shortcode($short_code);
 			wp_die();
@@ -258,10 +259,11 @@ if (!class_exists('ERE_Shortcode')) {
 			$layout = $_REQUEST['layout'];
 			$item_amount = $_REQUEST['item_amount'];
 			$items = $_REQUEST['items'];
+			$image_size = $_REQUEST['image_size'];
 			$show_paging = $_REQUEST['show_paging'];
 			$post_not_in = $_REQUEST['post_not_in'];
 
-			$short_code = '[ere_agent layout_style="' . $layout . '" item_amount="' . $item_amount . '" items ="' . $items . '" paged="' . $paged . '" show_paging="' . $show_paging . '" post_not_in="' . $post_not_in . '"]';
+			$short_code = '[ere_agent layout_style="' . $layout . '" item_amount="' . $item_amount . '" items ="' . $items . '" image_size="' . $image_size . '" paged="' . $paged . '" show_paging="' . $show_paging . '" post_not_in="' . $post_not_in . '"]';
 			echo do_shortcode($short_code);
 			wp_die();
 		}

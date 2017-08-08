@@ -89,6 +89,7 @@ if (!class_exists('ERE_Public')) {
             wp_register_script('bootstrap-datetimepicker', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap-datetimepicker.min.js', array('jquery','moment'), '4.17.42', true);
             wp_register_script('jquery-validate', ERE_PLUGIN_URL . 'public/assets/js/jquery.validate.min.js', array('jquery'), '1.14.0', true);
             wp_register_script('jquery-geocomplete', ERE_PLUGIN_URL . 'public/assets/js/jquery.geocomplete.min.js', array('jquery'), '1.7.0', true);
+            wp_enqueue_script('imagesloaded', ERE_PLUGIN_URL . 'public/assets/js/imagesloaded.pkgd.min.js', array('jquery'), '4.1.3', true);
             $googlemap_ssl = ere_get_option('googlemap_ssl',0);
             $googlemap_api_key = ere_get_option('googlemap_api_key','AIzaSyAwey_47Cen4qJOjwHQ_sK1igwKPd74J18');
             $googlemap_pin_cluster = ere_get_option('googlemap_pin_cluster',1);
@@ -166,16 +167,21 @@ if (!class_exists('ERE_Public')) {
             $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
             $google_map_style = ere_get_option('googlemap_style', '');
             $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
+            $googlemap_default_country = ere_get_option('default_country', 'US');
             $default_marker=ere_get_option('marker_icon','');
             if($default_marker!='')
             {
-                $map_icons_path_marker=$default_marker['url'];
+                if(is_array($default_marker)&& $default_marker['url']!='')
+                {
+                    $map_icons_path_marker=$default_marker['url'];
+                }
             }
             $property_data = array(
                 'ajax_url' => ERE_AJAX_URL,
                 'googlemap_zoom_level'=>$googlemap_zoom_level,
                 'google_map_style'=>$google_map_style,
                 'googlemap_marker_icon'=>$map_icons_path_marker,
+                'googlemap_default_country'=>$googlemap_default_country,
                 'upload_nonce' => wp_create_nonce('property_allow_upload'),
                 'fileTypeTitle' => esc_html__('Valid file formats', 'essential-real-estate'),
                 'max_property_images' => ere_get_option('max_property_images','10'),
@@ -342,7 +348,7 @@ if (!class_exists('ERE_Public')) {
                     $archive_agent_item_amount = ere_get_option('archive_agent_item_amount', 12);
                     $query->set('posts_per_page', $archive_agent_item_amount);
                 } elseif (is_post_type_archive('property')) {
-                    $custom_property_items_amount = ere_get_option('custom_property_items_amount', 6);
+                    $custom_property_items_amount = ere_get_option('archive_property_items_amount', 6);
                     $query->set('posts_per_page', $custom_property_items_amount);
                 }
             }

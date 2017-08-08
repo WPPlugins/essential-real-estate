@@ -28,30 +28,33 @@ $user_can_submit = ere_get_option('user_can_submit', 1);
         <?php endif; endif; ?>
     </div>
 </div>
-<ul class="nav nav-tabs mg-bottom-20">
+<ul class="nav nav-tabs ere-dashboard-tabs">
     <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
         <li<?php if ($cur_menu == 'my_profile') echo ' class="active"' ?>>
             <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Profile', 'essential-real-estate'); ?></a>
         </li>
-    <?php endif; ?>
-    <?php if ($user_can_submit==1) : ?>
-        <?php if ($permalink = ere_get_permalink('my_properties')) : ?>
+    <?php endif;
+    if ($user_can_submit==1) :
+        if ($permalink = ere_get_permalink('my_properties')) : ?>
             <li<?php if ($cur_menu == 'my_properties') echo ' class="active"' ?>>
                 <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Properties ', 'essential-real-estate');
                     echo '<span class="badge">' . $total_properties . '</span>' ?></a>
             </li>
-        <?php endif; ?>
-        <?php if ($permalink = ere_get_permalink('my_invoices')) : ?>
-            <li<?php if ($cur_menu == 'my_invoices') echo ' class="active"' ?>>
-                <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Invoices ', 'essential-real-estate');
-                    echo '<span class="badge">' . $total_invoices . '</span>' ?></a>
-            </li>
-        <?php endif; ?>
-    <?php endif; ?>
-    <?php
+        <?php endif;
+        $paid_submission_type = ere_get_option( 'paid_submission_type','no');
+        if($paid_submission_type!='no'):
+            if ($permalink = ere_get_permalink('my_invoices')) :
+                ?>
+                <li<?php if ($cur_menu == 'my_invoices') echo ' class="active"' ?>>
+                    <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Invoices ', 'essential-real-estate');
+                        echo '<span class="badge">' . $total_invoices . '</span>' ?></a>
+                </li>
+            <?php endif;
+        endif;
+    endif;
     $enable_favorite = ere_get_option('enable_favorite_property', 1);
-    if($enable_favorite==1):?>
-        <?php if ($permalink = ere_get_permalink('my_favorites')) : ?>
+    if($enable_favorite==1):
+        if ($permalink = ere_get_permalink('my_favorites')) : ?>
             <li<?php if ($cur_menu == 'my_favorites') echo ' class="active"' ?>>
                 <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Favorites ', 'essential-real-estate');
                         echo '<span class="badge">' .$total_favorite . '</span>'; ?></a>
@@ -59,12 +62,12 @@ $user_can_submit = ere_get_option('user_can_submit', 1);
         <?php endif;
     endif;
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
-    if($enable_saved_search==1):?>
-        <?php if ($permalink = ere_get_permalink('my_save_search')) : ?>
+    if($enable_saved_search==1):
+        if ($permalink = ere_get_permalink('my_save_search')) : ?>
             <li<?php if ($cur_menu == 'my_save_search') echo ' class="active"' ?>>
                 <a href="<?php echo esc_url($permalink); ?>"><?php esc_html_e('My Saved Searches ', 'essential-real-estate');
                     echo '<span class="badge">' .$total_save_search . '</span>'; ?></a>
             </li>
-        <?php endif;?>
-    <?php endif; ?>
+        <?php endif;
+    endif; ?>
 </ul>

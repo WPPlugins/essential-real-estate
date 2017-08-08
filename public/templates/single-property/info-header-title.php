@@ -31,7 +31,7 @@ $property_status    = get_the_terms( get_the_ID(), 'property-status' );
 				<?php endif; ?>
 			</div>
 			<?php if ( ! empty( $property_address ) ): ?>
-				<div class="property-position" title="<?php echo esc_attr( $property_address ) ?>">
+				<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 					<i class="fa fa-map-marker accent-color"></i>
 					<span><?php echo esc_attr( $property_address ) ?></span>
 				</div>

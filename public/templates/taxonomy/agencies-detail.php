@@ -272,7 +272,7 @@ if (!empty($logo_src)) :
                     <?php
                     $property_of_agency_layout_style = ere_get_option('property_of_agency_layout_style', 'property-grid');
                     $property_of_agency_items_amount = ere_get_option('property_of_agency_items_amount', 6);
-                    $property_of_agency_image_size = ere_get_option('property_of_agency_image_size', '280x180');
+                    $property_of_agency_image_size = ere_get_option('property_of_agency_image_size', '330x180');
                     $property_of_agency_show_paging = ere_get_option('property_of_agency_show_paging', array());
 
                     $property_of_agency_column_lg = ere_get_option('property_of_agency_column_lg', '3');

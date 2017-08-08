@@ -2,15 +2,16 @@
 get_header('ere');
 global $post, $taxonomy_title, $taxonomy_name;
 
-$custom_property_layout_style = ere_get_option('custom_property_layout_style', 'property-grid');
+$custom_property_layout_style = ere_get_option('archive_property_layout_style', 'property-grid');
 
-$custom_property_items_amount = ere_get_option('custom_property_items_amount', '6');
-$custom_property_columns = ere_get_option('custom_property_columns', '3');
-$custom_property_columns_gap = ere_get_option('custom_property_columns_gap', 'col-gap-30');
-$custom_property_items_md = ere_get_option('custom_property_items_md', '3');
-$custom_property_items_sm = ere_get_option('custom_property_items_sm', '2');
-$custom_property_items_xs = ere_get_option('custom_property_items_xs', '1');
-$custom_property_items_mb = ere_get_option('custom_property_items_mb', '1');
+$custom_property_items_amount = ere_get_option('archive_property_items_amount', '6');
+$custom_property_image_size = ere_get_option( 'archive_property_image_size', '330x180' );
+$custom_property_columns = ere_get_option('archive_property_columns', '3');
+$custom_property_columns_gap = ere_get_option('archive_property_columns_gap', 'col-gap-30');
+$custom_property_items_md = ere_get_option('archive_property_items_md', '3');
+$custom_property_items_sm = ere_get_option('archive_property_items_sm', '2');
+$custom_property_items_xs = ere_get_option('archive_property_items_xs', '1');
+$custom_property_items_mb = ere_get_option('archive_property_items_mb', '1');
 
 $property_item_class = array();
 
@@ -77,7 +78,7 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
         $args['order'] = 'DESC';
     }
 }
-$property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1, 'orderby' => 'ASC'));
+$property_status=ere_get_property_status_search();
 $property_status_arr = array();
 if ($property_status) {
     foreach ($property_status as $property_stt) {
@@ -174,7 +175,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
 
                         <?php ere_get_template('content-property.php', array(
                             'property_item_class' => $property_item_class,
-                            'custom_property_image_size' => ''
+                            'custom_property_image_size' => $custom_property_image_size
                         )); ?>
 
                     <?php endwhile;

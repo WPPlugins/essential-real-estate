@@ -1,5 +1,14 @@
 Changelog
 =========
+#### 1.2.4 - August 7, 2017
+** New: Allow Arrange value of Property Status field
+** New: Allow choose "No Image" for property image and for User/Agent avatar
+** New: After Register goto Login page / Tab Login (Popup)
+** New: Optimization layout style of Property listing, Contact agent/author
+** New: Allow config Image size on Archive Property Page and shortcode Property Gallery
+** New: Allow hide "My Invoices" menu if paid submission type as free submit
+** Fix: Problems with paging ajax
+
 #### 1.2.3 - July 31, 2017
 ** New: Enable/Disable Google Captcha
 ** New: Allow config Marker icon, MapStyle with google map on New Property page

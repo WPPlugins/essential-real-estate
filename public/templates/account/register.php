@@ -4,7 +4,17 @@
  * User: trungpq
  * Date: 01/11/16
  * Time: 5:11 PM
+ *  @var $atts
  */
+$redirect='login';
+extract( shortcode_atts( array(
+    'redirect'       => 'login'
+), $atts ) );
+$redirect_url = ere_get_permalink('login');
+if($redirect!='login')
+{
+    $redirect_url='';
+}
 $register_terms_condition = ere_get_option('register_terms_condition');
 $enable_password = ere_get_option('enable_password',0);
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
@@ -47,7 +57,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
         <?php if (ere_enable_captcha('register')) {do_action('ere_generate_form_recaptcha');} ?>
         <?php wp_nonce_field('ere_register_nonce', 'ere_register_security'); ?>
         <input type="hidden" name="action" value="ere_register_ajax" id="register_action">
-        <button type="submit"
+        <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
                 class="ere-register-button btn btn-primary btn-block"><?php esc_html_e('Register', 'essential-real-estate'); ?></button>
     </form>
 </div>

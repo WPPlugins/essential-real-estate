@@ -1,26 +1,37 @@
 <?php
 global $post;
 $property_meta_data = get_post_custom(get_the_ID());
+$agent_display_option = isset($property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ][0] : '';
+if ( $agent_display_option != 'no'):
 ?>
-
 <div class="ere-heading-style2 mg-bottom-35 text-left">
 	<h2><?php esc_html_e( 'Contact Information', 'essential-real-estate' ); ?></h2>
 </div>
-<div class="property-contact-agent row">
+<div class="property-contact-agent">
 	<?php
-	$agent_display_option = isset($property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ][0] : '';
 	$property_agent       = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_agent' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_agent' ][0] : '';
 	$property_other_contact_mail = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_mail' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_mail' ][0] : '';
 	$agent_type = '';$user_id=0;
 	if ( $agent_display_option == 'author_info' || ( $agent_display_option == 'other_info' && !empty( $property_other_contact_mail )) || ( $agent_display_option == 'agent_info' && ! empty( $property_agent ) ) ): ?>
-		<div class="col-md-5 agent-info">
+		<div class="agent-info row mg-bottom-40">
 			<?php
 			$email = $avatar_src = $agent_link = $agent_name = $agent_position = $agent_facebook_url = $agent_twitter_url =
 			$agent_googleplus_url = $agent_linkedin_url = $agent_pinterest_url = $agent_skype =
 			$agent_youtube_url = $agent_vimeo_url = $agent_mobile_number = $agent_office_address = $agent_website_url = $agent_description = '';
-
 			if ( $agent_display_option != 'other_info' ) {
-
+				$width = 270; $height = 340;
+				$no_avatar_src= ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+				$default_avatar=ere_get_option('default_user_avatar','');
+				if($default_avatar!='')
+				{
+					if(is_array($default_avatar)&& $default_avatar['url']!='')
+					{
+						$resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+						if ($resize != null && is_array($resize)) {
+							$no_avatar_src = $resize['url'];
+						}
+					}
+				}
 				if( $agent_display_option == 'author_info') {
 					global $post;
 					$user_id = $post->post_author;
@@ -28,10 +39,7 @@ $property_meta_data = get_post_custom(get_the_ID());
 					$user_info      = get_userdata( $user_id );
 					// Show Property Author Info (Get info via User. Apply for User, Agent, Seller)
 					$author_picture_id = get_the_author_meta( ERE_METABOX_PREFIX . 'author_picture_id', $user_id );
-					$avatar_src        = wp_get_attachment_image_src( $author_picture_id, 'full' );
-					if ( is_array( $avatar_src ) && count( $avatar_src ) > 0 ) {
-						$avatar_src = $avatar_src[0];
-					}
+					$avatar_src = ere_image_resize_id($author_picture_id, $width, $height, true);
 
 					$agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
 
@@ -55,12 +63,8 @@ $property_meta_data = get_post_custom(get_the_ID());
 					$email = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email'][0] : '';
 					$agent_name     = get_the_title($property_agent);
 					$avatar_id = get_post_thumbnail_id($property_agent);
-					$avatar_src = wp_get_attachment_image_src($avatar_id, 'full');
-					if ($avatar_src && !empty($avatar_src[0])) {
-						$avatar_src = $avatar_src[0];
-					} else {
-						$avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
-					}
+					$avatar_src = ere_image_resize_id($avatar_id, $width, $height, true);
+
 					$agent_facebook_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_facebook_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_facebook_url'][0] : '';
 					$agent_twitter_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_twitter_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_twitter_url'][0] : '';
 					$agent_googleplus_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_googleplus_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_googleplus_url'][0] : '';
@@ -86,13 +90,25 @@ $property_meta_data = get_post_custom(get_the_ID());
 				$agent_description = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_description' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_description' ][0] : '';
 			}
 			?>
-			<?php if ( ! empty( $avatar_src ) ): ?>
-				<div class="agent-avatar text-center" style="background-image: url('<?php echo esc_url( $avatar_src ); ?>')">
-					<?php if ( ! empty( $agent_link ) ): ?><a title="<?php echo esc_attr( $agent_name ) ?>"
-					   href="<?php echo esc_url( $agent_link ) ?>"></a><?php endif; ?>
-				</div>
-			<?php endif; ?>
-			<div class="agent-content mg-bottom-60">
+			<?php if ( $agent_display_option != 'other_info' ):?>
+			<div class="agent-avatar col-md-6 col-sm-12 col-xs-12">
+				<?php if ( ! empty( $agent_link ) ): ?>
+					<a title="<?php echo esc_attr( $agent_name ) ?>" href="<?php echo esc_url( $agent_link ) ?>">
+						<img
+							 src="<?php echo esc_url($avatar_src) ?>"
+							 onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
+							 alt="<?php echo esc_attr($agent_name) ?>"
+							 title="<?php echo esc_attr($agent_name) ?>">
+					</a>
+				<?php else:?>
+					<img
+						 src="<?php echo esc_url($avatar_src) ?>"
+						 onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
+						 alt="<?php echo esc_attr($agent_name) ?>"
+						 title="<?php echo esc_attr($agent_name) ?>">
+				<?php endif; ?>
+			</div>
+			<div class="agent-content col-md-6 col-sm-12 col-xs-12">
 				<div class="agent-heading">
 					<?php if ( ! empty( $agent_name ) ): ?>
 						<h4><?php if ( ! empty( $agent_link ) ): ?><a title="<?php echo esc_attr( $agent_name ) ?>" href="<?php echo esc_url( $agent_link ) ?>"><?php endif; ?><?php echo esc_attr( $agent_name ) ?><?php if ( ! empty( $agent_link ) ): ?></a><?php endif; ?></h4>
@@ -185,56 +201,95 @@ $property_meta_data = get_post_custom(get_the_ID());
 					</div>
 				<?php endif; ?>
 				<?php if ( ! empty( $property_agent ) ): ?>
-					<a class="view-single-agent" href="<?php echo esc_url( $agent_link ) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'View Profile', 'essential-real-estate' ); ?></a>
-					<a class="view-my-properties" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($property_agent) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'Other Properties', 'essential-real-estate' ); ?></a>
+					<a class="btn btn-primary" href="<?php echo get_post_type_archive_link( 'property' ); ?>?agent_id=<?php echo esc_attr($property_agent) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'Other Properties', 'essential-real-estate' ); ?></a>
 				<?php else:?>
-					<a class="view-my-properties" href="<?php echo get_post_type_archive_link( 'property' ); ?>?user_id=<?php echo esc_attr($user_id) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'Other Properties', 'essential-real-estate' ); ?></a>
+					<a class="btn btn-primary" href="<?php echo get_post_type_archive_link( 'property' ); ?>?user_id=<?php echo esc_attr($user_id) ?>" title="<?php echo esc_attr( $agent_name ) ?>"><?php esc_html_e( 'Other Properties', 'essential-real-estate' ); ?></a>
 				<?php endif; ?>
-
 			</div>
+			<?php else:?>
+				<div class="agent-content col-md-12 col-sm-12 col-xs-12">
+					<div class="agent-heading">
+						<?php if ( ! empty( $agent_name ) ): ?>
+							<h4><span class="accent-color fs-12"><?php esc_html_e('Name: ','essential-real-estate') ?></span><?php echo esc_attr( $agent_name ) ?></h4>
+						<?php endif; ?>
+					</div>
+					<div class="agent_info">
+						<?php if ( ! empty( $agent_mobile_number ) ): ?>
+							<div class="agent-mobile">
+								<i class="fa fa-phone accent-color"></i>
+								<span><?php echo esc_attr( $agent_mobile_number ); ?></span>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $email ) ): ?>
+							<div class="agent-email">
+								<i class="fa fa-envelope accent-color"></i>
+								<span><?php echo esc_attr( $email ); ?></span>
+							</div>
+						<?php endif; ?>
+					</div>
+					<?php if(!empty( $agent_description )): ?>
+						<div class="description">
+							<p><?php echo wp_kses_post( $agent_description ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			<?php endif;?>
 		</div>
-		<div class="col-md-7 contact-agent sm-mg-top-60">
+		<div class="contact-agent">
 			<?php if ( ! empty( $email ) ): ?>
 				<div class="contact-agent-title">
 					<span class="icon-mail-envelope-open6 accent-color"></span>
 					<h4 class="fs-18"><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h4>
 				</div>
-				<form action="" method="POST" id="contact-agent-form">
+				<form action="" method="POST" id="contact-agent-form" class="row">
 					<input type="hidden" name="target_email" value="<?php echo esc_attr( $email ); ?>">
 					<input type="hidden" name="property_url" value="<?php echo get_permalink(); ?>">
-					<div class="form-group">
-						<input class="form-control" name="sender_name" type="text"
-						       placeholder="<?php esc_html_e( 'Full Name', 'essential-real-estate' ); ?> *">
-						<div
-							class="hidden name-error form-error"><?php esc_html_e( 'Please enter your Name!', 'essential-real-estate' ); ?></div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input class="form-control" name="sender_name" type="text"
+								   placeholder="<?php esc_html_e( 'Full Name', 'essential-real-estate' ); ?> *">
+							<div
+								class="hidden name-error form-error"><?php esc_html_e( 'Please enter your Name!', 'essential-real-estate' ); ?></div>
+						</div>
 					</div>
-					<div class="form-group">
-						<input class="form-control" name="sender_phone" type="text"
-						       placeholder="<?php esc_html_e( 'Phone Number', 'essential-real-estate' ); ?> *">
-						<div
-							class="hidden phone-error form-error"><?php esc_html_e( 'Please enter your Phone!', 'essential-real-estate' ); ?></div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input class="form-control" name="sender_phone" type="text"
+								   placeholder="<?php esc_html_e( 'Phone Number', 'essential-real-estate' ); ?> *">
+							<div
+								class="hidden phone-error form-error"><?php esc_html_e( 'Please enter your Phone!', 'essential-real-estate' ); ?></div>
+						</div>
 					</div>
-					<div class="form-group">
-						<input class="form-control" name="sender_email" type="email"
-						       placeholder="<?php esc_html_e( 'Email Adress', 'essential-real-estate' ); ?> *">
-						<div class="hidden email-error form-error"
-						     data-not-valid="<?php esc_html_e( 'Your Email address is not Valid!', 'essential-real-estate' ) ?>"
-						     data-error="<?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ) ?>"><?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ); ?></div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input class="form-control" name="sender_email" type="email"
+								   placeholder="<?php esc_html_e( 'Email Adress', 'essential-real-estate' ); ?> *">
+							<div class="hidden email-error form-error"
+								 data-not-valid="<?php esc_html_e( 'Your Email address is not Valid!', 'essential-real-estate' ) ?>"
+								 data-error="<?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ) ?>"><?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ); ?></div>
+						</div>
 					</div>
-					<div class="form-group">
-						<textarea class="form-control" name="sender_msg" rows="5"
-						          placeholder="<?php esc_html_e( 'Message', 'essential-real-estate' ); ?> *"></textarea>
-						<div
-							class="hidden message-error form-error"><?php esc_html_e( 'Please enter your Message!', 'essential-real-estate' ); ?></div>
+					<div class="col-sm-12">
+						<div class="form-group">
+							<textarea class="form-control" name="sender_msg" rows="4"
+									  placeholder="<?php esc_html_e( 'Message', 'essential-real-estate' ); ?> *"></textarea>
+							<div
+								class="hidden message-error form-error"><?php esc_html_e( 'Please enter your Message!', 'essential-real-estate' ); ?></div>
+						</div>
 					</div>
-					<?php wp_nonce_field('ere_contact_agent_ajax_nonce', 'ere_security_contact_agent'); ?>
-					<input type="hidden" name="action" id="contact_agent_with_property_url_action" value="ere_contact_agent_ajax">
-					<?php if (ere_enable_captcha('contact_agent')) {do_action('ere_generate_form_recaptcha');} ?>
-					<button type="submit"
-					        class="agent-contact-btn btn btn-block"><?php esc_html_e( 'Submit Request', 'essential-real-estate' ); ?></button>
-					<div class="form-messages"></div>
+					<div class="col-sm-6">
+						<?php if (ere_enable_captcha('contact_agent')) {do_action('ere_generate_form_recaptcha');} ?>
+					</div>
+					<div class="col-sm-6 text-right">
+						<?php wp_nonce_field('ere_contact_agent_ajax_nonce', 'ere_security_contact_agent'); ?>
+						<input type="hidden" name="action" id="contact_agent_with_property_url_action" value="ere_contact_agent_ajax">
+						<button type="submit"
+								class="agent-contact-btn btn"><?php esc_html_e( 'Submit Request', 'essential-real-estate' ); ?></button>
+						<div class="form-messages"></div>
+					</div>
 				</form>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 </div>
+<?php endif;

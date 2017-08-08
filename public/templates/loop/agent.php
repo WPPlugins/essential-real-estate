@@ -22,30 +22,38 @@ $agent_skype = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_skype']) 
 $agent_youtube_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_youtube_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_youtube_url'][0] : '';
 $agent_vimeo_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_vimeo_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_vimeo_url'][0] : '';
 $agent_user_id = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_user_id']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_user_id'][0] : '';
-$user=get_user_by('id', $agent_user_id);
-if(empty($user))
-{
-    $agent_user_id=0;
+$user = get_user_by('id', $agent_user_id);
+if (empty($user)) {
+    $agent_user_id = 0;
 }
 $ere_property = new ERE_Property();
 $avatar_id = get_post_thumbnail_id($agent_id);
-$avatar_src = ere_image_resize_id($avatar_id, 270, 340, true);
-if (empty($avatar_src)) {
-    $default_avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+$width = 270;
+$height = 340;
+$avatar_src = ere_image_resize_id($avatar_id, $width, $height, true);
+$no_avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+$default_avatar = ere_get_option('default_user_avatar', '');
+if ($default_avatar != '') {
+    if (is_array($default_avatar) && $default_avatar['url'] != '') {
+        $resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+        if ($resize != null && is_array($resize)) {
+            $no_avatar_src = $resize['url'];
+        }
+    }
 }
 ?>
 <div class="agent-item <?php echo esc_attr($gf_item_wrap) ?>">
     <div class="agent-item-inner">
-        <?php if (!empty($avatar_src)) : ?>
-            <div class="agent-avatar text-center">
-                <img width="270" height="340"
-                     src="<?php echo esc_url($avatar_src) ?>"
-                     alt="<?php echo esc_attr($agent_name) ?>"
-                     title="<?php echo esc_attr($agent_name) ?>">
-            </div>
-        <?php else: ?>
-            <div class="agent-avatar agent-avatar-bg" style="background-image: url(<?php echo esc_url($default_avatar_src) ?>); padding-bottom: 125.93%;"></div>
-        <?php endif; ?>
+        <div class="agent-avatar text-center">
+            <a
+                title="<?php echo esc_attr($agent_name) ?>"
+                href="<?php echo esc_url($agent_link) ?>"><img width="<?php echo esc_attr($width) ?>"
+                                                               height="<?php echo esc_attr($height) ?>"
+                                                               src="<?php echo esc_url($avatar_src) ?>"
+                                                               onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
+                                                               alt="<?php echo esc_attr($agent_name) ?>"
+                                                               title="<?php echo esc_attr($agent_name) ?>"></a>
+        </div>
         <div class="agent-content">
             <div class="agent-info">
                 <?php if (!empty($agent_name)): ?>
@@ -58,9 +66,7 @@ if (empty($avatar_src)) {
                     $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_user_id);
                     if ($total_property > 1) {
                         printf(__('%s properties', 'essential-real-estate'), $total_property);
-                    }
-                    else
-                    {
+                    } else {
                         printf(__('%s property', 'essential-real-estate'), $total_property);
                     }
                     ?></span>

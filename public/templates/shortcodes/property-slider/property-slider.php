@@ -16,7 +16,7 @@ extract( shortcode_atts( array(
 	'property_labels' => '',
     'property_featured' => '',
 	'item_amount'       => '6',
-	'image_size'        => '280x180',
+	'image_size'        => '1200x600',
 	'el_class'          => ''
 ), $atts ) );
 
@@ -134,26 +134,47 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 		<?php if ( $layout_style == 'navigation-middle' ): ?>
 			<div class="<?php echo join( ' ', $property_content_class ) ?>" data-callback="owl_callback" <?php echo implode( ' ', $property_content_attributes ); ?>>
 				<?php if ( $data->have_posts() ) :
+				$no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+				$default_image=ere_get_option('default_property_image','');
 				while ( $data->have_posts() ): $data->the_post();
 					$attach_id  = get_post_thumbnail_id();
 					$image_src  = '';
-					$width      = '';
-					$height     = '';
-					if ( preg_match( '/\d+x\d+/', $image_size ) ) {
-						$image_sizes = explode( 'x', $image_size );
-						$image_src  = ere_image_resize_id( $attach_id, $image_sizes[0], $image_sizes[1], true );
+					$width = 540; $height = 320;
+
+					if (preg_match('/\d+x\d+/', $image_size)) {
+						$image_sizes = explode('x', $image_size);
+						$width=$image_sizes[0];$height= $image_sizes[1];
+						$image_src = ere_image_resize_id($attach_id, $width, $height, true);
+						if($default_image!='')
+						{
+							if(is_array($default_image)&& $default_image['url']!='')
+							{
+								$resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+								if ($resize != null && is_array($resize)) {
+									$no_image_src = $resize['url'];
+								}
+							}
+						}
 					} else {
-						if ( ! in_array( $image_size, array( 'full', 'thumbnail' ) ) ) {
+						if (!in_array($image_size, array('full', 'thumbnail'))) {
 							$image_size = 'full';
 						}
-						$image_src = wp_get_attachment_image_src( $attach_id, $image_size );
-						if ( $image_src && ! empty( $image_src[0] ) ) {
+						$image_src = wp_get_attachment_image_src($attach_id, $image_size);
+						if ($image_src && !empty($image_src[0])) {
 							$image_src = $image_src[0];
 						}
+						if (!empty($image_src)) {
+							list($width, $height) = getimagesize($image_src);
+						}
+						if($default_image!='')
+						{
+							if(is_array($default_image)&& $default_image['url']!='')
+							{
+								$no_image_src = $default_image['url'];
+							}
+						}
 					}
-					if(!empty( $image_src )) {
-						list( $width, $height ) = getimagesize( $image_src );
-					}
+
 					$excerpt = get_the_excerpt();
 
 					$property_meta_data = get_post_custom( get_the_ID() );
@@ -173,14 +194,12 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 					?>
 					<div class="<?php echo join( ' ', $property_item_class ); ?>">
 						<div class="property-inner">
-							<?php if ( ! empty( $image_src ) ): ?>
-								<div class="property-avatar">
-									<img width="<?php echo esc_attr( $width ) ?>"
-									     height="<?php echo esc_attr( $height ) ?>"
-									     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
-									     title="<?php the_title(); ?>">
-								</div>
-							<?php endif; ?>
+							<div class="property-image">
+								<img width="<?php echo esc_attr($width) ?>"
+									 height="<?php echo esc_attr($height) ?>"
+									 src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt="<?php the_title(); ?>"
+									 title="<?php the_title(); ?>">
+							</div>
 							<div class="block-center container">
 								<div class="block-center-inner">
 									<div class="property-main-info">
@@ -206,7 +225,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<?php endif; ?>
 												</div>
 												<?php if ( ! empty( $property_address ) ): ?>
-													<div class="property-position">
+													<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 														<i class="fa fa-map-marker accent-color"></i>
 														<span><?php echo esc_attr( $property_address ) ?></span>
 													</div>
@@ -309,7 +328,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						<div class="<?php echo join( ' ', $property_item_class ); ?>">
 							<div class="property-inner">
 								<?php if ( ! empty( $image_src ) ): ?>
-									<div class="property-avatar">
+									<div class="property-image">
 										<img width="<?php echo esc_attr( $width ) ?>"
 										     height="<?php echo esc_attr( $height ) ?>"
 										     src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"
@@ -321,7 +340,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 										<div class="property-main-info">
 											<div class="property-heading">
 												<?php if ( ! empty( $property_address ) ): ?>
-													<div class="property-position" title="<?php echo esc_attr( $property_address ) ?>">
+													<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 														<i class="fa fa-map-marker accent-color"></i>
 														<span><?php echo esc_attr( $property_address ) ?></span>
 													</div>

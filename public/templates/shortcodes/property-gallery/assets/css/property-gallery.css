@@ -13,7 +13,7 @@
 	padding-right: 0;
 }
 .ere-property-gallery .property-inner,
-.ere-property-gallery .property-avatar {
+.ere-property-gallery .property-image {
 	height: 100%;
 }
 .ere-property-gallery img {
@@ -60,11 +60,11 @@
 	width: 100%;
 	margin-top: 40px;
 }
-.ere-property-gallery .property-avatar {
+.ere-property-gallery .property-image {
 	position: relative;
 	overflow: hidden;
 }
-.ere-property-gallery .property-avatar:before {
+.ere-property-gallery .property-image:before {
 	content: '';
 	display: block;
 	position: absolute;
@@ -81,7 +81,7 @@
 	-o-transition: all 0.3s;
 	transition: all 0.3s;
 }
-.ere-property-gallery .property-avatar .property-item-content {
+.ere-property-gallery .property-image .property-item-content {
 	position: absolute;
 	left: 15px;
 	top: 15px;
@@ -94,22 +94,20 @@
 	-o-transition: all 0.3s;
 	transition: all 0.3s;
 }
-.ere-property-gallery .property-avatar:hover:before,
-.ere-property-gallery .property-avatar:hover .property-item-content {
+.ere-property-gallery .property-image:hover:before,
+.ere-property-gallery .property-image:hover .property-item-content {
 	opacity: 1;
 	visibility: visible;
 }
-.ere-property-gallery .property-avatar:hover:before {
+.ere-property-gallery .property-image:hover:before {
 	top: 0;
 }
-.ere-property-gallery .property-avatar:hover .property-item-content {
+.ere-property-gallery .property-image:hover .property-item-content {
 	margin-bottom: 0;
 	z-index: 11;
 }
 .ere-property-gallery .property-title {
 	margin-bottom: 10px;
-	max-height: 21px;
-	overflow: hidden;
 }
 .ere-property-gallery .property-title a {
 	font-weight: 500;
@@ -133,24 +131,21 @@
 	white-space: nowrap;
 	padding-right: 15px;
 }
-.ere-property-gallery .property-position span {
+.ere-property-gallery .property-location span {
 	color: #bababa;
 	font-weight: 400;
 }
-.ere-property-gallery .property-position-inner {
-	max-height: 21px;
-}
-.ere-property-gallery.color-dark .property-avatar {
+.ere-property-gallery.color-dark .property-image {
 	position: relative;
 }
-.ere-property-gallery.color-dark .property-avatar:before {
+.ere-property-gallery.color-dark .property-image:before {
 	background-color: rgba(255, 255, 255, 0.8);
 }
 .ere-property-gallery.color-dark .property-title a {
 	color: #222;
 }
 .ere-property-gallery.color-dark .property-price,
-.ere-property-gallery.color-dark .property-position span {
+.ere-property-gallery.color-dark .property-location span {
 	color: #333;
 }
 @media (max-width: 991px) {

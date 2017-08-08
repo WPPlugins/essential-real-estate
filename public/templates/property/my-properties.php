@@ -62,7 +62,7 @@ $user_id = $current_user->ID;
         <div class="form-group">
             <label class="sr-only" for="property_status"><?php esc_html_e('Property Status', 'essential-real-estate');?></label>
             <select name="property_status" id="property_status" class="form-control" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>">
-                <?php ere_get_taxonomy_slug('property-status',$property_status); ?>
+                <?php ere_get_property_status_search_slug($property_status); ?>
                 <option
                     value="" <?php if (empty($property_status)) echo esc_attr('selected'); ?>>
                     <?php esc_html_e('All Status', 'essential-real-estate') ?>

@@ -738,7 +738,7 @@ p.hd-subtitle-spec {
     color: #bababa;
 }
 .ere-search-status-tab button.active {
-    background-color: #FE6A00 !important;
+    background-color: #FE6A00;
     color: #ffffff;
 }
 .ere-property-wrap .form-search-wrap {

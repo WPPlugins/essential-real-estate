@@ -1,7 +1,7 @@
 <?php
 global $post;
 $agent_post_meta_data = get_post_custom( get_the_ID() );
-$custom_agent_image_size_single = ere_get_option('custom_agent_image_size_single', '370x490');
+$custom_agent_image_size_single = ere_get_option('custom_agent_image_size_single', '270x340');
 $agent_name = get_the_title();
 $agent_id=get_the_ID();
 $agent_position = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position'][0] : '';
@@ -41,13 +41,24 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 		<?php
 		$avatar_id = get_post_thumbnail_id(get_the_ID());
 		$avatar_src = '';
-		$width = '';
-		$height = '';
+		$width = 270;
+		$height = 340;
+		$no_avatar_src= ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+		$default_avatar=ere_get_option('default_user_avatar','');
 		if (preg_match('/\d+x\d+/', $custom_agent_image_size_single)) {
 			$image_size = explode('x', $custom_agent_image_size_single);
-			$avatar_src = ere_image_resize_id($avatar_id, $image_size[0], $image_size[1], true);
-			if (empty($avatar_src)) {
-				$avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+			$width = $image_size[0];
+			$height = $image_size[1];
+			$avatar_src = ere_image_resize_id($avatar_id, $width, $height, true);
+			if($default_avatar!='')
+			{
+				if(is_array($default_avatar)&& $default_avatar['url']!='')
+				{
+					$resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+					if ($resize != null && is_array($resize)) {
+						$no_avatar_src = $resize['url'];
+					}
+				}
 			}
 		} else {
 			if (!in_array($custom_agent_image_size_single, array('full', 'thumbnail'))) {
@@ -56,17 +67,24 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 			$avatar_src = wp_get_attachment_image_src($avatar_id, $custom_agent_image_size_single);
 			if ($avatar_src && !empty($avatar_src[0])) {
 				$avatar_src = $avatar_src[0];
-			} else {
-				$avatar_src = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
+			}
+			if (!empty($avatar_src)) {
+				list($width, $height) = getimagesize($avatar_src);
+			}
+			if($default_avatar!='')
+			{
+				if(is_array($default_avatar)&& $default_avatar['url']!='')
+				{
+					$no_avatar_src = $default_avatar['url'];
+				}
 			}
 		}
-		if (!empty($avatar_src)) {
-			list($width, $height) = getimagesize($avatar_src);
-		}?>
+		?>
 		<div class="agent-avatar text-center col-md-3 col-sm-12">
 			<img width="<?php echo esc_attr($width) ?>"
 				 height="<?php echo esc_attr($height) ?>"
 				 src="<?php echo esc_url($avatar_src) ?>"
+				 onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
 				 alt="<?php echo esc_attr($agent_name) ?>"
 				 title="<?php echo esc_attr($agent_name) ?>">
 			<?php if($total_property>0):?>

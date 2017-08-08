@@ -32,9 +32,9 @@ if (!class_exists('ERE_Shortcode_Account')) {
 		/**
 		 * Register shortcode
 		 */
-		public function register_shortcode()
+		public function register_shortcode($atts)
 		{
-			return ere_get_template_html('account/register.php');
+			return ere_get_template_html('account/register.php', array('atts' => $atts));
 		}
 
 		/**

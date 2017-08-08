@@ -37,17 +37,7 @@ extract(shortcode_atts(array(
     'color_scheme' => 'color-light',
     'el_class' => ''
 ), $atts));
-$property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1));
-$property_status_arr = array();
-if ($property_status) {
-    foreach ($property_status as $property_stt) {
-        $property_status_arr[] = $property_stt->slug;
-    }
-}
-$status_default = '';
-if (is_array($property_status_arr)) {
-    $status_default = $property_status_arr[0];
-}
+$status_default=ere_get_property_status_default_value();
 $request_city = isset($_GET['city']) ? $_GET['city'] : '';
 $request_title = isset($_GET['title']) ? $_GET['title'] : '';
 $request_address = isset($_GET['address']) ? $_GET['address'] : '';
@@ -114,7 +104,7 @@ if ($column == '1') {
                             <input class="search-field" type='hidden' name="status"
                                    value="<?php echo esc_attr($request_status); ?>" data-default-value=""/>
                             <?php
-                            $property_status = get_categories(array('taxonomy' => 'property-status', 'hide_empty' => 1, 'orderby' => 'ASC'));
+                            $property_status = ere_get_property_status_search();
                             if ($property_status) :
                                 foreach ($property_status as $status):?>
                                     <button type="button" data-value="<?php echo esc_attr($status->slug) ?>"

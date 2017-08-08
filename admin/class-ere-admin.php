@@ -1667,6 +1667,14 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             'default' => '1',
                         ),
+                        array(
+                            'id' => 'default_user_avatar',
+                            'type' => 'image',
+                            'url' => true,
+                            'title' => esc_html__('Default User Avatar', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Display if no user avatar', 'essential-real-estate'),
+                            'default' => ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png'
+                        ),
                     ),
                     apply_filters('ere_register_option_login_register_bottom', array())
                 )
@@ -1752,6 +1760,14 @@ if (!class_exists('ERE_Admin')) {
                                     array('property_form_sections', 'contain', 'floors'),
                                 )
                             ),
+                        ),
+                        array(
+                            'id' => 'default_property_image',
+                            'type' => 'image',
+                            'url' => true,
+                            'title' => esc_html__('Default Property Image', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Display if no property image', 'essential-real-estate'),
+                            'default' => ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png'
                         ),
                         array(
                             'id' => 'ere_hide_property_fields',
@@ -3038,7 +3054,7 @@ if (!class_exists('ERE_Admin')) {
                                     'title' => esc_html__('Layout Search Result', 'essential-real-estate'),
                                 ),
                                 array(
-                                    'id' => 'search_property_layout',
+                                    'id' => 'search_property_layout_style',
                                     'type' => 'button_set',
                                     'title' => esc_html__('Layout Style', 'essential-real-estate'),
                                     'options' => array(
@@ -3048,11 +3064,18 @@ if (!class_exists('ERE_Admin')) {
                                     'default' => 'property-grid',
                                 ),
                                 array(
-                                    'id' => 'search_item_amount',
+                                    'id' => 'search_property_items_amount',
                                     'type' => 'text',
                                     'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                     'subtitle' => esc_html__('Enter number for items amount property show in search page.', 'essential-real-estate'),
                                     'default' => '12'
+                                ),
+                                array(
+                                    'type' => 'text',
+                                    'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                    'id' => 'search_property_image_size',
+                                    'default' => '330x180',
                                 ),
                                 array(
                                     'id' => 'search_property_columns',
@@ -3064,11 +3087,11 @@ if (!class_exists('ERE_Admin')) {
                                         '4' => esc_html__('4', 'essential-real-estate'),
                                     ),
                                     'default' => '3',
-                                    'required' => array('search_property_layout', 'in', array('property-grid')),
+                                    'required' => array('search_property_layout_style', 'in', array('property-grid')),
                                 ),
 
                                 array(
-                                    'id' => 'search_columns_gap',
+                                    'id' => 'search_property_columns_gap',
                                     'type' => 'select',
                                     'title' => esc_html__('Columns Gap', 'essential-real-estate'),
                                     'subtitle' => esc_html__('Select columns gap between properties for page search.', 'essential-real-estate'),
@@ -3079,13 +3102,13 @@ if (!class_exists('ERE_Admin')) {
                                         'col-gap-30' => esc_html__('30px', 'essential-real-estate'),
                                     ),
                                     'default' => 'col-gap-0',
-                                    'required' => array('search_property_layout', 'in', array('property-grid')),
+                                    'required' => array('search_property_layout_style', 'in', array('property-grid')),
                                 ),
 
 
                                 /*RESPONSIVE*/
                                 array(
-                                    'id' => 'search_items_md',
+                                    'id' => 'search_property_items_md',
                                     'type' => 'select',
                                     'title' => esc_html__('Items Desktop Small', 'essential-real-estate'),
                                     'subtitle' => esc_html__('Browser Width < 1199px', 'essential-real-estate'),
@@ -3095,10 +3118,10 @@ if (!class_exists('ERE_Admin')) {
                                         '4' => esc_html__('4', 'essential-real-estate'),
                                     ),
                                     'default' => '3',
-                                    'required' => array('search_property_layout', 'in', array('property-grid')),
+                                    'required' => array('search_property_layout_style', 'in', array('property-grid')),
                                 ),
                                 array(
-                                    'id' => 'search_items_sm',
+                                    'id' => 'search_property_items_sm',
                                     'type' => 'select',
                                     'title' => esc_html__('Items Tablet', 'essential-real-estate'),
                                     'subtitle' => esc_html__('Browser Width < 992px', 'essential-real-estate'),
@@ -3108,10 +3131,10 @@ if (!class_exists('ERE_Admin')) {
                                         '4' => esc_html__('4', 'essential-real-estate'),
                                     ),
                                     'default' => '2',
-                                    'required' => array('search_property_layout', 'in', array('property-grid')),
+                                    'required' => array('search_property_layout_style', 'in', array('property-grid')),
                                 ),
                                 array(
-                                    'id' => 'search_items_xs',
+                                    'id' => 'search_property_items_xs',
                                     'type' => 'select',
                                     'title' => esc_html__('Items Tablet Small', 'essential-real-estate'),
                                     'subtitle' => esc_html__('Browser Width < 768px', 'essential-real-estate'),
@@ -3122,10 +3145,10 @@ if (!class_exists('ERE_Admin')) {
                                         '4' => esc_html__('4', 'essential-real-estate'),
                                     ),
                                     'default' => '1',
-                                    'required' => array('search_property_layout', 'in', array('property-grid')),
+                                    'required' => array('search_property_layout_style', 'in', array('property-grid')),
                                 ),
                                 array(
-                                    'id' => 'search_items_mb',
+                                    'id' => 'search_property_items_mb',
                                     'type' => 'select',
                                     'title' => esc_html__('Items Mobile', 'essential-real-estate'),
                                     'subtitle' => esc_html__('Browser Width < 480px', 'essential-real-estate'),
@@ -3136,7 +3159,7 @@ if (!class_exists('ERE_Admin')) {
                                         '4' => esc_html__('4', 'essential-real-estate'),
                                     ),
                                     'default' => '1',
-                                    'required' => array('search_property_layout', 'in', array('property-grid')),
+                                    'required' => array('search_property_layout_style', 'in', array('property-grid')),
                                 ),
                             )
                         ),
@@ -3243,7 +3266,7 @@ if (!class_exists('ERE_Admin')) {
                                     'type' => 'group',
                                     'fields' => array(
                                         array(
-                                            'id' => 'custom_property_layout_style',
+                                            'id' => 'archive_property_layout_style',
                                             'type' => 'button_set',
                                             'title' => esc_html__('Layout Style', 'essential-real-estate'),
                                             'default' => 'property-grid',
@@ -3253,17 +3276,23 @@ if (!class_exists('ERE_Admin')) {
                                             )
                                         ),
                                         array(
-                                            'id' => 'custom_property_items_amount',
+                                            'id' => 'archive_property_items_amount',
                                             'type' => 'text',
                                             'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                             'default' => 15,
                                             'pattern' => '[0-9]*',
-
+                                        ),
+                                        array(
+                                            'type' => 'text',
+                                            'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                            'id' => 'archive_property_image_size',
+                                            'default' => '330x180',
                                         ),
                                         array(
                                             'type' => 'select',
                                             'title' => esc_html__('Columns', 'essential-real-estate'),
-                                            'id' => 'custom_property_columns',
+                                            'id' => 'archive_property_columns',
                                             'options' => array(
                                                 '2' => '2',
                                                 '3' => '3',
@@ -3272,12 +3301,12 @@ if (!class_exists('ERE_Admin')) {
                                                 '6' => '6'
                                             ),
                                             'default' => '3',
-                                            'required' => array('custom_property_layout_style', '=', array('property-grid'))
+                                            'required' => array('archive_property_layout_style', '=', array('property-grid'))
                                         ),
                                         array(
                                             'type' => 'select',
                                             'title' => esc_html__('Columns Gap', 'essential-real-estate'),
-                                            'id' => 'custom_property_columns_gap',
+                                            'id' => 'archive_property_columns_gap',
                                             'options' => array(
                                                 'col-gap-0' => '0px',
                                                 'col-gap-10' => '10px',
@@ -3285,14 +3314,14 @@ if (!class_exists('ERE_Admin')) {
                                                 'col-gap-30' => '30px',
                                             ),
                                             'default' => 'col-gap-30',
-                                            'required' => array('custom_property_layout_style', '=', array('property-grid'))
+                                            'required' => array('archive_property_layout_style', '=', array('property-grid'))
                                         ),
 
                                         /* Responsive */
                                         array(
                                             'type' => 'select',
                                             'title' => esc_html__('Items Desktop Small', 'essential-real-estate'),
-                                            'id' => 'custom_property_items_md',
+                                            'id' => 'archive_property_items_md',
                                             'subtitle' => esc_html__('Browser Width < 1199', 'essential-real-estate'),
                                             'options' => array(
                                                 '2' => '2',
@@ -3302,12 +3331,12 @@ if (!class_exists('ERE_Admin')) {
                                                 '6' => '6',
                                             ),
                                             'default' => '3',
-                                            'required' => array('custom_property_layout_style', 'in', array('property-grid'))
+                                            'required' => array('archive_property_layout_style', 'in', array('property-grid'))
                                         ),
                                         array(
                                             'type' => 'select',
                                             'title' => esc_html__('Items Tablet', 'essential-real-estate'),
-                                            'id' => 'custom_property_items_sm',
+                                            'id' => 'archive_property_items_sm',
                                             'subtitle' => esc_html__('Browser Width < 992', 'essential-real-estate'),
                                             'options' => array(
                                                 '2' => '2',
@@ -3317,12 +3346,12 @@ if (!class_exists('ERE_Admin')) {
                                                 '6' => '6',
                                             ),
                                             'default' => '2',
-                                            'required' => array('custom_property_layout_style', 'in', array('property-grid'))
+                                            'required' => array('archive_property_layout_style', 'in', array('property-grid'))
                                         ),
                                         array(
                                             'type' => 'select',
                                             'title' => esc_html__('Items Tablet Small', 'essential-real-estate'),
-                                            'id' => 'custom_property_items_xs',
+                                            'id' => 'archive_property_items_xs',
                                             'subtitle' => esc_html__('Browser Width < 768', 'essential-real-estate'),
                                             'options' => array(
                                                 '1' => '1',
@@ -3333,12 +3362,12 @@ if (!class_exists('ERE_Admin')) {
                                                 '6' => '6',
                                             ),
                                             'default' => '1',
-                                            'required' => array('custom_property_layout_style', 'in', array('property-grid'))
+                                            'required' => array('archive_property_layout_style', 'in', array('property-grid'))
                                         ),
                                         array(
                                             'type' => 'select',
                                             'title' => esc_html__('Items Mobile', 'essential-real-estate'),
-                                            'id' => 'custom_property_items_mb',
+                                            'id' => 'archive_property_items_mb',
                                             'subtitle' => esc_html__('Browser Width < 480', 'essential-real-estate'),
                                             'options' => array(
                                                 '1' => '1',
@@ -3349,7 +3378,7 @@ if (!class_exists('ERE_Admin')) {
                                                 '6' => '6',
                                             ),
                                             'default' => '1',
-                                            'required' => array('custom_property_layout_style', 'in', array('property-grid'))
+                                            'required' => array('archive_property_layout_style', 'in', array('property-grid'))
                                         )
                                     )
                                 ),
@@ -3566,7 +3595,7 @@ if (!class_exists('ERE_Admin')) {
                                             'type' => 'text',
                                             'title' => esc_html__('Property Image Size', 'essential-real-estate'),
                                             'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
-                                            'default' => '280x180',
+                                            'default' => '330x180',
                                             'required' => array(
                                                 array('property_of_agent_layout_style', '=', array('property-grid')),
                                                 array('enable_property_of_agent', '=', array('1'))
@@ -3910,7 +3939,7 @@ if (!class_exists('ERE_Admin')) {
                                             'type' => 'text',
                                             'title' => esc_html__('Property Image Size', 'essential-real-estate'),
                                             'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
-                                            'default' => '280x180',
+                                            'default' => '330x180',
                                             'required' => array(
                                                 array('property_of_agency_layout_style', '=', array('property-grid')),
                                                 array('enable_property_of_agency', '=', array('1'))
@@ -4768,6 +4797,14 @@ Thank you!', 'essential-real-estate'),
                         'subtitle' => esc_html__('Set background color for label status', 'essential-real-estate'),
                         'type' => 'color',
                         'default' => '#888',
+                    ),
+                    array(
+                        'title' => __('Order Number', 'essential-real-estate'),
+                        'subtitle' => esc_html__('The number to set orderby', 'essential-real-estate'),
+                        'id' => "property_status_order_number",
+                        'type' => 'text',
+                        'default' => '1',
+                        'pattern' => '[0-9]*'
                     ),
                 )
             );
