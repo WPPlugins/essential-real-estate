@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
 "POT-Creation-Date: 2017-06-28 17:00+0700\n"
-"PO-Revision-Date: 2017-09-18 15:51+0700\n"
+"PO-Revision-Date: 2017-06-28 17:24+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
 "Language: vi\n"
@@ -684,7 +684,7 @@ msgstr "Tháng"
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:24
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:45
 msgid "Year"
-msgstr "Thời gian[Năm]"
+msgstr "Năm"
 
 #: admin/class-ere-admin.php:886
 msgid "Number Of \"Time Unit\""
@@ -1837,16 +1837,22 @@ msgid "Walk Score API Key"
 msgstr "Khóa API của điểm đi bộ"
 
 #: admin/class-ere-admin.php:2078
+#, fuzzy
+#| msgid "Get Directions"
 msgid "Map Directions"
-msgstr "Bản đồ chỉ dẫn"
+msgstr "Tìm đường đi"
 
 #: admin/class-ere-admin.php:2083
+#, fuzzy
+#| msgid "Show Google Map Directions"
 msgid "Enable Google Map Directions"
-msgstr "Bật định hướng của Google Map"
+msgstr "Hiển thị bản đồ chỉ đường của Google"
 
 #: admin/class-ere-admin.php:2094
+#, fuzzy
+#| msgid "Distance"
 msgid "Distance Units"
-msgstr "Đơn vị khoảng cách"
+msgstr "Khoảng cách"
 
 #: admin/class-ere-admin.php:2097
 msgid "Metre"
@@ -5877,8 +5883,10 @@ msgid "Picture"
 msgstr "Hình ảnh"
 
 #: includes/shortcodes/system/class-ere-shortcode-property.php:261
+#, fuzzy
+#| msgid "Fax Number"
 msgid "ID Number"
-msgstr "Số ID"
+msgstr "Số fax"
 
 #: includes/shortcodes/system/class-ere-shortcode-property.php:262
 msgid "Date Posted"
@@ -8484,35 +8492,35 @@ msgstr "Thoát"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:23
 msgid "Loan Amount"
-msgstr "Số tiền còn nợ"
+msgstr "Số tiền vay"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:25
 msgid "Monthly"
-msgstr "Số tiền phải trả mỗi tháng"
+msgstr "Hàng tháng"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:26
 msgid "Bi Weekly"
-msgstr "Số tiền nếu trả 2 tuần 1 lần"
+msgstr "Trả 2 tuần 1 lần"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:27
 msgid "Weekly"
-msgstr "Nếu trả hàng tuần"
+msgstr "Hàng tuần"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:35
 msgid "Sale Price"
-msgstr "Giá bán"
+msgstr "Giá đã giảm"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:39
 msgid "Precent Down"
-msgstr "Số tiền trả trước"
+msgstr "Trượt xuống"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:43
 msgid "Term[Years]"
-msgstr "Trả trong vòng [Năm]"
+msgstr "Kì hạn [Năm]"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:48
 msgid "Interest Rate in %"
-msgstr "Lãi suất %"
+msgstr "Lãi suất trong %"
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:50
 msgid "%"

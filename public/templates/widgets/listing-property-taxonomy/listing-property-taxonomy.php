@@ -1,82 +1,65 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly
-}
 /**
  * @var $extra
  */
-
-$color_scheme = $extra['color_scheme'] ?? 'scheme-dark';
-$show_count = $extra['show_count'] ?? 0;
-$columns = $extra['columns'] ?? 1;
-$count = $extra['show_count'] ?? 0;
-$hide_empty = $extra['hide_empty'] ?? 0;
-$taxonomy = $extra['taxonomy'] ?? 'type';
-$include = array();
-$query_args          = array(
-    'show_count'   => $count,
-    'taxonomy'     => "property-{$taxonomy}",
-    'hide_empty'   => $hide_empty,
-);
-
+$taxonomy = array_key_exists('taxonomy', $extra) ? $extra['taxonomy'] : 'type';
+$taxonomy_items = array();
 switch ($taxonomy) {
     case 'type':
-        $include = $extra['types'] ?? array();
+        $taxonomy_items = array_key_exists('types', $extra) ? $extra['types'] : array();
         break;
     case 'status':
-        $include = $extra['status'] ?? array();
+        $taxonomy_items = array_key_exists('status', $extra) ? $extra['status'] : array();
         break;
     case 'city':
-        $include = $extra['cities'] ?? array();
+        $taxonomy_items = array_key_exists('cities', $extra) ? $extra['cities'] : array();
         break;
-    case 'feature':
-        $include = $extra['features'] ?? array();
+    case 'features':
+        $taxonomy_items = array_key_exists('features', $extra) ? $extra['features'] : array();
         break;
     case 'neighborhood':
-        $include = $extra['neighborhoods'] ?? array();
+        $taxonomy_items = array_key_exists('neighborhoods', $extra) ? $extra['neighborhoods'] : array();
         break;
     case 'state':
-        $include = $extra['states'] ?? array();
+        $taxonomy_items = array_key_exists('states', $extra) ? $extra['states'] : array();
         break;
-    case 'label':
-        $include = $extra['labels'] ?? array();
+    case 'labels':
+        $taxonomy_items = array_key_exists('labels', $extra) ? $extra['labels'] : array();
+        break;
+    default:
+        $taxonomy_items = array_key_exists('types', $extra) ? $extra['types'] : array();
         break;
 }
 
-if (!empty($include)) {
-    $query_args['slug'] = $include;
-    $query_args['orderby'] = 'slug__in';
+$columns = array_key_exists('columns', $extra) ? $extra['columns'] : '1';
+$show_count = array_key_exists('show_count', $extra) ? $extra['show_count'] : '0';
+$color_scheme = array_key_exists('color_scheme', $extra) ? $extra['color_scheme'] : 'scheme-dark';
+
+$widget_wrapper_classes = array('ere-widget-listing-property-taxonomy clearfix', $color_scheme);
+if($columns==='2') {
+    $widget_wrapper_classes[] = 'taxonomy-2-columns';
 }
 
-$wrapper_classes = array(
-  'ere-widget-listing-property-taxonomy'
-);
-
-$wrapper_class = join(' ', $wrapper_classes);
-$the_taxonomy = get_categories($query_args);
-
-$list_classes = array(
-   'ere__property-taxonomy-list',
-    $color_scheme
-);
-
-if ($columns == 2) {
-    $list_classes[] = 'ere__list-2-col';
-}
-
-$list_class = join(' ', $list_classes);
+$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+wp_print_styles( ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget');
 ?>
-<div class="<?php echo esc_attr($wrapper_class)?>">
-    <ul class="<?php echo esc_attr($list_class)?>">
-        <?php foreach ($the_taxonomy as $term): ?>
-            <li>
-                <a title="<?php echo esc_attr($term->name)?>" href="<?php echo esc_url(get_term_link($term,"property-{$taxonomy}"))  ?>">
-                    <i class="fa fa-caret-right"></i> <?php echo esc_html($term->name)?>
-                    <?php if ($show_count): ?>
-                        <span class="item-count">(<?php echo esc_html($term->count)?>)</span>
-                    <?php endif; ?>
-                </a>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-</div>
+    <div class="<?php echo implode( ' ',$widget_wrapper_classes  ); ?>">
+        <ul>
+            <?php foreach ($taxonomy_items as $item){
+                $term = get_term_by( 'slug', $item, 'property-'.$taxonomy, 'OBJECT' );
+                $count = '';
+                if($term!=false)
+                {
+                    if($show_count) {
+                        $count = '<span class="item-count">('.$term->count.')</span>';
+                    }
+                    echo '<li>
+                    <a href="'.get_term_link( $item, 'property-'.$taxonomy ).'">
+                        <i class="fa fa-caret-right accent-color"></i> '.$term->name.$count.'</a>
+                </li>';
+                }
+            }?>
+        </ul>
+    </div>
+<?php
+wp_reset_postdata();

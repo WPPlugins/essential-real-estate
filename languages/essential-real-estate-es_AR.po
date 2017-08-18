@@ -897,7 +897,7 @@ msgid "Hide Contact Information if user not login"
 msgstr ""
 
 #: admin/class-ere-admin.php:3188
-msgid "Enter agency by names to narrow output"
+msgid "Enter agencies by names to narrow output"
 msgstr ""
 
 #: admin/class-ere-admin.php:3203 admin/class-ere-admin.php:3499 

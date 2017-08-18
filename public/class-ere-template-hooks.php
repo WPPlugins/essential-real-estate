@@ -9,236 +9,387 @@
  * @package    Essential_Real_Estate
  * @subpackage Essential_Real_Estate/includes
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+if (!defined('ABSPATH')) {
+    exit;
 }
-if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
-	/**
-	 * Class ERE_Template_Hooks
-	 */
-	require_once ERE_PLUGIN_DIR . 'includes/class-ere-loader.php';
+if (!class_exists('ERE_Template_Hooks')) {
+    /**
+     * Class ERE_Template_Hooks
+     */
+    require_once ERE_PLUGIN_DIR . 'includes/class-ere-loader.php';
 
-	class ERE_Template_Hooks {
-		protected $loader;
-		/**
-		 * Instance variable for singleton pattern
-		 */
-		private static $instance = null;
+    class ERE_Template_Hooks
+    {
+        protected $loader;
 
-		/**
-		 * Return class instance
-		 * @return ERE_Template_Hooks|null
-		 */
-		public static function get_instance() {
-			if ( null == self::$instance ) {
-				self::$instance = new self;
-			}
+        public function __construct()
+        {
+            $this->loader = new ERE_Loader();
+            //property_sidebar
+            //$this->loader->add_action('ere_sidebar_property', $this, 'sidebar_property', 10);
+            //$this->loader->add_action('ere_sidebar_agent', $this, 'sidebar_agent', 10);
+            //$this->loader->add_action('ere_sidebar_invoice', $this, 'sidebar_invoice', 10);
+            //Archive Property
+            $this->loader->add_action('ere_archive_property_before_main_content', $this, 'archive_property_search', 10);
+            $this->loader->add_action('ere_archive_property_heading', $this, 'archive_property_heading', 10, 4);
+            $this->loader->add_action('ere_archive_property_action', $this, 'archive_property_action', 10, 1);
+            $this->loader->add_action('ere_loop_property', $this, 'loop_property', 10, 2);
+            //Advanced Search
+            $this->loader->add_action('ere_advanced_search_before_main_content', $this, 'advanced_property_search', 10);
+            //Archive Agent
+            $this->loader->add_action('ere_archive_agent_heading', $this, 'archive_agent_heading', 10, 1);
+            $this->loader->add_action('ere_archive_agent_action', $this, 'archive_agent_action', 10, 1);
+            $this->loader->add_action('ere_loop_agent', $this, 'loop_agent', 10, 2);
 
-			return self::$instance;
-		}
+            //Single Property
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_header', 5);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_gallery', 10);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_description', 15);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_location', 20);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_tabs', 25);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_floors', 30);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_map_directions', 35);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_nearby_places', 40);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 45);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 50);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_footer', 90);
+            //Single Property property_info_header_main
+            $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
+            //Single Agent
+            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_info', 5);
+            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 10);
+            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_other', 15);
+            //Single Invoice
+            $this->loader->add_action('ere_single_invoice_summary', $this, 'single_invoice', 10);
 
-		public function __construct() {
-			$this->loader = new ERE_Loader();
-			$this->loader->add_action( 'ere_before_main_content', $this, 'output_content_wrapper_start', 10 );
-			$this->loader->add_action( 'ere_after_main_content', $this, 'output_content_wrapper_end', 10 );
-			//property_sidebar
-			$this->loader->add_action( 'ere_sidebar_property', $this, 'sidebar_property', 10 );
-			$this->loader->add_action( 'ere_sidebar_agent', $this, 'sidebar_agent', 10 );
-			$this->loader->add_action( 'ere_sidebar_invoice', $this, 'sidebar_invoice', 10 );
+            //Taxonomy
+            $this->loader->add_action('ere_taxonomy_agencies_summary', $this, 'taxonomy_agencies_detail', 10);
+            $this->loader->add_action('ere_taxonomy_agencies_agents', $this, 'taxonomy_agencies_agents', 10, 1);
+            //Property Action
+            $this->loader->add_action('ere_property_action', $this, 'property_social_share', 5);
+            $this->loader->add_action('ere_property_action', $this, 'property_favorite', 10);
+            $this->loader->add_action('ere_property_action', $this, 'property_compare', 15);
+            $this->loader->run();
+        }
 
-			//Archive Property
-			$this->loader->add_action( 'ere_archive_property_before_main_content', $this, 'archive_property_search', 10 );
-			//$this->loader->add_action( 'ere_archive_property_heading', $this, 'archive_property_heading', 10, 4 );
-			//$this->loader->add_action( 'ere_archive_property_action', $this, 'archive_property_action', 10, 1 );
-			$this->loader->add_action( 'ere_loop_property', $this, 'loop_property', 10, 4 );
+        public function archive_property_search()
+        {
+            $enable_archive_search_form = ere_get_option('enable_archive_search_form', '0');
+            if ($enable_archive_search_form == '1'):
+                $hide_archive_search_fields = ere_get_option('hide_archive_search_fields', array('property_country', 'property_state', 'property_neighborhood', 'property_labels'));
+                if (!is_array($hide_archive_search_fields)) {
+                    $hide_archive_search_fields = array();
+                }
+                $status_enable = !in_array("property_status", $hide_archive_search_fields);
+                $type_enable = !in_array("property_type", $hide_archive_search_fields);
+                $title_enable = !in_array("property_title", $hide_archive_search_fields);
+                $address_enable = !in_array("property_address", $hide_archive_search_fields);
+                $country_enable = !in_array("property_country", $hide_archive_search_fields);
+                $state_enable = !in_array("property_state", $hide_archive_search_fields);
+                $city_enable = !in_array("property_city", $hide_archive_search_fields);
+                $neighborhood_enable = !in_array("property_neighborhood", $hide_archive_search_fields);
+                $bedrooms_enable = !in_array("property_bedrooms", $hide_archive_search_fields);
+                $bathrooms_enable = !in_array("property_bathrooms", $hide_archive_search_fields);
+                $price_enable = !in_array("property_price", $hide_archive_search_fields);
+                $area_enable = !in_array("property_size", $hide_archive_search_fields);
+                $land_area_enable = !in_array("property_land", $hide_archive_search_fields);
+                $labels_enable = !in_array("property_labels", $hide_archive_search_fields);
+                $garage_enable = !in_array("property_garage", $hide_archive_search_fields);
+                $property_identity_enable = !in_array("property_identity", $hide_archive_search_fields);
+                $other_features_enable = !in_array("property_feature", $hide_archive_search_fields);
+                ?>
+                <div class="ere-heading-style2 mg-bottom-35 text-left">
+                    <h2><?php esc_html_e('Search Property', 'essential-real-estate') ?></h2>
+                </div>
+                <?php
+                $property_price_field_layout = ere_get_option('archive_search_price_field_layout', '0');
+                $property_size_field_layout = ere_get_option('archive_search_size_field_layout', '0');
+                $property_land_field_layout = ere_get_option('archive_search_land_field_layout', '0');
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="' . ($status_enable ? 'true' : 'false') . '" type_enable="' . ($type_enable ? 'true' : 'false') . '" title_enable="' . ($title_enable ? 'true' : 'false') . '" address_enable="' . ($address_enable ? 'true' : 'false') . '" country_enable="' . ($country_enable ? 'true' : 'false') . '" state_enable="' . ($state_enable ? 'true' : 'false') . '"  city_enable="' . ($city_enable ? 'true' : 'false') . '"  neighborhood_enable="' . ($neighborhood_enable ? 'true' : 'false') . '" bedrooms_enable="' . ($bedrooms_enable ? 'true' : 'false') . '" bathrooms_enable="' . ($bathrooms_enable ? 'true' : 'false') . '" price_enable="' . ($price_enable ? 'true' : 'false') . '" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="' . ($area_enable ? 'true' : 'false') . '" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="' . ($land_area_enable ? 'true' : 'false') . '" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" labels_enable="' . ($labels_enable ? 'true' : 'false') . '" garage_enable="' . ($garage_enable ? 'true' : 'false') . '" property_identity_enable="' . ($property_identity_enable ? 'true' : 'false') . '" other_features_enable="' . ($other_features_enable ? 'true' : 'false') . '"]');
+            endif;
+        }
 
-			//Archive Agent
-			$this->loader->add_action( 'ere_archive_agent_heading', $this, 'archive_agent_heading', 10, 1 );
-			$this->loader->add_action( 'ere_archive_agent_action', $this, 'archive_agent_action', 10, 1 );
-			$this->loader->add_action( 'ere_loop_agent', $this, 'loop_agent', 10, 3 );
+        /**
+         * advanced_property_search
+         */
+        public function advanced_property_search()
+        {
+            $enable_advanced_search_form = ere_get_option('enable_advanced_search_form', '1');
+            if ($enable_advanced_search_form == '1') {
+                $property_price_field_layout = ere_get_option('advanced_search_price_field_layout', '0');
+                $property_size_field_layout = ere_get_option('advanced_search_size_field_layout', '0');
+                $property_land_field_layout = ere_get_option('advanced_search_land_field_layout', '0');
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="true" type_enable="true" title_enable="true" address_enable="true" country_enable="true" state_enable="true"  city_enable="true"  neighborhood_enable="true" bedrooms_enable="true" bathrooms_enable="true" price_enable="true" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="true" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="true" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" labels_enable="true" garage_enable="true" property_identity_enable="true" other_features_enable="true"]');
+            }
+        }
 
-			//Single Property
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_header', 5 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_description', 15 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_location', 20 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_attachments', 35 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_map_directions', 40 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_nearby_places', 45 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_walk_score', 50 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_contact_agent', 55 );
-			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_footer', 90 );
+        /**
+         * property_sidebar
+         */
+        public function sidebar_property()
+        {
+            ere_get_template('global/sidebar-property.php');
+        }
 
-			$enable_comments_reviews_property = ere_get_option( 'enable_comments_reviews_property', 1 );
-			if ( $enable_comments_reviews_property == 1 ) {
-				$this->loader->add_action( 'ere_single_property_after_summary', $this, 'comments_template', 95 );
-			}
+        /**
+         *agent_sidebar
+         */
+        public function sidebar_agent()
+        {
+            ere_get_template('global/sidebar-agent.php');
+        }
 
+        /**
+         * invoice_sidebar
+         */
+        public function sidebar_invoice()
+        {
+            ere_get_template('global/sidebar-invoice.php');
+        }
 
-			//Single Agent
-			$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_info', 5 );
+        /**
+         * archive_property_heading
+         * @param $total_post
+         * @param $taxonomy_title
+         * @param $agent_id
+         * @param $author_id
+         */
+        public function archive_property_heading($total_post, $taxonomy_title, $agent_id, $author_id)
+        {
+            ?>
+            <div class="ere-heading">
+                <span></span>
+                <?php if (is_tax()): ?>
+                    <p class="uppercase"><?php echo sprintf(__('%s Results of', 'essential-real-estate'), $total_post); ?></p>
+                    <h2 class="uppercase"><?php echo esc_attr($taxonomy_title); ?></h2>
+                <?php elseif (!empty($agent_id) && $agent_id > 0):
+                    $agent_name = get_the_title($agent_id);
+                    ?>
+                    <p class="uppercase"><?php echo sprintf(__('%s Results of agent', 'essential-real-estate'), $total_post); ?></p>
+                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?></h2>
+                <?php elseif (!empty($author_id) && $author_id > 0):
+                    $user_info = get_userdata($author_id);
+                    $agent_name = $user_info->first_name . ' ' . $user_info->last_name; ?>
+                    <p class="uppercase"><?php echo sprintf(__('%s Results of user', 'essential-real-estate'), $total_post); ?></p>
+                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?></h2>
+                <?php else: ?>
+                    <p class="uppercase"><?php echo $total_post . ' ' . ere_get_number_text($total_post, esc_html__('Results', 'essential-real-estate'), esc_html__('Result', 'essential-real-estate')); ?></p>
+                    <h2 class="uppercase"><?php esc_html_e('All Properties', 'essential-real-estate') ?></h2>
+                <?php endif; ?>
+            </div>
+            <?php
+        }
 
-			$enable_comments_reviews_agent = ere_get_option( 'enable_comments_reviews_agent', 0 );
-			if ( $enable_comments_reviews_agent == 1 ) {
-				$this->loader->add_action( 'ere_single_agent_summary', $this, 'comments_template', 15 );
-			}
+        /**
+         * archive_property_action
+         * @param $taxonomy_name
+         */
+        public function archive_property_action($taxonomy_name)
+        {
+            ?>
+            <div class="archive-property-action">
+                <?php if ($taxonomy_name != 'property-status'): ?>
+                    <div class="archive-property-action-item">
+                        <div class="property-status property-filter">
+                            <ul>
+                                <li class="active"><a data-status="all" href="<?php
+                                    $pot_link_status = add_query_arg(array('status' => 'all'));
+                                    echo esc_url($pot_link_status) ?>"
+                                                      title="<?php esc_html_e('All', 'essential-real-estate'); ?>"><?php esc_html_e('All', 'essential-real-estate'); ?></a>
+                                </li>
+                                <?php
+                                $property_status = ere_get_property_status_search();
+                                if ($property_status) :
+                                    foreach ($property_status as $status):?>
+                                        <li><a data-status="<?php echo esc_attr($status->slug) ?>" href="<?php
+                                            $pot_link_status = add_query_arg(array('status' => $status->slug));
+                                            echo esc_url($pot_link_status) ?>"
+                                               title="<?php echo esc_attr($status->name) ?>"><?php echo esc_attr($status->name) ?></a>
+                                        </li>
+                                    <?php endforeach;
+                                endif;
+                                ?>
+                            </ul>
+                        </div>
+                    </div>
+                <?php endif; ?>
+                <div class="archive-property-action-item">
+                    <div class="sort-property property-filter">
+                        <span
+                            class="property-filter-placeholder"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
+                        <ul>
+                            <li><a data-sortby="default" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'default'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Default Order', 'essential-real-estate'); ?>"><?php esc_html_e('Default Order', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="featured" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'featured'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Featured', 'essential-real-estate'); ?>"><?php esc_html_e('Featured', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="most_viewed" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'most_viewed'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Most Viewed', 'essential-real-estate'); ?>"><?php esc_html_e('Most Viewed', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="a_price" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'a_price'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Price (Low to High)', 'essential-real-estate'); ?>"><?php esc_html_e('Price (Low to High)', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="d_price" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'd_price'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Price (High to Low)', 'essential-real-estate'); ?>"><?php esc_html_e('Price (High to Low)', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="a_date" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'a_date'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="d_date" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'd_date'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="view-as" data-admin-url="<?php echo ERE_AJAX_URL; ?>">
+						<span data-view-as="property-list" class="view-as-list"
+                              title="<?php esc_html_e('View as List', 'essential-real-estate') ?>">
+							<i class="fa fa-list-ul"></i>
+						</span>
+						<span data-view-as="property-grid" class="view-as-grid"
+                              title="<?php esc_html_e('View as Grid', 'essential-real-estate') ?>">
+							<i class="fa fa-th-large"></i>
+						</span>
+                    </div>
+                </div>
+            </div>
+            <?php
+        }
 
-			$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_property', 20 );
-			$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_other', 30 );
+        /**
+         * archive_agent_heading
+         * @param $total_post
+         */
+        public function archive_agent_heading($total_post)
+        {
+            ?>
+            <div class="ere-heading sm-mg-bottom-40">
+                <span></span>
 
-			//Author
-			$this->loader->add_action( 'ere_author_summary', $this, 'author_info', 5 );
-			$this->loader->add_action( 'ere_author_summary', $this, 'author_property', 10 );
+                <p class="uppercase"><?php echo $total_post . ' ' . ere_get_number_text($total_post, esc_html__('Results', 'essential-real-estate'), esc_html__('Result', 'essential-real-estate')); ?></p>
 
-			//Single Invoice
-			$this->loader->add_action( 'ere_single_invoice_summary', $this, 'single_invoice', 10 );
+                <h2 class="uppercase"><?php esc_html_e('All Agent', 'essential-real-estate') ?></h2>
+            </div>
+            <?php
+        }
 
-			//Property Action
-			$this->loader->add_action( 'ere_property_action', $this, 'property_view_gallery', 5 );
-			$this->loader->add_action( 'ere_property_action', $this, 'property_favorite', 10 );
-			$this->loader->add_action( 'ere_property_action', $this, 'property_compare', 15 );
+        /**
+         * archive_agent_action
+         * @param $keyword
+         */
+        public function archive_agent_action($keyword)
+        {
+            ?>
+            <div class="archive-agent-action">
+                <div class="archive-agent-action-item">
+                    <form method="get">
+                        <div class="form-group input-group search-box"><input type="text" name="agent_name"
+                                                                              value="<?php echo esc_attr($keyword); ?>"
+                                                                              class="form-control"
+                                                                              placeholder="<?php esc_html_e('Search...', 'essential-real-estate'); ?>"> <span
+                                class="input-group-btn"><button type="submit" class="button"><i
+                                        class="fa fa-search"></i></button> </span>
+                        </div>
+                    </form>
+                </div>
+                <div class="archive-agent-action-item">
+                    <div class="sort-agent">
+                        <span class="sort-by"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
+                        <ul>
+                            <li><a data-sortby="a_name" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'a_name'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="d_name" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'd_name'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="a_date" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'a_date'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?></a>
+                            </li>
+                            <li><a data-sortby="d_date" href="<?php
+                                $pot_link_sortby = add_query_arg(array('sortby' => 'd_date'));
+                                echo esc_url($pot_link_sortby) ?>"
+                                   title="<?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="view-as" data-admin-url="<?php echo ERE_AJAX_URL; ?>">
+                            <span data-view-as="agent-list" class="view-as-list"
+                                  title="<?php esc_html_e('View as List', 'essential-real-estate') ?>">
+                                <i class="fa fa-list-ul"></i>
+                            </span>
+                            <span data-view-as="agent-grid" class="view-as-grid"
+                                  title="<?php esc_html_e('View as Grid', 'essential-real-estate') ?>">
+                                <i class="fa fa-th-large"></i>
+                            </span>
+                    </div>
+                </div>
+            </div>
+            <?php
+        }
 
-			add_action( 'pre_get_posts', array( $this, 'order_by_featured_pre_get_posts' ), 99 );
-			add_action( 'pre_get_posts', array( $this, 'order_by_viewed_pre_get_posts' ), 99 );
-			$this->loader->run();
-		}
+        /**
+         * loop_property
+         * @param $property_item_class
+         * @param $custom_property_image_size
+         */
+        public function loop_property($property_item_class, $custom_property_image_size)
+        {
+            ere_get_template('loop/property.php', array('property_item_class' => $property_item_class, 'custom_property_image_size' => $custom_property_image_size));
+        }
 
-		/**
-		 * output_content_wrapper
-		 */
-		public function output_content_wrapper_start() {
-			ere_get_template( 'global/wrapper-start.php' );
-		}
+        /**
+         * loop_agent
+         * @param $gf_item_wrap
+         * @param $agent_layout_style
+         */
+        public function loop_agent($gf_item_wrap, $agent_layout_style)
+        {
+            ere_get_template('loop/agent.php', array('gf_item_wrap' => $gf_item_wrap, 'agent_layout_style' => $agent_layout_style));
+        }
 
-		/**
-		 * output_content_wrapper
-		 */
-		public function output_content_wrapper_end() {
-			ere_get_template( 'global/wrapper-end.php' );
-		}
+        /**
+         * single_property_info_header
+         */
+        public function single_property_info_header()
+        {
+            ere_get_template('single-property/info-header.php');
+        }
 
-		/**
-		 * archive_property_search
-		 */
-		public function archive_property_search() {
-			$enable_archive_search_form = ere_get_option( 'enable_archive_search_form', '0' );
-			if ( $enable_archive_search_form == '1' ) {
-				ere_get_template( 'archive-property/search-form.php' );
-			}
-		}
+        /**
+         * single_property_info_footer
+         */
+        public function single_property_info_footer()
+        {
+            ere_get_template('single-property/info-footer.php');
+        }
 
-
-		/**
-		 * property_sidebar
-		 */
-		public function sidebar_property() {
-			ere_get_template( 'global/sidebar-property.php' );
-		}
-
-		/**
-		 *agent_sidebar
-		 */
-		public function sidebar_agent() {
-			ere_get_template( 'global/sidebar-agent.php' );
-		}
-
-		/**
-		 * invoice_sidebar
-		 */
-		public function sidebar_invoice() {
-			ere_get_template( 'global/sidebar-invoice.php' );
-		}
-
-		/**
-		 * archive_property_heading
-		 *
-		 * @param $total_post
-		 * @param $taxonomy_title
-		 * @param $agent_id
-		 * @param $author_id
-		 */
-		public function archive_property_heading( $total_post, $taxonomy_title, $agent_id, $author_id ) {
-			ere_get_template( 'archive-property/heading.php', array(
-				'total_post'     => $total_post,
-				'taxonomy_title' => $taxonomy_title,
-				'agent_id'       => $agent_id,
-				'author_id'      => $author_id
-			) );
-		}
-
-		/**
-		 * archive_property_action
-		 *
-		 * @param $taxonomy_name
-		 */
-		public function archive_property_action( $taxonomy_name ) {
-			ere_get_template( 'archive-property/action.php', array( 'taxonomy_name' => $taxonomy_name ) );
-		}
-
-		/**
-		 * archive_agent_heading
-		 *
-		 * @param $total_post
-		 */
-		public function archive_agent_heading( $total_post ) {
-			ere_get_template( 'archive-agent/bak/heading.php', array( 'total_post' => $total_post ) );
-		}
-
-		/**
-		 * archive_agent_action
-		 *
-		 * @param $keyword
-		 */
-		public function archive_agent_action( $keyword ) {
-			ere_get_template( 'archive-agent/bak/action.php', array( 'keyword' => $keyword ) );
-		}
-
-		/**
-		 * loop_property
-		 *
-		 * @param $property_item_class
-		 * @param $custom_property_image_size
-		 * @param $property_image_class
-		 * @param $property_item_content_class
-		 */
-		public function loop_property( $property_item_class, $custom_property_image_size, $property_image_class, $property_item_content_class ) {
-			ere_get_template( 'loop/property.php', array(
-				'property_item_class'         => $property_item_class,
-				'custom_property_image_size'  => $custom_property_image_size,
-				'property_image_class'        => $property_image_class,
-				'property_item_content_class' => $property_item_content_class
-			) );
-		}
-
-		/**
-		 * loop_agent
-		 *
-		 * @param $gf_item_wrap
-		 * @param $agent_layout_style
-		 */
-		public function loop_agent( $gf_item_wrap, $agent_layout_style, $custom_agent_image_size ) {
-			ere_get_template( 'loop/agent.php', array(
-				'gf_item_wrap'            => $gf_item_wrap,
-				'agent_layout_style'      => $agent_layout_style,
-				'custom_agent_image_size' => $custom_agent_image_size
-			) );
-		}
-
-		/**
-		 * single_property_header
-		 */
-		public function single_property_header() {
-			ere_get_template( 'single-property/header.php' );
-		}
-
-		/**
-		 * single_property_footer
-		 */
-		public function single_property_footer() {
-			ere_get_template( 'single-property/bak/footer.php' );
-		}
-
-
-
+        /**
+         * single_property_info_header_title
+         */
+        public function single_property_info_header_title()
+        {
+            ere_get_template('single-property/info-header-title.php');
+        }
 
         /**
          * single_property_gallery
@@ -248,233 +399,214 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
             ere_get_template('single-property/gallery.php');
         }
 
-		/**
-		 * single_property_description
-		 */
-		public function single_property_description() {
-			ere_get_template( 'single-property/description.php' );
-		}
+        /**
+         * single_property_description
+         */
+        public function single_property_description()
+        {
+            ere_get_template('single-property/description.php');
+        }
 
-		/**
-		 * single_property_attachments
-		 */
-		public function single_property_attachments() {
-			ere_get_template( 'single-property/attachments.php' );
-		}
+        /**
+         * single_property_location
+         */
+        public function single_property_location()
+        {
+            ere_get_template('single-property/location.php');
+        }
 
-		/**
-		 * single_property_location
-		 */
-		public function single_property_location() {
-			ere_get_template( 'single-property/location.php' );
-		}
+        /**
+         * single_property_info_tabs
+         */
+        public function single_property_info_tabs()
+        {
+            ere_get_template('single-property/info-tabs.php');
+        }
 
-
-
-		/**
-		 * single_property_map_directions
-		 */
-		public function single_property_map_directions() {
-			global $post;
-			$enable_map_directions = ere_get_option( 'enable_map_directions', 1 );
-			if ( $enable_map_directions == 1 ) {
-				ere_get_template( 'single-property/google-map-directions.php', array( 'property_id' => $post->ID ) );
-			}
-		}
-
-		/**
-		 * single_property_nearby_places
-		 */
-		public function single_property_nearby_places() {
-			global $post;
-			$enable_nearby_places = ere_get_option( 'enable_nearby_places', 1 );
-			if ( $enable_nearby_places == 1 ) {
-				ere_get_template( 'single-property/bak/nearby-places.php', array( 'property_id' => $post->ID ) );
-			}
-		}
-
-		/**
-		 * single_property_walk_score
-		 */
-		public function single_property_walk_score() {
-			global $post;
-			$enable_walk_score = ere_get_option( 'enable_walk_score', 0 );
-			if ( $enable_walk_score == 1 ) {
-				ere_get_template( 'single-property/bak/walk-score.php', array( 'property_id' => $post->ID ) );
-			}
-		}
-
-		/**
-		 * single_property_contact_agent
-		 */
-		public function single_property_contact_agent() {
-			$property_form_sections = ere_get_option( 'property_form_sections', array(
-				'title_des',
-				'location',
-				'type',
-				'price',
-				'features',
-				'details',
-				'media',
-				'floors',
-				'agent'
-			) );
-			if ( in_array( 'contact', $property_form_sections ) ) {
-				$hide_contact_information_if_not_login = ere_get_option( 'hide_contact_information_if_not_login', 0 );
-				if ( $hide_contact_information_if_not_login == 0 ) {
-					ere_get_template( 'single-property/bak/contact-agent.php' );
-				} else {
-					if ( is_user_logged_in() ) {
-						ere_get_template( 'single-property/bak/contact-agent.php' );
-					} else {
-						ere_get_template( 'single-property/bak/contact-agent-not-login.php' );
-					}
-				}
-			}
-		}
-
-		/**
-		 * single_agent_info
-		 */
-		public function single_agent_info() {
-			ere_get_template( 'single-agent/agent-info.php' );
-		}
-
-
-
-		/**
-		 * single_agent_property
-		 */
-		public function single_agent_property() {
-			$enable_property_of_agent = ere_get_option( 'enable_property_of_agent' );
-			if ( $enable_property_of_agent == 1 ) {
-				ere_get_template( 'single-agent/agent-property.php' );
-			}
-		}
-
-		/**
-		 * author_info
-		 */
-		public function author_info() {
-			ere_get_template( 'author/author-info.php' );
-		}
-
-		/**
-		 * author_property
-		 */
-		public function author_property() {
-			ere_get_template( 'author/author-property.php' );
-		}
-
-		/**
-		 * single_agent_other
-		 */
-		public function single_agent_other() {
-			$enable_other_agent = ere_get_option( 'enable_other_agent' );
-			if ( $enable_other_agent == 1 ) {
-				ere_get_template( 'single-agent/other-agent.php' );
-			}
-		}
-
-		/**
-		 * single_invoice
-		 */
-		public function single_invoice() {
-			ere_get_template( 'single-invoice/invoice.php' );
-		}
-
-
-
-
-
-		/**
-		 * Social Share
-		 */
-		public function property_view_gallery() {
-			ere_get_template( 'property/view-galley.php' );
-		}
-
-		/**
-		 * Favorite
-		 */
-		public function property_favorite() {
-			if ( ere_get_option( 'enable_favorite_property', '1' ) == '1' ) {
-				ere_get_template( 'property/favorite.php' );
-			}
-		}
-
-		/**
-		 * Compare
-		 */
-		public function property_compare() {
-			if ( ere_get_option( 'enable_compare_properties', '1' ) == '1' ) {
-				ere_get_template( 'property/compare-button.php' );
-			}
-		}
-
-		/**
-		 * comments_template
-		 */
-		public function comments_template() {
-			if ( comments_open() || get_comments_number() ) {
-                comments_template();
+        /**
+         * single_property_floors
+         */
+        public function single_property_floors()
+        {
+            global $post;
+            $property_meta_data = get_post_custom($post->ID);
+            $property_floors = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'floors', true);
+            $property_floor_enable = isset($property_meta_data[ERE_METABOX_PREFIX . 'floors_enable']) ? $property_meta_data[ERE_METABOX_PREFIX . 'floors_enable'][0] : '';
+            if ($property_floor_enable && $property_floors) {
+                ere_get_template('single-property/floors.php', array('property_floors' => $property_floors));
             }
-		}
+        }
 
+        /**
+         * single_property_map_directions
+         */
+        public function single_property_map_directions()
+        {
+            global $post;
+            $enable_map_directions = ere_get_option('enable_map_directions', 1);
+            if ($enable_map_directions == 1):?>
+                <div class="property-directions mg-bottom-60 sm-mg-bottom-40">
+                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                        <h2><?php esc_html_e('Get Directions', 'essential-real-estate'); ?></h2>
+                    </div>
+                    <?php ere_get_template('single-property/google-map-directions.php', array('property_id' => $post->ID)); ?>
+                </div>
+            <?php endif;
+        }
 
-		public function order_by_featured_pre_get_posts( $q ) {
-			$ere_orderby_featured = $q->get( 'ere_orderby_featured', false );
-			if ( $ere_orderby_featured == true ) {
-				add_filter( 'posts_clauses', array( $this, 'order_by_featured_post_clauses' ), 10, 2 );
-				add_filter( 'the_posts', array( $this, 'remove_property_query_featured_filters' ) );
-			}
-		}
+        /**
+         * single_property_nearby_places
+         */
+        public function single_property_nearby_places()
+        {
+            global $post;
+            $enable_nearby_places = ere_get_option('enable_nearby_places', 1);
+            if ($enable_nearby_places == 1):?>
+                <div class="property-nearby-places mg-bottom-60 sm-mg-bottom-40">
+                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                        <h2><?php esc_html_e('Nearby Places', 'essential-real-estate'); ?></h2>
+                    </div>
+                    <?php ere_get_template('single-property/nearby-places.php', array('property_id' => $post->ID)); ?>
+                </div>
+            <?php endif;
+        }
 
-		public function order_by_featured_post_clauses( $args, $wp_query ) {
-			global $wpdb;
-			$ere_prefix      = ERE_METABOX_PREFIX;
-			$args['join']    .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt1 ON ( {$wpdb->prefix}posts.ID = ere_mt1.post_id AND ere_mt1.meta_key = '{$ere_prefix}property_featured')";
-			$args['join']    .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt2 ON ( {$wpdb->prefix}posts.ID = ere_mt2.post_id AND ere_mt2.meta_key = '{$ere_prefix}property_featured_date')";
-			$args['orderby'] = " CAST(ere_mt1.meta_value AS CHAR) DESC, CAST(ere_mt2.meta_value AS CHAR) DESC, {$wpdb->prefix}posts.menu_order DESC, {$wpdb->prefix}posts.post_date DESC ";
+        /**
+         * single_property_walk_score
+         */
+        public function single_property_walk_score()
+        {
+            global $post;
+            $enable_walk_score = ere_get_option('enable_walk_score', 0);
+            if ($enable_walk_score == 1):?>
+                <div class="property-walk-score mg-bottom-60 sm-mg-bottom-40">
+                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                        <h2><?php esc_html_e('Walk Score', 'essential-real-estate'); ?></h2>
+                    </div>
+                    <?php ere_get_template('single-property/walk-score.php', array('property_id' => $post->ID)); ?>
+                </div>
+            <?php endif;
+        }
 
-			return $args;
-		}
+        /**
+         * single_property_contact_agent
+         */
+        public function single_property_contact_agent()
+        {
+            $property_form_sections = ere_get_option('property_form_sections', array('title_des', 'location', 'type', 'price', 'features', 'details', 'media', 'floors', 'agent'));
+            $hide_contact_information_if_not_login = ere_get_option('hide_contact_information_if_not_login', 0);
+            if ($hide_contact_information_if_not_login == 0) {
+                if (in_array('contact', $property_form_sections)) {
+                    ere_get_template('single-property/contact-agent.php');
+                }
+            } else {
+                if (is_user_logged_in()) {
+                    if (in_array('contact', $property_form_sections)) {
+                        ere_get_template('single-property/contact-agent.php');
+                    }
+                } else {
+                    ?>
+                    <p class="ere-account-sign-in"><?php esc_attr_e('Please login or register to view contact information for this agent/owner', 'essential-real-estate'); ?>
+                        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal"
+                                data-target="#ere_signin_modal">
+                            <?php esc_html_e('Login', 'essential-real-estate'); ?>
+                        </button>
+                    </p>
+                    <?php
+                }
+            }
 
-		public function remove_property_query_featured_filters( $posts ) {
-			remove_filter( 'posts_clauses', array( $this, 'order_by_featured_post_clauses' ) );
+        }
 
-			return $posts;
-		}
+        /**
+         * single_agent_info
+         */
+        public function single_agent_info()
+        {
+            ere_get_template('single-agent/agent-info.php');
+        }
 
-		public function order_by_viewed_pre_get_posts( $q ) {
-			$ere_orderby_viewed = $q->get( 'ere_orderby_viewed', false );
-			if ( $ere_orderby_viewed == true ) {
-				add_filter( 'posts_clauses', array( $this, 'order_by_viewed_post_clauses' ), 10, 2 );
-				add_filter( 'the_posts', array( $this, 'remove_property_query_viewed_filters' ) );
-			}
-		}
+        /**
+         * single_agent_property
+         */
+        public function single_agent_property()
+        {
+            $enable_property_of_agent = ere_get_option('enable_property_of_agent');
+            if ($enable_property_of_agent == 1) {
+                ere_get_template('single-agent/agent-property.php');
+            }
+        }
 
-		public function order_by_viewed_post_clauses( $args, $wp_query ) {
-			global $wpdb;
-			$ere_prefix      = ERE_METABOX_PREFIX;
-			$args['join']    .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt3 ON ( {$wpdb->prefix}posts.ID = ere_mt3.post_id AND ere_mt3.meta_key = '{$ere_prefix}property_views_count')";
-			$args['orderby'] = " (ere_mt3.meta_value+0) DESC, {$wpdb->prefix}posts.menu_order DESC, {$wpdb->prefix}posts.post_date DESC ";
+        /**
+         * single_agent_other
+         */
+        public function single_agent_other()
+        {
+            $enable_other_agent = ere_get_option('enable_other_agent');
+            if ($enable_other_agent == 1) {
+                ere_get_template('single-agent/other-agent.php');
+            }
+        }
 
-			return $args;
-		}
+        /**
+         * single_invoice
+         */
+        public function single_invoice()
+        {
+            ere_get_template('single-invoice/invoice.php');
+        }
 
-		public function remove_property_query_viewed_filters( $posts ) {
-			remove_filter( 'posts_clauses', array( $this, 'order_by_viewed_post_clauses' ) );
+        /**
+         * taxonomy_agencies_detail
+         */
+        public function taxonomy_agencies_detail()
+        {
+            ere_get_template('taxonomy/agencies-detail.php');
+        }
 
-			return $posts;
-		}
+        /**
+         * taxonomy_agencies_agents
+         * @param $agencies_term_slug
+         */
+        public function taxonomy_agencies_agents($agencies_term_slug)
+        {
+            ere_get_template('taxonomy/agencies-agents.php', array('agencies_term_slug' => $agencies_term_slug));
+        }
 
-	}
+        /**
+         * Social Share
+         */
+        public function property_social_share()
+        {
+            if (ere_get_option('enable_social_share', '1') == '1') {
+                ere_get_template('global/social-share.php');
+            }
+        }
+
+        /**
+         * Favorite
+         */
+        public function property_favorite()
+        {
+            if (ere_get_option('enable_favorite_property', '1') == '1') {
+                ere_get_template('property/favorite.php');
+            }
+        }
+
+        /**
+         * Compare
+         */
+        public function property_compare()
+        {
+            if (ere_get_option('enable_compare_properties', '1') == '1'):?>
+                <a class="compare-property" href="javascript:;"
+                   data-property-id="<?php the_ID() ?>" data-toggle="tooltip"
+                   title="<?php esc_html_e('Compare', 'essential-real-estate') ?>">
+                    <i class="fa fa-plus"></i>
+                </a>
+            <?php endif;
+        }
+    }
+
+    new ERE_Template_Hooks();
 }
-if ( ! function_exists( 'ere_template_hooks' ) ) {
-	function ere_template_hooks() {
-		return ERE_Template_Hooks::get_instance();
-	}
-}
-// Global for backwards compatibility.
-$GLOBALS['ere_template_hooks'] = ere_template_hooks();

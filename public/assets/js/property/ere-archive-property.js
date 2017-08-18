@@ -1,7 +1,55 @@
 (function ($) {
     'use strict';
-    $(document).ready(function () {
+    $(document).ready(function ($) {
         function ere_archive_property() {
+            $('.property-filter-placeholder', '.archive-property-action .sort-property').on('click', function(event) {
+                var $this = $(this);
+                event.preventDefault();
+                if(!$this.next('ul').hasClass('active')) {
+                    $this.next('ul').addClass('active');
+                    $this.addClass('active');
+                } else {
+                    $this.next('ul').removeClass('active');
+                    $this.removeClass('active');
+                }
+                return false;
+            });
+            $('li', '.archive-property-action .sort-property').each(function() {
+                var $this = $(this);
+                if(window.location.href.indexOf("sortby="+$this.children().data('sortby')) > -1) {
+                    $this.parent().children('li').removeClass('active');
+                    $this.addClass('active');
+                    $this.closest('ul').prev('span').html($this.children().html());
+                }
+                $this.on('click', 'a', function(event){
+                    $(this).closest('ul').removeClass('active');
+                    if($(this).parent().hasClass('active')) {
+                        event.preventDefault();
+                        return false;
+                    } else {
+                        $(this).closest('ul').prev('span').html($(this).html());
+                    }
+                });
+            });
+            $('li', '.archive-property-action .property-status').each(function() {
+                var $this = $(this);
+                if(window.location.href.indexOf("status="+$this.children().data('status')) > -1) {
+                    $this.parent().children('li').removeClass('active');
+                    $this.addClass('active');
+                    $this.closest('ul').prev('span').html($this.children().html());
+                }
+            });
+            $(document).on('click', function (e) {
+                if ($(e.target).closest('.sort-property').length == 0) {
+                    $('ul', '.sort-property').each(function () {
+                        var $this = $(this);
+                        if ($this.hasClass('active')) {
+                            $this.removeClass('active');
+                            $this.prev('span').removeClass('active');
+                        }
+                    });
+                }
+            });
             $('span', '.archive-property-action .view-as').each(function() {
                 var $this = $(this);
                 if(window.location.href.indexOf("view_as") > -1 ){
@@ -9,7 +57,7 @@
                         $this.addClass('active');
                     }
                 } else {
-                    if($('.ere-property', '.ere-property-wrap').hasClass($this.data('view-as'))) {
+                    if($('.ere-property', '.archive-property').hasClass($this.data('view-as'))) {
                         $this.addClass('active');
                     }
                 }
@@ -44,7 +92,10 @@
                             success: function () {
                                 handle = true;
                             },
-                            error: function () {
+                            error: function (xhr) {
+                                var err = eval("(" + xhr.responseText + ")");
+                                console.log(err.Message);
+                                $this.button('reset');
                                 handle = true;
                             }
                         });
@@ -88,7 +139,9 @@
                         $this.children('i').addClass('fa-check');
                     }
                 },
-                error: function () {
+                error: function (xhr) {
+                    var err = eval("(" + xhr.responseText + ")");
+                    console.log(err.Message);
                     $this.children('i').removeClass('fa-spinner fa-spin');
                     $this.children('i').addClass('fa-exclamation-triangle');
                 },

@@ -8,24 +8,9 @@ if (!class_exists('ERE_Payment')) {
      */
     class ERE_Payment
     {
-        public $ere_invoice;
-        public $ere_package;
-        public $ere_trans_log;
-
-
-        /*
-		 * loader instances
-		 */
-	    private static $_instance;
-
-	    public static function getInstance()
-	    {
-		    if (self::$_instance == null) {
-			    self::$_instance = new self();
-		    }
-
-		    return self::$_instance;
-	    }
+        protected $ere_invoice;
+        protected $ere_package;
+        protected $ere_trans_log;
 
         /**
          * Construct
@@ -64,31 +49,25 @@ if (!class_exists('ERE_Payment')) {
             $currency_code = ere_get_option('currency_code', 'USD');
             $package_price = $package_price * 100;
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $stripe_processor_link = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 2), $payment_completed_link);
-            wp_enqueue_script('stripe-checkout');
-            wp_localize_script('stripe-checkout','ere_stripe_vars',array(
-                 'ere_stripe_per_package' => array(
-                     'key' => $stripe_publishable_key,
-                     'params' => array(
-                         'amount' => $package_price,
-                         'email' => $user_email,
-                         'currency' => $currency_code,
-                         'zipCode' => true,
-                         'billingAddress' => true,
-                         'name' => esc_html__( 'Pay with Credit Card', 'essential-real-estate' ),
-                         /* translators: %s: Package name. */
-                         'description' => wp_kses_post(sprintf(__('%s Package Payment', 'essential-real-estate'),$package_name))
-                     )
-                 )
-            ));
-            ?>
-            <form class="ere-stripe-form" action="<?php echo esc_url($stripe_processor_link)?>" method="post" id="ere_stripe_per_package">
-                <button class="ere-stripe-button" style="display: none !important;"></button>
-                <input type="hidden" id="package_id" name="package_id" value="<?php echo esc_attr($package_id)?>">
-                <input type="hidden" id="payment_money" name="payment_money" value="<?php echo esc_attr($package_price)?>">
-            </form>
-            <?php
-
+            $stripe_processor_link = add_query_arg(array('payment_method' => 2), $payment_completed_link);
+            print '<form action="' . $stripe_processor_link . '" method="post" id="ere_stripe_per_package">
+            <div class="ere_stripe_per_package ere_payment_stripe" id="' . sanitize_title($package_name) . '">
+                <script src="https://checkout.stripe.com/checkout.js" id="stripe_script"
+                class="stripe-button"
+                data-key="' . $stripe_publishable_key . '"
+                data-amount="' . $package_price . '"
+                data-email="' . $user_email . '"
+                data-currency="' . $currency_code . '"
+                data-zip-code="true"
+                data-billing-address="true"
+                data-label="' . __('Pay with Credit Card', 'essential-real-estate') . '"
+                data-description="' . $package_name . ' ' . __('Package Payment', 'essential-real-estate') . '">
+                </script>
+            </div>
+            <input type="hidden" id="package_id" name="package_id" value="' . $package_id . '">
+            <input type="hidden" name="user_id" value="' . $user_id . '">
+            <input type="hidden" id="payment_money" name="payment_money" value="' . $package_price . '">
+            </form>';
         }
 
         /**
@@ -112,33 +91,22 @@ if (!class_exists('ERE_Payment')) {
             $user_id = $current_user->ID;
             $user_email = $current_user->user_email;
             $price_submission = $price_featured_submission * 100;
-
-            $payment_completed_link = ere_get_permalink('payment_completed');
-            $stripe_processor_link = add_query_arg(array('pay_type' => 'upgrade_listing', 'payment_method' => 2), $payment_completed_link);
-
-            wp_enqueue_script('stripe-checkout');
-            wp_localize_script('stripe-checkout','ere_stripe_vars',array(
-                'ere_stripe_upgrade_listing' => array(
-                    'key' => $stripe_publishable_key,
-                    'params' => array(
-                        'amount' => $price_submission,
-                        'email' => $user_email,
-                        'currency' => $currency_code,
-                        'zipCode' => true,
-                        'name' => esc_html__( 'Upgrade to Featured', 'essential-real-estate' ),
-                        'description' => esc_html__( 'Upgrade to Featured', 'essential-real-estate' )
-                    )
-                )
-            ));
-            ?>
-            <form class="ere-stripe-form" action="<?php echo esc_url($stripe_processor_link)?>" method="post" id="ere_stripe_upgrade_listing">
-                <button class="ere-stripe-button" style="display: none !important;"></button>
-                <input type="hidden" id="property_id" name="property_id" value="<?php echo esc_attr($property_id)?>">
-                <input type="hidden" id="payment_for" name="payment_for" value="3">
-                <input type="hidden" id="payment_money" name="payment_money" value="<?php echo esc_attr($price_submission)?>">
-            </form>
-            <?php
-
+            print '<div class="ere_stripe_upgrade_listing ere_payment_stripe">
+                <script src="https://checkout.stripe.com/checkout.js"
+                class="stripe-button"
+                data-key="' . $stripe_publishable_key . '"
+                data-amount="' . $price_submission . '"
+                data-email="' . $user_email . '"
+                data-zip-code="true"
+                data-currency="' . $currency_code . '"
+                data-label="' . esc_html__('Upgrade to Featured', 'essential-real-estate') . '"
+                data-description="' . esc_html__('Upgrade to Featured', 'essential-real-estate') . '">
+                </script>
+            </div>
+            <input type="hidden" id="property_id" name="property_id" value="' . $property_id . '">
+            <input type="hidden" id="payment_for" name="payment_for" value="3">
+            <input type="hidden" name="user_id" value="' . $user_id . '">
+            <input type="hidden" id="payment_money" name="payment_money" value="' . $price_submission . '">';
         }
 
         /**
@@ -164,81 +132,98 @@ if (!class_exists('ERE_Payment')) {
             $price_submission = $price_submission * 100;
 
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $stripe_processor_link = add_query_arg(array('pay_type' => 'per_listing', 'payment_method' => 2), $payment_completed_link);
-
-
-            wp_enqueue_script('stripe-checkout');
-            wp_localize_script('stripe-checkout','ere_stripe_vars',array(
-                'ere_stripe_per_listing' => array(
-                    'key' => $stripe_publishable_key,
-                    'params' => array(
-                        'amount' => $price_submission,
-                        'email' => $user_email,
-                        'currency' => $currency_code,
-                        'zipCode' => true,
-                        'name' => esc_html__( 'Submission Property', 'essential-real-estate' ),
-                        'description' => esc_html__( 'Submission Property', 'essential-real-estate' )
-                    )
-                )
-            ));
-            ?>
-            <form class="ere-stripe-form" action="<?php echo esc_url($stripe_processor_link)?>" method="post" id="ere_stripe_per_listing">
-                <button class="ere-stripe-button" style="display: none !important;"></button>
-                <input type="hidden" id="property_id" name="property_id" value="<?php echo esc_attr($property_id) ?>">
-                <input type="hidden" id="payment_for" name="payment_for" value="1">
-                <input type="hidden" id="payment_money" name="payment_money" value="<?php echo esc_attr($price_submission)?>">
-	            <?php do_action('ere_stripe_per_listing_form') ?>
-            </form>
-            <?php
+            $stripe_processor_link = add_query_arg(array('payment_method' => 2), $payment_completed_link);
+            print '<form action="' . $stripe_processor_link . '" method="post" id="ere_stripe_per_listing">
+            <div class="ere_stripe_per_listing ere_payment_stripe">
+                <script src="https://checkout.stripe.com/checkout.js"
+                class="stripe-button"
+                data-key="' . $stripe_publishable_key . '"
+                data-amount="' . $price_submission . '"
+                data-email="' . $user_email . '"
+                data-zip-code="true"
+                data-currency="' . $currency_code . '"
+                data-label="' . esc_html__('Submission Property', 'essential-real-estate') . '"
+                data-description="' . esc_html__('Submission Property', 'essential-real-estate') . '">
+                </script>
+            </div>
+            <input type="hidden" id="property_id" name="property_id" value="' . $property_id . '">
+            <input type="hidden" id="payment_for" name="payment_for" value="1">
+            <input type="hidden" name="user_id" value="' . $user_id . '">
+            <input type="hidden" id="payment_money" name="payment_money" value="' . $price_submission . '">
+             </form>';
         }
 
-
-        private function get_paypal_access_token()
+        /**
+         * Get paypal access token
+         * @param $url
+         * @param $postArgs
+         * @return mixed
+         */
+        private function get_paypal_access_token($url, $postArgs)
         {
-            $is_paypal_live = ere_get_option('paypal_api');
-            $host = 'https://api.sandbox.paypal.com';
-            if ($is_paypal_live == 'live') {
-                $host = 'https://api.paypal.com';
-            }
-            $url = $host . '/v1/oauth2/token';
             $client_id = ere_get_option('paypal_client_id');
             $secret_key = ere_get_option('paypal_client_secret_key');
-            $auth = base64_encode( $client_id . ':' . $secret_key );
-            $response = wp_remote_post($url,array(
-                'sslverify' => false,
-                'headers' => array(
-                    'Authorization' => "Basic {$auth}"
-                ),
-                'body' => 'grant_type=client_credentials'
-            ));
-            $status = wp_remote_retrieve_response_code($response);
-            if ($status === 200 || $status === 201) {
-                $content = json_decode(wp_remote_retrieve_body($response));
-                return $content->access_token;
+
+            $curl = curl_init($url);
+            curl_setopt($curl, CURLOPT_POST, true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_USERPWD, $client_id . ":" . $secret_key);
+            curl_setopt($curl, CURLOPT_HEADER, false);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postArgs);
+            $response = curl_exec($curl);
+            if (empty($response)) {
+                die(curl_error($curl));
+                curl_close($curl);
+            } else {
+                $info = curl_getinfo($curl);
+                curl_close($curl);
+                if ($info['http_code'] != 200 && $info['http_code'] != 201) {
+                    echo "Received error: " . $info['http_code'] . "\n";
+                    echo "Raw response:" . $response . "\n";
+                    die();
+                }
             }
-            return wp_remote_retrieve_response_message($response);
+            $response = json_decode($response);
+            return $response->access_token;
         }
 
-
-
+        /**
+         * Execute paypal request
+         * @param $url
+         * @param $jsonData
+         * @param $access_token
+         * @return array|mixed|object
+         */
         private function execute_paypal_request($url, $jsonData, $access_token)
         {
-
-            $response = wp_remote_post($url,array(
-                'sslverify' => false,
-                'headers' => array(
-                     'Authorization' => "Bearer {$access_token}",
-                    'Accept' => 'application/json',
-                    'Content-Type' => 'application/json'
-                ),
-                'body' => $jsonData
+            $curl = curl_init($url);
+            curl_setopt($curl, CURLOPT_POST, true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_HEADER, false);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($curl, CURLOPT_HTTPHEADER, array(
+                'Authorization: Bearer ' . $access_token,
+                'Accept: application/json',
+                'Content-Type: application/json'
             ));
-            $status = wp_remote_retrieve_response_code($response);
-            if ($status === 200 || $status === 201) {
-                $content = json_decode(wp_remote_retrieve_body($response),true);
-                return $content;
+
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $jsonData);
+            $response = curl_exec($curl);
+            if (empty($response)) {
+                die(curl_error($curl));
+                curl_close($curl);
+            } else {
+                $info = curl_getinfo($curl);
+                curl_close($curl);
+                if ($info['http_code'] != 200 && $info['http_code'] != 201) {
+                    echo "Received error: " . $info['http_code'] . "\n";
+                    echo "Raw response:" . $response . "\n";
+                    die();
+                }
             }
-            return wp_remote_retrieve_response_message($response);
+            $jsonResponse = json_decode($response, TRUE);
+            return $jsonResponse;
         }
 
         /**
@@ -248,9 +233,8 @@ if (!class_exists('ERE_Payment')) {
         {
             check_ajax_referer('ere_payment_ajax_nonce', 'ere_security_payment');
             global $current_user;
-            $property_id = isset($_POST['property_id']) ? absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
-
-            $payment_for = isset($_POST['payment_for']) ? absint(ere_clean(wp_unslash($_POST['payment_for']))) : 0;
+            $property_id = intval($_POST['property_id']);
+            $payment_for = intval($_POST['payment_for']);
             $price_per_submission = ere_get_option('price_per_listing', '0');
             $price_featured_submission = ere_get_option('price_featured_listing', '0');
             $currency = ere_get_option('currency_code', 'USD');
@@ -284,11 +268,15 @@ if (!class_exists('ERE_Payment')) {
             if ($is_paypal_live == 'live') {
                 $host = 'https://api.paypal.com';
             }
+
+            $url = $host . '/v1/oauth2/token';
+            $postArgs = 'grant_type=client_credentials';
+
+            $access_token = $this->get_paypal_access_token($url, $postArgs);
             $url = $host . '/v1/payments/payment';
-            $access_token = $this->get_paypal_access_token();
             $cancel_link = ere_get_permalink('my_properties');
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('pay_type' => 'per_listing', 'payment_method' => 1), $payment_completed_link);
+            $return_link = add_query_arg(array('payment_method' => 1), $payment_completed_link);
             $payment = array(
                 'intent' => 'sale',
                 "redirect_urls" => array(
@@ -335,7 +323,7 @@ if (!class_exists('ERE_Payment')) {
                     'sku' => 'Paid Listing',
                 );
             }
-            $jsonEncode = wp_json_encode($payment);
+            $jsonEncode = json_encode($payment);
             $json_response = $this->execute_paypal_request($url, $jsonEncode, $access_token);
             $payment_approval_url = $payment_execute_url = '';
             foreach ($json_response['links'] as $link) {
@@ -350,7 +338,7 @@ if (!class_exists('ERE_Payment')) {
             $output['property_id'] = $property_id;
             $output['payment_for'] = $payment_for;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
-            echo sanitize_url($payment_approval_url);
+            print $payment_approval_url;
             wp_die();
         }
 
@@ -366,7 +354,7 @@ if (!class_exists('ERE_Payment')) {
 
             $blogInfo = esc_url(home_url());
 
-            $package_id = isset($_POST['package_id']) ? absint(ere_clean(wp_unslash($_POST['package_id']))) : 0;
+            $package_id = intval($_POST['package_id']);
             $package_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
             $package_name = get_the_title($package_id);
 
@@ -380,10 +368,12 @@ if (!class_exists('ERE_Payment')) {
             if ($is_paypal_live == 'live') {
                 $host = 'https://api.paypal.com';
             }
+            $url = $host . '/v1/oauth2/token';
+            $postArgs = 'grant_type=client_credentials';
+            $access_token = $this->get_paypal_access_token($url, $postArgs);
             $url = $host . '/v1/payments/payment';
-            $access_token = $this->get_paypal_access_token();
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_url = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 1), $payment_completed_link);
+            $return_url = add_query_arg(array('payment_method' => 1), $payment_completed_link);
             $dash_profile_link = ere_get_permalink('my_properties');
 
             $payment = array(
@@ -417,7 +407,7 @@ if (!class_exists('ERE_Payment')) {
                 'sku' => $package_name . ' ' . esc_html__('Payment Package', 'essential-real-estate'),
             );
 
-            $jsonEncode = wp_json_encode($payment);
+            $jsonEncode = json_encode($payment);
             $json_response = $this->execute_paypal_request($url, $jsonEncode, $access_token);
             $payment_approval_url = $payment_execute_url = '';
             foreach ($json_response['links'] as $link) {
@@ -431,7 +421,8 @@ if (!class_exists('ERE_Payment')) {
             $output['access_token'] = $access_token;
             $output['package_id'] = $package_id;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
-            echo sanitize_url($payment_approval_url) ;
+
+            print $payment_approval_url;
             wp_die();
         }
 
@@ -450,7 +441,7 @@ if (!class_exists('ERE_Payment')) {
             $user_id = $current_user->ID;
             $user_email = $current_user->user_email;
             $admin_email = get_bloginfo('admin_email');
-            $package_id = isset($_POST['package_id']) ? absint(ere_clean(wp_unslash($_POST['package_id']))) : 0;
+            $package_id = intval($_POST['package_id']);
             $total_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
             $total_price = ere_get_format_money($total_price);
             $payment_method = 'Wire_Transfer';
@@ -466,8 +457,8 @@ if (!class_exists('ERE_Payment')) {
             ere_send_email($user_email, 'mail_new_wire_transfer', $args);
             ere_send_email($admin_email, 'admin_mail_new_wire_transfer', $args);
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
-	        echo sanitize_url($return_link);
+            $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
+            print $return_link;
             wp_die();
         }
 
@@ -484,9 +475,8 @@ if (!class_exists('ERE_Payment')) {
             $user_id = $current_user->ID;
             $user_email = $current_user->user_email;
             $admin_email = get_bloginfo('admin_email');
-            $property_id = isset($_POST['property_id']) ? absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
-
-            $payment_for = isset($_POST['payment_for']) ? absint(ere_clean(wp_unslash($_POST['payment_for']))) : 0;
+            $property_id = intval($_POST['property_id']);
+            $payment_for = intval($_POST['payment_for']);
             $payment_method = 'Wire_Transfer';
             if ($payment_for == 3) {
                 $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 0);
@@ -513,8 +503,8 @@ if (!class_exists('ERE_Payment')) {
                 ere_send_email($admin_email, 'admin_mail_paid_submission_listing', $args);
             }
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('pay_type' => 'per_listing', 'payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
-            echo sanitize_url($return_link);
+            $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
+            print $return_link;
             wp_die();
         }
 
@@ -530,15 +520,7 @@ if (!class_exists('ERE_Payment')) {
                 exit('No Login');
             }
             $user_id = $current_user->ID;
-            $package_id = isset($_POST['package_id']) ? absint(ere_clean(wp_unslash($_POST['package_id']))) : 0;
-            // Only free package, and user has not used free package
-            $package_free = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_free', true);
-            $package_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
-            $is_free_package = ($package_free == 1) || !($package_price > 0);
-            $user_free_package = get_the_author_meta(ERE_METABOX_PREFIX . 'free_package', $user_id);
-            if ((get_post_type($package_id) !== 'package') || (get_post_status($package_id) !== 'publish') || !$is_free_package || ($user_free_package == 'yes')) {
-                wp_die(esc_html__('Invalid package', 'essential-real-estate'), '', array('response' => 403));
-            }
+            $package_id = intval($_POST['package_id']);
             $payment_method = 'Free_Package';
             // insert invoice
             $invoice_id = $this->ere_invoice->insert_invoice('Package', $package_id, $user_id, 0, $payment_method, 1);
@@ -546,8 +528,8 @@ if (!class_exists('ERE_Payment')) {
             $this->ere_package->insert_user_package($user_id, $package_id);
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'free_package', 'yes');
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 3, 'free_package' => $invoice_id), $payment_completed_link);
-            echo sanitize_url($return_link);
+            $return_link = add_query_arg(array('payment_method' => 3, 'free_package' => $invoice_id), $payment_completed_link);
+            print $return_link;
             wp_die();
         }
 
@@ -557,6 +539,7 @@ if (!class_exists('ERE_Payment')) {
         public function stripe_payment_completed()
         {
             require_once(ERE_PLUGIN_DIR . 'public/partials/payment/stripe-php/init.php');
+            $allowed_html = array();
             $paid_submission_type = ere_get_option('paid_submission_type');
             $current_user = wp_get_current_user();
             $user_id = $current_user->ID;
@@ -573,34 +556,38 @@ if (!class_exists('ERE_Payment')) {
             \Stripe\Stripe::setApiKey($stripe['secret_key']);
             $stripeEmail = '';
             if (is_email($_POST['stripeEmail'])) {
-                $stripeEmail =   sanitize_email(wp_unslash($_POST['stripeEmail']));
+                $stripeEmail = wp_kses(esc_html($_POST['stripeEmail']), $allowed_html);
             } else {
                 wp_die('None Mail');
             }
 
-            if (isset($_POST['property_id']) && !is_numeric(ere_clean(wp_unslash($_POST['property_id'])))) {
+            if (isset($_POST['user_id']) && !is_numeric($_POST['user_id'])) {
                 die();
             }
 
-            if (isset($_POST['package_id']) && !is_numeric(ere_clean(wp_unslash($_POST['package_id'])) )) {
+            if (isset($_POST['property_id']) && !is_numeric($_POST['property_id'])) {
                 die();
             }
 
-            if (isset($_POST['payment_money']) && !is_numeric(ere_clean(wp_unslash($_POST['payment_money'])) )) {
+            if (isset($_POST['package_id']) && !is_numeric($_POST['package_id'])) {
                 die();
             }
 
-            if (isset($_POST['payment_for']) && !is_numeric(ere_clean(wp_unslash($_POST['payment_for'])) )) {
+            if (isset($_POST['payment_money']) && !is_numeric($_POST['payment_money'])) {
+                die();
+            }
+
+            if (isset($_POST['payment_for']) && !is_numeric($_POST['payment_for'])) {
                 die();
             }
             $payment_for = 0;
             $paymentId = 0;
             if (isset($_POST['payment_for'])) {
-                $payment_for = absint(ere_clean(wp_unslash($_POST['payment_for'])));
+                $payment_for = intval($_POST['payment_for']);
             }
             try {
-                $token = isset($_POST['stripeToken']) ? ere_clean(wp_unslash($_POST['stripeToken'])) : '';
-                $payment_money = isset($_POST['payment_money']) ? absint(ere_clean(wp_unslash($_POST['payment_money']))) :  0;
+                $token = wp_kses($_POST['stripeToken'], $allowed_html);
+                $payment_money = intval($_POST['payment_money']);
                 $customer = \Stripe\Customer::create(array(
                     "email" => $stripeEmail,
                     "source" => $token
@@ -625,14 +612,13 @@ if (!class_exists('ERE_Payment')) {
                         $price_featured_listing = ere_get_option('price_featured_listing', '0');
                         $price_per_listing_with_featured = intval($price_per_listing) + intval($price_featured_listing);
                         //Payment Stripe listing
-                        $property_id = absint(ere_clean(wp_unslash($_POST['property_id']))) ;
+                        $property_id = intval($_POST['property_id']);
                         if ($payment_for == 3) {
                             if ($payment_money != intval($price_featured_listing) * 100) {
                                 wp_die('No joke');
                                 return;
                             }
                             update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
-                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                             $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId);
                             $args = array(
                                 'listing_title' => get_the_title($property_id),
@@ -650,7 +636,6 @@ if (!class_exists('ERE_Payment')) {
                                     return;
                                 }
                                 update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
-	                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                                 $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId);
                             } else {
                                 if ($payment_money != intval($price_per_listing) * 100) {
@@ -692,26 +677,22 @@ if (!class_exists('ERE_Payment')) {
                         }
                     } else if ($paid_submission_type == 'per_package') {
                         //Payment Stripe package
-                        $package_id = absint(ere_clean(wp_unslash($_POST['package_id'])));
+                        $package_id = intval($_POST['package_id']);
                         $package_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
                         if ($payment_money != intval($package_price) * 100) {
                             wp_die('No joke');
                             return;
                         }
                         $this->ere_package->insert_user_package($user_id, $package_id);
-                        $invoice_id = $this->ere_invoice->insert_invoice('Package', $package_id, $user_id, 0, $payment_method, 1, $paymentId, $payerId);
-	                    $ere_meta = $this->ere_invoice->get_invoice_meta($invoice_id);
-	                    $args = array(
-		                    'invoice_no' => $invoice_id,
-		                    'total_price' =>  ere_get_format_money($ere_meta['invoice_item_price'])
-	                    );
+                        $this->ere_invoice->insert_invoice('Package', $package_id, $user_id, 0, $payment_method, 1, $paymentId, $payerId);
+                        $args = array();
                         ere_send_email($user_email, 'mail_activated_package', $args);
                     }
                 } else {
                     $message = esc_html__('Transaction failed', 'essential-real-estate');
                     if ($paid_submission_type == 'per_listing') {
                         //Payment Stripe listing
-                        $property_id = absint(ere_clean(wp_unslash($_POST['property_id'])));
+                        $property_id = intval($_POST['property_id']);
 
                         if ($payment_for == 3) {
                             $this->ere_trans_log->insert_trans_log('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 0, $paymentId, $payerId,0, $message);
@@ -724,16 +705,16 @@ if (!class_exists('ERE_Payment')) {
                         }
                     } else if ($paid_submission_type == 'per_package') {
                         //Payment Stripe package
-                        $package_id = absint(ere_clean(wp_unslash($_POST['package_id'])));
+                        $package_id = intval($_POST['package_id']);
                         $this->ere_trans_log->insert_trans_log('Package', $package_id, $user_id, 0, $payment_method, 0, $paymentId, $payerId,0, $message);
                     }
 
-                    $error = '<div class="alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
-                    echo wp_kses_post($error);
+                    $error = '<div class="alert alert-danger" role="alert">' . sprintf(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
+                    print $error;
                 }
             } catch (Exception $e) {
-                $error = '<div class="alert alert-danger" role="alert"><strong>'. esc_html__( 'Error!', 'essential-real-estate' ) .' </strong> ' . wp_kses_post($e->getMessage()) . '</div>';
-                echo wp_kses_post($error);
+                $error = '<div class="alert alert-danger" role="alert"><strong>Error!</strong> ' . $e->getMessage() . '</div>';
+                print $error;
             }
         }
 
@@ -747,12 +728,13 @@ if (!class_exists('ERE_Payment')) {
             $user_id = $current_user->ID;
             $user_email = $current_user->user_email;
             $admin_email = get_bloginfo('admin_email');
+            $allowed_html = array();
             $payment_method = 'Paypal';
             $paid_submission_type = ere_get_option('paid_submission_type', 'no');
             try {
                 if (isset($_GET['token']) && isset($_GET['PayerID'])) {
-                    $payerId = ere_clean(wp_unslash($_GET['PayerID']));
-                    $paymentId = ere_clean(wp_unslash($_GET['paymentId']));
+                    $payerId = wp_kses($_GET['PayerID'], $allowed_html);
+                    $paymentId = wp_kses($_GET['paymentId'], $allowed_html);
                     $transfered_data = get_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', true);
                     if(empty($transfered_data))
                     {
@@ -764,18 +746,16 @@ if (!class_exists('ERE_Payment')) {
                     $payment_execute = array(
                         'payer_id' => $payerId
                     );
-                    $json = wp_json_encode($payment_execute);
+                    $json = json_encode($payment_execute);
                     $json_response = $this->execute_paypal_request($payment_execute_url, $json, $token);
                     delete_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer');
                     if ($json_response['state'] == 'approved') {
                         if ($paid_submission_type == 'per_listing') {
                             $payment_for = $transfered_data['payment_for'];
                             $property_id = $transfered_data['property_id'];
-	                        $featured_package_id = isset($transfered_data['featured_package_id']) ? $transfered_data['featured_package_id'] : 0 ;
                             if ($payment_for == 3) {
-                                $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId,$featured_package_id);
+                                $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId);
                                 update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
-	                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                                 $args = array(
                                     'listing_title' => get_the_title($property_id),
                                     'listing_id' => $property_id,
@@ -788,8 +768,7 @@ if (!class_exists('ERE_Payment')) {
                             } else {
                                 if ($payment_for == 2) {
                                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
-	                                update_post_meta($property_id, ERE_METABOX_PREFIX .'property_featured_date',current_time('mysql'));
-                                    $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId,$featured_package_id);
+                                    $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId);
                                 } else {
                                     $invoice_id = $this->ere_invoice->insert_invoice('Listing', $property_id, $user_id, 1, $payment_method, 1, $paymentId, $payerId);
                                 }
@@ -826,12 +805,8 @@ if (!class_exists('ERE_Payment')) {
                         } else if ($paid_submission_type == 'per_package') {
                             $package_id = $transfered_data['package_id'];
                             $this->ere_package->insert_user_package($user_id, $package_id);
-	                        $invoice_id = $this->ere_invoice->insert_invoice('Package', $package_id, $user_id, 0, $payment_method, 1, $paymentId, $payerId);
-	                        $ere_meta = $this->ere_invoice->get_invoice_meta($invoice_id);
-	                        $args = array(
-		                        'invoice_no' => $invoice_id,
-		                        'total_price' =>  ere_get_format_money($ere_meta['invoice_item_price'])
-	                        );
+                            $this->ere_invoice->insert_invoice('Package', $package_id, $user_id, 0, $payment_method, 1, $paymentId, $payerId);
+                            $args = array();
                             ere_send_email($user_email, 'mail_activated_package', $args);
                         }
                     } else {
@@ -852,13 +827,13 @@ if (!class_exists('ERE_Payment')) {
                             $package_id = $transfered_data['package_id'];
                             $this->ere_trans_log->insert_trans_log('Package', $package_id, $user_id, 0, $payment_method, 0, $paymentId, $payerId,0, $message);
                         }
-                        $error = '<div class="alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
-                        echo wp_kses_post($error);
+                        $error = '<div class="alert alert-danger" role="alert">' . sprintf(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
+                        print $error;
                     }
                 }
             } catch (Exception $e) {
-                $error = '<div class="alert alert-danger" role="alert"><strong>'. esc_html__( 'Error!', 'essential-real-estate' ) .'</strong> ' . wp_kses_post($e->getMessage()) . '</div>';
-                echo wp_kses_post($error);
+                $error = '<div class="alert alert-danger" role="alert"><strong>Error!</strong> ' . $e->getMessage() . '</div>';
+                print $error;
             }
         }
     }

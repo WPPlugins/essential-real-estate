@@ -12,7 +12,7 @@ if (!class_exists('ERE_Widget_Recent_Properties')) {
 		 */
 		public function __construct()
 		{
-			$this->widget_cssclass = 'ere_widget ere_widget_recent_properties';
+			$this->widget_cssclass = 'ere_widget_recent_properties ere-property';
 			$this->widget_description = esc_html__("Display the Recent Properties.", 'essential-real-estate');
 			$this->widget_id = 'ere_widget_recent_properties';
 			$this->widget_name = esc_html__('ERE Recent Properties', 'essential-real-estate');
@@ -26,15 +26,6 @@ if (!class_exists('ERE_Widget_Recent_Properties')) {
 					'type' => 'number',
 					'std' => '3',
 					'label' => esc_html__('Number of Properties', 'essential-real-estate')
-				),
-				'link' => array(
-					'type' => 'text',
-					'label' => esc_html__('View More Link', 'essential-real-estate')
-				),
-				'filter_by_agent'=>array(
-					'type' => 'checkbox',
-					'std' => '0',
-					'label' => esc_html__('Filter by agent if current page is Single Agent page?', 'essential-real-estate')
 				),
 			);
 

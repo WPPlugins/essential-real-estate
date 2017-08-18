@@ -3,7 +3,7 @@ var ERE_POPUP = ERE_POPUP || {};
     ERE_POPUP = {
         init: function () {
             //The chosen one
-            $("select#ere-shortcodes").selectize();
+            $("select#ere-shortcodes").chosen();
 
             this.insert_shortcode();
             this.select_shortcode();
@@ -117,7 +117,7 @@ var ERE_POPUP = ERE_POPUP || {};
             //insert shortcode
             window.wp.media.editor.insert( code );
 
-            G5Utils.popup.close();
+            $.magnificPopup.close();
         },
         insert_shortcode: function () {
             $('#insert-shortcode').on('click', function(){

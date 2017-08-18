@@ -11,7 +11,7 @@
 	overflow: hidden;
 }
 .ere_widget_top_agents .agent-avatar img {
-	width: 70px;
+	width: 100%;
 	height: auto;
 }
 .ere_widget_top_agents .agent-avatar + .agent-info {
@@ -28,13 +28,16 @@
 .ere_widget_top_agents .agent-info h4 a:hover {
 	color: #fb6a19;
 }
-.ere_widget_top_agents .agent-info .agent-position {
+.ere_widget_top_agents .agent-info .agent_position {
 	font-weight: 400;
 	color: #8f8f8f;
 }
-.ere_widget_top_agents .agent-info .total-properties {
+.ere_widget_top_agents .agent-info p {
 	font-size: 12px;
 	font-weight: 400;
 	margin-top: 7px;
-	display: inline-block;
+	color: #8f8f8f;
+}
+.ere_widget_top_agents .agent-info .total_property {
+	color: #fb6a19;
 }

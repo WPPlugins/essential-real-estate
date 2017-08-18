@@ -17,7 +17,7 @@ if (!class_exists('ERE_Widget_Mortgage_Calculator')) {
 		 */
 		public function __construct()
 		{
-			$this->widget_cssclass = 'ere_widget ere_widget_mortgage_calculator';
+			$this->widget_cssclass = 'ere_widget_mortgage_calculator';
 			$this->widget_description = esc_html__("Mortgage calculator widget", 'essential-real-estate');
 			$this->widget_id = 'ere_widget_mortgage_calculator';
 			$this->widget_name = esc_html__('ERE Mortgage Calculator', 'essential-real-estate');

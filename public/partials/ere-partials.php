@@ -5,8 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 //account
 require_once ERE_PLUGIN_DIR . 'public/partials/account/class-ere-profile.php';
 require_once ERE_PLUGIN_DIR . 'public/partials/account/class-ere-login-register.php';
-//agent
-require_once ERE_PLUGIN_DIR . 'public/partials/agent/class-ere-agent.php';
 //property
 require_once ERE_PLUGIN_DIR . 'public/partials/property/class-ere-property.php';
 require_once ERE_PLUGIN_DIR . 'public/partials/property/class-ere-search.php';

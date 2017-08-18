@@ -1,20 +1,16 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly
-}
-$wrapper_classes = array(
-    'single-property-element',
-    'property-description',
-    'ere__single-property-element',
-    'ere__single-property-description'
-);
-$wrapper_class = join(' ', apply_filters('ere_single_property_description_wrapper_classes',$wrapper_classes));
-?>
-<div class="<?php echo esc_attr($wrapper_class)?>">
-    <div class="ere-heading-style2">
-        <h2><?php echo esc_html__( 'Description', 'essential-real-estate' ); ?></h2>
-    </div>
-    <div class="ere-property-element">
-        <?php the_content(); ?>
-    </div>
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 15/08/2017
+ * Time: 08:14 AM
+ */
+$content = get_the_content();
+if (isset($content) && !empty($content)): ?>
+<div class="ere-heading-style2 mg-bottom-35 text-left">
+    <h2><?php esc_html_e( 'Description', 'essential-real-estate' ); ?></h2>
 </div>
+<div class="property-description mg-bottom-45 sm-mg-bottom-25">
+    <?php the_content(); ?>
+</div>
+<?php endif; ?>

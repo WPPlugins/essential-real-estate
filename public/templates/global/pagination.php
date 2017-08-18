@@ -2,9 +2,7 @@
 /**
  * Pagination - Show numbered pagination for catalog pages.
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
-}
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 /**
  * @var $max_num_pages
  */
@@ -12,10 +10,7 @@ if ( $max_num_pages <= 1 ) {
 	return;
 }
 global $wp_rewrite;
-global $paged;
-if ( get_query_var('paged') ) { $paged = get_query_var('paged'); }
-elseif ( get_query_var('page') ) { $paged = get_query_var('page'); }
-else { $paged = 1; }
+$paged        = get_query_var( 'paged' ) ? intval( get_query_var( 'paged' ) ) : 1;
 $pagenum_link = html_entity_decode( get_pagenum_link() );
 $query_args   = array();
 $url_parts    = explode( '?', $pagenum_link );
@@ -37,8 +32,8 @@ $format .= $wp_rewrite->using_permalinks() ? user_trailingslashit( $wp_rewrite->
 		'total'    => $max_num_pages,
 		'current'  => $paged,
 		'mid_size' => 1,
-		'add_args' => array_map( 'ere_urlencode', $query_args ),
-		'prev_text' => esc_html__('Previous','essential-real-estate') ,
-		'next_text' => esc_html__('Next','essential-real-estate'),
+		'add_args' => array_map( 'urlencode', $query_args ),
+		'prev_text' => wp_kses_post(__('Previous','essential-real-estate')) ,
+		'next_text' => wp_kses_post(__('Next','essential-real-estate')),
 	) )); ?>
 </div>

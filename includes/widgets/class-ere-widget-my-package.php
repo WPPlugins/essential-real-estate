@@ -11,7 +11,7 @@ if (!class_exists('ERE_Widget_My_Package')) {
 		 */
 		public function __construct()
 		{
-			$this->widget_cssclass = 'ere_widget ere_widget_my_package';
+			$this->widget_cssclass = 'ere_widget_my_package';
 			$this->widget_description = esc_html__("Display the user's package in the sidebar.", 'essential-real-estate');
 			$this->widget_id = 'ere_widget_my_package';
 			$this->widget_name = esc_html__('ERE My Package', 'essential-real-estate');

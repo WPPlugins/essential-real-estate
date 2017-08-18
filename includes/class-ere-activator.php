@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 if (!class_exists('ERE_Activator')) {
 	require_once ERE_PLUGIN_DIR . 'includes/class-ere-role.php';
-	require_once ERE_PLUGIN_DIR . 'includes/class-ere-updater.php';
 	/**
 	 * Fired during plugin activation
 	 * Class ERE_Activator
@@ -37,7 +36,6 @@ if (!class_exists('ERE_Activator')) {
 			if (!get_option('ere_version')) {
 				set_transient('_ere_activation_redirect', 1, HOUR_IN_SECONDS);
 			}
-			ERE_Updater::updater();
 			update_option('ere_version', ERE_PLUGIN_VER);
 		}
 	}

@@ -16,7 +16,7 @@ class DisputeTest extends TestCase
         $card = array(
             'number' => '4000000000000259',
             'exp_month' => 5,
-            'exp_year' => gmdate('Y') + 1
+            'exp_year' => date('Y') + 1
         );
 
         $c = Charge::create(

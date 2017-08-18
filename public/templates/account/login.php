@@ -1,60 +1,51 @@
 <?php
 /**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 01/01/16
+ * Time: 5:11 PM
  * @var $atts
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
-}
-$redirect = 'my_profile';
+$redirect='my_profile';
 extract( shortcode_atts( array(
-	'redirect' => 'my_profile'
+    'redirect'       => 'my_profile'
 ), $atts ) );
-$redirect_url = ere_get_permalink( 'my_profile' );
-if ( $redirect != 'my_profile' ) {
-	$redirect_url = '';
+wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login');
+$redirect_url = ere_get_permalink('my_profile');
+if($redirect!='my_profile')
+{
+    $redirect_url='';
 }
-$rememberId = uniqid('remember_');
 ?>
-<div class="ere__account-login-wrap ere-login-wrap">
-	<form class="ere-login needs-validation" novalidate>
-        <div class="ere_messages message"></div>
-		<div class="form-group control-username">
-            <label class="sr-only"><?php echo esc_html__( 'Username or email address', 'essential-real-estate' ); ?></label>
-            <input required name="user_login" class="form-control login_user_login"
-                   placeholder="<?php echo esc_attr__( 'Username or email address', 'essential-real-estate' ); ?>"
-                   type="text"/>
-		</div>
-		<div class="form-group control-password">
-            <label class="sr-only"><?php echo esc_html__( 'Password', 'essential-real-estate' ); ?></label>
-            <div class="input-group">
-                <input required name="user_password" class="form-control ere__password"
-                       placeholder="<?php echo esc_attr__( 'Password', 'essential-real-estate' ); ?>" type="password"/>
-                <div class="input-group-append ere__show-password">
-                    <div class="input-group-text"><i class="fa fa-eye"></i></div>
-                </div>
-            </div>
-		</div>
-		<?php
-		/**
-		 * Fires following the 'Password' field in the login form.
-		 *
-		 * @since 2.1.0
-		 */
-		do_action( 'login_form' );
-		?>
-        <div class="form-group d-flex justify-content-between">
-            <div class="form-check">
-                <input type="checkbox" class="form-check-input" name="remember" id="<?php echo esc_attr($rememberId)?>">
-                <label class="form-check-label" for="<?php echo esc_attr($rememberId)?>"><?php echo esc_html__( 'Remember me', 'essential-real-estate' ); ?></label>
-            </div>
-            <a href="javascript:void(0)" class="ere-reset-password"><?php echo esc_html__( 'Forgot password?', 'essential-real-estate' ) ?></a>
+<div class="ere-login-wrap">
+    <div id="ere_messages_login" class="ere_messages message"></div>
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group control-username">
+            <input id="login_username" name="username" class="form-control control-icon"
+                   placeholder="<?php esc_html_e('Username', 'essential-real-estate'); ?>" type="text"/>
         </div>
-        <button type="submit" data-redirect-url="<?php echo esc_url( $redirect_url ); ?>"
-                class="ere-login-button btn btn-primary btn-block"><?php esc_html_e( 'Login', 'essential-real-estate' ); ?></button>
+        <div class="form-group control-password">
+            <input id="password" name="password" class="form-control control-icon"
+                   placeholder="<?php esc_html_e('Password', 'essential-real-estate'); ?>" type="password"/>
+        </div>
+        <div class="checkbox">
+            <label>
+                <input name="remember" id="remember" type="checkbox">
+                <?php esc_html_e('Remember me', 'essential-real-estate'); ?>
+            </label>
+        </div>
+        <?php wp_nonce_field('ere_login_nonce_ajax', 'ere_security_login'); ?>
+        <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
+        <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
 
-		<input type="hidden" name="ere_security_login"
-		       value="<?php echo esc_attr(wp_create_nonce( 'ere_login_ajax_nonce' )); ?>"/>
-		<input type="hidden" name="action" value="ere_login_ajax">
-	</form>
+        <?php if (ere_enable_captcha('login')) {do_action('ere_generate_form_recaptcha');} ?>
+        <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
+                class="ere-login-button btn btn-primary btn-block"><?php esc_html_e('Login', 'essential-real-estate'); ?></button>
+    </form>
+    <hr>
+    <?php if( has_action('wordpress_social_login') ){ do_action( 'wordpress_social_login' ); } ?>
 </div>
-<?php echo ere_get_template_html( 'account/reset-password.php' ); ?>
+<div class="ere-reset-password-wrap" style="display: none">
+    <?php echo ere_get_template_html('account/reset-password.php'); ?>
+    <a href="javascript:;" class="ere-back-to-login"><?php esc_html_e('Back to Login','essential-real-estate')?></a>
+</div>

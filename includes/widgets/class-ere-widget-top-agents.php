@@ -12,7 +12,7 @@ if (!class_exists('ERE_Widget_Top_Agents')) {
 		 */
 		public function __construct()
 		{
-			$this->widget_cssclass = 'ere_widget ere_widget_top_agents';
+			$this->widget_cssclass = 'ere_widget_top_agents';
 			$this->widget_description = esc_html__("Display the top agents.", 'essential-real-estate');
 			$this->widget_id = 'ere_widget_top_agents';
 			$this->widget_name = esc_html__('ERE Top Agents', 'essential-real-estate');
