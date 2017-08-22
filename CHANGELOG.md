@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.2.6 - August 21, 2017
+** New: Allow config all users can submit property or only agent
+** New: Allow config submit property via frontend or only via backend
+** New: Enable/Disable: Automatically publish the edited property
+** New: Enable/Disable: Automatically approve Reactivating property requ
+
 #### 1.2.5 - August 15, 2017
 ** New: Allows sending mail as html form created by the editor tool
 ** New: Moved the description tab and address tab out of the tabs in property detail page

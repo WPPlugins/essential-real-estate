@@ -361,8 +361,8 @@ if (!class_exists('ERE_Search')) {
                         $lat_lng = array();
                     }
                     $attach_id = get_post_thumbnail_id();
-                    $width = 330;
-                    $height = 180;
+                    $width = 100;
+                    $height = 100;
                     if (!empty($attach_id)) {
                         $image_src = ere_image_resize_id($attach_id, $height, $width, true);
                     } else {
@@ -738,8 +738,8 @@ if (!class_exists('ERE_Search')) {
                         $lat_lng = array();
                     }
                     $attach_id = get_post_thumbnail_id();
-                    $width = 330;
-                    $height = 180;
+                    $width = 100;
+                    $height = 100;
                     if (!empty($attach_id)) {
                         $image_src = ere_image_resize_id($attach_id, $height, $width, true);
                     } else {

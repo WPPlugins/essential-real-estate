@@ -27,7 +27,7 @@ if (!class_exists('ERE_Shortcode_Invoice')) {
         public function my_invoices($atts)
         {
             if (!is_user_logged_in()) {
-                echo ere_get_template_html('global/dashboard-login.php');
+                echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
                 return null;
             }
             $posts_per_page = '25';

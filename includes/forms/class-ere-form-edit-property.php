@@ -68,7 +68,7 @@ if (!class_exists('ERE_Form_Edit_Property')) {
 				return;
 			}
 			if (!is_user_logged_in()) {
-				echo ere_get_template_html('global/dashboard-login.php');
+				echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
 				return;
 			}
 			try {
@@ -86,6 +86,19 @@ if (!class_exists('ERE_Form_Edit_Property')) {
 				switch (get_post_status($this->property_id)) {
 					case 'publish' :
 						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved.', 'essential-real-estate') . ' <a class="accent-color" href="' . get_permalink($this->property_id) . '">' . __('View &rarr;', 'essential-real-estate') . '</a>' . '</div>';
+						break;
+					case 'pending' :
+						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved. Once approved, your listing will be visible on the site.', 'essential-real-estate') .'</div>';
+						$args = array(
+							'listing_title'  =>  get_the_title($this->property_id),
+							'listing_id'     =>  $this->property_id
+						);
+						global $current_user;
+						wp_get_current_user();
+						$user_email = $current_user->user_email;
+						$admin_email = get_bloginfo('admin_email');
+						ere_send_email( $user_email, 'mail_new_modification_listing', $args);
+						ere_send_email( $admin_email, 'admin_mail_new_modification_listing', $args);
 						break;
 					default :
 						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved.', 'essential-real-estate') . '</div>';

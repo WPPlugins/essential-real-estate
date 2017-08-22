@@ -9,13 +9,14 @@
  * @var $property_status
  */
 if(!is_user_logged_in()){
-    echo ere_get_template_html('global/dashboard-login.php');
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
     return;
 }
 $allow_submit=ere_allow_submit();
 if (!$allow_submit)
 {
-    wp_redirect(home_url());
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_permission'));
+    return;
 }
 ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_properties'));
 $post_status_all = ere_get_permalink('my_properties');

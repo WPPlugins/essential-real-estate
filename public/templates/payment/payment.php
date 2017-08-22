@@ -1,12 +1,13 @@
 <?php
 if(!is_user_logged_in()){
-    echo ere_get_template_html('global/dashboard-login.php');
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
     return;
 }
 $allow_submit=ere_allow_submit();
 if (!$allow_submit)
 {
-    wp_redirect(home_url());
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_permission'));
+    return;
 }
 $package_id = isset($_GET['package_id']) ? $_GET['package_id'] : '';
 $property_id = isset($_GET['property_id']) ? $_GET['property_id'] : '';

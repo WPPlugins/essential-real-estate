@@ -87,7 +87,7 @@ if (!class_exists('ERE_Form_Submit_Property')) {
 				return;
 			}
 			if (!is_user_logged_in()) {
-				echo ere_get_template_html('global/dashboard-login.php');
+				echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
 				return;
 			}
 			try {

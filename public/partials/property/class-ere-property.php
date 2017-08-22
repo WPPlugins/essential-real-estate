@@ -119,6 +119,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			$user_id                     = $current_user->ID;
 			$new_property['post_author'] = $user_id;
 			$auto_publish                = ere_get_option( 'auto_publish', 1 );
+			$auto_publish_edited            = ere_get_option( 'auto_publish_edited', 1 );
 			$paid_submission_type        = ere_get_option( 'paid_submission_type','no');
 
 			if ( isset( $_POST['property_title'] ) ) {
@@ -132,11 +133,18 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			$submit_action = $_POST['property_form'];
 			$property_id   = 0;
 			if ( $submit_action == 'submit-property' ) {
-				if ( $auto_publish == 1 && ( $paid_submission_type == 'no' || $paid_submission_type == 'per_package' ) ) {
-					$new_property['post_status'] = 'publish';
-				} else {
-					$new_property['post_status'] = 'pending';
+				if($paid_submission_type=='per_listing')
+				{
+					$new_property['post_status'] = 'draft';
 				}
+				else{
+					if ($auto_publish == 1) {
+						$new_property['post_status'] = 'publish';
+					} else {
+						$new_property['post_status'] = 'pending';
+					}
+				}
+
 				$property_id = wp_insert_post( $new_property, true );
 				if ( $property_id > 0 ) {
 					if ( $paid_submission_type == 'per_package' ) {
@@ -160,6 +168,9 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 					{
 						return -1;
 					}
+				}
+				if($auto_publish_edited!=1){
+					$new_property['post_status'] = 'pending';
 				}
 
 				$property_id        = wp_update_post( $new_property );

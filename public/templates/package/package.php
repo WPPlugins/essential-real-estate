@@ -1,12 +1,10 @@
 <?php
 $paid_submission_type = ere_get_option('paid_submission_type','no');
-if ($paid_submission_type != 'per_package') {
-    wp_redirect(home_url());
-}
 $allow_submit=ere_allow_submit();
-if (!$allow_submit)
+if ((!$allow_submit)||($paid_submission_type != 'per_package'))
 {
-    wp_redirect(home_url());
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_permission'));
+    return;
 }
 ?>
 <div class="container ere-package-wrap">

@@ -277,7 +277,7 @@ if (!class_exists('ERE_Admin')) {
                                         'title' => esc_html__('Bedrooms', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 4', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
+                                        'pattern' => '^[0-9]+([\.,+ ][0-9]+)?$',
                                         'default' => '',
                                     ),
                                     array(
@@ -285,7 +285,7 @@ if (!class_exists('ERE_Admin')) {
                                         'title' => esc_html__('Bathrooms', 'essential-real-estate'),
                                         'desc' => esc_html__('Example Value: 2', 'essential-real-estate'),
                                         'type' => 'text',
-                                        'pattern' => '^[0-9]+([\.,][0-9]+)?$',
+                                        'pattern' => '^[0-9]+([\.,+ ][0-9]+)?$',
                                         'default' => '',
                                     ),
                                 )
@@ -1711,6 +1711,16 @@ if (!class_exists('ERE_Admin')) {
                         array(
                             'id' => 'auto_publish',
                             'title' => esc_html__('Automatically publish the submitted property?', 'essential-real-estate'),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                '0' => esc_html__('No', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
+                        ),
+                        array(
+                            'id' => 'auto_publish_edited',
+                            'title' => esc_html__('Automatically publish the edited property?', 'essential-real-estate'),
                             'type' => 'button_set',
                             'options' => array(
                                 '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -4670,7 +4680,7 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                             )
                         ),
                         array(
-                            'id' => 'email-free-perlisting',
+                            'id' => 'email-new-submission_listing',
                             'title' => esc_html__('New Submission Listing', 'essential-real-estate'),
                             'type' => 'group',
                             'toggle_default' => false,
@@ -4722,6 +4732,64 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
 You have a new submission on  %website_url!
+Listing Title: %listing_title
+Listing ID:  %listing_id', 'essential-real-estate'),
+                                )
+                            )
+                        ),
+                        array(
+                            'id' => 'email-new-modification_listing',
+                            'title' => esc_html__('New Modification Listing', 'essential-real-estate'),
+                            'type' => 'group',
+                            'toggle_default' => false,
+                            'fields' => array(
+                                array(
+                                    'id' => 'ere_user_mail_new_modification_listing',
+                                    'type' => 'info',
+                                    'style' => 'info',
+                                    'title' => esc_html__('User Email', 'essential-real-estate'),
+                                ),
+                                array(
+                                    'id' => 'subject_mail_new_modification_listing',
+                                    'type' => 'text',
+                                    'title' => esc_html__('Subject', 'essential-real-estate'),
+                                    'default' => esc_html__('Your new modification listing on %website_url', 'essential-real-estate'),
+                                ),
+                                array(
+                                    'id' => 'mail_new_modification_listing',
+                                    'type'     => 'editor',
+                                    'args'     => array(
+                                        'media_buttons' => true,
+                                        'quicktags'     => true,
+                                    ),
+                                    'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'default' => esc_html__('Hi,
+You have edited listing on  %website_url!
+Listing Title: %listing_title
+Listing ID:  %listing_id', 'essential-real-estate'),
+                                ),
+                                array(
+                                    'id' => 'ere_admin_mail_new_modification_listing',
+                                    'type' => 'info',
+                                    'style' => 'info',
+                                    'title' => esc_html__('Admin Email', 'essential-real-estate'),
+                                ),
+                                array(
+                                    'id' => 'subject_admin_mail_new_modification_listing',
+                                    'type' => 'text',
+                                    'title' => esc_html__('Subject', 'essential-real-estate'),
+                                    'default' => esc_html__('New modification on %website_url', 'essential-real-estate'),
+                                ),
+                                array(
+                                    'id' => 'admin_mail_new_modification_listing',
+                                    'type'     => 'editor',
+                                    'args'     => array(
+                                        'media_buttons' => true,
+                                        'quicktags'     => true,
+                                    ),
+                                    'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'default' => esc_html__('Hi,
+You have a new modification on %website_url!
 Listing Title: %listing_title
 Listing ID:  %listing_id', 'essential-real-estate'),
                                 )

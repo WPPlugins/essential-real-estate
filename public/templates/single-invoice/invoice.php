@@ -7,7 +7,7 @@
  */
 global $post;
 if(!is_user_logged_in()){
-	echo ere_get_template_html('global/dashboard-login.php');
+	echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
 	return;
 }
 $invoice_id = get_the_ID();

@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,8 +141,14 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.2.6 =
+* New: Allow config all users can submit property or only agent
+* New: Allow config submit property via frontend or only via backend
+* New: Enable/Disable: Automatically publish the edited property
+* New: Enable/Disable: Automatically approve Reactivating property request
+
 = 1.2.5 =
-* New: Allows sending mail as html form created by the editor tool
+* New: Allow sending mail as html form created by the editor tool
 * New: Moved the description tab and address tab out of the tabs in property detail page
 * New: Add new Shortcode Property Search Map to allow create home map
 * New: Allow "No Image" for property in My Properties Page

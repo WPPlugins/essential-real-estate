@@ -43,12 +43,13 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
         <?php
         $title = $icon_url = $price = $img_src = $property_address = $link = $share_social = '';
         $icon = isset($icon) ? $icon : '';
+        $width=$height=100;
         if ($map_style == 'property') {
             $lat = $lng = '';
             $property_id = isset($property_id) ? $property_id : '';
             if (!empty($property_id)) {
                 $attach_id = get_post_thumbnail_id($property_id);
-                $image_src = ere_image_resize_id($attach_id, 100, 100, true);
+                $img_src = ere_image_resize_id($attach_id, $width, $height, true);
                 $title = get_the_title($property_id);
                 $link = get_the_permalink($property_id);
                 $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
@@ -110,22 +111,22 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
                 width: "300px"
             }
         });
-
+        var html_content='<div class = "marker-content">' +
+            '<div class = "marker-content-item">';
+        <?php if($img_src != '') :?>
+        html_content +=
+            '<div class = "item-thumb"><a href="<?php echo esc_url($link) ?>"><img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>" src="<?php echo esc_url($img_src) ?>" alt=" <?php echo esc_attr($title) ?>"></a></div>';
+        <?php endif;?>
+        html_content+=
+            '<div class="item-body">' +
+            '<a href="<?php echo esc_url($link) ?>" class="title-marker"><?php echo esc_attr($title) ?></a>' +
+            '<div class="price-marker"><?php echo ere_get_format_money($price)?></div>' +
+            '<div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker accent-color"></i><?php echo esc_attr($property_address) ?></div>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
         google.maps.event.addListener(marker, 'click', function () {
-            infobox.setContent(
-                '<div class = "marker-content">' +
-                '<div class = "marker-content-item">' +
-                '<div class = "item-thumb">' +
-                '<a href="<?php echo esc_url($link) ?>"><img src="<?php echo esc_url($img_src) ?>" alt=" <?php echo esc_attr($title) ?>" style="width: 100px;"></a>' +
-                '</div>' +
-                '<div class="item-body">' +
-                '<a href="<?php echo esc_url($link) ?>" class="title-marker"><?php echo esc_attr($title) ?></a>' +
-                '<div class="price-marker"><?php echo ere_get_format_money($price)?></div>' +
-                '<div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker accent-color"></i><?php echo esc_attr($property_address) ?></div>' +
-                '</div>' +
-                '</div>' +
-                '</div>'
-            );
+            infobox.setContent(html_content);
             infobox.open(map, this);
         });
         <?php endif; ?>

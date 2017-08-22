@@ -7,13 +7,14 @@
  * @var $step
  */
 if (!defined('ABSPATH')) exit;
+if(!is_user_logged_in()){
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
+    return;
+}
 $allow_submit=ere_allow_submit();
 if (!$allow_submit)
 {
-    wp_redirect(home_url());
-}
-if(!is_user_logged_in()){
-    echo ere_get_template_html('global/dashboard-login.php');
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_allow_submit'));
     return;
 }
 global $property_data, $property_meta_data, $hide_property_fields, $current_user;

@@ -2,6 +2,7 @@
 /**
  * @var $property
  */
+do_action('ere_property_submitted_content_before', sanitize_title($property->post_status), $property);
 ?>
     <div class="property-submitted-content">
         <div class="ere-message alert alert-success" role="alert">
