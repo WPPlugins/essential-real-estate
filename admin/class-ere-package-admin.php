@@ -71,5 +71,18 @@ if (!class_exists('ERE_Package_Admin')) {
                     break;
             }
         }
+
+        /**
+         * @param $actions
+         * @param $post
+         * @return mixed
+         */
+        public function modify_list_row_actions( $actions, $post ) {
+            // Check for your post type.
+            if ( $post->post_type == 'package' ) {
+                unset( $actions[ 'view' ] );
+            }
+            return $actions;
+        }
     }
 }

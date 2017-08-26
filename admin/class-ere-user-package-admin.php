@@ -150,5 +150,18 @@ if (!class_exists('ERE_User_Package_Admin')) {
                 }
             }
         }
+
+        /**
+         * @param $actions
+         * @param $post
+         * @return mixed
+         */
+        public function modify_list_row_actions( $actions, $post ) {
+            // Check for your post type.
+            if ( $post->post_type == 'user_package' ) {
+                unset( $actions[ 'view' ] );
+            }
+            return $actions;
+        }
     }
 }

@@ -150,6 +150,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_filter('gsf_register_post_type', $plugin_admin, 'register_post_type');
             $this->loader->add_filter('gsf_meta_box_config', $plugin_admin, 'register_meta_boxes');
             $this->loader->add_filter('gsf_register_taxonomy', $plugin_admin, 'register_taxonomy');
+            $this->loader->add_action('admin_head-edit-tags.php', $plugin_admin, 'remove_taxonomy_parent_category');
             $this->loader->add_filter('gsf_term_meta_config', $plugin_admin, 'register_term_meta');
             $this->loader->add_filter('gsf_option_config', $plugin_admin, 'register_options_config');
             $this->loader->add_filter('gsf_image_default_dir', $plugin_admin, 'image_default_dir');
@@ -224,24 +225,28 @@ if (!class_exists('Essential_Real_Estate')) {
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'package') {
                     $this->loader->add_filter('manage_edit-package_columns', $package_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $package_admin, 'display_custom_column');
+                    $this->loader->add_filter('post_row_actions', $package_admin, 'modify_list_row_actions',10,2);
                 }
                 // agent package custom columns
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'user_package') {
                     $this->loader->add_filter('manage_edit-user_package_columns', $user_package_admin, 'register_custom_column_titles');
                     $this->loader->add_filter('manage_edit-user_package_sortable_columns', $user_package_admin, 'sortable_columns');
                     $this->loader->add_action('manage_posts_custom_column', $user_package_admin, 'display_custom_column');
+                    $this->loader->add_filter('post_row_actions', $user_package_admin, 'modify_list_row_actions',10,2);
                 }
                 // Invoice custom columns
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'invoice') {
                     $this->loader->add_filter('manage_edit-invoice_columns', $invoice_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $invoice_admin, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-invoice_sortable_columns', $invoice_admin, 'sortable_columns');
+                    $this->loader->add_filter('post_row_actions', $invoice_admin, 'modify_list_row_actions',10,2);
                 }
                 // Trans_log custom columns
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'trans_log') {
                     $this->loader->add_filter('manage_edit-trans_log_columns', $trans_log_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $trans_log_admin, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-trans_log_sortable_columns', $trans_log_admin, 'sortable_columns');
+                    $this->loader->add_filter('post_row_actions', $trans_log_admin, 'modify_list_row_actions',10,2);
                 }
                 $setup_metaboxes = new ERE_Setup_Metaboxes();
                 $this->loader->add_action('load-post.php', $setup_metaboxes, 'meta_boxes_setup');

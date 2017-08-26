@@ -2198,3 +2198,12 @@ li.dotted-left {
     z-index: 2;
     padding-right: 10px;
 }
+.content-single-property .post-ratings
+{
+    margin-top: 30px;
+    text-align: center;
+}
+.ere-agent-single .post-ratings
+{
+    margin-top: 30px;
+}

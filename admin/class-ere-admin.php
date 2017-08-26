@@ -162,7 +162,7 @@ if (!class_exists('ERE_Admin')) {
                 'rewrite' => array(
                     'slug' => apply_filters('ere_package_slug', 'package'),
                 ),
-                'supports' => array('title', 'page-attributes'),
+                'supports' => array('title'),
                 'menu_icon' => 'dashicons-editor-table',
                 'capability_type' => 'package',
                 'map_meta_cap' => true
@@ -974,7 +974,6 @@ if (!class_exists('ERE_Admin')) {
             );
             return apply_filters('ere_register_meta_boxes', $configs);
         }
-
         /**
          * Register taxonomy
          * @param $taxonomies
@@ -984,7 +983,6 @@ if (!class_exists('ERE_Admin')) {
         {
             $taxonomies['property-type'] = array(
                 'post_type' => 'property',
-                'hierarchical' => false,
                 'label' => esc_html__('Property Types', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Type', 'essential-real-estate'),
                 'rewrite' => array(
@@ -993,7 +991,6 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-status'] = array(
                 'post_type' => 'property',
-                'hierarchical' => false,
                 'label' => esc_html__('Property Status', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Status', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1002,17 +999,35 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-feature'] = array(
                 'post_type' => 'property',
-                'hierarchical' => false,
                 'label' => esc_html__('Property Features', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Feature', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_feature_slug', 'property-feature'),
                 ),
             );
+            $taxonomies['property-labels'] = array(
+                'post_type' => 'property',
+                'label' => esc_html__('Property Labels', 'essential-real-estate'),
+                'singular_name' => esc_html__('Property Labels', 'essential-real-estate'),
+                'rewrite' => array(
+                    'slug' => apply_filters('ere_property_label_slug', 'property-labels'),
+                ),
+            );
+            $taxonomies['property-state'] = array(
+                'post_type' => 'property',
+                'hierarchical'      => false,
+                'meta_box_cb'       => array($this,'taxonomy_select_meta_box'),
+                'label' => esc_html__('Province / State', 'essential-real-estate'),
+                'singular_name' => esc_html__('Province / State', 'essential-real-estate'),
+                'rewrite' => array(
+                    'slug' => apply_filters('ere_property_state_slug', 'property-state'),
+                ),
+            );
             $taxonomies['property-city'] = array(
                 'post_type' => 'property',
-                'hierarchical' => false,
-                'label' => esc_html__('Property Cities', 'essential-real-estate'),
+                'hierarchical'      => false,
+                'meta_box_cb'       => array($this,'taxonomy_select_meta_box'),
+                'label' => esc_html__('Property City', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property City', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_city_slug', 'property-city'),
@@ -1020,34 +1035,16 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-neighborhood'] = array(
                 'post_type' => 'property',
-                'hierarchical' => false,
+                'hierarchical'      => false,
+                'meta_box_cb'       => array($this,'taxonomy_select_meta_box'),
                 'label' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'singular_name' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_neighborhood_slug', 'property-neighborhood'),
                 ),
             );
-            $taxonomies['property-state'] = array(
-                'post_type' => 'property',
-                'hierarchical' => false,
-                'label' => esc_html__('Province / State', 'essential-real-estate'),
-                'singular_name' => esc_html__('Province / State', 'essential-real-estate'),
-                'rewrite' => array(
-                    'slug' => apply_filters('ere_property_state_slug', 'property-state'),
-                ),
-            );
-            $taxonomies['property-labels'] = array(
-                'post_type' => 'property',
-                'hierarchical' => false,
-                'label' => esc_html__('Property Labels', 'essential-real-estate'),
-                'singular_name' => esc_html__('Property Labels', 'essential-real-estate'),
-                'rewrite' => array(
-                    'slug' => apply_filters('ere_property_label_slug', 'property-labels'),
-                ),
-            );
             $taxonomies['agencies'] = array(
                 'post_type' => 'agent',
-                'hierarchical' => false,
                 'label' => esc_html__('Agencies', 'essential-real-estate'),
                 'singular_name' => esc_html__('Agencies', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1056,7 +1053,84 @@ if (!class_exists('ERE_Admin')) {
             );
             return apply_filters('ere_register_taxonomy', $taxonomies);
         }
+        /**
+         * taxonomy_select_meta_box
+         */
+        public function taxonomy_select_meta_box($post, $box) {
+            $defaults = array('taxonomy' => 'category');
 
+            if (!isset($box['args']) || !is_array($box['args']))
+                $args = array();
+            else
+                $args = $box['args'];
+
+            extract(wp_parse_args($args, $defaults), EXTR_SKIP);
+            $tax = get_taxonomy($taxonomy);
+            $selected = wp_get_object_terms($post->ID, $taxonomy, array('fields' => 'ids'));
+            $hierarchical = $tax->hierarchical;
+            ?>
+            <div id="taxonomy-<?php echo $taxonomy; ?>" class="selectdiv">
+                <?php if (current_user_can($tax->cap->edit_terms)): ?>
+                    <?php
+                    if ($hierarchical) {
+                        wp_dropdown_categories(array(
+                            'taxonomy' => $taxonomy,
+                            'class' => 'widefat',
+                            'hide_empty' => false,
+                            'name' => "tax_input[$taxonomy][]",
+                            'selected' => count($selected) >= 1 ? $selected[0] : '',
+                            'orderby' => 'name',
+                            'hierarchical' => false,
+                            'show_option_all' => esc_html__('[none]','essential-real-estate')
+                        ));
+                    } else {
+                        ?>
+                        <select name="<?php echo "tax_input[$taxonomy][]"; ?>" class="widefat">
+                            <option value="0"><?php esc_html_e('[none]','essential-real-estate'); ?></option>
+                            <?php
+                            $terms = get_categories(
+                                array(
+                                    'taxonomy' => $taxonomy,
+                                    'orderby' => 'name',
+                                    'order' => 'ASC',
+                                    'hide_empty' => false,
+                                    'parent' => 0
+                                )
+                            );
+                            foreach ($terms as $term): ?>
+                                <option value="<?php echo esc_attr($term->slug); ?>" <?php echo selected($term->term_id, count($selected) >= 1 ? $selected[0] : ''); ?>><?php echo esc_html($term->name); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <?php
+                    }
+                    ?>
+                <?php endif; ?>
+            </div>
+            <?php
+        }
+        /**
+         * Remove taxonomy parent category
+         */
+        public function remove_taxonomy_parent_category()
+        {
+            if( !in_array($_GET['taxonomy'],array('property-type','property-status','property-feature','property-labels')))
+            {
+                return;
+            }
+
+            $parent = 'parent()';
+
+            if ( isset( $_GET['action'] ) )
+                $parent = 'parent().parent()';
+            ?>
+            <script type="text/javascript">
+                jQuery(document).ready(function($)
+                {
+                    $('label[for=parent]').<?php echo $parent; ?>.remove();
+                });
+            </script>
+            <?php
+        }
         /**
          * Register options config
          * @param $configs
@@ -1094,6 +1168,7 @@ if (!class_exists('ERE_Admin')) {
                         $this->nearby_places_option(),
                         $this->walk_score_option(),
                         $this->google_map_directions_option(),
+                        $this->other_features_option(),
                         $this->payment_option(),
                         $this->payment_complete_option(),
                         $this->invoices_option(),
@@ -1704,7 +1779,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_property', array(
                 'id' => 'ere_property_option',
                 'title' => esc_html__('Property', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-generic',
+                'icon' => 'dashicons-building',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_property_top', array()),
                     array(
@@ -2283,6 +2358,63 @@ if (!class_exists('ERE_Admin')) {
                         ),
                     ),
                     apply_filters('ere_register_option_google_map_directions_bottom', array())
+                )
+            ));
+        }
+
+        private  function  other_features_option()
+        {
+            return apply_filters('ere_register_option_other_features', array(
+                'id' => 'ere_other_features_option',
+                'title' => esc_html__('Other features', 'essential-real-estate'),
+                'icon' => 'dashicons-admin-plugins',
+                'fields' => array_merge(
+                    apply_filters('ere_register_option_other_features_top', array()),
+                    array(
+                        array(
+                            'id' => 'enable_social_login',
+                            'title' => esc_html__('Enable Social Login', 'essential-real-estate'),
+                            'subtitle' => sprintf( __( 'Please activate %s WordPress Social Login %s plugin', 'framework' ),
+                                '<a href="https://wordpress.org/plugins/wordpress-social-login/" target="_blank">',
+                                '</a>'
+                            ),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                '0' => esc_html__('No', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
+                        ),
+                        array(
+                            'id' => 'enable_agent_rating',
+                            'title' => esc_html__('Enable Agent Rating', 'essential-real-estate'),
+                            'subtitle' => sprintf( __( 'Please activate %s WP-PostRatings %s plugin', 'framework' ),
+                                '<a href="https://wordpress.org/plugins/wp-postratings/" target="_blank">',
+                                '</a>'
+                            ),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                '0' => esc_html__('No', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
+                        ),
+                        array(
+                            'id' => 'enable_property_rating',
+                            'title' => esc_html__('Enable Property Rating', 'essential-real-estate'),
+                            'subtitle' => sprintf( __( 'Please activate %s WP-PostRatings %s plugin', 'framework' ),
+                                '<a href="https://wordpress.org/plugins/wp-postratings/" target="_blank">',
+                                '</a>'
+                            ),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                '0' => esc_html__('No', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
+                        ),
+                    ),
+                    apply_filters('ere_register_option_other_features_bottom', array())
                 )
             ));
         }

@@ -71,9 +71,9 @@ if (!class_exists('ERE_Trans_Log_Admin')) {
                 case 'trans_log_status':
                     $trans_log_status = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'trans_log_status', true);
                     if ($trans_log_status == 1) {
-                        echo '<span class="ere-label-red">' . __('Succeeded', 'essential-real-estate') . '</span>';
+                        echo '<span class="ere-label-blue">' . __('Succeeded', 'essential-real-estate') . '</span>';
                     } else {
-                        echo '<span class="ere-label-blue">' . __('Failed', 'essential-real-estate') . '</span>';
+                        echo '<span class="ere-label-red">' . __('Failed', 'essential-real-estate') . '</span>';
                     }
                     break;
             }
@@ -224,6 +224,19 @@ if (!class_exists('ERE_Trans_Log_Admin')) {
                     $q_vars['meta_query'] = $filter_arr;
                 }
             }
+        }
+
+        /**
+         * @param $actions
+         * @param $post
+         * @return mixed
+         */
+        public function modify_list_row_actions( $actions, $post ) {
+            // Check for your post type.
+            if ( $post->post_type == 'trans_log' ) {
+                unset( $actions[ 'view' ] );
+            }
+            return $actions;
         }
     }
 }

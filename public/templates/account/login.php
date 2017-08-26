@@ -43,7 +43,12 @@ if($redirect!='my_profile')
                 class="ere-login-button btn btn-primary btn-block"><?php esc_html_e('Login', 'essential-real-estate'); ?></button>
     </form>
     <hr>
-    <?php if( has_action('wordpress_social_login') ){ do_action( 'wordpress_social_login' ); } ?>
+    <?php
+    $enable_social_login = ere_get_option('enable_social_login',1);
+    if ($enable_social_login == 1) {
+        if( has_action('wordpress_social_login') ){ do_action( 'wordpress_social_login' ); }
+    }
+    ?>
 </div>
 <div class="ere-reset-password-wrap" style="display: none">
     <?php echo ere_get_template_html('account/reset-password.php'); ?>

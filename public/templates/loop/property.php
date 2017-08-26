@@ -197,7 +197,7 @@ $property_link = get_the_permalink();
                     </div>
                 <?php endif; ?>
                 <div
-                    class="property-date"><?php printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'g5plus-real-estate'), human_time_diff(get_the_time('U'), current_time('timestamp'))); ?></div>
+                    class="property-date"><?php printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate'), human_time_diff(get_the_time('U'), current_time('timestamp'))); ?></div>
             </div>
             <?php if (isset($excerpt) && !empty($excerpt)): ?>
                 <div class="property-excerpt">

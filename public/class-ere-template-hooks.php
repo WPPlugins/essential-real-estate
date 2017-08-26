@@ -53,6 +53,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 45);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 50);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_footer', 90);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_rating', 100);
             //Single Property property_info_header_main
             $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
             //Single Agent
@@ -382,7 +383,16 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('single-property/info-footer.php');
         }
-
+        /**
+         * single_property_rating
+         */
+        public function single_property_rating()
+        {
+            $enable_property_rating = ere_get_option('enable_property_rating',1);
+            if ($enable_property_rating == 1) {
+                if(function_exists('the_ratings')) { the_ratings(); }
+            }
+        }
         /**
          * single_property_info_header_title
          */
