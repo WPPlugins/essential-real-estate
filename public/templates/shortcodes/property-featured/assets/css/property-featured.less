@@ -262,9 +262,6 @@
 		}
 		.property-info {
 			margin-top: 20px;
-			.property-info-inner > div {
-				width: 25%;
-			}
 		}
 	}
 	.property-info {
@@ -273,7 +270,7 @@
 		.property-info-inner {
 			> div {
 				display: inline-block;
-				width: 20%;
+				width: 25%;
 				font-size: 14px;
 			}
 			.property-info-item-inner {
@@ -301,8 +298,7 @@
 			}
 		}
 		.property-bedrooms,
-		.property-bathrooms,
-		.property-garage {
+		.property-bathrooms{
 			text-align: center;
 			.property-info-item-inner {
 				display: inline-block;
@@ -365,26 +361,6 @@
 			.owl-dots {
 				padding-top: 30px;
 			}
-			.property-info {
-				overflow: hidden;
-				.property-info-inner {
-					width: 125%;
-					-webkit-transition: all 0.5s;
-					-moz-transition: all 0.5s;
-					-ms-transition: all 0.5s;
-					-o-transition: all 0.5s;
-					transition: all 0.5s;
-				}
-			}
-			.property-content-inner:hover {
-				.property-info-inner {
-					-webkit-transform: translateX(-20%);
-					-moz-transform: translateX(-20%);
-					-o-transform: translateX(-20%);
-					-ms-transform: translateX(-20%);
-					transform: translateX(-20%);
-				}
-			}
 		}
 		&.property-sync-carousel {
 			.ere-heading {
@@ -439,26 +415,6 @@
 
 @media ( max-width: 767px ) {
 	.ere-property-featured {
-		.property-content-inner:hover {
-			.property-info-inner {
-				-webkit-transform: translateX(-20%);
-				-moz-transform: translateX(-20%);
-				-o-transform: translateX(-20%);
-				-ms-transform: translateX(-20%);
-				transform: translateX(-20%);
-			}
-		}
-		.property-info {
-			overflow: hidden;
-			.property-info-inner {
-				width: 125%;
-				-webkit-transition: all 0.5s;
-				-moz-transition: all 0.5s;
-				-ms-transition: all 0.5s;
-				-o-transition: all 0.5s;
-				transition: all 0.5s;
-			}
-		}
 		&.property-single-carousel {
 			.property-excerpt {
 				height: 6.8em;
@@ -471,11 +427,6 @@
 			.property-sync-content-wrap {
 				margin-left: 0;
 				margin-right: 0;
-			}
-			.property-info {
-				.property-info-inner {
-					width: 100%;
-				}
 			}
 		}
 	}
@@ -490,21 +441,24 @@
 				}
 			}
 		}
-		.property-content-inner:hover {
-			.property-info-inner {
-				-webkit-transform: translateX(-40%);
-				-moz-transform: translateX(-40%);
-				-o-transform: translateX(-40%);
-				-ms-transform: translateX(-40%);
-				transform: translateX(-40%);
-				.property-bedrooms {
-					text-align: left;
-				}
-			}
+		.property-item-content:hover {
+		  .property-info-inner {
+			-webkit-transform: translateX(-25%);
+			-moz-transform: translateX(-25%);
+			-o-transform: translateX(-25%);
+			-ms-transform: translateX(-25%);
+			transform: translateX(-25%);
+		  }
 		}
 		.property-info {
+		    overflow: hidden;
 			.property-info-inner {
-				width: 167%;
+				width: 140%;
+				-webkit-transition: all 0.5s;
+				-moz-transition: all 0.5s;
+				-ms-transition: all 0.5s;
+				-o-transition: all 0.5s;
+				transition: all 0.5s;
 				> div {
 					padding-right: 10px;
 				}
@@ -518,13 +472,6 @@
 					}
 				}
 			}
-			.property-bedrooms {
-				-webkit-transition: all 0.5s;
-				-moz-transition: all 0.5s;
-				-ms-transition: all 0.5s;
-				-o-transition: all 0.5s;
-				transition: all 0.5s;
-			}
 		}
 	}
 }
@@ -534,23 +481,6 @@
 		&.property-sync-carousel {
 			.property-location {
 				float: none;
-			}
-			.property-info {
-				.property-info-inner {
-					width: 134%;
-				}
-			}
-			.property-item-content:hover {
-				.property-info-inner {
-					-webkit-transform: translateX(-25%);
-					-moz-transform: translateX(-25%);
-					-o-transform: translateX(-25%);
-					-ms-transform: translateX(-25%);
-					transform: translateX(-25%);
-				}
-				.property-bedrooms {
-					text-align: left;
-				}
 			}
 		}
 	}

@@ -43,8 +43,10 @@ if (empty($property_virtual_tour_type)) {
     $property_virtual_tour_type = '0';
 }
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
+$price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
 $price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
 $property_year = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0] : '';
+$property_rooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'][0] : '0';
 $property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '0';
 $property_bedrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'][0] : '0';
 $property_garage_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'][0] : '';
@@ -52,12 +54,10 @@ $property_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size']
 $additional_features = isset($property_meta_data[ERE_METABOX_PREFIX . 'additional_features']) ? $property_meta_data[ERE_METABOX_PREFIX . 'additional_features'][0] : '';
 $measurement_units = ere_get_measurement_units();
 
-$half_additional_features = 0;
 $additional_feature_title = $additional_feature_value = null;
 if ($additional_features > 0) {
     $additional_feature_title = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'additional_feature_title', true);
     $additional_feature_value = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'additional_feature_value', true);
-    $half_additional_features = floor($additional_features / 2);
 }
 $property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '0';
 $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0] : '';
@@ -82,129 +82,117 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
         <?php endif; ?>
     </ul>
     <div class="tab-content">
-        <div id="overview" class="tab-pane fade in active row">
-            <div class="col-md-6">
-                <table class="overview-table">
-                    <tbody>
-                    <?php if (!empty($price)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Price', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo ere_get_format_money($price) ?><?php if (!empty($price_postfix)) {
-                                        echo '<span>/' . $price_postfix . '</span>';
-                                    } ?></span></td>
-                        </tr>
-                    <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
-                        <tr>
-                            <th><?php esc_html_e('Price', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo ere_get_option('empty_price_text', '') ?></span></td>
-                        </tr>
+        <div id="overview" class="tab-pane fade in active">
+            <ul class="list-2-col ere-property-list">
+                <li>
+                    <strong><?php esc_html_e('Property ID', 'essential-real-estate'); ?></strong>
+                    <span><?php
+                        if (!empty($property_identity)) {
+                            echo esc_html($property_identity);
+                        } else {
+                            echo get_the_ID();
+                        }
+                        ?></span>
+                </li>
+                <?php if (!empty($price)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
+                        <span class="ere-property-price">
+                                    <?php if (!empty($price_prefix)) {
+                                        echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                    } ?>
+                                    <?php echo ere_get_format_money($price) ?>
+                                    <?php if (!empty($price_postfix)) {
+                                        echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                    } ?>
+                                </span>
+                    </li>
+                <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
+                    <li>
+                        <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
+                        <span><?php echo ere_get_option('empty_price_text', '') ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (count($property_type_arr) > 0): ?>
+                    <li>
+                        <strong><?php esc_html_e('Property Type', 'essential-real-estate'); ?></strong>
+                        <span><?php echo join(', ', $property_type_arr) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (count($property_status_arr) > 0): ?>
+                    <li>
+                        <strong><?php esc_html_e('Property status', 'essential-real-estate'); ?></strong>
+                        <span><?php echo join(', ', $property_status_arr) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_rooms)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Rooms', 'essential-real-estate'); ?></strong>
+                        <span><?php echo esc_attr($property_rooms) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_bedrooms)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></strong>
+                        <span><?php echo esc_attr($property_bedrooms) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_bathrooms)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></strong>
+                        <span><?php echo esc_attr($property_bathrooms) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_year)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Year Built', 'essential-real-estate'); ?></strong>
+                        <span><?php echo esc_attr($property_year) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_size)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Size', 'essential-real-estate'); ?></strong>
+
+                            <span><?php echo sprintf("%s %s", $property_size, $measurement_units); ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_land)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Land area', 'essential-real-estate'); ?></strong>
+                       <span><?php $measurement_units = ere_get_measurement_units();
+                           echo sprintf("%s %s", $property_land, $measurement_units); ?></span>
+                    </li>
+                <?php endif; ?>
+
+                <?php if (count($property_label_arr) > 0): ?>
+                    <li>
+                        <strong><?php esc_html_e('Labels', 'essential-real-estate'); ?></strong>
+                        <?php if ($property_label_arr): ?>
+                                <span><?php echo join(', ', $property_label_arr) ?></span><?php endif; ?>
+                    </li>
+                <?php endif; ?>
+
+                <?php if (!empty($property_garage)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Garages', 'essential-real-estate'); ?></strong>
+                        <span><?php echo esc_attr($property_garage) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (!empty($property_garage_size)): ?>
+                    <li>
+                        <strong><?php esc_html_e('Garage Size', 'essential-real-estate'); ?></strong>
+                        <span><?php echo sprintf("%s %s", $property_garage_size, $measurement_units); ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php for ($i = 0; $i < $additional_features; $i++) { ?>
+                    <?php if (!empty($additional_feature_title[$i]) && !empty($additional_feature_value[$i])): ?>
+                        <li>
+                            <strong><?php echo esc_attr($additional_feature_title[$i]); ?></strong>
+                            <span><?php echo esc_attr($additional_feature_value[$i]) ?></span>
+                        </li>
                     <?php endif; ?>
-                    <?php if (count($property_type_arr) > 0): ?>
-                        <tr>
-                            <th><?php esc_html_e('Property Type', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo join(', ', $property_type_arr) ?></span></td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_year)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Year Built', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo esc_attr($property_year) ?></span></td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_bathrooms)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo esc_attr($property_bathrooms) ?></span></td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_garage_size)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Garage Size', 'essential-real-estate'); ?></th>
-                            <td>
-                                <span><?php echo sprintf("%s %s", $property_garage_size, $measurement_units); ?></span>
-                            </td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_size)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Size', 'essential-real-estate'); ?></th>
-                            <td>
-                                <span><?php echo sprintf("%s %s", $property_size, $measurement_units); ?></span>
-                            </td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php for ($i = 0; $i < $half_additional_features; $i++) { ?>
-                        <?php if (!empty($additional_feature_title[$i]) && !empty($additional_feature_value[$i])): ?>
-                            <tr>
-                                <th><?php echo esc_attr($additional_feature_title[$i]); ?></th>
-                                <td><span><?php echo esc_attr($additional_feature_value[$i]) ?></span>
-                                </td>
-                            </tr>
-                        <?php endif; ?>
-                    <?php } ?>
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-6 sm-mg-top-30">
-                <table class="overview-table">
-                    <tbody>
-                    <tr>
-                        <th><?php esc_html_e('Property ID', 'essential-real-estate'); ?></th>
-                        <td><span><?php
-                                if (!empty($property_identity)) {
-                                    echo esc_html($property_identity);
-                                } else {
-                                    echo get_the_ID();
-                                }
-                                ?></span></td>
-                    </tr>
-                    <?php if (count($property_status_arr) > 0): ?>
-                        <tr>
-                            <th><?php esc_html_e('Property status', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo join(', ', $property_status_arr) ?></span></td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (count($property_label_arr) > 0): ?>
-                        <tr>
-                            <th><?php esc_html_e('Labels', 'essential-real-estate'); ?></th>
-                            <td><?php if ($property_label_arr): ?>
-                                    <span><?php echo join(', ', $property_label_arr) ?></span><?php endif; ?>
-                            </td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_bedrooms)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo esc_attr($property_bedrooms) ?></span></td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_garage)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Garages', 'essential-real-estate'); ?></th>
-                            <td><span><?php echo esc_attr($property_garage) ?></span></td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php if (!empty($property_land)): ?>
-                        <tr>
-                            <th><?php esc_html_e('Land area', 'essential-real-estate'); ?></th>
-                            <td>
-							<span><?php $measurement_units = ere_get_measurement_units();
-                                echo sprintf("%s %s", $property_land, $measurement_units); ?></span>
-                            </td>
-                        </tr>
-                    <?php endif; ?>
-                    <?php for ($i = $half_additional_features; $i < $additional_features; $i++) { ?>
-                        <?php if (!empty($additional_feature_title[$i]) && !empty($additional_feature_value[$i])): ?>
-                            <tr>
-                                <th><?php echo esc_attr($additional_feature_title[$i]); ?></th>
-                                <td><span><?php echo esc_attr($additional_feature_value[$i]) ?></span>
-                                </td>
-                            </tr>
-                        <?php endif; ?>
-                    <?php } ?>
-                    </tbody>
-                </table>
-            </div>
+                <?php } ?>
+            </ul>
         </div>
         <?php if ($property_features): ?>
             <div id="features" class="tab-pane fade in row">

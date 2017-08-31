@@ -569,18 +569,21 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
          */
         public function paid_submission($object)
         {
-            esc_html_e('Payment Status: ', 'essential-real-estate');
             $payment_status = get_post_meta($object->ID, ERE_METABOX_PREFIX . 'payment_status', true);
             if ($payment_status == 'paid') {
-                echo '<span class="ere-label-blue">' . esc_html__('Paid', 'essential-real-estate') . '</span>';
+                echo __('Payment Status: <span class="ere-label-blue">Paid</span>', 'essential-real-estate');
             } else {
-                echo '<span class="ere-label-red">' . esc_html__('Not Paid', 'essential-real-estate') . '</span>';
+                $price_per_listing = ere_get_option('price_per_listing',0);
+                if($price_per_listing>0)
+                {
+                    echo __('Payment Status: <span class="ere-label-red">Not Paid</span>', 'essential-real-estate');
+                }
             }
             ?>
             <div class="ere_meta_control custom_sidebar_js">
-                <p><?php esc_html_e('View Invoice:', 'essential-real-estate'); ?></p>
-                <?php $ere_invoice_admin = new ERE_Invoice_Admin();
+                <p><?php esc_html_e('View Invoice: ', 'essential-real-estate'); $ere_invoice_admin = new ERE_Invoice_Admin();
                 $ere_invoice_admin->get_invoices_by_property($object->ID); ?>
+                </p>
             </div>
             <?php
         }

@@ -5,7 +5,7 @@ $agent_display_option = isset($property_meta_data[ ERE_METABOX_PREFIX . 'agent_d
 if ( $agent_display_option != 'no'):
 ?>
 <div class="ere-heading-style2 mg-bottom-35 text-left">
-	<h2><?php esc_html_e( 'Contact Information', 'essential-real-estate' ); ?></h2>
+	<h2><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h2>
 </div>
 <div class="property-contact-agent">
 	<?php
@@ -237,10 +237,6 @@ if ( $agent_display_option != 'no'):
 		</div>
 		<div class="contact-agent">
 			<?php if ( ! empty( $email ) ): ?>
-				<div class="contact-agent-title">
-					<span class="icon-mail-envelope-open6 accent-color"></span>
-					<h4 class="fs-18"><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h4>
-				</div>
 				<form action="" method="POST" id="contact-agent-form" class="row">
 					<input type="hidden" name="target_email" value="<?php echo esc_attr( $email ); ?>">
 					<input type="hidden" name="property_url" value="<?php echo get_permalink(); ?>">

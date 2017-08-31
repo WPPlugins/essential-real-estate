@@ -156,9 +156,14 @@ $user_id = $current_user->ID;
                                     <?php endif; ?>
                                     <?php
                                     $price = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price', true);
+                                    $price_prefix=get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_prefix', true);
                                     $price_postfix=get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_postfix', true);
                                     if ( ! empty( $price ) ): ?>
-                                        <span class="btn-block fw-bold"><?php echo ere_get_format_money( $price ) ?><?php if(!empty( $price_postfix )) {echo '<span class="fs-12 accent-color">/'.$price_postfix.'</span>';} ?></span>
+                                        <span class="btn-block fw-bold">
+                                            <?php if(!empty( $price_prefix )) {echo '<span class="property-price-prefix fs-12 accent-color">'.$price_prefix.' </span>';} ?>
+                                            <?php echo ere_get_format_money( $price ) ?>
+                                            <?php if(!empty( $price_postfix )) {echo '<span class="property-price-postfix fs-12 accent-color"> / '.$price_postfix.'</span>';} ?>
+                                        </span>
                                     <?php elseif (ere_get_option( 'empty_price_text', '' ) != '' ): ?>
                                         <span class="btn-block fw-bold"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
                                     <?php endif; ?>
@@ -224,7 +229,11 @@ $user_id = $current_user->ID;
                                                     }
                                                 }
                                                 if ($paid_submission_type == 'per_listing' && $payment_status == 'paid') {
-                                                    $actions['relist_per_listing'] = array('label' => __('Resend this Listing for Approval', 'essential-real-estate'),'tooltip' => __('Resend this Listing for Approval', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to resend this property for approval?', 'essential-real-estate'));
+                                                    $price_per_listing = ere_get_option('price_per_listing',0);
+                                                    if($price_per_listing<=0 || $payment_status == 'paid')
+                                                    {
+                                                        $actions['relist_per_listing'] = array('label' => __('Resend this Listing for Approval', 'essential-real-estate'),'tooltip' => __('Resend this Listing for Approval', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to resend this property for approval?', 'essential-real-estate'));
+                                                    }
                                                 }
                                                 break;
                                             case 'pending' :
@@ -240,7 +249,11 @@ $user_id = $current_user->ID;
                                         }
 
                                         if ($paid_submission_type == 'per_listing' && $payment_status != 'paid' && $property->post_status != 'hidden') {
-                                            $actions['payment_listing'] = array('label' => __('Pay Now', 'essential-real-estate'),'tooltip' => __('Pay for this property listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to pay for this listing?', 'essential-real-estate'));
+                                            $price_per_listing = ere_get_option('price_per_listing',0);
+                                            if($price_per_listing>0)
+                                            {
+                                                $actions['payment_listing'] = array('label' => __('Pay Now', 'essential-real-estate'),'tooltip' => __('Pay for this property listing', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to pay for this listing?', 'essential-real-estate'));
+                                            }
                                         }
 
                                         $actions = apply_filters('ere_my_properties_actions', $actions, $property);

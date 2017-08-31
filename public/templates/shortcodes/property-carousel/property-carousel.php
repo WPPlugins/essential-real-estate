@@ -208,12 +208,12 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                     $property_meta_data = get_post_custom(get_the_ID());
 
                     $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
+                    $price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
                     $price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
                     $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
                     $property_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0] : '';
                     $property_bedrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'][0] : '0';
                     $property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '0';
-                    $property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '0';
                     $property_featured = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_featured']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_featured'][0] : '0';
 
                     $property_label = get_the_terms(get_the_ID(), 'property-labels');
@@ -287,9 +287,15 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                 </h4>
                                 <?php if (!empty($price)): ?>
                                     <div class="property-price">
-                                        <span><?php echo ere_get_format_money($price) ?><?php if (!empty($price_postfix)) {
-                                                echo '<span class="fs-12 accent-color">/' . $price_postfix . '</span>';
-                                            } ?></span>
+                                        <span>
+                                            <?php if (!empty($price_prefix)) {
+                                                echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                            } ?>
+                                            <?php echo ere_get_format_money($price) ?>
+                                            <?php if (!empty($price_postfix)) {
+                                                echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                            } ?>
+                                        </span>
                                     </div>
                                 <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                     <div class="property-price">
@@ -341,17 +347,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                     <span class="fa fa-bath"></span>
                                                     <span
                                                         class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></span>
-                                                </div>
-                                            </div>
-                                        <?php endif; ?>
-                                        <?php if (!empty($property_garage)): ?>
-                                            <div class="property-garage">
-                                                <div class="property-garage-inner property-info-item-tooltip"
-                                                     data-toggle="tooltip"
-                                                     title="<?php echo ere_get_number_text($property_garage, esc_html__('Garages', 'essential-real-estate'), esc_html__('Garage', 'essential-real-estate')); ?>">
-                                                    <span class="fa fa-car"></span>
-                                                    <span
-                                                        class="property-info-value"><?php echo esc_attr($property_garage) ?></span>
                                                 </div>
                                             </div>
                                         <?php endif; ?>

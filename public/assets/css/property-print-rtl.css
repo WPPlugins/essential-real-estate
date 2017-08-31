@@ -60,3 +60,7 @@ table th {
 .floor-main-info > div:last-child {
 	margin-left: 0;
 }
+.property-contact-agent i{
+	margin-right: auto;
+	margin-left: 15px;
+}

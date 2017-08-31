@@ -18,7 +18,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
     </div>
     <div class="property-fields property-detail row">
         <?php if (!in_array("property_size", $hide_property_fields)) {?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label
                         for="property_size"><?php printf(__('Size ( %s ) %s', 'essential-real-estate'),$measurement_units,ere_required_field('property_size')); ?></label>
@@ -31,7 +31,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
         <?php } ?>
 
         <?php if (!in_array("property_land", $hide_property_fields)) {?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label
                         for="property_land"><?php printf(__('Land Area ( %s ) %s', 'essential-real-estate'),$measurement_units, ere_required_field('property_land')); ?></label>
@@ -43,8 +43,21 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             </div>
         <?php } ?>
 
+        <?php if (!in_array("property_rooms", $hide_property_fields)) {?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label
+                        for="property_rooms"><?php echo esc_html__('Rooms', 'essential-real-estate') . ere_required_field('property_rooms'); ?></label>
+                    <input type="text" id="property_rooms" class="form-control" name="property_rooms"
+                           value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'])) {
+                               echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'][0]);
+                           } ?>">
+                </div>
+            </div>
+        <?php } ?>
+
         <?php if (!in_array("property_bedrooms", $hide_property_fields)) {?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label
                         for="property_bedrooms"><?php echo esc_html__('Bedrooms', 'essential-real-estate') . ere_required_field('property_bedrooms'); ?></label>
@@ -57,7 +70,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
         <?php } ?>
 
         <?php if (!in_array("property_bathrooms", $hide_property_fields)) { ?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label
                         for="property_bathrooms"><?php echo esc_html__('Bathrooms', 'essential-real-estate') . ere_required_field('property_bathrooms'); ?></label>
@@ -70,7 +83,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
         <?php } ?>
 
         <?php if (!in_array("property_garage", $hide_property_fields)) { ?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label
                         for="property_garage"><?php echo esc_html__('Garages', 'essential-real-estate') . ere_required_field('property_garage'); ?></label>
@@ -83,7 +96,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
         <?php } ?>
 
         <?php if (!in_array("property_garage_size", $hide_property_fields)) { ?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label for="property_garage_size"><?php printf(__('Garages Size ( %s )', 'essential-real-estate'),$measurement_units); ?></label>
                     <input type="text" id="property_garage_size" class="form-control" name="property_garage_size"
@@ -94,7 +107,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             </div>
         <?php } ?>
         <?php if (!in_array("property_year", $hide_property_fields)) { ?>
-        <div class="col-sm-3">
+        <div class="col-sm-4">
             <div class="form-group">
                 <label
                     for="property_year"><?php echo esc_html__('Year Built', 'essential-real-estate') . ere_required_field('property_year'); ?></label>
@@ -106,7 +119,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
         </div>
         <?php } ?>
         <?php if (!in_array("property_identity", $hide_property_fields)) { ?>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <div class="form-group">
                     <label for="property_identity"><?php esc_html_e('Property ID', 'essential-real-estate'); ?></label>
                     <input type="text" class="form-control" name="property_identity" id="property_identity" value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_identity'])) {

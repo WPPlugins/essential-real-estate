@@ -91,8 +91,10 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property');
         }
     }
     endif;
-    ?>
-    <?php do_action('ere_after_submit_property'); ?>
+    if (!in_array("private_note", $hide_property_fields)) {
+        ere_get_template('property/' . $form . '/private_note.php');
+    }
+    do_action('ere_after_submit_property'); ?>
     <?php wp_nonce_field('ere_submit_property_action', 'ere_submit_property_nonce_field'); ?>
     <input type="hidden" name="property_form" value="<?php echo esc_attr($form); ?>"/>
     <input type="hidden" name="property_action" value="<?php echo esc_attr($action) ?>"/>

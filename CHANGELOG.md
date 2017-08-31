@@ -1,5 +1,12 @@
 Changelog
 =========
+#### 1.2.8 - August 30, 2017
+** New: Add new Property Field: Before Price Label,  Number Of Rooms, Private Note
+** New: Allow Submit Property as free with the option "Pay Per listing" at "Price Per Listing Submission" = 0
+** New: Allow Make Listing Featured as free with the option "Pay Per listing" at "Price To Make Listing Featured" = 0
+** New: Change Print layout
+** New: Remove the garage icon and number from the most important place of properties list layout
+
 #### 1.2.7 - August 25, 2017
 ** New: Change input layout in backend: Type, status, features, labels, City, State, Neighborhood
 ** New: Allow config Enable/Disable Agent Rating, Property Rating

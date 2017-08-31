@@ -343,6 +343,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         }
 
                         $price = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price', true);
+                        $price_prefix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_prefix', true);
                         $price_postfix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_postfix', true);
                         $property_address = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_address', true);
                         $property_link = get_the_permalink();
@@ -370,10 +371,15 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
 
                                         <div class="property-info">
                                             <?php if (!empty($price)): ?>
-                                                <span
-                                                    class="property-price"><?php echo ere_get_format_money($price) ?><?php if (!empty($price_postfix)) {
-                                                        echo '<span class="fs-12 accent-color">/' . $price_postfix . '</span>';
-                                                    } ?></span>
+                                                <span class="property-price">
+                                                    <?php if (!empty($price_prefix)) {
+                                                        echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                                    } ?>
+                                                    <?php echo ere_get_format_money($price) ?>
+                                                    <?php if (!empty($price_postfix)) {
+                                                        echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                                    } ?>
+                                                </span>
                                             <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                                 <span
                                                     class="property-price"><?php echo ere_get_option('empty_price_text', '') ?></span>

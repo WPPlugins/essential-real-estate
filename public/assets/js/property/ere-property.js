@@ -28,7 +28,9 @@
                 property_price = ere_property_vars.property_price,
                 property_type = ere_property_vars.property_type,
                 property_labels = ere_property_vars.property_labels,
+                property_price_prefix = ere_property_vars.property_price_prefix,
                 property_price_postfix = ere_property_vars.property_price_postfix,
+                property_rooms = ere_property_vars.property_rooms,
                 property_bedrooms = ere_property_vars.property_bedrooms,
                 property_bathrooms = ere_property_vars.property_bathrooms,
                 property_size = ere_property_vars.property_size,
@@ -59,6 +61,9 @@
                     property_labels: {
                         required: ere_validation(property_labels)
                     },
+                    property_price_prefix: {
+                        required: ere_validation(property_price_prefix)
+                    },
                     property_price_postfix: {
                         required: ere_validation(property_price_postfix)
                     },
@@ -68,6 +73,10 @@
                     },
                     property_land: {
                         required: ere_validation(property_land),
+                        number: true
+                    },
+                    property_rooms: {
+                        required: ere_validation(property_rooms),
                         number: true
                     },
                     property_bedrooms: {
@@ -94,12 +103,14 @@
                     property_title: "",
                     property_des: "",
                     property_price: "",
+                    property_rooms: "",
                     property_bedrooms: "",
                     property_bathrooms: "",
                     property_size: "",
                     property_map_address: "",
                     property_type: "",
                     property_labels: "",
+                    property_price_prefix: "",
                     property_price_postfix: "",
                     property_land: "",
                     property_garage: "",

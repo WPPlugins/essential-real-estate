@@ -250,16 +250,13 @@
 .ere-property-featured.property-sync-carousel .property-info {
 	margin-top: 20px;
 }
-.ere-property-featured.property-sync-carousel .property-info .property-info-inner > div {
-	width: 25%;
-}
 .ere-property-featured .property-info {
 	font-size: 0;
 	padding-left: 1px;
 }
 .ere-property-featured .property-info .property-info-inner > div {
 	display: inline-block;
-	width: 20%;
+	width: 25%;
 	font-size: 14px;
 }
 .ere-property-featured .property-info .property-info-inner .property-info-item-inner > span,
@@ -285,13 +282,11 @@
 	font-size: 12px;
 }
 .ere-property-featured .property-info .property-bedrooms,
-.ere-property-featured .property-info .property-bathrooms,
-.ere-property-featured .property-info .property-garage {
+.ere-property-featured .property-info .property-bathrooms {
 	text-align: center;
 }
 .ere-property-featured .property-info .property-bedrooms .property-info-item-inner,
-.ere-property-featured .property-info .property-bathrooms .property-info-item-inner,
-.ere-property-featured .property-info .property-garage .property-info-item-inner {
+.ere-property-featured .property-info .property-bathrooms .property-info-item-inner {
 	display: inline-block;
 	text-align: left;
 }
@@ -336,24 +331,6 @@
 	.ere-property-featured.property-single-carousel .owl-dots {
 		padding-top: 30px;
 	}
-	.ere-property-featured.property-single-carousel .property-info {
-		overflow: hidden;
-	}
-	.ere-property-featured.property-single-carousel .property-info .property-info-inner {
-		width: 125%;
-		-webkit-transition: all 0.5s;
-		-moz-transition: all 0.5s;
-		-ms-transition: all 0.5s;
-		-o-transition: all 0.5s;
-		transition: all 0.5s;
-	}
-	.ere-property-featured.property-single-carousel .property-content-inner:hover .property-info-inner {
-		-webkit-transform: translateX(-20%);
-		-moz-transform: translateX(-20%);
-		-o-transform: translateX(-20%);
-		-ms-transform: translateX(-20%);
-		transform: translateX(-20%);
-	}
 	.ere-property-featured.property-sync-carousel .ere-heading {
 		margin-bottom: 55px;
 	}
@@ -391,24 +368,6 @@
 	}
 }
 @media (max-width: 767px) {
-	.ere-property-featured .property-content-inner:hover .property-info-inner {
-		-webkit-transform: translateX(-20%);
-		-moz-transform: translateX(-20%);
-		-o-transform: translateX(-20%);
-		-ms-transform: translateX(-20%);
-		transform: translateX(-20%);
-	}
-	.ere-property-featured .property-info {
-		overflow: hidden;
-	}
-	.ere-property-featured .property-info .property-info-inner {
-		width: 125%;
-		-webkit-transition: all 0.5s;
-		-moz-transition: all 0.5s;
-		-ms-transition: all 0.5s;
-		-o-transition: all 0.5s;
-		transition: all 0.5s;
-	}
 	.ere-property-featured.property-single-carousel .property-excerpt {
 		height: 6.8em;
 	}
@@ -419,27 +378,29 @@
 		margin-left: 0;
 		margin-right: 0;
 	}
-	.ere-property-featured.property-sync-carousel .property-info .property-info-inner {
-		width: 100%;
-	}
 }
 @media (max-width: 599px) {
 	.ere-property-featured.property-cities-filter .property-heading span {
 		float: none;
 		display: block;
 	}
-	.ere-property-featured .property-content-inner:hover .property-info-inner {
-		-webkit-transform: translateX(-40%);
-		-moz-transform: translateX(-40%);
-		-o-transform: translateX(-40%);
-		-ms-transform: translateX(-40%);
-		transform: translateX(-40%);
+	.ere-property-featured .property-item-content:hover .property-info-inner {
+		-webkit-transform: translateX(-25%);
+		-moz-transform: translateX(-25%);
+		-o-transform: translateX(-25%);
+		-ms-transform: translateX(-25%);
+		transform: translateX(-25%);
 	}
-	.ere-property-featured .property-content-inner:hover .property-info-inner .property-bedrooms {
-		text-align: left;
+	.ere-property-featured .property-info {
+		overflow: hidden;
 	}
 	.ere-property-featured .property-info .property-info-inner {
-		width: 167%;
+		width: 140%;
+		-webkit-transition: all 0.5s;
+		-moz-transition: all 0.5s;
+		-ms-transition: all 0.5s;
+		-o-transition: all 0.5s;
+		transition: all 0.5s;
 	}
 	.ere-property-featured .property-info .property-info-inner > div {
 		padding-right: 10px;
@@ -452,29 +413,9 @@
 		padding-right: 0;
 		padding-bottom: 5px;
 	}
-	.ere-property-featured .property-info .property-bedrooms {
-		-webkit-transition: all 0.5s;
-		-moz-transition: all 0.5s;
-		-ms-transition: all 0.5s;
-		-o-transition: all 0.5s;
-		transition: all 0.5s;
-	}
 }
 @media (max-width: 479px) {
 	.ere-property-featured.property-sync-carousel .property-location {
 		float: none;
-	}
-	.ere-property-featured.property-sync-carousel .property-info .property-info-inner {
-		width: 134%;
-	}
-	.ere-property-featured.property-sync-carousel .property-item-content:hover .property-info-inner {
-		-webkit-transform: translateX(-25%);
-		-moz-transform: translateX(-25%);
-		-o-transform: translateX(-25%);
-		-ms-transform: translateX(-25%);
-		transform: translateX(-25%);
-	}
-	.ere-property-featured.property-sync-carousel .property-item-content:hover .property-bedrooms {
-		text-align: left;
 	}
 }

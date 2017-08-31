@@ -395,7 +395,7 @@
 }
 .ere-property .property-item-content .property-info .property-info-inner > div:not(.tooltip) {
 	display: inline-block;
-	width: 20%;
+	width: 27%;
 	font-size: 18px;
 }
 .ere-property .property-item-content .property-info .property-info-inner > div:not(.tooltip) span:first-child {
@@ -407,7 +407,7 @@
 	font-size: 12px;
 }
 .ere-property .property-item-content .property-info .property-info-inner > div.property-area {
-	width: 40%;
+	width: 46%;
 }
 .ere-property .property-item-content .property-info .property-info-inner .property-bathrooms {
 	text-align: center;
@@ -707,25 +707,6 @@
 		border-bottom: 20px solid transparent;
 		border-right: 20px solid #fff;
 	}
-	.ere-property.property-zigzac .property-item-content .property-info-inner {
-		width: 130%;
-	}
-	.ere-property.property-zigzac .property-inner:hover .property-item-content .property-info-inner {
-		-webkit-transform: translateX(-23%);
-		-moz-transform: translateX(-23%);
-		-o-transform: translateX(-23%);
-		-ms-transform: translateX(-23%);
-		transform: translateX(-23%);
-	}
-	.ere-property.property-zigzac .property-inner:hover .property-item-content .property-info-inner > div:not(.tooltip) {
-		width: 25%;
-	}
-	.ere-property.property-zigzac .property-inner:hover .property-item-content .property-info-inner .property-area {
-		font-size: 0;
-	}
-	.ere-property.property-zigzac .property-inner:hover .property-item-content .property-info-inner .property-area .property-info-value {
-		font-size: 0;
-	}
 }
 @media (max-width: 1199px) {
 	.ere-property .hidden-md {
@@ -849,10 +830,10 @@
 		width: 100%;
 	}
 	.ere-property.property-zigzac .property-item-content .property-info-inner > div {
-		width: 20%;
+		width: 27%;
 	}
 	.ere-property.property-zigzac .property-item-content .property-info-inner .property-area {
-		width: 40%;
+		width: 46%;
 	}
 	.heading-contain-owl-nav {
 		position: relative;
@@ -871,33 +852,6 @@
 	}
 }
 @media (max-width: 479px) {
-	.ere-property .property-inner {
-		overflow: hidden !important;
-	}
-	.ere-property .property-item-content .property-info-inner {
-		width: 130% !important;
-		-webkit-transition: all 0.5s;
-		-moz-transition: all 0.5s;
-		-ms-transition: all 0.5s;
-		-o-transition: all 0.5s;
-		transition: all 0.5s;
-	}
-	.ere-property .property-inner:hover .property-item-content .property-info-inner {
-		-webkit-transform: translateX(-23%);
-		-moz-transform: translateX(-23%);
-		-o-transform: translateX(-23%);
-		-ms-transform: translateX(-23%);
-		transform: translateX(-23%);
-	}
-	.ere-property .property-inner:hover .property-item-content .property-info-inner > div:not(.tooltip) {
-		width: 25%;
-	}
-	.ere-property .property-inner:hover .property-item-content .property-info-inner .property-area {
-		font-size: 0;
-	}
-	.ere-property .property-inner:hover .property-item-content .property-info-inner .property-area .property-info-value {
-		font-size: 0;
-	}
 	.property-excerpt {
 		font-size: 13px;
 		font-weight: 400;

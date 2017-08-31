@@ -135,7 +135,18 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			if ( $submit_action == 'submit-property' ) {
 				if($paid_submission_type=='per_listing')
 				{
-					$new_property['post_status'] = 'draft';
+					$price_per_listing = ere_get_option('price_per_listing',0);
+					if($price_per_listing<=0)
+					{
+						if ($auto_publish == 1) {
+							$new_property['post_status'] = 'publish';
+						} else {
+							$new_property['post_status'] = 'pending';
+						}
+					}
+					else{
+						$new_property['post_status'] = 'draft';
+					}
 				}
 				else{
 					if ($auto_publish == 1) {
@@ -180,9 +191,14 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 
 				if ( isset( $_POST['property_price'] ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_price', sanitize_text_field( $_POST['property_price'] ) );
-					if ( isset( $_POST['property_price_postfix'] ) ) {
-						update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_price_postfix', sanitize_text_field( $_POST['property_price_postfix'] ) );
-					}
+				}
+
+				if ( isset( $_POST['property_price_prefix'] ) ) {
+					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_price_prefix', sanitize_text_field( $_POST['property_price_prefix'] ) );
+				}
+
+				if ( isset( $_POST['property_price_postfix'] ) ) {
+					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_price_postfix', sanitize_text_field( $_POST['property_price_postfix'] ) );
 				}
 
 				if ( isset( $_POST['property_size'] ) ) {
@@ -191,6 +207,10 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 
 				if ( isset( $_POST['property_land'] ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_land', sanitize_text_field( $_POST['property_land'] ) );
+				}
+
+				if ( isset( $_POST['property_rooms'] ) ) {
+					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_rooms', sanitize_text_field( $_POST['property_rooms'] ) );
 				}
 
 				if ( isset( $_POST['property_bedrooms'] ) ) {
@@ -367,6 +387,10 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_features', count( $additional_feature_title ) );
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_feature_title', $additional_feature_title );
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_feature_value', $additional_feature_value );
+				}
+
+				if ( isset( $_POST['private_note'] ) ) {
+					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'private_note', sanitize_text_field( $_POST['private_note'] ) );
 				}
 				return $property_id;
 			}

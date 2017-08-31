@@ -172,11 +172,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
             <div class="<?php echo join(' ', $wrapper_classes) ?>">
                 <?php if ($data->have_posts()) :
                     while ($data->have_posts()): $data->the_post(); ?>
-
                         <?php ere_get_template('content-property.php', array(
                             'property_item_class' => $property_item_class,
                             'custom_property_image_size' => $custom_property_image_size
                         )); ?>
+
 
                     <?php endwhile;
                 else: ?>

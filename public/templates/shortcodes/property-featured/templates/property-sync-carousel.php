@@ -53,12 +53,12 @@ $property_item_class = array('property-item');
                             $property_meta_data = get_post_custom(get_the_ID());
 
                             $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
-                            $price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
+                            $price_prefix  = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
+                            $price_postfix = isset( $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
                             $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
                             $property_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0] : '';
                             $property_bedrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'][0] : '0';
                             $property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '0';
-                            $property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '0';
 
                             $property_status = get_the_terms(get_the_ID(), 'property-status');
 
@@ -70,10 +70,15 @@ $property_item_class = array('property-item');
                                         <h4><a href="<?php echo esc_url($property_link); ?>"
                                                title="<?php the_title(); ?>"><?php the_title(); ?></a></h4>
                                         <?php if (!empty($price)): ?>
-                                            <span
-                                                class="property-price"><?php echo ere_get_format_money($price) ?><?php if (!empty($price_postfix)) {
-                                                    echo '<span class="fs-12 accent-color">/' . $price_postfix . '</span>';
-                                                } ?></span>
+                                            <span class="property-price">
+                                                <?php if (!empty($price_prefix)) {
+                                                    echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                                } ?>
+                                                <?php echo ere_get_format_money($price) ?>
+                                                <?php if (!empty($price_postfix)) {
+                                                    echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                                } ?>
+                                            </span>
                                         <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                             <span
                                                 class="property-price"><?php echo ere_get_option('empty_price_text', '') ?></span>
@@ -100,6 +105,25 @@ $property_item_class = array('property-item');
                                     <?php endif; ?>
                                     <div class="property-info">
                                         <div class="property-info-inner">
+                                            <div class="property-id">
+                                                <div class="property-info-item-inner">
+                                                    <span class="fa fa-barcode accent-color"></span>
+                                                    <div class="content-property-info">
+                                                        <p class="property-info-value"><?php
+                                                            $property_id = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_id' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_id' ][0] : '';
+                                                            if(!empty($property_id))
+                                                            {
+                                                                echo esc_html($property_id);
+                                                            }
+                                                            else
+                                                            {
+                                                                echo get_the_ID();
+                                                            }
+                                                            ?></p>
+                                                        <p class="property-info-title"><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></p>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <?php if (!empty($property_size)): ?>
                                                 <div class="property-area">
                                                     <div class="property-info-item-inner">
@@ -141,19 +165,6 @@ $property_item_class = array('property-item');
                                                             <p class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></p>
 
                                                             <p class="property-info-title"><?php echo ere_get_number_text($property_bathrooms, esc_html__('Bathrooms', 'essential-real-estate'), esc_html__('Bathroom', 'essential-real-estate')); ?></p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            <?php endif; ?>
-                                            <?php if (!empty($property_garage)): ?>
-                                                <div class="property-garage">
-                                                    <div class="property-info-item-inner">
-                                                        <span class="fa fa-car accent-color"></span>
-
-                                                        <div class="content-property-info">
-                                                            <p class="property-info-value"><?php echo esc_attr($property_garage) ?></p>
-
-                                                            <p class="property-info-title"><?php echo ere_get_number_text($property_garage, esc_html__('Garages', 'essential-real-estate'), esc_html__('Garage', 'essential-real-estate')); ?></p>
                                                         </div>
                                                     </div>
                                                 </div>

@@ -104,9 +104,16 @@ if (!class_exists('ERE_Shortcode_Property')) {
 									$this->ere_message = '<div class="ere-message alert alert-danger" role="alert">' . sprintf(__('<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate'), $property->post_title) . '</div>';
 								}
 							} elseif ($paid_submission_type == 'per_listing') {
-								$payment_page_link = ere_get_permalink('payment');
-								$return_link = add_query_arg(array('property_id' => $property_id, 'is_upgrade' => 1), $payment_page_link);
-								wp_redirect($return_link);
+								$price_featured_listing = ere_get_option('price_featured_listing',0);
+								if($price_featured_listing>0)
+								{
+									$payment_page_link = ere_get_permalink('payment');
+									$return_link = add_query_arg(array('property_id' => $property_id, 'is_upgrade' => 1), $payment_page_link);
+									wp_redirect($return_link);
+								}
+								else{
+									update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+								}
 							}
 							break;
 						case 'allow_edit' :

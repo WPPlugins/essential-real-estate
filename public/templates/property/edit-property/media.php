@@ -64,23 +64,23 @@ global $property_data,$hide_property_fields,$property_meta_data;
                class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></a>
         </div>
         <div id="ere-gallery-errors-log"></div>
-        <?php if (!in_array("property_video_url", $hide_property_fields)) {?>
-            <div class="property-video-url mg-bottom-20">
-                <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="property_video_url" id="property_video_url"
-                       placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>"
-                       value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'])) {
-                           echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0]);
-                       } ?>">
-            </div>
-        <?php } ?>
-        <?php if (!in_array("property_image_360", $hide_property_fields)) :
-            $property_image_360_arr = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_image_360', false );
-            $property_image_360_id=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['id']: '';
-            $property_image_360_url=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['url']: '';
-        ?>
-        <div class="property-image-360 mg-bottom-20 row">
-            <div class="col-md-8 col-sm-6">
+        <div class="row">
+            <?php if (!in_array("property_video_url", $hide_property_fields)):?>
+                <div class="property-video-url mg-bottom-20 col-sm-6">
+                    <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
+                    <input type="text" class="form-control" name="property_video_url" id="property_video_url"
+                           placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>"
+                           value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'])) {
+                               echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0]);
+                           } ?>">
+                </div>
+            <?php endif; ?>
+            <?php if (!in_array("property_image_360", $hide_property_fields)) :
+                $property_image_360_arr = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_image_360', false );
+                $property_image_360_id=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['id']: '';
+                $property_image_360_url=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['url']: '';
+            ?>
+            <div class="property-image-360 mg-bottom-20 col-sm-6">
                 <label for="image_360_url"><?php esc_html_e('Image 360', 'essential-real-estate'); ?></label>
                 <div id="ere-image-360-plupload-container" class="file-upload-block">
                     <input
@@ -95,13 +95,13 @@ global $property_data,$hide_property_fields,$property_meta_data;
 
                 </div>
                 <div id="ere-image-360-errors-log"></div>
+                <?php if(!empty($property_image_360_url)):?>
+                <div id="ere-property-image-360-view" data-plugin-url="<?php echo ERE_PLUGIN_URL; ?>">
+                    <iframe width="100%" height="200" scrolling="no" allowfullscreen src="<?php echo ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360_url); ?>"></iframe>
+                </div>
+                <?php endif;?>
             </div>
-            <?php if(!empty($property_image_360_url)):?>
-            <div class="col-md-4 col-sm-6" id="ere-property-image-360-view" data-plugin-url="<?php echo ERE_PLUGIN_URL; ?>">
-                <iframe width="100%" height="200" scrolling="no" allowfullscreen src="<?php echo ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360_url); ?>"></iframe>
-            </div>
-            <?php endif;?>
+            <?php endif; ?>
         </div>
-        <?php endif; ?>
     </div>
 </div>

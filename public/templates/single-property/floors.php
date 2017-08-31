@@ -20,7 +20,6 @@ if(count($property_floors)>0): ?>
 			$image_src = ere_image_resize_id( $image_id, 870, 420, true );
 			$width = '870';
 			$height = '420';
-			$floor_name          = $floor[ ERE_METABOX_PREFIX . 'floor_name' ];
 			$floor_size          = $floor[ ERE_METABOX_PREFIX . 'floor_size' ];
 			$floor_size_postfix  = $floor[ ERE_METABOX_PREFIX . 'floor_size_postfix' ];
 			$floor_bathrooms     = $floor[ ERE_METABOX_PREFIX . 'floor_bathrooms' ];
@@ -30,10 +29,9 @@ if(count($property_floors)>0): ?>
 			$floor_description   = $floor[ ERE_METABOX_PREFIX . 'floor_description' ];
 			$gallery_id='ere_floor-'.rand();
 			?>
-			<div id="floor-<?php echo esc_attr( $index ) ?>"
-			     class="tab-pane fade<?php if ( $index === 0 ): ?> in active<?php endif; ?>">
+			<div id="floor-<?php echo esc_attr( $index ) ?>" class="tab-pane fade<?php if ( $index === 0 ): ?> in active<?php endif; ?>">
 				<?php if(!empty( $image_src )): ?>
-					<div class="floor-image ere-light-gallery">
+					<div class="floor-image ere-light-gallery mg-bottom-20">
 						<img width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>"
 						     src="<?php echo esc_url( $image_src ); ?>" alt="<?php the_title_attribute(); ?>">
 						<a data-thumb-src="<?php echo esc_url($image_src); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
@@ -41,58 +39,41 @@ if(count($property_floors)>0): ?>
 								class="fa fa-expand"></i></a>
 					</div>
 				<?php endif; ?>
-				<div class="floor-info row">
-					<div class="col-md-6">
-						<table class="floor-tab-table">
-							<tbody>
-							<?php if ( isset( $floor_name ) && ! empty( $floor_name ) ): ?>
-								<tr>
-									<th><?php esc_html_e( 'Floor Name', 'essential-real-estate' ); ?></th>
-									<td><?php echo sanitize_text_field( $floor_name ); ?></td>
-								</tr>
-							<?php endif; ?>
-							<?php if ( isset( $floor_size ) && ! empty( $floor_size ) ): ?>
-								<tr>
-									<th><?php esc_html_e( 'Floor Size', 'essential-real-estate' ); ?></th>
-									<td><?php echo sanitize_text_field( $floor_size ); ?>
-										<?php echo ( isset( $floor_size_postfix ) && ! empty( $floor_size_postfix ) ) ? sanitize_text_field( $floor_size_postfix ) : '' ?>
-									</td>
-								</tr>
-							<?php endif; ?>
-							<?php if ( isset( $floor_bathrooms ) && ! empty( $floor_bathrooms ) ): ?>
-								<tr>
-									<th><?php esc_html_e( 'Floor Bathrooms', 'essential-real-estate' ); ?></th>
-									<td><?php echo sanitize_text_field( $floor_bathrooms ); ?></td>
-								</tr>
-							<?php endif; ?>
-							</tbody>
-						</table>
+				<?php if ( isset( $floor_description ) && ! empty( $floor_description ) ): ?>
+					<div class="floor-description">
+						<p><?php echo sanitize_text_field( $floor_description ); ?></p>
 					</div>
-					<div class="col-md-6 sm-mg-top-30">
-						<table class="floor-tab-table">
-							<tbody>
-							<?php if ( isset( $floor_price ) && ! empty( $floor_price ) ): ?>
-								<tr>
-									<th><?php esc_html_e( 'Floor Price', 'essential-real-estate' ); ?></th>
-									<td><?php echo ere_get_format_money( $floor_price ); ?><?php echo ( isset( $floor_price_postfix ) && ! empty( $floor_price_postfix ) ) ? '<span class="accent-color">/' . sanitize_text_field( $floor_price_postfix ).'</span>' : '' ?></td>
-								</tr>
-							<?php endif; ?>
-							<?php if ( isset( $floor_bedrooms ) && ! empty( $floor_bedrooms ) ): ?>
-								<tr>
-									<th><?php esc_html_e( 'Floor Bedrooms', 'essential-real-estate' ); ?></th>
-									<td><?php echo sanitize_text_field( $floor_bedrooms ); ?></td>
-								</tr>
-							<?php endif; ?>
-							<?php if ( isset( $floor_description ) && ! empty( $floor_description ) ): ?>
-								<tr>
-									<th><?php esc_html_e( 'Description', 'essential-real-estate' ); ?></th>
-									<td><?php echo sanitize_text_field( $floor_description ); ?></td>
-								</tr>
-							<?php endif; ?>
-							</tbody>
-						</table>
-					</div>
-				</div>
+				<?php endif; ?>
+					<ul class="list-2-col ere-property-list">
+						<?php if ( isset( $floor_size ) && ! empty( $floor_size ) ): ?>
+							<li>
+								<strong><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></strong>
+								<span><?php echo sanitize_text_field( $floor_size ); ?>
+									<?php echo ( isset( $floor_size_postfix ) && ! empty( $floor_size_postfix ) ) ? sanitize_text_field( $floor_size_postfix ) : '' ?>
+								</span>
+							</li>
+						<?php endif; ?>
+						<?php if ( isset( $floor_bedrooms ) && ! empty( $floor_bedrooms ) ): ?>
+							<li>
+								<strong><?php esc_html_e( 'Bedrooms', 'essential-real-estate' ); ?></strong>
+								<span><?php echo sanitize_text_field( $floor_bedrooms ); ?></span>
+							</li>
+						<?php endif; ?>
+						<?php if ( isset( $floor_bathrooms ) && ! empty( $floor_bathrooms ) ): ?>
+							<li>
+								<strong><?php esc_html_e( 'Bathrooms', 'essential-real-estate' ); ?></strong>
+								<span><?php echo sanitize_text_field( $floor_bathrooms ); ?></span>
+							</li>
+						<?php endif; ?>
+
+						<?php if ( isset( $floor_price ) && ! empty( $floor_price ) ): ?>
+							<li>
+								<strong><?php esc_html_e( 'Price', 'essential-real-estate' ); ?></strong>
+								<span><?php echo ere_get_format_money( $floor_price ); ?><?php echo ( isset( $floor_price_postfix ) && ! empty( $floor_price_postfix ) ) ? ' / ' . sanitize_text_field( $floor_price_postfix ) : '' ?></span>
+							</li>
+						<?php endif; ?>
+
+					</ul>
 			</div>
 			<?php $index ++; ?>
 		<?php endforeach; ?>

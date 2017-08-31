@@ -400,7 +400,7 @@
         width: 100%;
         > div:not(.tooltip) {
           display: inline-block;
-          width: 20%;
+          width: 27%;
           font-size: 18px;
           span:first-child {
             position: relative;
@@ -412,7 +412,7 @@
           }
         }
         > div.property-area {
-          width: 40%;
+          width: 46%;
         }
         .property-bathrooms {
           text-align: center;
@@ -734,29 +734,6 @@
         border-bottom: 20px solid transparent;
         border-right: 20px solid #fff;
       }
-      .property-info-inner {
-        width: 130%;
-      }
-    }
-    .property-inner:hover {
-      .property-item-content {
-        .property-info-inner {
-          -webkit-transform: translateX(-23%);
-          -moz-transform: translateX(-23%);
-          -o-transform: translateX(-23%);
-          -ms-transform: translateX(-23%);
-          transform: translateX(-23%);
-          > div:not(.tooltip) {
-            width: 25%;
-          }
-          .property-area {
-            font-size: 0;
-            .property-info-value {
-              font-size: 0;
-            }
-          }
-        }
-      }
     }
   }
 }
@@ -907,10 +884,10 @@
         .property-info-inner {
           width: 100%;
           > div {
-            width: 20%;
+            width: 27%;
           }
           .property-area {
-            width: 40%;
+            width: 46%;
           }
         }
       }
@@ -935,41 +912,6 @@
 }
 
 @media ( max-width: 479px ) {
-  .ere-property {
-    .property-inner {
-      overflow: hidden !important;
-    }
-    .property-item-content {
-      .property-info-inner {
-        width: 130% !important;
-        -webkit-transition: all 0.5s;
-        -moz-transition: all 0.5s;
-        -ms-transition: all 0.5s;
-        -o-transition: all 0.5s;
-        transition: all 0.5s;
-      }
-    }
-    .property-inner:hover {
-      .property-item-content {
-        .property-info-inner {
-          -webkit-transform: translateX(-23%);
-          -moz-transform: translateX(-23%);
-          -o-transform: translateX(-23%);
-          -ms-transform: translateX(-23%);
-          transform: translateX(-23%);
-          > div:not(.tooltip) {
-            width: 25%;
-          }
-          .property-area {
-            font-size: 0;
-            .property-info-value {
-              font-size: 0;
-            }
-          }
-        }
-      }
-    }
-  }
   .property-excerpt {
     font-size: 13px;
     font-weight: 400;

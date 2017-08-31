@@ -213,6 +213,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                     $property_meta_data = get_post_custom(get_the_ID());
 
                     $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
+                    $price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
                     $price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
                     $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
                     $property_featured = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_featured']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_featured'][0] : '0';
@@ -291,9 +292,15 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
 
                                 <?php if (!empty($price)): ?>
                                     <div class="property-price">
-                                        <span><?php echo ere_get_format_money($price) ?><?php if (!empty($price_postfix)) {
-                                                echo '<span class="fs-12 accent-color">/' . $price_postfix . '</span>';
-                                            } ?></span>
+                                         <span>
+                                            <?php if (!empty($price_prefix)) {
+                                                echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                            } ?>
+                                            <?php echo ere_get_format_money($price) ?>
+                                            <?php if (!empty($price_postfix)) {
+                                                echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                            } ?>
+                                        </span>
                                     </div>
                                 <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                     <div class="property-price">

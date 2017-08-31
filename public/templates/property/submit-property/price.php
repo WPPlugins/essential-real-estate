@@ -24,11 +24,21 @@ global $hide_property_fields;
             </div>
         <?php } ?>
         <?php
+        if (!in_array("property_price_prefix", $hide_property_fields)) {
+            ?>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="property_price_prefix"><?php esc_html_e( 'Before Price Label (ex: Start From)', 'essential-real-estate' ); echo ere_required_field( 'property_price_prefix' ); ?></label>
+                    <input type="text" id="property_price_prefix" class="form-control" name="property_price_prefix">
+                </div>
+            </div>
+        <?php } ?>
+        <?php
         if (!in_array("property_price_postfix", $hide_property_fields)) {
          ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_price_postfix"><?php esc_html_e( 'After Price Label (ex: monthly)', 'essential-real-estate' ); echo ere_required_field( 'property_price_postfix' ); ?></label>
+                    <label for="property_price_postfix"><?php esc_html_e( 'After Price Label (ex: Per Month)', 'essential-real-estate' ); echo ere_required_field( 'property_price_postfix' ); ?></label>
                     <input type="text" id="property_price_postfix" class="form-control" name="property_price_postfix">
                 </div>
             </div>

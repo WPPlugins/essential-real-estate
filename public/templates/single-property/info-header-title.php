@@ -3,6 +3,7 @@ global $post;
 $property_meta_data = get_post_custom( get_the_ID() );
 $property_title = get_the_title();
 $property_price              = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
+$property_price_prefix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix' ][0] : '';
 $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 $property_address   = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
 $property_status    = get_the_terms( get_the_ID(), 'property-status' );
@@ -16,7 +17,11 @@ $property_status    = get_the_terms( get_the_ID(), 'property-status' );
 		<div class="property-info-block-inline">
 			<div>
 				<?php if (!empty( $property_price ) ): ?>
-					<span class="property-price"><?php echo ere_get_format_money( $property_price ); ?><?php if(!empty( $property_price_postfix )) {echo '<span class="fs-14 accent-color">/'.$property_price_postfix.'</span>';} ?></span>
+					<span class="property-price">
+						<?php if(!empty( $property_price_prefix )) {echo '<span class="property-price-prefix fs-14 accent-color">'.$property_price_prefix.' </span>';} ?>
+						<?php echo ere_get_format_money( $property_price ); ?>
+						<?php if(!empty( $property_price_postfix )) {echo '<span class="property-price-postfix fs-14 accent-color"> / '.$property_price_postfix.'</span>';} ?>
+					</span>
 				<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 					<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
 				<?php endif; ?>

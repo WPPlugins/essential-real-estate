@@ -98,7 +98,8 @@ if (!class_exists('ERE_Form_Submit_Property')) {
 					$property_id = apply_filters('ere_submit_property', array());
 					$this->property_id = $property_id;
 					if ($paid_submission_type == 'per_listing') {
-						if (!empty($payment_page_link) && $submit_action != 'edit-property') {
+						$price_per_listing = ere_get_option('price_per_listing',0);
+						if ($price_per_listing>0 && !empty($payment_page_link) && $submit_action != 'edit-property') {
 							$return_link = add_query_arg(array('property_id' => $property_id), $payment_page_link);
 							wp_redirect($return_link);
 							exit();
