@@ -58,6 +58,8 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 					$property_meta_data = get_post_custom( get_the_ID() );
 
 					$price                 = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
+					$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
+					$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
 					$price_prefix          = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
 					$price_postfix         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 					$property_address      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
@@ -90,7 +92,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 													<?php if (!empty($price_prefix)) {
 														echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
 													} ?>
-													<?php echo ere_get_format_money($price) ?>
+													<?php echo ere_get_format_money($price_short,$price_unit) ?>
 													<?php if (!empty($price_postfix)) {
 														echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
 													} ?>

@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.2.9 - September 06, 2017
+** New: Allow to input, search, display property price with Price Number in Short Scale (ex: $5 million)
+** New: Allow to config Enable/Disable Comments Property, Comments Agent
+
 #### 1.2.8 - August 30, 2017
 ** New: Add new Property Field: Before Price Label,  Number Of Rooms, Private Note
 ** New: Allow Submit Property as free with the option "Pay Per listing" at "Price Per Listing Submission" = 0

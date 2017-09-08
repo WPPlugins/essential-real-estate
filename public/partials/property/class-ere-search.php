@@ -867,7 +867,7 @@ if (!class_exists('ERE_Search')) {
                 if (is_array($property_price_array_min) && !empty($property_price_array_min)) {
                     foreach ($property_price_array_min as $n) {
                         $min_price_html.='<option value="'. esc_attr($n) .'">';
-                        $min_price_html.=ere_get_format_money($n).'</option>';
+                        $min_price_html.=ere_get_format_money_search_field($n).'</option>';
                     }
                 }
                 $max_price_html='<option value="">'.esc_html__('Max Price', 'essential-real-estate').'</option>';
@@ -875,7 +875,7 @@ if (!class_exists('ERE_Search')) {
                 if (is_array($property_price_array_max) && !empty($property_price_array_max)) {
                     foreach ($property_price_array_max as $n) {
                         $max_price_html.='<option value="'. esc_attr($n) .'">';
-                        $max_price_html.=ere_get_format_money($n).'</option>';
+                        $max_price_html.=ere_get_format_money_search_field($n).'</option>';
                     }
                 }
             }

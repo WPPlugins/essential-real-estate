@@ -80,7 +80,7 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
                                 <?php
                                 if($package_price>0)
                                 {
-                                    echo ere_get_format_money($package_price,0,true);
+                                    echo ere_get_format_money($package_price,'',0,true);
                                 }
                                 else
                                 {

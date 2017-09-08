@@ -47,6 +47,10 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
                 $property_id = get_the_ID();
                 $property_label = get_the_terms($property_id, 'property-labels');
                 $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
+                $price_short = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_short', true);
+                $price_unit = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
+                $price_prefix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_prefix', true);
+                $price_postfix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_postfix', true);
                 $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
 
                 ?>
@@ -89,7 +93,15 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
                             </h4>
                             <?php if (!empty($price)): ?>
                                 <div class="property-price">
-                                    <span><?php echo ere_get_format_money($price) ?></span>
+                                    <span>
+                                        <?php if (!empty($price_prefix)) {
+                                            echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                        } ?>
+                                        <?php echo ere_get_format_money($price_short,$price_unit) ?>
+                                        <?php if (!empty($price_postfix)) {
+                                            echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                        } ?>
+                                    </span>
                                 </div>
                             <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                 <div class="property-price">

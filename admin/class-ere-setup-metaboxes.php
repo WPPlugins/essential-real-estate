@@ -546,6 +546,16 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
             if (empty($property_identity)) {
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', $post_id);
             }
+
+            $property_price_short = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', true);
+            $property_price_unit = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
+            if (!empty($property_price_short) && !empty($property_price_unit) && is_numeric($property_price_short) && is_numeric($property_price_unit)) {
+                $property_price=doubleval($property_price_short)*intval($property_price_unit);
+            }
+            else{
+                $property_price='';
+            }
+            update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
             return true;
         }
 

@@ -43,6 +43,8 @@ if (empty($property_virtual_tour_type)) {
     $property_virtual_tour_type = '0';
 }
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
+$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
+$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
 $price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
 $price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
 $property_year = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0] : '';
@@ -101,7 +103,7 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
                                     <?php if (!empty($price_prefix)) {
                                         echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
                                     } ?>
-                                    <?php echo ere_get_format_money($price) ?>
+                                    <?php echo ere_get_format_money($price_short,$price_unit) ?>
                                     <?php if (!empty($price_postfix)) {
                                         echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
                                     } ?>

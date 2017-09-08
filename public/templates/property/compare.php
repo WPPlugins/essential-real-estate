@@ -19,8 +19,8 @@ if (!empty($property_ids)) {
 
 	$data = New WP_Query($args);
 
-	$property_item = $types = $status = $year = $size = $bedrooms = $bathrooms = $garage = $garage_size = $land = $zip = '';
-	$empty_field='<td><i class="fa fa-minus"></i></td>';
+	$property_item = $types = $status = $year = $size = $rooms= $bedrooms = $bathrooms = $garage = $garage_size = $land = '';
+	$empty_field='<td class="check-no"><i class="fa fa-minus"></i></td>';
 	if ($data->have_posts()): while ($data->have_posts()): $data->the_post();
 
 		$property_meta_data = get_post_custom(get_the_ID());
@@ -51,46 +51,80 @@ if (!empty($property_ids)) {
 
 		$property_year = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0] : '';
 		$property_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0] : '';
+		$property_rooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'][0] : '';
 		$property_bedrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'][0] : '';
 		$property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '';
 		$property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '';
 		$property_garage_size = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'][0] : '';
 		$property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0] : '';
-		$property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0] : '';
 
 		$attach_id = get_post_thumbnail_id();
-		$avatar_src = ere_image_resize_id($attach_id, 332, 180, true);
-
+		$width = 330; $height = 180;
+		$no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+		$default_image=ere_get_option('default_property_image','');
+		$image_src = ere_image_resize_id($attach_id, $width, $height, true);
+		if($default_image!='')
+		{
+			if(is_array($default_image)&& $default_image['url']!='')
+			{
+				$resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+				if ($resize != null && is_array($resize)) {
+					$no_image_src = $resize['url'];
+				}
+			}
+		}
 		$price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
+		$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
+		$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
+		$price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
+		$price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
+
 		$property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 
 		$property_link = get_the_permalink();
 		$measurement_units = ere_get_measurement_units();
 		$property_item .= '<th><div class="property-inner">';
-		if (!empty($avatar_src)) {
-			$property_item .= '<div class="property-image">
-									<a href="' . $property_link . '" title="' . get_the_title() . '"></a>
-									<img src="' . $avatar_src . '" alt="' . get_the_title() . '" title="' . get_the_title() . '">
-								</div>';
-		}
+		$no_image_src=''.$no_image_src.'';
+		$property_item .= '<div class="property-image-wrap">
+								<a href="' . $property_link . '" title="' . get_the_title() . '"></a>
+								<img src="'. esc_url($image_src) .'" class="ere-property-image" alt="' . get_the_title() . '" title="' . get_the_title() . '">
+							</div>';
+		//https://www.sociomantic.com/blog/2010/07/html-onerror-the-good-the-bad-and-the-ugly/#.WbEbE7JJaUk
 		if (!empty($property_label)) {
 			$property_item .= '<div class="property-labels">';
 			foreach ($property_label as $label_item):
 				if (!empty($property_label)) {
+					$label_color = get_term_meta($label_item->term_id, 'property_labels_color', true);
 					$property_item .= '<p class="label-item">
-											<span class="property-label-bg" >
+											<span class="property-label-bg" style="background-color: '. esc_attr($label_color).' !important;">
 												' . $label_item->name . '
-												<span class="property-arrow"></span>
+												<span class="property-arrow" style="border-left-color: '. esc_attr($label_color) .' !important; border-right-color: '. esc_attr($label_color).' !important;"></span>
 											</span>
 										</p>';
 				}
 			endforeach;
 			$property_item .= '</div>';
 		}
+		$property_price='';
+		if (!empty($price))
+		{
+			if (!empty($price_prefix)) {
+				$property_price='<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+			}
+			$property_price.=ere_get_format_money( $price_short,$price_unit );
+			if (!empty($price_postfix)) {
+				$property_price.='<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+			}
+		}
+		else
+		{
+			$property_price=ere_get_option('empty_price_text', '');
+		}
+
 		$property_item .= '<div class="property-item-content">
 								<h4 class="property-title fs-18"><a href="' . $property_link . '" title="' . get_the_title() . '">' . get_the_title() . '</a></h4>
 								<div class="property-info">
-									<span class="property-price fs-16">' . ere_get_format_money( $price ) . '</span>
+									'.$property_price.'
 									<div class="property-location" title="' . $property_address . '">
 										<i class="fa fa-map-marker"></i>
 										<span>' . $property_address . '</span>
@@ -124,6 +158,13 @@ if (!empty($property_ids)) {
 				$size .= '<td>' . $property_size . ' ' . $measurement_units . '</td>';
 			} else {
 				$size .= $empty_field;
+			}
+		}
+		if (!in_array("property_rooms", $hide_compare_fields)) {
+			if (!empty($property_rooms)) {
+				$rooms .= '<td>' . $property_rooms . '</td>';
+			} else {
+				$rooms .= $empty_field;
 			}
 		}
 		if (!in_array("property_bedrooms", $hide_compare_fields)) {
@@ -162,13 +203,6 @@ if (!empty($property_ids)) {
 				$land .= $empty_field;
 			}
 		}
-		if (!in_array("property_zip", $hide_compare_fields)) {
-			if (!empty($property_zip)) {
-				$zip .= '<td>' . $property_zip . '</td>';
-			} else {
-				$zip .= $empty_field;
-			}
-		}
 	endwhile; endif;
 	?>
 	<div class="row">
@@ -194,21 +228,24 @@ if (!empty($property_ids)) {
 						<?php echo $status; ?>
 					</tr>
 				<?php } ?>
-
-				<?php if (!empty($year)) { ?>
-					<tr>
-						<td class="title-list-check"><?php esc_html_e('Year Built', 'essential-real-estate'); ?></td>
-						<?php echo $year; ?>
-					</tr>
-				<?php } ?>
-
 				<?php if (!empty($size)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Size', 'essential-real-estate'); ?></td>
 						<?php echo $size; ?>
 					</tr>
 				<?php } ?>
-
+				<?php if (!empty($land)) { ?>
+					<tr>
+						<td class="title-list-check"><?php esc_html_e('Land Area', 'essential-real-estate'); ?></td>
+						<?php echo $land; ?>
+					</tr>
+				<?php } ?>
+				<?php if (!empty($rooms)) { ?>
+					<tr>
+						<td class="title-list-check"><?php esc_html_e('Rooms', 'essential-real-estate'); ?></td>
+						<?php echo $rooms; ?>
+					</tr>
+				<?php } ?>
 				<?php if (!empty($bedrooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></td>
@@ -236,18 +273,10 @@ if (!empty($property_ids)) {
 						<?php echo $garage_size; ?>
 					</tr>
 				<?php } ?>
-
-				<?php if (!empty($land)) { ?>
+				<?php if (!empty($year)) { ?>
 					<tr>
-						<td class="title-list-check"><?php esc_html_e('Land Area', 'essential-real-estate'); ?></td>
-						<?php echo $land; ?>
-					</tr>
-				<?php } ?>
-
-				<?php if (!empty($zip)) { ?>
-					<tr>
-						<td class="title-list-check"><?php esc_html_e('Zip', 'essential-real-estate'); ?></td>
-						<?php echo $zip; ?>
+						<td class="title-list-check"><?php esc_html_e('Year Built', 'essential-real-estate'); ?></td>
+						<?php echo $year; ?>
 					</tr>
 				<?php } ?>
 				<?php
@@ -284,6 +313,16 @@ if (!empty($property_ids)) {
 			</table>
 		</div>
 	</div>
+	<script type="text/javascript">
+		jQuery(window).load(function() {
+			jQuery('.ere-property-image').each(function(){
+				var image = jQuery(this);
+				if(image.context.naturalWidth == 0 || image.readyState == 'uninitialized'){
+					image.attr('src','<?php echo esc_url($no_image_src);?>');
+				}
+			});
+		});
+	</script>
 <?php
 	wp_reset_postdata();
 } else {?>

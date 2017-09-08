@@ -15,11 +15,23 @@ global $hide_property_fields;
         <?php
         if (!in_array("property_price", $hide_property_fields)) {
         ?>
-            <div class="col-sm-4">
+            <div class="col-sm-2">
                 <div class="form-group">
-                    <label for="property_price"> <?php esc_html_e( 'Sale or Rent Price', 'essential-real-estate' ); echo ere_required_field( 'property_price' );
+                    <label for="property_price_short"> <?php esc_html_e( 'Price', 'essential-real-estate' ); echo ere_required_field( 'property_price' );
                         print esc_html(ere_get_option('currency_sign', '')) . ' ';?>  </label>
-                    <input type="text" id="property_price" class="form-control" name="property_price" value="">
+                    <input type="text" id="property_price_short" class="form-control" name="property_price_short" value="">
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="property_price_unit"><?php esc_html_e('Unit', 'essential-real-estate');
+                        echo ere_required_field('property_price_unit'); ?></label>
+                    <select name="property_price_unit" id="property_price_unit" class="form-control">
+                        <option value="1"><?php esc_html_e('None', 'essential-real-estate');?></option>
+                        <option value="1000"><?php esc_html_e('Thousand', 'essential-real-estate');?></option>
+                        <option value="1000000"><?php esc_html_e('Million', 'essential-real-estate');?></option>
+                        <option value="1000000000"><?php esc_html_e('Billion', 'essential-real-estate');?></option>
+                    </select>
                 </div>
             </div>
         <?php } ?>

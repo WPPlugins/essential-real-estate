@@ -91,7 +91,7 @@ if ($property_price_slider_search_field != '') {
                     <option
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_price) {
                         echo esc_attr('selected');
-                    } ?>><?php echo ere_get_format_money($n); ?>
+                    } ?>><?php echo ere_get_format_money_search_field($n); ?>
                     </option>
                     <?php
                 }
@@ -111,7 +111,7 @@ if ($property_price_slider_search_field != '') {
                     ?>
                     <option value="<?php echo  esc_attr($n) ?>" <?php if ($n == $request_max_price) {
                         echo esc_attr('selected');
-                    } ?>><?php echo ere_get_format_money($n); ?>
+                    } ?>><?php echo ere_get_format_money_search_field($n); ?>
                     </option>
                     <?php
                 }

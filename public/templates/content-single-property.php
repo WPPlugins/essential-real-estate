@@ -34,15 +34,9 @@ wp_enqueue_style('lightgallery-all');
 	<?php
 	/**
 	 * ere_single_property_after_summary hook.
+	 *
+	 * * @hooked comments_template - 90
 	 */
 	do_action( 'ere_single_property_after_summary' );
 	?>
-
-	<!-- Comment -->
-	<?php if ( comments_open() || get_comments_number() ) : ?>
-		<div class="entry-meta-comment">
-			<?php echo comments_template(); ?>
-		</div>
-	<?php endif; ?>
-	<!-- End Comment -->
 </div>

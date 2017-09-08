@@ -25,7 +25,7 @@
                 floor_upload_text = ere_property_vars.floor_upload_text;
 
             var property_title = ere_property_vars.property_title,
-                property_price = ere_property_vars.property_price,
+                property_price_short = ere_property_vars.property_price,
                 property_type = ere_property_vars.property_type,
                 property_labels = ere_property_vars.property_labels,
                 property_price_prefix = ere_property_vars.property_price_prefix,
@@ -51,8 +51,8 @@
                     property_title: {
                         required: ere_validation(property_title)
                     },
-                    property_price: {
-                        required: ere_validation(property_price),
+                    property_price_short: {
+                        required: ere_validation(property_price_short),
                         number: true
                     },
                     property_type: {
@@ -102,7 +102,7 @@
                 messages: {
                     property_title: "",
                     property_des: "",
-                    property_price: "",
+                    property_price_short: "",
                     property_rooms: "",
                     property_bedrooms: "",
                     property_bathrooms: "",

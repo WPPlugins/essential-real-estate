@@ -43,6 +43,8 @@ if (preg_match('/\d+x\d+/', $custom_property_image_size)) {
 $property_meta_data = get_post_custom(get_the_ID());
 $excerpt = get_the_excerpt();
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
+$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
+$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
 $price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
 $price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
 $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
@@ -149,7 +151,7 @@ $property_link = get_the_permalink();
                             <?php if (!empty($price_prefix)) {
                                 echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
                             } ?>
-                            <?php echo ere_get_format_money($price) ?>
+                            <?php echo ere_get_format_money($price_short,$price_unit) ?>
                             <?php if (!empty($price_postfix)) {
                                 echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
                             } ?>
@@ -203,7 +205,11 @@ $property_link = get_the_permalink();
                     </div>
                 <?php endif; ?>
                 <div
-                    class="property-date"><?php printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate'), human_time_diff(get_the_time('U'), current_time('timestamp'))); ?></div>
+                    class="property-date"><?php
+                    $get_the_time=get_the_time('U');
+                    $current_time=current_time('timestamp');
+                    $human_time_diff=human_time_diff($get_the_time, $current_time);
+                    printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate'), $human_time_diff); ?></div>
             </div>
             <?php if (isset($excerpt) && !empty($excerpt)): ?>
                 <div class="property-excerpt">

@@ -343,6 +343,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         }
 
                         $price = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price', true);
+                        $price_short = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_short', true);
+                        $price_unit = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_unit', true);
+
                         $price_prefix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_prefix', true);
                         $price_postfix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_postfix', true);
                         $property_address = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_address', true);
@@ -375,7 +378,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                     <?php if (!empty($price_prefix)) {
                                                         echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
                                                     } ?>
-                                                    <?php echo ere_get_format_money($price) ?>
+                                                    <?php echo ere_get_format_money($price_short,$price_unit) ?>
                                                     <?php if (!empty($price_postfix)) {
                                                         echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
                                                     } ?>

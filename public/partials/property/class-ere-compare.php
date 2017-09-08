@@ -55,17 +55,36 @@ if (!class_exists('ERE_Compare')) {
                 <?php if (isset($_SESSION['ere_compare_properties']) && count($_SESSION['ere_compare_properties'])): ?>
                     <div class="compare-listing-body">
                         <div class="compare-thumb-main row">
-                            <?php foreach( $_SESSION[ 'ere_compare_properties' ] as $key ) : ?>
-							<?php if( $key != 0 ) : ?>
+                            <?php
+                            $width = get_option('thumbnail_size_w'); $height = get_option('thumbnail_size_h');
+                            $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+                            $default_image=ere_get_option('default_property_image','');
+                            if($default_image!='')
+                            {
+                                if(is_array($default_image)&& $default_image['url']!='')
+                                {
+                                    $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                                    if ($resize != null && is_array($resize)) {
+                                        $no_image_src = $resize['url'];
+                                    }
+                                }
+                            }
+                            foreach( $_SESSION[ 'ere_compare_properties' ] as $key ) : ?>
+							<?php if( $key != 0 ) :
+                                    $attach_id=get_post_thumbnail_id( (double) $key );
+                                    $image_src = ere_image_resize_id($attach_id, $width, $height, true); ?>
 								<div class="compare-thumb compare-property" data-property-id="<?php echo $key; ?>">
-                                    <?php echo get_the_post_thumbnail( (double) $key, 'ere-widget-prop', array( 'class' => 'compare-property-img' ) ); ?>
+                                    <img class="compare-property-img" width="<?php echo esc_attr($width) ?>"
+                                         height="<?php echo esc_attr($height) ?>"
+                                         src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt=""
+                                         title="">
                                     <button class="compare-property-remove"><i class="fa fa-times"></i></button>
                                 </div>
                             <?php endif; ?>
 						<?php endforeach; ?>
                         </div>
                         <button type="button"
-                                class="btn btn-primary btn-xs compare-properties-button"><?php esc_html_e('Go', 'essential-real-estate'); ?></button>
+                                class="btn btn-primary btn-xs compare-properties-button"><?php esc_html_e('Compare', 'essential-real-estate'); ?></button>
 					</div>
                     <button class="btn btn-primary listing-btn"><i class="fa fa-angle-left"></i></button>
                 <?php endif; ?>

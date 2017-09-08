@@ -106,7 +106,6 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_script('jquery-core');
             wp_enqueue_script('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/owl.carousel.min.js', array('jquery'), '2.1.0', true);
 
-            $decimals = ere_get_option('number_of_decimals', 0);
             $dec_point = ere_get_option('decimal_separator', '.');
             $thousands_sep = ere_get_option('thousand_separator', ',');
 
@@ -116,7 +115,7 @@ if (!class_exists('ERE_Public')) {
                 'confirm_yes_text' => esc_html__('Yes', 'essential-real-estate'),
                 'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
                 'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
-                'decimals' => $decimals,
+                'decimals' => 0,
                 'dec_point' => $dec_point,
                 'thousands_sep' => $thousands_sep,
             ));

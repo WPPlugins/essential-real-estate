@@ -56,13 +56,24 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_rating', 100);
             //Single Property property_info_header_main
             $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
+            $enable_comments_property = ere_get_option('enable_comments_property', '1');
+            if($enable_comments_property=='1')
+            {
+                $this->loader->add_action('ere_single_property_after_summary', $this, 'comments_template', 90);
+            }
+
             //Single Agent
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_info', 5);
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 10);
-            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_other', 15);
+            $enable_comments_agent = ere_get_option('enable_comments_agent', '0');
+            if($enable_comments_agent=='1')
+            {
+                $this->loader->add_action('ere_single_agent_summary', $this, 'comments_template', 15);
+            }
+            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_other', 20);
+
             //Single Invoice
             $this->loader->add_action('ere_single_invoice_summary', $this, 'single_invoice', 10);
-
             //Taxonomy
             $this->loader->add_action('ere_taxonomy_agencies_summary', $this, 'taxonomy_agencies_detail', 10);
             $this->loader->add_action('ere_taxonomy_agencies_agents', $this, 'taxonomy_agencies_agents', 10, 1);
@@ -614,6 +625,18 @@ if (!class_exists('ERE_Template_Hooks')) {
                    title="<?php esc_html_e('Compare', 'essential-real-estate') ?>">
                     <i class="fa fa-plus"></i>
                 </a>
+            <?php endif;
+        }
+
+        /**
+         * comments_template
+         */
+        public function comments_template()
+        {
+            if ( comments_open() || get_comments_number() ) : ?>
+                <div class="entry-meta-comment">
+                    <?php echo comments_template(); ?>
+                </div>
             <?php endif;
         }
     }

@@ -75,6 +75,7 @@ if (!class_exists('Essential_Real_Estate')) {
              * of the plugin.
              */
             require_once ERE_PLUGIN_DIR . 'includes/class-ere-i18n.php';
+            require_once ERE_PLUGIN_DIR . 'includes/class-ere-updater.php';
             require_once ERE_PLUGIN_DIR . 'admin/class-ere-setup-admin.php';
             /**
              * The class responsible for defining all actions that occur in the admin area.
@@ -135,6 +136,9 @@ if (!class_exists('Essential_Real_Estate')) {
          */
         private function admin_hooks()
         {
+            $plugin_updater= new ERE_Updater();
+            $this->loader->add_action('admin_init', $plugin_updater, 'updater');
+
             $plugin_texts= new ERE_Admin_Texts();
             $this->loader->add_action('current_screen', $plugin_texts, 'add_hooks');
 

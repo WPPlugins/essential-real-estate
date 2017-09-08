@@ -156,12 +156,15 @@ $user_id = $current_user->ID;
                                     <?php endif; ?>
                                     <?php
                                     $price = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price', true);
+                                    $price_short = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_short', true);
+                                    $price_unit = get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_unit', true);
+
                                     $price_prefix=get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_prefix', true);
                                     $price_postfix=get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_price_postfix', true);
                                     if ( ! empty( $price ) ): ?>
                                         <span class="btn-block fw-bold">
                                             <?php if(!empty( $price_prefix )) {echo '<span class="property-price-prefix fs-12 accent-color">'.$price_prefix.' </span>';} ?>
-                                            <?php echo ere_get_format_money( $price ) ?>
+                                            <?php echo ere_get_format_money( $price_short,$price_unit) ?>
                                             <?php if(!empty( $price_postfix )) {echo '<span class="property-price-postfix fs-12 accent-color"> / '.$price_postfix.'</span>';} ?>
                                         </span>
                                     <?php elseif (ere_get_option( 'empty_price_text', '' ) != '' ): ?>
@@ -284,14 +287,16 @@ $user_id = $current_user->ID;
                                     if ($paid_submission_type == 'per_listing' && $listing_expire == 1) :
                                         $number_expire_days = ere_get_option('number_expire_days');
                                         $property_date=$property->post_date;
-                                        $expired_date = strtotime($property_date) + intval($number_expire_days) * 24 * 60 * 60;
-                                        $expired_date=date('Y-m-d H:i:s',$expired_date);
+                                        $timestamp = strtotime($property_date) + intval($number_expire_days) * 24 * 60 * 60;
+                                        $expired_date=date('Y-m-d H:i:s',$timestamp);
                                         $expired_date = new DateTime($expired_date);
+
                                         $now = new DateTime();
                                         $interval = $now->diff($expired_date);
-                                        $days = $interval->d;
+                                        $days = $interval->days;
                                         $hours = $interval->h;
                                         $invert=$interval->invert;
+
                                         if($invert==0)
                                         {
                                             if($days>0)
@@ -305,7 +310,8 @@ $user_id = $current_user->ID;
                                         }
                                         else
                                         {
-                                            echo '<br><span class="badge">'. sprintf( __( 'Expire: -%s days', 'essential-real-estate' ), $days).'</span>';
+                                            $expired_date= date_i18n(get_option('date_format'), $timestamp);
+                                            echo '<br><span class="badge badge-expired">'. sprintf( __( 'Expired: %s', 'essential-real-estate' ), $expired_date).'</span>';
                                         }
                                     endif;
                                 elseif ('featured' === $key):

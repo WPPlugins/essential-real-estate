@@ -56,8 +56,9 @@ if (!class_exists('ERE_Admin_Texts')) {
 			if ($file !== $this->plugin_file) {
 				return $links;
 			}
-			$links[] = '<a href="http://document.g5plus.net/essential-real-estate">' . __('Documentation', 'essential-real-estate') . '</a>';
-			$links[] = '<a href="https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme">' . __('Premium Theme', 'essential-real-estate') . '</a>';
+			$links[] = '<a target="_blank" href="http://document.g5plus.net/essential-real-estate">' . __('Documentation', 'essential-real-estate') . '</a>';
+			$links[] = '<a target="_blank" href="http://plugins.g5plus.net/ere/add-ons/">' . __('Add-ons', 'essential-real-estate') . '</a>';
+			$links[] = '<a target="_blank" href="https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme">' . __('Premium Theme', 'essential-real-estate') . '</a>';
 			$links = (array)apply_filters('ere_admin_plugin_meta_links', $links);
 			return $links;
 		}

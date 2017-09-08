@@ -180,6 +180,8 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 					$property_meta_data = get_post_custom( get_the_ID() );
 
 					$price                 = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
+					$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
+					$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
 					$price_prefix         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix' ][0] : '';
 					$price_postfix         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 					$property_address      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
@@ -214,7 +216,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 															<?php if (!empty($price_prefix)) {
 																echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
 															} ?>
-															<?php echo ere_get_format_money($price) ?>
+															<?php echo ere_get_format_money($price_short,$price_unit) ?>
 															<?php if (!empty($price_postfix)) {
 																echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
 															} ?>
@@ -315,6 +317,10 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						$property_meta_data = get_post_custom( get_the_ID() );
 
 						$price                 = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
+						$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
+						$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
+						$price_prefix         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix' ][0] : '';
+						$price_postfix         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 						$property_address      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
 						$property_size         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ][0] : '';
 						$property_bedrooms     = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ][0] : '0';
@@ -348,7 +354,15 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<?php endif; ?>
 												<div class="property-info-block-inline">
 													<?php if (!empty( $price ) ): ?>
-														<span class="property-price"><?php echo ere_get_format_money( $price ); ?></span>
+														<span class="property-price">
+															<?php if (!empty($price_prefix)) {
+																echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+															} ?>
+															<?php echo ere_get_format_money($price_short,$price_unit) ?>
+															<?php if (!empty($price_postfix)) {
+																echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+															} ?>
+														</span>
 													<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 														<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
 													<?php endif; ?>
