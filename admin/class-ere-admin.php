@@ -215,7 +215,27 @@ if (!class_exists('ERE_Admin')) {
 
             $dec_point = ere_get_option('decimal_separator', '.');
             $format_number='^[0-9]+(['.$dec_point.'][0-9]+)?$';
-
+            $price_unit=array();
+            $enable_price_unit=ere_get_option('enable_price_unit', '1');
+            $price_short_col='6';
+            if($enable_price_unit=='1')
+            {
+                $price_short_col='3';
+                $price_unit= array(
+                    'id' => "{$meta_prefix}property_price_unit",
+                    'title' => esc_html__('Price Unit', 'essential-real-estate'),
+                    'type' => 'button_set',
+                    'options' => array(
+                        '1' => esc_html__('None', 'essential-real-estate'),
+                        '1000' => esc_html__('Thousand', 'essential-real-estate'),
+                        '1000000' => esc_html__('Million', 'essential-real-estate'),
+                        '1000000000' => esc_html__('Billion', 'essential-real-estate'),
+                    ),
+                    'default' => '1',
+                    'col' => '9',
+                    'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
+                );
+            }
             $configs['property_meta_boxes'] = array(
                 'name' => esc_html__('Settings', 'essential-real-estate'),
                 'post_type' => array('property'),
@@ -236,21 +256,10 @@ if (!class_exists('ERE_Admin')) {
                                         'type' => 'text',
                                         'pattern' => "{$format_number}",
                                         'default' => '',
-                                        'col' => '3',
+                                        'col' => $price_short_col,
+                                        'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
                                     ),
-                                    array(
-                                        'id' => "{$meta_prefix}property_price_unit",
-                                        'title' => esc_html__('Price Unit', 'essential-real-estate'),
-                                        'type' => 'button_set',
-                                        'options' => array(
-                                            '1' => esc_html__('None', 'essential-real-estate'),
-                                            '1000' => esc_html__('Thousand', 'essential-real-estate'),
-                                            '1000000' => esc_html__('Million', 'essential-real-estate'),
-                                            '1000000000' => esc_html__('Billion', 'essential-real-estate'),
-                                        ),
-                                        'default' => '1',
-                                        'col' => '9',
-                                    ),
+                                    $price_unit
                                 )
                             ),
                             array(
@@ -263,6 +272,7 @@ if (!class_exists('ERE_Admin')) {
                                         'desc' => esc_html__('Example Value: Start From', 'essential-real-estate'),
                                         'type' => 'text',
                                         'default' => '',
+                                        'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
                                     ),
                                     array(
                                         'id' => "{$meta_prefix}property_price_postfix",
@@ -270,6 +280,23 @@ if (!class_exists('ERE_Admin')) {
                                         'desc' => esc_html__('Example Value: Per Month', 'essential-real-estate'),
                                         'type' => 'text',
                                         'default' => '',
+                                        'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
+                                    ),
+                                )
+                            ),
+                            array(
+                                'type' => 'row',
+                                'col' => '12',
+                                'fields' => array(
+                                    array(
+                                        'id' => "{$meta_prefix}property_price_on_call",
+                                        'title' => esc_html__('Price on Call ?', 'essential-real-estate'),
+                                        'type' => 'button_set',
+                                        'options' => array(
+                                            '1' => esc_html__('Yes', 'essential-real-estate'),
+                                            '0' => esc_html__('No', 'essential-real-estate'),
+                                        ),
+                                        'default' => '0',
                                     ),
                                 )
                             ),
@@ -1666,6 +1693,17 @@ if (!class_exists('ERE_Admin')) {
                     apply_filters('ere_register_option_price_format_top', array()),
                     array(
                         array(
+                            'id' => 'enable_price_unit',
+                            'title' => esc_html__('Enable Price Unit', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Enable/Disable Price Unit: "Thousand, Million, Billion" on Property Submit form via backend and frontend', 'essential-real-estate'),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                '0' => esc_html__('No', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
+                        ),
+                        array(
                             'id' => 'currency_sign',
                             'title' => esc_html__('Currency Sign', 'essential-real-estate'),
                             'type' => 'text',
@@ -1695,10 +1733,10 @@ if (!class_exists('ERE_Admin')) {
                         ),
                         array(
                             'id' => 'empty_price_text',
-                            'title' => esc_html__('Empty Price Text', 'essential-real-estate'),
+                            'title' => esc_html__('Price on Call Text', 'essential-real-estate'),
                             'type' => 'text',
                             'default' => 'Price on call',
-                        ),
+                        )
                     ),
                     apply_filters('ere_register_option_price_format_bottom', array())
                 )
@@ -1948,6 +1986,7 @@ if (!class_exists('ERE_Admin')) {
                                 'property_price' => esc_html__('Price', 'essential-real-estate'),
                                 'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
                                 'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
+                                'property_price_on_call' => esc_html__('Price on Call', 'essential-real-estate'),
                                 //Detail
                                 'property_size' => esc_html__('Size', 'essential-real-estate'),
                                 'property_land' => esc_html__('Land Area', 'essential-real-estate'),

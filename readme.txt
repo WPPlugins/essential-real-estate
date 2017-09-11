@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.2.9
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,51 +141,55 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.3 =
+* New: Enable/Disable features: "Price Number in Short Scale"
+* New: Add field "Price On Call" on Property submit form
+
 = 1.2.9 =
 * New: Allow to input, search, display property price with Price Number in Short Scale (ex: $5 million)
 * New: Allow to config Enable/Disable Comments Property, Comments Agent
 
 = 1.2.8 =
 * New: Add new Property Field: Before Price Label,  Number Of Rooms, Private Note
-* New: Allow Submit Property as free with the option "Pay Per listing" at "Price Per Listing Submission" = 0
-* New: Allow Make Listing Featured as free with the option "Pay Per listing" at "Price To Make Listing Featured" = 0
+* New: Allow to Submit Property as free with the option "Pay Per listing" at "Price Per Listing Submission" = 0
+* New: Allow to Make Listing Featured as free with the option "Pay Per listing" at "Price To Make Listing Featured" = 0
 * New: Change Print layout
 * New: Remove the garage icon and number from the most important place of properties list layout
 
 = 1.2.7 =
 * New: Change input layout in backend: Type, status, features, labels, City, State, Neighborhood
-* New: Allow config Enable/Disable Agent Rating, Property Rating
-* New: Allow config Enable/Disable Social Login
+* New: Allow to config Enable/Disable Agent Rating, Property Rating
+* New: Allow to config Enable/Disable Social Login
 
 = 1.2.6 =
-* New: Allow config all users can submit property or only agent
-* New: Allow config submit property via frontend or only via backend
+* New: Allow to config all users can submit property or only agent
+* New: Allow to config submit property via frontend or only via backend
 * New: Enable/Disable: Automatically publish the edited property
 * New: Enable/Disable: Automatically approve Reactivating property request
 
 = 1.2.5 =
-* New: Allow sending mail as html form created by the editor tool
+* New: Allow to sending mail as html form created by the editor tool
 * New: Moved the description tab and address tab out of the tabs in property detail page
 * New: Add new Shortcode Property Search Map to allow create home map
-* New: Allow "No Image" for property in My Properties Page
+* New: Allow to set "No Image" for property in My Properties Page
 * Fix: Remove auto search by ID after delete a property
 * Fix: Update RTL css, responsive search box, ...
 
 = 1.2.4 =
-* New: Allow Arrange value of Property Status field
-* New: Allow choose "No Image" for property image and for User/Agent avatar
+* New: Allow to Arrange value of Property Status field
+* New: Allow to choose "No Image" for property image and for User/Agent avatar
 * New: After Register goto Login page / Tab Login (Popup)
 * New: Optimization layout style of Property listing, Contact agent/author
-* New: Allow config Image size on Archive Property Page and shortcode Property Gallery
-* New: Allow hide "My Invoices" menu if paid submission type as free submit
+* New: Allow to config Image size on Archive Property Page and shortcode Property Gallery
+* New: Allow to hide "My Invoices" menu if paid submission type as free submit
 * Fix: Problems with paging ajax
 
 = 1.2.3 =
 * New: Enable/Disable Google Captcha
-* New: Allow config Marker icon, MapStyle with google map on New Property page
+* New: Allow to config Marker icon, MapStyle with google map on New Property page
 
 = 1.2.2 =
-* New: Allow custom Measurement units
+* New: Allow to custom Measurement units
 * Fix: Problem with WPML plugin
 * New: Change style
 
@@ -193,76 +197,76 @@ Yes! it's always will be free.
 * New: Show/Hide/Arrange Search Fields
 * New: Support Slider/Dropdown layout for Price, Size, Land Area Search Field
 * New: Add new Shortcode Property Advanced Search
-* New: Allow config Bedrooms List, Bathrooms List, Garage List on Search Field
-* New: Allow Show/Hide Search Form in Advanced Search page and Archive Property page
+* New: Allow to config Bedrooms List, Bathrooms List, Garage List on Search Field
+* New: Allow to Show/Hide Search Form in Advanced Search page and Archive Property page
 
 = 1.2 =
 * Fix: Problems with upload image via backend and Optimize crop image function
 * New: Add-ons ERE Colors
-* New: Allow disable/enable Add Shortcode tool for editor
+* New: Allow to disable/enable Add Shortcode tool for editor
 
 = 1.1.9 =
-* New: Allow search by Property Status, Property ID via "My Properties" (user dashboard)
-* New: Allow click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)
+* New: Allow to search by Property Status, Property ID via "My Properties" (user dashboard)
+* New: Allow to click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)
 * New: Move Video URL field from Property Details group to Property Images and Video group via "Add New Property"
 * Fix: Missing some text domain for translate language
 
 = 1.1.8 =
-* New: Allow Enable/Disable Favorite Property
-* New: Allow Enable/Disable Social Share
-* New: Allow Enable/Disable Print Property, Print Invoice
+* New: Allow to Enable/Disable Favorite Property
+* New: Allow to Enable/Disable Social Share
+* New: Allow to Enable/Disable Print Property, Print Invoice
 
 = 1.1.7 =
 * New: Make link between country, state, neighborhood
 * New: Add neighborhood search field
 * New: Move country search field, state search field, neighborhood search field to main search (not advanced search)
 * New: Make the same style and zoom for all google map
-* New: Allow show the hidden property
+* New: Allow to show the hidden property
 
 = 1.1.6 =
-* Fix: Allow edit property when current package has only 1 listing remain
+* Fix: Allow to edit property when current package has only 1 listing remain
 
 = 1.1.5 =
 * New: Allow to config add/remove search field (Advanced Search Page and Archive Property Page)
-* New: Allow change default icon marker (Google Map Directions and Nearby Places)
+* New: Allow to change default icon marker (Google Map Directions and Nearby Places)
 * New: Validations when user buy the same package with curently package
-* New: Allow search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
+* New: Allow to search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
 * Fix: Contact with Skype problems
 
 = 1.1.4 =
-* Fix: Allow upload image with Safari on mobile and ipad
+* Fix: Allow to upload image with Safari on mobile and ipad
 * Add notification email to admin and user when user post a new property
 * Fix: nearby places with calculator mile
 
 = 1.1.3 =
 * Fix: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
-* Allow user edit property if it belongs to an expired package
-* Allow click the image to view single property page not only title
+* Allow to edit property if it belongs to an expired package
+* Allow to click the image to view single property page not only title
 
 = 1.1.2 =
-* New feature: Allow input Property ID,
+* New feature: Allow to input Property ID,
 * New: Add property url via mail from contact information, Add New Field: Agent Licenses
 * Fix: Correct some typos
 
 = 1.1.1 =
-* Allow enter virtual tour embeded code
-* New feature: Allow hidden listing property
+* Allow to enter virtual tour embeded code
+* New feature: Allow to hidden listing property
 * Fix: Search Map, Submit property with location dropdowns, Package information on payment free package
 = 1.1 =
 * Improved filtering function in backend: Property, Agent, Invoice, Transaction Log, User Packages
-* Allow filter feature property for all property shortcode
+* Allow to filter feature property for all property shortcode
 * New feature: Total Views count
 = 1.0.9 =
 * New feature: Property Image 360
-* Allow zoom image gallery, image floor on single property page
-* Allow config show/hide register tab on Login & Register popup
+* Allow to zoom image gallery, image floor on single property page
+* Allow to config show/hide register tab on Login & Register popup
 = 1.0.8 =
 * New search layot: Mini Search layout
 * Add option: Show/Hide Contact information if user not login (single property page)
 = 1.0.7 =
 * Fix: upload image and allow sort image via frontend
 = 1.0.6 =
-* Allow input float number of property area, size,... via backend
+* Allow to input float number of property area, size,... via backend
 * Fix: mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
 
 = 1.0.5 =

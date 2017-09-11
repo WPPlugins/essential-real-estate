@@ -546,16 +546,38 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
             if (empty($property_identity)) {
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', $post_id);
             }
-
-            $property_price_short = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', true);
-            $property_price_unit = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
-            if (!empty($property_price_short) && !empty($property_price_unit) && is_numeric($property_price_short) && is_numeric($property_price_unit)) {
-                $property_price=doubleval($property_price_short)*intval($property_price_unit);
+            $property_price_on_call = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_on_call', true);
+            if($property_price_on_call=='1')
+            {
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', '');
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', '');
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', 1);
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_prefix', '' );
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_postfix', '');
             }
             else{
-                $property_price='';
+                $enable_price_unit=ere_get_option('enable_price_unit', '1');
+                if($enable_price_unit=='0')
+                {
+                    update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', 1);
+                }
+                $property_price_short = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', true);
+                $property_price_unit = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
+                if (!empty($property_price_short) && is_numeric($property_price_short)) {
+                    if (!empty($property_price_unit) && is_numeric($property_price_unit) && intval($property_price_unit)>1) {
+                        $property_price=doubleval($property_price_short)*intval($property_price_unit);
+                    }
+                    else
+                    {
+                        $property_price=doubleval($property_price_short);
+                    }
+                }
+                else{
+                    $property_price='';
+                }
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
             }
-            update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
+
             return true;
         }
 

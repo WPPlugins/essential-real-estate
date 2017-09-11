@@ -160,8 +160,8 @@
             };
             ere_geocomplete_map();
 
-            $("input[name='agent_display_option']",css_class_wrap).on('change', function () {
-                $("select[name='property_agent']").hide();
+            $('input[name="agent_display_option"]',css_class_wrap).on('change', function () {
+                $('select[name="property_agent"]').hide();
                 if ($(this).val() == 'other_info') {
                     $("#property_other_contact").slideDown('slow');
                 }
@@ -169,6 +169,25 @@
                     $("#property_other_contact").slideUp('slow');
                 }
             });
+            var ere_property_price_on_call_change = function () {
+                if ( $('input[name="property_price_on_call"]').is(':checked') ) {
+                    $('input[name="property_price_short"]').attr('disabled','disabled');
+                    $('select[name="property_price_unit"]').attr('disabled','disabled');
+                    $('input[name="property_price_prefix"]').attr('disabled','disabled');
+                    $('input[name="property_price_postfix"]').attr('disabled','disabled');
+                }
+                else {
+                    $('input[name="property_price_short"]').removeAttr('disabled');
+                    $('select[name="property_price_unit"]').removeAttr('disabled');
+                    $('input[name="property_price_prefix"]').removeAttr('disabled');
+                    $('input[name="property_price_postfix"]').removeAttr('disabled');
+                }
+            };
+            ere_property_price_on_call_change();
+            $('input[name="property_price_on_call"]',css_class_wrap).on('change', function(){
+                ere_property_price_on_call_change();
+            });
+
             /* ------------------------------------------------------------------------ */
             /*	Property additional Features
              /* ------------------------------------------------------------------------ */

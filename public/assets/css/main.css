@@ -2163,24 +2163,6 @@ ul.ere-my-package
     margin: 0;
     padding: 0;
 }
-.beyot-class .single-property .single-property-area .property-info-action .property-main-info {
-    width: auto !important;
-}
-.beyot-class .property-info-action {
-    padding: 9px 20px 1px;
-}
-.beyot-class .property-info-action .property-info, .beyot-class .property-info-action .property-action
-{
-    padding: 0 !important;
-}
-.beyot-class  .property-info-action .property-action {
-    top: 3px;
-}
-.beyot-class select.form-control
-{
-    background-color: transparent;
-}
-
 li.dotted-right {
     float: right;
 }
@@ -2233,4 +2215,8 @@ ul.ere-property-list li
 }
 ul.ere-property-list li:nth-child(odd) {
     background: #f8f8f8;
+}
+#property_price_on_call
+{
+    margin-right: 5px;
 }

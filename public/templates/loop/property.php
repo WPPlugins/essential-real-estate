@@ -78,6 +78,10 @@ $property_types = get_the_terms(get_the_ID(), 'property-type');
 $property_label = get_the_terms(get_the_ID(), 'property-labels');
 $property_item_status = get_the_terms(get_the_ID(), 'property-status');
 $property_link = get_the_permalink();
+if($property_featured)
+{
+    $property_item_class[] = 'ere-property-featured';
+}
 ?>
 <div class="<?php echo join(' ', $property_item_class); ?>">
     <div class="property-inner">
