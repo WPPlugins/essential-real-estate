@@ -1,86 +1,44 @@
 (function ($) {
 	"use strict";
 	$(document).ready(function () {
-		function  ere_agency_paging() {
-			var handle = true;
-			$('.paging-navigation', '.agency-paging-wrap').each(function () {
-				$('a', $(this)).button({
-					loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-				});
-				$('a', $(this)).off('click').on('click', function (event) {
+		$('.sort-by', '.agency-action .sort-agency').on('click', function(event) {
+			var $this = $(this);
+			event.preventDefault();
+			if(!$this.next('ul').hasClass('active')) {
+				$this.next('ul').addClass('active');
+				$this.addClass('active');
+			} else {
+				$this.next('ul').removeClass('active');
+				$this.removeClass('active');
+			}
+			return false;
+		});
+		$('li', '.agency-action .sort-agency').each(function() {
+			var $this = $(this);
+			if(window.location.href.indexOf("sortby="+$this.children().data('sortby')) > -1) {
+				$this.addClass('active');
+				$this.closest('ul').prev('span').html($this.children().html());
+			}
+			$this.on('click', 'a', function(event){
+				$(this).closest('ul').removeClass('active');
+				if($(this).parent().hasClass('active')) {
 					event.preventDefault();
-					if(handle) {
-						handle = false;
-						var $this = $(this);
-						$this.css({
-							'padding': '0px',
-							'height': $this.outerHeight(),
-							'width': $this.outerWidth()
-						});
-						$this.button('loading');
-						var href = $this.attr('href'),
-							data_paged = ERE.get_page_number_from_href(href),
-							data_contain = $this.closest('.agency-paging-wrap'),
-							agency_content = $this.closest('.ere-agency').find('.agency-content');
-						$.ajax({
-							url: data_contain.data('admin-url'),
-							data: {
-								action: 'ere_agency_paging_ajax',
-								items_amount: data_contain.data('items-amount'),
-								paged: data_paged
-							},
-							success: function (html) {
-								var $newElems = $('.agency-item', html),
-									paging = $('.agency-paging-wrap', html);
-
-								agency_content.css('opacity', 0);
-
-								agency_content.html($newElems);
-								ERE.set_item_effect($newElems, 'hide');
-								var contentTop = agency_content.offset().top - 30;
-								$('html,body').animate({scrollTop: +contentTop + 'px'}, 500);
-								agency_content.css('opacity', 1);
-								agency_content.imagesLoaded(function () {
-									$newElems = $('.agency-item', agency_content);
-									ERE.set_item_effect($newElems, 'show');
-									agency_content.closest('.ere-agency').find('.agency-paging-wrap').html(paging.html());
-									 ere_agency_paging();
-									 ere_agency_paging_control();
-								});
-								$this.css({
-									'height': 'auto',
-									'width': 'auto',
-									'padding': ''
-								});
-								$this.button('reset');
-								handle = true;
-							},
-							error: function (xhr) {
-								var err = eval("(" + xhr.responseText + ")");
-								console.log(err.Message);
-								$this.css({
-									'height': 'auto',
-									'width': 'auto',
-									'padding': ''
-								});
-								$this.button('reset');
-								handle = true;
-							}
-						});
-					}
-				})
-			});
-		}
-		 ere_agency_paging();
-		function  ere_agency_paging_control() {
-			$('.paging-navigation', '.ere-agency').each(function () {
-				var $this = $(this);
-				if($this.find('a.next').length === 0) {
-					$this.addClass('next-disable');
+					return false;
 				} else {
-					$this.removeClass('next-disable');
+					$(this).closest('ul').prev('span').html($(this).html());
 				}
 			});
-		}
+		});
+		$(document).on('click', function (e) {
+			if ($(e.target).closest('.sort-agency').length == 0) {
+				$('ul', '.sort-agency').each(function () {
+					var $this = $(this);
+					if ($this.hasClass('active')) {
+						$this.removeClass('active');
+						$this.prev('span').removeClass('active');
+					}
+				});
+			}
+		});
 	});
 })(jQuery);

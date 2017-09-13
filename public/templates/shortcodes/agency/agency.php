@@ -4,7 +4,7 @@
  * @var $atts
  */
 $item_amount = $show_paging = $include_heading = $heading_sub_title
-	= $heading_title = $heading_text_align = $paged = $el_class = '';
+	= $heading_title = $heading_text_align = $el_class = '';
 extract( shortcode_atts( array(
 	'item_amount'       => '6',
 	'show_paging'       => '',
@@ -12,7 +12,6 @@ extract( shortcode_atts( array(
 	'heading_sub_title' => '',
 	'heading_title'     => '',
 	'heading_text_align' => 'text-left',
-	'paged'             => '1',
 	'el_class'          => ''
 ), $atts ) );
 
@@ -21,16 +20,35 @@ $wrapper_classes = array(
 	'ere-agency clearfix',
 	$el_class
 );
-
-$offset = ($item_amount * ($paged -1));
 $args = array(
 	'number' => ( $item_amount > 0 ) ? $item_amount : - 1,
 	'taxonomy'      => 'agencies',
 	'orderby'        => 'date',
-	'offset'          => $offset,
+	'offset' => (max(1, get_query_var('paged')) - 1) * $item_amount,
 	'order'          => 'DESC'
 );
-
+if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date','a_name','d_name'))) {
+	if ($_GET['sortby'] == 'a_date') {
+		$args['orderby'] = 'date';
+		$args['order'] = 'ASC';
+	} else if ($_GET['sortby'] == 'd_date') {
+		$args['orderby'] = 'date';
+		$args['order'] = 'DESC';
+	}else if ($_GET['sortby'] == 'a_name') {
+		$args['orderby'] = 'name__like';
+		$args['order'] = 'ASC';
+	}else if ($_GET['sortby'] == 'd_name') {
+		$args['orderby'] = 'name__like';
+		$args['order'] = 'DESC';
+	}
+}
+$keyword = '';
+if (isset ($_GET['agency_name'])) {
+	$keyword = trim($_GET['agency_name']);
+	if (!empty($keyword)) {
+		$args['name__like'] = $keyword;
+	}
+}
 $agencies = get_categories($args);
 
 $min_suffix = ere_get_option( 'enable_min_css', 0 ) == 1 ? '.min' : '';
@@ -43,7 +61,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 	<div class="<?php echo join( ' ', $wrapper_classes ) ?>">
 		<?php if ( $include_heading && (!empty( $heading_sub_title ) || !empty( $heading_title ))) : ?>
 			<div class="container">
-				<div class="ere-heading mg-bottom-60 sm-mg-bottom-40 <?php echo esc_attr( $heading_text_align ); ?>">
+				<div class="ere-heading <?php echo esc_attr( $heading_text_align ); ?>">
 					<span></span>
 					<?php if ( ! empty( $heading_sub_title ) ): ?>
 						<p><?php echo esc_html( $heading_sub_title ); ?></p>
@@ -51,6 +69,46 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 					<?php if ( ! empty( $heading_title ) ): ?>
 						<h2><?php echo esc_html( $heading_title ); ?></h2>
 					<?php endif; ?>
+				</div>
+				<div class="agency-action-wrap">
+					<div class="agency-action">
+						<div class="agency-action-item">
+							<form method="get">
+								<div class="form-group input-group search-box"><input type="text" name="agency_name"
+																					  value="<?php echo esc_attr($keyword); ?>"
+																					  class="form-control"
+																					  placeholder="<?php esc_html_e('Search...', 'essential-real-estate'); ?>"> <span
+										class="input-group-btn"><button type="submit" class="button"><i
+												class="fa fa-search"></i></button> </span>
+								</div>
+							</form>
+						</div>
+						<div class="sort-agency agency-action-item">
+							<span class="sort-by"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
+							<ul>
+								<li><a data-sortby="a_name" href="<?php
+									$pot_link_sortby = add_query_arg(array('sortby' => 'a_name'));
+									echo esc_url($pot_link_sortby) ?>"
+									   title="<?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?></a>
+								</li>
+								<li><a data-sortby="d_name" href="<?php
+									$pot_link_sortby = add_query_arg(array('sortby' => 'd_name'));
+									echo esc_url($pot_link_sortby) ?>"
+									   title="<?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?></a>
+								</li>
+								<li><a data-sortby="a_date" href="<?php
+									$pot_link_sortby = add_query_arg(array('sortby' => 'a_date'));
+									echo esc_url($pot_link_sortby) ?>"
+									   title="<?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?></a>
+								</li>
+								<li><a data-sortby="d_date" href="<?php
+									$pot_link_sortby = add_query_arg(array('sortby' => 'd_date'));
+									echo esc_url($pot_link_sortby) ?>"
+									   title="<?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?></a>
+								</li>
+							</ul>
+						</div>
+					</div>
 				</div>
 			</div>
 		<?php endif; ?>
@@ -222,12 +280,21 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 			<div class="agency-paging-wrap" data-admin-url="<?php echo ERE_AJAX_URL; ?>"
 			     data-items-amount="<?php echo esc_attr( $item_amount ); ?>" >
 				<?php
-				$all_agencies = get_categories(array('taxonomy'=>'agencies'));
+				$args = array(
+					'taxonomy'      => 'agencies'
+				);
+				$keyword = '';
+				if (isset ($_GET['agency_name'])) {
+					$keyword = trim($_GET['agency_name']);
+					if (!empty($keyword)) {
+						$args['name__like'] = $keyword;
+					}
+				}
+				$all_agencies = get_categories($args);
 				$max_num_pages = floor(count( $all_agencies ) / $item_amount);
 				if(count( $all_agencies ) % $item_amount > 0) {
 					$max_num_pages++;
 				}
-				set_query_var( 'paged', $paged );
 				ere_get_template( 'global/pagination.php', array( 'max_num_pages' => $max_num_pages ) );
 				?>
 			</div>

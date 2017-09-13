@@ -282,6 +282,7 @@ if ($column == '1') {
                         </div>
                     </div>
                 </div>
+                <span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>
             </div>
         </div>
     </div>

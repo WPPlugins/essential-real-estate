@@ -2220,3 +2220,36 @@ ul.ere-property-list li:nth-child(odd) {
 {
     margin-right: 5px;
 }
+.ere-search-content,.ere-loading-ajax-wrap
+{
+    position: relative;
+}
+.ere-search-content .ere-loading
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    height: 100px;
+    font-size: 30px;
+    line-height: 100px;
+    margin: auto;
+    text-align: center;
+    z-index: 9999999;
+    display: none;
+}
+.ere-loading-ajax-wrap .ere-loading
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+    margin: auto;
+    text-align: center;
+    z-index: 9999999;
+    line-height: 44px;
+}

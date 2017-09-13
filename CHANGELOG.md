@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.3.1 - September 12, 2017
+** New: Make link between country, state, city, neighborhood via backend
+** Fix: Fixed problems with submit Property via frontend on version 1.3
+
 #### 1.3 - September 11, 2017
 ** New: Enable/Disable features: "Price Number in Short Scale"
 ** New: Add field "Price On Call" on Property submit form

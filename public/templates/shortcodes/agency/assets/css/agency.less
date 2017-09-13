@@ -143,3 +143,113 @@
 		}
 	}
 }
+.agency-action-wrap {
+  display: table;
+  width: 100%;
+  margin-bottom: 60px;
+  margin-top: 15px;
+}
+.agency-action-wrap > div {
+  display: table-cell;
+  vertical-align: bottom;
+}
+.agency-action {
+  text-align: right;
+  .agency-action-item {
+	display: inline-block;
+	vertical-align: bottom;
+	&:first-child {
+	  margin-right: 5px;
+	}
+  }
+  .search-box {
+	margin-bottom: 0;
+	input {
+	  height: 34px;
+	  line-height: 34px;
+	  -webkit-border-radius: 0;
+	  -webkit-background-clip: padding-box;
+	  -moz-border-radius: 0;
+	  -moz-background-clip: padding;
+	  border-radius: 0;
+	  background-clip: padding-box;
+	}
+	input:focus {
+	  -webkit-box-shadow: none;
+	  box-shadow: none;
+	}
+	button {
+	  padding: 7px 19px;
+	  border-width: 1px;
+	  line-height: 1;
+	  height: 34px;
+	}
+	button:hover {
+	  border-color: #222;
+	  background-color: #222;
+	  color: #fff;
+	}
+  }
+  .sort-agency {
+	text-align: left;
+	position: relative;
+	display: inline-block;
+	width: 195px;
+	margin-right: 5px;
+	span {
+	  cursor: pointer;
+	  display: block;
+	  background-color: #f6f6f6;
+	  padding: 7px 15px;
+	  font-size: 12px;
+	  font-weight: 400;
+	  position: relative;
+	}
+	span.active:after {
+	  content: '\f106';
+	}
+	span:after {
+	  position: absolute;
+	  content: '\f107';
+	  display: block;
+	  font-family: FontAwesome;
+	  right: 20px;
+	  top: 50%;
+	  -webkit-transform: translateY(-50%);
+	  -moz-transform: translateY(-50%);
+	  -o-transform: translateY(-50%);
+	  -ms-transform: translateY(-50%);
+	  transform: translateY(-50%);
+	}
+	ul {
+	  list-style: none;
+	  padding: 0;
+	  margin: 0;
+	  position: absolute;
+	  top: 100%;
+	  left: 0;
+	  right: 0;
+	  z-index: 9999;
+	  background-color: #fff;
+	  -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+	  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+	}
+	ul:not(.active) {
+	  opacity: 0;
+	  z-index: -1;
+	  visibility: hidden;
+	}
+	ul li.active,
+	ul li:hover {
+	  background-color: #f6f6f6;
+	  a{
+		color: #222;
+	  }
+	}
+	ul li a {
+	  display: block;
+	  padding: 5px 10px;
+	}
+  }
+}
+

@@ -1670,11 +1670,6 @@ if (!class_exists('ERE_Vc_map')) {
                         'group' => esc_html__('Heading Options', 'essential-real-estate')
                     ),
                     array(
-                        'type' => 'hidden',
-                        'param_name' => 'paged',
-                        'value' => '1',
-                    ),
-                    array(
                         'type' => 'textfield',
                         'heading' => __('Extra class name', 'essential-real-estate'),
                         'param_name' => 'el_class',

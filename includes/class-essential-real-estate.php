@@ -379,9 +379,6 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_ere_agent_paging_ajax', $shortcode, 'agent_paging_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_agent_paging_ajax', $shortcode, 'agent_paging_ajax');
 
-            $this->loader->add_action('wp_ajax_ere_agency_paging_ajax', $shortcode, 'agency_paging_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_agency_paging_ajax', $shortcode, 'agency_paging_ajax');
-
             $this->loader->add_action('wp_ajax_ere_property_set_session_view_as_ajax', $shortcode, 'property_set_session_view_as_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_property_set_session_view_as_ajax', $shortcode, 'property_set_session_view_as_ajax');
 

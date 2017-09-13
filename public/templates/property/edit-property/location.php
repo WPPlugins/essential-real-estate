@@ -29,7 +29,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
         <?php } ?>
         <?php if (!in_array("country", $hide_property_fields)) {?>
             <div class="col-sm-4 submit_country_field">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_country" id="country" class="ere-property-country-ajax form-control">
@@ -52,7 +52,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
         <?php } ?>
         <?php if (!in_array("state", $hide_property_fields)) {?>
             <div class="col-sm-4">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="state"><?php esc_html_e('Province / State', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_state" id="state" class="ere-property-state-ajax form-control" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-state'); ?>">
@@ -68,7 +68,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
         <?php } ?>
         <?php if (!in_array("city", $hide_property_fields)) {?>
             <div class="col-sm-4">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_city" id="city" class="ere-property-city-ajax form-control" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-city'); ?>">
@@ -84,7 +84,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
         <?php } ?>
         <?php if (!in_array("neighborhood", $hide_property_fields)) {?>
         <div class="col-sm-4">
-            <div class="form-group">
+            <div class="form-group ere-loading-ajax-wrap">
                 <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
                 <?php if ($location_dropdowns == 1) { ?>
                     <select name="property_neighborhood" id="neighborhood" class="ere-property-neighborhood-ajax form-control" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-neighborhood'); ?>">

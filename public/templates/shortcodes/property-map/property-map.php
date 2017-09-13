@@ -34,7 +34,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
     )
 );
 ?>
-<div id="map-property-single" <?php echo implode(' ', $wrapper_styles); ?>>
+<div id="map-property-single" <?php echo implode(' ', $wrapper_styles); ?> class="text-center">
 </div>
 
 <script>
@@ -166,6 +166,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
         });
         <?php else: ?>
         document.getElementById('map-property-single').append('No Location!');
+        document.getElementById('map-property-single').style.height = '120px';
         <?php endif; ?>
     });
 </script>

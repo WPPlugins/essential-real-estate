@@ -1581,24 +1581,30 @@ select {
 .fa-long-arrow-right:before {
 	content: "\f177" !important;
 }
-.above-archive-agent .archive-agent-action {
+.above-archive-agent .archive-agent-action,
+.agency-action {
 	text-align: left;
 }
-.above-archive-agent .archive-agent-action .archive-agent-action-item:first-child {
+.above-archive-agent .archive-agent-action .archive-agent-action-item:first-child,
+.agency-action .agency-action-item:first-child {
 	margin-left: 5px;
 	margin-right: 0;
 }
-.above-archive-agent .archive-agent-action .sort-agent {
+.above-archive-agent .archive-agent-action .sort-agent,
+.agency-action .sort-agency {
 	text-align: right;
 }
-.archive-agent-action .sort-agent {
+.archive-agent-action .sort-agent,
+.agency-action .sort-agency {
 	margin-left: 5px;
 	margin-right: 0;
 }
-.archive-agent-action .sort-agent a:after {
+.archive-agent-action .sort-agent a:after,
+.agency-action .sort-agency a:after {
 	content: '\200E';
 }
-.archive-agent-action .sort-agent span:after {
+.archive-agent-action .sort-agent span:after,
+.agency-action .sort-agency span:after {
 	left: 20px;
 	right: auto;
 }

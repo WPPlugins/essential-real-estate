@@ -31,6 +31,11 @@ if (!class_exists('ERE_Admin')) {
             $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
             wp_enqueue_script('jquery-tipTip', ERE_PLUGIN_URL . 'admin/assets/js/jquery-tiptip/jquery.tipTip' . $min_suffix . '.js', array('jquery', 'jquery-ui-sortable'), '1.3', true);
             wp_enqueue_script(ERE_PLUGIN_PREFIX . 'admin_js', ERE_PLUGIN_URL . 'admin/assets/js/ere-admin' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+            wp_localize_script(ERE_PLUGIN_PREFIX . 'admin_js', 'ere_admin_vars',
+                array(
+                    'ajax_url' => ERE_AJAX_URL
+                )
+            );
             wp_enqueue_script('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/js/selectize.js', array(), '0.12.3', true);
         }
 
@@ -209,10 +214,7 @@ if (!class_exists('ERE_Admin')) {
          */
         public function register_meta_boxes($configs)
         {
-            $countries = ere_get_countries();
-            $default_country = ere_get_option('default_country', 'US');
             $meta_prefix = ERE_METABOX_PREFIX;
-
             $dec_point = ere_get_option('decimal_separator', '.');
             $format_number='^[0-9]+(['.$dec_point.'][0-9]+)?$';
             $price_unit=array();
@@ -450,27 +452,14 @@ if (!class_exists('ERE_Admin')) {
                                 'col' => '6',
                                 'fields' => array(
                                     array(
-                                        'id' => "{$meta_prefix}property_country",
-                                        'title' => esc_html__('Country', 'essential-real-estate'),
-                                        'default' => $default_country,
-                                        'type' => 'select',
-                                        'options' => $countries,
+                                        'id' => "{$meta_prefix}property_address",
+                                        'title' => esc_html__('Property Address', 'essential-real-estate'),
+                                        'desc' => esc_html__('Full Address', 'essential-real-estate'),
+                                        'type' => 'text',
                                     ),
                                     array(
                                         'id' => "{$meta_prefix}property_zip",
                                         'title' => esc_html__('Zip', 'essential-real-estate'),
-                                        'type' => 'text',
-                                    ),
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'id' => "{$meta_prefix}property_address",
-                                        'title' => esc_html__('Property Address', 'essential-real-estate'),
-                                        'desc' => esc_html__('Full Address', 'essential-real-estate'),
                                         'type' => 'text',
                                     ),
                                 )
@@ -1149,24 +1138,37 @@ if (!class_exists('ERE_Admin')) {
             $selected = wp_get_object_terms($post->ID, $taxonomy, array('fields' => 'ids'));
             $hierarchical = $tax->hierarchical;
             ?>
-            <div id="taxonomy-<?php echo $taxonomy; ?>" class="selectdiv">
+            <div id="taxonomy-<?php echo $taxonomy; ?>" class="selectdiv ere-property-select-meta-box-wrap">
                 <?php if (current_user_can($tax->cap->edit_terms)): ?>
                     <?php
+                    $class='widefat';
+                    if($taxonomy=='property-state')
+                    {
+                        $class.=' ere-property-state-ajax';
+                    }
+                    elseif($taxonomy=='property-city')
+                    {
+                        $class.=' ere-property-city-ajax';
+                    }
+                    elseif(($taxonomy=='property-neighborhood'))
+                    {
+                        $class.=' ere-property-neighborhood-ajax';
+                    }
                     if ($hierarchical) {
                         wp_dropdown_categories(array(
                             'taxonomy' => $taxonomy,
-                            'class' => 'widefat',
+                            'class' => $class,
                             'hide_empty' => false,
                             'name' => "tax_input[$taxonomy][]",
                             'selected' => count($selected) >= 1 ? $selected[0] : '',
                             'orderby' => 'name',
                             'hierarchical' => false,
-                            'show_option_all' => esc_html__('[none]','essential-real-estate')
+                            'show_option_all' => esc_html__('None','essential-real-estate')
                         ));
                     } else {
                         ?>
-                        <select name="<?php echo "tax_input[$taxonomy][]"; ?>" class="widefat">
-                            <option value="0"><?php esc_html_e('[none]','essential-real-estate'); ?></option>
+                        <select name="<?php echo "tax_input[$taxonomy][]"; ?>" class="<?php echo esc_attr($class); ?>" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($post->ID, $taxonomy);?>">
+                            <option value=""><?php esc_html_e('None','essential-real-estate'); ?></option>
                             <?php
                             $terms = get_categories(
                                 array(
@@ -2774,7 +2776,7 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'thankyou_title',
                             'type' => 'text',
                             'title' => esc_html__('Title', 'essential-real-estate'),
-                            'default' => esc_html__('Thank you for purchase', 'essential-real-estate'),
+                            'default' => esc_html__('Thank you for your purchase', 'essential-real-estate'),
                         ),
                         array(
                             'id' => 'thankyou_content',
@@ -2792,7 +2794,7 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'thankyou_title_wire_transfer',
                             'type' => 'text',
                             'title' => esc_html__('Title', 'essential-real-estate'),
-                            'default' => esc_html__('Thank you for purchase', 'essential-real-estate'),
+                            'default' => esc_html__('Thank you for your purchase', 'essential-real-estate'),
                         ),
                         array(
                             'id' => 'thankyou_content_wire_transfer',

@@ -679,9 +679,10 @@
             ere_floor_images();
 
             var ere_get_states_by_country = function () {
-                if( $(".ere-property-country-ajax",css_class_wrap).length )
+                var $this = $(".ere-property-country-ajax",css_class_wrap);
+                if($this.length )
                 {
-                    var selected_country = $(".ere-property-country-ajax",css_class_wrap).val();
+                    var selected_country = $this.val();
                     if(selected_country!='')
                     {
                         $.ajax({
@@ -692,6 +693,10 @@
                                 'country': selected_country,
                                 'type': 0
                             },
+                            beforeSend: function () {
+                                $this.parent().children('.ere-loading').remove();
+                                $this.parent().append('<span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>');
+                            },
                             success: function (response) {
                                 $(".ere-property-state-ajax",css_class_wrap).html(response);
                                 var val_selected = $(".ere-property-state-ajax",css_class_wrap).attr('data-selected');
@@ -699,6 +704,15 @@
                                 {
                                     $(".ere-property-state-ajax",css_class_wrap).val(val_selected);
                                 }
+                                $this.parent().children('.ere-loading').remove();
+                            },
+                            error: function (xhr) {
+                                var err = eval("(" + xhr.responseText + ")");
+                                console.log(err.Message);
+                                $this.parent().children('.ere-loading').remove();
+                            },
+                            complete: function () {
+                                $this.parent().children('.ere-loading').remove();
                             }
                         });
                     }
@@ -711,9 +725,10 @@
             });
 
             var ere_get_cities_by_state = function () {
-                if( $(".ere-property-state-ajax",css_class_wrap).length )
+                var $this = $(".ere-property-state-ajax",css_class_wrap);
+                if( $this.length )
                 {
-                    var selected_state = $(".ere-property-state-ajax",css_class_wrap).val();
+                    var selected_state = $this.val();
                     if(selected_state!='')
                     {
                         $.ajax({
@@ -724,6 +739,10 @@
                                 'state': selected_state,
                                 'type': 0
                             },
+                            beforeSend: function () {
+                                $this.parent().children('.ere-loading').remove();
+                                $this.parent().append('<span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>');
+                            },
                             success: function (response) {
                                 $(".ere-property-city-ajax",css_class_wrap).html(response);
                                 var val_selected = $(".ere-property-city-ajax",css_class_wrap).attr('data-selected');
@@ -731,6 +750,15 @@
                                 {
                                     $(".ere-property-city-ajax",css_class_wrap).val(val_selected);
                                 }
+                                $this.parent().children('.ere-loading').remove();
+                            },
+                            error: function (xhr) {
+                                var err = eval("(" + xhr.responseText + ")");
+                                console.log(err.Message);
+                                $this.parent().children('.ere-loading').remove();
+                            },
+                            complete: function () {
+                                $this.parent().children('.ere-loading').remove();
                             }
                         });
                     }
@@ -743,9 +771,10 @@
             });
 
             var ere_get_neighborhoods_by_city = function () {
-                if( $(".ere-property-city-ajax",css_class_wrap).length )
+                var $this = $(".ere-property-city-ajax",css_class_wrap);
+                if( $this.length )
                 {
-                    var selected_city = $(".ere-property-city-ajax",css_class_wrap).val();
+                    var selected_city = $this.val();
                     if(selected_city!='')
                     {
                         $.ajax({
@@ -756,6 +785,10 @@
                                 'city': selected_city,
                                 'type': 0
                             },
+                            beforeSend: function () {
+                                $this.parent().children('.ere-loading').remove();
+                                $this.parent().append('<span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>');
+                            },
                             success: function (response) {
                                 $(".ere-property-neighborhood-ajax",css_class_wrap).html(response);
                                 var val_selected = $(".ere-property-neighborhood-ajax",css_class_wrap).attr('data-selected');
@@ -763,6 +796,15 @@
                                 {
                                     $(".ere-property-neighborhood-ajax",css_class_wrap).val(val_selected);
                                 }
+                                $this.parent().children('.ere-loading').remove();
+                            },
+                            error: function (xhr) {
+                                var err = eval("(" + xhr.responseText + ")");
+                                console.log(err.Message);
+                                $this.parent().children('.ere-loading').remove();
+                            },
+                            complete: function () {
+                                $this.parent().children('.ere-loading').remove();
                             }
                         });
                     }

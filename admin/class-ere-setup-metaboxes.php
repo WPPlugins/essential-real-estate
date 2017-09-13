@@ -14,8 +14,6 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
         public function meta_boxes_setup()
         {
             global $typenow;
-            $paid_submission_type = ere_get_option('paid_submission_type', 'no');
-
             if ($typenow == 'user_package') {
                 add_action('add_meta_boxes', array($this, 'render_user_package_meta_boxes'));
             }
@@ -26,10 +24,8 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
             if ($typenow == 'trans_log') {
                 add_action('add_meta_boxes', array($this, 'render_trans_log_meta_boxes'));
             }
-            if ($typenow == 'property' && $paid_submission_type == 'per_listing') {
-                add_action('add_meta_boxes', array($this, 'render_property_paid_meta_boxes'));
-            }
             if ($typenow == 'property') {
+                add_action('add_meta_boxes', array($this, 'render_property_meta_boxes'));
                 add_action('save_post', array($this, 'save_property_metaboxes'), 10, 2);
             }
         }
@@ -577,22 +573,36 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                 }
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
             }
-
+            if (isset($_POST['ere']['ere_property_country'])) {
+                $country=$_POST['ere']['ere_property_country'];
+                update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_country', $country);
+            }
             return true;
         }
 
         /**
          * Render property paid meta boxes
          */
-        public function render_property_paid_meta_boxes()
+        public function render_property_meta_boxes()
         {
             add_meta_box(
-                ERE_METABOX_PREFIX . 'paid_submission',
-                esc_html__('Paid Submission', 'essential-real-estate'),
-                array($this, 'paid_submission'),
+                ERE_METABOX_PREFIX . 'property_country',
+                esc_html__('Country', 'essential-real-estate'),
+                array($this, 'property_country'),
                 'property',
-                'side',
-                'high');
+                'side');
+
+            $paid_submission_type = ere_get_option('paid_submission_type', 'no');
+            if($paid_submission_type == 'per_listing')
+            {
+                add_meta_box(
+                    ERE_METABOX_PREFIX . 'paid_submission',
+                    esc_html__('Paid Submission', 'essential-real-estate'),
+                    array($this, 'paid_submission'),
+                    'property',
+                    'side',
+                    'high');
+            }
         }
 
         /**
@@ -616,6 +626,32 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                 <p><?php esc_html_e('View Invoice: ', 'essential-real-estate'); $ere_invoice_admin = new ERE_Invoice_Admin();
                 $ere_invoice_admin->get_invoices_by_property($object->ID); ?>
                 </p>
+            </div>
+            <?php
+        }
+
+        /**
+         * Render Country
+         * @param $object
+         */
+        public function property_country($object)
+        {
+            $property_country = get_post_meta($object->ID, ERE_METABOX_PREFIX . 'property_country', true);
+            $default_country = ere_get_option('default_country', 'US');
+            if(empty($property_country))
+            {
+                $property_country=$default_country;
+            }
+            ?>
+            <div id="property-country-<?php echo $property_country; ?>" class="selectdiv ere-property-select-meta-box-wrap">
+                <select id="ere[ere_property_country]" name="ere[ere_property_country]" class="widefat ere-property-country-ajax">
+                    <?php
+                    $countries = ere_get_countries();
+                    foreach ($countries as $key => $country):
+                        echo '<option ' . selected($property_country, $key, false) . ' value="' . $key . '">' . $country . '</option>';
+                    endforeach;
+                    ?>
+                </select>
             </div>
             <?php
         }

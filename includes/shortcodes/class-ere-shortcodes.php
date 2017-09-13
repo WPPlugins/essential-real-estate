@@ -278,19 +278,6 @@ if (!class_exists('ERE_Shortcode')) {
 			wp_die();
 		}
 
-		/**
-		 * Agency paging
-		 */
-		public function agency_paging_ajax()
-		{
-			$paged = $_REQUEST['paged'];
-			$item_amount = $_REQUEST['items_amount'];
-
-			$short_code = '[ere_agency item_amount="' . $item_amount . '" paged="' . $paged . '" show_paging="true"]';
-			echo do_shortcode($short_code);
-			wp_die();
-		}
-
 		public function property_set_session_view_as_ajax() {
 			$view_as = $_REQUEST['view_as'];
 			if (!empty( $view_as ) && in_array($view_as, array('property-list', 'property-grid'))) {

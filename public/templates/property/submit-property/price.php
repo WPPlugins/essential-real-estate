@@ -66,7 +66,7 @@ global $hide_property_fields;
         <?php
         if (!in_array("property_price_on_call", $hide_property_fields)) {?>
             <div class="col-sm-12">
-                <div class="form-group"
+                <div class="form-group">
                      <div class="checkbox">
                          <label>
                              <input type="checkbox" id="property_price_on_call" name="property_price_on_call"><?php esc_html_e( 'Price on Call', 'essential-real-estate' ); echo ere_required_field( 'property_price_on_call' ); ?>

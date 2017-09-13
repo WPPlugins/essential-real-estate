@@ -115,3 +115,22 @@
 {
     color: #fb6a19 !important;
 }
+.ere-property-select-meta-box-wrap
+{
+    position: relative;
+}
+.ere-loading
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    height: 28px;
+    margin: auto;
+    text-align: center;
+    font-size: 12px;
+    z-index: 9999999;
+    line-height: 28px;
+}

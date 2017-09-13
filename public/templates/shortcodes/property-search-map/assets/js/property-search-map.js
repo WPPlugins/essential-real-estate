@@ -87,8 +87,9 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
         },
         get_states_by_country: function () {
-            if ($('.ere-property-country-ajax', css_class_wrap).length) {
-                var selected_country = $(".ere-property-country-ajax").val();
+            var $this = $(".ere-property-country-ajax",css_class_wrap);
+            if ($this.length) {
+                var selected_country = $this.val();
                 if (selected_country != '') {
                     $.ajax({
                         type: "POST",
@@ -98,20 +99,33 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                             'country': selected_country,
                             'type': 1
                         },
+                        beforeSend: function () {
+                            $('.ere-loading',css_class_wrap).show();
+                        },
                         success: function (response) {
                             $(".ere-property-state-ajax", css_class_wrap).html(response);
                             var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
                             if (val_selected != 'undefined') {
                                 $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                             }
+                            $('.ere-loading',css_class_wrap).hide();
+                        },
+                        error: function (xhr) {
+                            var err = eval("(" + xhr.responseText + ")");
+                            console.log(err.Message);
+                            $('.ere-loading',css_class_wrap).hide();
+                        },
+                        complete: function () {
+                            $('.ere-loading',css_class_wrap).hide();
                         }
                     });
                 }
             }
         },
         get_cities_by_state: function () {
-            if ($('.ere-property-state-ajax', css_class_wrap).length) {
-                var selected_state = $(".ere-property-state-ajax", css_class_wrap).val();
+            var $this = $(".ere-property-state-ajax",css_class_wrap);
+            if ($this.length) {
+                var selected_state = $this.val();
                 if (selected_state != '') {
                     $.ajax({
                         type: "POST",
@@ -121,20 +135,33 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                             'state': selected_state,
                             'type': 1
                         },
+                        beforeSend: function () {
+                            $('.ere-loading',css_class_wrap).show();
+                        },
                         success: function (response) {
                             $(".ere-property-city-ajax", css_class_wrap).html(response);
                             var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
                             if (val_selected != 'undefined') {
                                 $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                             }
+                            $('.ere-loading',css_class_wrap).hide();
+                        },
+                        error: function (xhr) {
+                            var err = eval("(" + xhr.responseText + ")");
+                            console.log(err.Message);
+                            $('.ere-loading',css_class_wrap).hide();
+                        },
+                        complete: function () {
+                            $('.ere-loading',css_class_wrap).hide();
                         }
                     });
                 }
             }
         },
         get_neighborhoods_by_city: function () {
-            if ($(".ere-property-city-ajax", css_class_wrap).length) {
-                var selected_city = $(".ere-property-city-ajax").val();
+            var $this = $(".ere-property-city-ajax",css_class_wrap);
+            if ($this.length) {
+                var selected_city = $this.val();
                 if (selected_city != '') {
                     $.ajax({
                         type: "POST",
@@ -144,12 +171,24 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                             'city': selected_city,
                             'type': 1
                         },
+                        beforeSend: function () {
+                            $('.ere-loading',css_class_wrap).show();
+                        },
                         success: function (response) {
                             $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
                             var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
                             if (val_selected != 'undefined') {
                                 $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                             }
+                            $('.ere-loading',css_class_wrap).hide();
+                        },
+                        error: function (xhr) {
+                            var err = eval("(" + xhr.responseText + ")");
+                            console.log(err.Message);
+                            $('.ere-loading',css_class_wrap).hide();
+                        },
+                        complete: function () {
+                            $('.ere-loading',css_class_wrap).hide();
                         }
                     });
                 }
@@ -281,6 +320,9 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     'status': status,
                     'price_is_slider': price_is_slider
                 },
+                beforeSend: function () {
+                    $('.ere-loading',css_class_wrap).show();
+                },
                 success: function (response) {
                     if(response.slide_html)
                     {
@@ -299,10 +341,15 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         }
                     }
                     ERE_Property_Map_Search.search_map('map_and_content');
+                    $('.ere-loading',css_class_wrap).hide();
                 },
                 error: function (xhr) {
                     var err = eval("(" + xhr.responseText + ")");
                     console.log(err.Message);
+                    $('.ere-loading',css_class_wrap).hide();
+                },
+                complete: function () {
+                    $('.ere-loading',css_class_wrap).hide();
                 }
             });
         },

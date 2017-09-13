@@ -28,7 +28,7 @@ $default_city = ere_get_option('default_city', '');
         <?php } ?>
         <?php if (!in_array("country", $hide_property_fields)) { ?>
             <div class="col-sm-4 submit_country_field">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_country" id="country" class="ere-property-country-ajax form-control">
@@ -48,7 +48,7 @@ $default_city = ere_get_option('default_city', '');
         <?php } ?>
         <?php if (!in_array("state", $hide_property_fields)) { ?>
             <div class="col-sm-4">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="administrative_area_level_1"><?php esc_html_e('Province / State', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="administrative_area_level_1" id="administrative_area_level_1" class="ere-property-state-ajax form-control">
@@ -62,7 +62,7 @@ $default_city = ere_get_option('default_city', '');
         <?php } ?>
         <?php if (!in_array("city", $hide_property_fields)) { ?>
             <div class="col-sm-4">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) {?>
                         <select name="locality" id="city" class="ere-property-city-ajax form-control">
@@ -76,7 +76,7 @@ $default_city = ere_get_option('default_city', '');
         <?php } ?>
         <?php if (!in_array("neighborhood", $hide_property_fields)) { ?>
             <div class="col-sm-4">
-                <div class="form-group">
+                <div class="form-group ere-loading-ajax-wrap">
                     <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="neighborhood" id="neighborhood" class="ere-property-neighborhood-ajax form-control">
