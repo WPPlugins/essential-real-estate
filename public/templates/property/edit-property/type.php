@@ -37,13 +37,13 @@ global $property_data, $property_meta_data, $hide_property_fields;
         <?php } ?>
 
         <?php
-        if (!in_array("property_labels", $hide_property_fields)) { ?>
+        if (!in_array("property_label", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_labels"><?php esc_html_e('Label', 'essential-real-estate');
-                        echo ere_required_field('property_labels'); ?></label>
-                    <select name="property_labels" id="property_labels" class="form-control">
-                        <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-labels'); ?>
+                    <label for="property_label"><?php esc_html_e('Label', 'essential-real-estate');
+                        echo ere_required_field('property_label'); ?></label>
+                    <select name="property_label" id="property_label" class="form-control">
+                        <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-label'); ?>
                     </select>
                 </div>
             </div>

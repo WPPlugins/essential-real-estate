@@ -219,11 +219,11 @@ if (!class_exists('ERE_Property_Admin')) {
          * @param $existing_slug
          * @return string
          */
-        public function modify_property_lable_slug($existing_slug)
+        public function modify_property_label_slug($existing_slug)
         {
-            $property_label_slug = ere_get_option('ere_property_label_slug');
-            if ($property_label_slug) {
-                return $property_label_slug;
+            $property_label_url_slug = ere_get_option('property_label_url_slug');
+            if ($property_label_url_slug) {
+                return $property_label_url_slug;
             }
             return $existing_slug;
         }

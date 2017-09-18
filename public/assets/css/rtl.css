@@ -2001,15 +2001,15 @@ select {
 	border-right: 20px solid #fff;
 	border-left: none;
 }
-.ere-property .property-labels {
+.ere-property .property-label {
 	right: 0;
 	left: auto;
 }
-.ere-property .property-labels p .property-label-bg {
+.ere-property .property-label p .property-label-bg {
 	padding-right: 10px;
 	padding-left: 5px;
 }
-.ere-property .property-labels p .property-label-bg .property-arrow {
+.ere-property .property-label p .property-label-bg .property-arrow {
 	right: 100%;
 	left: auto;
 	border-right-width: 7px;
@@ -2754,18 +2754,18 @@ select {
 .compare-tables.table-striped .property-title {
 	text-align: right;
 }
-.compare-tables.table-striped .property-inner .property-labels {
+.compare-tables.table-striped .property-inner .property-label {
 	right: 18px;
 	left: auto;
 }
-.compare-tables.table-striped .property-inner .property-labels p {
+.compare-tables.table-striped .property-inner .property-label p {
 	text-align: right;
 }
-.compare-tables.table-striped .property-inner .property-labels p .property-label-bg {
+.compare-tables.table-striped .property-inner .property-label p .property-label-bg {
 	padding-right: 10px;
 	padding-left: 5px;
 }
-.compare-tables.table-striped .property-inner .property-labels p .property-label-bg span {
+.compare-tables.table-striped .property-inner .property-label p .property-label-bg span {
 	right: 100%;
 	left: auto;
 	border-right: 7px solid #fb6a19;

@@ -175,11 +175,11 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_filter('ere_property_city_slug', $property_admin, 'modify_property_city_slug');
             $this->loader->add_filter('ere_property_neighborhood_slug', $property_admin, 'modify_property_neighborhood_slug');
             $this->loader->add_filter('ere_property_state_slug', $property_admin, 'modify_property_state_slug');
-            $this->loader->add_filter('ere_property_lable_slug', $property_admin, 'modify_property_lable_slug');
+            $this->loader->add_filter('ere_property_label_slug', $property_admin, 'modify_property_label_slug');
             // Agent Post Type
             $agent_admin = new ERE_Agent_Admin();
             $this->loader->add_filter('ere_agent_slug', $agent_admin, 'modify_agent_slug');
-            $this->loader->add_filter('ere_agencies_slug', $agent_admin, 'modify_agencies_slug');
+            $this->loader->add_filter('ere_agency_slug', $agent_admin, 'modify_agency_slug');
             $this->loader->add_action('restrict_manage_posts', $agent_admin, 'filter_restrict_manage_agent');
             $this->loader->add_filter('parse_query', $agent_admin, 'agent_filter');
 

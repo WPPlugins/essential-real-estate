@@ -9,29 +9,29 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 get_header('ere');
-do_action( 'ere_taxonomy_agencies_before_main_content' );
+do_action( 'ere_taxonomy_agency_before_main_content' );
 ?>
 <div class="ere-agency-single-wrap">
     <div class="ere-agency-single">
         <div class="agency-single container">
             <?php
             /**
-             * ere_taxonomy_agencies_before_summary hook.
+             * ere_taxonomy_agency_before_summary hook.
              */
-            do_action( 'ere_taxonomy_agencies_before_summary' );
+            do_action( 'ere_taxonomy_agency_before_summary' );
             ?>
             <?php
             /**
-             * ere_taxonomy_agencies_summary hook.
+             * ere_taxonomy_agency_summary hook.
              *
-             * @hooked taxonomy_agencies_detail - 10
+             * @hooked taxonomy_agency_detail - 10
              */
-            do_action( 'ere_taxonomy_agencies_summary' ); ?>
+            do_action( 'ere_taxonomy_agency_summary' ); ?>
             <?php
             /**
-             * ere_taxonomy_agencies_after_summary hook.
+             * ere_taxonomy_agency_after_summary hook.
              */
-            do_action( 'ere_taxonomy_agencies_after_summary' );
+            do_action( 'ere_taxonomy_agency_after_summary' );
             ?>
 
         </div>
@@ -40,5 +40,5 @@ do_action( 'ere_taxonomy_agencies_before_main_content' );
 <?php wp_reset_postdata(); ?>
 
 <?php
-do_action( 'ere_taxonomy_agencies_after_main_content' );
+do_action( 'ere_taxonomy_agency_after_main_content' );
 get_footer('ere')?>

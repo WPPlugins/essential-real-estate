@@ -3,7 +3,7 @@
  * @var $atts
  */
 $property_types = $property_status = $property_feature = $property_cities = $property_state =
-$property_neighborhood = $property_labels = $property_featured = $is_carousel = $color_scheme = $category_filter = $filter_style =
+$property_neighborhood = $property_label = $property_featured = $is_carousel = $color_scheme = $category_filter = $filter_style =
 $include_heading = $heading_sub_title = $heading_title = $item_amount =$image_size= $columns_gap = $columns =
 $dots = $nav = $autoplay = $autoplaytimeout = $property_type = $el_class = '';
 extract(shortcode_atts(array(
@@ -13,7 +13,7 @@ extract(shortcode_atts(array(
     'property_cities' => '',
     'property_state' => '',
     'property_neighborhood' => '',
-    'property_labels' => '',
+    'property_label' => '',
     'property_featured' => '',
     'is_carousel' => '',
     'color_scheme' => 'color-dark',
@@ -142,7 +142,7 @@ if ($property_type != '') {
     );
 }
 if (!empty($property_types) || !empty($property_status) || !empty($property_feature) || !empty($property_city)
-    || !empty($property_state) || !empty($property_neighborhood) || !empty($property_labels)
+    || !empty($property_state) || !empty($property_neighborhood) || !empty($property_label)
 ) {
     if (!empty($property_types) && empty($property_type)) {
         $args['tax_query'][] = array(
@@ -192,11 +192,11 @@ if (!empty($property_types) || !empty($property_status) || !empty($property_feat
             'operator' => 'IN'
         );
     }
-    if (!empty($property_labels)) {
+    if (!empty($property_label)) {
         $args['tax_query'][] = array(
-            'taxonomy' => 'property-labels',
+            'taxonomy' => 'property-label',
             'field' => 'slug',
-            'terms' => explode(',', $property_labels),
+            'terms' => explode(',', $property_label),
             'operator' => 'IN'
         );
     }

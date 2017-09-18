@@ -252,7 +252,7 @@ var ERE = ERE || {};
             if ($effect == 'show') {
                 for (var $i = 0; $i < $items.length; $i++) {
                     (function ($index) {
-                        var $delay = 100 * $i;
+                        var $delay = 10 * $i;
                         setTimeout(function () {
                             $($items[$index]).css('opacity', 1);
                             $($items[$index]).css('transform', 'scale(1)');
@@ -387,7 +387,7 @@ var ERE = ERE || {};
                                 property_city: data_contain.data('property-city'),
                                 property_state: data_contain.data('property-state'),
                                 property_neighborhood: data_contain.data('property-neighborhood'),
-                                property_labels: data_contain.data('property-labels'),
+                                property_label: data_contain.data('property-label'),
                                 property_featured: data_contain.data('property-featured'),
                                 author_id: data_contain.data('author-id'),
                                 agent_id: data_contain.data('agent-id')

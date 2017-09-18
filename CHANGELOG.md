@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.3.2 - September 15, 2017
+** New: Allow to search for Agency
+** Fix: Reset paging after filter Property, Agent, My Properties, My Invoices
+
 #### 1.3.1 - September 12, 2017
 ** New: Make link between country, state, city, neighborhood via backend
 ** Fix: Fixed problems with submit Property via frontend on version 1.3

@@ -80,20 +80,18 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'top-agents');
 						</div>
 						<div class="agent-info">
 							<?php if (!empty($agent_name)): ?>
-								<h4 class="agent_name"><a title="<?php echo esc_attr($agent_name) ?>"
+								<h4 class="agent-name"><a title="<?php echo esc_attr($agent_name) ?>"
 														  href="<?php echo esc_url($agent_link) ?>"><?php echo esc_attr($agent_name) ?></a>
 								</h4>
+							<?php endif;
+							if (!empty($agent_position)): ?>
+								<span class="agent-position"><?php echo esc_attr($agent_position) ?></span>
 							<?php endif; ?>
-							<?php if (!empty($agent_position)): ?>
-								<span class="agent_position"><?php echo esc_attr($agent_position) ?></span>
-							<?php endif; ?>
-							<p><?php
-								if ($total_property > 1) {
-									printf(__('<span class="total_property">%d</span> Properties', 'essential-real-estate'), $total_property);
-								} else {
-									printf(__('<span class="total_property">%d</span> Property', 'essential-real-estate'), $total_property);
-								}
-								?></p>
+							<div class="agent-total-properties">
+							<?php
+							printf( _n( '<span class="total-properties accent-color">%s</span> property', '<span class="total-properties accent-color">%s</span> properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
+							?>
+							</div>
 						</div>
 					</div>
 				<?php

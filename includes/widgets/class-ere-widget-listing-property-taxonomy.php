@@ -12,7 +12,7 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
          */
         public function __construct()
         {
-            $this->widget_cssclass = 'ere_widget_listing_property_taxonomy';
+            $this->widget_cssclass = 'ere_widget ere_widget_listing_property_taxonomy';
             $this->widget_description = esc_html__("Display the listing property taxonomy.", 'essential-real-estate');
             $this->widget_id = 'ere_widget_listing_property_taxonomy';
             $this->widget_name = esc_html__('ERE Listing Property Taxonomy', 'essential-real-estate');
@@ -32,11 +32,11 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'options' => array(
                             'type' => esc_html__( 'Type', 'essential-real-estate' ),
                             'status' => esc_html__( 'Status', 'essential-real-estate' ),
-                            'city' => esc_html__( 'City', 'essential-real-estate' ),
-                            'features' => esc_html__( 'Features', 'essential-real-estate' ),
+                            'city' => esc_html__( 'City / Town', 'essential-real-estate' ),
+                            'feature' => esc_html__( 'Features', 'essential-real-estate' ),
                             'neighborhood' => esc_html__( 'Neighborhood', 'essential-real-estate' ),
-                            'state' => esc_html__( 'Province/State', 'essential-real-estate' ),
-                            'labels' => esc_html__( 'Label', 'essential-real-estate' )
+                            'state' => esc_html__( 'Province / State', 'essential-real-estate' ),
+                            'label' => esc_html__( 'Label', 'essential-real-estate' )
                         )
                     ),
                     array(
@@ -83,7 +83,7 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'name' => 'states',
                         'type' => 'select',
                         'multiple'=>true,
-                        'title' => esc_html__('Select Province/States:', 'essential-real-estate'),
+                        'title' => esc_html__('Select Province / State:', 'essential-real-estate'),
                         'options' => $this->get_all_taxonomies('property-state'),
                         'require' => array('element' => 'taxonomy', 'compare'=>'=','value' => array('state'))
                     ),
@@ -92,7 +92,7 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'type' => 'select',
                         'multiple'=>true,
                         'title' => esc_html__('Select Labels:', 'essential-real-estate'),
-                        'options' => $this->get_all_taxonomies('property-labels'),
+                        'options' => $this->get_all_taxonomies('property-label'),
                         'require' => array('element' => 'taxonomy', 'compare'=>'=','value' => array('label'))
                     ),
                     array(

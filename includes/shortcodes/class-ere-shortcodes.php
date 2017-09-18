@@ -243,7 +243,7 @@ if (!class_exists('ERE_Shortcode')) {
 			$property_city= $_REQUEST['property_city'];
 			$property_state= $_REQUEST['property_state'];
 			$property_neighborhood= $_REQUEST['property_neighborhood'];
-			$property_labels= $_REQUEST['property_labels'];
+			$property_label= $_REQUEST['property_label'];
 			$property_featured= $_REQUEST['property_featured'];
 
 			$author_id = $_REQUEST['author_id'];
@@ -254,7 +254,7 @@ if (!class_exists('ERE_Shortcode')) {
 					property_type="' . $property_type . '" property_status="' . $property_status . '"
 					property_feature="' . $property_feature . '" property_city="' . $property_city . '"
 					property_state="' . $property_state . '" property_neighborhood="' . $property_neighborhood . '"
-					property_labels="' . $property_labels . '" property_featured="' . $property_featured . '"
+					property_label="' . $property_label . '" property_featured="' . $property_featured . '"
 				    author_id="' . $author_id . '" agent_id="' . $agent_id . '"]';
 			echo do_shortcode($short_code);
 			wp_die();
@@ -291,7 +291,6 @@ if (!class_exists('ERE_Shortcode')) {
 				$_SESSION['agent_view_as'] = $view_as;
 			}
 		}
-
 	}
 }
 new ERE_Shortcode();

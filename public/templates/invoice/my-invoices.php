@@ -35,7 +35,7 @@ if (function_exists('icl_translate')) {
     $ere_date_language = ICL_LANGUAGE_CODE;
 }
 ?>
-<form method="get">
+<form method="get" action="<?php echo get_page_link();?>">
     <div class="row">
         <div class="col-sm-2">
             <div class="form-group ">

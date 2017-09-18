@@ -63,7 +63,7 @@ $default_city = ere_get_option('default_city', '');
         <?php if (!in_array("city", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group ere-loading-ajax-wrap">
-                    <label for="city"><?php esc_html_e('City', 'essential-real-estate'); ?></label>
+                    <label for="city"><?php esc_html_e('City / Town', 'essential-real-estate'); ?></label>
                     <?php if ($location_dropdowns == 1) {?>
                         <select name="locality" id="city" class="ere-property-city-ajax form-control">
                             <?php ere_get_taxonomy_slug('property-city',$default_city); ?>

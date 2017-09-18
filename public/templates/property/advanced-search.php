@@ -159,14 +159,14 @@ if (isset($status) && !empty($status)) {
     $parameters.=sprintf( __('Status: <strong>%s</strong>; ', 'essential-real-estate'), $status );
 }
 
-//tax query property labels
+//tax query property label
 if (isset($label) && !empty($label)) {
     $tax_query[] = array(
-        'taxonomy' => 'property-labels',
+        'taxonomy' => 'property-label',
         'field' => 'slug',
         'terms' => $label
     );
-    $parameters.=sprintf( __('Labels: <strong>%s</strong>; ', 'essential-real-estate'), $label );
+    $parameters.=sprintf( __('Label: <strong>%s</strong>; ', 'essential-real-estate'), $label );
 }
 
 //initial cities and cities search
@@ -177,7 +177,7 @@ if (!empty($city)) {
         'field' => 'slug',
         'terms' => $city
     );
-    $parameters.=sprintf( __('City: <strong>%s</strong>; ', 'essential-real-estate'), $city );
+    $parameters.=sprintf( __('City / Town: <strong>%s</strong>; ', 'essential-real-estate'), $city );
 }
 
 //bathroom check
@@ -342,7 +342,7 @@ if (!empty($country)) {
     $parameters.=sprintf( __('Country: <strong>%s</strong>; ', 'essential-real-estate'), $country);
 }
 
-/*Search advanced by province/state*/
+/*Search advanced by Province / State*/
 if (!empty($state)) {
     $tax_query[] = array(
         'taxonomy' => 'property-state',
@@ -418,8 +418,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
         <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">
             <div class="ere-heading">
                 <span></span>
-                <p class="uppercase"><?php echo sprintf(__('%s results','essential-real-estate'), $total_post); ?></p>
-                <h2 class="uppercase"><?php esc_html_e( 'Search', 'essential-real-estate' ) ?></h2>
+                <h2 class="uppercase"><?php printf( _n( '%s Result', '%s Results', $total_post, 'essential-real-estate' ), ere_get_format_number( $total_post ) ); ?></h2>
             </div>
             <div class="archive-property-action">
                 <div class="sort-property property-dropdown">

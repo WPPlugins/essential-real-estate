@@ -1,6 +1,6 @@
 <?php
 $layout_style = $property_type = $property_status = $property_feature = $property_cities = $property_state =
-$property_neighborhood = $property_labels = $color_scheme = $item_amount = $include_heading =
+$property_neighborhood = $property_label = $color_scheme = $item_amount = $include_heading =
 $heading_sub_title = $heading_title = $heading_text_align = $property_city = $el_class = '';
 extract(shortcode_atts(array(
     'layout_style' => 'property-list-two-columns',
@@ -10,7 +10,7 @@ extract(shortcode_atts(array(
     'property_cities' => '',
     'property_state' => '',
     'property_neighborhood' => '',
-    'property_labels' => '',
+    'property_label' => '',
     'color_scheme' => 'color-dark',
     'item_amount' => '6',
     'include_heading' => '',
@@ -104,7 +104,7 @@ if (!empty($property_city)) {
     );
 }
 if (!empty($property_type) || !empty($property_status) || !empty($property_feature) || !empty($property_cities)
-    || !empty($property_state) || !empty($property_neighborhood) || !empty($property_labels)
+    || !empty($property_state) || !empty($property_neighborhood) || !empty($property_label)
 ) {
     if (!empty($property_type)) {
         $args['tax_query'][] = array(
@@ -154,11 +154,11 @@ if (!empty($property_type) || !empty($property_status) || !empty($property_featu
             'operator' => 'IN'
         );
     }
-    if (!empty($property_labels)) {
+    if (!empty($property_label)) {
         $args['tax_query'][] = array(
-            'taxonomy' => 'property-labels',
+            'taxonomy' => 'property-label',
             'field' => 'slug',
-            'terms' => explode(',', $property_labels),
+            'terms' => explode(',', $property_label),
             'operator' => 'IN'
         );
     }
@@ -220,7 +220,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                     $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
                     $property_featured = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_featured']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_featured'][0] : '0';
 
-                    $property_label = get_the_terms(get_the_ID(), 'property-labels');
+                    $property_label = get_the_terms(get_the_ID(), 'property-label');
                     $property_item_status = get_the_terms(get_the_ID(), 'property-status');
 
                     $property_link = get_the_permalink();
@@ -250,7 +250,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                                        title="<?php the_title(); ?>"></a>
                                 </div>
                                 <?php if ($property_label || $property_featured): ?>
-                                    <div class="property-labels property-featured">
+                                    <div class="property-label property-featured">
                                         <?php if ($property_featured): ?>
                                             <p class="label-item">
                                                 <span
@@ -260,7 +260,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                                         <?php endif; ?>
                                         <?php if ($property_label): ?>
                                             <?php foreach ($property_label as $label_item): ?>
-                                                <?php $label_color = get_term_meta($label_item->term_id, 'property_labels_color', true); ?>
+                                                <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                                 <p class="label-item">
 														<span class="property-label-bg"
                                                               style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_attr($label_item->name) ?>

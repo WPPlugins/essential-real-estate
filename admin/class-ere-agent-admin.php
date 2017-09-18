@@ -20,7 +20,7 @@ if (!class_exists('ERE_Agent_Admin')) {
             $columns['title'] = esc_html__('Name', 'essential-real-estate');
             $columns['email'] =esc_html__('Email', 'essential-real-estate');
             $columns['mobile'] =  esc_html__('Mobile', 'essential-real-estate');
-            $columns['agencies'] =esc_html__('Agencies', 'essential-real-estate');
+            $columns['agency'] =esc_html__('Agency', 'essential-real-estate');
             $new_columns = array();
             foreach ( $columns as $key => $value ) {
                 $new_columns[$key] = $value;
@@ -66,8 +66,8 @@ if (!class_exists('ERE_Agent_Admin')) {
                         echo '&ndash;';
                     }
                     break;
-                case 'agencies':
-                    $cate = ere_admin_taxonomy_terms($post->ID, 'agencies', 'agent');
+                case 'agency':
+                    $cate = ere_admin_taxonomy_terms($post->ID, 'agency', 'agent');
                     $allowed_html = array(
                         'a' => array(
                             'href' => array(),
@@ -116,11 +116,11 @@ if (!class_exists('ERE_Agent_Admin')) {
          * @param $existing_slug
          * @return string
          */
-        public function modify_agencies_slug($existing_slug)
+        public function modify_agency_slug($existing_slug)
         {
-            $agencies_url_slug = ere_get_option('agencies_url_slug');
-            if ($agencies_url_slug) {
-                return $agencies_url_slug;
+            $agency_url_slug = ere_get_option('agency_url_slug');
+            if ($agency_url_slug) {
+                return $agency_url_slug;
             }
             return $existing_slug;
         }
@@ -243,7 +243,7 @@ if (!class_exists('ERE_Agent_Admin')) {
             global $typenow;
             $post_type = 'agent';
             if ($typenow == $post_type) {
-                $taxonomy='agencies';
+                $taxonomy='agency';
                 $selected      = isset($_GET[$taxonomy]) ? $_GET[$taxonomy] : '';
                 $info_taxonomy = get_taxonomy($taxonomy);
                 wp_dropdown_categories(array(
@@ -268,7 +268,7 @@ if (!class_exists('ERE_Agent_Admin')) {
             $q_vars    = &$query->query_vars;
             if ($pagenow == 'edit.php' && isset($q_vars['post_type']) && $q_vars['post_type'] == $post_type)
             {
-                $taxonomy='agencies';
+                $taxonomy='agency';
                 if (isset($q_vars[$taxonomy]) && is_numeric($q_vars[$taxonomy]) && $q_vars[$taxonomy] != 0) {
                     $term = get_term_by('id', $q_vars[$taxonomy], $taxonomy);
                     $q_vars[$taxonomy] = $term->slug;

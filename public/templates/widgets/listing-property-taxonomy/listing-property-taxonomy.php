@@ -14,7 +14,7 @@ switch ($taxonomy) {
     case 'city':
         $taxonomy_items = array_key_exists('cities', $extra) ? $extra['cities'] : array();
         break;
-    case 'features':
+    case 'feature':
         $taxonomy_items = array_key_exists('features', $extra) ? $extra['features'] : array();
         break;
     case 'neighborhood':
@@ -23,7 +23,7 @@ switch ($taxonomy) {
     case 'state':
         $taxonomy_items = array_key_exists('states', $extra) ? $extra['states'] : array();
         break;
-    case 'labels':
+    case 'label':
         $taxonomy_items = array_key_exists('labels', $extra) ? $extra['labels'] : array();
         break;
     default:

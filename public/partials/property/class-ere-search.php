@@ -127,10 +127,10 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            //tax query property labels
+            //tax query property label
             if (!empty($label)) {
                 $tax_query[] = array(
-                    'taxonomy' => 'property-labels',
+                    'taxonomy' => 'property-label',
                     'field' => 'slug',
                     'terms' => $label
                 );
@@ -302,7 +302,7 @@ if (!class_exists('ERE_Search')) {
                     'compare' => '=',
                 );
             }
-            /*Search advanced by province/state*/
+            /*Search advanced by Province / State*/
             if (!empty($state)) {
                 $tax_query[] = array(
                     'taxonomy' => 'property-state',
@@ -499,10 +499,10 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            //tax query property labels
+            //tax query property label
             if (!empty($label)) {
                 $tax_query[] = array(
-                    'taxonomy' => 'property-labels',
+                    'taxonomy' => 'property-label',
                     'field' => 'slug',
                     'terms' => $label
                 );
@@ -674,7 +674,7 @@ if (!class_exists('ERE_Search')) {
                     'compare' => '=',
                 );
             }
-            /*Search advanced by province/state*/
+            /*Search advanced by Province / State*/
             if (!empty($state)) {
                 $tax_query[] = array(
                     'taxonomy' => 'property-state',

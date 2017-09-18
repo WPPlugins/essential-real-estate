@@ -24,11 +24,11 @@ if ($other_agent_layout_style == 'agent-slider') {
 	$agent_show_paging = '';
 }
 
-$agencies = ere_get_option('agent_agencies', '');
-if (!empty($agencies)) {
-	$agencies = implode(",", $agencies);
+$agency = ere_get_option('agent_agency', '');
+if (!empty($agency)) {
+	$agency = implode(",", $agency);
 }
-$agent_shortcode = '[ere_agent agencies = "' . $agencies . '" layout_style = "' . $other_agent_layout_style . '"
+$agent_shortcode = '[ere_agent agency = "' . $agency . '" layout_style = "' . $other_agent_layout_style . '"
     item_amount="' . $other_agents_item_amount . '" items="' . $other_agent_column_lg . '"
     items_md="' . $other_agent_column_md . '" items_sm="' . $other_agent_column_sm . '" 
     items_xs="' . $other_agent_column_xs . '" items_mb="' . $other_agent_column_mb . '" 

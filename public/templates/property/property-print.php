@@ -53,7 +53,7 @@ $page_name = get_bloginfo('name', '');
 
 $property_meta_data = get_post_custom($property_id);
 
-$property_label = get_the_terms($property_id, 'property-labels');
+$property_label = get_the_terms($property_id, 'property-label');
 $property_label_arr = array();
 if ($property_label) {
     foreach ($property_label as $label) {
@@ -363,7 +363,7 @@ $measurement_units = ere_get_measurement_units();
 
                     <?php if (count($property_label_arr) > 0): ?>
                         <li>
-                            <strong><?php esc_html_e('Labels', 'essential-real-estate'); ?></strong>
+                            <strong><?php esc_html_e('Label', 'essential-real-estate'); ?></strong>
                             <?php if ($property_label_arr): ?>
                                 <span><?php echo join(', ', $property_label_arr) ?></span><?php endif; ?>
                         </li>

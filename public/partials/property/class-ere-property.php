@@ -319,8 +319,8 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 					wp_set_object_terms( $property_id, intval( $_POST['property_status'] ), 'property-status' );
 				}
 
-				if ( isset( $_POST['property_labels'] ) && ( $_POST['property_labels'] != '-1' ) ) {
-					wp_set_object_terms( $property_id, intval( $_POST['property_labels'] ), 'property-labels' );
+				if ( isset( $_POST['property_label'] ) && ( $_POST['property_label'] != '-1' ) ) {
+					wp_set_object_terms( $property_id, intval( $_POST['property_label'] ), 'property-label' );
 				}
 
 				if ( isset( $_POST['locality'] ) ) {

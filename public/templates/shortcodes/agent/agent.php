@@ -2,11 +2,11 @@
 /**
  * @var $atts
  */
-$agencies = $layout_style = $item_amount = $items = $image_size = $show_paging = $dots = $nav = $nav_position = $autoplay = $autoplaytimeout =
+$agency = $layout_style = $item_amount = $items = $image_size = $show_paging = $dots = $nav = $nav_position = $autoplay = $autoplaytimeout =
 $items_md = $items_sm = $items_xs = $items_mb = $paged = $post_not_in = $el_class = '';
 
 extract(shortcode_atts(array(
-	'agencies'        => '',
+	'agency'        => '',
 	'layout_style'    => 'agent-slider',
 	'item_amount'     => '12',
 	'items'           => '4',
@@ -62,7 +62,6 @@ if ($layout_style == 'agent-slider') {
 	$owl_responsive_attributes[] = '"1200" : {"items" : ' . $items . ', "margin": 30}';
 
 	$owl_attributes = array(
-		'"autoHeight": true',
 		'"dots": ' . ($dots ? 'true' : 'false'),
 		'"nav": ' . ($nav ? 'true' : 'false'),
 		'"autoplay": ' . ($autoplay ? 'true' : 'false'),
@@ -87,12 +86,12 @@ $args = array(
 	'post__not_in'   => array($post_not_in)
 );
 
-if ($agencies != '') {
+if ($agency != '') {
 	$args['tax_query'] = array(
 		array(
-			'taxonomy' => 'agencies',
+			'taxonomy' => 'agency',
 			'field'    => 'slug',
-			'terms'    => explode(',', $agencies),
+			'terms'    => explode(',', $agency),
 			'operator' => 'IN'
 		)
 	);
@@ -200,11 +199,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 								<span class="fw-normal"><?php
 									$ere_property = new ERE_Property();
 									$total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_user_id);
-									if ($total_property > 1) {
-										printf(__('%s properties', 'essential-real-estate'), $total_property);
-									} else {
-										printf(__('%s property', 'essential-real-estate'), $total_property);
-									}
+									printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
 									?></span>
 								<?php if (!empty($agent_description) && ($layout_style == 'agent-list')): ?>
 									<p><?php echo esc_attr($agent_description) ?></p>

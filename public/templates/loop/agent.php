@@ -64,11 +64,7 @@ if ($default_avatar != '') {
                 <?php endif; ?>
                 <span class="fw-normal"><?php
                     $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_user_id);
-                    if ($total_property > 1) {
-                        printf(__('%s properties', 'essential-real-estate'), $total_property);
-                    } else {
-                        printf(__('%s property', 'essential-real-estate'), $total_property);
-                    }
+                    printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
                     ?></span>
                 <?php if (!empty($agent_description)): ?>
                     <p class="fs-12 line-2x"><?php echo esc_attr($agent_description) ?></p>

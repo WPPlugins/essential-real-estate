@@ -41,7 +41,7 @@ if (!empty($property_ids)) {
 			}
 		}
 
-		$property_label = get_the_terms(get_the_ID(), 'property-labels');
+		$property_label = get_the_terms(get_the_ID(), 'property-label');
 		$property_label_arr = array();
 		if ($property_label) {
 			foreach ($property_label as $label) {
@@ -91,10 +91,10 @@ if (!empty($property_ids)) {
 							</div>';
 		//https://www.sociomantic.com/blog/2010/07/html-onerror-the-good-the-bad-and-the-ugly/#.WbEbE7JJaUk
 		if (!empty($property_label)) {
-			$property_item .= '<div class="property-labels">';
+			$property_item .= '<div class="property-label">';
 			foreach ($property_label as $label_item):
 				if (!empty($property_label)) {
-					$label_color = get_term_meta($label_item->term_id, 'property_labels_color', true);
+					$label_color = get_term_meta($label_item->term_id, 'property_label_color', true);
 					$property_item .= '<p class="label-item">
 											<span class="property-label-bg" style="background-color: '. esc_attr($label_color).' !important;">
 												' . $label_item->name . '

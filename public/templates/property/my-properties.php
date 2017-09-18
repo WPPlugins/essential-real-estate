@@ -71,7 +71,7 @@ $user_id = $current_user->ID;
                 <?php printf(__('Hidden (%s)', 'essential-real-estate'),$total_hidden);?></a>
         </li>
     </ul>
-    <form method="get" class="form-inline ere-my-properties-search">
+    <form method="get" action="<?php echo get_page_link();?>" class="form-inline ere-my-properties-search">
         <div class="form-group">
             <label class="sr-only" for="property_status"><?php esc_html_e('Property Status', 'essential-real-estate');?></label>
             <select name="property_status" id="property_status" class="form-control" title="<?php esc_html_e('Property Status', 'essential-real-estate') ?>">

@@ -565,19 +565,19 @@
 .ere-property .property-active-hover .property-action {
 	opacity: 1;
 }
-.ere-property .property-labels {
+.ere-property .property-label {
 	position: absolute;
 	left: 0;
 	top: 15px;
 	font-size: 0;
 	z-index: 3;
 }
-.ere-property .property-labels p {
+.ere-property .property-label p {
 	margin-bottom: 5px;
 	color: #fff;
 	font-weight: 400;
 }
-.ere-property .property-labels p .property-label-bg {
+.ere-property .property-label p .property-label-bg {
 	display: inline-block;
 	background-color: #fb6a19;
 	padding-left: 10px;
@@ -586,7 +586,7 @@
 	line-height: 19px;
 	font-size: 12px;
 }
-.ere-property .property-labels p .property-label-bg .property-arrow {
+.ere-property .property-label p .property-label-bg .property-arrow {
 	position: absolute;
 	content: '';
 	display: block;

@@ -11,7 +11,7 @@ if (!class_exists('ERE_Widget_Login_Menu')) {
 		 */
 		public function __construct()
 		{
-			$this->widget_cssclass = 'ere_widget_login_menu';
+			$this->widget_cssclass = 'ere_widget ere_widget_login_menu';
 			$this->widget_description = esc_html__("Show Login and Logout menu.", 'essential-real-estate');
 			$this->widget_id = 'ere_widget_login_menu';
 			$this->widget_name = esc_html__('ERE Login Menu', 'essential-real-estate');

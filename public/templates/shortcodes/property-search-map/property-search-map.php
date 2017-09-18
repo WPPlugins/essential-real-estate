@@ -10,8 +10,8 @@
  */
 $show_status_tab = $title_enable = $address_enable = $city_enable = $type_enable = $status_enable = $bedrooms_enable =
 $bathrooms_enable = $price_enable = $price_is_slider = $area_enable = $area_is_slider = $land_area_enable = $land_area_is_slider = $map_search_enable = $advanced_search_enable =
-$country_enable = $state_enable = $neighborhood_enable = $labels_enable = $garage_enable =
-$property_identity_enable = $other_features_enable = $color_scheme = $el_class = $request_city = $item_amount = '';
+$country_enable = $state_enable = $neighborhood_enable = $label_enable = $garage_enable =
+$property_identity_enable = $other_features_enable = $color_scheme = $el_class = $request_city = $item_amount = $show_advanced_search_btn='';
 extract(shortcode_atts(array(
     'show_status_tab' => 'true',
     'status_enable' => 'true',
@@ -30,10 +30,11 @@ extract(shortcode_atts(array(
     'area_is_slider' => '',
     'land_area_enable' => '',
     'land_area_is_slider' => '',
-    'labels_enable' => '',
+    'label_enable' => '',
     'garage_enable' => '',
     'property_identity_enable' => '',
     'other_features_enable' => '',
+    'show_advanced_search_btn' => 'true',
     'item_amount' => '18',
     'el_class' => '',
 ), $atts));
@@ -155,7 +156,7 @@ $map_ID = 'ere_result_map-' . rand();
                             <?php endif; ?>
                             <div class="row">
                                 <?php
-                                $search_fields = ere_get_option('search_fields', array('property_status', 'property_type', 'property_title', 'property_address', 'property_country', 'property_state', 'property_city', 'property_neighborhood', 'property_bedrooms', 'property_bathrooms', 'property_price', 'property_size', 'property_land', 'property_labels', 'property_garage', 'property_identity', 'property_feature'));
+                                $search_fields = ere_get_option('search_fields', array('property_status', 'property_type', 'property_title', 'property_address', 'property_country', 'property_state', 'property_city', 'property_neighborhood', 'property_bedrooms', 'property_bathrooms', 'property_price', 'property_size', 'property_land', 'property_label', 'property_garage', 'property_identity', 'property_feature'));
                                 if ($search_fields): foreach ($search_fields as $field) {
                                     switch ($field) {
                                         case 'property_status':
@@ -272,8 +273,8 @@ $map_ID = 'ere_result_map-' . rand();
                                                 ));
                                             }
                                             break;
-                                        case 'property_labels':
-                                            if ($labels_enable == 'true') {
+                                        case 'property_label':
+                                            if ($label_enable == 'true') {
                                                 ere_get_template('property/search-fields/' . $field . '.php', array(
                                                     'css_class_field' => $css_class_field,
                                                     'request_label' => $request_label
@@ -308,6 +309,7 @@ $map_ID = 'ere_result_map-' . rand();
                                     }
                                 }
                                 endif;
+                                if($show_advanced_search_btn=='true'):
                                 ?>
                                 <div
                                     class="<?php echo esc_attr($css_class_field); ?> form-group submit-search-form pull-right">
@@ -315,6 +317,7 @@ $map_ID = 'ere_result_map-' . rand();
                                         <?php esc_html_e('Advanced Search', 'essential-real-estate') ?>
                                     </button>
                                 </div>
+                                <?php endif;?>
                             </div>
                         </div>
                         <span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>

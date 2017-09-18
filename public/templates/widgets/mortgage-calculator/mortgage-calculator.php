@@ -51,7 +51,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'mortgage-calculator', 'ere_mc_vars',
 		</div>
 		<button id="btn_mc"
 				class="btn btn-md btn-dark btn-classic btn-block"><?php esc_html_e('Calculate', 'essential-real-estate'); ?></button>
-		<div class="mc-output mg-top-20">
+		<div class="mc-output">
 		</div>
 	</div>
 </div>

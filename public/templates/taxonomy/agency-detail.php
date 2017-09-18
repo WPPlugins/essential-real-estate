@@ -1,26 +1,26 @@
 <?php
-$agencies_term = get_term_by( 'slug', get_query_var( 'term' ), get_query_var( 'taxonomy' ) );
-$agencies_content = get_term_meta( $agencies_term->term_id, 'agencies_des', true );
-$agencies_address = get_term_meta( $agencies_term->term_id, 'agencies_address', true );
-$agencies_map_address = get_term_meta( $agencies_term->term_id, 'agencies_map_address', true );
+$agency_term = get_term_by( 'slug', get_query_var( 'term' ), get_query_var( 'taxonomy' ) );
+$agency_content = get_term_meta( $agency_term->term_id, 'agency_des', true );
+$agency_address = get_term_meta( $agency_term->term_id, 'agency_address', true );
+$agency_map_address = get_term_meta( $agency_term->term_id, 'agency_map_address', true );
 
-$agencies_email = get_term_meta( $agencies_term->term_id, 'agencies_email', true );
-$agencies_mobile_number = get_term_meta( $agencies_term->term_id, 'agencies_mobile_number', true );
-$agencies_fax_number = get_term_meta( $agencies_term->term_id, 'agencies_fax_number', true );
+$agency_email = get_term_meta( $agency_term->term_id, 'agency_email', true );
+$agency_mobile_number = get_term_meta( $agency_term->term_id, 'agency_mobile_number', true );
+$agency_fax_number = get_term_meta( $agency_term->term_id, 'agency_fax_number', true );
 
-$agencies_licenses = get_term_meta( $agencies_term->term_id, 'agencies_licenses', true );
+$agency_licenses = get_term_meta( $agency_term->term_id, 'agency_licenses', true );
 
-$agencies_office_number = get_term_meta( $agencies_term->term_id, 'agencies_office_number', true );
-$agencies_website_url = get_term_meta( $agencies_term->term_id, 'agencies_website_url', true );
-$agencies_vimeo_url = get_term_meta( $agencies_term->term_id, 'agencies_vimeo_url', true );
-$agencies_facebook_url = get_term_meta( $agencies_term->term_id, 'agencies_facebook_url', true );
-$agencies_twitter_url = get_term_meta( $agencies_term->term_id, 'agencies_twitter_url', true );
-$agencies_googleplus_url = get_term_meta( $agencies_term->term_id, 'agencies_googleplus_url', true );
-$agencies_linkedin_url = get_term_meta( $agencies_term->term_id, 'agencies_linkedin_url', true );
-$agencies_pinterest_url = get_term_meta( $agencies_term->term_id, 'agencies_pinterest_url', true );
-$agencies_instagram_url = get_term_meta( $agencies_term->term_id, 'agencies_instagram_url', true );
-$agencies_skype = get_term_meta( $agencies_term->term_id, 'agencies_skype', true );
-$agencies_youtube_url = get_term_meta( $agencies_term->term_id, 'agencies_youtube_url', true );
+$agency_office_number = get_term_meta( $agency_term->term_id, 'agency_office_number', true );
+$agency_website_url = get_term_meta( $agency_term->term_id, 'agency_website_url', true );
+$agency_vimeo_url = get_term_meta( $agency_term->term_id, 'agency_vimeo_url', true );
+$agency_facebook_url = get_term_meta( $agency_term->term_id, 'agency_facebook_url', true );
+$agency_twitter_url = get_term_meta( $agency_term->term_id, 'agency_twitter_url', true );
+$agency_googleplus_url = get_term_meta( $agency_term->term_id, 'agency_googleplus_url', true );
+$agency_linkedin_url = get_term_meta( $agency_term->term_id, 'agency_linkedin_url', true );
+$agency_pinterest_url = get_term_meta( $agency_term->term_id, 'agency_pinterest_url', true );
+$agency_instagram_url = get_term_meta( $agency_term->term_id, 'agency_instagram_url', true );
+$agency_skype = get_term_meta( $agency_term->term_id, 'agency_skype', true );
+$agency_youtube_url = get_term_meta( $agency_term->term_id, 'agency_youtube_url', true );
 
 $enable_agents_of_agency = ere_get_option( 'enable_agents_of_agency', '1' );
 
@@ -30,9 +30,9 @@ $args = array(
     'post_status'    => 'publish',
     'tax_query' => array(
         array(
-            'taxonomy' => 'agencies',
+            'taxonomy' => 'agency',
             'field'    => 'slug',
-            'terms'    => array($agencies_term->slug),
+            'terms'    => array($agency_term->slug),
             'operator' => 'IN'
         )
     )
@@ -53,14 +53,14 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id_arr, $au
 
 
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'taxonomy-agencies', ERE_PLUGIN_URL . 'public/assets/js/agent/ere-taxonomy-agencies' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+wp_enqueue_script(ERE_PLUGIN_PREFIX . 'taxonomy-agency', ERE_PLUGIN_URL . 'public/assets/js/agent/ere-taxonomy-agency' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_enqueue_style(ERE_PLUGIN_PREFIX . 'taxonomy-agencies', ERE_PLUGIN_URL . 'public/assets/css/taxonomy-agencies' . $min_suffix . '.css');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'taxonomy-agency', ERE_PLUGIN_URL . 'public/assets/css/taxonomy-agency' . $min_suffix . '.css');
 ?>
     <div class="agency-single-info row">
 <?php
-$logo_src = get_term_meta($agencies_term->term_id, 'agencies_logo', true);
+$logo_src = get_term_meta($agency_term->term_id, 'agency_logo', true);
 if ($logo_src && !empty($logo_src['url'])) {
     $logo_src = $logo_src['url'];
 }
@@ -71,8 +71,8 @@ if (!empty($logo_src)) :
             <img width="<?php echo esc_attr($width) ?>"
                  height="<?php echo esc_attr($height) ?>"
                  src="<?php echo esc_url($logo_src) ?>"
-                 alt="<?php echo esc_attr($agencies_term->name) ?>"
-                 title="<?php echo esc_attr($agencies_term->name) ?>">
+                 alt="<?php echo esc_attr($agency_term->name) ?>"
+                 title="<?php echo esc_attr($agency_term->name) ?>">
         </div>
     </div>
     <div class="agency-content col-md-5 col-sm-7 xs-pd-top-60">
@@ -80,12 +80,12 @@ if (!empty($logo_src)) :
     <div class="agency-content col-md-8 col-sm-12">
 <?php endif; ?>
     <div class="agency-content-top agency-title mg-bottom-25">
-        <?php if (!empty($agencies_term->name)): ?>
-            <h2 class="fs-32 fw-semi-bold heading-color mg-bottom-10"><?php echo esc_attr($agencies_term->name) ?></h2>
+        <?php if (!empty($agency_term->name)): ?>
+            <h2 class="fs-32 fw-semi-bold heading-color mg-bottom-10"><?php echo esc_attr($agency_term->name) ?></h2>
         <?php endif; ?>
-        <?php if (!empty($agencies_address)): ?>
+        <?php if (!empty($agency_address)): ?>
             <div class="agency-address fw-medium fs-16">
-                <span><?php echo esc_attr($agencies_address) ?></span>
+                <span><?php echo esc_attr($agency_address) ?></span>
             </div>
         <?php endif; ?>
     </div>
@@ -97,98 +97,98 @@ if (!empty($logo_src)) :
         </div>
         <div class="agency-data-item agency-data-agent">
             <span class="agency-data-item-title accent-color"><?php esc_html_e('Agents', 'essential-real-estate'); ?>: </span>
-            <span><?php echo esc_attr($agencies_term->count) ?></span>
+            <span><?php echo esc_attr($agency_term->count) ?></span>
         </div>
-        <?php if (!empty($agencies_licenses)): ?>
+        <?php if (!empty($agency_licenses)): ?>
             <div class="agency-data-item agency-data-licenses">
                 <span class="agency-data-item-title accent-color"><?php esc_html_e('Licenses', 'essential-real-estate'); ?>: </span>
-                <span><?php echo esc_attr($agencies_licenses) ?></span>
+                <span><?php echo esc_attr($agency_licenses) ?></span>
             </div>
         <?php endif; ?>
     </div>
     <div class="agency-contact fw-normal">
         <div class="agency-info">
-            <?php if (!empty($agencies_office_number)): ?>
+            <?php if (!empty($agency_office_number)): ?>
                 <div class="agency-info-item agency-office-number">
                             <span class="agency-info-title heading-color"><i
                                     class="fa fa-phone accent-color"></i> <?php esc_html_e('Phone', 'essential-real-estate') ?>: </span>
-                    <span class="agency-info-value"><?php echo esc_attr($agencies_office_number) ?></span>
+                    <span class="agency-info-value"><?php echo esc_attr($agency_office_number) ?></span>
                 </div>
             <?php endif; ?>
-            <?php if (!empty($agencies_mobile_number)): ?>
+            <?php if (!empty($agency_mobile_number)): ?>
                 <div class="agency-info-item agency-mobile-number">
                             <span class="agency-info-title heading-color"><i
                                     class="fa fa-mobile-phone accent-color"></i> <?php esc_html_e('Mobile', 'essential-real-estate') ?>: </span>
-                    <span class="agency-info-value"><?php echo esc_attr($agencies_mobile_number) ?></span>
+                    <span class="agency-info-value"><?php echo esc_attr($agency_mobile_number) ?></span>
                 </div>
             <?php endif; ?>
-            <?php if (!empty($agencies_fax_number)): ?>
+            <?php if (!empty($agency_fax_number)): ?>
                 <div class="agency-info-item agency-fax-number">
                             <span class="agency-info-title heading-color"><i
                                     class="fa fa-print accent-color"></i> <?php esc_html_e('Fax', 'essential-real-estate') ?>: </span>
-                    <span class="agency-info-value"><?php echo esc_attr($agencies_fax_number) ?></span>
+                    <span class="agency-info-value"><?php echo esc_attr($agency_fax_number) ?></span>
                 </div>
             <?php endif; ?>
-            <?php if (!empty($agencies_website_url)): ?>
+            <?php if (!empty($agency_website_url)): ?>
                 <div class="agency-info-item agency-website">
                             <span class="agency-info-title heading-color"><i
                                     class="fa fa-external-link-square accent-color"></i> <?php esc_html_e('Website', 'essential-real-estate') ?>: </span>
-                    <a href="<?php echo esc_url($agencies_website_url) ?>" title=""
-                       class="agency-info-value"><?php echo esc_url($agencies_website_url) ?></a>
+                    <a href="<?php echo esc_url($agency_website_url) ?>" title=""
+                       class="agency-info-value"><?php echo esc_url($agency_website_url) ?></a>
                 </div>
             <?php endif; ?>
-            <?php if (!empty($agencies_email)): ?>
+            <?php if (!empty($agency_email)): ?>
                 <div class="agency-info-item agency-email">
                             <span class="agency-info-title heading-color"><i
                                     class="fa fa-envelope accent-color"></i> <?php esc_html_e('Email', 'essential-real-estate') ?>: </span>
-                    <span class="agency-info-value"><?php echo esc_attr($agencies_email) ?></span>
+                    <span class="agency-info-value"><?php echo esc_attr($agency_email) ?></span>
                 </div>
             <?php endif; ?>
         </div>
     </div>
     <div class="agency-social">
-        <?php if (!empty($agencies_facebook_url)): ?>
-            <a title="Facebook" href="<?php echo esc_url($agencies_facebook_url); ?>">
+        <?php if (!empty($agency_facebook_url)): ?>
+            <a title="Facebook" href="<?php echo esc_url($agency_facebook_url); ?>">
                 <i class="fa fa-facebook"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_twitter_url)): ?>
-            <a title="Twitter" href="<?php echo esc_url($agencies_twitter_url); ?>">
+        <?php if (!empty($agency_twitter_url)): ?>
+            <a title="Twitter" href="<?php echo esc_url($agency_twitter_url); ?>">
                 <i class="fa fa-twitter"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_googleplus_url)): ?>
-            <a title="Google Plus" href="<?php echo esc_url($agencies_googleplus_url); ?>">
+        <?php if (!empty($agency_googleplus_url)): ?>
+            <a title="Google Plus" href="<?php echo esc_url($agency_googleplus_url); ?>">
                 <i class="fa fa-google-plus"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_skype)): ?>
-            <a title="Skype" href="skype:<?php echo esc_url($agencies_skype); ?>?call">
+        <?php if (!empty($agency_skype)): ?>
+            <a title="Skype" href="skype:<?php echo esc_url($agency_skype); ?>?call">
                 <i class="fa fa-skype"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_linkedin_url)): ?>
-            <a title="Linkedin" href="<?php echo esc_url($agencies_linkedin_url); ?>">
+        <?php if (!empty($agency_linkedin_url)): ?>
+            <a title="Linkedin" href="<?php echo esc_url($agency_linkedin_url); ?>">
                 <i class="fa fa-linkedin"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_pinterest_url)): ?>
-            <a title="Pinterest" href="<?php echo esc_url($agencies_pinterest_url); ?>">
+        <?php if (!empty($agency_pinterest_url)): ?>
+            <a title="Pinterest" href="<?php echo esc_url($agency_pinterest_url); ?>">
                 <i class="fa fa-pinterest"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_instagram_url)): ?>
-            <a title="Instagram" href="<?php echo esc_url($agencies_instagram_url); ?>">
+        <?php if (!empty($agency_instagram_url)): ?>
+            <a title="Instagram" href="<?php echo esc_url($agency_instagram_url); ?>">
                 <i class="fa fa-instagram"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_youtube_url)): ?>
-            <a title="Youtube" href="<?php echo esc_url($agencies_youtube_url); ?>">
+        <?php if (!empty($agency_youtube_url)): ?>
+            <a title="Youtube" href="<?php echo esc_url($agency_youtube_url); ?>">
                 <i class="fa fa-youtube-play"></i>
             </a>
         <?php endif; ?>
-        <?php if (!empty($agencies_vimeo_url)): ?>
-            <a title="Vimeo" href="<?php echo esc_url($agencies_vimeo_url); ?>">
+        <?php if (!empty($agency_vimeo_url)): ?>
+            <a title="Vimeo" href="<?php echo esc_url($agency_vimeo_url); ?>">
                 <i class="fa fa-vimeo"></i>
             </a>
         <?php endif; ?>
@@ -197,11 +197,11 @@ if (!empty($logo_src)) :
     <div class="contact-agency col-md-4 col-sm-12 sm-pd-top-60">
         <div class="contact-agency-title">
             <h4 class="uppercase fw-semi-bold fs-18 mg-bottom-30"><i
-                    class="icon-mail-envelope-open6 accent-color"></i> <?php esc_html_e('Contact This Company', 'essential-real-estate'); ?>
+                    class="icon-mail-envelope-open6 accent-color"></i> <?php esc_html_e('Contact Agency', 'essential-real-estate'); ?>
             </h4>
         </div>
         <form method="post" enctype="multipart/form-data" action="" id="contact-agent-form">
-            <input type="hidden" name="target_email" value="<?php echo esc_attr($agencies_email); ?>">
+            <input type="hidden" name="target_email" value="<?php echo esc_attr($agency_email); ?>">
 
             <div class="form-group">
                 <input class="form-control" name="sender_name" type="text"
@@ -244,31 +244,31 @@ if (!empty($logo_src)) :
 <?php $enable_property_of_agency = ere_get_option('enable_property_of_agency', '1'); ?>
     <div class="agency-details-tab mg-top-45 pd-bottom-60 sm-pd-bottom-40">
         <ul class="nav nav-tabs">
-            <?php if (!empty($agencies_content)): ?>
+            <?php if (!empty($agency_content)): ?>
                 <li class="active"><a data-toggle="tab"
                                       href="#agency-overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a>
                 </li>
             <?php endif; ?>
             <?php if ($enable_property_of_agency): ?>
-                <li<?php if (empty($agencies_content)): ?> class="active"<?php endif; ?>><a data-toggle="tab"
+                <li<?php if (empty($agency_content)): ?> class="active"<?php endif; ?>><a data-toggle="tab"
                                                                                             href="#agency-properties"><?php esc_html_e('Properties', 'essential-real-estate'); ?></a>
                 </li>
             <?php endif; ?>
-            <?php if (!empty($agencies_map_address['location'])): ?>
-                <li<?php if (empty($agencies_content) && !$enable_property_of_agency): ?> class="active"<?php endif; ?>>
+            <?php if (!empty($agency_map_address['location'])): ?>
+                <li<?php if (empty($agency_content) && !$enable_property_of_agency): ?> class="active"<?php endif; ?>>
                     <a data-toggle="tab" href="#agency-location"><?php esc_html_e('Location', 'essential-real-estate'); ?></a>
                 </li>
             <?php endif; ?>
         </ul>
         <div class="tab-content">
-            <?php if (!empty($agencies_content)): ?>
+            <?php if (!empty($agency_content)): ?>
                 <div id="agency-overview" class="tab-pane fade in active">
-                    <?php echo wp_kses_post($agencies_content); ?>
+                    <?php echo wp_kses_post($agency_content); ?>
                 </div>
             <?php endif; ?>
             <?php if ($enable_property_of_agency): ?>
                 <div id="agency-properties"
-                     class="tab-pane fade in<?php if (empty($agencies_content)): ?> active<?php endif; ?>">
+                     class="tab-pane fade in<?php if (empty($agency_content)): ?> active<?php endif; ?>">
                     <?php
                     $property_of_agency_layout_style = ere_get_option('property_of_agency_layout_style', 'property-grid');
                     $property_of_agency_items_amount = ere_get_option('property_of_agency_items_amount', 6);
@@ -309,9 +309,9 @@ if (!empty($logo_src)) :
                 </div>
             <?php endif; ?>
             <div id="agency-location"
-                 class="tab-pane fade in<?php if (empty($agencies_content) && !$enable_property_of_agency): ?> active<?php endif; ?>">
+                 class="tab-pane fade in<?php if (empty($agency_content) && !$enable_property_of_agency): ?> active<?php endif; ?>">
                 <?php
-                list($lat, $lng) = explode(',', $agencies_map_address['location']);
+                list($lat, $lng) = explode(',', $agency_map_address['location']);
                 $map_shortcode = '[ere_property_map map_style="normal"
                             lat="' . $lat . '" lng="' . $lng . '" map_height=""400px]';
                 echo do_shortcode($map_shortcode);
@@ -320,5 +320,5 @@ if (!empty($logo_src)) :
         </div>
     </div>
 <?php
-$agencies_term_slug=$agencies_term->slug;
-do_action( 'ere_taxonomy_agencies_agents', $agencies_term_slug); ?>
+$agency_term_slug=$agency_term->slug;
+do_action( 'ere_taxonomy_agency_agents', $agency_term_slug); ?>

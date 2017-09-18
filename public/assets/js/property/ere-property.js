@@ -27,7 +27,7 @@
             var property_title = ere_property_vars.property_title,
                 property_price_short = ere_property_vars.property_price,
                 property_type = ere_property_vars.property_type,
-                property_labels = ere_property_vars.property_labels,
+                property_label = ere_property_vars.property_label,
                 property_price_prefix = ere_property_vars.property_price_prefix,
                 property_price_postfix = ere_property_vars.property_price_postfix,
                 property_rooms = ere_property_vars.property_rooms,
@@ -58,8 +58,8 @@
                     property_type: {
                         required: ere_validation(property_type)
                     },
-                    property_labels: {
-                        required: ere_validation(property_labels)
+                    property_label: {
+                        required: ere_validation(property_label)
                     },
                     property_price_prefix: {
                         required: ere_validation(property_price_prefix)
@@ -109,7 +109,7 @@
                     property_size: "",
                     property_map_address: "",
                     property_type: "",
-                    property_labels: "",
+                    property_label: "",
                     property_price_prefix: "",
                     property_price_postfix: "",
                     property_land: "",

@@ -164,7 +164,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 													<span class="fa fa-hotel accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
-														<p class="property-info-title"><?php echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' )); ?></p>
+														<p class="property-info-title"><?php echo _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ); ?></p>
 													</div>
 												</div>
 											</div>
@@ -175,7 +175,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 													<span class="fa fa-bath accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
-														<p class="property-info-title"><?php echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' )); ?></p>
+														<p class="property-info-title"><?php echo _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ); ?></p>
 													</div>
 												</div>
 											</div>

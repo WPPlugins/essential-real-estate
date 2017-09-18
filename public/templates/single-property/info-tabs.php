@@ -25,7 +25,7 @@ if ($property_status) {
 
 $property_features = get_the_terms(get_the_ID(), 'property-feature');
 
-$property_label = get_the_terms(get_the_ID(), 'property-labels');
+$property_label = get_the_terms(get_the_ID(), 'property-label');
 $property_label_arr = array();
 if ($property_label) {
     foreach ($property_label as $label) {
@@ -168,7 +168,7 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
 
                 <?php if (count($property_label_arr) > 0): ?>
                     <li>
-                        <strong><?php esc_html_e('Labels', 'essential-real-estate'); ?></strong>
+                        <strong><?php esc_html_e('Label', 'essential-real-estate'); ?></strong>
                         <?php if ($property_label_arr): ?>
                                 <span><?php echo join(', ', $property_label_arr) ?></span><?php endif; ?>
                     </li>

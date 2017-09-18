@@ -53,7 +53,6 @@ if (!class_exists('ERE_Public')) {
             // Widget
             wp_register_style(ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget', ERE_PLUGIN_URL . 'public/templates/widgets/listing-property-taxonomy/assets/css/listing-property-taxonomy' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'mortgage-calculator', ERE_PLUGIN_URL . 'public/templates/widgets/mortgage-calculator/assets/css/mortgage-calculator' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'recent-properties', ERE_PLUGIN_URL . 'public/templates/widgets/recent-properties/assets/css/recent-properties' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'search-form-widget', ERE_PLUGIN_URL . 'public/templates/widgets/search-form/assets/css/search-form' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'top-agents', ERE_PLUGIN_URL . 'public/templates/widgets/top-agents/assets/css/top-agents' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
 
@@ -198,7 +197,7 @@ if (!class_exists('ERE_Public')) {
                 'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
                 'property_title' => in_array("property_title", $property_req_fields),
                 'property_type' => in_array("property_type", $property_req_fields),
-                'property_labels' => in_array("property_labels", $property_req_fields),
+                'property_label' => in_array("property_label", $property_req_fields),
                 'property_price' => in_array("property_price", $property_req_fields),
                 'property_price_prefix' => in_array("property_price_prefix", $property_req_fields),
                 'property_price_postfix' => in_array("property_price_postfix", $property_req_fields),
@@ -283,7 +282,7 @@ if (!class_exists('ERE_Public')) {
 
                 $term   = get_queried_object();
 
-                if ( is_tax( 'property-type' ) || is_tax( 'property-status' ) || is_tax( 'property-feature' ) || is_tax( 'property-city' ) || is_tax( 'property-state' ) || is_tax( 'property-labels' )|| is_tax( 'property-neighborhood' ) ) {
+                if ( is_tax( 'property-type' ) || is_tax( 'property-status' ) || is_tax( 'property-feature' ) || is_tax( 'property-city' ) || is_tax( 'property-state' ) || is_tax( 'property-label' )|| is_tax( 'property-neighborhood' ) ) {
                     $file = 'taxonomy-' . $term->taxonomy . '.php';
                 } else {
                     $file = 'archive-property.php';
@@ -301,7 +300,7 @@ if (!class_exists('ERE_Public')) {
 
                 $term   = get_queried_object();
 
-                if ( is_tax( 'agencies' )) {
+                if ( is_tax( 'agency' )) {
                     $file = 'taxonomy-' . $term->taxonomy . '.php';
                 } else {
                     $file = 'archive-agent.php';

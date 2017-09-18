@@ -12,7 +12,7 @@ if (!class_exists('ERE_Widget_Search_Form')) {
          */
         public function __construct()
         {
-            $this->widget_cssclass = 'ere_widget_search_form';
+            $this->widget_cssclass = 'ere_widget ere_widget_search_form';
             $this->widget_description = esc_html__("Display the search form.", 'essential-real-estate');
             $this->widget_id = 'ere_widget_search_form';
             $this->widget_name = esc_html__('ERE Search Form', 'essential-real-estate');
@@ -59,12 +59,12 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                 'state_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Province/States', 'essential-real-estate')
+                    'label' => esc_html__('Province / State', 'essential-real-estate')
                 ),
                 'city_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('City', 'essential-real-estate')
+                    'label' => esc_html__('City / Town', 'essential-real-estate')
                 ),
                 'neighborhood_enable' => array(
                     'type' => 'checkbox',
@@ -112,10 +112,10 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                     'std' => true,
                     'label' => esc_html__('Show Slider for Land Area?', 'essential-real-estate')
                 ),
-                'labels_enable' => array(
+                'label_enable' => array(
                     'type' => 'checkbox',
                     'std' => true,
-                    'label' => esc_html__('Lables', 'essential-real-estate')
+                    'label' => esc_html__('Label', 'essential-real-estate')
                 ),
                 'garage_enable' => array(
                     'type' => 'checkbox',

@@ -1,6 +1,6 @@
 <?php
 get_header('ere');
-$agencies = ere_get_option('agent_agencies', '');
+$agency = ere_get_option('agent_agency', '');
 $agent_layout_style = ere_get_option('archive_agent_layout_style', 'agent-grid');
 $posts_per_page = ere_get_option('archive_agent_item_amount', 12);
 $column_lg = ere_get_option('archive_agent_column_lg', '4');
@@ -50,12 +50,12 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date',
         $args['order'] = 'DESC';
     }
 }
-if ($agencies != '') {
+if ($agency != '') {
     $args['tax_query'] = array(
         array(
-            'taxonomy' => 'agencies',
+            'taxonomy' => 'agency',
             'field' => 'term_id',
-            'terms' => $agencies,
+            'terms' => $agency,
             'operator' => 'IN'
         )
     );

@@ -62,7 +62,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
         <?php endif;
         if (count($property_city_arr) > 0): ?>
             <li>
-                <strong><?php esc_html_e('City:', 'essential-real-estate'); ?></strong>
+                <strong><?php esc_html_e('City / Town:', 'essential-real-estate'); ?></strong>
                 <span><?php echo join(', ', $property_city_arr); ?></span>
             </li>
         <?php endif;

@@ -1,6 +1,6 @@
 <?php
 /**
- * @var $agencies_term_slug
+ * @var $agency_term_slug
  */
 $enable_agents_of_agency = ere_get_option( 'enable_agents_of_agency', '1' );
 if(isset( $enable_agents_of_agency ) && $enable_agents_of_agency): ?>
@@ -37,7 +37,7 @@ if(isset( $enable_agents_of_agency ) && $enable_agents_of_agency): ?>
             <h2><?php esc_html_e( 'OUR AGENTS', 'essential-real-estate'); ?></h2>
         </div>
         <?php
-        $agent_shortcode = '[ere_agent agencies="' . $agencies_term_slug . '" layout_style="' . $agents_of_agency_layout_style . '"
+        $agent_shortcode = '[ere_agent agency="' . $agency_term_slug . '" layout_style="' . $agents_of_agency_layout_style . '"
                         item_amount="' . $agents_of_agency_item_amount . '" items="' . $agents_of_agency_column_lg . '"
                         items_md="' . $agents_of_agency_column_md . '" items_sm="' . $agents_of_agency_column_sm . '"
                         items_xs="' . $agents_of_agency_column_xs . '" items_mb="' . $agents_of_agency_column_mb . '"

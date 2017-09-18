@@ -75,8 +75,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             //Single Invoice
             $this->loader->add_action('ere_single_invoice_summary', $this, 'single_invoice', 10);
             //Taxonomy
-            $this->loader->add_action('ere_taxonomy_agencies_summary', $this, 'taxonomy_agencies_detail', 10);
-            $this->loader->add_action('ere_taxonomy_agencies_agents', $this, 'taxonomy_agencies_agents', 10, 1);
+            $this->loader->add_action('ere_taxonomy_agency_summary', $this, 'taxonomy_agency_detail', 10);
+            $this->loader->add_action('ere_taxonomy_agency_agents', $this, 'taxonomy_agency_agents', 10, 1);
             //Property Action
             $this->loader->add_action('ere_property_action', $this, 'property_social_share', 5);
             $this->loader->add_action('ere_property_action', $this, 'property_favorite', 10);
@@ -88,7 +88,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             $enable_archive_search_form = ere_get_option('enable_archive_search_form', '0');
             if ($enable_archive_search_form == '1'):
-                $hide_archive_search_fields = ere_get_option('hide_archive_search_fields', array('property_country', 'property_state', 'property_neighborhood', 'property_labels'));
+                $hide_archive_search_fields = ere_get_option('hide_archive_search_fields', array('property_country', 'property_state', 'property_neighborhood', 'property_label'));
                 if (!is_array($hide_archive_search_fields)) {
                     $hide_archive_search_fields = array();
                 }
@@ -105,7 +105,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 $price_enable = !in_array("property_price", $hide_archive_search_fields);
                 $area_enable = !in_array("property_size", $hide_archive_search_fields);
                 $land_area_enable = !in_array("property_land", $hide_archive_search_fields);
-                $labels_enable = !in_array("property_labels", $hide_archive_search_fields);
+                $label_enable = !in_array("property_label", $hide_archive_search_fields);
                 $garage_enable = !in_array("property_garage", $hide_archive_search_fields);
                 $property_identity_enable = !in_array("property_identity", $hide_archive_search_fields);
                 $other_features_enable = !in_array("property_feature", $hide_archive_search_fields);
@@ -117,7 +117,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 $property_price_field_layout = ere_get_option('archive_search_price_field_layout', '0');
                 $property_size_field_layout = ere_get_option('archive_search_size_field_layout', '0');
                 $property_land_field_layout = ere_get_option('archive_search_land_field_layout', '0');
-                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="' . ($status_enable ? 'true' : 'false') . '" type_enable="' . ($type_enable ? 'true' : 'false') . '" title_enable="' . ($title_enable ? 'true' : 'false') . '" address_enable="' . ($address_enable ? 'true' : 'false') . '" country_enable="' . ($country_enable ? 'true' : 'false') . '" state_enable="' . ($state_enable ? 'true' : 'false') . '"  city_enable="' . ($city_enable ? 'true' : 'false') . '"  neighborhood_enable="' . ($neighborhood_enable ? 'true' : 'false') . '" bedrooms_enable="' . ($bedrooms_enable ? 'true' : 'false') . '" bathrooms_enable="' . ($bathrooms_enable ? 'true' : 'false') . '" price_enable="' . ($price_enable ? 'true' : 'false') . '" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="' . ($area_enable ? 'true' : 'false') . '" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="' . ($land_area_enable ? 'true' : 'false') . '" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" labels_enable="' . ($labels_enable ? 'true' : 'false') . '" garage_enable="' . ($garage_enable ? 'true' : 'false') . '" property_identity_enable="' . ($property_identity_enable ? 'true' : 'false') . '" other_features_enable="' . ($other_features_enable ? 'true' : 'false') . '"]');
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="' . ($status_enable ? 'true' : 'false') . '" type_enable="' . ($type_enable ? 'true' : 'false') . '" title_enable="' . ($title_enable ? 'true' : 'false') . '" address_enable="' . ($address_enable ? 'true' : 'false') . '" country_enable="' . ($country_enable ? 'true' : 'false') . '" state_enable="' . ($state_enable ? 'true' : 'false') . '"  city_enable="' . ($city_enable ? 'true' : 'false') . '"  neighborhood_enable="' . ($neighborhood_enable ? 'true' : 'false') . '" bedrooms_enable="' . ($bedrooms_enable ? 'true' : 'false') . '" bathrooms_enable="' . ($bathrooms_enable ? 'true' : 'false') . '" price_enable="' . ($price_enable ? 'true' : 'false') . '" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="' . ($area_enable ? 'true' : 'false') . '" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="' . ($land_area_enable ? 'true' : 'false') . '" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" label_enable="' . ($label_enable ? 'true' : 'false') . '" garage_enable="' . ($garage_enable ? 'true' : 'false') . '" property_identity_enable="' . ($property_identity_enable ? 'true' : 'false') . '" other_features_enable="' . ($other_features_enable ? 'true' : 'false') . '"]');
             endif;
         }
 
@@ -131,7 +131,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 $property_price_field_layout = ere_get_option('advanced_search_price_field_layout', '0');
                 $property_size_field_layout = ere_get_option('advanced_search_size_field_layout', '0');
                 $property_land_field_layout = ere_get_option('advanced_search_land_field_layout', '0');
-                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="true" type_enable="true" title_enable="true" address_enable="true" country_enable="true" state_enable="true"  city_enable="true"  neighborhood_enable="true" bedrooms_enable="true" bathrooms_enable="true" price_enable="true" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="true" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="true" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" labels_enable="true" garage_enable="true" property_identity_enable="true" other_features_enable="true"]');
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="true" type_enable="true" title_enable="true" address_enable="true" country_enable="true" state_enable="true"  city_enable="true"  neighborhood_enable="true" bedrooms_enable="true" bathrooms_enable="true" price_enable="true" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="true" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="true" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" label_enable="true" garage_enable="true" property_identity_enable="true" other_features_enable="true"]');
             }
         }
 
@@ -172,21 +172,17 @@ if (!class_exists('ERE_Template_Hooks')) {
             <div class="ere-heading">
                 <span></span>
                 <?php if (is_tax()): ?>
-                    <p class="uppercase"><?php echo sprintf(__('%s Results of', 'essential-real-estate'), $total_post); ?></p>
-                    <h2 class="uppercase"><?php echo esc_attr($taxonomy_title); ?></h2>
+                    <h2 class="uppercase"><?php echo esc_attr($taxonomy_title); ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($agent_id) && $agent_id > 0):
                     $agent_name = get_the_title($agent_id);
                     ?>
-                    <p class="uppercase"><?php echo sprintf(__('%s Results of agent', 'essential-real-estate'), $total_post); ?></p>
-                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?></h2>
+                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($author_id) && $author_id > 0):
                     $user_info = get_userdata($author_id);
                     $agent_name = $user_info->first_name . ' ' . $user_info->last_name; ?>
-                    <p class="uppercase"><?php echo sprintf(__('%s Results of user', 'essential-real-estate'), $total_post); ?></p>
-                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?></h2>
+                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php else: ?>
-                    <p class="uppercase"><?php echo $total_post . ' ' . ere_get_number_text($total_post, esc_html__('Results', 'essential-real-estate'), esc_html__('Result', 'essential-real-estate')); ?></p>
-                    <h2 class="uppercase"><?php esc_html_e('All Properties', 'essential-real-estate') ?></h2>
+                    <h2 class="uppercase"><?php esc_html_e('Properties', 'essential-real-estate') ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php endif; ?>
             </div>
             <?php
@@ -198,6 +194,7 @@ if (!class_exists('ERE_Template_Hooks')) {
          */
         public function archive_property_action($taxonomy_name)
         {
+            $property_archive_link= get_post_type_archive_link( 'property' );
             ?>
             <div class="archive-property-action">
                 <?php if ($taxonomy_name != 'property-status'): ?>
@@ -205,7 +202,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                         <div class="property-status property-filter">
                             <ul>
                                 <li class="active"><a data-status="all" href="<?php
-                                    $pot_link_status = add_query_arg(array('status' => 'all'));
+                                    $pot_link_status = add_query_arg('status','all',$property_archive_link);
                                     echo esc_url($pot_link_status) ?>"
                                                       title="<?php esc_html_e('All', 'essential-real-estate'); ?>"><?php esc_html_e('All', 'essential-real-estate'); ?></a>
                                 </li>
@@ -214,7 +211,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                                 if ($property_status) :
                                     foreach ($property_status as $status):?>
                                         <li><a data-status="<?php echo esc_attr($status->slug) ?>" href="<?php
-                                            $pot_link_status = add_query_arg(array('status' => $status->slug));
+                                            $pot_link_status = add_query_arg('status' ,$status->slug,$property_archive_link);
                                             echo esc_url($pot_link_status) ?>"
                                                title="<?php echo esc_attr($status->name) ?>"><?php echo esc_attr($status->name) ?></a>
                                         </li>
@@ -291,10 +288,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             ?>
             <div class="ere-heading sm-mg-bottom-40">
                 <span></span>
-
-                <p class="uppercase"><?php echo $total_post . ' ' . ere_get_number_text($total_post, esc_html__('Results', 'essential-real-estate'), esc_html__('Result', 'essential-real-estate')); ?></p>
-
-                <h2 class="uppercase"><?php esc_html_e('All Agent', 'essential-real-estate') ?></h2>
+                <h2 class="uppercase"><?php esc_html_e('Agents', 'essential-real-estate') ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
             </div>
             <?php
         }
@@ -308,7 +302,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             ?>
             <div class="archive-agent-action">
                 <div class="archive-agent-action-item">
-                    <form method="get">
+                    <form method="get" action="<?php echo get_post_type_archive_link( 'agent' );?>">
                         <div class="form-group input-group search-box"><input type="text" name="agent_name"
                                                                               value="<?php echo esc_attr($keyword); ?>"
                                                                               class="form-control"
@@ -578,20 +572,20 @@ if (!class_exists('ERE_Template_Hooks')) {
         }
 
         /**
-         * taxonomy_agencies_detail
+         * taxonomy_agency_detail
          */
-        public function taxonomy_agencies_detail()
+        public function taxonomy_agency_detail()
         {
-            ere_get_template('taxonomy/agencies-detail.php');
+            ere_get_template('taxonomy/agency-detail.php');
         }
 
         /**
-         * taxonomy_agencies_agents
-         * @param $agencies_term_slug
+         * taxonomy_agency_agents
+         * @param $agency_term_slug
          */
-        public function taxonomy_agencies_agents($agencies_term_slug)
+        public function taxonomy_agency_agents($agency_term_slug)
         {
-            ere_get_template('taxonomy/agencies-agents.php', array('agencies_term_slug' => $agencies_term_slug));
+            ere_get_template('taxonomy/agency-agents.php', array('agency_term_slug' => $agency_term_slug));
         }
 
         /**

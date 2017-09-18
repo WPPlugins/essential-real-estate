@@ -132,7 +132,7 @@ abstract class ERE_Widget extends WP_Widget {
 			// Format the value based on settings type.
 			switch ( $setting['type'] ) {
 				case 'number' :
-					$instance[ $key ] = absint( $new_instance[ $key ] );
+					$instance[ $key ] =  $new_instance[ $key ];
 
 					if ( isset( $setting['min'] ) && '' !== $setting['min'] ) {
 						$instance[ $key ] = max( $instance[ $key ], $setting['min'] );

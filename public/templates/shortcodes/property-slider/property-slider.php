@@ -4,7 +4,7 @@
  * @var $atts
  */
 $layout_style = $property_type = $property_status = $property_feature = $property_city = $property_state = $property_neighborhood =
-$property_labels = $property_featured = $item_amount = $image_size = $el_class = '';
+$property_label = $property_featured = $item_amount = $image_size = $el_class = '';
 extract( shortcode_atts( array(
 	'layout_style' => 'navigation-middle',
 	'property_type' => '',
@@ -13,7 +13,7 @@ extract( shortcode_atts( array(
 	'property_city' => '',
 	'property_state' => '',
 	'property_neighborhood' => '',
-	'property_labels' => '',
+	'property_label' => '',
     'property_featured' => '',
 	'item_amount'       => '6',
 	'image_size'        => '1200x600',
@@ -33,7 +33,6 @@ $wrapper_classes = array(
 if($layout_style == 'navigation-middle') {
 	$property_content_class[] = 'owl-carousel manual';
 	$owl_attributes = array(
-		'"autoHeight": true',
 		'"items": 1',
 		'"dots": false',
 		'"nav": true'
@@ -50,7 +49,7 @@ $args = array(
 );
 
 if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_feature ) || !empty( $property_city )
-	|| !empty( $property_state ) || !empty( $property_neighborhood ) || !empty( $property_labels )) {
+	|| !empty( $property_state ) || !empty( $property_neighborhood ) || !empty( $property_label )) {
 	$args['tax_query'] = array();
 	if(!empty( $property_type )) {
 		$args['tax_query'][] = array(
@@ -100,11 +99,11 @@ if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_
 			'operator' => 'IN'
 		);
 	}
-	if(!empty( $property_labels )) {
+	if(!empty( $property_label )) {
 		$args['tax_query'][] = array(
-			'taxonomy' => 'property-labels',
+			'taxonomy' => 'property-label',
 			'field' => 'slug',
-			'terms' => explode(',', $property_labels),
+			'terms' => explode(',', $property_label),
 			'operator' => 'IN'
 		);
 	}
@@ -264,7 +263,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<span class="fa fa-hotel accent-color"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
-													<p class="property-info-title"><?php echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' )); ?></p>
+													<p class="property-info-title"><?php echo _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ); ?></p>
 												</div>
 											</div>
 										<?php endif; ?>
@@ -273,7 +272,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<span class="fa fa-bath accent-color"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
-													<p class="property-info-title"><?php echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' )); ?></p>
+													<p class="property-info-title"><?php echo _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ); ?></p>
 												</div>
 											</div>
 										<?php endif; ?>
@@ -390,7 +389,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<span class="fa fa-hotel accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
-														<p class="property-info-title"><?php echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' )); ?></p>
+														<p class="property-info-title"><?php echo _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ); ?></p>
 													</div>
 												</div>
 											<?php endif; ?>
@@ -399,7 +398,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<span class="fa fa-bath accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
-														<p class="property-info-title"><?php echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' )); ?></p>
+														<p class="property-info-title"><?php echo _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ); ?></p>
 													</div>
 												</div>
 											<?php endif; ?>

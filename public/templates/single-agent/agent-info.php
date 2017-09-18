@@ -150,12 +150,10 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 				</div>
 				<?php if (!empty($agent_position)): ?>
 					<span class="fs-16 fw-medium"><?php echo esc_html($agent_position) ?></span>
-				<?php endif; ?>
-				<?php if($total_property>1):?>
-					<span class="fs-16 fw-medium btn-block accent-color"><?php echo sprintf(__('%s properties','essential-real-estate'),$total_property) ?></span>
-				<?php else:?>
-					<span class="fs-16 fw-medium btn-block accent-color"><?php echo sprintf(__('%s property','essential-real-estate'),$total_property) ?></span>
-				<?php endif; ?>
+				<?php endif;?>
+				<span class="fs-16 fw-medium btn-block accent-color">
+					<?php printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property )); ?>
+				</span>
 			</div>
 			<div class="agent-contact agent-info">
 					<?php if (!empty($agent_office_address)): ?>

@@ -5,7 +5,6 @@
  * Date: 21/12/2016
  * Time: 11:00 AM
  */
-
 $number = (!empty($instance['number'])) ? absint($instance['number']) : 3;
 if (!$number)
     $number = 3;
@@ -20,13 +19,19 @@ $args = array(
 );
 
 $data = new WP_Query($args);
-
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles(ERE_PLUGIN_PREFIX . 'recent-properties');
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
-
+$owl_attributes = array(
+    '"items":1',
+    '"dots": true',
+    '"nav": false',
+    '"autoplay": true',
+    '"loop": true',
+    '"responsive": {}'
+);
+$wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
 ?>
-    <div class="list-recent-properties">
+<div class="list-recent-properties" >
+    <div class="owl-carousel" <?php echo implode(' ', $wrapper_attributes); ?>>
         <?php if ($data->have_posts()):
             while ($data->have_posts()): $data->the_post();
                 $attach_id = get_post_thumbnail_id();
@@ -45,7 +50,7 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
                 }
                 $property_link = get_the_permalink();
                 $property_id = get_the_ID();
-                $property_label = get_the_terms($property_id, 'property-labels');
+                $property_label = get_the_terms($property_id, 'property-label');
                 $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
                 $price_short = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_short', true);
                 $price_unit = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
@@ -79,7 +84,7 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
                                    title="<?php the_title(); ?>"></a>
                             </div>
                             <?php if ($property_label): ?>
-                                <div class="property-labels">
+                                <div class="property-label">
                                     <?php foreach ($property_label as $label_item): ?>
                                         <p class="label-item"><span><?php echo esc_attr($label_item->name) ?></span>
                                         </p>
@@ -123,5 +128,9 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
             <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
         <?php endif; ?>
     </div>
+    <?php if(isset($instance['link']) && !empty($instance['link'])):?>
+    <a class="ere-link-more accent-color text-right" href="<?php echo esc_url($instance['link']) ?>"><?php esc_html_e('More...', 'essential-real-estate'); ?></a>
+    <?php endif; ?>
+</div>
 <?php
 wp_reset_postdata();

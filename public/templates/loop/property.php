@@ -75,7 +75,7 @@ if ($agent_display_option == 'author_info') {
 }
 
 $property_types = get_the_terms(get_the_ID(), 'property-type');
-$property_label = get_the_terms(get_the_ID(), 'property-labels');
+$property_label = get_the_terms(get_the_ID(), 'property-label');
 $property_item_status = get_the_terms(get_the_ID(), 'property-status');
 $property_link = get_the_permalink();
 if($property_featured)
@@ -106,7 +106,7 @@ if($property_featured)
                        title="<?php the_title(); ?>"></a>
                 </div>
                 <?php if ($property_label || $property_featured): ?>
-                    <div class="property-labels property-featured">
+                    <div class="property-label property-featured">
                         <?php if ($property_featured): ?>
                             <p class="label-item">
                                 <span
@@ -116,7 +116,7 @@ if($property_featured)
                         <?php endif; ?>
                         <?php if ($property_label): ?>
                             <?php foreach ($property_label as $label_item): ?>
-                                <?php $label_color = get_term_meta($label_item->term_id, 'property_labels_color', true); ?>
+                                <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                 <p class="label-item">
 														<span class="property-label-bg"
                                                               style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_attr($label_item->name) ?>
@@ -237,7 +237,7 @@ if($property_featured)
                     <?php if (!empty($property_bedrooms)): ?>
                         <div class="property-bedrooms">
                             <div class="property-bedrooms-inner property-info-item-tooltip" data-toggle="tooltip"
-                                 title="<?php echo ere_get_number_text($property_bedrooms, esc_html__('Bedrooms', 'essential-real-estate'), esc_html__('Bedroom', 'essential-real-estate')); ?>">
+                                 title="<?php printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms ); ?>">
                                 <span class="fa fa-hotel"></span>
                                 <span class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></span>
                             </div>
@@ -246,7 +246,7 @@ if($property_featured)
                     <?php if (!empty($property_bathrooms)): ?>
                         <div class="property-bathrooms">
                             <div class="property-bathrooms-inner property-info-item-tooltip" data-toggle="tooltip"
-                                 title="<?php echo ere_get_number_text($property_bathrooms, esc_html__('Bathrooms', 'essential-real-estate'), esc_html__('Bathroom', 'essential-real-estate')); ?>">
+                                 title="<?php printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms ); ?>">
                                 <span class="fa fa-bath"></span>
                                 <span class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></span>
                             </div>
