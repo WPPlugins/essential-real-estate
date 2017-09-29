@@ -5,7 +5,7 @@
  * Date: 7/15/2017
  * Time: 11:20 PM
  * @var $css_class_field
- * @var $request_keyword_title
+ * @var $request_bedrooms
  */
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">

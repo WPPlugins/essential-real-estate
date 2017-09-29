@@ -149,7 +149,8 @@
 .ere-property-advanced-search.color-light .form-search-wrap .title-slider-filter {
     color: #bababa;
 }
-.ere-property-advanced-search.color-light .form-search-wrap .btn-other-features {
+.ere-property-advanced-search.color-light .form-search-wrap .btn-other-features,
+.ere-property-advanced-search.color-light .form-search-wrap .other-features-list h4 {
     color: #ffffff;
 }
 .ere-property-advanced-search.color-dark .form-search-wrap {

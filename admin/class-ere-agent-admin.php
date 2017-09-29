@@ -124,6 +124,18 @@ if (!class_exists('ERE_Agent_Admin')) {
             }
             return $existing_slug;
         }
+
+        /**
+         * modify_author_slug
+         */
+        public function modify_author_slug()
+        {
+            $author_url_slug = ere_get_option('author_url_slug');
+            if ($author_url_slug) {
+                global $wp_rewrite;
+                $wp_rewrite->author_base = $author_url_slug;
+            }
+        }
         /**
          * Save agent meta
          * @param $post_id

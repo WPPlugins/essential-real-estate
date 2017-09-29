@@ -61,12 +61,25 @@ if ($agent_display_option == 'author_info') {
     global $post;
     $user_id = $post->post_author;
     $user_info = get_userdata($user_id);
-    $agent_name = $user_info->first_name . ' ' . $user_info->last_name;
-    if (empty($agent_name)) {
-        $agent_name = $user_info->display_name;
+
+    if(empty($user_info->first_name) && empty($user_info->last_name))
+    {
+        $agent_name=$user_info->user_login;
     }
+    else
+    {
+        $agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
+    }
+
     $author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-    $agent_link = get_the_permalink($author_agent_id);
+    if(empty($author_agent_id))
+    {
+        $agent_link = get_author_posts_url($user_id);
+    }
+    else
+    {
+        $agent_link = get_the_permalink($author_agent_id);
+    }
 } elseif ($agent_display_option == 'other_info') {
     $agent_name = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_other_contact_name']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_other_contact_name'][0] : '';
 } elseif ($agent_display_option == 'agent_info' && !empty($property_agent)) {

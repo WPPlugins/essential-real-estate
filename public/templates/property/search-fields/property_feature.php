@@ -16,8 +16,8 @@
         } else {
             $class_other_features = '';
         } ?>
-        <a href="javascript:;" class="btn-other-features <?php echo esc_attr($class_other_features);?>">
-            <i class="fa fa-chevron-down"></i><?php esc_html_e('Other Features','essential-real-estate');?>
+        <a href="javascript:;" class="btn-other-features <?php echo esc_attr($class_other_features); ?>">
+            <i class="fa fa-chevron-down"></i><?php esc_html_e('Other Features', 'essential-real-estate'); ?>
         </a>
         <input type="hidden" name="features-search" class="search-field" data-default-value="0"
                value="<?php if (!empty($request_features_search) && $request_features_search == '1') {
@@ -31,26 +31,53 @@
     } else {
         $class_featured_show = '';
     } ?>
-    <div class="row other-features-list <?php echo esc_attr($class_featured_show); ?>">
+    <div class="other-features-list <?php echo esc_attr($class_featured_show); ?>">
         <?php
-        $feature_terms = get_categories(array(
+        $property_features = get_categories(array(
+            'taxonomy' => 'property-feature',
             'hide_empty' => 0,
-            'taxonomy'  => 'property-feature'
+            'orderby' => 'term_id',
+            'order' => 'ASC'
         ));
-        if (!empty($feature_terms)) {
-            $count = 1;
-            foreach ($feature_terms as $term) {
-                echo '<div class="col-md-2 col-sm-6 col-xs-6 col-mb-12"><div class="checkbox"><label>';
-                if (!empty($request_features) && in_array($term->slug, $request_features)) {
-                    echo '<input type="checkbox" name="other_features" id="feature-' . esc_attr($count) . '" value="' . esc_attr($term->slug) . '" checked/>';
-                } else {
-                    echo '<input type="checkbox" name="other_features" id="feature-' . esc_attr($count) . '" value="' . esc_attr($term->slug) . '" />';
-                }
-                echo esc_attr($term->name);
-                echo '</label></div></div>';
-                $count++;
-            }
-        }
+        $parents_items = $child_items = array();
+        if ($property_features) {
+            foreach ($property_features as $term) {
+                if (0 == $term->parent) $parents_items[] = $term;
+                if ($term->parent) $child_items[] = $term;
+            };
+            if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
+                foreach ($parents_items as $parents_item) {
+                    echo '<h4 class="property-feature-name">' . $parents_item->name . '</h4>';
+                    echo '<div class="row">';
+                    foreach ($child_items as $child_item) {
+                        if ($child_item->parent == $parents_item->term_id) {
+                            echo '<div class="col-md-2 col-sm-6 col-xs-6 col-mb-12"><div class="checkbox"><label>';
+                            if (!empty($request_features) && in_array($child_item->slug, $request_features)) {
+                                echo '<input type="checkbox" name="other_features" value="' . esc_attr($child_item->slug) . '" checked/>';
+                            } else {
+                                echo '<input type="checkbox" name="other_features" value="' . esc_attr($child_item->slug) . '" />';
+                            }
+                            echo esc_attr($child_item->name);
+                            echo '</label></div></div>';
+                        };
+                    };
+                    echo '</div>';
+                };
+            } else {
+                echo '<div class="row">';
+                foreach ($parents_items as $parents_item) {
+                    echo '<div class="col-md-2 col-sm-6 col-xs-6 col-mb-12"><div class="checkbox"><label>';
+                    if (!empty($request_features) && in_array($parents_item->slug, $request_features)) {
+                        echo '<input type="checkbox" name="other_features" value="' . esc_attr($parents_item->slug) . '" checked/>';
+                    } else {
+                        echo '<input type="checkbox" name="other_features" value="' . esc_attr($parents_item->slug) . '" />';
+                    }
+                    echo esc_attr($parents_item->name);
+                    echo '</label></div></div>';
+                };
+                echo '</div>';
+            };
+        };
         ?>
     </div>
 </div>

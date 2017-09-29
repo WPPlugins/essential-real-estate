@@ -50,10 +50,6 @@ if($default_avatar!='')
         }
     }
 }
-
-$current_user_meta = get_user_meta($user_id);
-$user_data = get_userdata($user_id);
-$role = $user_data->roles[0];
 $user_as_agent = ere_get_option('user_as_agent', 1);
 $enable_submit_property_via_frontend = ere_get_option('enable_submit_property_via_frontend', 1);
 $user_can_submit = ere_get_option('user_can_submit', 1);

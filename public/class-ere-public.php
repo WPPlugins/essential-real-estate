@@ -325,6 +325,10 @@ if (!class_exists('ERE_Public')) {
                 $file = 'archive-agent.php';
                 $find[] = $file;
                 $find[] = ERE()->template_path() . $file;
+            }  elseif (is_author()) {
+                $file = 'author.php';
+                $find[] = $file;
+                $find[] = ERE()->template_path() . $file;
             }
 
             if ($file) {

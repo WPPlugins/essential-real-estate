@@ -138,7 +138,8 @@
     margin-right: 5px;
     padding: 3px;
 }
-.ere-search-properties.color-light .btn-other-features {
+.ere-search-properties.color-light .btn-other-features,
+.ere-search-properties.color-light .other-features-list h4 {
     color: #ffffff;
 }
 .ere-search-properties .infoBox {

@@ -263,7 +263,15 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<span class="fa fa-hotel accent-color"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
-													<p class="property-info-title"><?php echo _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ); ?></p>
+													<p class="property-info-title"><?php
+														if($property_bedrooms=='1')
+														{
+															esc_html_e('Bedroom','essential-real-estate');
+														}
+														else{
+															esc_html_e('Bedrooms','essential-real-estate');
+														}
+														?></p>
 												</div>
 											</div>
 										<?php endif; ?>
@@ -272,7 +280,15 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<span class="fa fa-bath accent-color"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
-													<p class="property-info-title"><?php echo _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ); ?></p>
+													<p class="property-info-title"><?php
+														if($property_bathrooms=='1')
+														{
+															esc_html_e('Bathroom','essential-real-estate');
+														}
+														else{
+															esc_html_e('Bathrooms','essential-real-estate');
+														}
+														?></p>
 												</div>
 											</div>
 										<?php endif; ?>
@@ -389,7 +405,15 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<span class="fa fa-hotel accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
-														<p class="property-info-title"><?php echo _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ); ?></p>
+														<p class="property-info-title"><?php
+															if($property_bedrooms=='1')
+															{
+																esc_html_e('Bedroom','essential-real-estate');
+															}
+															else{
+																esc_html_e('Bedrooms','essential-real-estate');
+															}
+															?></p>
 													</div>
 												</div>
 											<?php endif; ?>
@@ -398,7 +422,15 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<span class="fa fa-bath accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
-														<p class="property-info-title"><?php echo _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ); ?></p>
+														<p class="property-info-title"><?php
+															if($property_bathrooms=='1')
+															{
+																esc_html_e('Bathroom','essential-real-estate');
+															}
+															else{
+																esc_html_e('Bathrooms','essential-real-estate');
+															}
+															?></p>
 													</div>
 												</div>
 											<?php endif; ?>

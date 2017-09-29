@@ -197,10 +197,66 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
             </ul>
         </div>
         <?php if ($property_features): ?>
-            <div id="features" class="tab-pane fade in row">
-                <?php foreach ($property_features as $features_item) {
-                    echo '<div class="col-md-3 col-xs-6 col-mb-12 mg-bottom-10"><span><i class="fa fa-check-square-o"></i> ' . $features_item->name . '</span></div>';
-                } ?>
+            <div id="features" class="tab-pane fade in">
+                <?php
+                $features_terms_id = array();
+                if (!is_wp_error( $property_features ) ) {
+                    foreach( $property_features as $feature ) {
+                        $features_terms_id[] = intval( $feature->term_id );
+                    }
+                }
+                $all_features = get_categories(array(
+                    'taxonomy'  => 'property-feature',
+                    'hide_empty' => 0,
+                    'orderby' => 'term_id',
+                    'order' => 'ASC'
+                ));
+                $parents_items=$child_items=array();
+                if ($all_features) {
+                    foreach ($all_features as $term) {
+                        if (0 == $term->parent) $parents_items[] = $term;
+                        if ($term->parent) $child_items[] = $term;
+                    };
+                    $property_archive_link= get_post_type_archive_link( 'property' );
+
+                    if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
+                        foreach ($parents_items as $parents_item) {
+                            echo '<h4>' . $parents_item->name . '</h4>';
+                            echo '<div class="row">';
+                            foreach ($child_items as $child_item) {
+                                if ($child_item->parent == $parents_item->term_id) {
+                                    $term_link = get_term_link($child_item, 'property-feature');
+                                    echo  '<div class="col-md-3 col-xs-6 col-mb-12 mg-bottom-10">';
+                                    if ( in_array( $child_item->term_id, $features_terms_id ) ) {
+                                        echo  '<a href="'. esc_url($term_link) .'" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $child_item->name . '</a>';
+                                    }
+                                    else
+                                    {
+                                        echo  '<a href="'. esc_url($term_link) .'" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $child_item->name . '</a>';
+                                    }
+                                    echo '</div>';
+                                };
+                            };
+                            echo '</div>';
+                        };
+                    } else {
+                        echo '<div class="row">';
+                        foreach ($parents_items as $parents_item) {
+                            $term_link = get_term_link($parents_item, 'property-feature');
+                            echo '<div class="col-md-3 col-xs-6 col-mb-12 mg-bottom-10">';
+                            if ( in_array( $parents_item->term_id, $features_terms_id ) ) {
+                                echo '<a href="'. esc_url($term_link) .'" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $parents_item->name . '</a>';
+                            }
+                            else
+                            {
+                                echo '<a href="'. esc_url($term_link) .'" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $parents_item->name . '</a>';
+                            }
+                            echo '</div>';
+                        };
+                        echo '</div>';
+                    };
+                };
+                ?>
             </div>
         <?php endif; ?>
         <?php if (!empty($property_video)) :?>

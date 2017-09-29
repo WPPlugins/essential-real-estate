@@ -180,6 +180,8 @@ if (!class_exists('Essential_Real_Estate')) {
             $agent_admin = new ERE_Agent_Admin();
             $this->loader->add_filter('ere_agent_slug', $agent_admin, 'modify_agent_slug');
             $this->loader->add_filter('ere_agency_slug', $agent_admin, 'modify_agency_slug');
+            $this->loader->add_filter('init', $agent_admin, 'modify_author_slug');
+
             $this->loader->add_action('restrict_manage_posts', $agent_admin, 'filter_restrict_manage_agent');
             $this->loader->add_filter('parse_query', $agent_admin, 'agent_filter');
 
@@ -215,7 +217,7 @@ if (!class_exists('Essential_Real_Estate')) {
                     $this->loader->add_filter('manage_edit-property_columns', $property_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $property_admin, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-property_sortable_columns', $property_admin, 'sortable_columns');
-
+                    $this->loader->add_filter('request', $property_admin, 'column_orderby');
                     $this->loader->add_filter('post_row_actions', $property_admin, 'modify_list_row_actions',10,2);
                 }
 
@@ -234,7 +236,6 @@ if (!class_exists('Essential_Real_Estate')) {
                 // agent package custom columns
                 if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'user_package') {
                     $this->loader->add_filter('manage_edit-user_package_columns', $user_package_admin, 'register_custom_column_titles');
-                    $this->loader->add_filter('manage_edit-user_package_sortable_columns', $user_package_admin, 'sortable_columns');
                     $this->loader->add_action('manage_posts_custom_column', $user_package_admin, 'display_custom_column');
                     $this->loader->add_filter('post_row_actions', $user_package_admin, 'modify_list_row_actions',10,2);
                 }
@@ -243,6 +244,7 @@ if (!class_exists('Essential_Real_Estate')) {
                     $this->loader->add_filter('manage_edit-invoice_columns', $invoice_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $invoice_admin, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-invoice_sortable_columns', $invoice_admin, 'sortable_columns');
+                    $this->loader->add_filter('request', $invoice_admin, 'column_orderby');
                     $this->loader->add_filter('post_row_actions', $invoice_admin, 'modify_list_row_actions',10,2);
                 }
                 // Trans_log custom columns
@@ -250,6 +252,7 @@ if (!class_exists('Essential_Real_Estate')) {
                     $this->loader->add_filter('manage_edit-trans_log_columns', $trans_log_admin, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $trans_log_admin, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-trans_log_sortable_columns', $trans_log_admin, 'sortable_columns');
+                    $this->loader->add_filter('request', $trans_log_admin, 'column_orderby');
                     $this->loader->add_filter('post_row_actions', $trans_log_admin, 'modify_list_row_actions',10,2);
                 }
                 $setup_metaboxes = new ERE_Setup_Metaboxes();

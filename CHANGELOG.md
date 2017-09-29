@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.3.3 - September 27, 2017
+** New: Allow to view the property author detail
+** New: Allow display Property Features as category (Submit Property page, Single Property page, Search form)
+** New: Add Widget: Featured Properties
+** Fix: Sort column in backend
+
 #### 1.3.2 - September 15, 2017
 ** New: Allow to search for Agency
 ** Fix: Reset paging after filter Property, Agent, My Properties, My Invoices

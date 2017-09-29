@@ -333,7 +333,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                             <div class="property-bedrooms">
                                                 <div class="property-bedrooms-inner property-info-item-tooltip"
                                                      data-toggle="tooltip"
-                                                     title="<?php printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms ); ?>">
+                                                     title="<?php
+                                                     printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+                                                     ?>">
                                                     <span class="fa fa-hotel"></span>
                                                     <span
                                                         class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></span>
@@ -344,7 +346,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                             <div class="property-bathrooms">
                                                 <div class="property-bathrooms-inner property-info-item-tooltip"
                                                      data-toggle="tooltip"
-                                                     title="<?php printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms ); ?>">
+                                                     title="<?php
+                                                     printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+                                                     ?>">
                                                     <span class="fa fa-bath"></span>
                                                     <span
                                                         class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></span>

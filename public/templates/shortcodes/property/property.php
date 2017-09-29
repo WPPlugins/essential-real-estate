@@ -333,12 +333,25 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                             global $post;
                             $user_id = $post->post_author;
                             $user_info = get_userdata($user_id);
-                            $agent_name = $user_info->first_name . ' ' . $user_info->last_name;
-                            if (empty($agent_name)) {
-                                $agent_name = $user_info->display_name;
+
+                            if(empty($user_info->first_name) && empty($user_info->last_name))
+                            {
+                                $agent_name=$user_info->user_login;
+                            }
+                            else
+                            {
+                                $agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
                             }
                             $author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-                            $agent_link = get_the_permalink($author_agent_id);
+                            if(empty($author_agent_id))
+                            {
+                                $agent_link = get_author_posts_url($user_id);
+                            }
+                            else
+                            {
+                                $agent_link = get_the_permalink($author_agent_id);
+                            }
+
                         } elseif ($agent_display_option == 'other_info') {
                             $agent_name = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_other_contact_name']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_other_contact_name'][0] : '';
                         } elseif ($agent_display_option == 'agent_info' && !empty($property_agent)) {
@@ -497,8 +510,12 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                     <?php echo !empty($agent_link) ? ('</a>') : ''; ?>
                                                 </div>
                                             <?php endif; ?>
-                                            <div class="property-date"><i
-                                                    class="fa fa-calendar accent-color"></i><?php printf(_x(' %s ago', '%s = human-readable time difference', 'essential-real-estate'), human_time_diff(get_the_time('U'), current_time('timestamp'))); ?>
+                                            <div class="property-date">
+                                                <?php
+                                                $get_the_time=get_the_time('U');
+                                                $current_time=current_time('timestamp');
+                                                $human_time_diff=human_time_diff($get_the_time, $current_time);
+                                                printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate'), $human_time_diff); ?>
                                             </div>
                                         </div>
                                     <?php endif; ?>
@@ -526,7 +543,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                 <div class="property-bedrooms">
                                                     <div class="property-bedrooms-inner property-info-item-tooltip"
                                                          data-toggle="tooltip"
-                                                         title="<?php printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms ); ?>">
+                                                         title="<?php
+                                                         printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+                                                         ?>">
                                                         <span class="fa fa-hotel"></span>
                                                         <span
                                                             class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></span>
@@ -537,7 +556,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                 <div class="property-bathrooms">
                                                     <div class="property-bathrooms-inner property-info-item-tooltip"
                                                          data-toggle="tooltip"
-                                                         title="<?php printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms ); ?>">
+                                                         title="<?php
+                                                         printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+                                                         ?>">
                                                         <span class="fa fa-bath"></span>
                                                         <span
                                                             class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></span>

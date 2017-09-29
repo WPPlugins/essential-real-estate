@@ -10,9 +10,8 @@ if ( $agent_display_option != 'no'):
 <div class="property-contact-agent">
 	<?php
 	$property_agent       = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_agent' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_agent' ][0] : '';
-	$property_other_contact_mail = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_mail' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_mail' ][0] : '';
 	$agent_type = '';$user_id=0;
-	if ( $agent_display_option == 'author_info' || ( $agent_display_option == 'other_info' && !empty( $property_other_contact_mail )) || ( $agent_display_option == 'agent_info' && ! empty( $property_agent ) ) ): ?>
+	if ( $agent_display_option == 'author_info' || ( $agent_display_option == 'other_info') || ( $agent_display_option == 'agent_info' && ! empty( $property_agent ) ) ): ?>
 		<div class="agent-info row mg-bottom-40">
 			<?php
 			$email = $avatar_src = $agent_link = $agent_name = $agent_position = $agent_facebook_url = $agent_twitter_url =
@@ -41,8 +40,15 @@ if ( $agent_display_option != 'no'):
 					$author_picture_id = get_the_author_meta( ERE_METABOX_PREFIX . 'author_picture_id', $user_id );
 					$avatar_src = ere_image_resize_id($author_picture_id, $width, $height, true);
 
-					$agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
 
+					if(empty($user_info->first_name) && empty($user_info->last_name))
+					{
+						$agent_name=$user_info->user_login;
+					}
+					else
+					{
+						$agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
+					}
 					$agent_facebook_url   = get_the_author_meta( ERE_METABOX_PREFIX . 'author_facebook_url', $user_id );
 					$agent_twitter_url    = get_the_author_meta( ERE_METABOX_PREFIX . 'author_twitter_url', $user_id );
 					$agent_googleplus_url = get_the_author_meta( ERE_METABOX_PREFIX . 'author_googleplus_url', $user_id );
@@ -56,8 +62,20 @@ if ( $agent_display_option != 'no'):
 					$agent_mobile_number  = get_the_author_meta( ERE_METABOX_PREFIX . 'author_mobile_number', $user_id );
 					$agent_office_address = get_the_author_meta( ERE_METABOX_PREFIX . 'author_office_address', $user_id );
 					$agent_website_url    = get_the_author_meta( 'user_url', $user_id );
-					$agent_position = esc_html__( 'Property Seller', 'essential-real-estate' );
-					$agent_type = esc_html__( 'Seller', 'essential-real-estate' );
+
+					$author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
+					if(empty($author_agent_id))
+					{
+						$agent_position = esc_html__( 'Property Seller', 'essential-real-estate' );
+						$agent_type = esc_html__( 'Seller', 'essential-real-estate' );
+						$agent_link = get_author_posts_url($user_id);
+					}
+					else
+					{
+						$agent_position = esc_html__( 'Property Agent', 'essential-real-estate' );
+						$agent_type = esc_html__( 'Agent', 'essential-real-estate' );
+						$agent_link = get_the_permalink($author_agent_id);
+					}
 				} else {
 					$agent_post_meta_data = get_post_custom( $property_agent);
 					$email = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email'][0] : '';
@@ -84,7 +102,7 @@ if ( $agent_display_option != 'no'):
 					$agent_link     = get_the_permalink( $property_agent );
 				}
 			} elseif ( $agent_display_option == 'other_info' ) {
-				$email = $property_other_contact_mail;
+				$email = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_mail' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_mail' ][0] : '';
 				$agent_name = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_name' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_name' ][0] : '';
 				$agent_mobile_number = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_phone' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_phone' ][0] : '';
 				$agent_description = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_description' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_other_contact_description' ][0] : '';
@@ -131,11 +149,6 @@ if ( $agent_display_option != 'no'):
 					<?php if ( ! empty( $agent_googleplus_url ) ): ?>
 						<a title="Google Plus" href="<?php echo esc_url( $agent_googleplus_url ); ?>">
 							<i class="fa fa-google-plus"></i>
-						</a>
-					<?php endif; ?>
-					<?php if ( ! empty( $email ) ): ?>
-						<a title="Email" href="mailto:<?php echo esc_attr( $email ); ?>">
-							<i class="fa fa-envelope"></i>
 						</a>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_skype ) ): ?>
@@ -235,9 +248,9 @@ if ( $agent_display_option != 'no'):
 				</div>
 			<?php endif;?>
 		</div>
+		<?php if ( ! empty( $email ) ): ?>
 		<div class="contact-agent">
-			<?php if ( ! empty( $email ) ): ?>
-				<form action="" method="POST" id="contact-agent-form" class="row">
+			<form action="" method="POST" id="contact-agent-form" class="row">
 					<input type="hidden" name="target_email" value="<?php echo esc_attr( $email ); ?>">
 					<input type="hidden" name="property_url" value="<?php echo get_permalink(); ?>">
 					<div class="col-sm-4">
@@ -284,8 +297,8 @@ if ( $agent_display_option != 'no'):
 						<div class="form-messages"></div>
 					</div>
 				</form>
-			<?php endif; ?>
 		</div>
+		<?php endif; ?>
 	<?php endif; ?>
 </div>
 <?php endif;

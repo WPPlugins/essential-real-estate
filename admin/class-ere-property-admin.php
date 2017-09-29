@@ -107,8 +107,6 @@ if (!class_exists('ERE_Property_Admin')) {
          */
         public function sortable_columns($columns)
         {
-            $columns['type'] = 'type';
-            $columns['status'] = 'status';
             $columns['price'] = 'price';
             $columns['featured'] = 'featured';
             $columns['author'] = 'author';
@@ -116,6 +114,27 @@ if (!class_exists('ERE_Property_Admin')) {
             return $columns;
         }
 
+        /**
+         * @param $vars
+         * @return array
+         */
+        public function column_orderby($vars) {
+            if ( !is_admin() )
+                return $vars;
+            if ( isset($vars['orderby']) && 'price' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'property_price',
+                    'orderby' => 'meta_value_num',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'featured' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'property_featured',
+                    'orderby' => 'meta_value_num',
+                ));
+            }
+            return $vars;
+        }
         /**
          * Modify property slug
          * @param $existing_slug

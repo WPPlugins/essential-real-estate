@@ -37,12 +37,45 @@ if (!class_exists('ERE_Invoice_Admin')) {
             $columns['invoice_payment_method'] = 'invoice_payment_method';
             $columns['invoice_payment_type'] = 'invoice_payment_type';
             $columns['invoice_price'] = 'invoice_price';
-            $columns['invoice_user_id'] = 'invoice_user_id';
             $columns['invoice_status'] = 'invoice_status';
             $columns['date'] = 'date';
             return $columns;
         }
 
+        /**
+         * @param $vars
+         * @return array
+         */
+        public function column_orderby($vars) {
+            if ( !is_admin() )
+                return $vars;
+
+            if ( isset($vars['orderby']) && 'invoice_payment_method' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'invoice_payment_method',
+                    'orderby' => 'meta_value',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'invoice_payment_type' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'invoice_payment_type',
+                    'orderby' => 'meta_value',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'invoice_price' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'invoice_price',
+                    'orderby' => 'meta_value_num',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'invoice_status' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'invoice_payment_status',
+                    'orderby' => 'meta_value_num',
+                ));
+            }
+            return $vars;
+        }
         /**
          * Display custom column for invoice
          * @param $column

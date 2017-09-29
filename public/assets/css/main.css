@@ -2043,20 +2043,14 @@
     height: 0;
     z-index: -1;
     background-color: #fff;
-    min-width: 200px;
+    min-width: 250px;
 }
 .user-dropdown .user-dropdown-menu i {
     width: 20px;
 }
 .user-dropdown .user-dropdown-menu a {
     display: block;
-    padding: 6px 10px;
-    border-bottom: 1px solid #eee;
     color: #222;
-    line-height: 1.8;
-}
-.user-dropdown .user-dropdown-menu a:hover {
-    background-color: #f5f5f5;
 }
 .user-dropdown .user-dropdown-menu:hover {
     opacity: 1;

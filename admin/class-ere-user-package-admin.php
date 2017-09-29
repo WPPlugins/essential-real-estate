@@ -79,23 +79,6 @@ if (!class_exists('ERE_User_Package_Admin')) {
                     break;
             }
         }
-
-        /**
-         * sortable_columns
-         * @param $columns
-         * @return mixed
-         */
-        public function sortable_columns($columns)
-        {
-            $columns['user_id'] = 'user_id';
-            $columns['package'] = 'package';
-            $columns['num_listings'] = 'num_listings';
-            $columns['num_featured'] = 'num_featured';
-            $columns['activate_date'] = 'activate_date';
-            $columns['expire_date'] = 'expire_date';
-            return $columns;
-        }
-
         /**
          * Modify agent package slug
          * @param $existing_slug

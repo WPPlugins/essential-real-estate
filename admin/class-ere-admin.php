@@ -667,8 +667,11 @@ if (!class_exists('ERE_Admin')) {
                             array(
                                 'id' => "{$meta_prefix}property_agent",
                                 'title' => esc_html__('Agent:', 'essential-real-estate'),
-                                'type' => 'select',
+                                'type' => 'select_ajax',
                                 'data' => 'agent',
+                                'data_args' => array(
+                                    'numberposts' => -1,
+                                ),
                                 'required' => array("{$meta_prefix}agent_display_option", '=', 'agent_info')
                             ),
                             array(
@@ -1068,6 +1071,7 @@ if (!class_exists('ERE_Admin')) {
             );
             $taxonomies['property-feature'] = array(
                 'post_type' => 'property',
+                'hierarchical'      => true,
                 'label' => esc_html__('Property Feature', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Feature', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1665,6 +1669,12 @@ if (!class_exists('ERE_Admin')) {
                             'default' => 'agency',
                         ),
                         array(
+                            'id' => 'author_url_slug',
+                            'title' => esc_html__('Author Slug', 'essential-real-estate'),
+                            'type' => 'text',
+                            'default' => 'author',
+                        ),
+                        array(
                             'id' => 'package_url_slug',
                             'title' => esc_html__('Package Slug', 'essential-real-estate'),
                             'type' => 'text',
@@ -1877,183 +1887,192 @@ if (!class_exists('ERE_Admin')) {
                     apply_filters('ere_register_option_property_top', array()),
                     array(
                         array(
-                            'id' => 'auto_publish',
-                            'title' => esc_html__('Automatically publish the submitted property?', 'essential-real-estate'),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '1',
-                        ),
-                        array(
-                            'id' => 'auto_publish_edited',
-                            'title' => esc_html__('Automatically publish the edited property?', 'essential-real-estate'),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '1',
-                        ),
-                        array(
-                            'id' => 'auto_approve_request_publish',
-                            'title' => esc_html__('Automatically approve Reactivating property request?', 'essential-real-estate'),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '0',
-                        ),
-                        array(
-                            'id' => 'property_form_sections',
-                            'type' => 'sortable',
-                            'title' => esc_html__('Submission Form Layout Manager', 'essential-real-estate'),
-                            'desc' => esc_html__('Drag and drop layout manager, to quickly organize your property submission form layout.', 'essential-real-estate'),
-                            'options' => array(
-                                'title_des' => esc_html__('Title & Description', 'essential-real-estate'),
-                                'location' => esc_html__('Property Location', 'essential-real-estate'),
-                                'type' => esc_html__('Property Type', 'essential-real-estate'),
-                                'price' => esc_html__('Property Price', 'essential-real-estate'),
-                                'features' => esc_html__('Property Features', 'essential-real-estate'),
-                                'details' => esc_html__('Property Details', 'essential-real-estate'),
-                                'media' => esc_html__('Property Media', 'essential-real-estate'),
-                                'floors' => esc_html__('Floor Plans', 'essential-real-estate'),
-                                'contact' => esc_html__('Contact Information', 'essential-real-estate'),
-                            ),
-                            'default' => array(
-                                'title_des', 'location', 'type', 'price', 'features', 'details', 'media', 'floors', 'contact'
+                            'id' => 'section_property_main_option',
+                            'title' => esc_html__('Main Option', 'essential-real-estate'),
+                            'type' => 'group',
+                            'fields' => array(
+                                array(
+                                    'id' => 'auto_publish',
+                                    'title' => esc_html__('Automatically publish the submitted property?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
+                                array(
+                                    'id' => 'auto_publish_edited',
+                                    'title' => esc_html__('Automatically publish the edited property?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
+                                array(
+                                    'id' => 'auto_approve_request_publish',
+                                    'title' => esc_html__('Automatically approve Reactivating property request?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
+                                ),
+                                array(
+                                    'id' => 'property_form_sections',
+                                    'type' => 'sortable',
+                                    'title' => esc_html__('Submission Form Layout Manager', 'essential-real-estate'),
+                                    'desc' => esc_html__('Drag and drop layout manager, to quickly organize your property submission form layout.', 'essential-real-estate'),
+                                    'options' => array(
+                                        'title_des' => esc_html__('Title & Description', 'essential-real-estate'),
+                                        'location' => esc_html__('Property Location', 'essential-real-estate'),
+                                        'type' => esc_html__('Property Type', 'essential-real-estate'),
+                                        'price' => esc_html__('Property Price', 'essential-real-estate'),
+                                        'features' => esc_html__('Property Features', 'essential-real-estate'),
+                                        'details' => esc_html__('Property Details', 'essential-real-estate'),
+                                        'media' => esc_html__('Property Media', 'essential-real-estate'),
+                                        'floors' => esc_html__('Floor Plans', 'essential-real-estate'),
+                                        'contact' => esc_html__('Contact Information', 'essential-real-estate'),
+                                    ),
+                                    'default' => array(
+                                        'title_des', 'location', 'type', 'price', 'features', 'details', 'media', 'floors', 'contact'
+                                    )
+                                ),
+                                array(
+                                    'id' => 'location_dropdowns',
+                                    'title' => esc_html__('Show dropdowns for Property Location ?', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Show dropdowns for Property Location ( Neighborhood, City, Province / State, country ) ?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                    'required' => array('property_form_sections', 'contain', 'location')
+                                ),
+                                array(
+                                    'id' => 'max_property_images',
+                                    'type' => 'text',
+                                    'title' => esc_html__('Maximum Images', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum images allowed for single property.', 'essential-real-estate'),
+                                    'default' => '10',
+                                    'required' => array(
+                                        array(
+                                            array('property_form_sections', 'contain', 'media'),
+                                            array('property_form_sections', 'contain', 'floors'),
+                                        )
+                                    ),
+                                ),
+                                array(
+                                    'id' => 'image_max_file_size',
+                                    'type' => 'text',
+                                    'title' => esc_html__('Maximum File Size', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum upload image size. For example 10kb, 500kb, 1mb, 10m, 100mb', 'essential-real-estate'),
+                                    'default' => '1000kb',
+                                    'required' => array(
+                                        array(
+                                            array('property_form_sections', 'contain', 'media'),
+                                            array('property_form_sections', 'contain', 'floors'),
+                                        )
+                                    ),
+                                ),
+                                array(
+                                    'id' => 'default_property_image',
+                                    'type' => 'image',
+                                    'url' => true,
+                                    'title' => esc_html__('Default Property Image', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Display this if no property image', 'essential-real-estate'),
+                                    'default' => ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png'
+                                ),
                             )
                         ),
                         array(
-                            'id' => 'location_dropdowns',
-                            'title' => esc_html__('Show dropdowns for Property Location ?', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Show dropdowns for Property Location ( Neighborhood, City, Province / State, country ) ?', 'essential-real-estate'),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '1',
-                            'required' => array('property_form_sections', 'contain', 'location')
-                        ),
-                        array(
-                            'id' => 'max_property_images',
-                            'type' => 'text',
-                            'title' => esc_html__('Maximum Images', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Maximum images allowed for single property.', 'essential-real-estate'),
-                            'default' => '10',
-                            'required' => array(
-                                array(
-                                    array('property_form_sections', 'contain', 'media'),
-                                    array('property_form_sections', 'contain', 'floors'),
-                                )
-                            ),
-                        ),
-                        array(
-                            'id' => 'image_max_file_size',
-                            'type' => 'text',
-                            'title' => esc_html__('Maximum File Size', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Maximum upload image size. For example 10kb, 500kb, 1mb, 10m, 100mb', 'essential-real-estate'),
-                            'default' => '1000kb',
-                            'required' => array(
-                                array(
-                                    array('property_form_sections', 'contain', 'media'),
-                                    array('property_form_sections', 'contain', 'floors'),
-                                )
-                            ),
-                        ),
-                        array(
-                            'id' => 'default_property_image',
-                            'type' => 'image',
-                            'url' => true,
-                            'title' => esc_html__('Default Property Image', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Display this if no property image', 'essential-real-estate'),
-                            'default' => ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png'
-                        ),
-                        array(
-                            'id' => 'ere_hide_property_fields',
-                            'type' => 'info',
-                            'style' => 'info',
+                            'id' => 'section_property_hide_fields',
                             'title' => esc_html__('Hide Submit Form Fields', 'essential-real-estate'),
+                            'type' => 'group',
+                            'fields' => array(
+                                array(
+                                    'id' => 'hide_property_fields',
+                                    'type' => 'checkbox_list',
+                                    'title' => esc_html__('Hide Submit Form Fields', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Choose which fields you want to hide on New Property page?', 'essential-real-estate'),
+                                    'options' => array(
+                                        'property_identity' => esc_html__('Property ID', 'essential-real-estate'),
+                                        'property_des' => esc_html__('Description', 'essential-real-estate'),
+                                        //Type
+                                        'property_type' => esc_html__('Type', 'essential-real-estate'),
+                                        'property_status' => esc_html__('Status', 'essential-real-estate'),
+                                        'property_label' => esc_html__('Label', 'essential-real-estate'),
+                                        //Price
+                                        'property_price' => esc_html__('Price', 'essential-real-estate'),
+                                        'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
+                                        'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
+                                        'property_price_on_call' => esc_html__('Price on Call', 'essential-real-estate'),
+                                        //Detail
+                                        'property_size' => esc_html__('Size', 'essential-real-estate'),
+                                        'property_land' => esc_html__('Land Area', 'essential-real-estate'),
+                                        'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
+                                        'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
+                                        'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
+                                        'property_garage' => esc_html__('Garage', 'essential-real-estate'),
+                                        'property_garage_size' => esc_html__('Garage Size', 'essential-real-estate'),
+                                        'property_year' => esc_html__('Year Built', 'essential-real-estate'),
+                                        'property_video_url' => esc_html__('Video Url', 'essential-real-estate'),
+                                        'property_image_360' => esc_html__('Image 360', 'essential-real-estate'),
+                                        'additional_details' => esc_html__('Additional Details', 'essential-real-estate'),
+                                        //Location
+                                        'property_map_address' => esc_html__('Map Address', 'essential-real-estate'),
+                                        'country' => esc_html__('Country', 'essential-real-estate'),
+                                        'state' => esc_html__('Province / State', 'essential-real-estate'),
+                                        'city' => esc_html__('City / Town', 'essential-real-estate'),
+                                        'neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
+                                        'postal_code' => esc_html__('Postal code', 'essential-real-estate'),
+                                        //Contact
+                                        'author_info' => esc_html__('My profile information', 'essential-real-estate'),
+                                        'other_info' => esc_html__('Other contact', 'essential-real-estate'),
+                                        'private_note' => esc_html__('Private Note', 'essential-real-estate'),
+                                    ),
+                                    'value_inline' => false,
+                                    'default' => array()
+                                ),
+                            )
                         ),
                         array(
-                            'id' => 'hide_property_fields',
-                            'type' => 'checkbox_list',
-                            'title' => esc_html__('Hide Submit Form Fields', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Choose which fields you want to hide on New Property page?', 'essential-real-estate'),
-                            'options' => array(
-                                'property_identity' => esc_html__('Property ID', 'essential-real-estate'),
-                                'property_des' => esc_html__('Description', 'essential-real-estate'),
-                                //Type
-                                'property_type' => esc_html__('Type', 'essential-real-estate'),
-                                'property_status' => esc_html__('Status', 'essential-real-estate'),
-                                'property_label' => esc_html__('Label', 'essential-real-estate'),
-                                //Price
-                                'property_price' => esc_html__('Price', 'essential-real-estate'),
-                                'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
-                                'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
-                                'property_price_on_call' => esc_html__('Price on Call', 'essential-real-estate'),
-                                //Detail
-                                'property_size' => esc_html__('Size', 'essential-real-estate'),
-                                'property_land' => esc_html__('Land Area', 'essential-real-estate'),
-                                'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
-                                'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
-                                'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                'property_garage' => esc_html__('Garage', 'essential-real-estate'),
-                                'property_garage_size' => esc_html__('Garage Size', 'essential-real-estate'),
-                                'property_year' => esc_html__('Year Built', 'essential-real-estate'),
-                                'property_video_url' => esc_html__('Video Url', 'essential-real-estate'),
-                                'property_image_360' => esc_html__('Image 360', 'essential-real-estate'),
-                                'additional_details' => esc_html__('Additional Details', 'essential-real-estate'),
-                                //Location
-                                'property_map_address' => esc_html__('Map Address', 'essential-real-estate'),
-                                'country' => esc_html__('Country', 'essential-real-estate'),
-                                'state' => esc_html__('Province / State', 'essential-real-estate'),
-                                'city' => esc_html__('City / Town', 'essential-real-estate'),
-                                'neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
-                                'postal_code' => esc_html__('Postal code', 'essential-real-estate'),
-                                //Contact
-                                'author_info' => esc_html__('My profile information', 'essential-real-estate'),
-                                'other_info' => esc_html__('Other contact', 'essential-real-estate'),
-                                'private_note' => esc_html__('Private Note', 'essential-real-estate'),
-                            ),
-                            'value_inline' => false,
-                            'default' => array()
-                        ),
-                        array(
-                            'id' => 'ere_required_fields',
-                            'type' => 'info',
-                            'style' => 'info',
+                            'id' => 'section_property_required_fields',
                             'title' => esc_html__('Required Fields', 'essential-real-estate'),
-                        ),
-                        array(
-                            'id' => 'required_fields',
-                            'title' => esc_html__('Required Fields', 'essential-real-estate'),
-                            'type' => 'checkbox_list',
-                            'options' => array(
-                                'property_title' => esc_html__('Title', 'essential-real-estate'),
-                                'property_type' => esc_html__('Type', 'essential-real-estate'),
-                                'property_label' => esc_html__('Label', 'essential-real-estate'),
-                                'property_price' => esc_html__('Price', 'essential-real-estate'),
-                                'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
-                                'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
-                                'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
-                                'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
-                                'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                'property_size' => esc_html__('Size', 'essential-real-estate'),
-                                'property_land' => esc_html__('Land Area', 'essential-real-estate'),
-                                'property_garage' => esc_html__('Garages', 'essential-real-estate'),
-                                'property_year' => esc_html__('Year Built', 'essential-real-estate'),
-                                'property_map_address' => esc_html__('Address', 'essential-real-estate'),
-                            ),
-                            'value_inline' => false,
-                            'default' => array(
-                                'property_title',
-                                'property_type',
-                                'property_price',
-                                'property_map_address',
+                            'type' => 'group',
+                            'fields' => array(
+                                array(
+                                    'id' => 'required_fields',
+                                    'title' => esc_html__('Required Fields', 'essential-real-estate'),
+                                    'type' => 'checkbox_list',
+                                    'options' => array(
+                                        'property_title' => esc_html__('Title', 'essential-real-estate'),
+                                        'property_type' => esc_html__('Type', 'essential-real-estate'),
+                                        'property_label' => esc_html__('Label', 'essential-real-estate'),
+                                        'property_price' => esc_html__('Price', 'essential-real-estate'),
+                                        'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
+                                        'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
+                                        'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
+                                        'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
+                                        'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
+                                        'property_size' => esc_html__('Size', 'essential-real-estate'),
+                                        'property_land' => esc_html__('Land Area', 'essential-real-estate'),
+                                        'property_garage' => esc_html__('Garages', 'essential-real-estate'),
+                                        'property_year' => esc_html__('Year Built', 'essential-real-estate'),
+                                        'property_map_address' => esc_html__('Address', 'essential-real-estate'),
+                                    ),
+                                    'value_inline' => false,
+                                    'default' => array(
+                                        'property_title',
+                                        'property_type',
+                                        'property_price',
+                                        'property_map_address',
+                                    )
+                                ),
                             )
                         ),
                     ),

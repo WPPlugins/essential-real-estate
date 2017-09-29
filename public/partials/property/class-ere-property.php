@@ -22,8 +22,11 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			}
 			$success=false;
 			if ( isset( $_POST['property_id'] ) && isset( $_POST['thumbnail_id'] ) ) {
-				$property_id   = intval( $_POST['property_id'] );
-				$attachment_id = intval( $_POST['thumbnail_id'] );
+				$property_id   = $_POST['property_id'];
+				$property_id   = intval( $property_id );
+
+				$attachment_id =  $_POST['thumbnail_id'];
+				$attachment_id = intval( $attachment_id);
 				if ( $property_id > 0 ) {
 					delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_images', $attachment_id );
 					$success=true;
@@ -169,7 +172,8 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 					do_action( 'wp_insert_post', 'wp_insert_post' );
 				}
 			} else if ( $submit_action == 'edit-property' ) {
-				$new_property['ID'] = intval( $_POST['property_id'] );
+				$property_id=$_POST['property_id'];
+				$new_property['ID'] = intval($property_id);
 				if ($paid_submission_type == 'per_package') {
 					$current_package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
 					$property_package_key = get_post_meta($new_property['ID'], ERE_METABOX_PREFIX . 'package_key', true);
@@ -213,13 +217,13 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 						{
 							if(isset( $_POST['property_price_unit'] ) && is_numeric($_POST['property_price_unit']))
 							{
-								$property_price_unit= intval($_POST['property_price_unit']);
+								$property_price_unit= $_POST['property_price_unit'];
 							}
 							else
 							{
 								$property_price_unit=1;
 							}
-							$property_price_short=doubleval($_POST['property_price_short']);
+							$property_price_short=$_POST['property_price_short'];
 							$property_price=doubleval($property_price_short)*intval($property_price_unit);
 							update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
 						}
@@ -298,7 +302,8 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 						$str_img_ids = substr( $str_img_ids, 1 );
 						update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_images', $str_img_ids );
 						if ( isset( $_POST['featured_image_id'] ) ) {
-							$featured_image_id = intval( $_POST['featured_image_id'] );
+							$featured_image_id = $_POST['featured_image_id'];
+							$featured_image_id = intval( $featured_image_id);
 							if ( in_array( $featured_image_id, $property_image_ids ) ) {
 								update_post_meta( $property_id, '_thumbnail_id', $featured_image_id );
 								if (! empty( $_POST['property_video_url'] ) ) {
@@ -312,15 +317,18 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				}
 
 				if ( isset( $_POST['property_type'] ) && ( $_POST['property_type'] != '-1' ) ) {
-					wp_set_object_terms( $property_id, intval( $_POST['property_type'] ), 'property-type' );
+					$object_id=$_POST['property_type'];
+					wp_set_object_terms( $property_id, intval( $object_id ), 'property-type' );
 				}
 
 				if ( isset( $_POST['property_status'] ) && ( $_POST['property_status'] != '-1' ) ) {
-					wp_set_object_terms( $property_id, intval( $_POST['property_status'] ), 'property-status' );
+					$object_id=$_POST['property_status'];
+					wp_set_object_terms( $property_id, intval( $object_id ), 'property-status' );
 				}
 
 				if ( isset( $_POST['property_label'] ) && ( $_POST['property_label'] != '-1' ) ) {
-					wp_set_object_terms( $property_id, intval( $_POST['property_label'] ), 'property-label' );
+					$object_id=$_POST['property_label'];
+					wp_set_object_terms( $property_id, intval($object_id), 'property-label' );
 				}
 
 				if ( isset( $_POST['locality'] ) ) {
@@ -553,7 +561,8 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 		 */
 		public function favorite_ajax() {
 			global $current_user;
-			$property_id = intval( $_POST['property_id'] );
+			$property_id = $_POST['property_id'];
+			$property_id = intval( $property_id );
 			wp_get_current_user();
 			$user_id       = $current_user->ID;
 			$added         = $removed = false;
@@ -621,7 +630,8 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			if ( ! isset( $_POST['property_id'] ) || ! is_numeric( $_POST['property_id'] ) ) {
 				return;
 			}
-			$property_id = intval( $_POST['property_id'] );
+			$property_id = $_POST['property_id'];
+			$property_id = intval( $property_id);
 			$isRTL = 'false';
 			if(isset( $_POST['isRTL'] ))
 			{

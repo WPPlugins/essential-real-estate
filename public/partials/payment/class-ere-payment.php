@@ -233,8 +233,11 @@ if (!class_exists('ERE_Payment')) {
         {
             check_ajax_referer('ere_payment_ajax_nonce', 'ere_security_payment');
             global $current_user;
-            $property_id = intval($_POST['property_id']);
-            $payment_for = intval($_POST['payment_for']);
+            $property_id = $_POST['property_id'];
+            $property_id = intval($property_id);
+
+            $payment_for = $_POST['payment_for'];
+            $payment_for = intval($payment_for);
             $price_per_submission = ere_get_option('price_per_listing', '0');
             $price_featured_submission = ere_get_option('price_featured_listing', '0');
             $currency = ere_get_option('currency_code', 'USD');
@@ -354,7 +357,8 @@ if (!class_exists('ERE_Payment')) {
 
             $blogInfo = esc_url(home_url());
 
-            $package_id = intval($_POST['package_id']);
+            $package_id = $_POST['package_id'];
+            $package_id = intval($package_id);
             $package_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
             $package_name = get_the_title($package_id);
 
@@ -441,7 +445,8 @@ if (!class_exists('ERE_Payment')) {
             $user_id = $current_user->ID;
             $user_email = $current_user->user_email;
             $admin_email = get_bloginfo('admin_email');
-            $package_id = intval($_POST['package_id']);
+            $package_id = $_POST['package_id'];
+            $package_id = intval($package_id);
             $total_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
             $total_price = ere_get_format_money($total_price);
             $payment_method = 'Wire_Transfer';
@@ -475,8 +480,11 @@ if (!class_exists('ERE_Payment')) {
             $user_id = $current_user->ID;
             $user_email = $current_user->user_email;
             $admin_email = get_bloginfo('admin_email');
-            $property_id = intval($_POST['property_id']);
-            $payment_for = intval($_POST['payment_for']);
+            $property_id = $_POST['property_id'];
+            $property_id = intval($property_id);
+
+            $payment_for = $_POST['payment_for'];
+            $payment_for = intval($payment_for);
             $payment_method = 'Wire_Transfer';
             if ($payment_for == 3) {
                 $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 0);
@@ -520,7 +528,8 @@ if (!class_exists('ERE_Payment')) {
                 exit('No Login');
             }
             $user_id = $current_user->ID;
-            $package_id = intval($_POST['package_id']);
+            $package_id = $_POST['package_id'];
+            $package_id = intval($package_id);
             $payment_method = 'Free_Package';
             // insert invoice
             $invoice_id = $this->ere_invoice->insert_invoice('Package', $package_id, $user_id, 0, $payment_method, 1);
@@ -583,11 +592,13 @@ if (!class_exists('ERE_Payment')) {
             $payment_for = 0;
             $paymentId = 0;
             if (isset($_POST['payment_for'])) {
-                $payment_for = intval($_POST['payment_for']);
+                $payment_for = $_POST['payment_for'];
+                $payment_for = intval($payment_for);
             }
             try {
                 $token = wp_kses($_POST['stripeToken'], $allowed_html);
-                $payment_money = intval($_POST['payment_money']);
+                $payment_money = $_POST['payment_money'];
+                $payment_money = intval($payment_money);
                 $customer = \Stripe\Customer::create(array(
                     "email" => $stripeEmail,
                     "source" => $token
@@ -612,7 +623,8 @@ if (!class_exists('ERE_Payment')) {
                         $price_featured_listing = ere_get_option('price_featured_listing', '0');
                         $price_per_listing_with_featured = intval($price_per_listing) + intval($price_featured_listing);
                         //Payment Stripe listing
-                        $property_id = intval($_POST['property_id']);
+                        $property_id = $_POST['property_id'];
+                        $property_id = intval($property_id);
                         if ($payment_for == 3) {
                             if ($payment_money != intval($price_featured_listing) * 100) {
                                 wp_die('No joke');
@@ -677,7 +689,8 @@ if (!class_exists('ERE_Payment')) {
                         }
                     } else if ($paid_submission_type == 'per_package') {
                         //Payment Stripe package
-                        $package_id = intval($_POST['package_id']);
+                        $package_id = $_POST['package_id'];
+                        $package_id = intval($package_id);
                         $package_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
                         if ($payment_money != intval($package_price) * 100) {
                             wp_die('No joke');
@@ -692,7 +705,8 @@ if (!class_exists('ERE_Payment')) {
                     $message = esc_html__('Transaction failed', 'essential-real-estate');
                     if ($paid_submission_type == 'per_listing') {
                         //Payment Stripe listing
-                        $property_id = intval($_POST['property_id']);
+                        $property_id = $_POST['property_id'];
+                        $property_id = intval($property_id);
 
                         if ($payment_for == 3) {
                             $this->ere_trans_log->insert_trans_log('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 0, $paymentId, $payerId,0, $message);
@@ -705,7 +719,8 @@ if (!class_exists('ERE_Payment')) {
                         }
                     } else if ($paid_submission_type == 'per_package') {
                         //Payment Stripe package
-                        $package_id = intval($_POST['package_id']);
+                        $package_id = $_POST['package_id'];
+                        $package_id = intval($package_id);
                         $this->ere_trans_log->insert_trans_log('Package', $package_id, $user_id, 0, $payment_method, 0, $paymentId, $payerId,0, $message);
                     }
 

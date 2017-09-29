@@ -35,7 +35,7 @@ $map_id = 'map-' . uniqid();
 	</div>
 	<div class="ere-directions">
 		<input id="directions-input" class="controls" type="text"
-			   placeholder="Enter a location">
+			   placeholder="<?php esc_html_e('Enter a location', 'essential-real-estate'); ?>">
 		<button type="button" id="get-direction"><?php esc_html_e('Get Directions', 'essential-real-estate'); ?></button>
 		<p id="total"></p>
 	</div>

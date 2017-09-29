@@ -200,7 +200,15 @@ $measurement_units = ere_get_measurement_units();
                             <div class="content-property-info">
                                 <p class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></p>
 
-                                <p class="property-info-title"><?php esc_html_e('Bedroom', 'essential-real-estate'); ?></p>
+                                <p class="property-info-title"><?php
+                                    if($property_bedrooms=='1')
+                                    {
+                                        esc_html_e('Bedroom','essential-real-estate');
+                                    }
+                                    else{
+                                        esc_html_e('Bedrooms','essential-real-estate');
+                                    }
+                                    ?></p>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -211,7 +219,15 @@ $measurement_units = ere_get_measurement_units();
                             <div class="content-property-info">
                                 <p class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></p>
 
-                                <p class="property-info-title"><?php esc_html_e('Bathroom', 'essential-real-estate'); ?></p>
+                                <p class="property-info-title"><?php
+                                    if($property_bathrooms=='1')
+                                    {
+                                        esc_html_e('Bathroom','essential-real-estate');
+                                    }
+                                    else{
+                                        esc_html_e('Bathrooms','essential-real-estate');
+                                    }
+                                    ?></p>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -510,16 +526,21 @@ $measurement_units = ere_get_measurement_units();
                                     }
                                 }
                                 if ($agent_display_option == 'author_info') {
-                                    global $post;
-                                    $user_id = $post->post_author;
+                                    $user_id = $the_post->post_author;
                                     $email = get_userdata($user_id)->user_email;
                                     $user_info = get_userdata($user_id);
                                     // Show Property Author Info (Get info via User. Apply for User, Agent, Seller)
                                     $author_picture_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_picture_id', $user_id);
                                     $avatar_src = ere_image_resize_id($author_picture_id, $width, $height, true);
 
-                                    $agent_name = $user_info->first_name . ' ' . $user_info->last_name;
-
+                                    if(empty($user_info->first_name) && empty($user_info->last_name))
+                                    {
+                                        $agent_name=$user_info->user_login;
+                                    }
+                                    else
+                                    {
+                                        $agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
+                                    }
                                     $agent_facebook_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_facebook_url', $user_id);
                                     $agent_twitter_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_twitter_url', $user_id);
                                     $agent_googleplus_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_googleplus_url', $user_id);
@@ -533,8 +554,19 @@ $measurement_units = ere_get_measurement_units();
                                     $agent_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $user_id);
                                     $agent_office_address = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user_id);
                                     $agent_website_url = get_the_author_meta('user_url', $user_id);
-                                    $agent_position = esc_html__('Property Seller', 'essential-real-estate');
-                                    $agent_type = esc_html__('Seller', 'essential-real-estate');
+                                    $author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
+                                    if(empty($author_agent_id))
+                                    {
+                                        $agent_position = esc_html__( 'Property Seller', 'essential-real-estate' );
+                                        $agent_type = esc_html__( 'Seller', 'essential-real-estate' );
+                                        $agent_link = get_author_posts_url($user_id);
+                                    }
+                                    else
+                                    {
+                                        $agent_position = esc_html__( 'Property Agent', 'essential-real-estate' );
+                                        $agent_type = esc_html__( 'Agent', 'essential-real-estate' );
+                                        $agent_link = get_the_permalink($author_agent_id);
+                                    }
                                 } else {
                                     $agent_post_meta_data = get_post_custom($property_agent);
                                     $email = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email'][0] : '';
@@ -597,11 +629,6 @@ $measurement_units = ere_get_measurement_units();
                                             <p>
                                                 <i class="fa fa-google-plus"></i><?php echo esc_url($agent_googleplus_url); ?>
                                             </p>
-
-                                        <?php endif; ?>
-                                        <?php if (!empty($email)): ?>
-                                            <p><i class="fa fa-envelope"></i><?php echo esc_attr($email); ?></p>
-
                                         <?php endif; ?>
                                         <?php if (!empty($agent_skype)): ?>
                                             <p><i class="fa fa-skype"></i><?php echo esc_attr($agent_skype); ?></p>

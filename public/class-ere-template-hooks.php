@@ -57,8 +57,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             //Single Property property_info_header_main
             $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
             $enable_comments_property = ere_get_option('enable_comments_property', '1');
-            if($enable_comments_property=='1')
-            {
+            if ($enable_comments_property == '1') {
                 $this->loader->add_action('ere_single_property_after_summary', $this, 'comments_template', 90);
             }
 
@@ -66,11 +65,15 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_info', 5);
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 10);
             $enable_comments_agent = ere_get_option('enable_comments_agent', '0');
-            if($enable_comments_agent=='1')
-            {
+            if ($enable_comments_agent == '1') {
                 $this->loader->add_action('ere_single_agent_summary', $this, 'comments_template', 15);
             }
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_other', 20);
+
+            //Author
+            //Single Agent
+            $this->loader->add_action('ere_author_summary', $this, 'author_info', 5);
+            $this->loader->add_action('ere_author_summary', $this, 'author_property', 10);
 
             //Single Invoice
             $this->loader->add_action('ere_single_invoice_summary', $this, 'single_invoice', 10);
@@ -172,17 +175,26 @@ if (!class_exists('ERE_Template_Hooks')) {
             <div class="ere-heading">
                 <span></span>
                 <?php if (is_tax()): ?>
-                    <h2 class="uppercase"><?php echo esc_attr($taxonomy_title); ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
+                    <h2 class="uppercase"><?php echo esc_attr($taxonomy_title); ?>
+                        <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($agent_id) && $agent_id > 0):
                     $agent_name = get_the_title($agent_id);
                     ?>
-                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
+                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?>
+                        <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($author_id) && $author_id > 0):
                     $user_info = get_userdata($author_id);
-                    $agent_name = $user_info->first_name . ' ' . $user_info->last_name; ?>
-                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
+                    if (empty($user_info->first_name) && empty($user_info->last_name)) {
+                        $agent_name = $user_info->user_login;
+                    } else {
+                        $agent_name = $user_info->first_name . ' ' . $user_info->last_name;
+                    }
+                    ?>
+                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?>
+                        <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php else: ?>
-                    <h2 class="uppercase"><?php esc_html_e('Properties', 'essential-real-estate') ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
+                    <h2 class="uppercase"><?php esc_html_e('Properties', 'essential-real-estate') ?>
+                        <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php endif; ?>
             </div>
             <?php
@@ -194,7 +206,7 @@ if (!class_exists('ERE_Template_Hooks')) {
          */
         public function archive_property_action($taxonomy_name)
         {
-            $property_archive_link= get_post_type_archive_link( 'property' );
+            $property_archive_link = get_post_type_archive_link('property');
             ?>
             <div class="archive-property-action">
                 <?php if ($taxonomy_name != 'property-status'): ?>
@@ -202,7 +214,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                         <div class="property-status property-filter">
                             <ul>
                                 <li class="active"><a data-status="all" href="<?php
-                                    $pot_link_status = add_query_arg('status','all',$property_archive_link);
+                                    $pot_link_status = add_query_arg('status', 'all', $property_archive_link);
                                     echo esc_url($pot_link_status) ?>"
                                                       title="<?php esc_html_e('All', 'essential-real-estate'); ?>"><?php esc_html_e('All', 'essential-real-estate'); ?></a>
                                 </li>
@@ -211,7 +223,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                                 if ($property_status) :
                                     foreach ($property_status as $status):?>
                                         <li><a data-status="<?php echo esc_attr($status->slug) ?>" href="<?php
-                                            $pot_link_status = add_query_arg('status' ,$status->slug,$property_archive_link);
+                                            $pot_link_status = add_query_arg('status', $status->slug, $property_archive_link);
                                             echo esc_url($pot_link_status) ?>"
                                                title="<?php echo esc_attr($status->name) ?>"><?php echo esc_attr($status->name) ?></a>
                                         </li>
@@ -288,7 +300,9 @@ if (!class_exists('ERE_Template_Hooks')) {
             ?>
             <div class="ere-heading sm-mg-bottom-40">
                 <span></span>
-                <h2 class="uppercase"><?php esc_html_e('Agents', 'essential-real-estate') ?><sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
+
+                <h2 class="uppercase"><?php esc_html_e('Agents', 'essential-real-estate') ?>
+                    <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
             </div>
             <?php
         }
@@ -302,7 +316,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             ?>
             <div class="archive-agent-action">
                 <div class="archive-agent-action-item">
-                    <form method="get" action="<?php echo get_post_type_archive_link( 'agent' );?>">
+                    <form method="get" action="<?php echo get_post_type_archive_link('agent'); ?>">
                         <div class="form-group input-group search-box"><input type="text" name="agent_name"
                                                                               value="<?php echo esc_attr($keyword); ?>"
                                                                               class="form-control"
@@ -388,16 +402,20 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('single-property/info-footer.php');
         }
+
         /**
          * single_property_rating
          */
         public function single_property_rating()
         {
-            $enable_property_rating = ere_get_option('enable_property_rating',1);
+            $enable_property_rating = ere_get_option('enable_property_rating', 1);
             if ($enable_property_rating == 1) {
-                if(function_exists('the_ratings')) { the_ratings(); }
+                if (function_exists('the_ratings')) {
+                    the_ratings();
+                }
             }
         }
+
         /**
          * single_property_info_header_title
          */
@@ -553,6 +571,22 @@ if (!class_exists('ERE_Template_Hooks')) {
         }
 
         /**
+         * author_info
+         */
+        public function author_info()
+        {
+            ere_get_template('author/author-info.php');
+        }
+
+        /**
+         * author_property
+         */
+        public function author_property()
+        {
+            ere_get_template('author/author-property.php');
+        }
+
+        /**
          * single_agent_other
          */
         public function single_agent_other()
@@ -627,7 +661,7 @@ if (!class_exists('ERE_Template_Hooks')) {
          */
         public function comments_template()
         {
-            if ( comments_open() || get_comments_number() ) : ?>
+            if (comments_open() || get_comments_number()) : ?>
                 <div class="entry-meta-comment">
                     <?php echo comments_template(); ?>
                 </div>

@@ -37,10 +37,42 @@ if (!class_exists('ERE_Trans_Log_Admin')) {
             $columns['trans_log_payment_method'] = 'trans_log_payment_method';
             $columns['trans_log_payment_type'] = 'trans_log_payment_type';
             $columns['trans_log_price'] = 'trans_log_price';
-            $columns['trans_log_user_id'] = 'trans_log_user_id';
             $columns['trans_log_status'] = 'trans_log_status';
             $columns['date'] = 'date';
             return $columns;
+        }
+        /**
+         * @param $vars
+         * @return array
+         */
+        public function column_orderby($vars) {
+            if ( !is_admin() )
+                return $vars;
+            if ( isset($vars['orderby']) && 'trans_log_payment_method' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'trans_log_payment_method',
+                    'orderby' => 'meta_value',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'trans_log_payment_type' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'trans_log_payment_type',
+                    'orderby' => 'meta_value',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'trans_log_price' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'trans_log_price',
+                    'orderby' => 'meta_value_num',
+                ));
+            }
+            if ( isset($vars['orderby']) && 'trans_log_status' == $vars['orderby'] ) {
+                $vars = array_merge($vars, array(
+                    'meta_key' => ERE_METABOX_PREFIX. 'trans_log_status',
+                    'orderby' => 'meta_value_num',
+                ));
+            }
+            return $vars;
         }
 
         /**

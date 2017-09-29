@@ -7,29 +7,48 @@
  */
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-        <h2><?php esc_html_e( 'Property Features', 'essential-real-estate' ); ?></h2>
-    </div>
-    <div class="property-fields property-features row">
-        <?php
-        $property_features = get_categories(array(
-            'hide_empty' => 0,
-            'taxonomy'  => 'property-feature'
-        ));
-        if (!empty($property_features)) {
-            $count = 1;
-            foreach ($property_features as $feature) {
-                echo '<div class="col-sm-3">';
-                echo '<div class="checkbox">';
-                echo '<label>';
-                echo '<input type="checkbox" name="property_feature[]" id="feature-' . esc_attr($count) . '" value="' . esc_attr($feature->term_id) . '" />';
-                echo esc_attr($feature->name);
-                echo '</label>';
+    <?php
+    $property_features = get_categories(array(
+        'taxonomy'  => 'property-feature',
+        'hide_empty' => 0,
+        'orderby' => 'term_id',
+        'order' => 'ASC'
+    ));
+    $parents_items=$child_items=array();
+    if ($property_features) {
+        foreach ($property_features as $term) {
+            if (0 == $term->parent) $parents_items[] = $term;
+            if ($term->parent) $child_items[] = $term;
+        };
+        if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
+            foreach ($parents_items as $parents_item) {
+                echo '<div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">';
+                echo '<h2>' . $parents_item->name . '</h2>';
                 echo '</div>';
+                echo '<div class="property-fields property-feature row">';
+                foreach ($child_items as $child_item) {
+                    if ($child_item->parent == $parents_item->term_id) {
+                        echo '<div class="col-sm-3"><div class="checkbox"><label>';
+                        echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($child_item->term_id) . '" />';
+                        echo esc_attr($child_item->name);
+                        echo '</label></div></div>';
+                    };
+                };
                 echo '</div>';
-                $count++;
-            }
-        }
-        ?>
-    </div>
+            };
+        } else {
+            echo '<div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">';
+            echo '<h2>' . esc_html__( 'Property Features', 'essential-real-estate' ). '</h2>';
+            echo '</div>';
+            echo '<div class="property-fields property-feature row">';
+            foreach ($parents_items as $parents_item) {
+                echo '<div class="col-sm-3"><div class="checkbox"><label>';
+                echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($parents_item->term_id) . '" />';
+                echo esc_attr($parents_item->name);
+                echo '</label></div></div>';
+            };
+            echo '</div>';
+        };
+    };
+    ?>
 </div>
