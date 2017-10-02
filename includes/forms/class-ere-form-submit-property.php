@@ -120,17 +120,20 @@ if (!class_exists('ERE_Form_Submit_Property')) {
 		public function done()
 		{
 			do_action('ere_property_submitted', $this->property_id);
-			ere_get_template('property/property-submitted.php', array('property' => get_post($this->property_id)));
-			$args = array(
-				'listing_title'  =>  get_the_title($this->property_id),
-				'listing_id'     =>  $this->property_id
-			);
 			global $current_user;
 			wp_get_current_user();
 			$user_email = $current_user->user_email;
 			$admin_email = get_bloginfo('admin_email');
+			$args = array(
+				'listing_title'  =>  get_the_title($this->property_id),
+				'listing_id'     =>  $this->property_id
+			);
 			ere_send_email( $user_email, 'mail_new_submission_listing', $args);
 			ere_send_email( $admin_email, 'admin_mail_new_submission_listing', $args);
+
+			$my_properties_page_link = ere_get_permalink('my_properties');
+			$return_link = add_query_arg(array('new_id' => $this->property_id), $my_properties_page_link);
+			wp_redirect($return_link);
 		}
 	}
 }

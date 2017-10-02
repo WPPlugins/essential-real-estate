@@ -18,18 +18,28 @@ if (!$allow_submit)
     echo ere_get_template_html('global/access-denied.php',array('type'=>'not_permission'));
     return;
 }
+$request_new_id = isset($_GET['new_id']) ? $_GET['new_id'] : '';
+if(!empty($request_new_id))
+{
+    ere_get_template('property/property-submitted.php', array('property' => get_post($request_new_id),'action'=>'new'));
+}
+$request_edit_id = isset($_GET['edit_id']) ? $_GET['edit_id'] : '';
+if(!empty($request_edit_id))
+{
+    ere_get_template('property/property-submitted.php', array('property' => get_post($request_edit_id),'action'=>'edit'));
+}
 ere_get_template('global/dashboard-menu.php', array('cur_menu' => 'my_properties'));
-$post_status_all = ere_get_permalink('my_properties');
+$my_properties_page_link = ere_get_permalink('my_properties');
 $ere_property=new ERE_Property();
 $total_properties = $ere_property->get_total_my_properties(array('publish', 'pending', 'expired', 'hidden'));
-$post_status_approved = add_query_arg(array('post_status' => 'publish'));
+$post_status_approved = remove_query_arg(array('new_id','edit_id'),add_query_arg(array('post_status' => 'publish'),$my_properties_page_link));
 $total_approved = $ere_property->get_total_my_properties('publish');
-$post_status_pending = add_query_arg(array('post_status' => 'pending'));
+$post_status_pending = remove_query_arg(array('new_id','edit_id'),add_query_arg(array('post_status' => 'pending'),$my_properties_page_link));
 $total_pending = $ere_property->get_total_my_properties('pending');
-$post_status_expired = add_query_arg(array('post_status' => 'expired'));
+$post_status_expired = remove_query_arg(array('new_id','edit_id'),add_query_arg(array('post_status' => 'expired'),$my_properties_page_link));
 $total_expired = $ere_property->get_total_my_properties('expired');
 
-$post_status_hidden = add_query_arg(array('post_status' => 'hidden'));
+$post_status_hidden = remove_query_arg(array('new_id','edit_id'),add_query_arg(array('post_status' => 'hidden'),$my_properties_page_link));
 $total_hidden = $ere_property->get_total_my_properties('hidden');
 $width = get_option('thumbnail_size_w'); $height = get_option('thumbnail_size_h');
 $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
@@ -52,7 +62,7 @@ $user_id = $current_user->ID;
 ?>
     <ul class="ere-my-properties-filter">
         <li class="ere-status-all<?php if (is_array($post_status)) echo ' active' ?>"><a
-                href="<?php echo esc_url($post_status_all); ?>"><?php printf(__('All (%s)', 'essential-real-estate'),$total_properties);?></a>
+                href="<?php echo esc_url($my_properties_page_link); ?>"><?php printf(__('All (%s)', 'essential-real-estate'),$total_properties);?></a>
         </li>
         <li class="ere-status-publish<?php if ($post_status == 'publish') echo ' active' ?>"><a
                 href="<?php echo esc_url($post_status_approved); ?>">
@@ -96,6 +106,11 @@ $user_id = $current_user->ID;
                    class="form-control"
                    placeholder="<?php esc_html_e('Title', 'essential-real-estate'); ?>">
         </div>
+        <?php
+        if (!empty($_REQUEST['post_status'])):
+            $post_status = sanitize_title($_REQUEST['post_status']);?>
+            <input type="hidden" name="post_status" value="<?php echo esc_attr($post_status); ?>"/>
+        <?php endif;?>
         <button type="submit" class="btn btn-default"><?php esc_html_e('Search', 'essential-real-estate'); ?></button>
     </form>
     <div class="table-responsive">
@@ -261,7 +276,8 @@ $user_id = $current_user->ID;
 
                                         $actions = apply_filters('ere_my_properties_actions', $actions, $property);
                                         foreach ($actions as $action => $value) {
-                                            $action_url = add_query_arg(array('action' => $action, 'property_id' => $property->ID));
+                                            $my_properties_page_link = ere_get_permalink('my_properties');
+                                            $action_url = add_query_arg(array('action' => $action, 'property_id' => $property->ID), $my_properties_page_link);
                                             if ($value['nonce']) {
                                                 $action_url = wp_nonce_url($action_url, 'ere_my_properties_actions');
                                             }
@@ -328,7 +344,7 @@ $user_id = $current_user->ID;
                                               class="fa fa-minus"></span>
                                     <?php endif;
                                 elseif ('status' === $key):
-                                    echo '<span class="'. $property->post_status .'">';
+                                    echo '<span class="ere-'. $property->post_status .'">';
                                     switch ($property->post_status) {
                                         case 'publish':
                                             esc_html_e('Published','essential-real-estate');

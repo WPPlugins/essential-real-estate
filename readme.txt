@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,11 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.3.4 =
+* Fix: Prevent form resubmission when page is refreshed after submit or edit property via frontend
+* New: Allow search agents by ajax on submit property form in backend
+* New: Add number of Property, Invoice, Favorite, Saved Search for Login menu widget
+
 = 1.3.3 =
 * New: Allow to view the property author detail
 * New: Allow display Property Features as category (Submit Property page, Single Property page, Search form)

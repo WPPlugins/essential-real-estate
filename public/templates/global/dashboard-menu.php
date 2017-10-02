@@ -8,7 +8,7 @@ wp_get_current_user();
 $user_login = $current_user->user_login;
 $user_id = $current_user->ID;
 $ere_property=new ERE_Property();
-$total_properties = $ere_property->get_total_my_properties(array('publish', 'pending', 'expired'));
+$total_properties = $ere_property->get_total_my_properties(array('publish', 'pending', 'expired','hidden'));
 $ere_invoice=new ERE_Invoice();
 $total_invoices = $ere_invoice->get_total_my_invoice();
 $total_favorite=$ere_property->get_total_favorite();

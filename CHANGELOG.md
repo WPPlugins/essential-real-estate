@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.3.4 - October 2, 2017
+** Fix: Prevent form resubmission when page is refreshed after submit or edit property via frontend
+** New: Allow search agents by ajax on submit property form in backend
+** New: Add number of Property, Invoice, Favorite, Saved Search for Login menu widget
+
 #### 1.3.3 - September 27, 2017
 ** New: Allow to view the property author detail
 ** New: Allow display Property Features as category (Submit Property page, Single Property page, Search form)

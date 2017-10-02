@@ -81,29 +81,23 @@ if (!class_exists('ERE_Form_Edit_Property')) {
 					}
 					$this->property_id = $property_id;
 				}
-
-				// Successful
-				switch (get_post_status($this->property_id)) {
-					case 'publish' :
-						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved.', 'essential-real-estate') . ' <a class="accent-color" href="' . get_permalink($this->property_id) . '">' . __('View &rarr;', 'essential-real-estate') . '</a>' . '</div>';
-						break;
-					case 'pending' :
-						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved. Once approved, your listing will be visible on the site.', 'essential-real-estate') .'</div>';
-						$args = array(
-							'listing_title'  =>  get_the_title($this->property_id),
-							'listing_id'     =>  $this->property_id
-						);
-						global $current_user;
-						wp_get_current_user();
-						$user_email = $current_user->user_email;
-						$admin_email = get_bloginfo('admin_email');
-						ere_send_email( $user_email, 'mail_new_modification_listing', $args);
-						ere_send_email( $admin_email, 'admin_mail_new_modification_listing', $args);
-						break;
-					default :
-						echo '<div class="ere-message alert alert-success" role="alert">' . __('<strong>Success!</strong> Your changes have been saved.', 'essential-real-estate') . '</div>';
-						break;
+				$post_status=get_post_status($this->property_id);
+				if($post_status=='pending')
+				{
+					$args = array(
+						'listing_title'  =>  get_the_title($this->property_id),
+						'listing_id'     =>  $this->property_id
+					);
+					global $current_user;
+					wp_get_current_user();
+					$user_email = $current_user->user_email;
+					$admin_email = get_bloginfo('admin_email');
+					ere_send_email( $user_email, 'mail_new_modification_listing', $args);
+					ere_send_email( $admin_email, 'admin_mail_new_modification_listing', $args);
 				}
+				$my_properties_page_link = ere_get_permalink('my_properties');
+				$return_link = add_query_arg(array('edit_id' => $this->property_id), $my_properties_page_link);
+				wp_redirect($return_link);
 
 			} catch (Exception $e) {
 				echo '<div class="ere-error">' . $e->getMessage() . '</div>';

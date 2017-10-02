@@ -952,27 +952,29 @@
 }
 .ere-my-properties .status span
 {
-    padding: 0 5px;
+    color: #fff;
+    padding: 4px;
+    font-size: 11px;
+    -webkit-border-radius: 2px;
+    border-radius: 2px;
+    display: block;
+    text-align: center;
 }
-.ere-my-properties .status span.publish
+.ere-my-properties .status span.ere-publish
 {
-    background-color: lightgreen;
-    color: black;
+    background-color: green;
 }
-.ere-my-properties .status span.expired
+.ere-my-properties .status span.ere-expired
 {
     background-color: red;
-    color: black;
 }
-.ere-my-properties .status span.pending
+.ere-my-properties .status span.ere-pending
 {
-    background-color: yellow;
-    color: black;
+    background-color: darkorange;
 }
-.ere-my-properties .status span.hidden
+.ere-my-properties .status span.ere-hidden
 {
     background-color: black;
-    color: white;
 }
 .ere-my-properties .badge-expired
 {

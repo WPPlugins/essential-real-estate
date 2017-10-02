@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2017-09-29 16:39+0700\n"
+"POT-Creation-Date: 2017-10-02 15:12+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -431,8 +431,8 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1366
 #: includes/widgets/class-ere-widget-search-form.php:128
 #: public/templates/property/edit-property/details.php:124
-#: public/templates/property/my-properties.php:86
-#: public/templates/property/my-properties.php:90
+#: public/templates/property/my-properties.php:96
+#: public/templates/property/my-properties.php:100
 #: public/templates/property/property-print.php:180
 #: public/templates/property/property-print.php:301
 #: public/templates/property/search-fields/property_identity.php:15
@@ -859,8 +859,8 @@ msgstr ""
 
 #: admin/class-ere-admin.php:1066 admin/class-ere-admin.php:1067
 #: admin/class-ere-admin.php:3104 admin/class-ere-admin.php:3143
-#: public/templates/property/my-properties.php:76
-#: public/templates/property/my-properties.php:77
+#: public/templates/property/my-properties.php:86
+#: public/templates/property/my-properties.php:87
 #: public/templates/property/search-fields/property_status.php:12
 #: public/templates/shortcodes/property-mini-search/property-mini-search.php:35
 msgid "Property Status"
@@ -1568,8 +1568,8 @@ msgstr ""
 #: includes/widgets/class-ere-widget-top-agents.php:23
 #: public/templates/global/save-search-modal.php:23
 #: public/templates/property/edit-property/details.php:139
-#: public/templates/property/my-properties.php:93
-#: public/templates/property/my-properties.php:97
+#: public/templates/property/my-properties.php:103
+#: public/templates/property/my-properties.php:107
 #: public/templates/property/search-fields/property_title.php:15
 #: public/templates/property/submit-property/details.php:109
 msgid "Title"
@@ -2404,7 +2404,7 @@ msgid "Secret Key"
 msgstr ""
 
 #: admin/class-ere-admin.php:3026 public/templates/invoice/my-invoices.php:88
-#: public/templates/property/my-properties.php:99
+#: public/templates/property/my-properties.php:114
 #: public/templates/property/my-save-search.php:50
 #: public/templates/property/my-save-search.php:51
 #: public/templates/shortcodes/property-advanced-search/property-advanced-search.php:280
@@ -3580,7 +3580,7 @@ msgstr ""
 
 #: admin/class-ere-invoice-admin.php:182
 #: admin/class-ere-trans-log-admin.php:141
-#: public/templates/property/my-properties.php:81
+#: public/templates/property/my-properties.php:91
 msgid "All Status"
 msgstr ""
 
@@ -3657,7 +3657,7 @@ msgstr ""
 #: public/class-ere-template-hooks.php:250
 #: public/templates/loop/property.php:126
 #: public/templates/property/advanced-search.php:435
-#: public/templates/property/my-properties.php:322
+#: public/templates/property/my-properties.php:338
 #: public/templates/shortcodes/property-carousel/property-carousel.php:252
 #: public/templates/shortcodes/property-featured/property-featured.php:257
 #: public/templates/shortcodes/property/property.php:412
@@ -3688,12 +3688,12 @@ msgid "Expire"
 msgstr ""
 
 #: admin/class-ere-property-admin.php:95
-#: public/templates/property/my-properties.php:251
+#: public/templates/property/my-properties.php:266
 msgid "Hide"
 msgstr ""
 
 #: admin/class-ere-property-admin.php:98
-#: public/templates/property/my-properties.php:246
+#: public/templates/property/my-properties.php:261
 msgid "Show"
 msgstr ""
 
@@ -5193,21 +5193,6 @@ msgstr ""
 msgid "<strong>Warning!</strong> Can not edit this property"
 msgstr ""
 
-#: includes/forms/class-ere-form-edit-property.php:88
-#: includes/forms/class-ere-form-edit-property.php:104
-msgid "<strong>Success!</strong> Your changes have been saved."
-msgstr ""
-
-#: includes/forms/class-ere-form-edit-property.php:88
-msgid "View &rarr;"
-msgstr ""
-
-#: includes/forms/class-ere-form-edit-property.php:91
-msgid ""
-"<strong>Success!</strong> Your changes have been saved. Once approved, your "
-"listing will be visible on the site."
-msgstr ""
-
 #: includes/forms/class-ere-form-submit-property.php:31
 msgid "Submit Details"
 msgstr ""
@@ -6248,9 +6233,9 @@ msgid "Find Address"
 msgstr ""
 
 #: includes/smart-framework/fields/selectize/selectize.class.php:82
-#: public/templates/property/my-properties.php:205
-#: public/templates/property/my-properties.php:222
-#: public/templates/property/my-properties.php:243
+#: public/templates/property/my-properties.php:220
+#: public/templates/property/my-properties.php:237
+#: public/templates/property/my-properties.php:258
 msgid "Edit"
 msgstr ""
 
@@ -7444,7 +7429,6 @@ msgstr ""
 #: public/templates/global/access-denied.php:49
 #: public/templates/payment/payment-completed.php:49
 #: public/templates/payment/payment-completed.php:59
-#: public/templates/property/property-submitted.php:23
 msgid "Go to Dashboard"
 msgstr ""
 
@@ -7698,7 +7682,7 @@ msgstr ""
 #: public/templates/payment/per-listing-upgrade.php:71
 #: public/templates/payment/per-listing.php:101
 #: public/templates/payment/per-package.php:141
-#: public/templates/property/my-properties.php:258
+#: public/templates/property/my-properties.php:273
 msgid "Pay Now"
 msgstr ""
 
@@ -8047,170 +8031,170 @@ msgstr ""
 msgid "Add to Favorite"
 msgstr ""
 
-#: public/templates/property/my-properties.php:55
+#: public/templates/property/my-properties.php:65
 #, php-format
 msgid "All (%s)"
 msgstr ""
 
-#: public/templates/property/my-properties.php:59
+#: public/templates/property/my-properties.php:69
 #, php-format
 msgid "Approved (%s)"
 msgstr ""
 
-#: public/templates/property/my-properties.php:63
+#: public/templates/property/my-properties.php:73
 #, php-format
 msgid "Pending (%s)"
 msgstr ""
 
-#: public/templates/property/my-properties.php:67
+#: public/templates/property/my-properties.php:77
 #, php-format
 msgid "Expired (%s)"
 msgstr ""
 
-#: public/templates/property/my-properties.php:71
+#: public/templates/property/my-properties.php:81
 #, php-format
 msgid "Hidden (%s)"
 msgstr ""
 
-#: public/templates/property/my-properties.php:113
+#: public/templates/property/my-properties.php:128
 msgid "You don't have any properties listed."
 msgstr ""
 
-#: public/templates/property/my-properties.php:181
+#: public/templates/property/my-properties.php:196
 #: public/templates/single-property/info-footer.php:15
 #, php-format
 msgid "%s view"
 msgstr ""
 
-#: public/templates/property/my-properties.php:185
+#: public/templates/property/my-properties.php:200
 #: public/templates/single-property/info-footer.php:19
 #, php-format
 msgid "%s views"
 msgstr ""
 
-#: public/templates/property/my-properties.php:205
+#: public/templates/property/my-properties.php:220
 msgid "Edit property"
 msgstr ""
 
-#: public/templates/property/my-properties.php:209
-#: public/templates/property/my-properties.php:220
+#: public/templates/property/my-properties.php:224
+#: public/templates/property/my-properties.php:235
 msgid "Mark featured"
 msgstr ""
 
-#: public/templates/property/my-properties.php:209
-#: public/templates/property/my-properties.php:220
+#: public/templates/property/my-properties.php:224
+#: public/templates/property/my-properties.php:235
 msgid "Make this a Featured Property"
 msgstr ""
 
-#: public/templates/property/my-properties.php:209
-#: public/templates/property/my-properties.php:220
+#: public/templates/property/my-properties.php:224
+#: public/templates/property/my-properties.php:235
 msgid "Are you sure you want to mark this property as Featured?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:214
+#: public/templates/property/my-properties.php:229
 msgid "Allow Editing"
 msgstr ""
 
-#: public/templates/property/my-properties.php:214
+#: public/templates/property/my-properties.php:229
 msgid ""
 "This property listing belongs to an expired Package therefore if you wish to "
 "edit it, it will be charged as a new listing from your current Package."
 msgstr ""
 
-#: public/templates/property/my-properties.php:214
+#: public/templates/property/my-properties.php:229
 msgid "Are you sure you want to allow editing this property listing?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:222
-#: public/templates/property/my-properties.php:243
+#: public/templates/property/my-properties.php:237
+#: public/templates/property/my-properties.php:258
 msgid "Edit Property"
 msgstr ""
 
-#: public/templates/property/my-properties.php:231
+#: public/templates/property/my-properties.php:246
 msgid "Reactivate Listing"
 msgstr ""
 
-#: public/templates/property/my-properties.php:231
+#: public/templates/property/my-properties.php:246
 msgid "Are you sure you want to reactivate this property?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:238
+#: public/templates/property/my-properties.php:253
 msgid "Resend this Listing for Approval"
 msgstr ""
 
-#: public/templates/property/my-properties.php:238
+#: public/templates/property/my-properties.php:253
 msgid "Are you sure you want to resend this property for approval?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:246
+#: public/templates/property/my-properties.php:261
 msgid "Show Property"
 msgstr ""
 
-#: public/templates/property/my-properties.php:246
+#: public/templates/property/my-properties.php:261
 msgid "Are you sure you want to show this property?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:249
+#: public/templates/property/my-properties.php:264
 #: public/templates/property/my-save-search.php:46
 msgid "Delete"
 msgstr ""
 
-#: public/templates/property/my-properties.php:249
+#: public/templates/property/my-properties.php:264
 msgid "Delete Property"
 msgstr ""
 
-#: public/templates/property/my-properties.php:249
+#: public/templates/property/my-properties.php:264
 msgid "Are you sure you want to delete this property?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:251
+#: public/templates/property/my-properties.php:266
 msgid "Hide Property"
 msgstr ""
 
-#: public/templates/property/my-properties.php:251
+#: public/templates/property/my-properties.php:266
 msgid "Are you sure you want to hide this property?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:258
+#: public/templates/property/my-properties.php:273
 msgid "Pay for this property listing"
 msgstr ""
 
-#: public/templates/property/my-properties.php:258
+#: public/templates/property/my-properties.php:273
 msgid "Are you sure you want to pay for this listing?"
 msgstr ""
 
-#: public/templates/property/my-properties.php:304
+#: public/templates/property/my-properties.php:320
 #, php-format
 msgid "Expire: %s days %s hours"
 msgstr ""
 
-#: public/templates/property/my-properties.php:308
+#: public/templates/property/my-properties.php:324
 #, php-format
 msgid "Expire: %s hours"
 msgstr ""
 
-#: public/templates/property/my-properties.php:314
+#: public/templates/property/my-properties.php:330
 #, php-format
 msgid "Expired: %s"
 msgstr ""
 
-#: public/templates/property/my-properties.php:327
+#: public/templates/property/my-properties.php:343
 msgid "Not Featured"
 msgstr ""
 
-#: public/templates/property/my-properties.php:334
+#: public/templates/property/my-properties.php:350
 msgid "Published"
 msgstr ""
 
-#: public/templates/property/my-properties.php:337
+#: public/templates/property/my-properties.php:353
 msgid "Expired"
 msgstr ""
 
-#: public/templates/property/my-properties.php:340
+#: public/templates/property/my-properties.php:356
 msgid "Pending"
 msgstr ""
 
-#: public/templates/property/my-properties.php:343
+#: public/templates/property/my-properties.php:359
 msgid "Hidden"
 msgstr ""
 
@@ -8364,21 +8348,24 @@ msgid ""
 "properties! Please click the button below to select a new listing package."
 msgstr ""
 
-#: public/templates/property/property-submitted.php:12
+#: public/templates/property/property-submitted.php:15
 #, php-format
 msgid ""
 "<strong>Success!</strong> Your property was submitted successfully. To view "
 "your property listing <a class=\"accent-color\" href=\"%s\">click here</a>."
 msgstr ""
 
-#: public/templates/property/property-submitted.php:15
+#: public/templates/property/property-submitted.php:19
+#, php-format
+msgid ""
+"<strong>Success!</strong> Your changes have been saved. To view your "
+"property listing <a class=\"accent-color\" href=\"%s\">click here</a>."
+msgstr ""
+
+#: public/templates/property/property-submitted.php:25
 msgid ""
 "<strong>Success!</strong> Your property was submitted successfully. Once "
 "approved, your listing will be visible on the site."
-msgstr ""
-
-#: public/templates/property/property-submitted.php:23
-msgid "Return to Your Dashboard"
 msgstr ""
 
 #: public/templates/property/search-fields/property_bathrooms.php:12

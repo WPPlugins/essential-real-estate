@@ -91,7 +91,7 @@
 	top: 100%;
 	left: 0;
 	right: 0;
-	z-index: 9999;
+	z-index: 16777271;
 	background-color: #fff;
 	-webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
 	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
@@ -211,6 +211,7 @@
 	.above-archive-property .archive-property-action {
 		display: table;
 		width: 100%;
+		z-index: 50;
 	}
 	.above-archive-property .archive-property-action .archive-property-action-item {
 		display: table-cell;
