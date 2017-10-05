@@ -225,9 +225,6 @@
 .ere-property.property-carousel .property-type {
 	margin-bottom: 3px;
 }
-.ere-property .property-inner {
-	cursor: pointer;
-}
 .ere-property:not(.property-zigzac) .property-inner {
 	padding: 15px;
 	background-color: #f8f8f8;

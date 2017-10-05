@@ -128,10 +128,109 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 </div>
             </div>
         <?php } ?>
+        <?php
+        $additional_fields = ere_render_additional_fields();
+        if(count($additional_fields)>0) {
+            foreach ($additional_fields as $key => $field) {
+                switch ($field['type']) {
+                    case 'text':
+                        ?>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label
+                                    for="<?php echo $field['id']; ?>"><?php echo $field['title']; ?></label>
+                                <input type="text" id="<?php echo $field['id']; ?>" class="form-control"
+                                       name="<?php echo $field['id']; ?>"
+                                       value="<?php if (isset($property_meta_data[$field['id']])) {
+                                           echo sanitize_text_field($property_meta_data[$field['id']][0]);
+                                       } ?>">
+                            </div>
+                        </div>
+                        <?php
+                        break;
+                    case 'textarea':
+                        ?>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="<?php echo $field['id']; ?>"><?php echo $field['title']; ?></label>
+                                <textarea
+                                    name="<?php echo $field['id']; ?>"
+                                    rows="3"
+                                    id="<?php echo $field['id']; ?>"
+                                    class="form-control"><?php if (isset($property_meta_data[$field['id']])) {
+                                        echo sanitize_text_field($property_meta_data[$field['id']][0]);
+                                    } ?></textarea>
+                            </div>
+                        </div>
+                        <?php
+                        break;
+                    case 'select':
+                        ?>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="<?php echo $field['id']; ?>"><?php echo $field['title']; ?></label>
+                                <select name="<?php echo $field['id']; ?>" id="<?php echo $field['id']; ?>"
+                                        class="form-control">
+                                    <?php
+                                    foreach ($field['options'] as $opt_value):?>
+                                        <option value="<?php echo $opt_value; ?>" <?php if( isset( $property_meta_data[$field['id']] ) &&  $property_meta_data[$field['id']][0]==$opt_value) { echo 'selected';} ?>><?php echo $opt_value; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <?php
+                        break;
+                    case 'checkbox_list':
+                        ?>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label><?php echo $field['title']; ?></label>
+                                <div class="ere-field-<?php echo $field['id']; ?>">
+                                <?php
+                                $property_field= get_post_meta($property_data->ID, $field['id'], true);
+                                foreach ($field['options'] as $opt_value):
+                                    if ( in_array( $opt_value, $property_field ) ):?>
+                                        <label class="checkbox-inline"><input type="checkbox"
+                                                                              name="<?php echo $field['id']; ?>[]"
+                                                                              value="<?php echo $opt_value; ?>" checked><?php echo $opt_value; ?>
+                                        </label>
+                                    <?php else:?>
+                                        <label class="checkbox-inline"><input type="checkbox"
+                                                                              name="<?php echo $field['id']; ?>[]"
+                                                                              value="<?php echo $opt_value; ?>"><?php echo $opt_value; ?>
+                                        </label>
+                                    <?php endif;
+                                endforeach; ?>
+                                </div>
+                            </div>
+                        </div>
+                        <?php
+                        break;
+                    case 'radio':
+                        ?>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label><?php echo $field['title']; ?></label>
+                                <div class="ere-field-<?php echo $field['id']; ?>">
+                                <?php
+                                foreach ($field['options'] as $opt_value):?>
+                                    <label class="radio-inline"><input type="radio" name="<?php echo $field['id']; ?>"
+                                                                       value="<?php echo $opt_value; ?>" <?php if( isset( $property_meta_data[$field['id']] ) &&  $property_meta_data[$field['id']][0]==$opt_value) { echo 'checked';} ?>><?php echo $opt_value; ?>
+                                    </label>
+                                <?php endforeach; ?>
+                                </div>
+                            </div>
+                        </div>
+                        <?php
+                        break;
+                }
+            }
+        }
+        ?>
     </div>
     <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
         <div class="add-tab-row">
-            <h4><?php esc_html_e('Additional  details', 'essential-real-estate'); ?></h4>
+            <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
             <table class="additional-block">
                 <thead>
                 <tr>

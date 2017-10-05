@@ -284,6 +284,25 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				{
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_identity', $property_id );
 				}
+				$additional_fields = ere_render_additional_fields();
+				if(count($additional_fields)>0) {
+					foreach ($additional_fields as $key => $field) {
+						if ( isset( $_POST[$field['id']] ) ) {
+							if($field['type']=='checkbox_list')
+							{
+								$arr = array();
+								foreach ( $_POST[$field['id']] as $v ) {
+									$arr[] = $v;
+								}
+								update_post_meta( $property_id, $field['id'], $arr );
+							}
+							else
+							{
+								update_post_meta( $property_id, $field['id'], sanitize_text_field( $_POST[$field['id']] ) );
+							}
+						}
+					}
+				}
 				if ( isset( $_POST['property_image_360_id'] ) && isset( $_POST['property_image_360_url'] )) {
 					$property_image_360=array(
 						'id'=>$_POST['property_image_360_id'],

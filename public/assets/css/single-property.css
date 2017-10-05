@@ -753,6 +753,7 @@ ul.walkscore-list li:last-child
 	list-style-type: none;
 	padding-left: 0;
 	padding-right: 0;
+	margin: 0;
 }
 @media (max-width: 767px) {
 	.single-property-area .property-location .open-on-google-maps
@@ -760,4 +761,7 @@ ul.walkscore-list li:last-child
 		position: inherit;
 		top: 0;
 	}
+}
+.property-info-tabs #features h4{
+	font-weight: bold;
 }

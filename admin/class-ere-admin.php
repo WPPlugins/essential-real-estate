@@ -443,6 +443,12 @@ if (!class_exists('ERE_Admin')) {
                         )
                     ),
                     array(
+                        'id' => "{$meta_prefix}additional_fields_tab",
+                        'title' => esc_html__('Additional Fields', 'essential-real-estate'),
+                        'icon' => 'dashicons-welcome-add-page',
+                        'fields' => ere_render_additional_fields()
+                    ),
+                    array(
                         'id' => "{$meta_prefix}location_tab",
                         'title' => esc_html__('Location', 'essential-real-estate'),
                         'icon' => 'dashicons-location',
@@ -1247,6 +1253,7 @@ if (!class_exists('ERE_Admin')) {
                         $this->price_format_option(),
                         $this->login_register_option(),
                         $this->property_option(),
+                        $this->additional_fields_option(),
                         $this->compare_option(),
                         $this->favorite_option(),
                         $this->social_share_option(),
@@ -1595,7 +1602,6 @@ if (!class_exists('ERE_Admin')) {
                 )
             ));
         }
-
         /**
          * @return mixed|void
          */
@@ -2077,6 +2083,64 @@ if (!class_exists('ERE_Admin')) {
                         ),
                     ),
                     apply_filters('ere_register_option_property_bottom', array())
+                )
+            ));
+        }
+
+        /**
+         * @return mixed|void
+         */
+        private function additional_fields_option()
+        {
+            return apply_filters('ere_register_option_additional_fields', array(
+                'id' => 'ere_additional_fields_option',
+                'title' => esc_html__('Additional Fields', 'essential-real-estate'),
+                'icon' => 'dashicons-welcome-add-page',
+                'fields' => array_merge(
+                    apply_filters('ere_register_option_additional_fields_top', array()),
+                    array(
+                        array(
+                            'id'          => "additional_fields",
+                            'type'        => 'panel',
+                            'title'       => esc_html__( 'Property Field', 'essential-real-estate' ),
+                            'sort'        => true,
+                            'panel_title' => 'label',
+                            'fields'      => array(
+                                array(
+                                    'title'   => esc_html__( 'Label', 'essential-real-estate' ),
+                                    'id'      => "label",
+                                    'type'    => 'text',
+                                    'default' => '',
+                                ),
+                                array(
+                                    'title'   => esc_html__( 'Field Type', 'essential-real-estate' ),
+                                    'id'      => "field_type",
+                                    'type'    => 'select',
+                                    'default' => 'text',
+                                    'options' => array(
+                                        'text'          => esc_html__( 'Text', 'essential-real-estate' ),
+                                        'textarea'          => esc_html__( 'Text Multiple Line', 'essential-real-estate' ),
+                                        'select'        => esc_html__( 'Select', 'essential-real-estate' ),
+                                        'checkbox_list' => esc_html__( 'Checkbox List', 'essential-real-estate' ),
+                                        'radio'         => esc_html__( 'Radio', 'essential-real-estate' ),
+                                    )
+                                ),
+                                array(
+                                    'title'    => esc_html__( 'Options Value', 'essential-real-estate' ),
+                                    'subtitle' => esc_html__( 'Input each per line', 'essential-real-estate' ),
+                                    'id'       => "select_choices",
+                                    'type'     => 'textarea',
+                                    'default'  => '',
+                                    'required' => array(
+                                        "field_type",
+                                        'in',
+                                        array( 'checkbox_list', 'radio', 'select' )
+                                    ),
+                                ),
+                            )
+                        )
+                    ),
+                    apply_filters('ere_register_option_additional_fields_bottom', array())
                 )
             ));
         }

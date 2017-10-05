@@ -303,10 +303,20 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                         <span><?php echo ere_get_option('empty_price_text', '') ?></span>
                                     </div>
                                 <?php endif; ?>
-                                <?php if (!empty($property_address)): ?>
+                                <?php if (!empty($property_address)):
+                                    $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+                                    if($property_location)
+                                    {
+                                        $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
+                                    }
+                                    else
+                                    {
+                                        $google_map_address_url = "http://maps.google.com/?q=" . $property_address;
+                                    }?>
                                     <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
                                         <i class="fa fa-map-marker accent-color"></i>
-                                        <span><?php echo esc_attr($property_address) ?></span>
+                                        <a target="_blank"
+                                           href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (isset($excerpt) && !empty($excerpt)): ?>

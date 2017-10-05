@@ -63,6 +63,7 @@ if ($additional_features > 0) {
 }
 $property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '0';
 $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0] : '';
+$additional_fields = ere_render_additional_fields();
 ?>
 
 <div class="property-info-tabs property-tab mg-bottom-45 sm-mg-bottom-25">
@@ -186,6 +187,35 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
                         <span><?php echo sprintf("%s %s", $property_garage_size, $measurement_units); ?></span>
                     </li>
                 <?php endif; ?>
+                <?php
+                if(count($additional_fields)>0):
+                    foreach ($additional_fields as $key => $field):
+                        $property_field= get_post_meta(get_the_ID(), $field['id'], true);
+                        if(!empty($property_field)):?>
+                            <li>
+                                <strong><?php echo $field['title']; ?></strong>
+                                <span><?php
+                                    if($field['type']=='checkbox_list')
+                                    {
+                                        $text='';
+                                        foreach($property_field as $value=>$v)
+                                        {
+                                            $text.= $v. ', ';
+                                        }
+                                        $text=rtrim($text, ', ');
+                                        echo esc_attr($text);
+                                    }
+                                    else
+                                    {
+                                        echo esc_attr($property_field);
+                                    }
+                                    ?></span>
+                            </li>
+                        <?php
+                        endif;
+                    endforeach;
+                endif;?>
+
                 <?php for ($i = 0; $i < $additional_features; $i++) { ?>
                     <?php if (!empty($additional_feature_title[$i]) && !empty($additional_feature_value[$i])): ?>
                         <li>
@@ -222,7 +252,7 @@ $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']
                     if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
                         foreach ($parents_items as $parents_item) {
                             echo '<h4>' . $parents_item->name . '</h4>';
-                            echo '<div class="row">';
+                            echo '<div class="row mg-bottom-30">';
                             foreach ($child_items as $child_item) {
                                 if ($child_item->parent == $parents_item->term_id) {
                                     $term_link = get_term_link($child_item, 'property-feature');

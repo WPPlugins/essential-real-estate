@@ -320,7 +320,6 @@ $map_ID = 'ere_result_map-' . rand();
                                 <?php endif;?>
                             </div>
                         </div>
-                        <span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>
                     </div>
                 </div>
             </div>

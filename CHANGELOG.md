@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.3.5 - October 4, 2017
+** New: Allow add custom field for property: Text, Textarea, Dropdown, CheckboxList, RadioList
+
 #### 1.3.4 - October 2, 2017
 ** Fix: Prevent form resubmission when page is refreshed after submit or edit property via frontend
 ** New: Allow search agents by ajax on submit property form in backend

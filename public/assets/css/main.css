@@ -2219,25 +2219,9 @@ ul.ere-property-list li:nth-child(odd) {
 {
     margin-right: 5px;
 }
-.ere-search-content,.ere-loading-ajax-wrap
+.ere-loading-ajax-wrap
 {
     position: relative;
-}
-.ere-search-content .ere-loading
-{
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 100px;
-    height: 100px;
-    font-size: 30px;
-    line-height: 100px;
-    margin: auto;
-    text-align: center;
-    z-index: 9999999;
-    display: none;
 }
 .ere-loading-ajax-wrap .ere-loading
 {
@@ -2264,4 +2248,18 @@ ul.ere-property-list li:nth-child(odd) {
 {
     font-style: italic;
     display: block;
+}
+.other-features-list h4
+{
+    margin-bottom: 0  !important;
+    margin-top: 20px;
+    font-weight: bold;
+}
+.other-features-list .checkbox
+{
+    margin-bottom: 0  !important;
+}
+.property-fields-wrap .property-feature
+{
+    margin-bottom: 50px;
 }

@@ -98,15 +98,15 @@
 	white-space: nowrap;
 	margin-bottom: 5px;
 }
-.ere-property-featured.property-single-carousel .property-heading a,
-.ere-property-featured.property-sync-carousel .property-heading a {
+.ere-property-featured.property-single-carousel .property-heading h4 a,
+.ere-property-featured.property-sync-carousel .property-heading h4 a {
 	font-size: 40px;
 	font-weight: 500;
 	color: #222;
 	display: inline-block;
 }
-.ere-property-featured.property-single-carousel .property-heading a:hover,
-.ere-property-featured.property-sync-carousel .property-heading a:hover {
+.ere-property-featured.property-single-carousel .property-heading h4 a:hover,
+.ere-property-featured.property-sync-carousel .property-heading h4 a:hover {
 	color: #fb6a19;
 }
 .ere-property-featured.property-single-carousel .property-price,
@@ -155,8 +155,8 @@
 	color: #333;
 	font-weight: 400;
 }
-.ere-property-featured.property-single-carousel.color-light .property-heading a,
-.ere-property-featured.property-sync-carousel.color-light .property-heading a {
+.ere-property-featured.property-single-carousel.color-light .property-heading h4 a,
+.ere-property-featured.property-sync-carousel.color-light .property-heading h4 a {
 	color: #fff;
 }
 .ere-property-featured.property-single-carousel.color-light .property-price,
@@ -239,7 +239,7 @@
 .ere-property-featured.property-sync-carousel .ere-heading {
 	margin-bottom: 35px;
 }
-.ere-property-featured.property-sync-carousel .property-heading a {
+.ere-property-featured.property-sync-carousel .property-heading h4 a {
 	font-size: 32px;
 	font-weight: 600;
 }
