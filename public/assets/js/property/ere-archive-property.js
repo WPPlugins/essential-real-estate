@@ -57,7 +57,7 @@
                         $this.addClass('active');
                     }
                 } else {
-                    if($('.ere-property', '.archive-property').hasClass($this.data('view-as'))) {
+                    if($('.ere-property', '.ere-property-wrap').hasClass($this.data('view-as'))) {
                         $this.addClass('active');
                     }
                 }

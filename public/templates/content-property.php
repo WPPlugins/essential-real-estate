@@ -6,6 +6,9 @@
 /**
  * ere_before_loop_property hook.
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 do_action( 'ere_before_loop_property' );
 /**
  * ere_loop_property hook.

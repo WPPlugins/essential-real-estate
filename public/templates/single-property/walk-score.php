@@ -2,6 +2,9 @@
 /**
  * @var $property_id
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $walkscore_api_key = ere_get_option('walk_score_api_key', '');
 if ($walkscore_api_key != '') {
     $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);

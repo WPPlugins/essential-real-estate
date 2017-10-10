@@ -2,7 +2,9 @@
 /**
  * Pagination - Show numbered pagination for catalog pages.
  */
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 /**
  * @var $max_num_pages
  */

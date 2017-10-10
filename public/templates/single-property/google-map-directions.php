@@ -2,6 +2,9 @@
 /**
  * @var $property_id
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 $title = get_the_title($property_id);
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = '';

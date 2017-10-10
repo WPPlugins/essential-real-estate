@@ -3,6 +3,9 @@
  * @var $gf_item_wrap
  * @var $agent_layout_style
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $agent_id = get_the_ID();
 $agent_name = get_the_title();
 $agent_link = get_the_permalink();

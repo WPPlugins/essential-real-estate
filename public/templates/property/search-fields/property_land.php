@@ -10,6 +10,9 @@
  * @var $request_max_land_area
  * @var $land_area_is_slider
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 if ($land_area_is_slider=='true'):
     $min_land_area = ere_get_option('property_land_slider_min',0);
     $max_land_area = ere_get_option('property_land_slider_max',1000);

@@ -8,6 +8,9 @@
 /**
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $layout = $column = $address_enable = $title_enable = $city_enable = $type_enable = $status_enable = $bedrooms_enable =
 $bathrooms_enable = $price_enable = $price_is_slider = $area_enable = $area_is_slider = $land_area_enable = $land_area_is_slider = $country_enable = $state_enable = $neighborhood_enable = $label_enable = $garage_enable =
 $property_identity_enable = $other_features_enable = $color_scheme = $el_class = $request_city = '';

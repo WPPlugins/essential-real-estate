@@ -3,6 +3,9 @@
  * Shortcode attributes
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $property_type = $property_status = $property_feature = $property_city = $property_state = $property_neighborhood =
 $property_label = $property_featured = $item_amount = $image_size = $color_scheme = $include_heading = $heading_sub_title = $heading_title = $el_class = '';
 extract(shortcode_atts(array(

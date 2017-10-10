@@ -2,6 +2,9 @@
 /**
  * @var $property_floors
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 if(count($property_floors)>0): ?>
 <div class="property-floors-tab property-tab mg-bottom-60 sm-mg-bottom-40">
 	<?php $index = 0; ?>

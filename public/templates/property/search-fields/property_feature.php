@@ -8,6 +8,9 @@
  * @var $request_features_search
  * @var $request_features
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="col-md-12 col-sm-12 col-xs-12 other-features-wrap clearfix">
     <div class="enable-other-features">

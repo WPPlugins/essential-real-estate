@@ -5,6 +5,9 @@
  * Date: 21/12/2016
  * Time: 9:35 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 $currency = ere_get_option('currency_sign');
 if (empty($currency)) {
 	$currency = esc_html__('$', 'essential-real-estate');

@@ -5,6 +5,9 @@
  * Date: 21/12/2016
  * Time: 11:00 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $number = (!empty($instance['number'])) ? absint($instance['number']) : 3;
 if (!$number)
     $number = 3;

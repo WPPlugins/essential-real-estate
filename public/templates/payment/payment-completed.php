@@ -1,5 +1,7 @@
 <?php
-defined('ABSPATH') or die();
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $ere_ayment = new ERE_Payment();
 if (isset($_GET['payment_method']) && $_GET['payment_method'] == 1) {
     $ere_ayment->paypal_payment_completed();

@@ -10,6 +10,9 @@
  * @var $heading_text_align
  * @var $property_cities
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 
 $property_content_class = array('property-sync-content-wrap row');
 $property_item_class = array('property-item');

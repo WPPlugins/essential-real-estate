@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
+?>
 <script type="text/html" id="tmpl-ere-processing-template">
     <div class="ere-processing">
         <div class="loading">

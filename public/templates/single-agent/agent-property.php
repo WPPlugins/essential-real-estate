@@ -2,6 +2,9 @@
 /**
  * @var $agent_post_meta_data
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $post;
 $agent_post_meta_data = get_post_custom( get_the_ID());
 $agent_id = get_the_ID();
@@ -50,7 +53,7 @@ $property_agent_shortcode = '[ere_property layout_style = "' . $property_of_agen
 ?>
 <?php if ($total_property > 0): ?>
 	<div class="agent-properties">
-		<div class="agent-properties-inner container">
+		<div class="agent-properties-inner">
 			<div class="ere-heading text-center mg-bottom-60">
 				<span></span>
 				<h2 class="uppercase"><?php esc_html_e('My properties', 'essential-real-estate'); ?><sub>(<?php echo ere_get_format_number($total_property); ?>)</sub></h2>

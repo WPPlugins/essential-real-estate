@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
+?>
 <div id="compare-listings" class="compare-listing">
 	<div class="compare-listing-header">
 		<h4 class="title fw-normal"> <?php esc_html_e( 'Compare', 'essential-real-estate' ); ?></h4>

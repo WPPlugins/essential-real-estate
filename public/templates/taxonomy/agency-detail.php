@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $agency_term = get_term_by( 'slug', get_query_var( 'term' ), get_query_var( 'taxonomy' ) );
 $agency_content = get_term_meta( $agency_term->term_id, 'agency_des', true );
 $agency_address = get_term_meta( $agency_term->term_id, 'agency_address', true );

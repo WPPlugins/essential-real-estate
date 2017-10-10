@@ -5,6 +5,9 @@
  * Date: 18/11/16
  * Time: 5:45 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $hide_property_fields;
 $location_dropdowns = ere_get_option('location_dropdowns', 1);
 $default_country = ere_get_option('default_country', 'US');

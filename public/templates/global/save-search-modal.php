@@ -3,6 +3,9 @@
  * @var $parameters
  * @var $search_query
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="modal fade" id="ere_save_search_modal" tabindex="-1" role="dialog" aria-labelledby="SaveSearchModalLabel">
     <div class="modal-dialog" role="document">

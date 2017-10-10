@@ -2,6 +2,9 @@
 /**
  * @var $isRTL
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 $the_post = get_post( $invoice_id );
 
 if ( $the_post->post_type != 'invoice' ) {
@@ -82,90 +85,88 @@ $payment_type = ERE_Invoice::get_invoice_payment_type($invoice_meta['invoice_pay
 $payment_method = ERE_Invoice::get_invoice_payment_method($invoice_meta['invoice_payment_method']);
 $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 ?>
-	<div class="single-invoice-wrap">
-		<div class="single-invoice-inner">
-			<div class="home-page-info pull-left">
-				<?php if(!empty( $image_src )): ?>
-					<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
-					     width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
-				<?php endif; ?>
-			</div>
-			<div class="invoice-info pull-right">
-				<p class="invoice-id mg-bottom-10">
-					<span class="fw-bold"><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
-					<?php echo esc_attr( $invoice_id ); ?>
-				</p>
-				<p class="invoice-date">
-					<span class="fw-bold"><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
-					<?php echo date_i18n(get_option('date_format'), strtotime($invoice_date)); ?>
-				</p>
-			</div>
-			<div class="clearfix"></div>
-			<!-- Begin Agent Info -->
-			<div class="agent-info">
-				<div class="agent-main-info pull-left">
-					<p class="fw-bold mg-bottom-10"><?php esc_html_e( 'To:', 'essential-real-estate' ) ?></p>
-					<?php if(!empty( $agent_name )): ?>
-						<div class="full-name">
-							<span class="fw-medium"><?php esc_html_e( 'Full name: ', 'essential-real-estate' ) ?></span>
-							<?php echo esc_attr( $agent_name ); ?>
-						</div>
-					<?php endif; ?>
-					<?php if(!empty( $agent_email )): ?>
-						<div class="agent-email">
-							<span class="fw-medium"><?php esc_html_e( 'Email: ', 'essential-real-estate' ) ?></span>
-							<?php echo esc_attr( $agent_email ); ?>
-						</div>
-					<?php endif; ?>
-				</div>
-				<div class="agent-company-info pull-right">
-					<p class="fw-bold mg-bottom-10"><?php esc_html_e( 'From:', 'essential-real-estate' ) ?></p>
-					<?php if(!empty( $company_name )): ?>
-						<div class="company-name">
-							<span class="fw-medium"><?php esc_html_e( 'Company Name: ', 'essential-real-estate' ) ?></span>
-							<?php echo esc_attr( $company_name ); ?>
-						</div>
-					<?php endif; ?>
-					<?php if(!empty( $company_address )): ?>
-						<div class="company-address">
-							<span class="fw-medium"><?php esc_html_e( 'Company Address: ', 'essential-real-estate' ) ?></span>
-							<?php echo esc_attr( $company_address ); ?>
-						</div>
-					<?php endif; ?>
-					<?php if(!empty( $company_phone )): ?>
-						<div class="company-phone">
-							<span class="fw-medium"><?php esc_html_e( 'Phone: ', 'essential-real-estate' ) ?></span>
-							<?php echo esc_attr( $company_phone ); ?>
-						</div>
-					<?php endif; ?>
-				</div>
-				<div class="clearfix"></div>
-			</div>
-			<!-- End Agent Info -->
-			<div class="billing-info">
-				<table>
-					<tbody>
-						<tr>
-							<th class="text-left"><?php esc_html_e( 'Item Name:', 'essential-real-estate' ); ?></th>
-							<td class="text-right"><?php echo esc_attr( $item_name ); ?></td>
-						</tr>
-						<tr>
-							<th class="text-left"><?php esc_html_e( 'Payment Type:', 'essential-real-estate' ); ?></th>
-							<td class="text-right"><?php echo esc_attr( $payment_type ); ?></td>
-						</tr>
-						<tr>
-							<th class="text-left"><?php esc_html_e( 'Payment Method:', 'essential-real-estate' ); ?></th>
-							<td class="text-right"><?php echo esc_attr( $payment_method ); ?></td>
-						</tr>
-						<tr>
-							<th class="text-left"><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
-							<td class="accent-color fw-bold text-right"><?php echo esc_attr( $total_price ); ?></td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-		</div>
+<div class="single-invoice-wrap">
+	<div class="home-page-info pull-left">
+		<?php if(!empty( $image_src )): ?>
+			<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
+				 width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
+		<?php endif; ?>
 	</div>
+	<div class="invoice-info pull-right">
+		<p class="invoice-id mg-bottom-10">
+			<span class="fw-bold"><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
+			<?php echo esc_attr( $invoice_id ); ?>
+		</p>
+		<p class="invoice-date">
+			<span class="fw-bold"><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
+			<?php echo date_i18n(get_option('date_format'), strtotime($invoice_date)); ?>
+		</p>
+	</div>
+	<div class="clearfix"></div>
+	<!-- Begin Agent Info -->
+	<div class="agent-info">
+		<div class="agent-main-info pull-left">
+			<p class="fw-bold mg-bottom-10"><?php esc_html_e( 'To:', 'essential-real-estate' ) ?></p>
+			<?php if(!empty( $agent_name )): ?>
+				<div class="full-name">
+					<span class="fw-medium"><?php esc_html_e( 'Full name: ', 'essential-real-estate' ) ?></span>
+					<?php echo esc_attr( $agent_name ); ?>
+				</div>
+			<?php endif; ?>
+			<?php if(!empty( $agent_email )): ?>
+				<div class="agent-email">
+					<span class="fw-medium"><?php esc_html_e( 'Email: ', 'essential-real-estate' ) ?></span>
+					<?php echo esc_attr( $agent_email ); ?>
+				</div>
+			<?php endif; ?>
+		</div>
+		<div class="agent-company-info pull-right">
+			<p class="fw-bold mg-bottom-10"><?php esc_html_e( 'From:', 'essential-real-estate' ) ?></p>
+			<?php if(!empty( $company_name )): ?>
+				<div class="company-name">
+					<span class="fw-medium"><?php esc_html_e( 'Company Name: ', 'essential-real-estate' ) ?></span>
+					<?php echo esc_attr( $company_name ); ?>
+				</div>
+			<?php endif; ?>
+			<?php if(!empty( $company_address )): ?>
+				<div class="company-address">
+					<span class="fw-medium"><?php esc_html_e( 'Company Address: ', 'essential-real-estate' ) ?></span>
+					<?php echo esc_attr( $company_address ); ?>
+				</div>
+			<?php endif; ?>
+			<?php if(!empty( $company_phone )): ?>
+				<div class="company-phone">
+					<span class="fw-medium"><?php esc_html_e( 'Phone: ', 'essential-real-estate' ) ?></span>
+					<?php echo esc_attr( $company_phone ); ?>
+				</div>
+			<?php endif; ?>
+		</div>
+		<div class="clearfix"></div>
+	</div>
+	<!-- End Agent Info -->
+	<div class="billing-info">
+		<table>
+			<tbody>
+				<tr>
+					<th class="text-left"><?php esc_html_e( 'Item Name:', 'essential-real-estate' ); ?></th>
+					<td class="text-right"><?php echo esc_attr( $item_name ); ?></td>
+				</tr>
+				<tr>
+					<th class="text-left"><?php esc_html_e( 'Payment Type:', 'essential-real-estate' ); ?></th>
+					<td class="text-right"><?php echo esc_attr( $payment_type ); ?></td>
+				</tr>
+				<tr>
+					<th class="text-left"><?php esc_html_e( 'Payment Method:', 'essential-real-estate' ); ?></th>
+					<td class="text-right"><?php echo esc_attr( $payment_method ); ?></td>
+				</tr>
+				<tr>
+					<th class="text-left"><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
+					<td class="accent-color fw-bold text-right"><?php echo esc_attr( $total_price ); ?></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
 <?php
 print '</body></html>';
 wp_die();

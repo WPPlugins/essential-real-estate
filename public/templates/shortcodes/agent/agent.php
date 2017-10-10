@@ -2,6 +2,9 @@
 /**
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 $agency = $layout_style = $item_amount = $items = $image_size = $show_paging = $dots = $nav = $nav_position = $autoplay = $autoplaytimeout =
 $items_md = $items_sm = $items_xs = $items_mb = $paged = $post_not_in = $el_class = '';
 

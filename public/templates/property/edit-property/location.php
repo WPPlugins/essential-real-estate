@@ -5,6 +5,9 @@
  * Date: 18/11/16
  * Time: 5:45 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $property_meta_data, $property_data,$hide_property_fields;
 $location_dropdowns = ere_get_option('location_dropdowns',1);
 $property_location = get_post_meta( $property_data->ID, ERE_METABOX_PREFIX . 'property_location', true );

@@ -5,6 +5,9 @@
  * Date: 18/11/16
  * Time: 5:46 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $hide_property_fields,$property_data, $property_meta_data;
 ?>
 <div class="property-fields-wrap">

@@ -5,6 +5,9 @@
  * Date: 18/11/16
  * Time: 5:46 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $property_data, $property_meta_data, $hide_property_fields;
 $auto_property_id = ere_get_option('auto_property_id',0);
 $measurement_units = ere_get_measurement_units();

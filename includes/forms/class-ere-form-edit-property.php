@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 include_once(ERE_PLUGIN_DIR.'includes/forms/class-ere-form-submit-property.php');
 if (!class_exists('ERE_Form_Edit_Property')) {
 	/**

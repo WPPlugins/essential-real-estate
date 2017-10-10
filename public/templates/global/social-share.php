@@ -5,6 +5,9 @@
  * Date: 30/12/2016
  * Time: 8:04 SA
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $social_sharing    = ere_get_option( 'social_sharing', array() );
 $sharing_facebook = $sharing_twitter = $sharing_google = $sharing_linkedin = $sharing_tumblr = $sharing_pinterest = '';
 if(is_array( $social_sharing ) && count( $social_sharing ) > 0) {

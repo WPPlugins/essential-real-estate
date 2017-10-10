@@ -5,6 +5,9 @@
  * Date: 01/11/16
  * Time: 5:11 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'login');
 ?>
 <div class="ere-resset-password-wrap">

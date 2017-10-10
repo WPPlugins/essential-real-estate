@@ -5,6 +5,9 @@
  * Date: 15/08/2017
  * Time: 08:14 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $content = get_the_content();
 if (isset($content) && !empty($content)): ?>
 <div class="ere-heading-style2 mg-bottom-35 text-left">

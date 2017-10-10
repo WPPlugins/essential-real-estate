@@ -8,6 +8,9 @@
 /**
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $status_enable = $el_class ='';
 extract(shortcode_atts(array(
     'status_enable' => 'true',

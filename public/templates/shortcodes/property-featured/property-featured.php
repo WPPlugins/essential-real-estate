@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $layout_style = $property_type = $property_status = $property_feature = $property_cities = $property_state =
 $property_neighborhood = $property_label = $color_scheme = $item_amount = $include_heading =
 $heading_sub_title = $heading_title = $heading_text_align = $property_city = $el_class = '';

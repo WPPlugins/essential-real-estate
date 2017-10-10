@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $post;
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-single-property' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
@@ -8,7 +11,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'single-property');
 wp_enqueue_script('lightgallery-all');
 wp_enqueue_style('lightgallery-all');
 ?>
-<div class="content-single-property">
+<div id="property-<?php the_ID(); ?>" <?php post_class('ere-property-wrap single-property-area content-single-property'); ?>>
 	<?php
 	/**
 	 * ere_single_property_before_summary hook.

@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.3.6 - October 6, 2017
+** New: Allow display sidebar for Archive, Single page
+
 #### 1.3.5 - October 4, 2017
 ** New: Allow add custom field for property: Text, Textarea, Dropdown, CheckboxList, RadioList
 

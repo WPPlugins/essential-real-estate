@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 $property_type = $type_image = $image_size = $el_class = '';
 extract( shortcode_atts( array(
 	'property_type' => '',

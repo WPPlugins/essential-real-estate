@@ -2,6 +2,9 @@
 /**
  * @var $agency_term_slug
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $enable_agents_of_agency = ere_get_option( 'enable_agents_of_agency', '1' );
 if(isset( $enable_agents_of_agency ) && $enable_agents_of_agency): ?>
     <?php

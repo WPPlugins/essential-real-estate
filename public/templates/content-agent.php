@@ -6,6 +6,9 @@
 /**
  * ere_before_loop_agent hook.
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 do_action( 'ere_before_loop_agent' );
 /**
  * ere_loop_agent hook.

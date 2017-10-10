@@ -5,6 +5,9 @@
  * Date: 29/08/17
  * Time: 11:20 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">

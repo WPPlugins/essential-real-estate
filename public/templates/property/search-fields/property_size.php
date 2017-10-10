@@ -10,6 +10,9 @@
  * @var $request_max_area
  * @var $area_is_slider
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 if ($area_is_slider=='true'):
     $min_area = ere_get_option('property_size_slider_min', 0);
     $max_area = ere_get_option('property_size_slider_max', 1000);

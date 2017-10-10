@@ -5,6 +5,9 @@
  * Date: 10/11/16
  * Time: 1:52 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $property_data, $property_meta_data,$hide_property_fields;
 $agent_display_option = isset($property_meta_data[ERE_METABOX_PREFIX . 'agent_display_option'][0]) ? $property_meta_data[ERE_METABOX_PREFIX . 'agent_display_option'][0] : 'none';
 $property_agent = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_agent'][0]) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_agent'][0] : '';

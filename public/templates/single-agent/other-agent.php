@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $post;
 $other_agent_layout_style = ere_get_option('other_agent_layout_style', 'agent-slider');
 $other_agents_item_amount = ere_get_option('other_agents_item_amount', 12);
@@ -36,7 +39,7 @@ $agent_shortcode = '[ere_agent agency = "' . $agency . '" layout_style = "' . $o
     post_not_in = "' . get_the_ID() . '"]';
 ?>
 <div class="agent-other">
-	<div class="agent-other-inner container">
+	<div class="agent-other-inner">
 		<div class="ere-heading text-center mg-bottom-60">
 			<span></span>
 			<h2 class="uppercase"><?php esc_html_e('Other Agents', 'essential-real-estate'); ?></h2>

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $property_id = isset($_GET['property_id']) ? $_GET['property_id'] : '';
 $terms_conditions = ere_get_option('payment_terms_condition');
 $allowed_html = array(

@@ -5,6 +5,9 @@
  * Date: 09/11/16
  * Time: 11:52 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $property_data, $property_meta_data;
 $floors = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors', true);
 $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_enable', true);

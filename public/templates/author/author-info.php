@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $wp_query;
 $current_author = $wp_query->get_queried_object();
 $current_author_meta = get_user_meta($current_author->ID);

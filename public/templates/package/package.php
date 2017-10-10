@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $paid_submission_type = ere_get_option('paid_submission_type','no');
 $allow_submit=ere_allow_submit();
 if ((!$allow_submit)||($paid_submission_type != 'per_package'))
@@ -7,7 +10,7 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
     return;
 }
 ?>
-<div class="container ere-package-wrap">
+<div class="ere-package-wrap">
     <div class="ere-heading text-center mg-bottom-60 sm-mg-bottom-40">
         <span></span>
         <h2 class="uppercase mg-bottom-0"><?php esc_html_e('Listing Packages', 'essential-real-estate') ?></h2>

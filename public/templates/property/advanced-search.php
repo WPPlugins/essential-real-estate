@@ -5,6 +5,9 @@
  * Date: 10/01/2017
  * Time: 1:50 CH
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $features = '';
 $title = isset($_GET['title']) ? $_GET['title'] : '';
 $address = isset($_GET['address']) ? $_GET['address'] : '';
@@ -414,7 +417,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
         </div>
         <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters,'search_query'=>$search_query));
     endif; ?>
-    <div class="archive-property mg-top-60">
+    <div class="ere-archive-property mg-top-60">
         <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">
             <div class="ere-heading">
                 <span></span>

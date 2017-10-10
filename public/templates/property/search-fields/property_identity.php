@@ -7,6 +7,9 @@
  * @var $css_class_field
  * @var $request_property_identity
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <input type="text" class="ere-property-identity form-control search-field" data-default-value=""

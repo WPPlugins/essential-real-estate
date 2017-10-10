@@ -5,6 +5,9 @@
  * Date: 01/11/16
  * Time: 5:11 PM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 if (!is_user_logged_in()) {
     echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
     return;

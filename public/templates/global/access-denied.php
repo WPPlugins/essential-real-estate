@@ -2,6 +2,9 @@
 /**
  * @var $type
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 do_action('ere_access_denied_before', sanitize_title($type), $type);
 ?>
 <div class="ere-access-denied">

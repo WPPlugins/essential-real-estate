@@ -2,6 +2,9 @@
 /**
  * @var $extra
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $taxonomy = array_key_exists('taxonomy', $extra) ? $extra['taxonomy'] : 'type';
 $taxonomy_items = array();
 switch ($taxonomy) {

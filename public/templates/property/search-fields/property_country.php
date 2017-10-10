@@ -7,6 +7,9 @@
  * @var $css_class_field
  * @var $request_country
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <select name="country" class="ere-property-country-ajax search-field form-control" title="<?php esc_html_e('Countries', 'essential-real-estate'); ?>" data-selected="<?php echo esc_attr($request_country); ?>" data-default-value="">

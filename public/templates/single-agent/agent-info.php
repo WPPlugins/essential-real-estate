@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $post;
 $agent_post_meta_data = get_post_custom( get_the_ID() );
 $custom_agent_image_size_single = ere_get_option('custom_agent_image_size_single', '270x340');
@@ -36,7 +39,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 
 ?>
 
-<div class="agent-single container">
+<div class="agent-single">
 	<div class="agent-single-inner row">
 		<?php
 		$avatar_id = get_post_thumbnail_id(get_the_ID());

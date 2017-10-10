@@ -3,6 +3,9 @@
 /**
  * @var $property_id
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
 $default_marker=ere_get_option('marker_icon','');
 if($default_marker!='')

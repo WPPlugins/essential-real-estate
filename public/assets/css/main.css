@@ -7,6 +7,12 @@
 * Columns
 * ----------------------------------------------------------------------------
 */
+.ere-property-wrap .container {
+    max-width: 1170px;
+    width: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
 .ere-item-wrap {
     width: 100%;
     float: left;

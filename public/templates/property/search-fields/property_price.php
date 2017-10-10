@@ -11,6 +11,9 @@
  * @var $request_status
  * @var $price_is_slider
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 if ($price_is_slider=='true'):
 $min_price=0;
 $max_price=1000;

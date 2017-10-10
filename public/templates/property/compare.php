@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $hide_compare_fields;
 
 $hide_compare_fields = ere_get_option('hide_compare_fields', array());

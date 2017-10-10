@@ -3,6 +3,9 @@
  * @var $custom_property_image_size
  * @var $property_item_class
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $attach_id = get_post_thumbnail_id();
 $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
 $default_image=ere_get_option('default_property_image','');

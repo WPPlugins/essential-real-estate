@@ -5,6 +5,9 @@
  * Date: 30/12/2016
  * Time: 8:20 SA
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $current_user;
 wp_get_current_user();
 $key = false;

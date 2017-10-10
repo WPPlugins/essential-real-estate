@@ -673,7 +673,8 @@ if (!class_exists('ERE_Admin')) {
                             array(
                                 'id' => "{$meta_prefix}property_agent",
                                 'title' => esc_html__('Agent:', 'essential-real-estate'),
-                                'type' => 'select_ajax',
+                                'type' => 'selectize',
+                                'multiple' => false,
                                 'data' => 'agent',
                                 'data_args' => array(
                                     'numberposts' => -1,

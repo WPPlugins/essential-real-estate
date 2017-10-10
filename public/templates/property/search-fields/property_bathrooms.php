@@ -7,6 +7,9 @@
  * @var $css_class_field
  * @var $request_bathrooms
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <select name="bathrooms" title="<?php esc_html_e('Property Bathrooms', 'essential-real-estate') ?>"

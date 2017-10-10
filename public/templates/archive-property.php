@@ -1,5 +1,16 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 get_header('ere');
+/**
+ * ere_before_main_content hook.
+ *
+ * @hooked ere_output_content_wrapper_start - 10 (outputs opening divs for the content)
+ */
+do_action( 'ere_before_main_content' );
+?>
+<?php
 global $post, $taxonomy_title, $taxonomy_name;
 
 $custom_property_layout_style = ere_get_option('archive_property_layout_style', 'property-grid');
@@ -162,9 +173,9 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-property');
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-archive-property' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
-    <div class="ere-property-wrap">
+    <div class="ere-archive-property-wrap ere-property-wrap">
         <?php do_action('ere_archive_property_before_main_content'); ?>
-        <div class="archive-property">
+        <div class="ere-archive-property archive-property">
             <div class="above-archive-property">
                 <?php do_action('ere_archive_property_heading', $total_post, $taxonomy_title, $agent_id, $author_id); ?>
                 <?php do_action('ere_archive_property_action', $taxonomy_name); ?>
@@ -192,6 +203,12 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
         <?php do_action('ere_archive_property_after_main_content'); ?>
     </div>
 <?php
+/**
+ * ere_after_main_content hook.
+ *
+ * @hooked ere_output_content_wrapper_end - 10 (outputs closing divs for the content)
+ */
+do_action( 'ere_after_main_content' );
 /**
  * ere_sidebar_property hook.
  *

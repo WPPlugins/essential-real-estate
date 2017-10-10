@@ -3,6 +3,9 @@
  * Shortcode attributes
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 $item_amount = $show_paging = $include_heading = $heading_sub_title
 	= $heading_title = $heading_text_align = $el_class = '';
 extract( shortcode_atts( array(
@@ -48,6 +51,10 @@ if (isset ($_GET['keyword'])) {
 		)
 	));
 	$unique = array_unique( array_merge( $q1, $q2 ) );
+	if(empty($unique))
+	{
+		$unique[]=-1;
+	}
 	$args['include'] = $unique;
 }
 
@@ -78,60 +85,58 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 <div class="ere-agency-wrap">
 	<div class="<?php echo join( ' ', $wrapper_classes ) ?>">
 		<?php if ( $include_heading && (!empty( $heading_sub_title ) || !empty( $heading_title ))) : ?>
-			<div class="container">
-				<div class="ere-heading <?php echo esc_attr( $heading_text_align ); ?>">
-					<span></span>
-					<?php if ( ! empty( $heading_sub_title ) ): ?>
-						<p><?php echo esc_html( $heading_sub_title ); ?></p>
-					<?php endif; ?>
-					<?php if ( ! empty( $heading_title ) ): ?>
-						<h2><?php echo esc_html( $heading_title ); ?></h2>
-					<?php endif; ?>
+		<div class="ere-heading <?php echo esc_attr( $heading_text_align ); ?>">
+			<span></span>
+			<?php if ( ! empty( $heading_sub_title ) ): ?>
+				<p><?php echo esc_html( $heading_sub_title ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $heading_title ) ): ?>
+				<h2><?php echo esc_html( $heading_title ); ?></h2>
+			<?php endif; ?>
+		</div>
+		<div class="agency-action-wrap">
+			<div class="agency-action">
+				<div class="agency-action-item">
+					<form method="get" action="<?php echo get_page_link();?>">
+						<div class="form-group input-group search-box">
+							<input type="text" name="keyword"
+																			  value="<?php echo esc_attr($keyword); ?>"
+																			  class="form-control"
+																			  placeholder="<?php esc_html_e('Name or Location', 'essential-real-estate'); ?>">
+							<span
+								class="input-group-btn">
+								<button type="submit" class="button"><i
+										class="fa fa-search"></i></button></span>
+						</div>
+					</form>
 				</div>
-				<div class="agency-action-wrap">
-					<div class="agency-action">
-						<div class="agency-action-item">
-							<form method="get" action="<?php echo get_page_link();?>">
-								<div class="form-group input-group search-box">
-									<input type="text" name="keyword"
-																					  value="<?php echo esc_attr($keyword); ?>"
-																					  class="form-control"
-																					  placeholder="<?php esc_html_e('Name or Location', 'essential-real-estate'); ?>">
-									<span
-										class="input-group-btn">
-										<button type="submit" class="button"><i
-												class="fa fa-search"></i></button></span>
-								</div>
-							</form>
-						</div>
-						<div class="sort-agency agency-action-item">
-							<span class="sort-by"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
-							<ul>
-								<li><a data-sortby="a_name" href="<?php
-									$pot_link_sortby = add_query_arg(array('sortby' => 'a_name'));
-									echo esc_url($pot_link_sortby) ?>"
-									   title="<?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?></a>
-								</li>
-								<li><a data-sortby="d_name" href="<?php
-									$pot_link_sortby = add_query_arg(array('sortby' => 'd_name'));
-									echo esc_url($pot_link_sortby) ?>"
-									   title="<?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?></a>
-								</li>
-								<li><a data-sortby="a_date" href="<?php
-									$pot_link_sortby = add_query_arg(array('sortby' => 'a_date'));
-									echo esc_url($pot_link_sortby) ?>"
-									   title="<?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?></a>
-								</li>
-								<li><a data-sortby="d_date" href="<?php
-									$pot_link_sortby = add_query_arg(array('sortby' => 'd_date'));
-									echo esc_url($pot_link_sortby) ?>"
-									   title="<?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?></a>
-								</li>
-							</ul>
-						</div>
-					</div>
+				<div class="sort-agency agency-action-item">
+					<span class="sort-by"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
+					<ul>
+						<li><a data-sortby="a_name" href="<?php
+							$pot_link_sortby = add_query_arg(array('sortby' => 'a_name'));
+							echo esc_url($pot_link_sortby) ?>"
+							   title="<?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (A to Z)', 'essential-real-estate'); ?></a>
+						</li>
+						<li><a data-sortby="d_name" href="<?php
+							$pot_link_sortby = add_query_arg(array('sortby' => 'd_name'));
+							echo esc_url($pot_link_sortby) ?>"
+							   title="<?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?>"><?php esc_html_e('Name (Z to A)', 'essential-real-estate'); ?></a>
+						</li>
+						<li><a data-sortby="a_date" href="<?php
+							$pot_link_sortby = add_query_arg(array('sortby' => 'a_date'));
+							echo esc_url($pot_link_sortby) ?>"
+							   title="<?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (Old to New)', 'essential-real-estate'); ?></a>
+						</li>
+						<li><a data-sortby="d_date" href="<?php
+							$pot_link_sortby = add_query_arg(array('sortby' => 'd_date'));
+							echo esc_url($pot_link_sortby) ?>"
+							   title="<?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?>"><?php esc_html_e('Date (New to Old)', 'essential-real-estate'); ?></a>
+						</li>
+					</ul>
 				</div>
 			</div>
+		</div>
 		<?php endif; ?>
 		<div class="agency-content">
 			<?php if ( $agencies ) :

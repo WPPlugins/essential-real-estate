@@ -3,6 +3,9 @@
  * @var $cur_menu
  * @var $max_num_pages
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $current_user;
 wp_get_current_user();
 $user_login = $current_user->user_login;

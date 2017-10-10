@@ -102,7 +102,7 @@
 	padding: 30px 30px 60px;
 	background-color: #fff;
 }
-.agency-details-tab:before {
+.beyot-class .agency-details-tab:before {
 	position: absolute;
 	z-index: 1;
 	content: '';

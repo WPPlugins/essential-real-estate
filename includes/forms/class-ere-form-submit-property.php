@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 if (!class_exists('ERE_Form_Submit_Property')) {
 	/**
 	 * Class ERE_Form_Submit_Property

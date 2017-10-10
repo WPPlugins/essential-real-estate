@@ -21,14 +21,36 @@ if (!class_exists('ERE_Template_Hooks')) {
     class ERE_Template_Hooks
     {
         protected $loader;
+        /**
+         * Instance variable for singleton pattern
+         */
+        private static $instance = null;
+        /**
+         * Return class instance
+         * @return ERE_Template_Hooks|null
+         */
+        public static function get_instance()
+        {
+            if (null == self::$instance) {
+                self::$instance = new self;
+            }
+            return self::$instance;
+        }
 
         public function __construct()
         {
             $this->loader = new ERE_Loader();
-            //property_sidebar
-            //$this->loader->add_action('ere_sidebar_property', $this, 'sidebar_property', 10);
-            //$this->loader->add_action('ere_sidebar_agent', $this, 'sidebar_agent', 10);
-            //$this->loader->add_action('ere_sidebar_invoice', $this, 'sidebar_invoice', 10);
+            $this->loader->add_action('ere_before_main_content', $this, 'output_content_wrapper_start', 10);
+            $this->loader->add_action('ere_after_main_content', $this, 'output_content_wrapper_end', 10);
+            $template = get_option( 'template' );
+            if($template!='g5-beyot')
+            {
+                //property_sidebar
+                $this->loader->add_action('ere_sidebar_property', $this, 'sidebar_property', 10);
+                $this->loader->add_action('ere_sidebar_agent', $this, 'sidebar_agent', 10);
+                $this->loader->add_action('ere_sidebar_invoice', $this, 'sidebar_invoice', 10);
+            }
+
             //Archive Property
             $this->loader->add_action('ere_archive_property_before_main_content', $this, 'archive_property_search', 10);
             $this->loader->add_action('ere_archive_property_heading', $this, 'archive_property_heading', 10, 4);
@@ -87,6 +109,23 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->run();
         }
 
+        /**
+         * output_content_wrapper
+         */
+        public function output_content_wrapper_start()
+        {
+            ere_get_template('global/wrapper-start.php');
+        }
+        /**
+         * output_content_wrapper
+         */
+        public function output_content_wrapper_end()
+        {
+            ere_get_template('global/wrapper-end.php');
+        }
+        /**
+         * archive_property_search
+         */
         public function archive_property_search()
         {
             $enable_archive_search_form = ere_get_option('enable_archive_search_form', '0');
@@ -141,7 +180,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         /**
          * property_sidebar
          */
-        public function sidebar_property()
+        public function  sidebar_property()
         {
             ere_get_template('global/sidebar-property.php');
         }
@@ -668,6 +707,12 @@ if (!class_exists('ERE_Template_Hooks')) {
             <?php endif;
         }
     }
-
-    new ERE_Template_Hooks();
 }
+if(!function_exists('ere_template_hooks'))
+{
+    function ere_template_hooks() {
+        return ERE_Template_Hooks::get_instance();
+    }
+}
+// Global for backwards compatibility.
+$GLOBALS['ere_template_hooks'] = ere_template_hooks();

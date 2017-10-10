@@ -2,9 +2,12 @@
 /**
  * @var $atts
  */
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
 $property_types = $property_status = $property_feature = $property_cities = $property_state =
 $property_neighborhood = $property_label = $property_featured = $is_carousel = $color_scheme = $category_filter = $filter_style =
-$include_heading = $heading_sub_title = $heading_title = $item_amount =$image_size= $columns_gap = $columns =
+$include_heading = $heading_sub_title = $heading_title = $item_amount = $image_size = $columns_gap = $columns =
 $dots = $nav = $autoplay = $autoplaytimeout = $property_type = $el_class = '';
 extract(shortcode_atts(array(
     'property_types' => '',
@@ -23,7 +26,7 @@ extract(shortcode_atts(array(
     'heading_sub_title' => '',
     'heading_title' => '',
     'item_amount' => '6',
-    'image_size'        => '290x270',
+    'image_size' => '290x270',
     'columns_gap' => 'col-gap-0',
     'columns' => '4',
     'dots' => '',
@@ -231,51 +234,49 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
             $filter_item_class = 'portfolio-filter-category';
             ?>
             <div class="filter-wrap">
-                <div class="container">
-                    <div class="filter-inner" data-admin-url="<?php echo ERE_AJAX_URL; ?>">
-                        <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) : ?>
-                            <div class="ere-heading <?php echo esc_attr($color_scheme) ?>">
-                                <span></span>
-                                <?php if (!empty($heading_sub_title)): ?>
-                                    <p><?php echo esc_html($heading_sub_title); ?></p>
-                                <?php endif; ?>
-                                <?php if (!empty($heading_title)): ?>
-                                    <h2><?php echo esc_html($heading_title); ?></h2>
-                                <?php endif; ?>
-                            </div>
-                        <?php endif; ?>
-                        <div
-                            data-filter_id="<?php echo esc_attr($filter_id); ?>" <?php echo implode(' ', $filter_attributes); ?>
-                            class="<?php echo implode(' ', $filter_class); ?>">
+                <div class="filter-inner" data-admin-url="<?php echo ERE_AJAX_URL; ?>">
+                    <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) : ?>
+                        <div class="ere-heading <?php echo esc_attr($color_scheme) ?>">
+                            <span></span>
+                            <?php if (!empty($heading_sub_title)): ?>
+                                <p><?php echo esc_html($heading_sub_title); ?></p>
+                            <?php endif; ?>
+                            <?php if (!empty($heading_title)): ?>
+                                <h2><?php echo esc_html($heading_title); ?></h2>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                    <div
+                        data-filter_id="<?php echo esc_attr($filter_id); ?>" <?php echo implode(' ', $filter_attributes); ?>
+                        class="<?php echo implode(' ', $filter_class); ?>">
+                        <?php
+                        if (!empty($property_types)) {
+                            $index = 1;
+                            $property_type_arr = explode(',', $property_types);
+                            foreach ($property_type_arr as $property_type) {
+                                $type = get_term_by('slug', $property_type, 'property-type', 'OBJECT'); ?>
+                                <a class="<?php echo esc_attr($filter_item_class); ?><?php echo ($index == 1) ? ' active-filter' : '' ?>"
+                                   data-filter=".<?php echo esc_attr($property_type); ?>"><?php echo esc_attr($type->name) ?></a>
+                                <?php
+                                $index++;
+                            }
+                        } ?>
+                    </div>
+                    <div class="visible-mb">
+                        <select class="property-filter-mb form-control" title="">
                             <?php
                             if (!empty($property_types)) {
                                 $index = 1;
                                 $property_type_arr = explode(',', $property_types);
                                 foreach ($property_type_arr as $property_type) {
                                     $type = get_term_by('slug', $property_type, 'property-type', 'OBJECT'); ?>
-                                    <a class="<?php echo esc_attr($filter_item_class); ?><?php echo ($index == 1) ? ' active-filter' : '' ?>"
-                                       data-filter=".<?php echo esc_attr($property_type); ?>"><?php echo esc_attr($type->name) ?></a>
+                                    <option
+                                        value=".<?php echo esc_attr($property_type); ?>"<?php echo ($index == 1) ? ' selected' : '' ?>><?php echo esc_attr($type->name) ?></option>
                                     <?php
                                     $index++;
                                 }
                             } ?>
-                        </div>
-                        <div class="visible-mb">
-                            <select class="property-filter-mb form-control" title="">
-                                <?php
-                                if (!empty($property_types)) {
-                                    $index = 1;
-                                    $property_type_arr = explode(',', $property_types);
-                                    foreach ($property_type_arr as $property_type) {
-                                        $type = get_term_by('slug', $property_type, 'property-type', 'OBJECT'); ?>
-                                        <option
-                                            value=".<?php echo esc_attr($property_type); ?>"<?php echo ($index == 1) ? ' selected' : '' ?>><?php echo esc_attr($type->name) ?></option>
-                                        <?php
-                                        $index++;
-                                    }
-                                } ?>
-                            </select>
-                        </div>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -291,13 +292,12 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                 <?php echo implode(' ', $content_attributes); ?>>
                 <?php endif; ?>
                 <?php if ($data->have_posts()) :
-                    $width = 290; $height = 270;
-                    $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
-                    $default_image=ere_get_option('default_property_image','');
-                    if($default_image!='')
-                    {
-                        if(is_array($default_image)&& $default_image['url']!='')
-                        {
+                    $width = 290;
+                    $height = 270;
+                    $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+                    $default_image = ere_get_option('default_property_image', '');
+                    if ($default_image != '') {
+                        if (is_array($default_image) && $default_image['url'] != '') {
                             $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
                             if ($resize != null && is_array($resize)) {
                                 $no_image_src = $resize['url'];
@@ -306,16 +306,16 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                     }
                     while ($data->have_posts()): $data->the_post();
                         $attach_id = get_post_thumbnail_id();
-                        $width = 290; $height = 270;
+                        $width = 290;
+                        $height = 270;
 
                         if (preg_match('/\d+x\d+/', $image_size)) {
                             $image_sizes = explode('x', $image_size);
-                            $width=$image_sizes[0];$height= $image_sizes[1];
+                            $width = $image_sizes[0];
+                            $height = $image_sizes[1];
                             $image_src = ere_image_resize_id($attach_id, $width, $height, true);
-                            if($default_image!='')
-                            {
-                                if(is_array($default_image)&& $default_image['url']!='')
-                                {
+                            if ($default_image != '') {
+                                if (is_array($default_image) && $default_image['url'] != '') {
                                     $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
                                     if ($resize != null && is_array($resize)) {
                                         $no_image_src = $resize['url'];
@@ -333,10 +333,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                             if (!empty($image_src)) {
                                 list($width, $height) = getimagesize($image_src);
                             }
-                            if($default_image!='')
-                            {
-                                if(is_array($default_image)&& $default_image['url']!='')
-                                {
+                            if ($default_image != '') {
+                                if (is_array($default_image) && $default_image['url'] != '') {
                                     $no_image_src = $default_image['url'];
                                 }
                             }
@@ -364,8 +362,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                 <div class="property-image">
                                     <img width="<?php echo esc_attr($width) ?>"
                                          height="<?php echo esc_attr($height) ?>"
-                                         src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt="<?php the_title(); ?>"
+                                         src="<?php echo esc_url($image_src) ?>"
+                                         onerror="this.src = '<?php echo esc_url($no_image_src) ?>';"
+                                         alt="<?php the_title(); ?>"
                                          title="<?php the_title(); ?>">
+
                                     <div class="property-item-content">
                                         <h4 class="property-title fs-18"><a
                                                 href="<?php echo esc_url($property_link); ?>"
@@ -378,7 +379,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                     <?php if (!empty($price_prefix)) {
                                                         echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
                                                     } ?>
-                                                    <?php echo ere_get_format_money($price_short,$price_unit) ?>
+                                                    <?php echo ere_get_format_money($price_short, $price_unit) ?>
                                                     <?php if (!empty($price_postfix)) {
                                                         echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
                                                     } ?>
@@ -389,14 +390,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                             <?php endif; ?>
                                             <?php if (!empty($property_address)):
                                                 $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
-                                                if($property_location)
-                                                {
+                                                if ($property_location) {
                                                     $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
-                                                }
-                                                else
-                                                {
+                                                } else {
                                                     $google_map_address_url = "http://maps.google.com/?q=" . $property_address;
-                                                }?>
+                                                } ?>
                                                 <div class="property-location"
                                                      title="<?php echo esc_attr($property_address) ?>">
                                                     <i class="fa fa-map-marker accent-color"></i>

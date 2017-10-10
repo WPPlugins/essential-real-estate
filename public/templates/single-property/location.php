@@ -5,6 +5,9 @@
  * Date: 15/08/2017
  * Time: 08:14 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $post;
 $property_meta_data = get_post_custom(get_the_ID());
 $property_neighborhood = get_the_terms(get_the_ID(), 'property-neighborhood');

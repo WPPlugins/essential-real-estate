@@ -6,6 +6,9 @@
  * Time: 5:11 PM
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $redirect='my_profile';
 extract( shortcode_atts( array(
     'redirect'       => 'my_profile'

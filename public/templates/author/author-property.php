@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 global $wp_query;
 $current_author = $wp_query->get_queried_object();
 $author_id=$current_author->ID;
@@ -14,7 +17,7 @@ $property_agent_shortcode = '[ere_property layout_style = "property-list"
 ?>
 <?php if ($total_property > 0): ?>
 	<div class="agent-properties">
-		<div class="agent-properties-inner container">
+		<div class="agent-properties-inner">
 			<div class="ere-heading text-center mg-bottom-60">
 				<span></span>
 				<h2 class="uppercase"><?php esc_html_e('My properties', 'essential-real-estate'); ?><sub>(<?php echo ere_get_format_number($total_property); ?>)</sub></h2>

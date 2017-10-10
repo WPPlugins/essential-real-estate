@@ -3,6 +3,9 @@
  * Shortcode attributes
  * @var $atts
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 $map_style = $icon = $property_id = $lat = $lng = $map_height = $el_class = '';
 extract(shortcode_atts(array(
     'map_style'   => 'property',

@@ -5,6 +5,9 @@
  * Date: 17/01/2017
  * Time: 09:50 AM
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 global $post;
 $property_meta_data = get_post_custom(get_the_ID());
 $property_types = get_the_terms(get_the_ID(), 'property-type');
