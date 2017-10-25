@@ -1232,7 +1232,7 @@ if (!class_exists('ERE_Admin')) {
         public function register_options_config($configs)
         {
             $cities = array();
-            $all_cities = get_categories(array('taxonomy' => 'property-city', 'hide_empty' => 1, 'orderby' => 'ASC'));
+            $all_cities = get_categories(array('taxonomy' => 'property-city', 'hide_empty' => 0, 'orderby' => 'ASC'));
             if (is_array($all_cities)) {
                 $cities[''] = esc_html__('None', 'essential-real-estate');
                 foreach ($all_cities as $city) {
@@ -3169,7 +3169,7 @@ if (!class_exists('ERE_Admin')) {
                                                             'title' => esc_html__('Property Status', 'essential-real-estate'),
                                                             'type' => 'select',
                                                             'data' => 'taxonomy',
-                                                            'data_args' => array('taxonomy' => 'property-status', 'hide_empty' => 1, 'orderby' => 'ASC'),
+                                                            'data_args' => array('taxonomy' => 'property-status', 'hide_empty' => 0, 'orderby' => 'ASC'),
                                                         ),
                                                         array(
                                                             'id' => 'property_price_dropdown_min',
@@ -3208,7 +3208,7 @@ if (!class_exists('ERE_Admin')) {
                                                             'title' => esc_html__('Property Status', 'essential-real-estate'),
                                                             'type' => 'select',
                                                             'data' => 'taxonomy',
-                                                            'data_args' => array('taxonomy' => 'property-status', 'hide_empty' => 1, 'orderby' => 'ASC'),
+                                                            'data_args' => array('taxonomy' => 'property-status', 'hide_empty' => 0, 'orderby' => 'ASC'),
                                                         ),
                                                         array(
                                                             'id' => 'property_price_slider_min',

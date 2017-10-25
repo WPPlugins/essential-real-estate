@@ -1,7 +1,11 @@
 Changelog
 =========
+#### 1.3.7 - October 11, 2017
+** Fix: Allow to show all categories that don't have any posts attached to them for all dropdown list
+** Fix: Problem of Search Agency
+
 #### 1.3.6 - October 6, 2017
-** New: Allow display sidebar for Archive, Single page
+** New: Allow to display sidebar for Archive, Single page
 
 #### 1.3.5 - October 4, 2017
 ** New: Allow add custom field for property: Text, Textarea, Dropdown, CheckboxList, RadioList

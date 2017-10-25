@@ -147,7 +147,7 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
         private function get_all_taxonomies($taxonomy_name)
         {
             $list_tax_item = array();
-            $taxonomy_items = get_categories( array( 'taxonomy' => $taxonomy_name, 'hide_empty' => 1, 'orderby' => 'ASC' ) );
+            $taxonomy_items = get_categories( array( 'taxonomy' => $taxonomy_name, 'hide_empty' => 0, 'orderby' => 'ASC' ) );
             foreach($taxonomy_items as $item){
                 $list_tax_item[$item->slug] = $item->name;
             }

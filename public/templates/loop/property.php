@@ -236,11 +236,13 @@ if($property_featured)
                     </div>
                 <?php endif; ?>
                 <div
-                    class="property-date"><?php
+                    class="property-date">
+                    <i class="fa fa-calendar accent-color"></i>
+                    <?php
                     $get_the_time=get_the_time('U');
                     $current_time=current_time('timestamp');
                     $human_time_diff=human_time_diff($get_the_time, $current_time);
-                    printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate'), $human_time_diff); ?></div>
+                    printf(_x(' %s ago', '%s = human-readable time difference', 'essential-real-estate'), $human_time_diff); ?></div>
             </div>
             <?php if (isset($excerpt) && !empty($excerpt)): ?>
                 <div class="property-excerpt">

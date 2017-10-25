@@ -44,7 +44,7 @@ $content_attributes = array();
 $filter_class = array('hidden-mb property-filter-content');
 $filter_attributes = array();
 if (empty($property_types)) {
-    $property_types_all = get_categories(array('taxonomy' => 'property-type', 'hide_empty' => 1, 'orderby' => 'ASC'));
+    $property_types_all = get_categories(array('taxonomy' => 'property-type', 'hide_empty' => 0, 'orderby' => 'ASC'));
     $property_types = array();
     if (is_array($property_types_all)) {
         foreach ($property_types_all as $property_typ) {

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2017-10-06 15:27+0700\n"
+"POT-Creation-Date: 2017-10-12 09:27+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -270,7 +270,7 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1151
 #: includes/shortcodes/class-ere-vcmap.php:1328
 #: includes/widgets/class-ere-widget-search-form.php:98
-#: public/templates/loop/property.php:255
+#: public/templates/loop/property.php:257
 #: public/templates/property/compare.php:236
 #: public/templates/property/property-print.php:195
 #: public/templates/property/property-print.php:370
@@ -464,7 +464,7 @@ msgid "Enter additional title"
 msgstr ""
 
 #: admin/class-ere-admin.php:422
-#: public/templates/property/edit-property/details.php:242
+#: public/templates/property/edit-property/details.php:246
 #: public/templates/property/submit-property/details.php:200
 msgid "Value"
 msgstr ""
@@ -699,7 +699,7 @@ msgstr ""
 #: admin/class-ere-agent-admin.php:21
 #: public/templates/account/my-profile.php:122
 #: public/templates/account/register.php:34
-#: public/templates/shortcodes/agency/agency.php:273
+#: public/templates/shortcodes/agency/agency.php:277
 #: public/templates/taxonomy/agency-detail.php:146
 msgid "Email"
 msgstr ""
@@ -731,14 +731,14 @@ msgid "Office Address"
 msgstr ""
 
 #: admin/class-ere-admin.php:804 admin/class-ere-admin.php:5420
-#: public/templates/shortcodes/agency/agency.php:279
+#: public/templates/shortcodes/agency/agency.php:283
 #: public/templates/taxonomy/agency-detail.php:138
 msgid "Website"
 msgstr ""
 
 #: admin/class-ere-admin.php:816 admin/class-ere-admin.php:5365
 #: public/templates/account/my-profile.php:191
-#: public/templates/shortcodes/agency/agency.php:285
+#: public/templates/shortcodes/agency/agency.php:289
 #: public/templates/taxonomy/agency-detail.php:107
 msgid "Licenses"
 msgstr ""
@@ -1571,7 +1571,7 @@ msgstr ""
 #: includes/widgets/class-ere-widget-recent-properties.php:23
 #: includes/widgets/class-ere-widget-top-agents.php:23
 #: public/templates/global/save-search-modal.php:26
-#: public/templates/property/edit-property/details.php:241
+#: public/templates/property/edit-property/details.php:245
 #: public/templates/property/my-properties.php:106
 #: public/templates/property/my-properties.php:110
 #: public/templates/property/search-fields/property_title.php:18
@@ -3558,7 +3558,7 @@ msgstr ""
 #: admin/class-ere-agent-admin.php:22
 #: public/partials/account/class-ere-profile.php:457
 #: public/templates/account/my-profile.php:141
-#: public/templates/shortcodes/agency/agency.php:261
+#: public/templates/shortcodes/agency/agency.php:265
 #: public/templates/taxonomy/agency-detail.php:124
 msgid "Mobile"
 msgstr ""
@@ -6280,7 +6280,7 @@ msgid "Edit"
 msgstr ""
 
 #: includes/smart-framework/fields/selectize/selectize.class.php:85
-#: public/templates/property/edit-property/details.php:282
+#: public/templates/property/edit-property/details.php:286
 #: public/templates/property/submit-property/details.php:211
 msgid "Add New"
 msgstr ""
@@ -6793,7 +6793,7 @@ msgstr ""
 #: public/class-ere-template-hooks.php:279
 #: public/class-ere-template-hooks.php:370
 #: public/templates/property/advanced-search.php:428
-#: public/templates/shortcodes/agency/agency.php:110
+#: public/templates/shortcodes/agency/agency.php:114
 msgid "Sort By"
 msgstr ""
 
@@ -6820,14 +6820,14 @@ msgstr ""
 #: public/class-ere-template-hooks.php:309
 #: public/class-ere-template-hooks.php:385
 #: public/templates/property/advanced-search.php:458
-#: public/templates/shortcodes/agency/agency.php:125
+#: public/templates/shortcodes/agency/agency.php:129
 msgid "Date (Old to New)"
 msgstr ""
 
 #: public/class-ere-template-hooks.php:314
 #: public/class-ere-template-hooks.php:390
 #: public/templates/property/advanced-search.php:463
-#: public/templates/shortcodes/agency/agency.php:130
+#: public/templates/shortcodes/agency/agency.php:134
 msgid "Date (New to Old)"
 msgstr ""
 
@@ -6848,12 +6848,12 @@ msgid "Search..."
 msgstr ""
 
 #: public/class-ere-template-hooks.php:375
-#: public/templates/shortcodes/agency/agency.php:115
+#: public/templates/shortcodes/agency/agency.php:119
 msgid "Name (A to Z)"
 msgstr ""
 
 #: public/class-ere-template-hooks.php:380
-#: public/templates/shortcodes/agency/agency.php:120
+#: public/templates/shortcodes/agency/agency.php:124
 msgid "Name (Z to A)"
 msgstr ""
 
@@ -7278,7 +7278,7 @@ msgid "About me"
 msgstr ""
 
 #: public/templates/account/my-profile.php:148
-#: public/templates/shortcodes/agency/agency.php:267
+#: public/templates/shortcodes/agency/agency.php:271
 #: public/templates/taxonomy/agency-detail.php:131
 msgid "Fax"
 msgstr ""
@@ -7396,7 +7396,7 @@ msgstr ""
 #: public/templates/archive-property.php:194
 #: public/templates/property/advanced-search.php:488
 #: public/templates/property/my-favorites.php:46
-#: public/templates/shortcodes/agency/agency.php:296
+#: public/templates/shortcodes/agency/agency.php:300
 #: public/templates/shortcodes/agent/agent.php:286
 #: public/templates/shortcodes/property-carousel/property-carousel.php:378
 #: public/templates/shortcodes/property-featured/property-featured.php:349
@@ -7643,14 +7643,14 @@ msgid_plural "%s properties"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/templates/loop/property.php:243
+#: public/templates/loop/property.php:245
 #: public/templates/shortcodes/property/property.php:530
 #, php-format
 msgctxt "%s = human-readable time difference"
-msgid "<i class=\"fa fa-calendar accent-color\"></i> %s ago"
+msgid " %s ago"
 msgstr ""
 
-#: public/templates/loop/property.php:267
+#: public/templates/loop/property.php:269
 #: public/templates/shortcodes/property-carousel/property-carousel.php:350
 #: public/templates/shortcodes/property/property.php:559
 #, php-format
@@ -7659,7 +7659,7 @@ msgid_plural "%s Bedrooms"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/templates/loop/property.php:276
+#: public/templates/loop/property.php:278
 #: public/templates/shortcodes/property-carousel/property-carousel.php:363
 #: public/templates/shortcodes/property/property.php:572
 #, php-format
@@ -7942,7 +7942,7 @@ msgstr ""
 msgid "Garages Size ( %s )"
 msgstr ""
 
-#: public/templates/property/edit-property/details.php:236
+#: public/templates/property/edit-property/details.php:240
 #: public/templates/property/submit-property/details.php:194
 msgid "Additional details"
 msgstr ""
@@ -8490,11 +8490,11 @@ msgstr ""
 msgid "All Types"
 msgstr ""
 
-#: public/templates/shortcodes/agency/agency.php:101
+#: public/templates/shortcodes/agency/agency.php:105
 msgid "Name or Location"
 msgstr ""
 
-#: public/templates/shortcodes/agency/agency.php:255
+#: public/templates/shortcodes/agency/agency.php:259
 #: public/templates/taxonomy/agency-detail.php:117
 msgid "Phone"
 msgstr ""

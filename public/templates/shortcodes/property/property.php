@@ -251,17 +251,17 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
 <div class="ere-property-wrap">
     <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
         <?php if ($include_heading) : ?>
-        <div class="container">
-            <div class="ere-heading ere-item-wrap mg-bottom-60 sm-mg-bottom-40">
-                <span></span>
-                <?php if (!empty($heading_sub_title)): ?>
-                    <p><?php echo esc_html($heading_sub_title); ?></p>
-                <?php endif; ?>
-                <?php if (!empty($heading_title)): ?>
-                    <h2><?php echo esc_html($heading_title); ?></h2>
-                <?php endif; ?>
+            <div class="container">
+                <div class="ere-heading ere-item-wrap mg-bottom-60 sm-mg-bottom-40">
+                    <span></span>
+                    <?php if (!empty($heading_sub_title)): ?>
+                        <p><?php echo esc_html($heading_sub_title); ?></p>
+                    <?php endif; ?>
+                    <?php if (!empty($heading_title)): ?>
+                        <h2><?php echo esc_html($heading_title); ?></h2>
+                    <?php endif; ?>
+                </div>
             </div>
-        </div>
         <?php endif; ?>
         <?php if ($layout_style == 'property-carousel'): ?>
         <div class="<?php echo join(' ', $property_content_class) ?>" data-section-id="<?php echo uniqid(); ?>"
@@ -326,7 +326,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         $property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '0';
 
 
-                        $property_featured = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_featured']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_featured'][0] : '0';
+                        $property_iterm_featured = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_featured']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_featured'][0] : '0';
 
                         // Get Agent name
                         $agent_display_option = isset($property_meta_data[ERE_METABOX_PREFIX . 'agent_display_option']) ? $property_meta_data[ERE_METABOX_PREFIX . 'agent_display_option'][0] : '';
@@ -362,8 +362,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                             $agent_link = get_the_permalink($property_agent);
                         }
 
-                        $property_types = get_the_terms(get_the_ID(), 'property-type');
-                        $property_label = get_the_terms(get_the_ID(), 'property-label');
+                        $property_iterm_type = get_the_terms(get_the_ID(), 'property-type');
+                        $property_iterm_lable = get_the_terms(get_the_ID(), 'property-label');
                         $property_item_status = get_the_terms(get_the_ID(), 'property-status');
 
                         $property_link = get_the_permalink();
@@ -407,17 +407,17 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                         <a class="property-link" href="<?php echo esc_url($property_link); ?>"
                                            title="<?php the_title(); ?>"></a>
                                     </div>
-                                    <?php if ($property_label || $property_featured): ?>
+                                    <?php if ($property_iterm_lable || $property_iterm_featured): ?>
                                         <div class="property-label property-featured">
-                                            <?php if ($property_featured): ?>
+                                            <?php if ($property_iterm_featured): ?>
                                                 <p class="label-item">
                                                     <span
                                                         class="property-label-bg"><?php esc_html_e('Featured', 'essential-real-estate'); ?>
                                                         <span class="property-arrow"></span></span>
                                                 </p>
                                             <?php endif; ?>
-                                            <?php if ($property_label): ?>
-                                                <?php foreach ($property_label as $label_item): ?>
+                                            <?php if ($property_iterm_lable): ?>
+                                                <?php foreach ($property_iterm_lable as $label_item): ?>
                                                     <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                                     <p class="label-item">
                                                     <span class="property-label-bg"
@@ -478,10 +478,10 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                             </div>
                                         <?php endif; ?>
                                     </div>
-                                    <?php if ($property_types && $layout_style != 'property-zigzac'): ?>
+                                    <?php if ($property_iterm_type && $layout_style != 'property-zigzac'): ?>
                                         <div class="property-type">
                                             <i class="fa fa-tag accent-color"></i>
-                                            <?php foreach ($property_types as $type): ?>
+                                            <?php foreach ($property_iterm_type as $type): ?>
                                                 <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
                                                    title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_attr($type->name); ?> </span></a>
                                             <?php endforeach; ?>
@@ -505,10 +505,10 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                     <?php endif; ?>
                                     <?php if ($layout_style != 'property-zigzac') : ?>
                                         <div class="property-element-inline">
-                                            <?php if ($property_types): ?>
+                                            <?php if ($property_iterm_type): ?>
                                                 <div class="property-type-list">
                                                     <i class="fa fa-tag accent-color"></i>
-                                                    <?php foreach ($property_types as $type): ?>
+                                                    <?php foreach ($property_iterm_type as $type): ?>
                                                         <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
                                                            title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_attr($type->name); ?> </span></a>
                                                     <?php endforeach; ?>
@@ -522,12 +522,12 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                     <?php echo !empty($agent_link) ? ('</a>') : ''; ?>
                                                 </div>
                                             <?php endif; ?>
-                                            <div class="property-date">
+                                            <div class="property-date"><i class="fa fa-calendar accent-color"></i>
                                                 <?php
                                                 $get_the_time=get_the_time('U');
                                                 $current_time=current_time('timestamp');
                                                 $human_time_diff=human_time_diff($get_the_time, $current_time);
-                                                printf(_x('<i class="fa fa-calendar accent-color"></i> %s ago', '%s = human-readable time difference', 'essential-real-estate'), $human_time_diff); ?>
+                                                printf(_x(' %s ago', '%s = human-readable time difference', 'essential-real-estate'), $human_time_diff); ?>
                                             </div>
                                         </div>
                                     <?php endif; ?>
@@ -629,4 +629,3 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
         wp_reset_postdata(); ?>
     </div>
 </div>
-

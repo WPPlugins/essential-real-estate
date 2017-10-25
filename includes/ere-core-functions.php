@@ -924,7 +924,7 @@ if (!function_exists('ere_get_property_status_search')) {
     {
         $property_status = get_categories(array(
             'taxonomy' => 'property-status',
-            'hide_empty' => true,
+            'hide_empty' => false,
             'meta_key'=>'property_status_order_number',
             'orderby'=>'meta_value_num',
             'order' => 'ASC'
@@ -933,7 +933,7 @@ if (!function_exists('ere_get_property_status_search')) {
         {
             $property_status = get_categories(array(
                 'taxonomy' => 'property-status',
-                'hide_empty' =>true,
+                'hide_empty' =>false,
                 'orderby' => 'name',
                 'order' => 'ASC',
                 'parent' => 0

@@ -1777,7 +1777,7 @@ if (!class_exists('ERE_Vc_map')) {
         private function vc_map_add_narrow_property_type()
         {
             $type = array();
-            $types = get_categories(array('taxonomy' => 'property-type', 'hide_empty' => 1, 'orderby' => 'ASC'));
+            $types = get_categories(array('taxonomy' => 'property-type', 'hide_empty' => 0, 'orderby' => 'ASC'));
             if (is_array($types)) {
                 foreach ($types as $st) {
                     $type[$st->name] = $st->slug;
@@ -1805,7 +1805,7 @@ if (!class_exists('ERE_Vc_map')) {
         private function vc_map_add_narrow_taxonomy($taxonomy, $param_name, $heading)
         {
             $taxonomies = array();
-            $taxonomy_arr = get_categories(array('taxonomy' => $taxonomy, 'hide_empty' => 1, 'orderby' => 'ASC'));
+            $taxonomy_arr = get_categories(array('taxonomy' => $taxonomy, 'hide_empty' => 0, 'orderby' => 'ASC'));
             if (is_array($taxonomy_arr)) {
                 foreach ($taxonomy_arr as $tx) {
                     $taxonomies[$tx->name] = $tx->slug;

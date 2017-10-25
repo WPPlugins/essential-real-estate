@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,10 @@ Yes! it's always will be free.
 
 
 == Changelog ==
+= 1.3.7 =
+* Fix: Allow to show all categories that don't have any posts attached to them for all dropdown list
+* Fix: Problem of Search Agency
+
 = 1.3.6 =
 * New: Allow display sidebar for Archive, Single page
 

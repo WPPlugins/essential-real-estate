@@ -191,6 +191,10 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                                 <div class="ere-field-<?php echo $field['id']; ?>">
                                 <?php
                                 $property_field= get_post_meta($property_data->ID, $field['id'], true);
+                                if(empty($property_field))
+                                {
+                                    $property_field=array();
+                                }
                                 foreach ($field['options'] as $opt_value):
                                     if ( in_array( $opt_value, $property_field ) ):?>
                                         <label class="checkbox-inline"><input type="checkbox"

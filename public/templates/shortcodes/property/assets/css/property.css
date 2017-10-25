@@ -385,19 +385,29 @@
 }
 .ere-property .property-item-content .property-info .property-info-inner {
 	width: 100%;
+	height: 30px;
+	line-height: 30px;
+	overflow: hidden;
+}
+.ere-property .property-item-content .property-info .property-info-inner .property-info-item-tooltip {
+	height: 30px;
 }
 .ere-property .property-item-content .property-info .property-info-inner > div:not(.tooltip) {
 	display: inline-block;
 	width: 27%;
 	font-size: 18px;
+	line-height: inherit;
+	vertical-align: middle;
 }
 .ere-property .property-item-content .property-info .property-info-inner > div:not(.tooltip) span:first-child {
 	position: relative;
-	top: 3px;
 	margin-right: 5px;
+	line-height: inherit;
 }
 .ere-property .property-item-content .property-info .property-info-inner > div:not(.tooltip) .property-info-value {
 	font-size: 12px;
+	line-height: inherit;
+	vertical-align: bottom;
 }
 .ere-property .property-item-content .property-info .property-info-inner > div.property-area {
 	width: 46%;

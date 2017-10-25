@@ -12,7 +12,10 @@ if ( $max_num_pages <= 1 ) {
 	return;
 }
 global $wp_rewrite;
-$paged        = get_query_var( 'paged' ) ? intval( get_query_var( 'paged' ) ) : 1;
+global $paged;
+if ( get_query_var('paged') ) { $paged = get_query_var('paged'); }
+elseif ( get_query_var('page') ) { $paged = get_query_var('page'); }
+else { $paged = 1; }
 $pagenum_link = html_entity_decode( get_pagenum_link() );
 $query_args   = array();
 $url_parts    = explode( '?', $pagenum_link );

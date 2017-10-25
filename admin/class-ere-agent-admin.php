@@ -265,7 +265,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                     'orderby'         => 'name',
                     'selected'        => $selected,
                     'show_count'      => true,
-                    'hide_empty'      => true,
+                    'hide_empty'      => false,
                 ));
             };
         }
