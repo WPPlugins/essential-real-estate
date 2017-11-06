@@ -956,7 +956,7 @@ if (!function_exists('ere_get_property_status_default_value')) {
             }
         }
         $status_default='';
-        if(is_array($property_status_arr))
+        if(is_array($property_status_arr) && count($property_status_arr)>0)
         {
             $status_default=$property_status_arr[0];
         }

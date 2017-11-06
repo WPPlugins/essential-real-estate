@@ -33,7 +33,12 @@ if (!class_exists('ERE_Package_Admin')) {
             $columns['title'] = esc_html__('Name', 'essential-real-estate');
             $columns['price'] = esc_html__('Price', 'essential-real-estate');
             $columns['featured'] = '<span data-tip="'.  esc_html__('Featured?', 'essential-real-estate') .'" class="tips dashicons dashicons-star-filled"></span>';
-            return $columns;
+            $new_columns = array();
+            $custom_order = array('cb', 'title', 'price','featured','date');
+            foreach ($custom_order as $colname){
+                $new_columns[$colname] = $columns[$colname];
+            }
+            return $new_columns;
         }
 
         /**

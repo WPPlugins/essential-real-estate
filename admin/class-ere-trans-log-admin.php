@@ -23,7 +23,12 @@ if (!class_exists('ERE_Trans_Log_Admin')) {
             $columns['trans_log_user_id'] =esc_html__('Buyer', 'essential-real-estate');
             $columns['trans_log_status'] = esc_html__('Status', 'essential-real-estate');
             $columns['date'] = esc_html__('Date', 'essential-real-estate');
-            return $columns;
+            $new_columns = array();
+            $custom_order = array('cb', 'title', 'trans_log_payment_method','trans_log_payment_type','trans_log_price','trans_log_user_id','trans_log_status','date');
+            foreach ($custom_order as $colname){
+                $new_columns[$colname] = $columns[$colname];
+            }
+            return $new_columns;
         }
 
         /**

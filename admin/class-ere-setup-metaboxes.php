@@ -66,7 +66,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                 <tbody>
                 <tr>
                     <th scope="row"><label><?php esc_html_e('Buyer:', 'essential-real-estate'); ?></label></th>
-                    <td><strong><?php echo esc_attr($user_info->display_name); ?></strong>
+                    <td><strong><?php if($user_info) echo esc_attr($user_info->display_name); ?></strong>
                     </td>
                 </tr>
                 <tr>
@@ -227,10 +227,10 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <strong>
                             <?php
                             $user_info = get_userdata($ere_meta['invoice_user_id']);
-                            if (current_user_can('edit_users')) {
+                            if (current_user_can('edit_users') && $user_info) {
                                 echo '<a href="' . get_edit_user_link($ere_meta['invoice_user_id']) . '">' . esc_attr($user_info->display_name) . '</a>';
                             } else {
-                                echo esc_attr($user_info->display_name);
+                                if($user_info) echo esc_attr($user_info->display_name);
                             }
                             ?>
                         </strong>
@@ -251,7 +251,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <th scope="row"><?php esc_html_e('Buyer Email:', 'essential-real-estate'); ?></th>
                     <td>
                         <strong>
-                            <?php echo esc_attr($user_info->user_email); ?>
+                            <?php if($user_info) echo esc_attr($user_info->user_email); ?>
                         </strong>
                     </td>
                 </tr>

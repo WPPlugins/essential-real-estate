@@ -258,9 +258,9 @@ if (!class_exists('Essential_Real_Estate')) {
                 $setup_metaboxes = new ERE_Setup_Metaboxes();
                 $this->loader->add_action('load-post.php', $setup_metaboxes, 'meta_boxes_setup');
                 $this->loader->add_action('load-post-new.php', $setup_metaboxes, 'meta_boxes_setup');
-                $vc_map = new ERE_Vc_map();
-                $this->loader->add_action('vc_before_init', $vc_map, 'register_vc_map');
             }
+            $vc_map = new ERE_Vc_map();
+            $this->loader->add_action('vc_before_init', $vc_map, 'register_vc_map');
         }
         /**
          * Register all of the hooks related to the public-facing functionality
@@ -280,22 +280,16 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('profile_update', $profile, 'profile_update');
 
             $this->loader->add_action('wp_ajax_ere_profile_image_upload_ajax', $profile, 'profile_image_upload_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_profile_image_upload_ajax', $profile, 'profile_image_upload_ajax');
 
             $this->loader->add_action('wp_ajax_ere_update_profile_ajax', $profile, 'update_profile_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_update_profile_ajax', $profile, 'update_profile_ajax');
 
             $this->loader->add_action('wp_ajax_ere_delete_account_ajax', $profile, 'delete_account_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_delete_account_ajax', $profile, 'delete_account_ajax');
 
             $this->loader->add_action('wp_ajax_ere_change_password_ajax', $profile, 'change_password_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_change_password_ajax', $profile, 'change_password_ajax');
 
             $this->loader->add_action('wp_ajax_ere_register_user_as_agent_ajax', $profile, 'register_user_as_agent_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_register_user_as_agent_ajax', $profile, 'register_user_as_agent_ajax');
 
             $this->loader->add_action('wp_ajax_ere_leave_agent_ajax', $profile, 'leave_agent_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_leave_agent_ajax', $profile, 'leave_agent_ajax');
 
             $login_register = new ERE_Login_Register();
             $this->loader->add_action('init', $login_register, 'hide_admin_bar', 9);
@@ -337,7 +331,6 @@ if (!class_exists('Essential_Real_Estate')) {
 
             $invoice=new ERE_Invoice();
             $this->loader->add_action('wp_ajax_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');
 
             //compare
             $compare = new ERE_Compare();

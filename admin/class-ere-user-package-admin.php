@@ -23,7 +23,12 @@ if (!class_exists('ERE_User_Package_Admin')) {
             $columns['num_featured'] = esc_html__('Number Featured', 'essential-real-estate');
             $columns['activate_date'] = esc_html__('Activate Date', 'essential-real-estate');
             $columns['expire_date'] = esc_html__('Expiry Date', 'essential-real-estate');
-            return $columns;
+            $new_columns = array();
+            $custom_order = array('cb', 'title', 'user_id','package','num_listings','num_featured','activate_date','expire_date');
+            foreach ($custom_order as $colname){
+                $new_columns[$colname] = $columns[$colname];
+            }
+            return $new_columns;
         }
 
         /**

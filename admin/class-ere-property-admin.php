@@ -24,11 +24,9 @@ if (!class_exists('ERE_Property_Admin')) {
             $columns['featured'] = '<span data-tip="'.  esc_html__('Featured?', 'essential-real-estate') .'" class="tips dashicons dashicons-star-filled"></span>';
             $columns['author'] = esc_html__('Author', 'essential-real-estate');
             $new_columns = array();
-            foreach ( $columns as $key => $value ) {
-                $new_columns[$key] = $value;
-                if ( $key == 'cb' ) {
-                    $new_columns['thumb'] = '<i class="dashicons dashicons-format-image"></i>';
-                }
+            $custom_order = array('cb','thumb', 'title', 'type','status','price','featured','author','date');
+            foreach ($custom_order as $colname){
+                $new_columns[$colname] = $columns[$colname];
             }
             return $new_columns;
         }

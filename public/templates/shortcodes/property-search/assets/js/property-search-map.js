@@ -2,7 +2,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
 (function ($) {
     'use strict';
     var ajax_url = ere_search_vars.ajax_url;
-    var price_is_slider=ere_search_vars.price_is_slider;
+    var price_is_slider = ere_search_vars.price_is_slider;
     var css_class_wrap = '.ere-search-properties-map';
     ERE_Property_Map_Search = {
         init: function () {
@@ -21,15 +21,15 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
             $('.btn-status-filter', css_class_wrap).on('click', function (e) {
                 e.preventDefault();
-                var status=$(this).data("value");
+                var status = $(this).data("value");
                 $(this).parent().find('input').val(status);
                 $(this).parent().find('button').removeClass('active');
                 $(this).addClass('active');
                 ERE_Property_Map_Search.change_price_on_status_change(status);
             });
-            $('select[name="status"]',css_class_wrap).on('change', function (e) {
+            $('select[name="status"]', css_class_wrap).on('change', function (e) {
                 e.preventDefault();
-                var status=$(this).val();
+                var status = $(this).val();
                 ERE_Property_Map_Search.change_price_on_status_change(status);
             });
             this.execute_url_search();
@@ -43,15 +43,14 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             this.set_slider_value();
             $('.other-features-wrap .btn-other-features', css_class_wrap).on('click', function (event) {
                 event.preventDefault();
-                $('.other-features-list',css_class_wrap).slideToggle();
+                $('.other-features-list', css_class_wrap).slideToggle();
                 $(this).toggleClass('show');
                 if ($(this).hasClass('show') == true) {
                     $('input[name="features-search"]', css_class_wrap).attr('value', '1');
                     $(this).find('i').removeClass('fa-chevron-down');
                     $(this).find('i').addClass('fa-chevron-up');
                 }
-                else
-                {
+                else {
                     $('input[name="features-search"]', css_class_wrap).attr('value', '0');
                     $(this).find('i').removeClass('fa-chevron-up');
                     $(this).find('i').addClass('fa-chevron-down');
@@ -82,87 +81,81 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             ERE_Property_Map_Search.search_properties('map_only');
         },
         get_states_by_country: function () {
-            var $this = $(".ere-property-country-ajax",css_class_wrap);
+            var $this = $(".ere-property-country-ajax", css_class_wrap);
             if ($this.length) {
                 var selected_country = $this.val();
-                if (selected_country != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: ajax_url,
-                        data: {
-                            'action': 'ere_get_states_by_country_ajax',
-                            'country': selected_country,
-                            'type': 1
-                        },
-                        success: function (response) {
-                            $(".ere-property-state-ajax", css_class_wrap).html(response);
-                            var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
-                                $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_states_by_country_ajax',
+                        'country': selected_country,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-state-ajax", css_class_wrap).html(response);
+                        var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
+                        if (val_selected != 'undefined') {
+                            $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                         }
-                    });
-                }
+                    },
+                    error: function (xhr) {
+                        var err = eval("(" + xhr.responseText + ")");
+                        console.log(err.Message);
+                    }
+                });
             }
         },
         get_cities_by_state: function () {
-            var $this = $(".ere-property-state-ajax",css_class_wrap);
+            var $this = $(".ere-property-state-ajax", css_class_wrap);
             if ($this.length) {
                 var selected_state = $this.val();
-                if (selected_state != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: ajax_url,
-                        data: {
-                            'action': 'ere_get_cities_by_state_ajax',
-                            'state': selected_state,
-                            'type': 1
-                        },
-                        success: function (response) {
-                            $(".ere-property-city-ajax", css_class_wrap).html(response);
-                            var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
-                                $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_cities_by_state_ajax',
+                        'state': selected_state,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-city-ajax", css_class_wrap).html(response);
+                        var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
+                        if (val_selected != 'undefined') {
+                            $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                         }
-                    });
-                }
+                    },
+                    error: function (xhr) {
+                        var err = eval("(" + xhr.responseText + ")");
+                        console.log(err.Message);
+                    }
+                });
             }
         },
         get_neighborhoods_by_city: function () {
-            var $this = $(".ere-property-city-ajax",css_class_wrap);
+            var $this = $(".ere-property-city-ajax", css_class_wrap);
             if ($this.length) {
                 var selected_city = $this.val();
-                if (selected_city != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: ajax_url,
-                        data: {
-                            'action': 'ere_get_neighborhoods_by_city_ajax',
-                            'city': selected_city,
-                            'type': 1
-                        },
-                        success: function (response) {
-                            $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
-                            var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
-                                $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_neighborhoods_by_city_ajax',
+                        'city': selected_city,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
+                        var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
+                        if (val_selected != 'undefined') {
+                            $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                         }
-                    });
-                }
+                    },
+                    error: function (xhr) {
+                        var err = eval("(" + xhr.responseText + ")");
+                        console.log(err.Message);
+                    }
+                });
             }
         },
         execute_url_search: function () {
@@ -280,7 +273,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 $this.find('.ui-slider-handle.ui-corner-all.ui-state-default:last-child').css('left', left_max);
             })
         },
-        change_price_on_status_change:function(status){
+        change_price_on_status_change: function (status) {
             $.ajax({
                 type: 'POST',
                 url: ajax_url,
@@ -291,20 +284,17 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     'price_is_slider': price_is_slider
                 },
                 success: function (response) {
-                    if(response.slide_html)
-                    {
-                        $('.ere-sliderbar-price-wrap',css_class_wrap).html(response.slide_html);
+                    if (response.slide_html) {
+                        $('.ere-sliderbar-price-wrap', css_class_wrap).html(response.slide_html);
                         ERE_Property_Map_Search.register_slider_filter();
                         ERE_Property_Map_Search.set_slider_value();
                     }
-                    else{
-                        if(response.min_price_html)
-                        {
-                            $('select[name="min-price"]',css_class_wrap).html(response.min_price_html);
+                    else {
+                        if (response.min_price_html) {
+                            $('select[name="min-price"]', css_class_wrap).html(response.min_price_html);
                         }
-                        if(response.max_price_html)
-                        {
-                            $('select[name="max-price"]',css_class_wrap).html(response.max_price_html);
+                        if (response.max_price_html) {
+                            $('select[name="max-price"]', css_class_wrap).html(response.max_price_html);
                         }
                     }
                     ERE_Property_Map_Search.search_on_change();
@@ -358,7 +348,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
 
             var country, city, state, neighborhood, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
                 min_area, max_area, address, garage, features, label, min_land_area, max_land_area, property_identity, features_enable;
-            var search_form=$(css_class_wrap);
+            var search_form = $(css_class_wrap);
             title = search_form.find('input[name="title"]').val();
             address = search_form.find('input[name="address"]').val();
             city = search_form.find('select[name="city"]').val();

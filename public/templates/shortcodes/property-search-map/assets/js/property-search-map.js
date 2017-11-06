@@ -2,8 +2,8 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
 (function ($) {
     'use strict';
     var ajax_url = ere_search_map_vars.ajax_url;
-    var price_is_slider=ere_search_map_vars.price_is_slider;
-    var item_amount=ere_search_map_vars.item_amount;
+    var price_is_slider = ere_search_map_vars.price_is_slider;
+    var item_amount = ere_search_map_vars.item_amount;
     var css_class_wrap = '.ere-search-map-properties';
     var handle = true;
     ERE_Property_Map_Search = {
@@ -23,15 +23,15 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
             $('.btn-status-filter', css_class_wrap).on('click', function (e) {
                 e.preventDefault();
-                var status=$(this).data("value");
+                var status = $(this).data("value");
                 $(this).parent().find('input').val(status);
                 $(this).parent().find('button').removeClass('active');
                 $(this).addClass('active');
                 ERE_Property_Map_Search.change_price_on_status_change(status);
             });
-            $('select[name="status"]',css_class_wrap).on('change', function (e) {
+            $('select[name="status"]', css_class_wrap).on('change', function (e) {
                 e.preventDefault();
-                var status=$(this).val();
+                var status = $(this).val();
                 ERE_Property_Map_Search.change_price_on_status_change(status);
             });
             this.execute_url_search();
@@ -47,15 +47,14 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             this.search_map('map_only');
             $('.other-features-wrap .btn-other-features', css_class_wrap).on('click', function (event) {
                 event.preventDefault();
-                $('.other-features-list',css_class_wrap).slideToggle();
+                $('.other-features-list', css_class_wrap).slideToggle();
                 $(this).toggleClass('show');
                 if ($(this).hasClass('show') == true) {
                     $('input[name="features-search"]', css_class_wrap).attr('value', '1');
                     $(this).find('i').removeClass('fa-chevron-down');
                     $(this).find('i').addClass('fa-chevron-up');
                 }
-                else
-                {
+                else {
                     $('input[name="features-search"]', css_class_wrap).attr('value', '0');
                     $(this).find('i').removeClass('fa-chevron-up');
                     $(this).find('i').addClass('fa-chevron-down');
@@ -87,87 +86,81 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
         },
         get_states_by_country: function () {
-            var $this = $(".ere-property-country-ajax",css_class_wrap);
+            var $this = $(".ere-property-country-ajax", css_class_wrap);
             if ($this.length) {
                 var selected_country = $this.val();
-                if (selected_country != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: ajax_url,
-                        data: {
-                            'action': 'ere_get_states_by_country_ajax',
-                            'country': selected_country,
-                            'type': 1
-                        },
-                        success: function (response) {
-                            $(".ere-property-state-ajax", css_class_wrap).html(response);
-                            var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
-                                $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_states_by_country_ajax',
+                        'country': selected_country,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-state-ajax", css_class_wrap).html(response);
+                        var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
+                        if (val_selected != 'undefined') {
+                            $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                         }
-                    });
-                }
+                    },
+                    error: function (xhr) {
+                        var err = eval("(" + xhr.responseText + ")");
+                        console.log(err.Message);
+                    }
+                });
             }
         },
         get_cities_by_state: function () {
-            var $this = $(".ere-property-state-ajax",css_class_wrap);
+            var $this = $(".ere-property-state-ajax", css_class_wrap);
             if ($this.length) {
                 var selected_state = $this.val();
-                if (selected_state != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: ajax_url,
-                        data: {
-                            'action': 'ere_get_cities_by_state_ajax',
-                            'state': selected_state,
-                            'type': 1
-                        },
-                        success: function (response) {
-                            $(".ere-property-city-ajax", css_class_wrap).html(response);
-                            var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
-                                $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_cities_by_state_ajax',
+                        'state': selected_state,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-city-ajax", css_class_wrap).html(response);
+                        var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
+                        if (val_selected != 'undefined') {
+                            $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                         }
-                    });
-                }
+                    },
+                    error: function (xhr) {
+                        var err = eval("(" + xhr.responseText + ")");
+                        console.log(err.Message);
+                    }
+                });
             }
         },
         get_neighborhoods_by_city: function () {
-            var $this = $(".ere-property-city-ajax",css_class_wrap);
+            var $this = $(".ere-property-city-ajax", css_class_wrap);
             if ($this.length) {
                 var selected_city = $this.val();
-                if (selected_city != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: ajax_url,
-                        data: {
-                            'action': 'ere_get_neighborhoods_by_city_ajax',
-                            'city': selected_city,
-                            'type': 1
-                        },
-                        success: function (response) {
-                            $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
-                            var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
-                                $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                $.ajax({
+                    type: "POST",
+                    url: ajax_url,
+                    data: {
+                        'action': 'ere_get_neighborhoods_by_city_ajax',
+                        'city': selected_city,
+                        'type': 1
+                    },
+                    success: function (response) {
+                        $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
+                        var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
+                        if (val_selected != 'undefined') {
+                            $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                         }
-                    });
-                }
+                    },
+                    error: function (xhr) {
+                        var err = eval("(" + xhr.responseText + ")");
+                        console.log(err.Message);
+                    }
+                });
             }
         },
         execute_url_search: function () {
@@ -286,7 +279,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 $this.find('.ui-slider-handle.ui-corner-all.ui-state-default:last-child').css('left', left_max);
             })
         },
-        change_price_on_status_change:function(status){
+        change_price_on_status_change: function (status) {
             $.ajax({
                 type: 'POST',
                 url: ajax_url,
@@ -297,20 +290,17 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     'price_is_slider': price_is_slider
                 },
                 success: function (response) {
-                    if(response.slide_html)
-                    {
-                        $('.ere-sliderbar-price-wrap',css_class_wrap).html(response.slide_html);
+                    if (response.slide_html) {
+                        $('.ere-sliderbar-price-wrap', css_class_wrap).html(response.slide_html);
                         ERE_Property_Map_Search.register_slider_filter();
                         ERE_Property_Map_Search.set_slider_value();
                     }
-                    else{
-                        if(response.min_price_html)
-                        {
-                            $('select[name="min-price"]',css_class_wrap).html(response.min_price_html);
+                    else {
+                        if (response.min_price_html) {
+                            $('select[name="min-price"]', css_class_wrap).html(response.min_price_html);
                         }
-                        if(response.max_price_html)
-                        {
-                            $('select[name="max-price"]',css_class_wrap).html(response.max_price_html);
+                        if (response.max_price_html) {
+                            $('select[name="max-price"]', css_class_wrap).html(response.max_price_html);
                         }
                     }
                     ERE_Property_Map_Search.search_map('map_and_content');
@@ -322,7 +312,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
         },
         full_screen: function () {
-            if($('.ere-search-map-properties').length > 0) {
+            if ($('.ere-search-map-properties').length > 0) {
                 var $window_height = $(window).outerHeight(),
                     admin_height = $('#wpadminbar').outerHeight();
 
@@ -351,7 +341,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 });
             }
         },
-        property_map_paging: function() {
+        property_map_paging: function () {
             handle = true;
             $('.paging-navigation', '.property-search-map-paging-wrap').each(function () {
                 $('a', $(this)).button({
@@ -360,14 +350,14 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 $('a', $(this)).off('click').on('click', function (event) {
                     event.preventDefault();
                     var $this = $(this);
-                    ERE_Property_Map_Search.search_map('map_and_content',$this);
+                    ERE_Property_Map_Search.search_map('map_and_content', $this);
                 });
             });
         },
-        property_map_paging_control: function() {
+        property_map_paging_control: function () {
             $('.paging-navigation', '.property-search-map-paging-wrap').each(function () {
                 var $this = $(this);
-                if($this.find('a.next').length === 0) {
+                if ($this.find('a.next').length === 0) {
                     $this.addClass('next-disable');
                 } else {
                     $this.removeClass('next-disable');
@@ -377,8 +367,8 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
         search_map: function (search_type, element) {
             var country, city, state, neighborhood, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
                 min_area, max_area, address, garage, features, label, min_land_area, max_land_area, property_identity, features_enable;
-            var search_form=$(css_class_wrap);
-            var map_result =  search_form.find('.ere-map-result').attr('id');
+            var search_form = $(css_class_wrap);
+            var map_result = search_form.find('.ere-map-result').attr('id');
             title = search_form.find('input[name="title"]').val();
             address = search_form.find('input[name="address"]').val();
             city = search_form.find('select[name="city"]').val();
@@ -537,9 +527,8 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 });
             };
 
-            var paged=1;
-            if(element!=undefined)
-            {
+            var paged = 1;
+            if (element != undefined) {
                 element.css({
                     'padding': '0px',
                     'height': element.outerHeight(),
@@ -622,7 +611,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                             }
                         }
                     }
-                    if(element!=undefined) {
+                    if (element != undefined) {
                         element.css({
                             'height': 'auto',
                             'width': 'auto',
@@ -688,7 +677,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     var err = eval("(" + xhr.responseText + ")");
                     console.log(err.Message);
                     map_result_content.closest('div.ere-search-map-properties').find('#ere-map-loading').fadeOut('slow');
-                    if(element!=undefined) {
+                    if (element != undefined) {
                         element.css({
                             'height': 'auto',
                             'width': 'auto',
@@ -710,19 +699,17 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
     $(window).on('orientationchange', function () {
         ERE_Property_Map_Search.full_screen();
     });
-    $("body").keydown(function(e) {
-        if(e.which == 35 || e.which==34)
-        {
+    $("body").keydown(function (e) {
+        if (e.which == 35 || e.which == 34) {
             $('.col-scroll-vertical').animate({
                 scrollTop: $('.col-scroll-vertical-inner').height()
             }, 'slow');
             /* [end] key hit */
             return false;
         }
-        else if(e.which == 36 || e.which==33)
-        {
+        else if (e.which == 36 || e.which == 33) {
             $('.col-scroll-vertical').animate({
-                scrollTop:0
+                scrollTop: 0
             }, 'slow');
             /* [home] key hit */
             return false;

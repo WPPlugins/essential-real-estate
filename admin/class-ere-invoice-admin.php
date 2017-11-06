@@ -17,13 +17,18 @@ if (!class_exists('ERE_Invoice_Admin')) {
         {
             $columns['cb'] = "<input type=\"checkbox\" />";
             $columns['title'] = esc_html__('Invoice', 'essential-real-estate');
+            $columns['invoice_status'] = esc_html__('Status', 'essential-real-estate');
             $columns['invoice_payment_method'] = esc_html__('Payment Method', 'essential-real-estate');
             $columns['invoice_payment_type'] =esc_html__('Payment Type', 'essential-real-estate');
             $columns['invoice_price'] =  esc_html__('Money', 'essential-real-estate');
             $columns['invoice_user_id'] =esc_html__('Buyer', 'essential-real-estate');
-            $columns['invoice_status'] = esc_html__('Status', 'essential-real-estate');
             $columns['date'] = esc_html__('Date', 'essential-real-estate');
-            return $columns;
+            $new_columns = array();
+            $custom_order = array('cb', 'title','invoice_status', 'invoice_payment_method','invoice_payment_type','invoice_price','invoice_user_id','date');
+            foreach ($custom_order as $colname){
+                $new_columns[$colname] = $columns[$colname];
+            }
+            return $new_columns;
         }
 
         /**
@@ -34,10 +39,10 @@ if (!class_exists('ERE_Invoice_Admin')) {
         public function sortable_columns($columns)
         {
             $columns['title'] = 'title';
+            $columns['invoice_status'] = 'invoice_status';
             $columns['invoice_payment_method'] = 'invoice_payment_method';
             $columns['invoice_payment_type'] = 'invoice_payment_type';
             $columns['invoice_price'] = 'invoice_price';
-            $columns['invoice_status'] = 'invoice_status';
             $columns['date'] = 'date';
             return $columns;
         }

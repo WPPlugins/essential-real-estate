@@ -251,17 +251,17 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
 <div class="ere-property-wrap">
     <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
         <?php if ($include_heading) : ?>
-            <div class="container">
-                <div class="ere-heading ere-item-wrap mg-bottom-60 sm-mg-bottom-40">
-                    <span></span>
-                    <?php if (!empty($heading_sub_title)): ?>
-                        <p><?php echo esc_html($heading_sub_title); ?></p>
-                    <?php endif; ?>
-                    <?php if (!empty($heading_title)): ?>
-                        <h2><?php echo esc_html($heading_title); ?></h2>
-                    <?php endif; ?>
-                </div>
+        <div class="container">
+            <div class="ere-heading ere-item-wrap mg-bottom-60 sm-mg-bottom-40">
+                <span></span>
+                <?php if (!empty($heading_sub_title)): ?>
+                    <p><?php echo esc_html($heading_sub_title); ?></p>
+                <?php endif; ?>
+                <?php if (!empty($heading_title)): ?>
+                    <h2><?php echo esc_html($heading_title); ?></h2>
+                <?php endif; ?>
             </div>
+        </div>
         <?php endif; ?>
         <?php if ($layout_style == 'property-carousel'): ?>
         <div class="<?php echo join(' ', $property_content_class) ?>" data-section-id="<?php echo uniqid(); ?>"
@@ -629,3 +629,4 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
         wp_reset_postdata(); ?>
     </div>
 </div>
+

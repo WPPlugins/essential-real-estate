@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2017-10-12 09:27+0700\n"
+"POT-Creation-Date: 2017-10-30 13:49+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -93,8 +93,8 @@ msgstr ""
 msgid "Packages"
 msgstr ""
 
-#: admin/class-ere-admin.php:166 admin/class-ere-invoice-admin.php:221
-#: admin/class-ere-trans-log-admin.php:180
+#: admin/class-ere-admin.php:166 admin/class-ere-invoice-admin.php:226
+#: admin/class-ere-trans-log-admin.php:185
 #: admin/class-ere-user-package-admin.php:21
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1371
 #: includes/shortcodes/class-ere-vcmap.php:1730
@@ -420,7 +420,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:395 admin/class-ere-admin.php:2010
 #: admin/class-ere-admin.php:3122 admin/class-ere-admin.php:3582
-#: admin/class-ere-property-admin.php:359
+#: admin/class-ere-property-admin.php:357
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:737
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:858
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:985
@@ -1435,7 +1435,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:2014 admin/class-ere-admin.php:2632
 #: admin/class-ere-admin.php:3107 admin/class-ere-admin.php:3567
-#: admin/class-ere-invoice-admin.php:24 admin/class-ere-property-admin.php:22
+#: admin/class-ere-invoice-admin.php:20 admin/class-ere-property-admin.php:22
 #: admin/class-ere-trans-log-admin.php:24
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:370
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:429
@@ -3563,31 +3563,31 @@ msgstr ""
 msgid "Mobile"
 msgstr ""
 
-#: admin/class-ere-agent-admin.php:96 admin/class-ere-property-admin.php:89
+#: admin/class-ere-agent-admin.php:94 admin/class-ere-property-admin.php:87
 msgid "Approve"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:20 admin/class-ere-trans-log-admin.php:20
+#: admin/class-ere-invoice-admin.php:21 admin/class-ere-trans-log-admin.php:20
 #: public/templates/payment/payment-completed.php:32
 #: public/templates/payment/per-listing.php:66
 #: public/templates/payment/per-package.php:104
 msgid "Payment Method"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:21 admin/class-ere-trans-log-admin.php:21
+#: admin/class-ere-invoice-admin.php:22 admin/class-ere-trans-log-admin.php:21
 #: public/templates/payment/payment-completed.php:37
 msgid "Payment Type"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:22 admin/class-ere-trans-log-admin.php:22
+#: admin/class-ere-invoice-admin.php:23 admin/class-ere-trans-log-admin.php:22
 msgid "Money"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:23 admin/class-ere-invoice-admin.php:241
+#: admin/class-ere-invoice-admin.php:24 admin/class-ere-invoice-admin.php:246
 #: admin/class-ere-trans-log-admin.php:23
-#: admin/class-ere-trans-log-admin.php:200
+#: admin/class-ere-trans-log-admin.php:205
 #: admin/class-ere-user-package-admin.php:20
-#: admin/class-ere-user-package-admin.php:103
+#: admin/class-ere-user-package-admin.php:108
 msgid "Buyer"
 msgstr ""
 
@@ -3596,73 +3596,73 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:107 admin/class-ere-invoice-admin.php:177
+#: admin/class-ere-invoice-admin.php:112 admin/class-ere-invoice-admin.php:182
 #: admin/class-ere-setup-metaboxes.php:441
 #: public/templates/invoice/my-invoices.php:83
 #: public/templates/invoice/my-invoices.php:133
 msgid "Not Paid"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:109 admin/class-ere-invoice-admin.php:178
+#: admin/class-ere-invoice-admin.php:114 admin/class-ere-invoice-admin.php:183
 #: admin/class-ere-setup-metaboxes.php:443
 #: public/templates/invoice/my-invoices.php:81
 #: public/templates/invoice/my-invoices.php:131
 msgid "Paid"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:141
+#: admin/class-ere-invoice-admin.php:146
 msgid "No invoice"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:146
+#: admin/class-ere-invoice-admin.php:151
 msgid "Click to view invoice"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:182
-#: admin/class-ere-trans-log-admin.php:141
+#: admin/class-ere-invoice-admin.php:187
+#: admin/class-ere-trans-log-admin.php:146
 #: public/templates/property/my-properties.php:94
 msgid "All Status"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:198
-#: admin/class-ere-trans-log-admin.php:157
+#: admin/class-ere-invoice-admin.php:203
+#: admin/class-ere-trans-log-admin.php:162
 #: public/partials/invoice/class-ere-invoice.php:175
 msgid "Paypal"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:199
-#: admin/class-ere-trans-log-admin.php:158
+#: admin/class-ere-invoice-admin.php:204
+#: admin/class-ere-trans-log-admin.php:163
 #: public/partials/invoice/class-ere-invoice.php:178
 msgid "Stripe"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:200
-#: admin/class-ere-trans-log-admin.php:159
+#: admin/class-ere-invoice-admin.php:205
+#: admin/class-ere-trans-log-admin.php:164
 #: public/partials/invoice/class-ere-invoice.php:181
 #: public/templates/payment/per-package.php:133
 msgid "Wire Transfer"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:201
-#: admin/class-ere-trans-log-admin.php:160
+#: admin/class-ere-invoice-admin.php:206
+#: admin/class-ere-trans-log-admin.php:165
 #: public/partials/invoice/class-ere-invoice.php:184
 msgid "Free Package"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:205
-#: admin/class-ere-trans-log-admin.php:164
+#: admin/class-ere-invoice-admin.php:210
+#: admin/class-ere-trans-log-admin.php:169
 msgid "All Payment Methods"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:222
-#: admin/class-ere-trans-log-admin.php:181
+#: admin/class-ere-invoice-admin.php:227
+#: admin/class-ere-trans-log-admin.php:186
 #: public/partials/invoice/class-ere-invoice.php:155
 #: public/templates/invoice/my-invoices.php:66
 msgid "Listing"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:223
-#: admin/class-ere-trans-log-admin.php:182
+#: admin/class-ere-invoice-admin.php:228
+#: admin/class-ere-trans-log-admin.php:187
 #: public/partials/invoice/class-ere-invoice.php:158
 #: public/partials/payment/class-ere-payment.php:102
 #: public/partials/payment/class-ere-payment.php:103
@@ -3671,15 +3671,15 @@ msgstr ""
 msgid "Upgrade to Featured"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:224
-#: admin/class-ere-trans-log-admin.php:183
+#: admin/class-ere-invoice-admin.php:229
+#: admin/class-ere-trans-log-admin.php:188
 #: public/partials/invoice/class-ere-invoice.php:161
 #: public/templates/invoice/my-invoices.php:70
 msgid "Listing with Featured"
 msgstr ""
 
-#: admin/class-ere-invoice-admin.php:228
-#: admin/class-ere-trans-log-admin.php:187
+#: admin/class-ere-invoice-admin.php:233
+#: admin/class-ere-trans-log-admin.php:192
 msgid "All Payment Types"
 msgstr ""
 
@@ -3687,12 +3687,12 @@ msgstr ""
 msgid "Featured?"
 msgstr ""
 
-#: admin/class-ere-package-admin.php:51 admin/class-ere-package-admin.php:59
+#: admin/class-ere-package-admin.php:56 admin/class-ere-package-admin.php:64
 #: public/templates/package/package.php:90
 msgid "Free"
 msgstr ""
 
-#: admin/class-ere-package-admin.php:67 admin/class-ere-property-admin.php:69
+#: admin/class-ere-package-admin.php:72 admin/class-ere-property-admin.php:67
 #: includes/shortcodes/system/class-ere-shortcode-property.php:327
 #: public/class-ere-template-hooks.php:289
 #: public/templates/loop/property.php:129
@@ -3704,7 +3704,7 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: admin/class-ere-package-admin.php:69 admin/class-ere-property-admin.php:71
+#: admin/class-ere-package-admin.php:74 admin/class-ere-property-admin.php:69
 msgid "Not Feature"
 msgstr ""
 
@@ -3719,20 +3719,20 @@ msgstr ""
 msgid "Property Title"
 msgstr ""
 
-#: admin/class-ere-property-admin.php:25 admin/class-ere-property-admin.php:358
+#: admin/class-ere-property-admin.php:25 admin/class-ere-property-admin.php:356
 msgid "Author"
 msgstr ""
 
-#: admin/class-ere-property-admin.php:92
+#: admin/class-ere-property-admin.php:90
 msgid "Expire"
 msgstr ""
 
-#: admin/class-ere-property-admin.php:95
+#: admin/class-ere-property-admin.php:93
 #: public/templates/property/my-properties.php:269
 msgid "Hide"
 msgstr ""
 
-#: admin/class-ere-property-admin.php:98
+#: admin/class-ere-property-admin.php:96
 #: public/templates/property/my-properties.php:264
 msgid "Show"
 msgstr ""
@@ -4149,14 +4149,14 @@ msgid "Transaction Status:"
 msgstr ""
 
 #: admin/class-ere-setup-metaboxes.php:294
-#: admin/class-ere-trans-log-admin.php:106
-#: admin/class-ere-trans-log-admin.php:136
+#: admin/class-ere-trans-log-admin.php:111
+#: admin/class-ere-trans-log-admin.php:141
 msgid "Succeeded"
 msgstr ""
 
 #: admin/class-ere-setup-metaboxes.php:296
-#: admin/class-ere-trans-log-admin.php:108
-#: admin/class-ere-trans-log-admin.php:137
+#: admin/class-ere-trans-log-admin.php:113
+#: admin/class-ere-trans-log-admin.php:142
 msgid "Failed"
 msgstr ""
 
@@ -4200,7 +4200,7 @@ msgstr ""
 msgid "Expiry Date"
 msgstr ""
 
-#: admin/class-ere-user-package-admin.php:60
+#: admin/class-ere-user-package-admin.php:65
 #: public/templates/package/package.php:108
 #: public/templates/payment/per-package.php:62
 #: public/templates/payment/per-package.php:73
@@ -7513,11 +7513,11 @@ msgstr ""
 msgid "My Saved Searches "
 msgstr ""
 
-#: public/templates/global/pagination.php:38
+#: public/templates/global/pagination.php:41
 msgid "Previous"
 msgstr ""
 
-#: public/templates/global/pagination.php:39
+#: public/templates/global/pagination.php:42
 msgid "Next"
 msgstr ""
 
@@ -8719,7 +8719,7 @@ msgid "Sale Price"
 msgstr ""
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:42
-msgid "Precent Down"
+msgid "Down Payment"
 msgstr ""
 
 #: public/templates/widgets/mortgage-calculator/mortgage-calculator.php:46

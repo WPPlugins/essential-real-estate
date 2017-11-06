@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.3.8 - October 29, 2017
+** Fix: Fix paging problem on property shortcode when filter with the Label field
+** New: Allow to required fields with Property Type, Property Label
+
 #### 1.3.7 - October 11, 2017
 ** Fix: Allow to show all categories that don't have any posts attached to them for all dropdown list
 ** Fix: Problem of Search Agency

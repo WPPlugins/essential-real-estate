@@ -230,13 +230,13 @@ if (!class_exists('GSF_SmartFramework')) {
 		 * Auto load fields
 		 * *******************************************************
 		 */
-		public function fields_autoload($class)
+		public function fields_autoload($class_name)
 		{
-			$class = preg_replace('/^GSF_Field_/', '', $class);
-			$class = strtolower($class);
-			set_include_path(GSF_PLUGIN_DIR . "fields/$class/");
-			spl_autoload_extensions('.class.php');
-			spl_autoload($class);
+			$class = preg_replace('/^GSF_Field_/', '', $class_name);
+			if ($class != $class_name) {
+				$class = strtolower($class);
+				include_once(GSF_PLUGIN_DIR . "fields/{$class}/{$class}.class.php");
+			}
 		}
 
 		public function load_textdomain() {

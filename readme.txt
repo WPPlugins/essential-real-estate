@@ -4,14 +4,14 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.8
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Completely plugins Real Estate. Management system which allows you to own and maintain a real estate marketplace, intro website.
 
 == Description ==
-The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
+There are full features needed for a real estate website, easy to customize and overwrite templates. Allow to manage property listings and submit property via back-end and front-end. Supported global payment, build market, agent management,...etc.
 FREE plugins but already all PREMIUM FEATURES.
 
 == Website Introduction ==
@@ -34,83 +34,38 @@ FREE plugins but already all PREMIUM FEATURES.
 
 #### Video how to
 [youtube https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
-= Includes =
-
-* Real Estate Options: all settings need for a Real Estate website.
-* Additional Custom Post Types, Taxonomies features: Property, Agent, Packages, User Packages, Invoices, Transaction Log
-* With each Custom Post Types: Add New, Listing, Edit, Change, Delete and much more.
 
 = Features =
 
-* Already define pages for Real Estate website like: Search Page, Listing Properties, Listing Agent, Payment...etc
-* Add new, edit, delete, listing all attributes of Property: Type, Status, Features, City, Neighborhood, Country/State, Label
-* Add new, edit, delete, listing for Agent. Propably group more than 2 Agent become a Agency
-* Have more type for payment: free, pay for package, pay per submission and uer can define features.
-* Can define package for members
-* Can buy package become a Agent or leave it to normal account
-* Can management properties submited
-* Submit Property via frontend
-* Submit Property via backend
-* Boomark properties favourites
-* Saved Searches feature
-* Filter display for Types, City, Status, County/State, Features,...
-* Management invoices from frontend and backend
-
-**For Real Estate Options(plugin options)**
-
-* Can import/export a part of Options(Section) or entire Options
-* Setting/Choose country, currency, language for date picker, measurement units, logo for print invoices
-* Setting use min mode for js, css or not
-* Define & setting up your pages like: my properties page, submit property form pages, advanced search page...etc
-* Setting slug for your business page
-* Setting price/money display format
-* Setting allow compare properties or not
-* Setting/define unlimited near place
-* Setting/define/management email content which will send to customers for notify actions or completed
-* Setting information display on invoices
-* Setting somethings for google maps display
-* Define submission form layout
-* Setting for Advance Search, enable/disable Save Searched features
-* Setting Social Profiles
-* Settings Property, Agent pages: listing & single
-
-**Payment Method Supported**
-
-* Intergrated Paypal
-* Intergrated Stripe
-* And Wire Transfer
-
-**For Property**
-
-* Add basic information with unlimited fields supported
-* Add address & choose country location with google maps supported
-* Can on/off or add unlimited floor
-* Provided gallery images
-* Supported add video
-* Choose/setting/add contact information Agent
-* With each attributes define for Property: support taxonomy like background color, icon image...etc
-
-**For Agent**
-
-* Management all fields of Agent: listing, add, edit, update, delete...etc
-* Management Agency which group of Agent
-
-**For Packages**
-
-* Define packages, include: free, have fee, time package, number of submission, price for 1 or all package, number of feature for each...etc
-* Choose curent package display
-
-**For User Packages**
-
-* Search, listing all user with curent package applied.
-
-**For Invoices**
-
-* Management all invoices, can change/update status: Not Paid to Paid in Wire Transfer method
-
-**For Transaction logs**
-
-* Management all information of transaction on your website: time, payment method, buyer, money and status
+* Already define pages for Real Estate website like: Search Page, Listing Properties, Listing Agent, Agency, Payment, Profile,...
+* Submit property via Back-End and Front-End
+* Manage property listings via Back-End and Front-End
+* Can add custom fields for property
+* Easy to customize
+* Flexible Search
+* Favorite Properties
+* Saved Searches Properties
+* Compare Properties
+* Print Properties
+* Nearby Place
+* Membership Packages
+* Management invoices, User Profiles,...
+* Listing Expiration Date
+* Paid Submission Type: Free, Pay per Package, Pay per Listing
+* Payment Method: Paypal, Stripe, Wire Transfer
+* Email Listing Alerts
+* Featured Listings
+* Related Listing
+* Google Suggestions, Geo Location Search, Map Directions
+* Supported Google Captcha
+* Social Login, Social Share
+* Multiple Listing Layouts
+* Fully Responsive
+* Gallery, Video, 360 Virtual Tour, ...
+* Contact Agent
+* Private Note
+* Compatible With Visual Composer plugin
+* Compatible With WPML plugin
 
 == Installation ==
 
@@ -131,7 +86,7 @@ Yes! it's always will be free.
 1. Essential Real Esate Options: all features of plugin, where user can use to setting.
 2. Add New Property screen shot on backend
 3. Manage Agents: display how to manage Agents on backend
-4. Approve Property: screen shot show how to approved a Property(when setting need Approoved mode) on backend
+4. Approve Property: screen shot show how to approved a Property(when setting need Approved mode) on backend
 5. Invoice for print when user payment
 6. Add new Property on frontend
 7. User management features on frontend
@@ -139,8 +94,11 @@ Yes! it's always will be free.
 9. My profile of user on frontend management
 10. Listing properties with features on frontend
 
-
 == Changelog ==
+= 1.3.8 =
+* Fix: Fix paging problem on property shortcode when filter with the Label field
+* New: Allow to required fields with Property Type, Property Label
+
 = 1.3.7 =
 * Fix: Allow to show all categories that don't have any posts attached to them for all dropdown list
 * Fix: Problem of Search Agency

@@ -12,7 +12,7 @@
 					e.preventDefault();
 
 					var sale_price = $('#mc_sale_price').val();
-					var precent_down = $('#mc_precent_down').val();
+					var precent_down = $('#mc_down_payment').val();
 					var term_years = parseInt($('#mc_term_years').val(), 10);
 					var interest_rate = parseFloat($('#mc_interest_rate').val(), 10) / 100;
 

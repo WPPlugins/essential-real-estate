@@ -22,11 +22,9 @@ if (!class_exists('ERE_Agent_Admin')) {
             $columns['mobile'] =  esc_html__('Mobile', 'essential-real-estate');
             $columns['agency'] =esc_html__('Agency', 'essential-real-estate');
             $new_columns = array();
-            foreach ( $columns as $key => $value ) {
-                $new_columns[$key] = $value;
-                if ( $key == 'cb' ) {
-                    $new_columns['thumb'] = '<i class="dashicons dashicons-format-image"></i>';
-                }
+            $custom_order = array('cb','thumb', 'title', 'email','mobile','agency','date');
+            foreach ($custom_order as $colname){
+                $new_columns[$colname] = $columns[$colname];
             }
             return $new_columns;
         }
