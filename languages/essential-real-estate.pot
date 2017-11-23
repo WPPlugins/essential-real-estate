@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2017-10-30 13:49+0700\n"
+"POT-Creation-Date: 2017-11-23 14:05+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -60,7 +60,7 @@ msgid_plural "Hidden <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-ere-admin.php:141 public/class-ere-template-hooks.php:235
+#: admin/class-ere-admin.php:141 public/class-ere-template-hooks.php:229
 #: public/templates/shortcodes/property-type/property-type.php:74
 #: public/templates/taxonomy/agency-detail.php:98
 #: public/templates/taxonomy/agency-detail.php:257
@@ -74,7 +74,7 @@ msgstr ""
 msgid "Property"
 msgstr ""
 
-#: admin/class-ere-admin.php:153 public/class-ere-template-hooks.php:343
+#: admin/class-ere-admin.php:153 public/class-ere-template-hooks.php:337
 #: public/templates/taxonomy/agency-detail.php:102
 msgid "Agents"
 msgstr ""
@@ -82,8 +82,8 @@ msgstr ""
 #: admin/class-ere-admin.php:154 admin/class-ere-admin.php:658
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1148
 #: includes/shortcodes/class-ere-vcmap.php:1417
-#: public/templates/property/property-print.php:570
-#: public/templates/property/property-print.php:595
+#: public/templates/property/property-print.php:558
+#: public/templates/property/property-print.php:583
 #: public/templates/single-property/contact-agent.php:79
 #: public/templates/single-property/contact-agent.php:104
 msgid "Agent"
@@ -172,13 +172,13 @@ msgstr ""
 #: includes/widgets/class-ere-widget-search-form.php:88
 #: public/partials/property/class-ere-search.php:839
 #: public/templates/property/edit-property/price.php:29
-#: public/templates/property/property-print.php:315
-#: public/templates/property/property-print.php:328
+#: public/templates/property/property-print.php:303
+#: public/templates/property/property-print.php:316
 #: public/templates/property/search-fields/property_price.php:51
 #: public/templates/property/submit-property/price.php:29
-#: public/templates/single-property/floors.php:74
-#: public/templates/single-property/info-tabs.php:105
-#: public/templates/single-property/info-tabs.php:118
+#: public/templates/single-property/features.php:105
+#: public/templates/single-property/features.php:118
+#: public/templates/single-property/floors.php:76
 msgid "Price"
 msgstr ""
 
@@ -273,18 +273,18 @@ msgstr ""
 #: public/templates/loop/property.php:257
 #: public/templates/property/compare.php:236
 #: public/templates/property/property-print.php:195
-#: public/templates/property/property-print.php:370
+#: public/templates/property/property-print.php:358
 #: public/templates/property/search-fields/property_size.php:34
 #: public/templates/shortcodes/property-carousel/property-carousel.php:336
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:184
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:169
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:157
 #: public/templates/shortcodes/property-slider/property-slider.php:271
-#: public/templates/shortcodes/property-slider/property-slider.php:424
+#: public/templates/shortcodes/property-slider/property-slider.php:412
 #: public/templates/shortcodes/property/property.php:545
-#: public/templates/single-property/floors.php:53
-#: public/templates/single-property/info-header.php:51
-#: public/templates/single-property/info-tabs.php:160
+#: public/templates/single-property/features.php:160
+#: public/templates/single-property/floors.php:55
+#: public/templates/single-property/header.php:99
 msgid "Size"
 msgstr ""
 
@@ -315,9 +315,9 @@ msgstr ""
 #: admin/class-ere-admin.php:2066 admin/class-ere-admin.php:2635
 #: public/templates/property/compare.php:248
 #: public/templates/property/edit-property/details.php:53
-#: public/templates/property/property-print.php:346
+#: public/templates/property/property-print.php:334
 #: public/templates/property/submit-property/details.php:42
-#: public/templates/single-property/info-tabs.php:136
+#: public/templates/single-property/features.php:136
 msgid "Rooms"
 msgstr ""
 
@@ -339,18 +339,11 @@ msgstr ""
 #: public/templates/property/compare.php:254
 #: public/templates/property/edit-property/details.php:66
 #: public/templates/property/edit-property/floors.php:104
-#: public/templates/property/property-print.php:212
-#: public/templates/property/property-print.php:352
+#: public/templates/property/property-print.php:340
 #: public/templates/property/submit-property/details.php:51
 #: public/templates/property/submit-property/floors.php:89
-#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:203
-#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:186
-#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:176
-#: public/templates/shortcodes/property-slider/property-slider.php:286
-#: public/templates/shortcodes/property-slider/property-slider.php:439
-#: public/templates/single-property/floors.php:61
-#: public/templates/single-property/info-header.php:66
-#: public/templates/single-property/info-tabs.php:142
+#: public/templates/single-property/features.php:142
+#: public/templates/single-property/floors.php:63
 msgid "Bedrooms"
 msgstr ""
 
@@ -372,18 +365,11 @@ msgstr ""
 #: public/templates/property/compare.php:261
 #: public/templates/property/edit-property/details.php:79
 #: public/templates/property/edit-property/floors.php:116
-#: public/templates/property/property-print.php:231
-#: public/templates/property/property-print.php:358
+#: public/templates/property/property-print.php:346
 #: public/templates/property/submit-property/details.php:61
 #: public/templates/property/submit-property/floors.php:100
-#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:224
-#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:205
-#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:197
-#: public/templates/shortcodes/property-slider/property-slider.php:303
-#: public/templates/shortcodes/property-slider/property-slider.php:456
-#: public/templates/single-property/floors.php:67
-#: public/templates/single-property/info-header.php:83
-#: public/templates/single-property/info-tabs.php:148
+#: public/templates/single-property/features.php:148
+#: public/templates/single-property/floors.php:69
 msgid "Bathrooms"
 msgstr ""
 
@@ -394,9 +380,9 @@ msgstr ""
 #: admin/class-ere-admin.php:368 admin/class-ere-admin.php:2071
 #: admin/class-ere-admin.php:2640 public/templates/property/compare.php:268
 #: public/templates/property/edit-property/details.php:92
-#: public/templates/property/property-print.php:393
+#: public/templates/property/property-print.php:381
 #: public/templates/property/submit-property/details.php:71
-#: public/templates/single-property/info-tabs.php:183
+#: public/templates/single-property/features.php:183
 msgid "Garages"
 msgstr ""
 
@@ -412,9 +398,9 @@ msgstr ""
 #: admin/class-ere-admin.php:2072 admin/class-ere-admin.php:2642
 #: public/templates/property/compare.php:281
 #: public/templates/property/edit-property/details.php:116
-#: public/templates/property/property-print.php:364
+#: public/templates/property/property-print.php:352
 #: public/templates/property/submit-property/details.php:91
-#: public/templates/single-property/info-tabs.php:154
+#: public/templates/single-property/features.php:154
 msgid "Year Built"
 msgstr ""
 
@@ -434,14 +420,14 @@ msgstr ""
 #: public/templates/property/my-properties.php:99
 #: public/templates/property/my-properties.php:103
 #: public/templates/property/property-print.php:183
-#: public/templates/property/property-print.php:304
+#: public/templates/property/property-print.php:292
 #: public/templates/property/search-fields/property_identity.php:18
 #: public/templates/property/submit-property/details.php:99
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:167
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:155
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:139
-#: public/templates/single-property/info-header.php:38
-#: public/templates/single-property/info-tabs.php:94
+#: public/templates/single-property/features.php:94
+#: public/templates/single-property/header.php:86
 msgid "Property ID"
 msgstr ""
 
@@ -482,7 +468,7 @@ msgid "Additional Fields"
 msgstr ""
 
 #: admin/class-ere-admin.php:453
-#: public/templates/property/property-print.php:259
+#: public/templates/property/property-print.php:247
 #: public/templates/taxonomy/agency-detail.php:262
 msgid "Location"
 msgstr ""
@@ -511,7 +497,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:484 admin/class-ere-admin.php:1944
 #: public/templates/property/edit-property/floors.php:17
-#: public/templates/property/property-print.php:426
+#: public/templates/property/property-print.php:414
 #: public/templates/property/submit-property/floors.php:14
 msgid "Floor Plans"
 msgstr ""
@@ -521,7 +507,7 @@ msgid "Enable Floors"
 msgstr ""
 
 #: admin/class-ere-admin.php:500
-#: public/templates/property/property-print.php:446
+#: public/templates/property/property-print.php:434
 #: public/templates/single-property/floors.php:15
 msgid "Floor"
 msgstr ""
@@ -566,7 +552,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:580 admin/class-ere-admin.php:739
 #: admin/class-ere-admin.php:2011
-#: public/templates/property/property-print.php:254
+#: public/templates/property/property-print.php:242
 #: public/templates/single-property/description.php:14
 msgid "Description"
 msgstr ""
@@ -602,7 +588,7 @@ msgid "Video Image"
 msgstr ""
 
 #: admin/class-ere-admin.php:628 admin/class-ere-admin.php:633
-#: public/templates/single-property/info-tabs.php:87
+#: public/templates/single-property/features.php:87
 msgid "Virtual Tour"
 msgstr ""
 
@@ -855,9 +841,9 @@ msgstr ""
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:683
 #: includes/shortcodes/class-ere-vcmap.php:783
 #: public/templates/property/edit-property/type.php:15
-#: public/templates/property/property-print.php:334
+#: public/templates/property/property-print.php:322
 #: public/templates/property/submit-property/type.php:15
-#: public/templates/single-property/info-tabs.php:124
+#: public/templates/single-property/features.php:124
 msgid "Property Type"
 msgstr ""
 
@@ -1485,9 +1471,9 @@ msgstr ""
 #: includes/widgets/class-ere-widget-listing-property-taxonomy.php:39
 #: includes/widgets/class-ere-widget-search-form.php:118
 #: public/templates/property/edit-property/type.php:46
-#: public/templates/property/property-print.php:385
+#: public/templates/property/property-print.php:373
 #: public/templates/property/submit-property/type.php:43
-#: public/templates/single-property/info-tabs.php:175
+#: public/templates/single-property/features.php:175
 msgid "Label"
 msgstr ""
 
@@ -1506,8 +1492,8 @@ msgid "Garage"
 msgstr ""
 
 #: admin/class-ere-admin.php:2028 admin/class-ere-admin.php:2641
-#: public/templates/property/property-print.php:399
-#: public/templates/single-property/info-tabs.php:189
+#: public/templates/property/property-print.php:387
+#: public/templates/single-property/features.php:189
 msgid "Garage Size"
 msgstr ""
 
@@ -1680,7 +1666,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:2239
 #: public/templates/single-invoice/invoice.php:167
-#: public/templates/single-property/info-header.php:104
+#: public/templates/single-property/header.php:140
 msgid "Print"
 msgstr ""
 
@@ -1710,7 +1696,7 @@ msgid ""
 "in pixels (Example: 100x100, 200x100, 200x200 (Not Include Unit, Space))."
 msgstr ""
 
-#: admin/class-ere-admin.php:2293 public/class-ere-template-hooks.php:539
+#: admin/class-ere-admin.php:2293 public/class-ere-template-hooks.php:525
 msgid "Nearby Places"
 msgstr ""
 
@@ -2087,7 +2073,7 @@ msgstr ""
 msgid "Select Nearbey places Images"
 msgstr ""
 
-#: admin/class-ere-admin.php:2477 public/class-ere-template-hooks.php:556
+#: admin/class-ere-admin.php:2477 public/class-ere-template-hooks.php:542
 msgid "Walk Score"
 msgstr ""
 
@@ -2152,7 +2138,7 @@ msgstr ""
 #: admin/class-ere-admin.php:2610
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1391
 #: includes/shortcodes/class-ere-vcmap.php:1760
-#: public/class-ere-template-hooks.php:692
+#: public/class-ere-template-hooks.php:678
 #: public/partials/property/class-ere-compare.php:87
 #: public/templates/property/compare-listing.php:8
 msgid "Compare"
@@ -2407,7 +2393,7 @@ msgstr ""
 #: admin/class-ere-admin.php:3055
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1340
 #: includes/shortcodes/class-ere-vcmap.php:1688
-#: public/class-ere-template-hooks.php:584
+#: public/class-ere-template-hooks.php:570
 #: public/templates/account/login.php:46
 msgid "Login"
 msgstr ""
@@ -3694,7 +3680,7 @@ msgstr ""
 
 #: admin/class-ere-package-admin.php:72 admin/class-ere-property-admin.php:67
 #: includes/shortcodes/system/class-ere-shortcode-property.php:327
-#: public/class-ere-template-hooks.php:289
+#: public/class-ere-template-hooks.php:283
 #: public/templates/loop/property.php:129
 #: public/templates/property/advanced-search.php:438
 #: public/templates/property/my-properties.php:341
@@ -6176,7 +6162,7 @@ msgid "Background Image Properties"
 msgstr ""
 
 #: includes/smart-framework/fields/border/border.class.php:71
-#: public/class-ere-template-hooks.php:258
+#: public/class-ere-template-hooks.php:252
 #: public/templates/invoice/my-invoices.php:62
 #: public/templates/invoice/my-invoices.php:79
 msgid "All"
@@ -6586,8 +6572,8 @@ msgid "Select Property Taxonomy:"
 msgstr ""
 
 #: includes/widgets/class-ere-widget-listing-property-taxonomy.php:36
-#: public/templates/property/property-print.php:415
-#: public/templates/single-property/info-tabs.php:79
+#: public/templates/property/property-print.php:403
+#: public/templates/single-property/features.php:79
 msgid "Features"
 msgstr ""
 
@@ -6786,83 +6772,83 @@ msgstr ""
 msgid "Choose image"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:156
+#: public/class-ere-template-hooks.php:150
 msgid "Search Property"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:279
-#: public/class-ere-template-hooks.php:370
+#: public/class-ere-template-hooks.php:273
+#: public/class-ere-template-hooks.php:364
 #: public/templates/property/advanced-search.php:428
 #: public/templates/shortcodes/agency/agency.php:114
 msgid "Sort By"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:284
+#: public/class-ere-template-hooks.php:278
 #: public/templates/property/advanced-search.php:433
 msgid "Default Order"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:294
+#: public/class-ere-template-hooks.php:288
 #: public/templates/property/advanced-search.php:443
 msgid "Most Viewed"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:299
+#: public/class-ere-template-hooks.php:293
 #: public/templates/property/advanced-search.php:448
 msgid "Price (Low to High)"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:304
+#: public/class-ere-template-hooks.php:298
 #: public/templates/property/advanced-search.php:453
 msgid "Price (High to Low)"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:309
-#: public/class-ere-template-hooks.php:385
+#: public/class-ere-template-hooks.php:303
+#: public/class-ere-template-hooks.php:379
 #: public/templates/property/advanced-search.php:458
 #: public/templates/shortcodes/agency/agency.php:129
 msgid "Date (Old to New)"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:314
-#: public/class-ere-template-hooks.php:390
+#: public/class-ere-template-hooks.php:308
+#: public/class-ere-template-hooks.php:384
 #: public/templates/property/advanced-search.php:463
 #: public/templates/shortcodes/agency/agency.php:134
 msgid "Date (New to Old)"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:320
-#: public/class-ere-template-hooks.php:396
+#: public/class-ere-template-hooks.php:314
+#: public/class-ere-template-hooks.php:390
 #: public/templates/property/advanced-search.php:468
 msgid "View as List"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:324
-#: public/class-ere-template-hooks.php:400
+#: public/class-ere-template-hooks.php:318
+#: public/class-ere-template-hooks.php:394
 #: public/templates/property/advanced-search.php:471
 msgid "View as Grid"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:362
+#: public/class-ere-template-hooks.php:356
 msgid "Search..."
 msgstr ""
 
-#: public/class-ere-template-hooks.php:375
+#: public/class-ere-template-hooks.php:369
 #: public/templates/shortcodes/agency/agency.php:119
 msgid "Name (A to Z)"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:380
+#: public/class-ere-template-hooks.php:374
 #: public/templates/shortcodes/agency/agency.php:124
 msgid "Name (Z to A)"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:522
+#: public/class-ere-template-hooks.php:508
 #: public/templates/single-property/google-map-directions.php:42
 msgid "Get Directions"
 msgstr ""
 
-#: public/class-ere-template-hooks.php:581
+#: public/class-ere-template-hooks.php:567
 msgid ""
 "Please login or register to view contact information for this agent/owner"
 msgstr ""
@@ -7400,13 +7386,13 @@ msgstr ""
 #: public/templates/shortcodes/agent/agent.php:286
 #: public/templates/shortcodes/property-carousel/property-carousel.php:378
 #: public/templates/shortcodes/property-featured/property-featured.php:349
-#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:239
-#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:220
-#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:227
+#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:227
+#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:208
+#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:215
 #: public/templates/shortcodes/property-gallery/property-gallery.php:414
 #: public/templates/shortcodes/property-search/property-search.php:438
-#: public/templates/shortcodes/property-slider/property-slider.php:316
-#: public/templates/shortcodes/property-slider/property-slider.php:488
+#: public/templates/shortcodes/property-slider/property-slider.php:304
+#: public/templates/shortcodes/property-slider/property-slider.php:464
 #: public/templates/shortcodes/property/property.php:588
 #: public/templates/widgets/featured-properties/featured-properties.php:149
 #: public/templates/widgets/recent-properties/recent-properties.php:142
@@ -7651,8 +7637,15 @@ msgid " %s ago"
 msgstr ""
 
 #: public/templates/loop/property.php:269
+#: public/templates/property/property-print.php:207
 #: public/templates/shortcodes/property-carousel/property-carousel.php:350
+#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:198
+#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:181
+#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:171
+#: public/templates/shortcodes/property-slider/property-slider.php:281
+#: public/templates/shortcodes/property-slider/property-slider.php:422
 #: public/templates/shortcodes/property/property.php:559
+#: public/templates/single-property/header.php:109
 #, php-format
 msgid "%s Bedroom"
 msgid_plural "%s Bedrooms"
@@ -7660,8 +7653,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: public/templates/loop/property.php:278
+#: public/templates/property/property-print.php:220
 #: public/templates/shortcodes/property-carousel/property-carousel.php:363
+#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:213
+#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:194
+#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:186
+#: public/templates/shortcodes/property-slider/property-slider.php:292
+#: public/templates/shortcodes/property-slider/property-slider.php:433
 #: public/templates/shortcodes/property/property.php:572
+#: public/templates/single-property/header.php:120
 #, php-format
 msgid "%s Bathroom"
 msgid_plural "%s Bathrooms"
@@ -8101,13 +8101,14 @@ msgid "You don't have any properties listed."
 msgstr ""
 
 #: public/templates/property/my-properties.php:199
-#: public/templates/single-property/info-footer.php:18
+#: public/templates/single-property/footer.php:16
 #, php-format
 msgid "%s view"
-msgstr ""
+msgid_plural "%s views"
+msgstr[0] ""
+msgstr[1] ""
 
 #: public/templates/property/my-properties.php:203
-#: public/templates/single-property/info-footer.php:22
 #, php-format
 msgid "%s views"
 msgstr ""
@@ -8250,112 +8251,92 @@ msgstr ""
 msgid "Delete this saved search"
 msgstr ""
 
-#: public/templates/property/property-print.php:209
-#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:200
-#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:183
-#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:173
-#: public/templates/shortcodes/property-slider/property-slider.php:283
-#: public/templates/shortcodes/property-slider/property-slider.php:436
-#: public/templates/single-property/info-header.php:63
-msgid "Bedroom"
-msgstr ""
-
-#: public/templates/property/property-print.php:228
-#: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:221
-#: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:202
-#: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:194
-#: public/templates/shortcodes/property-slider/property-slider.php:300
-#: public/templates/shortcodes/property-slider/property-slider.php:453
-#: public/templates/single-property/info-header.php:80
-msgid "Bathroom"
-msgstr ""
-
-#: public/templates/property/property-print.php:262
+#: public/templates/property/property-print.php:250
 #: public/templates/single-agent/agent-info.php:164
 #: public/templates/single-property/location.php:48
 msgid "Address:"
 msgstr ""
 
-#: public/templates/property/property-print.php:270
+#: public/templates/property/property-print.php:258
 #: public/templates/single-property/location.php:56
 msgid "Country:"
 msgstr ""
 
-#: public/templates/property/property-print.php:276
+#: public/templates/property/property-print.php:264
 #: public/templates/single-property/location.php:62
 msgid "Province / State:"
 msgstr ""
 
-#: public/templates/property/property-print.php:282
+#: public/templates/property/property-print.php:270
 msgid "City:"
 msgstr ""
 
-#: public/templates/property/property-print.php:288
+#: public/templates/property/property-print.php:276
 #: public/templates/single-property/location.php:74
 msgid "Neighborhood:"
 msgstr ""
 
-#: public/templates/property/property-print.php:294
+#: public/templates/property/property-print.php:282
 #: public/templates/single-property/location.php:80
 msgid "Postal code / ZIP:"
 msgstr ""
 
-#: public/templates/property/property-print.php:301
-#: public/templates/single-property/info-tabs.php:76
+#: public/templates/property/property-print.php:289
+#: public/templates/single-property/features.php:76
 #: public/templates/taxonomy/agency-detail.php:252
 msgid "Overview"
 msgstr ""
 
-#: public/templates/property/property-print.php:340
-#: public/templates/single-property/info-tabs.php:130
+#: public/templates/property/property-print.php:328
+#: public/templates/single-property/features.php:130
 msgid "Property status"
 msgstr ""
 
-#: public/templates/property/property-print.php:377
-#: public/templates/single-property/info-tabs.php:167
+#: public/templates/property/property-print.php:365
+#: public/templates/single-property/features.php:167
 msgid "Land area"
 msgstr ""
 
-#: public/templates/property/property-print.php:452
+#: public/templates/property/property-print.php:440
 msgid "Size:"
 msgstr ""
 
-#: public/templates/property/property-print.php:461
+#: public/templates/property/property-print.php:449
 msgid "Bedrooms:"
 msgstr ""
 
-#: public/templates/property/property-print.php:469
+#: public/templates/property/property-print.php:457
 msgid "Bathrooms:"
 msgstr ""
 
-#: public/templates/property/property-print.php:477
+#: public/templates/property/property-print.php:465
 msgid "Price:"
 msgstr ""
 
-#: public/templates/property/property-print.php:506
+#: public/templates/property/property-print.php:494
 #: public/templates/single-agent/agent-info.php:241
 #: public/templates/single-property/contact-agent.php:11
 msgid "Contact"
 msgstr ""
 
-#: public/templates/property/property-print.php:563
+#: public/templates/property/property-print.php:551
 #: public/templates/single-property/contact-agent.php:72
 msgid "Property Seller"
 msgstr ""
 
-#: public/templates/property/property-print.php:564
+#: public/templates/property/property-print.php:552
 #: public/templates/single-property/contact-agent.php:73
 msgid "Seller"
 msgstr ""
 
-#: public/templates/property/property-print.php:569
-#: public/templates/property/property-print.php:594
+#: public/templates/property/property-print.php:557
+#: public/templates/property/property-print.php:582
 #: public/templates/single-property/contact-agent.php:78
 #: public/templates/single-property/contact-agent.php:103
 msgid "Property Agent"
 msgstr ""
 
-#: public/templates/property/property-print.php:695
+#: public/templates/property/property-print.php:683
 #: public/templates/single-property/contact-agent.php:229
 msgid "Name: "
 msgstr ""
@@ -8627,6 +8608,10 @@ msgstr ""
 msgid "Other Properties"
 msgstr ""
 
+#: public/templates/single-property/features.php:82
+msgid "Video"
+msgstr ""
+
 #: public/templates/single-property/google-map-directions.php:41
 msgid "Enter a location"
 msgstr ""
@@ -8635,10 +8620,6 @@ msgstr ""
 #: public/templates/single-property/google-map-directions.php:130
 #: public/templates/single-property/google-map-directions.php:134
 msgid "Distance:"
-msgstr ""
-
-#: public/templates/single-property/info-tabs.php:82
-msgid "Video"
 msgstr ""
 
 #: public/templates/single-property/location.php:68

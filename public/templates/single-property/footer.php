@@ -13,14 +13,7 @@ global $post;
 		<?php
 		$ere_property=new ERE_Property();
 		$total_views= $ere_property->get_total_views($post->ID);
-		if($total_views<2)
-		{
-			printf(esc_html__('%s view','essential-real-estate'),$total_views);
-		}
-		else
-		{
-			printf(esc_html__('%s views','essential-real-estate'),$total_views);
-		}
+		printf( _n( '%s view', '%s views', $total_views, 'essential-real-estate' ), ere_get_format_number($total_views ));
 		?>
 	</span>
 </div>

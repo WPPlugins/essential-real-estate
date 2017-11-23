@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.3.9 - November 20, 2017
+** Fix: Hide The Color Picker on Wordpress 4.9
+
 #### 1.3.8 - October 29, 2017
 ** Fix: Fix paging problem on property shortcode when filter with the Label field
 ** New: Allow to required fields with Property Type, Property Label

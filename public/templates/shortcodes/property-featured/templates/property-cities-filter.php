@@ -195,13 +195,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                                         <p class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></p>
 
                                                         <p class="property-info-title"><?php
-                                                            if($property_bedrooms=='1')
-                                                            {
-                                                                esc_html_e('Bedroom','essential-real-estate');
-                                                            }
-                                                            else{
-                                                                esc_html_e('Bedrooms','essential-real-estate');
-                                                            }
+                                                            printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
                                                             ?></p>
                                                     </div>
                                                 </div>
@@ -216,13 +210,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                                         <p class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></p>
 
                                                         <p class="property-info-title"><?php
-                                                            if($property_bathrooms=='1')
-                                                            {
-                                                                esc_html_e('Bathroom','essential-real-estate');
-                                                            }
-                                                            else{
-                                                                esc_html_e('Bathrooms','essential-real-estate');
-                                                            }
+                                                            printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
                                                             ?></p>
                                                     </div>
                                                 </div>

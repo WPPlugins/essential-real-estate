@@ -20,9 +20,12 @@ if(count($property_floors)>0): ?>
 		<?php $index = 0; ?>
 		<?php foreach ( $property_floors as $floor ):
 			$image_id = $floor[ ERE_METABOX_PREFIX . 'floor_image' ]['id'];
-			$image_src = ere_image_resize_id( $image_id, 870, 420, true );
-			$width = '870';
-			$height = '420';
+			$image_src='';
+			$get_image_src = wp_get_attachment_image_src($image_id, 'full');
+			if (count($get_image_src) > 0)
+			{
+				$image_src=$get_image_src[0];
+			}
 			$floor_size          = $floor[ ERE_METABOX_PREFIX . 'floor_size' ];
 			$floor_size_postfix  = $floor[ ERE_METABOX_PREFIX . 'floor_size_postfix' ];
 			$floor_bathrooms     = $floor[ ERE_METABOX_PREFIX . 'floor_bathrooms' ];
@@ -35,8 +38,7 @@ if(count($property_floors)>0): ?>
 			<div id="floor-<?php echo esc_attr( $index ) ?>" class="tab-pane fade<?php if ( $index === 0 ): ?> in active<?php endif; ?>">
 				<?php if(!empty( $image_src )): ?>
 					<div class="floor-image ere-light-gallery mg-bottom-20">
-						<img width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>"
-						     src="<?php echo esc_url( $image_src ); ?>" alt="<?php the_title_attribute(); ?>">
+						<img src="<?php echo esc_url( $image_src ); ?>" alt="<?php the_title_attribute(); ?>">
 						<a data-thumb-src="<?php echo esc_url($image_src); ?>" data-gallery-id="<?php echo esc_attr($gallery_id); ?>"
 						   data-rel="ere_light_gallery" href="<?php echo esc_url($image_src); ?>" class="zoomGallery"><i
 								class="fa fa-expand"></i></a>

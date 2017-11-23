@@ -42,14 +42,10 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader = new ERE_Loader();
             $this->loader->add_action('ere_before_main_content', $this, 'output_content_wrapper_start', 10);
             $this->loader->add_action('ere_after_main_content', $this, 'output_content_wrapper_end', 10);
-            $template = get_option( 'template' );
-            if($template!='g5-beyot')
-            {
-                //property_sidebar
-                $this->loader->add_action('ere_sidebar_property', $this, 'sidebar_property', 10);
-                $this->loader->add_action('ere_sidebar_agent', $this, 'sidebar_agent', 10);
-                $this->loader->add_action('ere_sidebar_invoice', $this, 'sidebar_invoice', 10);
-            }
+            //property_sidebar
+            $this->loader->add_action('ere_sidebar_property', $this, 'sidebar_property', 10);
+            $this->loader->add_action('ere_sidebar_agent', $this, 'sidebar_agent', 10);
+            $this->loader->add_action('ere_sidebar_invoice', $this, 'sidebar_invoice', 10);
 
             //Archive Property
             $this->loader->add_action('ere_archive_property_before_main_content', $this, 'archive_property_search', 10);
@@ -64,20 +60,18 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_loop_agent', $this, 'loop_agent', 10, 2);
 
             //Single Property
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_header', 5);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_header', 5);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_gallery', 10);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_description', 15);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_location', 20);
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_tabs', 25);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_features', 25);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_floors', 30);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_map_directions', 35);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_nearby_places', 40);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 45);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 50);
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_info_footer', 90);
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_rating', 100);
-            //Single Property property_info_header_main
-            $this->loader->add_action('ere_single_property_info_header_title', $this, 'single_property_info_header_title', 5);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_rating', 80);
+            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_footer', 90);
             $enable_comments_property = ere_get_option('enable_comments_property', '1');
             if ($enable_comments_property == '1') {
                 $this->loader->add_action('ere_single_property_after_summary', $this, 'comments_template', 90);
@@ -427,19 +421,19 @@ if (!class_exists('ERE_Template_Hooks')) {
         }
 
         /**
-         * single_property_info_header
+         * single_property_header
          */
-        public function single_property_info_header()
+        public function single_property_header()
         {
-            ere_get_template('single-property/info-header.php');
+            ere_get_template('single-property/header.php');
         }
 
         /**
-         * single_property_info_footer
+         * single_property_footer
          */
-        public function single_property_info_footer()
+        public function single_property_footer()
         {
-            ere_get_template('single-property/info-footer.php');
+            ere_get_template('single-property/footer.php');
         }
 
         /**
@@ -453,14 +447,6 @@ if (!class_exists('ERE_Template_Hooks')) {
                     the_ratings();
                 }
             }
-        }
-
-        /**
-         * single_property_info_header_title
-         */
-        public function single_property_info_header_title()
-        {
-            ere_get_template('single-property/info-header-title.php');
         }
 
         /**
@@ -488,11 +474,11 @@ if (!class_exists('ERE_Template_Hooks')) {
         }
 
         /**
-         * single_property_info_tabs
+         * single_property_features
          */
-        public function single_property_info_tabs()
+        public function single_property_features()
         {
-            ere_get_template('single-property/info-tabs.php');
+            ere_get_template('single-property/features.php');
         }
 
         /**
@@ -700,11 +686,10 @@ if (!class_exists('ERE_Template_Hooks')) {
          */
         public function comments_template()
         {
-            if (comments_open() || get_comments_number()) : ?>
-                <div class="entry-meta-comment">
-                    <?php echo comments_template(); ?>
-                </div>
-            <?php endif;
+            // If comments are open or we have at least one comment, load up the comment template
+            if ( comments_open() || get_comments_number() ) :
+                comments_template();
+            endif;
         }
     }
 }
