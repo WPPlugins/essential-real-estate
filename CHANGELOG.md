@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.4.0 - December 06, 2017
+** New: Submit Property by Steps
+** New: Change the layout of User Dashboard
+** New: Allow to delete unwanted Invoices, Transaction Logs, User Packages
+
 #### 1.3.9 - November 20, 2017
 ** Fix: Hide The Color Picker on Wordpress 4.9
 

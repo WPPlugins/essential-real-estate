@@ -7,6 +7,10 @@
 * Columns
 * ----------------------------------------------------------------------------
 */
+.display-block
+{
+    display: block !important;
+}
 .ere-property-wrap .container {
     max-width: 1170px;
     width: auto;
@@ -643,7 +647,6 @@
 .paging-navigation .page-numbers.prev {
     position: absolute;
     right: 104px;
-    width: 100px;
     bottom: 0;
 }
 
@@ -651,7 +654,6 @@
     margin-right: 0;
     position: absolute;
     right: 0;
-    width: 100px;
     bottom: 0;
 }
 
@@ -897,143 +899,11 @@
     top: 1.5px;
     margin-right: 5px;
 }
-.ere-dashboard-actions {
-    list-style-type: none;
-    padding-left: 0 !important;
-}
 
-.ere-dashboard-actions li {
-    display: inline-block;
-}
-.ere-dashboard-tabs
-{
-    margin-bottom: 20px;
-    margin-left: 0;
-}
-.ere-dashboard-tabs .nav-tabs>li>a
-{
-    box-shadow: none;
-}
-.btn-action {
-    text-decoration: none;
-    font-size: 12px;
-    margin: 0 3px 3px 0;
-    padding: 4px 8px;
-    cursor: pointer;
-    border: 1px solid #ccc;
-    -webkit-appearance: none;
-    white-space: nowrap;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-    background: #f7f7f7;
-    display: inline-block;
-}
-
-.btn-action:hover {
-    background-color: #fb6a19;
-    color: #fff;
-    border-color: #fb6a19;
-}
-.ere-my-properties td.picture {
-    width: 180px;
-    position: relative;
-}
-.ere-my-properties td.picture img{
-    width: 100%;
-}
-.ere-my-properties .property-status {
-    position: absolute;
-    left: 0;
-    top: 0;
-}
-.ere-my-properties .property-status-bg {
-    padding: 0 5px;
-    color: #ffffff;
-    font-size: 12px;
-}
-.ere-my-properties td.title .btn-block i{
-    width: 20px;
-    text-align: center;
-}
-.ere-my-properties .status span
-{
-    color: #fff;
-    padding: 4px;
-    font-size: 11px;
-    -webkit-border-radius: 2px;
-    border-radius: 2px;
-    display: block;
-    text-align: center;
-}
-.ere-my-properties .status span.ere-publish
-{
-    background-color: green;
-}
-.ere-my-properties .status span.ere-expired
-{
-    background-color: red;
-}
-.ere-my-properties .status span.ere-pending
-{
-    background-color: darkorange;
-}
-.ere-my-properties .status span.ere-hidden
-{
-    background-color: black;
-}
-.ere-my-properties .badge-expired
-{
-    background-color: #222;
-}
-.ere-my-invoices td.action, .ere-my-invoices th.action,.ere-my-save-search td.action,.ere-my-save-search th.action{
-    text-align: right;
-}
-
-.ere_payment_stripe button {
-    display: none;
-}
-.ere-my-properties-search
-{
-    margin-bottom: 15px;
-}
-.ere-my-properties-search select
-{
-    width: 100%;
-}
-.ere-my-properties-filter {
-    list-style: none;
-    padding: 0 !important;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.ere-my-properties-filter li {
-    display: inline-block;
-    margin: 0;
-    padding: 0;
-    white-space: nowrap;
-}
-
-.ere-my-properties-filter li a {
-    padding-right: 20px;
-}
-
-.ere-my-properties-filter li.active a {
-    font-weight: bold;
-}
-.ere-my-invoices .view
-{
-    text-align: right;
-}
 .target-modal {
     text-decoration: underline;
 }
 
-.ere-my-properties .featured {
-    width: 80px;
-    text-align: center;
-}
 .ere-package-item.active
 {
     box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
@@ -1500,137 +1370,6 @@
     font-weight: 300;
 }
 
-/********* Google Map Direction ********/
-.ere-google-map-directions {
-    position: relative;
-}
-
-.ere-google-map-directions .ere-google-map-direction {
-    height: 350px;
-}
-
-.ere-google-map-directions .ere-directions {
-    position: absolute;
-    left: 120px;
-    top: 0;
-    z-index: 1;
-    width: 100%;
-}
-
-.ere-google-map-directions #get-direction {
-    padding-top: 6px;
-    padding-bottom: 6px;
-    height: 34px;
-    vertical-align: bottom;
-}
-.ere-google-map-directions #get-direction:hover {
-    background-color: #fff;
-}
-.ere-google-map-directions #directions-input {
-    background-color: #fff;
-    padding: 0 11px 0 13px;
-    text-overflow: ellipsis;
-    width: 30%;
-    color: #222;
-    height: 34px;
-    vertical-align: bottom;
-}
-
-.ere-google-map-directions #total {
-    display: inline-block;
-    background: #fff;
-    color: #222;
-    font-weight: 500;
-}
-
-@media (max-width: 767px) {
-    .ere-google-map-directions #directions-input {
-        width: 250px;
-    }
-
-    .ere-google-map-directions .ere-directions {
-        left: 10px;
-        top: 40px;
-    }
-}
-
-.property-media .gallery-thumb img {
-    width: 100%;
-}
-
-.property-media .gallery-item-actions {
-    text-align: center;
-    font-size: 20px;
-}
-
-.property-media .gallery-item-actions > * {
-    margin-right: 5px;
-}
-
-.property-media .gallery-item-actions .icon-featured {
-    color: #fb6a19;
-}
-
-#plupload-container {
-    overflow: hidden;
-}
-
-#ere_additional_details tr td {
-    vertical-align: middle;
-}
-
-.add-sort-table .row-sort,
-#ere_additional_details tr td:first-of-type,
-#ere_additional_details tr td:last-of-type {
-    width: 30px;
-    text-align: center;
-}
-
-#ere_additional_details tr td:first-of-type span:hover,
-#ere_additional_details tr td:last-of-type span:hover,
-#ere_floors tr td:first-of-type span:hover,
-#ere_floors tr td:last-of-type span:hover {
-    color: #fb6a19;
-}
-
-#ere_additional_details tr td:first-of-type span,
-#ere_floors tr td:first-of-type span {
-    cursor: all-scroll;
-}
-
-#ere_additional_details tr td:last-of-type span,
-#ere_floors tr td:last-of-type span {
-    cursor: pointer;
-}
-.ere-column-action,#ere_floors .row-sort, #ere_floors .row-remove
-{
-    width: 30px;
-    text-align: center;
-}
-.add-sort-table .radio label {
-    margin-right: 20px;
-}
-
-.add-sort-table .file-upload-block {
-    position: relative;
-}
-
-.add-sort-table .file-upload-block .floorsImg {
-    position: absolute;
-    right: 0;
-    top: 0;
-    -webkit-border-radius: 0 5px 5px 0;
-    -webkit-background-clip: padding-box;
-    -moz-border-radius: 0 5px 5px 0;
-    -moz-background-clip: padding;
-    border-radius: 0 5px 5px 0;
-    background-clip: padding-box;
-}
-
-.add-sort-table .file-upload-block [type="text"] {
-    padding-right: 100px;
-}
-
 .form-control {
     -webkit-box-shadow: none;
     box-shadow: none;
@@ -1646,16 +1385,6 @@
     color: #222;
 }
 
-.property-thumb > span {
-    width: 16.666666667%;
-    float: left;
-    display: block;
-    text-align: center;
-}
-
-.property-thumb > span {
-    font-size: 18px;
-}
 /* Process Loading */
 .ere-processing{
     position: fixed;
@@ -2131,26 +1860,7 @@
     -webkit-font-smoothing: antialiased;
     font:400 20px/1 dashicons;
 }
-.file-upload-block
-{
-    position: relative;
-}
-.file-upload-block input
-{
-    padding-right: 44px !important;
-}
-.file-upload-block button
-{
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: 44px;
-    padding: 0;
-}
-.file-upload-block button i
-{
-    font-size: 20px;
-}
+
 #geocomplete-error
 {
     position: absolute;
@@ -2269,4 +1979,7 @@ ul.ere-property-list li:nth-child(odd) {
 .property-fields-wrap .property-feature
 {
     margin-bottom: 50px;
+}
+.ere_payment_stripe button {
+    display: none !important;
 }

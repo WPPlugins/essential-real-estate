@@ -1295,35 +1295,38 @@ if (!function_exists('ere_render_additional_fields')) {
         $configs = array();
         if ($form_fields && is_array($form_fields)) {
             foreach ($form_fields as $key => $field) {
-                $type = $field['field_type'];
-                $config = array(
-                    'title' => $field['label'],
-                    'id' => $meta_prefix . sanitize_title($field['label']),
-                    'type' => $type,
-                );
-                $first_opt = '';
-                switch ($type) {
-                    case 'checkbox_list':
-                    case 'select':
-                    case 'radio':
-                        $options = array();
-                        $options_arr = isset($field['select_choices']) ? $field['select_choices'] : '';
-                        $options_arr = str_replace("\r\n", "\n", $options_arr);
-                        $options_arr = str_replace("\r", "\n", $options_arr);
-                        $options_arr = explode("\n", $options_arr);
-                        $first_opt = !empty($options_arr) ? $options_arr[0] : '';
-                        foreach ($options_arr as $opt_value) {
-                            $options[$opt_value] = $opt_value;
-                        }
+                if(!empty($field['label']))
+                {
+                    $type = $field['field_type'];
+                    $config = array(
+                        'title' => $field['label'],
+                        'id' => $meta_prefix . sanitize_title($field['label']),
+                        'type' => $type,
+                    );
+                    $first_opt = '';
+                    switch ($type) {
+                        case 'checkbox_list':
+                        case 'select':
+                        case 'radio':
+                            $options = array();
+                            $options_arr = isset($field['select_choices']) ? $field['select_choices'] : '';
+                            $options_arr = str_replace("\r\n", "\n", $options_arr);
+                            $options_arr = str_replace("\r", "\n", $options_arr);
+                            $options_arr = explode("\n", $options_arr);
+                            $first_opt = !empty($options_arr) ? $options_arr[0] : '';
+                            foreach ($options_arr as $opt_value) {
+                                $options[$opt_value] = $opt_value;
+                            }
 
-                        $config['options'] = $options;
-                        break;
-                }
-                if (in_array($type, array('select', 'radio'))) {
-                    $config['default'] = $first_opt;
-                }
+                            $config['options'] = $options;
+                            break;
+                    }
+                    if (in_array($type, array('select', 'radio'))) {
+                        $config['default'] = $first_opt;
+                    }
 
-                $configs[] = $config;
+                    $configs[] = $config;
+                }
             }
         }
         return $configs;

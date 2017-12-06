@@ -28,7 +28,7 @@ if (!empty($package_id)) :
     ?>
     <ul class="list-group ere-my-package">
         <li class="list-group-item"><span
-                class="badge"><?php echo esc_html($package_title) ?></span><?php esc_html_e('Package Name: ', 'essential-real-estate') ?>
+                class="badge"><?php echo esc_html($package_title) ?></span><?php esc_html_e('Package Name ', 'essential-real-estate') ?>
         </li>
         <li class="list-group-item"><span class="badge"><?php if ($package_unlimited_listing == 1) {
                     echo($package_remaining_listings);
@@ -36,21 +36,21 @@ if (!empty($package_id)) :
                     echo esc_html($package_listings);
                 }
                 ?>
-            </span><?php esc_html_e('Listings Included: ', 'essential-real-estate') ?></li>
+            </span><?php esc_html_e('Listings Included ', 'essential-real-estate') ?></li>
         <li class="list-group-item"><span
-                class="badge"><?php echo($package_remaining_listings); ?></span><?php esc_html_e('Listings Remaining: ', 'essential-real-estate') ?>
+                class="badge"><?php echo($package_remaining_listings); ?></span><?php esc_html_e('Listings Remaining ', 'essential-real-estate') ?>
         </li>
 
         <li class="list-group-item"><span
-                class="badge"><?php echo esc_html($package_featured_listings) ?></span><?php esc_html_e('Featured Included: ', 'essential-real-estate') ?>
+                class="badge"><?php echo esc_html($package_featured_listings) ?></span><?php esc_html_e('Featured Included ', 'essential-real-estate') ?>
         </li>
 
         <li class="list-group-item"><span
-                class="badge"><?php echo esc_html($package_featured_remaining_listings) ?></span><?php esc_html_e('Featured Remaining: ', 'essential-real-estate') ?>
+                class="badge"><?php echo esc_html($package_featured_remaining_listings) ?></span><?php esc_html_e('Featured Remaining ', 'essential-real-estate') ?>
         </li>
 
         <li class="list-group-item"><span
-                class="badge"><?php echo esc_html($expired_date) ?></span><?php esc_html_e('End Date: ', 'essential-real-estate') ?>
+                class="badge"><?php echo esc_html($expired_date) ?></span><?php esc_html_e('End Date ', 'essential-real-estate') ?>
         </li>
         <li class="list-group-item">
             <a href="<?php echo esc_url($packages_link); ?>"

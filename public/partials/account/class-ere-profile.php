@@ -473,22 +473,6 @@ if (!class_exists('ERE_Profile')) {
             return $info;
         }
 
-        /**
-         * Delete account
-         */
-        public function delete_account_ajax()
-        {
-            check_ajax_referer('ere_delete_profile_ajax_nonce', 'ere_security_delete_profile');
-            $user_id = get_current_user_id();
-            $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-            if (!empty($agent_id) && (get_post_type($agent_id) == 'agent')) {
-                wp_delete_post($agent_id);
-            }
-            wp_delete_user($user_id);
-            echo json_encode(array('success' => true, 'message' => esc_html__('success', 'essential-real-estate')));
-            wp_die();
-        }
-
         public function profile_update($user_id)
         {
             $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);

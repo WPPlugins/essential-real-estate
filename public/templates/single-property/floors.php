@@ -11,7 +11,7 @@ if(count($property_floors)>0): ?>
 	<ul class="nav nav-tabs">
 		<?php foreach ( $property_floors as $floor ): ?>
 			<li <?php if ( $index === 0 ): ?>class="active"<?php endif; ?>><a data-toggle="tab"
-			                                                                  href="#floor-<?php echo esc_attr( $index ); ?>">
+			                                                                  href="#ere-floor-<?php echo esc_attr( $index ); ?>">
 					<?php echo !empty( $floor[ ERE_METABOX_PREFIX . 'floor_name' ] ) ? sanitize_text_field( $floor[ ERE_METABOX_PREFIX . 'floor_name' ] ) : (esc_html__( 'Floor', 'essential-real-estate' ) . ' ' . ($index + 1)) ?></a></li>
 			<?php $index ++; ?>
 		<?php endforeach; ?>
@@ -35,7 +35,7 @@ if(count($property_floors)>0): ?>
 			$floor_description   = $floor[ ERE_METABOX_PREFIX . 'floor_description' ];
 			$gallery_id='ere_floor-'.rand();
 			?>
-			<div id="floor-<?php echo esc_attr( $index ) ?>" class="tab-pane fade<?php if ( $index === 0 ): ?> in active<?php endif; ?>">
+			<div id="ere-floor-<?php echo esc_attr( $index ) ?>" class="tab-pane fade<?php if ( $index === 0 ): ?> in active<?php endif; ?>">
 				<?php if(!empty( $image_src )): ?>
 					<div class="floor-image ere-light-gallery mg-bottom-20">
 						<img src="<?php echo esc_url( $image_src ); ?>" alt="<?php the_title_attribute(); ?>">

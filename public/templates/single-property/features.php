@@ -73,22 +73,22 @@ $additional_fields = ere_render_additional_fields();
     <?php $content = get_the_content(); ?>
     <ul class="nav nav-tabs">
         <li class="active"><a data-toggle="tab"
-                              href="#overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a>
+                              href="#ere-overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a>
         </li>
         <?php if ($property_features): ?>
-            <li><a data-toggle="tab" href="#features"><?php esc_html_e('Features', 'essential-real-estate'); ?></a></li>
+            <li><a data-toggle="tab" href="#ere-features"><?php esc_html_e('Features', 'essential-real-estate'); ?></a></li>
         <?php endif; ?>
         <?php if (!empty($property_video)) : ?>
-            <li><a data-toggle="tab" href="#video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
+            <li><a data-toggle="tab" href="#ere-video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
         <?php endif; ?>
         <?php
         if ((!empty($property_image_360) || !empty($property_virtual_tour)) && ($property_virtual_tour_type == '0' || $property_virtual_tour_type == '1')): ?>
             <li><a data-toggle="tab"
-                   href="#virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a></li>
+                   href="#ere-virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a></li>
         <?php endif; ?>
     </ul>
     <div class="tab-content">
-        <div id="overview" class="tab-pane fade in active">
+        <div id="ere-overview" class="tab-pane fade in active">
             <ul class="list-2-col ere-property-list">
                 <li>
                     <strong><?php esc_html_e('Property ID', 'essential-real-estate'); ?></strong>
@@ -230,7 +230,7 @@ $additional_fields = ere_render_additional_fields();
             </ul>
         </div>
         <?php if ($property_features): ?>
-            <div id="features" class="tab-pane fade in">
+            <div id="ere-features" class="tab-pane fade in">
                 <?php
                 $features_terms_id = array();
                 if (!is_wp_error( $property_features ) ) {
@@ -293,7 +293,7 @@ $additional_fields = ere_render_additional_fields();
             </div>
         <?php endif; ?>
         <?php if (!empty($property_video)) :?>
-            <div id="video" class="tab-pane fade">
+            <div id="ere-video" class="tab-pane fade">
                 <div class="video<?php if (!empty($property_video_image)): ?> video-has-thumb<?php endif; ?>">
                     <div class="entry-thumb-wrap">
                         <?php if (wp_oembed_get($property_video)) : ?>
@@ -327,12 +327,12 @@ $additional_fields = ere_render_additional_fields();
         <?php endif; ?>
         <?php
         if (!empty($property_image_360) && $property_virtual_tour_type == '0') :?>
-            <div id="virtual_tour_360" class="tab-pane fade">
+            <div id="ere-virtual_tour_360" class="tab-pane fade">
                 <iframe width="100%" height="600" scrolling="no" allowfullscreen
                         src="<?php echo ERE_PLUGIN_URL . "public/assets/packages/vr-view/index.html?image=" . esc_url($property_image_360); ?>"></iframe>
             </div>
         <?php elseif (!empty($property_virtual_tour) && $property_virtual_tour_type == '1'): ?>
-            <div id="virtual_tour_360" class="tab-pane fade">
+            <div id="ere-virtual_tour_360" class="tab-pane fade">
                 <?php echo(!empty($property_virtual_tour) ? do_shortcode($property_virtual_tour) : '') ?>
             </div>
         <?php endif; ?>

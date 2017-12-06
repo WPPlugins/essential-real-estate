@@ -116,16 +116,7 @@ if (!class_exists('ERE_Shortcode_Invoice')) {
             $invoices = new WP_Query;
             echo $this->ere_message;
 
-            $my_invoices_columns = apply_filters('ere_my_invoices_columns', array(
-                'id' => esc_html__('Order ID', 'essential-real-estate'),
-                'date' => esc_html__('Purchase Date', 'essential-real-estate'),
-                'type' => esc_html__('Type', 'essential-real-estate'),
-                'item_name' => esc_html__('Item Name', 'essential-real-estate'),
-                'status' => esc_html__('Status', 'essential-real-estate'),
-                'total' => esc_html__('Total', 'essential-real-estate'),
-                'view' => '',
-            ));
-            ere_get_template('invoice/my-invoices.php', array('invoices' => $invoices->query($args), 'max_num_pages' => $invoices->max_num_pages, 'my_invoices_columns' => $my_invoices_columns, 'start_date' => $start_date, 'end_date' => $end_date, 'invoice_status' => $invoice_status, 'invoice_type' => $invoice_type));
+            ere_get_template('invoice/my-invoices.php', array('invoices' => $invoices->query($args), 'max_num_pages' => $invoices->max_num_pages, 'start_date' => $start_date, 'end_date' => $end_date, 'invoice_status' => $invoice_status, 'invoice_type' => $invoice_type));
             wp_reset_postdata();
             return ob_get_clean();
         }

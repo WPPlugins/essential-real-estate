@@ -277,7 +277,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				if ( isset( $_POST['property_video_url'] ) ) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_video_url', sanitize_text_field( $_POST['property_video_url'] ) );
 				}
-				if ( isset( $_POST['property_identity'] ) ) {
+				if ( isset( $_POST['property_identity'] ) && !empty($_POST['property_identity'])) {
 					update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_identity', sanitize_text_field( $_POST['property_identity'] ) );
 				}
 				else

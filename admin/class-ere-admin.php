@@ -76,7 +76,7 @@ if (!class_exists('ERE_Admin')) {
             $caps = array(
                 'create_posts' => 'do_not_allow',
                 'edit_post' => 'edit_user_packages',
-                'delete_posts' => 'do_not_allow'
+                'delete_posts' => 'delete_user_packages'
             );
             return apply_filters('get_user_package_capabilities', $caps);
         }
@@ -90,7 +90,7 @@ if (!class_exists('ERE_Admin')) {
             $caps = array(
                 'create_posts' => 'do_not_allow',
                 'edit_post' => 'edit_invoices',
-                'delete_posts' => 'do_not_allow'
+                'delete_posts' => 'delete_invoices'
             );
             return apply_filters('get_invoice_capabilities', $caps);
         }
@@ -100,7 +100,7 @@ if (!class_exists('ERE_Admin')) {
             $caps = array(
                 'create_posts' => 'do_not_allow',
                 'edit_post' => 'edit_trans_logs',
-                'delete_posts' => 'do_not_allow'
+                'delete_posts' => 'delete_trans_logs'
             );
             return apply_filters('get_trans_log_capabilities', $caps);
         }
@@ -182,6 +182,7 @@ if (!class_exists('ERE_Admin')) {
                 'menu_icon' => 'dashicons-money',
                 'can_export' => true,
                 'capabilities' => $this->get_user_package_capabilities(),
+                'map_meta_cap' => true
             );
             $post_types ['invoice'] = array(
                 'label' => esc_html__('Invoices', 'essential-real-estate'),
@@ -192,6 +193,7 @@ if (!class_exists('ERE_Admin')) {
                 'supports' => array('title', 'excerpt', 'page-attributes'),
                 'menu_icon' => 'dashicons-list-view',
                 'capabilities' => $this->get_invoice_capabilities(),
+                'map_meta_cap' => true
             );
             $post_types ['trans_log'] = array(
                 'label' => esc_html__('Transaction logs', 'essential-real-estate'),
@@ -203,6 +205,7 @@ if (!class_exists('ERE_Admin')) {
                 'menu_icon' => 'dashicons-media-text',
                 'can_export' => true,
                 'capabilities' => $this->get_trans_log_capabilities(),
+                'map_meta_cap' => true
             );
             return apply_filters('ere_register_post_type', $post_types);
         }

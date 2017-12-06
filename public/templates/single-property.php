@@ -27,5 +27,6 @@ do_action( 'ere_after_main_content' );
  *
  * @hooked ere_sidebar_property - 10
  */
+
 do_action('ere_sidebar_property');
 get_footer('ere');

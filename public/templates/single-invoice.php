@@ -27,6 +27,7 @@ do_action('ere_single_invoice_after_main_content');
  *
  * @hooked ere_output_content_wrapper_end - 10 (outputs closing divs for the content)
  */
+
 do_action( 'ere_after_main_content' );
 /**
  * ere_sidebar_invoice hook.

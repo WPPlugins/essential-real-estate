@@ -283,8 +283,6 @@ if (!class_exists('Essential_Real_Estate')) {
 
             $this->loader->add_action('wp_ajax_ere_update_profile_ajax', $profile, 'update_profile_ajax');
 
-            $this->loader->add_action('wp_ajax_ere_delete_account_ajax', $profile, 'delete_account_ajax');
-
             $this->loader->add_action('wp_ajax_ere_change_password_ajax', $profile, 'change_password_ajax');
 
             $this->loader->add_action('wp_ajax_ere_register_user_as_agent_ajax', $profile, 'register_user_as_agent_ajax');

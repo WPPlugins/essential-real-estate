@@ -18,10 +18,10 @@ global $hide_property_fields,$property_data, $property_meta_data;
         <?php
         if (!in_array("property_price", $hide_property_fields)) {
             $enable_price_unit=ere_get_option('enable_price_unit', '1');
-            $price_short_class='col-sm-4';
+            $price_short_class='col-sm-6';
             if($enable_price_unit=='1')
             {
-                $price_short_class='col-sm-2';
+                $price_short_class='col-sm-3';
             }
         ?>
             <div class="<?php echo esc_attr($price_short_class); ?>">
@@ -32,7 +32,7 @@ global $hide_property_fields,$property_data, $property_meta_data;
                 </div>
             </div>
             <?php if($enable_price_unit=='1'){?>
-                <div class="col-sm-2">
+                <div class="col-sm-3">
                     <div class="form-group">
                         <label for="property_price_unit"><?php esc_html_e('Unit', 'essential-real-estate');
                             echo ere_required_field('property_price_unit'); ?></label>
@@ -49,7 +49,7 @@ global $hide_property_fields,$property_data, $property_meta_data;
         <?php
         if (!in_array("property_price_prefix", $hide_property_fields)) {
             ?>
-            <div class="col-sm-4">
+            <div class="col-sm-6">
                 <div class="form-group">
                     <label for="property_price_prefix"><?php esc_html_e( 'Before Price Label (ex: Start From)', 'essential-real-estate' ); echo ere_required_field( 'property_price_prefix' ); ?></label>
                     <input type="text" id="property_price_prefix" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_prefix'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_prefix'][0] ); } ?>" class="form-control" name="property_price_prefix">
@@ -59,7 +59,7 @@ global $hide_property_fields,$property_data, $property_meta_data;
         <?php
         if (!in_array("property_price_postfix", $hide_property_fields)) {
             ?>
-            <div class="col-sm-4">
+            <div class="col-sm-6">
                 <div class="form-group">
                     <label for="property_price_postfix"><?php esc_html_e( 'After Price Label (ex: Per Month)', 'essential-real-estate' ); echo ere_required_field( 'property_price_postfix' ); ?></label>
                     <input type="text" id="property_price_postfix" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_postfix'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_postfix'][0] ); } ?>" class="form-control" name="property_price_postfix">

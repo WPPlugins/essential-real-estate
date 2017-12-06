@@ -61,6 +61,24 @@ if (!class_exists('ERE_Updater')) {
 				$wpdb->query( "UPDATE {$wpdb->termmeta} tm SET tm.meta_key ='property_label_color' WHERE tm.meta_key ='property_labels_color';" );
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
+			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.4.0', '<' ) ) {
+				$args = array(
+					'post_type' => 'property',
+					'posts_per_page' => -1
+				);
+				$properties = new WP_Query($args);
+				if ($properties->have_posts()) :
+					while ($properties->have_posts()): $properties->the_post();
+						$post_id=get_the_ID();
+						$property_identity = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', true);
+						if (empty($property_identity)) {
+							update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_identity', $post_id);
+						}
+					endwhile;
+				endif;
+				wp_reset_postdata();
+				update_option('ere_version', ERE_PLUGIN_VER);
+			}
 		}
 	}
 }

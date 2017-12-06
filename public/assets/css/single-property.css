@@ -765,3 +765,56 @@ ul.walkscore-list li:last-child
 .property-info-tabs #features h4{
 	font-weight: bold;
 }
+/********* Google Map Direction ********/
+.ere-google-map-directions {
+	position: relative;
+}
+
+.ere-google-map-directions .ere-google-map-direction {
+	height: 350px;
+}
+
+.ere-google-map-directions .ere-directions {
+	position: absolute;
+	left: 120px;
+	top: 0;
+	z-index: 1;
+	width: 100%;
+}
+
+.ere-google-map-directions #get-direction {
+	padding-top: 6px;
+	padding-bottom: 6px;
+	height: 34px;
+	vertical-align: bottom;
+}
+.ere-google-map-directions #get-direction:hover {
+	background-color: #fff;
+}
+.ere-google-map-directions #directions-input {
+	background-color: #fff;
+	padding: 0 11px 0 13px;
+	text-overflow: ellipsis;
+	width: 30%;
+	color: #222;
+	height: 34px;
+	vertical-align: bottom;
+}
+
+.ere-google-map-directions #total {
+	display: inline-block;
+	background: #fff;
+	color: #222;
+	font-weight: 500;
+}
+
+@media (max-width: 767px) {
+	.ere-google-map-directions #directions-input {
+		width: 250px;
+	}
+
+	.ere-google-map-directions .ere-directions {
+		left: 10px;
+		top: 40px;
+	}
+}

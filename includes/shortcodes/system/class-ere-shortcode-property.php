@@ -318,16 +318,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 
 			$properties = new WP_Query;
 			echo $this->ere_message;
-
-			$my_properties_columns = apply_filters('ere_my_properties_columns', array(
-				'picture' => esc_html__('Picture', 'essential-real-estate'),
-				'title' => esc_html__('Title', 'essential-real-estate'),
-				'id' => esc_html__('ID', 'essential-real-estate'),
-				'date' => esc_html__('Date Posted', 'essential-real-estate'),
-				'featured' => esc_html__('Featured', 'essential-real-estate'),
-				'status' => '',
-			));
-			ere_get_template('property/my-properties.php', array('properties' => $properties->query($args), 'max_num_pages' => $properties->max_num_pages, 'my_properties_columns' => $my_properties_columns, 'post_status' => $post_status, 'title' => $title, 'property_identity' => $property_identity,'property_status'=>$property_status));
+			ere_get_template('property/my-properties.php', array('properties' => $properties->query($args), 'max_num_pages' => $properties->max_num_pages, 'post_status' => $post_status, 'title' => $title, 'property_identity' => $property_identity,'property_status'=>$property_status));
 			wp_reset_postdata();
 			return ob_get_clean();
 		}
@@ -390,11 +381,8 @@ if (!class_exists('ERE_Shortcode_Property')) {
 			global $wpdb;
 			$table_name         = $wpdb->prefix . 'ere_save_search';
 			$results        = $wpdb->get_results( 'SELECT * FROM ' . $table_name . ' WHERE user_id = ' . $user_id, OBJECT );
-			$my_save_search_columns = apply_filters('ere_my_save_search_columns', array(
-				'title' => esc_html__('Saved Searches', 'essential-real-estate')
-			));
 			echo $this->ere_message;
-			ere_get_template('property/my-save-search.php', array('save_seach' => $results,'my_save_search_columns' => $my_save_search_columns));
+			ere_get_template('property/my-save-search.php', array('save_seach' => $results));
 			return ob_get_clean();
 		}
 		/**

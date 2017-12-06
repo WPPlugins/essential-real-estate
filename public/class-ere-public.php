@@ -62,6 +62,8 @@ if (!class_exists('ERE_Public')) {
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-agent', ERE_PLUGIN_URL . 'public/assets/css/single-agent' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-invoice', ERE_PLUGIN_URL . 'public/assets/css/single-invoice' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'public/assets/css/single-property' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'dashboard', ERE_PLUGIN_URL . 'public/assets/css/dashboard' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
+            wp_register_style(ERE_PLUGIN_PREFIX . 'submit-property', ERE_PLUGIN_URL . 'public/assets/css/submit-property' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
         }
 
         /**
@@ -159,10 +161,6 @@ if (!class_exists('ERE_Public')) {
             //Property
             wp_register_script(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property' . $min_suffix . '.js', array('jquery', 'plupload', 'jquery-ui-sortable', 'jquery-validate', 'jquery-geocomplete'), ERE_PLUGIN_VER, true);
 
-            $property_req_fields = ere_get_option('required_fields',array('property_title', 'property_type', 'property_price', 'property_map_address'));
-            if (!is_array($property_req_fields)) {
-                $property_req_fields = array();
-            }
             $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
             $google_map_style = ere_get_option('googlemap_style', '');
             $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
@@ -175,7 +173,7 @@ if (!class_exists('ERE_Public')) {
                     $map_icons_path_marker=$default_marker['url'];
                 }
             }
-            $property_data = array(
+            wp_localize_script(ERE_PLUGIN_PREFIX . 'property', 'ere_property_vars', array(
                 'ajax_url' => ERE_AJAX_URL,
                 'googlemap_zoom_level'=>$googlemap_zoom_level,
                 'google_map_style'=>$google_map_style,
@@ -195,6 +193,14 @@ if (!class_exists('ERE_Public')) {
                 'floor_image_text' => esc_html__('Floor Image', 'essential-real-estate'),
                 'floor_description_text' => esc_html__('Floor Description', 'essential-real-estate'),
                 'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
+                'ere_metabox_prefix' => ERE_METABOX_PREFIX,
+            ));
+            wp_register_script(ERE_PLUGIN_PREFIX . 'property_steps', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property-steps' . $min_suffix . '.js', array('jquery','jquery-validate',ERE_PLUGIN_PREFIX . 'property'), ERE_PLUGIN_VER, true);
+            $property_req_fields = ere_get_option('required_fields',array('property_title', 'property_type', 'property_price', 'property_map_address'));
+            if (!is_array($property_req_fields)) {
+                $property_req_fields = array();
+            }
+            wp_localize_script(ERE_PLUGIN_PREFIX . 'property_steps', 'ere_property_steps_vars', array(
                 'property_title' => in_array("property_title", $property_req_fields),
                 'property_type' => in_array("property_type", $property_req_fields),
                 'property_label' => in_array("property_label", $property_req_fields),
@@ -209,10 +215,7 @@ if (!class_exists('ERE_Public')) {
                 'property_garage' => in_array("property_garage", $property_req_fields),
                 'property_year' => in_array("property_year", $property_req_fields),
                 'property_address' => in_array("property_map_address", $property_req_fields),
-                'ere_metabox_prefix' => ERE_METABOX_PREFIX,
-            );
-            wp_localize_script(ERE_PLUGIN_PREFIX . 'property', 'ere_property_vars', $property_data);
-
+            ));
             //Payment
             wp_register_script(ERE_PLUGIN_PREFIX . 'payment', ERE_PLUGIN_URL . 'public/assets/js/payment/ere-payment' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
             $payment_data = array(

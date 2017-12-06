@@ -105,38 +105,6 @@
                 });
             });
 
-            $('#ere_delete_account').on('click', function () {
-                var $this = $(this);
-                var $alert_title=$this.text();
-                ERE.confirm_dialog($alert_title, confirm_delete_msg, function () {
-                    var ere_security_delete_profile = $("#ere_security_delete_profile").val();
-                    $.ajax({
-                        type: 'post',
-                        url: ajax_url,
-                        dataType: 'json',
-                        data: {
-                            'action': 'ere_delete_account_ajax',
-                            'ere_security_delete_profile': ere_security_delete_profile
-                        },
-                        beforeSend: function () {
-                            ERE.show_loading();
-                        },
-                        success: function (response) {
-                            if (response.success) {
-                                window.location.href = ere_site_url;
-                            } else {
-                                ERE.close_loading(0);
-                                ERE.popup_alert('fa fa-exclamation-triangle',$alert_title,response.message );
-                            }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            ERE.close_loading(0);
-                            ERE.popup_alert('fa fa-exclamation-triangle',$alert_title,err.Message );
-                        }
-                    });
-                });
-            });
             $('#ere_user_as_agent').on('click', function () {
                 var $this = $(this);
                 var $alert_title=$this.text();
@@ -212,7 +180,7 @@
              *  initialize uploader
              * ------------------------------------------------------------------*/
             var uploader = new plupload.Uploader({
-                browse_button: 'select-profile-image',
+                browse_button: 'ere_select_profile_image',
                 file_data_name: 'ere_upload_file',
                 container: 'ere-profile-plupload-container',
                 multi_selection: false,

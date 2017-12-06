@@ -51,7 +51,7 @@ if(!is_user_logged_in()):?>
                 endif;
                 if ($permalink = ere_get_permalink('submit_property')) : ?>
                     <li class="list-group-item">
-                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-plus-circle accent-color"></i><?php esc_html_e('Add New Property', 'essential-real-estate'); ?></a></li>
+                        <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-plus-circle accent-color"></i><?php esc_html_e('Submit New Property', 'essential-real-estate'); ?></a></li>
                 <?php endif;
             endif;
             $enable_favorite = ere_get_option('enable_favorite_property', 1);

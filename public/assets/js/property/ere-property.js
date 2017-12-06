@@ -3,6 +3,8 @@
     $(document).ready(function ($) {
         if (typeof ere_property_vars !== "undefined") {
             var ajax_url = ere_property_vars.ajax_url,
+                css_class_wrap = '.property-manager-form',
+                ere_metabox_prefix = ere_property_vars.ere_metabox_prefix,
                 googlemap_zoom_level = ere_property_vars.googlemap_zoom_level,
                 google_map_style = ere_property_vars.google_map_style,
                 googlemap_marker_icon = ere_property_vars.googlemap_marker_icon,
@@ -11,7 +13,6 @@
                 fileTypeTitle = ere_property_vars.fileTypeTitle,
                 max_property_images = ere_property_vars.max_property_images,
                 image_max_file_size = ere_property_vars.image_max_file_size;
-            var css_class_wrap = '.property-manager-form';
 
             var floor_name_text = ere_property_vars.floor_name_text,
                 floor_size_text = ere_property_vars.floor_size_text,
@@ -23,100 +24,6 @@
                 floor_image_text = ere_property_vars.floor_image_text,
                 floor_description_text = ere_property_vars.floor_description_text,
                 floor_upload_text = ere_property_vars.floor_upload_text;
-
-            var property_title = ere_property_vars.property_title,
-                property_price_short = ere_property_vars.property_price,
-                property_type = ere_property_vars.property_type,
-                property_label = ere_property_vars.property_label,
-                property_price_prefix = ere_property_vars.property_price_prefix,
-                property_price_postfix = ere_property_vars.property_price_postfix,
-                property_rooms = ere_property_vars.property_rooms,
-                property_bedrooms = ere_property_vars.property_bedrooms,
-                property_bathrooms = ere_property_vars.property_bathrooms,
-                property_size = ere_property_vars.property_size,
-                property_land = ere_property_vars.property_land,
-                property_garage = ere_property_vars.property_garage,
-                property_year = ere_property_vars.property_year,
-                property_address = ere_property_vars.property_address,
-                ere_metabox_prefix = ere_property_vars.ere_metabox_prefix;
-
-            var ere_validation = function (field_required) {
-                return (field_required == 1);
-            };
-            /* Validate Submit Property Form */
-
-            $('#submit_property_form').validate({
-                rules: {
-                    property_title: {
-                        required: ere_validation(property_title)
-                    },
-                    property_price_short: {
-                        required: ere_validation(property_price_short),
-                        number: true
-                    },
-                    property_type: {
-                        required: ere_validation(property_type)
-                    },
-                    property_label: {
-                        required: ere_validation(property_label)
-                    },
-                    property_price_prefix: {
-                        required: ere_validation(property_price_prefix)
-                    },
-                    property_price_postfix: {
-                        required: ere_validation(property_price_postfix)
-                    },
-                    property_size: {
-                        required: ere_validation(property_size),
-                        number: true
-                    },
-                    property_land: {
-                        required: ere_validation(property_land),
-                        number: true
-                    },
-                    property_rooms: {
-                        required: ere_validation(property_rooms),
-                        number: true
-                    },
-                    property_bedrooms: {
-                        required: ere_validation(property_bedrooms),
-                        number: true
-                    },
-                    property_bathrooms: {
-                        required: ere_validation(property_bathrooms),
-                        number: true
-                    },
-                    property_garage: {
-                        required: ere_validation(property_garage),
-                        number: true
-                    },
-                    property_year: {
-                        required: ere_validation(property_year),
-                        number: true
-                    },
-                    property_map_address: {
-                        required: ere_validation(property_address)
-                    }
-                },
-                messages: {
-                    property_title: "",
-                    property_des: "",
-                    property_price_short: "",
-                    property_rooms: "",
-                    property_bedrooms: "",
-                    property_bathrooms: "",
-                    property_size: "",
-                    property_map_address: "",
-                    property_type: "",
-                    property_label: "",
-                    property_price_prefix: "",
-                    property_price_postfix: "",
-                    property_land: "",
-                    property_garage: "",
-                    property_year: ""
-                }
-            });
-
             var ere_geocomplete_map = function () {
                 var property_form = $('input[name="property_form"]').val();
                 var styles = [];
@@ -137,9 +44,14 @@
                         draggable: true,
                         icon: googlemap_marker_icon
                     }
-                }).one("geocode:result", function () {
-
+                }).one("geocode:result", function (event, result) {
+                    var map = $("#geocomplete").geocomplete("map");
+                    google.maps.event.addListenerOnce(map, 'idle', function() {
+                        google.maps.event.trigger(map, 'resize');
+                        map.setCenter(result.geometry.location);
+                    });
                 });
+
                 $("#geocomplete").bind("geocode:dragged", function (event, latLng) {
                     $("input[name=lat]").val(latLng.lat());
                     $("input[name=lng]").val(latLng.lng());
@@ -518,7 +430,7 @@
 
                 /* initialize uploader */
                 var uploader = new plupload.Uploader({
-                    browse_button: 'select-images',          // this can be an id of a DOM element or the DOM element itself
+                    browse_button: 'ere_select_gallery_images',          // this can be an id of a DOM element or the DOM element itself
                     file_data_name: 'property_upload_file',
                     container: 'ere-gallery-plupload-container',
                     drop_element: 'ere-gallery-plupload-container',
@@ -584,7 +496,7 @@
             var ere_image_360 = function () {
 
                 var uploader_image_360 = new plupload.Uploader({
-                    browse_button: 'select-images-360',
+                    browse_button: 'ere_select_images_360',
                     file_data_name: 'property_upload_file',
                     container: 'ere-image-360-plupload-container',
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
