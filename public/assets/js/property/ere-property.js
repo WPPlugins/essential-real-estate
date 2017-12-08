@@ -2,6 +2,12 @@
     'use strict';
     $(document).ready(function ($) {
         if (typeof ere_property_vars !== "undefined") {
+            var dtGlobals = {}; // Global storage
+            dtGlobals.isMobile	= (/(Android|BlackBerry|iPhone|iPad|Palm|Symbian|Opera Mini|IEMobile|webOS)/.test(navigator.userAgent));
+            dtGlobals.isAndroid	= (/(Android)/.test(navigator.userAgent));
+            dtGlobals.isiOS		= (/(iPhone|iPod|iPad)/.test(navigator.userAgent));
+            dtGlobals.isiPhone	= (/(iPhone|iPod)/.test(navigator.userAgent));
+            dtGlobals.isiPad	= (/(iPad|iPod)/.test(navigator.userAgent));
             var ajax_url = ere_property_vars.ajax_url,
                 css_class_wrap = '.property-manager-form',
                 ere_metabox_prefix = ere_property_vars.ere_metabox_prefix,
@@ -30,7 +36,8 @@
                 if (google_map_style !== '') {
                     styles = JSON.parse(google_map_style);
                 }
-                $("#geocomplete").geocomplete({
+                var geocomplete = $("#geocomplete");
+                geocomplete.geocomplete({
                     map: ".map_canvas",
                     details: "form",
                     country: googlemap_default_country,
@@ -45,27 +52,32 @@
                         icon: googlemap_marker_icon
                     }
                 }).one("geocode:result", function (event, result) {
-                    var map = $("#geocomplete").geocomplete("map");
+                    var map = geocomplete.geocomplete("map");
                     google.maps.event.addListenerOnce(map, 'idle', function() {
                         google.maps.event.trigger(map, 'resize');
                         map.setCenter(result.geometry.location);
                     });
                 });
-
-                $("#geocomplete").bind("geocode:dragged", function (event, latLng) {
+                geocomplete.bind("geocode:dragged", function (event, latLng) {
                     $("input[name=lat]").val(latLng.lat());
                     $("input[name=lng]").val(latLng.lng());
                     $("#reset").show();
                 });
+                geocomplete.on('focus',function(){
+                    var map = geocomplete.geocomplete("map");
+                    google.maps.event.trigger(map, 'resize');
+                });
                 $("#reset").on('click', function () {
-                    $("#geocomplete").geocomplete("resetMarker");
+                    geocomplete.geocomplete("resetMarker");
                     $("#reset").hide();
                     return false;
                 });
-
                 $("#find").on('click', function (e) {
                     e.preventDefault();
-                    $("#geocomplete").trigger("geocode");
+                    geocomplete.trigger("geocode");
+                });
+                $(window).load(function () {
+                    geocomplete.trigger("geocode");
                 });
             };
             ere_geocomplete_map();
@@ -244,7 +256,87 @@
                     ere_execute_floor_order();
                 }
             });
+            // Floor image
+            var vars_plupload = {};
+            var ere_floor_images = function (index) {
+                vars_plupload['id' + index] = new plupload.Uploader({
+                    browse_button:  'ere-floor-'+index,
+                    file_data_name: 'property_upload_file',
+                    container: 'ere-floor-plupload-container-'+index,
+                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
+                    filters: {
+                        mime_types: [
+                            {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
+                        ],
+                        max_file_size: image_max_file_size,
+                        prevent_duplicates: true
+                    }
+                });
+                vars_plupload['id' + index].init();
 
+                vars_plupload['id' + index].bind('FilesAdded', function (up, files) {
+                    var maxfiles = max_property_images;
+                    if (up.files.length > maxfiles) {
+                        up.splice(maxfiles);
+                        alert('no more than ' + maxfiles + ' file(s)');
+                        return;
+                    }
+                    up.refresh();
+                    vars_plupload['id' + index].start();
+                });
+                vars_plupload['id' + index].bind('Error', function (up, err) {
+                    document.getElementById('ere-floor-errors-log-'+index).innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                });
+                vars_plupload['id' + index].bind('FileUploaded', function (up, file, ajax_response) {
+                    var response = $.parseJSON(ajax_response.response);
+                    if (response.success) {
+                        $('#ere-floor-plupload-container-' + index).find('.ere_floor_image_url').val(response.full_image);
+                        $('#ere-floor-plupload-container-' + index).find('.ere_floor_image_id').val(response.attachment_id);
+                    }
+                });
+            };
+            ere_floor_images("0");
+
+            var ere_remove_floor = function () {
+                $('.remove-floors-row', css_class_wrap).on('click', function (event) {
+                    event.preventDefault();
+                    var $this = $(this),
+                        parent = $this.closest('.add-sort-table'),
+                        button_add = parent.find('#add-floors-row'),
+                        increment = parseInt(button_add.data('increment')) - 1;
+
+                    $this.closest('tr').remove();
+                    button_add.data('increment', increment);
+                    button_add.attr('data-increment', increment);
+                    ere_execute_floor_order();
+                });
+            };
+            ere_remove_floor();
+
+            var ere_execute_floor = function () {
+                var $this = $('[name="floors_enable"][checked]', '.property-floors-control'),
+                    enable_val = $this.val(),
+                    floor_data = $this.closest('.property-floors-control').next('.property-floors-data');
+                if (enable_val == 1) {
+                    floor_data.slideDown('slow');
+                } else if (enable_val == 0) {
+                    floor_data.slideUp('slow');
+                }
+                $('input[name="floors_enable"]', '.property-floors-control').each(function () {
+                    $(this).on('click', function () {
+                        enable_val = $(this).val();
+                        if (enable_val == 1) {
+                            floor_data.slideDown('slow');
+                            if(dtGlobals.isiOS) {
+                                ere_floor_images("0");
+                            }
+                        } else if (enable_val == 0) {
+                            floor_data.slideUp('slow');
+                        }
+                    });
+                });
+            };
+            ere_execute_floor();
             $('#add-floors-row').on('click', function (e) {
                 e.preventDefault();
 
@@ -307,10 +399,10 @@
                     '<div class="col-sm-6">' +
                     '<div class="form-group">' +
                     '<label for="' + ere_metabox_prefix + 'floor_image_url_' + row_num + '">' + floor_image_text + '</label>' +
-                    '<div id="ere-floor-plupload-container" class="file-upload-block">' +
+                    '<div id="ere-floor-plupload-container-' + row_num + '" class="file-upload-block">' +
                     '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_image][url]" type="text" id="' + ere_metabox_prefix + 'floor_image_url_' + row_num + '" class="ere_floor_image_url form-control">' +
                     '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_image][id]" type="hidden" id="' + ere_metabox_prefix + 'floor_image_id_' + row_num + '" class="ere_floor_image_id">' +
-                    '<button id="' + row_num + '" style="position: absolute" title="' + floor_upload_text + '" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>' +
+                    '<button type="button" id="ere-floor-' + row_num + '" style="position: absolute" title="' + floor_upload_text + '" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>' +
                     '</div>' +
                     '<div id="ere-floor-errors-log"></div>' +
                     '</div>' +
@@ -331,46 +423,8 @@
 
                 $('#ere_floors').append(new_floor);
                 ere_remove_floor();
-                ere_floor_images();
+                ere_floor_images(row_num);
             });
-
-            var ere_remove_floor = function () {
-                $('.remove-floors-row', css_class_wrap).on('click', function (event) {
-                    event.preventDefault();
-                    var $this = $(this),
-                        parent = $this.closest('.add-sort-table'),
-                        button_add = parent.find('#add-floors-row'),
-                        increment = parseInt(button_add.data('increment')) - 1;
-
-                    $this.closest('tr').remove();
-                    button_add.data('increment', increment);
-                    button_add.attr('data-increment', increment);
-                    ere_execute_floor_order();
-                });
-            };
-            ere_remove_floor();
-
-            var ere_execute_floor = function () {
-                var $this = $('[name="floors_enable"][checked]', '.property-floors-control'),
-                    enable_val = $this.val(),
-                    floor_data = $this.closest('.property-floors-control').next('.property-floors-data');
-                if (enable_val == 1) {
-                    floor_data.slideDown('slow');
-                } else if (enable_val == 0) {
-                    floor_data.slideUp('slow');
-                }
-                $('input[name="floors_enable"]', '.property-floors-control').each(function () {
-                    $(this).on('click', function () {
-                        enable_val = $(this).val();
-                        if (enable_val == 1) {
-                            floor_data.slideDown('slow');
-                        } else if (enable_val == 0) {
-                            floor_data.slideUp('slow');
-                        }
-                    });
-                });
-            };
-            ere_execute_floor();
             // Property Thumbnails
             var ere_property_gallery_event = function () {
 
@@ -538,55 +592,6 @@
                 });
             };
             ere_image_360();
-            // Floor image
-            var ere_floor_images = function () {
-
-                var uploader_floor = new plupload.Uploader({
-                    browse_button: '0',
-                    file_data_name: 'property_upload_file',
-                    container: 'ere-floor-plupload-container',
-                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
-                    filters: {
-                        mime_types: [
-                            {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
-                        ],
-                        max_file_size: image_max_file_size,
-                        prevent_duplicates: true
-                    }
-                });
-                uploader_floor.init();
-
-                uploader_floor.bind('FilesAdded', function (up, files) {
-                    var maxfiles = max_property_images;
-                    if (up.files.length > maxfiles) {
-                        up.splice(maxfiles);
-                        alert('no more than ' + maxfiles + ' file(s)');
-                        return;
-                    }
-                    plupload.each(files, function (file) {
-
-                    });
-                    up.refresh();
-                    uploader_floor.start();
-                });
-                uploader_floor.bind('Error', function (up, err) {
-                    document.getElementById('ere-floor-errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
-                });
-                var current_button_id;
-                uploader_floor.bind('FileUploaded', function (up, file, ajax_response) {
-                    var response = $.parseJSON(ajax_response.response);
-                    if (response.success) {
-                        $('#' + current_button_id).parents('tr').find('.ere_floor_image_url').val(response.full_image);
-                        $('#' + current_button_id).parents('tr').find('.ere_floor_image_id').val(response.attachment_id);
-                    }
-                });
-                $('.ere_floorsImg', css_class_wrap).mouseenter(function () {
-                    current_button_id = $(this).attr('id');
-                    uploader_floor.setOption("browse_button", $(this).attr('id'));
-                    uploader_floor.refresh();
-                });
-            };
-            ere_floor_images();
 
             var ere_get_states_by_country = function () {
                 var $this = $(".ere-property-country-ajax", css_class_wrap);
@@ -710,9 +715,14 @@
             $(".ere-property-city-ajax", css_class_wrap).on('change', function () {
                 ere_get_neighborhoods_by_city();
             });
+
+            $(".ere-property-multi-step").find('.ere-btn-next').on('click', function () {
+                if(dtGlobals.isiOS) {
+                    ere_property_gallery_images();
+                    ere_image_360();
+                    ere_floor_images("0");
+                }
+            });
         }
-    });
-    $(window).load(function () {
-        $("#geocomplete").trigger("geocode");
     });
 })(jQuery);

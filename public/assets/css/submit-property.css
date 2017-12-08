@@ -99,6 +99,7 @@
 	height: 100%;
 	width: 44px;
 	padding: 0;
+	position: absolute;
 }
 .file-upload-block button i
 {
@@ -206,9 +207,6 @@ button.ere-btn-arrow.active,button.ere-btn-arrow:hover {
 }
 button.ere-btn-arrow.active:after,button.ere-btn-arrow:hover:after {
 	border-left-color: #fb6a19;
-}
-.form-control.error,.form-control.error:focus,.form-control.error:active {
-	border: 1px solid red !important;
 }
 .ere-property-multi-step fieldset {
 	display: none;

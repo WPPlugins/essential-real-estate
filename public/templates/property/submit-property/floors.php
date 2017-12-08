@@ -109,7 +109,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                         <label
                                             for="<?php echo ERE_METABOX_PREFIX ?>floor_image_url_0"><?php esc_html_e('Floor Image', 'essential-real-estate'); ?></label>
 
-                                        <div id="ere-floor-plupload-container" class="file-upload-block">
+                                        <div id="ere-floor-plupload-container-0" class="file-upload-block">
                                             <input
                                                 name="<?php echo ERE_METABOX_PREFIX ?>floors[0][<?php echo ERE_METABOX_PREFIX ?>floor_image][url]"
                                                 type="text"
@@ -118,9 +118,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             <input type="hidden" class="ere_floor_image_id"
                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[0][<?php echo ERE_METABOX_PREFIX ?>floor_image][id]"
                                                    value="" id="<?php echo ERE_METABOX_PREFIX ?>floor_image_id_0"/>
-                                            <button id="0" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
+                                            <button type="button" id="ere-floor-0" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
                                         </div>
-                                        <div id="ere-floor-errors-log"></div>
+                                        <div id="ere-floor-errors-log-0"></div>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
@@ -145,7 +145,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <td colspan="3">
                         <div class="row">
                             <div class="col-sm-12 text-center">
-                                <button id="add-floors-row" data-increment="0" class="btn btn-primary"><i
+                                <button type="button" id="add-floors-row" data-increment="0" class="btn btn-primary"><i
                                         class="fa fa-plus"></i> <?php esc_html_e('Add More', 'essential-real-estate'); ?>
                                 </button>
                             </div>

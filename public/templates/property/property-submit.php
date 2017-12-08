@@ -51,7 +51,6 @@ if ($form == 'edit-property') {
 }
 wp_enqueue_script('plupload');
 wp_enqueue_script('jquery-ui-sortable');
-wp_enqueue_script('jquery-validate');
 wp_enqueue_script('jquery-geocomplete');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_steps');

@@ -22,18 +22,18 @@ if($redirect!='my_profile')
 ?>
 <div class="ere-login-wrap">
     <div id="ere_messages_login" class="ere_messages message"></div>
-    <form method="post" enctype="multipart/form-data">
+    <form class="ere-login" method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
-            <input id="login_username" name="username" class="form-control control-icon"
+            <input id="login_user_login" name="user_login" class="form-control control-icon"
                    placeholder="<?php esc_html_e('Username', 'essential-real-estate'); ?>" type="text"/>
         </div>
         <div class="form-group control-password">
-            <input id="password" name="password" class="form-control control-icon"
+            <input name="user_password" class="form-control control-icon"
                    placeholder="<?php esc_html_e('Password', 'essential-real-estate'); ?>" type="password"/>
         </div>
         <div class="checkbox">
             <label>
-                <input name="remember" id="remember" type="checkbox">
+                <input name="remember" type="checkbox">
                 <?php esc_html_e('Remember me', 'essential-real-estate'); ?>
             </label>
         </div>

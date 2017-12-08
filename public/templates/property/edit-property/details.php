@@ -281,7 +281,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <tr>
                     <td></td>
                     <td colspan="3">
-                        <button data-increment="<?php echo esc_attr($additional_features - 1); ?>"
+                        <button type="button" data-increment="<?php echo esc_attr($additional_features - 1); ?>"
                                 class="add-additional-feature"><i
                                 class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
                     </td>

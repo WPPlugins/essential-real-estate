@@ -1603,7 +1603,7 @@
     background: transparent;
     height: 55px;
     line-height: 55px;
-    padding: 0 40px 0 0;
+    padding: 0 40px 0 10px;
     color: #787878;
     font-weight: 400;
     border: none;
@@ -1982,4 +1982,7 @@ ul.ere-property-list li:nth-child(odd) {
 }
 .ere_payment_stripe button {
     display: none !important;
+}
+.form-control.error,.form-control.error:focus,.form-control.error:active {
+    border: 1px solid red !important;
 }

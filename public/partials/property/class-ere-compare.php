@@ -78,7 +78,7 @@ if (!class_exists('ERE_Compare')) {
                                          height="<?php echo esc_attr($height) ?>"
                                          src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt=""
                                          title="">
-                                    <button class="compare-property-remove"><i class="fa fa-times"></i></button>
+                                    <button type="button" class="compare-property-remove"><i class="fa fa-times"></i></button>
                                 </div>
                             <?php endif; ?>
 						<?php endforeach; ?>
@@ -86,7 +86,7 @@ if (!class_exists('ERE_Compare')) {
                         <button type="button"
                                 class="btn btn-primary btn-xs compare-properties-button"><?php esc_html_e('Compare', 'essential-real-estate'); ?></button>
 					</div>
-                    <button class="btn btn-primary listing-btn"><i class="fa fa-angle-left"></i></button>
+                    <button type="button" class="btn btn-primary listing-btn"><i class="fa fa-angle-left"></i></button>
                 <?php endif; ?>
             </div>
             <?php

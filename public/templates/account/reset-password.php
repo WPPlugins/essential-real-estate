@@ -14,7 +14,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'login');
     <div id="ere_messages_reset_password" class="ere_messages message"></div>
     <form method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
-            <input name="user_login" id="user_login" class="form-control control-icon"
+            <input name="user_login" id="reset_password_user_login" class="form-control control-icon"
                    placeholder="<?php esc_html_e('Enter your username or email', 'essential-real-estate'); ?>">
             <?php wp_nonce_field('ere_reset_password_ajax_nonce', 'ere_security_reset_password'); ?>
             <input type="hidden" name="action" id="reset_password_action" value="ere_reset_password_ajax">

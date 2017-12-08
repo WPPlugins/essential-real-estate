@@ -207,7 +207,7 @@ $measurement_units = ere_get_measurement_units();
                 <tr>
                     <td></td>
                     <td colspan="3">
-                        <button data-increment="-1" class="add-additional-feature"><i
+                        <button type="button" data-increment="-1" class="add-additional-feature"><i
                                 class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
                     </td>
                 </tr>

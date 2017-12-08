@@ -26,8 +26,8 @@ global $hide_property_fields;
                 <i class="fa fa-cloud-upload"></i> <?php esc_html_e('Drag and drop images here', 'essential-real-estate'); ?>
             </h4>
             <h4><?php esc_html_e('or', 'essential-real-estate'); ?></h4>
-            <a id="ere_select_gallery_images" href="javascript:;"
-               class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></a>
+            <button type="button" id="ere_select_gallery_images"
+               class="btn btn-primary"><?php esc_html_e('Select Images', 'essential-real-estate'); ?></button>
         </div>
         <div id="ere-gallery-errors-log"></div>
         <div class="row">
@@ -47,7 +47,7 @@ global $hide_property_fields;
                         type="text"
                         id="image_360_url"
                         class="ere_image_360_url form-control" value="">
-                    <button id="ere_select_images_360" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_image360"><i class="fa fa-file-image-o"></i></button>
+                    <button type="button" id="ere_select_images_360" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_image360"><i class="fa fa-file-image-o"></i></button>
                     <input type="hidden" class="ere_image_360_id"
                            name="property_image_360_id"
                            value="" id="ere_image_360_id"/>

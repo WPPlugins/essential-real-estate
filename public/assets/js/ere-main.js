@@ -10,6 +10,7 @@ var ERE = ERE || {};
         thousands_sep= ere_main_vars.thousands_sep;
     ERE = {
         init: function () {
+            this.register_pattern_validator();
             this.favorite();
             this.tooltip();
 
@@ -25,6 +26,17 @@ var ERE = ERE || {};
             var $property_sync_wrap = $('.pagination-image.ere-property-slider');
             this.sync_property_carousel($property_sync_wrap);
             this.light_gallery();
+        },
+        register_pattern_validator: function(){
+            $.validator.addMethod("pattern", function (value, element, param) {
+                if (this.optional(element)) {
+                    return true;
+                }
+                if (typeof param === "string") {
+                    param = new RegExp("^(?:" + param + ")$");
+                }
+                return param.test(value);
+            }, "Invalid format.");
         },
         number_format: function(number,decimal) {
             decimal = (typeof decimal !== 'undefined') ?  decimal : decimals;

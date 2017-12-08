@@ -127,7 +127,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                 <label
                                                     for="<?php echo ERE_METABOX_PREFIX ?>floor_image_url_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Image', 'essential-real-estate'); ?></label>
 
-                                                <div id="ere-floor-plupload-container" class="file-upload-block">
+                                                <div id="ere-floor-plupload-container-<?php echo intval($row_num); ?>" class="file-upload-block">
                                                     <input
                                                         name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_image][url]"
                                                         type="text"
@@ -138,9 +138,9 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                            name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_image][id]"
                                                            value="<?php echo sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_image']['id']); ?>"
                                                            id="<?php echo ERE_METABOX_PREFIX ?>floor_image_id_<?php echo intval($row_num); ?>"/>
-                                                    <button id="<?php echo intval($row_num); ?>" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
+                                                    <button type="button" id="ere-floor-<?php echo intval($row_num); ?>" style="position: absolute" title="<?php esc_html_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
                                                 </div>
-                                                <div id="ere-floor-errors-log"></div>
+                                                <div id="ere-floor-errors-log-<?php echo intval($row_num); ?>"></div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
@@ -170,7 +170,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                     <td colspan="3">
                         <div class="row">
                             <div class="col-sm-12 text-center">
-                                <button id="add-floors-row" data-increment="<?php echo esc_attr($row_num - 1); ?>"
+                                <button type="button" id="add-floors-row" data-increment="<?php echo esc_attr($row_num - 1); ?>"
                                         class="btn btn-primary"><i
                                         class="fa fa-plus"></i> <?php esc_html_e('Add More', 'essential-real-estate'); ?>
                                 </button>

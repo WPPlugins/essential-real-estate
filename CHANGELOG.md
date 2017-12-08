@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.4.1 - December 07, 2017
+** New: Validation input data by jquery in Login, Register and Update Profile form.
+** Fix: Upload image from iphone safari & Geocoding and Places Autocomplete problems
+
 #### 1.4.0 - December 06, 2017
 ** New: Submit Property by Steps
 ** New: Change the layout of User Dashboard
