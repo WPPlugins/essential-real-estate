@@ -818,3 +818,22 @@ ul.walkscore-list li:last-child
 		top: 40px;
 	}
 }
+.property-attachments .media-thumb{
+	float: left;
+	width: 34px;
+}
+.property-attachments .media-info{
+	line-height: 1;
+	overflow: hidden;
+	padding: 0 0 0 15px;
+}
+.property-attachments .media-info strong{
+	margin-bottom: 15px;
+	display: block;
+}
+.property-attachments .media-info a{
+	text-decoration: underline;
+}
+.media-thumb-wrap {
+	margin-bottom: 15px;
+}

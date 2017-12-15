@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.9.1
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,7 +62,7 @@ FREE plugins but already all PREMIUM FEATURES.
 * Multiple Listing Layouts
 * Fully Responsive
 * Gallery, Video, 360 Virtual Tour, ...
-* Contact Agent
+* Contact Agent, Contact Agency
 * Private Note
 * Compatible With Visual Composer plugin
 * Compatible With WPML plugin
@@ -95,8 +95,12 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 1.4.2 =
+* New: Allow to upload file documents (Config file size, file type, maximum number of files in Real Estate Option)
+* Fix: Google Map partially grey on load Edit Property page via frontend
+
 = 1.4.1 =
-* New: Validation input data by jquery in Login, Register and Update Profile form.
+* New: Validation input data by jquery in Login, Register and Update Profile form
 * Fix: Upload image from iphone safari & Geocoding and Places Autocomplete problems
 
 = 1.4.0 =

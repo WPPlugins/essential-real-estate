@@ -1,0 +1,35 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
+$property_attachment_arg =  get_post_meta( get_the_ID(),ERE_METABOX_PREFIX. 'property_attachments', false );
+$property_attachments=(isset($property_attachment_arg) && is_array($property_attachment_arg) && count( $property_attachment_arg ) > 0)? $property_attachment_arg[0]: '';
+$property_attachments = explode('|', $property_attachments);
+$property_attachments = array_unique($property_attachments);
+if($property_attachment_arg && !empty($property_attachments[0])):?>
+	<div class="ere-heading-style2 mg-bottom-35 text-left">
+		<h2><?php esc_html_e( 'File Attachments', 'essential-real-estate' ); ?></h2>
+	</div>
+	<div class="property-attachments mg-bottom-45 sm-mg-bottom-25 row">
+		<?php
+		foreach ($property_attachments as $attach_id):
+			$attach_url = wp_get_attachment_url( $attach_id );
+			$file_type          = wp_check_filetype( $attach_url);
+			$file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
+			$thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
+			$file_name          = basename($attach_url);
+			?>
+			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap">
+				<figure class="media-thumb">
+					<img src="<?php echo $thumb_url ?>" alt="">
+				</figure>
+				<div class="media-info">
+					<strong><?php echo $file_name ?></strong>
+					<a href="<?php echo $attach_url; ?>"><?php esc_html_e( 'Download', 'essential-real-estate' ); ?></a>
+				</div>
+			</div>
+			<?php
+		endforeach;
+		?>
+	</div>
+<?php endif;?>

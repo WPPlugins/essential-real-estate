@@ -607,6 +607,18 @@ if (!class_exists('ERE_Admin')) {
                         )
                     ),
                     array(
+                        'id' => "{$meta_prefix}documents_tab",
+                        'title' => esc_html__('File Attachments', 'essential-real-estate'),
+                        'icon' => 'dashicons-media-default',
+                        'fields' => array(
+                            array(
+                                'id' => "{$meta_prefix}property_attachments",
+                                'title' => esc_html__('File Attachments', 'essential-real-estate'),
+                                'type' => 'file',
+                            ),
+                        )
+                    ),
+                    array(
                         'id' => "{$meta_prefix}video_tab",
                         'title' => esc_html__('Property Video', 'essential-real-estate'),
                         'icon' => 'dashicons-video-alt3',
@@ -2259,7 +2271,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'max_property_images',
                                     'type' => 'text',
                                     'title' => esc_html__('Maximum Images', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Maximum images allowed for single property.', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum number of images allowed for single property.', 'essential-real-estate'),
                                     'default' => '10',
                                     'required' => array(
                                         array(
@@ -2272,8 +2284,47 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'image_max_file_size',
                                     'type' => 'text',
                                     'title' => esc_html__('Maximum File Size', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Maximum upload image size. For example 10kb, 500kb, 1mb, 10m, 100mb', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum upload image file size. For example 10kb, 500kb, 1mb, 10m, 100mb', 'essential-real-estate'),
                                     'default' => '1000kb',
+                                    'required' => array(
+                                        array(
+                                            array('property_form_sections', 'contain', 'media'),
+                                            array('property_form_sections', 'contain', 'floors'),
+                                        )
+                                    ),
+                                ),
+                                array(
+                                    'id' => 'max_property_attachments',
+                                    'type' => 'text',
+                                    'title' => esc_html__('Maximum Attachments', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum number of attachments allowed for single property.', 'essential-real-estate'),
+                                    'default' => '2',
+                                    'required' => array(
+                                        array(
+                                            array('property_form_sections', 'contain', 'media'),
+                                            array('property_form_sections', 'contain', 'floors'),
+                                        )
+                                    ),
+                                ),
+                                array(
+                                    'id' => 'attachment_max_file_size',
+                                    'type' => 'text',
+                                    'title' => esc_html__('Maximum File Size', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum upload attachment file size. For example 10kb, 500kb, 1mb, 10m, 100mb', 'essential-real-estate'),
+                                    'default' => '1000kb',
+                                    'required' => array(
+                                        array(
+                                            array('property_form_sections', 'contain', 'media'),
+                                            array('property_form_sections', 'contain', 'floors'),
+                                        )
+                                    ),
+                                ),
+                                array(
+                                    'id' => 'attachment_file_type',
+                                    'type' => 'text',
+                                    'title' => esc_html__('File Type', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Allow only comma separated numbers. Ex: pdf,txt,doc,docx', 'essential-real-estate'),
+                                    'default' => 'pdf,txt,doc,docx',
                                     'required' => array(
                                         array(
                                             array('property_form_sections', 'contain', 'media'),
@@ -2322,6 +2373,7 @@ if (!class_exists('ERE_Admin')) {
                                         'property_garage' => esc_html__('Garage', 'essential-real-estate'),
                                         'property_garage_size' => esc_html__('Garage Size', 'essential-real-estate'),
                                         'property_year' => esc_html__('Year Built', 'essential-real-estate'),
+                                        'property_attachments' => esc_html__('Fie Attachments', 'essential-real-estate'),
                                         'property_video_url' => esc_html__('Video Url', 'essential-real-estate'),
                                         'property_image_360' => esc_html__('Image 360', 'essential-real-estate'),
                                         'additional_details' => esc_html__('Additional Details', 'essential-real-estate'),

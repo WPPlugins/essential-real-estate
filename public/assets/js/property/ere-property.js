@@ -16,9 +16,12 @@
                 googlemap_marker_icon = ere_property_vars.googlemap_marker_icon,
                 googlemap_default_country = ere_property_vars.googlemap_default_country,
                 upload_nonce = ere_property_vars.upload_nonce,
-                fileTypeTitle = ere_property_vars.fileTypeTitle,
+                file_type_title = ere_property_vars.file_type_title,
                 max_property_images = ere_property_vars.max_property_images,
-                image_max_file_size = ere_property_vars.image_max_file_size;
+                image_max_file_size = ere_property_vars.image_max_file_size,
+                max_property_attachments = ere_property_vars.max_property_attachments,
+                attachment_max_file_size = ere_property_vars.attachment_max_file_size,
+                attachment_file_type = ere_property_vars.attachment_file_type;
 
             var floor_name_text = ere_property_vars.floor_name_text,
                 floor_size_text = ere_property_vars.floor_size_text,
@@ -30,13 +33,13 @@
                 floor_image_text = ere_property_vars.floor_image_text,
                 floor_description_text = ere_property_vars.floor_description_text,
                 floor_upload_text = ere_property_vars.floor_upload_text;
+            var map; var location; var geocomplete = $("#geocomplete");
             var ere_geocomplete_map = function () {
                 var property_form = $('input[name="property_form"]').val();
                 var styles = [];
                 if (google_map_style !== '') {
                     styles = JSON.parse(google_map_style);
                 }
-                var geocomplete = $("#geocomplete");
                 geocomplete.geocomplete({
                     map: ".map_canvas",
                     details: "form",
@@ -52,9 +55,10 @@
                         icon: googlemap_marker_icon
                     }
                 }).one("geocode:result", function (event, result) {
-                    var map = geocomplete.geocomplete("map");
+                    map = geocomplete.geocomplete("map");
                     google.maps.event.addListenerOnce(map, 'idle', function() {
                         google.maps.event.trigger(map, 'resize');
+                        location=result.geometry.location;
                         map.setCenter(result.geometry.location);
                     });
                 });
@@ -64,7 +68,6 @@
                     $("#reset").show();
                 });
                 geocomplete.on('focus',function(){
-                    var map = geocomplete.geocomplete("map");
                     google.maps.event.trigger(map, 'resize');
                 });
                 $("#reset").on('click', function () {
@@ -266,7 +269,7 @@
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
-                            {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
+                            {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
                         ],
                         max_file_size: image_max_file_size,
                         prevent_duplicates: true
@@ -429,25 +432,25 @@
             var ere_property_gallery_event = function () {
 
                 // Set Featured Image
-                $('.icon-featured', '.property-media').on('click', function () {
+                $('.icon-featured', '.ere-property-gallery').on('click', function () {
 
                     var $this = $(this);
                     var thumb_id = $this.data('attachment-id');
                     var icon = $this.find('i');
 
-                    $('.gallery-thumb .featured_image_id').remove();
-                    $('.gallery-thumb .icon-featured i').removeClass('fa-star').addClass('fa-star-o');
+                    $('.media-thumb .featured-image-id').remove();
+                    $('.media-thumb .icon-featured i').removeClass('fa-star').addClass('fa-star-o');
 
-                    $this.closest('.gallery-thumb').append('<input type="hidden" class="featured_image_id" name="featured_image_id" value="' + thumb_id + '">');
+                    $this.closest('.media-thumb').append('<input type="hidden" class="featured-image-id" name="featured_image_id" value="' + thumb_id + '">');
                     icon.removeClass('fa-star-o').addClass('fa-star');
                 });
 
-                $('.icon-delete', '.property-media').on('click', function () {
+                $('.icon-delete', '.ere-property-gallery').on('click', function () {
                     var $this = $(this),
                         icon_delete = $this.children('i'),
-                        thumbnail = $this.closest('.property-thumb'),
+                        thumbnail = $this.closest('.media-thumb-wrap'),
                         property_id = $this.data('property-id'),
-                        thumb_id = $this.data('attachment-id');
+                        attachment_id = $this.data('attachment-id');
 
                     icon_delete.addClass('fa-spinner fa-spin');
 
@@ -456,9 +459,10 @@
                         url: ajax_url,
                         dataType: 'json',
                         data: {
-                            'action': 'ere_remove_property_thumbnail_ajax',
+                            'action': 'ere_remove_property_attachment_ajax',
                             'property_id': property_id,
-                            'thumbnail_id': thumb_id,
+                            'attachment_id': attachment_id,
+                            'type': 'gallery',
                             'removeNonce': upload_nonce
                         },
                         success: function (response) {
@@ -477,22 +481,60 @@
 
             ere_property_gallery_event();
 
+            // Property Thumbnails
+            var ere_property_attachments_event = function () {
+                $('.icon-delete', '.ere-property-attachments').on('click', function () {
+                    var $this = $(this),
+                        icon_delete = $this.children('i'),
+                        thumbnail = $this.closest('.media-thumb-wrap'),
+                        property_id = $this.data('property-id'),
+                        attachment_id = $this.data('attachment-id');
+
+                    icon_delete.addClass('fa-spinner fa-spin');
+
+                    $.ajax({
+                        type: 'post',
+                        url: ajax_url,
+                        dataType: 'json',
+                        data: {
+                            'action': 'ere_remove_property_attachment_ajax',
+                            'property_id': property_id,
+                            'attachment_id': attachment_id,
+                            'type': 'attachments',
+                            'removeNonce': upload_nonce
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                thumbnail.remove();
+                                thumbnail.hide();
+                            }
+                            icon_delete.removeClass('fa-spinner fa-spin');
+                        },
+                        error: function () {
+                            icon_delete.removeClass('fa-spinner fa-spin');
+                        }
+                    });
+                });
+            };
+
+            ere_property_attachments_event();
+
             // Property Gallery images
             var ere_property_gallery_images = function () {
 
-                $("#property-thumbs-container").sortable();
+                $("#property_gallery_thumbs_container").sortable();
 
                 /* initialize uploader */
                 var uploader = new plupload.Uploader({
                     browse_button: 'ere_select_gallery_images',          // this can be an id of a DOM element or the DOM element itself
                     file_data_name: 'property_upload_file',
-                    container: 'ere-gallery-plupload-container',
-                    drop_element: 'ere-gallery-plupload-container',
+                    container: 'ere_gallery_plupload_container',
+                    drop_element: 'ere_gallery_plupload_container',
                     multi_selection: true,
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
-                            {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
+                            {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
                         ],
                         max_file_size: image_max_file_size,
                         prevent_duplicates: true
@@ -509,9 +551,9 @@
                         return;
                     }
                     plupload.each(files, function (file) {
-                        propertyThumb += '<div id="holder-' + file.id + '" class="col-sm-2 property-thumb"></div>';
+                        propertyThumb += '<div id="holder-' + file.id + '" class="col-sm-2 media-thumb-wrap"></div>';
                     });
-                    document.getElementById('property-thumbs-container').innerHTML += propertyThumb;
+                    document.getElementById('property_gallery_thumbs_container').innerHTML += propertyThumb;
                     up.refresh();
                     uploader.start();
                 });
@@ -521,7 +563,7 @@
                 });
 
                 uploader.bind('Error', function (up, err) {
-                    document.getElementById('ere-gallery-errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                    document.getElementById('ere_gallery_errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
                 });
 
                 uploader.bind('FileUploaded', function (up, file, ajax_response) {
@@ -530,11 +572,11 @@
                     if (response.success) {
 
                         var $html =
-                            '<figure class="gallery-thumb">' +
+                            '<figure class="media-thumb">' +
                             '<img src="' + response.url + '" alt="" />' +
-                            '<div class="gallery-item-actions">' +
-                            '<a class="icon icon-delete" data-property-id="' + 0 + '"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
-                            '<a class="icon icon-featured" data-property-id="' + 0 + '"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-star-o"></i></a>' +
+                            '<div class="media-item-actions">' +
+                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-featured" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-star-o"></i></a>' +
                             '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
@@ -546,17 +588,86 @@
                 });
             };
             ere_property_gallery_images();
+            // Property Documents
+            var ere_property_attachments = function () {
+
+                $("#property_attachments_thumbs_container").sortable();
+
+                /* initialize uploader */
+                var uploader = new plupload.Uploader({
+                    browse_button: 'ere_select_file_attachments',          // this can be an id of a DOM element or the DOM element itself
+                    file_data_name: 'property_upload_file',
+                    container: 'ere_attachments_plupload_container',
+                    drop_element: 'ere_attachments_plupload_container',
+                    multi_selection: true,
+                    url: ajax_url + "?action=ere_property_attachment_upload_ajax&nonce=" + upload_nonce,
+                    filters: {
+                        mime_types: [
+                            {title: file_type_title, extensions: attachment_file_type}
+                        ],
+                        max_file_size: attachment_max_file_size,
+                        prevent_duplicates: true
+                    }
+                });
+                uploader.init();
+
+                uploader.bind('FilesAdded', function (up, files) {
+                    var propertyThumb = "";
+                    var maxfiles = max_property_attachments;
+                    if (up.files.length > maxfiles) {
+                        up.splice(maxfiles);
+                        alert('no more than ' + maxfiles + ' file(s)');
+                        return;
+                    }
+                    plupload.each(files, function (file) {
+                        propertyThumb += '<div id="holder-' + file.id + '" class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap"></div>';
+                    });
+                    document.getElementById('property_attachments_thumbs_container').innerHTML += propertyThumb;
+                    up.refresh();
+                    uploader.start();
+                });
+
+                uploader.bind('UploadProgress', function (up, file) {
+                    document.getElementById("holder-" + file.id).innerHTML = '<span><i class="fa fa-spinner fa-spin"></i></span>';
+                });
+
+                uploader.bind('Error', function (up, err) {
+                    document.getElementById('ere_attachments_errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                });
+
+                uploader.bind('FileUploaded', function (up, file, ajax_response) {
+                    var response = $.parseJSON(ajax_response.response);
+
+                    if (response.success) {
+
+                        var $html =
+                            '<figure class="media-thumb">' +
+                            '<img src="' + response.thumb_url + '" alt="" />' +
+                            '<a href="'+ response.url +'">' + response.file_name + '</a>'+
+                            '<div class="media-item-actions">' +
+                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' + response.attachment_id + '"/>' +
+                            '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
+                            '</div>' +
+                            '</figure>';
+
+                        document.getElementById("holder-" + file.id).innerHTML = $html;
+                        ere_property_attachments_event();
+                    }
+                });
+            };
+            ere_property_attachments();
             // Image 360
             var ere_image_360 = function () {
 
                 var uploader_image_360 = new plupload.Uploader({
                     browse_button: 'ere_select_images_360',
                     file_data_name: 'property_upload_file',
-                    container: 'ere-image-360-plupload-container',
+                    container: 'ere_image_360_plupload_container',
                     url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
-                            {title: fileTypeTitle, extensions: "jpg,jpeg,gif,png"}
+                            {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
                         ],
                         max_file_size: image_max_file_size,
                         prevent_duplicates: true
@@ -578,16 +689,16 @@
                     uploader_image_360.start();
                 });
                 uploader_image_360.bind('Error', function (up, err) {
-                    document.getElementById('ere-image-360-errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                    document.getElementById('ere_image_360_errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
                 });
                 uploader_image_360.bind('FileUploaded', function (up, file, ajax_response) {
                     var response = $.parseJSON(ajax_response.response);
                     if (response.success) {
                         $('.ere_image_360_url').val(response.full_image);
                         $('.ere_image_360_id').val(response.attachment_id);
-                        var plugin_url = $('#ere-property-image-360-view').attr('data-plugin-url');
+                        var plugin_url = $('#ere_property_image_360_view').attr('data-plugin-url');
                         var _iframe = '<iframe width="100%" height="200" scrolling="no" allowfullscreen src="' + plugin_url + 'public/assets/packages/vr-view/index.html?image=' + response.full_image + '"></iframe>';
-                        $('#ere-property-image-360-view').html(_iframe);
+                        $('#ere_property_image_360_view').html(_iframe);
                     }
                 });
             };
@@ -715,12 +826,31 @@
             $(".ere-property-city-ajax", css_class_wrap).on('change', function () {
                 ere_get_neighborhoods_by_city();
             });
-
-            $(".ere-property-multi-step").find('.ere-btn-next').on('click', function () {
+            var ere_property_multi_step = $(".ere-property-multi-step");
+            ere_property_multi_step.find('.ere-btn-next').on('click', function () {
                 if(dtGlobals.isiOS) {
                     ere_property_gallery_images();
+                    ere_property_attachments();
                     ere_image_360();
                     ere_floor_images("0");
+                }
+                if ($('#step-location').attr('aria-hidden') === 'false') {
+                    if (typeof geocomplete !== 'undefined') {
+                        geocomplete.trigger("geocode");
+                    }
+                }
+            });
+            ere_property_multi_step.find('.ere-btn-edit').on('click', function () {
+                if(dtGlobals.isiOS) {
+                    ere_property_gallery_images();
+                    ere_property_attachments();
+                    ere_image_360();
+                    ere_floor_images("0");
+                }
+                if ($('#step-location').attr('aria-hidden') === 'false') {
+                    if (typeof geocomplete !== 'undefined') {
+                        geocomplete.trigger("geocode");
+                    }
                 }
             });
         }

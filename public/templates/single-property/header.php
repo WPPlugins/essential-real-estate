@@ -106,7 +106,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 				<div class="content-property-info">
 					<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
 					<p class="property-info-title"><?php
-						printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+						printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
 						?></p>
 				</div>
 			</div>
@@ -117,7 +117,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 				<div class="content-property-info">
 					<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
 					<p class="property-info-title"><?php
-						printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+						printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
 						?></p>
 				</div>
 			</div>

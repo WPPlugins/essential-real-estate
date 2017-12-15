@@ -235,7 +235,7 @@
             var uploader = new plupload.Uploader({
                 browse_button: 'ere_select_profile_image',
                 file_data_name: 'ere_upload_file',
-                container: 'ere-profile-plupload-container',
+                container: 'ere_profile_plupload_container',
                 multi_selection: false,
                 url: ajax_url + "?action=ere_profile_image_upload_ajax&nonce=" + upload_nonce,
                 filters: {
@@ -270,7 +270,7 @@
 
             /* In case of error */
             uploader.bind('Error', function (up, err) {
-                document.getElementById('errors-log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
+                document.getElementById('errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
             });
 
             /* If files are uploaded successfully */

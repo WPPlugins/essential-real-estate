@@ -129,12 +129,12 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'submit-property');
                 if($prev_key!=''):?>
                     <button class="ere-btn-prev" aria-controls="step-<?php echo $prev_key; ?>"
                         type="button" title="<?php esc_html_e('Previous', 'essential-real-estate') ?>"><i class="fa fa-angle-left"></i><span><?php esc_html_e('Previous', 'essential-real-estate') ?></span></button>
-                <?php endif;
-                if($next_key!=''):?>
+                <?php endif; ?>
+                    <button class="ere-btn-edit" type="button" title="<?php esc_html_e('Show All Fields', 'essential-real-estate') ?>"><?php esc_html_e('Show All', 'essential-real-estate') ?></button>
+                <?php if($next_key!=''):?>
                     <button class="ere-btn-next" aria-controls="step-<?php echo $next_key; ?>"
                         type="button" title="<?php esc_html_e('Next', 'essential-real-estate') ?>"><span><?php esc_html_e('Next', 'essential-real-estate') ?></span><i class="fa fa-angle-right"></i></button>
                 <?php else:?>
-                    <button class="ere-btn-edit" type="button" title="<?php esc_html_e('Edit', 'essential-real-estate') ?>"><i class="fa fa-pencil"></i><span><?php esc_html_e('Edit', 'essential-real-estate') ?></span></button>
                     <input type="submit" name="submit_property" class="button btn-submit-property"
                            value="<?php esc_attr_e($submit_button_text); ?>"/>
                 <?php endif;?>

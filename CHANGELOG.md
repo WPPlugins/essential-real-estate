@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.4.2 - December 13, 2017
+** New: Allow to upload file documents (Config file size, file type, maximum number of files in Real Estate Option)
+** Fix: Google Map partially grey on load Edit Property page via frontend
+
 #### 1.4.1 - December 07, 2017
 ** New: Validation input data by jquery in Login, Register and Update Profile form.
 ** Fix: Upload image from iphone safari & Geocoding and Places Autocomplete problems

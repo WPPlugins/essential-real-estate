@@ -305,14 +305,18 @@ if (!class_exists('Essential_Real_Estate')) {
             $property = new ERE_Property();
             $this->loader->add_action('wp_ajax_ere_property_img_upload_ajax', $property, 'property_img_upload_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_property_img_upload_ajax', $property, 'property_img_upload_ajax');
-            $this->loader->add_action('wp_ajax_ere_remove_property_thumbnail_ajax', $property, 'remove_property_thumbnail_ajax');
-            $this->loader->add_action('wp_ajax_nopriv_ere_remove_property_thumbnail_ajax', $property, 'remove_property_thumbnail_ajax');
+
+            $this->loader->add_action('wp_ajax_ere_property_attachment_upload_ajax', $property, 'property_attachment_upload_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_property_attachment_upload_ajax', $property, 'property_attachment_upload_ajax');
+
+            $this->loader->add_action('wp_ajax_ere_remove_property_attachment_ajax', $property, 'remove_property_attachment_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_remove_property_attachment_ajax', $property, 'remove_property_attachment_ajax');
             $this->loader->add_filter('ere_submit_property', $property, 'submit_property');
             $this->loader->add_action('wp_ajax_ere_contact_agent_ajax', $property, 'contact_agent_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_contact_agent_ajax', $property, 'contact_agent_ajax');
             $this->loader->add_action('wp_ajax_property_print_ajax', $property, 'property_print_ajax');
             $this->loader->add_action('wp_ajax_nopriv_property_print_ajax', $property, 'property_print_ajax');
-            $this->loader->add_action('before_delete_post', $property, 'delete_property_images');
+            $this->loader->add_action('before_delete_post', $property, 'delete_property_attachments');
             $this->loader->add_action('template_redirect', $property, 'set_views_counter',9999);
 
             $this->loader->add_action('wp_ajax_ere_get_states_by_country_ajax', $property, 'get_states_by_country_ajax');

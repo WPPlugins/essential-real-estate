@@ -146,9 +146,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                                 </div>
 
                                 <div class="profile-img-controls">
-                                    <div id="errors-log"></div>
+                                    <div id="errors_log"></div>
                                 </div>
-                                <div id="ere-profile-plupload-container">
+                                <div id="ere_profile_plupload_container">
                                     <button type="button" id="ere_select_profile_image" class="btn btn-primary"><?php esc_html_e('Update Profile Picture', 'essential-real-estate'); ?></button>
                                 </div>
                             </div>

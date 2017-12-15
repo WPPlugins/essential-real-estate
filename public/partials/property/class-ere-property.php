@@ -10,7 +10,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 		/**
 		 * Remove property thumbnail
 		 */
-		public function remove_property_thumbnail_ajax() {
+		public function remove_property_attachment_ajax() {
 			$nonce = $_POST['removeNonce'];
 			if ( ! wp_verify_nonce( $nonce, 'property_allow_upload' ) ) {
 				$json_response = array(
@@ -21,14 +21,21 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 				wp_die();
 			}
 			$success=false;
-			if ( isset( $_POST['property_id'] ) && isset( $_POST['thumbnail_id'] ) ) {
+			if ( isset( $_POST['property_id'] ) && isset( $_POST['attachment_id'] ) ) {
 				$property_id   = $_POST['property_id'];
 				$property_id   = intval( $property_id );
-
-				$attachment_id =  $_POST['thumbnail_id'];
+				$type=$_POST['type'];
+				$attachment_id =  $_POST['attachment_id'];
 				$attachment_id = intval( $attachment_id);
 				if ( $property_id > 0 ) {
-					delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_images', $attachment_id );
+					if($type==='gallery')
+					{
+						delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_images', $attachment_id );
+					}
+					else
+					{
+						delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_attachments', $attachment_id );
+					}
 					$success=true;
 				}
 				if ( $attachment_id > 0 ) {
@@ -43,7 +50,7 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			wp_die();
 		}
 
-		public function delete_property_images($postid)
+		public function delete_property_attachments($postid)
 		{
 			global $post_type;
 			if ($post_type == 'property') {
@@ -56,9 +63,18 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 						wp_delete_attachment($file->ID);
 					}
 				}
-				$attachment_ids = get_post_meta($postid, ERE_METABOX_PREFIX. 'property_images', false);
+				$gallery_ids = get_post_meta($postid, ERE_METABOX_PREFIX. 'property_images', false);
+				$gallery_ids = explode( '|', $gallery_ids );
+				if (!empty($gallery_ids)) {
+					foreach ($gallery_ids as $id){
+						wp_delete_attachment($id);
+					}
+				}
+
+				$attachment_ids = get_post_meta($postid, ERE_METABOX_PREFIX. 'property_attachments', false);
+				$attachment_ids = explode( '|', $attachment_ids );
 				if (!empty($attachment_ids)) {
-					foreach ($attachment_ids as $id) {
+					foreach ($attachment_ids as $id){
 						wp_delete_attachment($id);
 					}
 				}
@@ -110,6 +126,53 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 			}
 		}
 
+		public function property_attachment_upload_ajax() {
+			$nonce = $_REQUEST['nonce'];
+			if ( ! wp_verify_nonce( $nonce, 'property_allow_upload' ) ) {
+				$ajax_response = array( 'success' => false, 'reason' => 'Security check failed!' );
+				echo json_encode( $ajax_response );
+				wp_die();
+			}
+
+			$submitted_file = $_FILES['property_upload_file'];
+			$uploaded_image = wp_handle_upload( $submitted_file, array( 'test_form' => false ) );
+
+			if ( isset( $uploaded_image['file'] ) ) {
+				$file_name          = basename( $submitted_file['name'] );
+				$file_type          = wp_check_filetype( $uploaded_image['file'] );
+
+
+				$attachment_details = array(
+					'guid'           => $uploaded_image['url'],
+					'post_mime_type' => $file_type['type'],
+					'post_title'     => preg_replace( '/\.[^.]+$/', '', basename( $file_name ) ),
+					'post_content'   => '',
+					'post_status'    => 'inherit'
+				);
+
+				$attach_id   = wp_insert_attachment( $attachment_details, $uploaded_image['file'] );
+				$attach_data = wp_generate_attachment_metadata( $attach_id, $uploaded_image['file'] );
+				wp_update_attachment_metadata( $attach_id, $attach_data );
+				$attach_url = wp_get_attachment_url( $attach_id );
+				$file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
+				$thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
+
+				$ajax_response = array(
+					'success'       => true,
+					'url'           => $attach_url,
+					'attachment_id' => $attach_id,
+					'thumb_url'    => $thumb_url,
+					'file_name'=>$file_name
+				);
+				echo json_encode( $ajax_response );
+				wp_die();
+
+			} else {
+				$ajax_response = array( 'success' => false, 'reason' => 'Document upload failed!' );
+				echo json_encode( $ajax_response );
+				wp_die();
+			}
+		}
 		/**
 		 * Submit property
 		 * @param array $new_property
@@ -332,6 +395,19 @@ if ( ! class_exists( 'ERE_Property' ) ) {
 						} elseif ( ! empty ( $property_image_ids ) ) {
 							update_post_meta( $property_id, '_thumbnail_id', $property_image_ids[0] );
 						}
+					}
+				}
+
+				if ( isset( $_POST['property_attachment_ids'] ) ) {
+					if ( ! empty( $_POST['property_attachment_ids'] ) && is_array( $_POST['property_attachment_ids'] ) ) {
+						$property_attachment_ids = array();
+						$str_attachment_ids        = '';
+						foreach ( $_POST['property_attachment_ids'] as $property_attachment_id ) {
+							$property_attachment_ids[] = intval( $property_attachment_id );
+							$str_attachment_ids .= '|' . intval( $property_attachment_id );
+						}
+						$str_attachment_ids = substr( $str_attachment_ids, 1 );
+						update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_attachments', $str_attachment_ids );
 					}
 				}
 
