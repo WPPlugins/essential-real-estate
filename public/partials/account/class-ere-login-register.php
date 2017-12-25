@@ -12,7 +12,7 @@ if (!class_exists('ERE_Login_Register')) {
          * Login
          */
         public function login_ajax() {
-            check_ajax_referer( 'ere_login_nonce_ajax', 'ere_security_login' );
+            check_ajax_referer( 'ere_login_ajax_nonce', 'ere_security_login' );
             $allowed_html = array('strong' => array());
             $user_login = wp_kses( $_POST['user_login'], $allowed_html );
             $user_password = wp_kses( $_POST['user_password'], $allowed_html );
@@ -71,7 +71,7 @@ if (!class_exists('ERE_Login_Register')) {
          */
         public function register_ajax() {
 
-            check_ajax_referer('ere_register_nonce', 'ere_register_security');
+            check_ajax_referer('ere_register_ajax_nonce', 'ere_register_security');
 
             $allowed_html = array();
 

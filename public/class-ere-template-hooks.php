@@ -71,24 +71,30 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_nearby_places', 45);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_walk_score', 50);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_contact_agent', 55);
-            $this->loader->add_action('ere_single_property_summary', $this, 'single_property_rating', 80);
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_footer', 90);
-            $enable_comments_property = ere_get_option('enable_comments_property', '1');
-            if ($enable_comments_property == '1') {
-                $this->loader->add_action('ere_single_property_after_summary', $this, 'comments_template', 90);
+
+            $enable_comments_reviews_property = ere_get_option('enable_comments_reviews_property', 1);
+            if ($enable_comments_reviews_property == 1) {
+                $this->loader->add_action('ere_single_property_after_summary', $this, 'comments_template', 95);
+            }
+            if ($enable_comments_reviews_property == 2) {
+                $this->loader->add_action('ere_single_property_summary', $this, 'single_property_reviews', 95);
             }
 
             //Single Agent
             $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_info', 5);
-            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 10);
-            $enable_comments_agent = ere_get_option('enable_comments_agent', '0');
-            if ($enable_comments_agent == '1') {
+
+            $enable_comments_reviews_agent = ere_get_option('enable_comments_reviews_agent', 0);
+            if ($enable_comments_reviews_agent == 1) {
                 $this->loader->add_action('ere_single_agent_summary', $this, 'comments_template', 15);
             }
-            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_other', 20);
+            if ($enable_comments_reviews_agent == 2) {
+                $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_reviews', 15);
+            }
+            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_property', 20);
+            $this->loader->add_action('ere_single_agent_summary', $this, 'single_agent_other', 30);
 
             //Author
-            //Single Agent
             $this->loader->add_action('ere_author_summary', $this, 'author_info', 5);
             $this->loader->add_action('ere_author_summary', $this, 'author_property', 10);
 
@@ -438,16 +444,11 @@ if (!class_exists('ERE_Template_Hooks')) {
         }
 
         /**
-         * single_property_rating
+         * single_property_reviews
          */
-        public function single_property_rating()
+        public function single_property_reviews()
         {
-            $enable_property_rating = ere_get_option('enable_property_rating', 1);
-            if ($enable_property_rating == 1) {
-                if (function_exists('the_ratings')) {
-                    the_ratings();
-                }
-            }
+            ere_get_template('single-property/review.php');
         }
 
         /**
@@ -592,7 +593,13 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('single-agent/agent-info.php');
         }
-
+        /**
+         * single_agent_reviews
+         */
+        public function single_agent_reviews()
+        {
+            ere_get_template('single-agent/review.php');
+        }
         /**
          * single_agent_property
          */

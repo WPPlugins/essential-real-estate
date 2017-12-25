@@ -33,8 +33,9 @@ wp_enqueue_style('lightgallery-all');
 	* @hooked single_property_nearby_places - 45
 	* @hooked single_property_walk_score - 50
 	* @hooked single_property_contact_agent - 55
-	* @hooked single_property_rating - 80
 	* @hooked single_property_footer - 90
+	* @hooked comments_template - 95
+	* @hooked single_property_rating - 95
 	*/
 	do_action( 'ere_single_property_summary' ); ?>
 	<?php

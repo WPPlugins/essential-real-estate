@@ -1573,7 +1573,7 @@ if (!class_exists('ERE_Admin')) {
                         $this->nearby_places_option(),
                         $this->walk_score_option(),
                         $this->google_map_directions_option(),
-                        $this->other_features_option(),
+                        $this->comments_reviews_option(),
                         $this->google_map_option(),
                         $this->captcha_option(),
                         $this->property_page_option(),
@@ -2163,6 +2163,20 @@ if (!class_exists('ERE_Admin')) {
                                 'numberposts' => -1,
                             ),
                             'required' => array('user_as_agent', '=', '1')
+                        ),
+                        array(
+                            'id' => 'enable_social_login',
+                            'title' => esc_html__('Enable Social Login', 'essential-real-estate'),
+                            'subtitle' => sprintf( __( 'Please activate %s WordPress Social Login %s plugin', 'framework' ),
+                                '<a href="https://wordpress.org/plugins/wordpress-social-login/" target="_blank">',
+                                '</a>'
+                            ),
+                            'type' => 'button_set',
+                            'options' => array(
+                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                '0' => esc_html__('No', 'essential-real-estate'),
+                            ),
+                            'default' => '1',
                         ),
                         array(
                             'id' => 'enable_register_tab',
@@ -3621,59 +3635,75 @@ if (!class_exists('ERE_Admin')) {
             ));
         }
 
-        private  function  other_features_option()
+        private  function  comments_reviews_option()
         {
-            return apply_filters('ere_register_option_other_features', array(
-                'id' => 'ere_other_features_option',
-                'title' => esc_html__('Other features', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-plugins',
+            return apply_filters('ere_register_option_comments_reviews', array(
+                'id' => 'ere_comments_reviews_option',
+                'title' => esc_html__('Comments & Reviews', 'essential-real-estate'),
+                'icon' => 'dashicons-admin-comments',
                 'fields' => array_merge(
-                    apply_filters('ere_register_option_other_features_top', array()),
+                    apply_filters('ere_register_option_comments_reviews_top', array()),
                     array(
                         array(
-                            'id' => 'enable_social_login',
-                            'title' => esc_html__('Enable Social Login', 'essential-real-estate'),
-                            'subtitle' => sprintf( __( 'Please activate %s WordPress Social Login %s plugin', 'framework' ),
-                                '<a href="https://wordpress.org/plugins/wordpress-social-login/" target="_blank">',
-                                '</a>'
-                            ),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '1',
+                            'id' => 'section_comments_reviews_property',
+                            'title' => esc_html__('Property', 'essential-real-estate'),
+                            'type' => 'group',
+                            'fields' => array(
+                                array(
+                                    'id' => 'enable_comments_reviews_property',
+                                    'title' => esc_html__('Enable Comments & Reviews For Property', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '0' => esc_html__('Hide', 'essential-real-estate'),
+                                        '1' => esc_html__('Comments Only', 'essential-real-estate'),
+                                        '2' => esc_html__('Ratings & Reviews', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
+                                array(
+                                    'id' => 'review_property_approved_by_admin',
+                                    'title' => esc_html__('Ratings & Reviews Approved by Admin?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
+                                    'required' => array('enable_comments_reviews_property', '=', array('2'))
+                                ),
+                            )
                         ),
                         array(
-                            'id' => 'enable_agent_rating',
-                            'title' => esc_html__('Enable Agent Rating', 'essential-real-estate'),
-                            'subtitle' => sprintf( __( 'Please activate %s WP-PostRatings %s plugin', 'framework' ),
-                                '<a href="https://wordpress.org/plugins/wp-postratings/" target="_blank">',
-                                '</a>'
-                            ),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '1',
-                        ),
-                        array(
-                            'id' => 'enable_property_rating',
-                            'title' => esc_html__('Enable Property Rating', 'essential-real-estate'),
-                            'subtitle' => sprintf( __( 'Please activate %s WP-PostRatings %s plugin', 'framework' ),
-                                '<a href="https://wordpress.org/plugins/wp-postratings/" target="_blank">',
-                                '</a>'
-                            ),
-                            'type' => 'button_set',
-                            'options' => array(
-                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                '0' => esc_html__('No', 'essential-real-estate'),
-                            ),
-                            'default' => '1',
+                            'id' => 'section_comments_reviews_agent',
+                            'title' => esc_html__('Agent', 'essential-real-estate'),
+                            'type' => 'group',
+                            'fields' => array(
+                                array(
+                                    'id' => 'enable_comments_reviews_agent',
+                                    'title' => esc_html__('Enable Comments & Reviews For Agent', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '0' => esc_html__('Hide', 'essential-real-estate'),
+                                        '1' => esc_html__('Comments Only', 'essential-real-estate'),
+                                        '2' => esc_html__('Ratings & Reviews', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
+                                ),
+                                array(
+                                    'id' => 'review_agent_approved_by_admin',
+                                    'title' => esc_html__('Ratings & Reviews Approved by Admin?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
+                                    'required' => array('enable_comments_reviews_agent', '=', array('2'))
+                                ),
+                            )
                         ),
                     ),
-                    apply_filters('ere_register_option_other_features_bottom', array())
+                    apply_filters('ere_register_option_comments_reviews_bottom', array())
                 )
             ));
         }
@@ -4104,16 +4134,6 @@ if (!class_exists('ERE_Admin')) {
                                     ),
                                     'default' => '0',
                                 ),
-                                array(
-                                    'id' => 'enable_comments_property',
-                                    'title' => esc_html__('Enable Comments Property', 'essential-real-estate'),
-                                    'type' => 'button_set',
-                                    'options' => array(
-                                        '1' => esc_html__('Yes', 'essential-real-estate'),
-                                        '0' => esc_html__('No', 'essential-real-estate'),
-                                    ),
-                                    'default' => '1',
-                                )
                             )
                         ),
                     ),
@@ -4270,16 +4290,6 @@ if (!class_exists('ERE_Admin')) {
                                     'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 370x490 (Not Include Unit, Space)).', 'essential-real-estate'),
                                     'id' => 'single_agent_image_size',
                                     'default' => '370x490',
-                                ),
-                                array(
-                                    'id' => 'enable_comments_agent',
-                                    'title' => esc_html__('Enable Comments Agent', 'essential-real-estate'),
-                                    'type' => 'button_set',
-                                    'options' => array(
-                                        '1' => esc_html__('Yes', 'essential-real-estate'),
-                                        '0' => esc_html__('No', 'essential-real-estate'),
-                                    ),
-                                    'default' => '0',
                                 ),
                                 array(
                                     'id' => 'ere_property_of_agent',

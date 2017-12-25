@@ -31,8 +31,6 @@ $property_gallery = explode( '|', $property_gallery ); ?>
 		<?php
 		foreach ( $property_gallery as $image ):
 			$image_src = ere_image_resize_id( $image, 250, 130, true );
-			$width = '250';
-			$height = '130';
 			if (! empty( $image_src ) ) {?>
 				<div class="property-gallery-item">
 					<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php the_title(); ?>"

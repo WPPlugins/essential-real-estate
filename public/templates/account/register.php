@@ -58,7 +58,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
             </div>
         </div>
         <?php if (ere_enable_captcha('register')) {do_action('ere_generate_form_recaptcha');} ?>
-        <?php wp_nonce_field('ere_register_nonce', 'ere_register_security'); ?>
+        <?php wp_nonce_field('ere_register_ajax_nonce', 'ere_register_security'); ?>
         <input type="hidden" name="action" value="ere_register_ajax" id="register_action">
         <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
                 class="ere-register-button btn btn-primary btn-block"><?php esc_html_e('Register', 'essential-real-estate'); ?></button>

@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.4.3 - December 21, 2017
+** New Feature: Ratings & Reviews for Property and Agent
+
 #### 1.4.2 - December 13, 2017
 ** New: Allow to upload file documents (Config file size, file type, maximum number of files in Real Estate Option)
 ** Fix: Google Map partially grey on load Edit Property page via frontend

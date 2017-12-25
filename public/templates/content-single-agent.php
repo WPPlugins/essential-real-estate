@@ -27,8 +27,10 @@ global $post;
 	 * ere_single_agent_summary hook.
 	 *
 	 * @hooked single_agent_info - 5
-	 * @hooked single_agent_property - 10
-	 * @hooked single_agent_other - 15
+	 * @hooked comments_template - 10
+	 * @hooked single_agent_reviews - 10
+	 * @hooked single_agent_property - 20
+	 * @hooked single_agent_other - 30
 	 */
 	do_action( 'ere_single_agent_summary' ); ?>
 	<?php

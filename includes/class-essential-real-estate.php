@@ -328,6 +328,12 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_ere_get_neighborhoods_by_city_ajax', $property, 'get_neighborhoods_by_city_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_get_neighborhoods_by_city_ajax', $property, 'get_neighborhoods_by_city_ajax');
 
+            $this->loader->add_action('wp_ajax_ere_property_submit_review_ajax', $property, 'submit_review_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_property_submit_review_ajax', $property, 'submit_review_ajax');
+
+            $this->loader->add_filter( 'ere_property_rating_meta',$property, 'rating_meta_filter', 4, 9 );
+            $this->loader->add_action('deleted_comment', $property, 'delete_review',10,1);
+            $this->loader->add_action('transition_comment_status', $property, 'approve_review', 10, 3);
             //favorites
             $this->loader->add_action('wp_ajax_ere_favorite_ajax', $property, 'favorite_ajax');
 
@@ -405,6 +411,15 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_footer', $captcha, 'render_recaptcha');
             $this->loader->add_action('ere_verify_recaptcha', $captcha, 'verify_recaptcha');
             $this->loader->add_action('ere_generate_form_recaptcha', $captcha, 'form_recaptcha');
+
+            $agent=new ERE_Agent();
+            $this->loader->add_action('wp_ajax_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
+
+            $this->loader->add_filter( 'ere_agent_rating_meta',$agent, 'rating_meta_filter', 4, 9 );
+            $this->loader->add_action('deleted_comment', $agent, 'delete_review',10,1);
+            $this->loader->add_action('transition_comment_status', $agent, 'approve_review', 10, 3);
+
         }
         /**
          * Run the loader to execute all of the hooks with WordPress

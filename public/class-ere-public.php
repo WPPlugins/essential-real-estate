@@ -242,6 +242,7 @@ if (!class_exists('ERE_Public')) {
                     true
                 );
             }
+            wp_register_script('star-rating', ERE_PLUGIN_URL . 'public/assets/js/star-rating.min.js', array('jquery'), '4.0.3', true);
         }
 
         /**

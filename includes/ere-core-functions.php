@@ -1332,3 +1332,13 @@ if (!function_exists('ere_render_additional_fields')) {
         return $configs;
     }
 }
+if ( ! function_exists('ere_server_protocol') ) {
+
+    function ere_server_protocol() {
+        if ( is_ssl() ) {
+            return 'https://';
+        }
+        return 'http://';
+    }
+
+}

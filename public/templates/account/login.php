@@ -37,7 +37,7 @@ if($redirect!='my_profile')
                 <?php esc_html_e('Remember me', 'essential-real-estate'); ?>
             </label>
         </div>
-        <?php wp_nonce_field('ere_login_nonce_ajax', 'ere_security_login'); ?>
+        <?php wp_nonce_field('ere_login_ajax_nonce', 'ere_security_login'); ?>
         <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
         <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
 

@@ -144,7 +144,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 			</div>
 			<?php if (!empty($author_description)): ?>
 				<div class="agent-description">
-					<p class="mg-top-20"><?php echo esc_attr($author_description) ?></p>
+					<p class="mg-top-20"><?php echo $author_description; ?></p>
 				</div>
 			<?php endif; ?>
 		</div>

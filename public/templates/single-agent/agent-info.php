@@ -229,12 +229,6 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 						</span>
 					<?php endif; ?>
 			</div>
-			<?php
-			$enable_agent_rating = ere_get_option('enable_agent_rating',1);
-			if ($enable_agent_rating == 1) {
-				if(function_exists('the_ratings')) { the_ratings(); }
-			}
-			?>
 		</div>
 		<div class="contact-agent col-md-4 col-sm-12">
 			<div class="contact-agent-title">

@@ -347,21 +347,21 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                     <form action="" class="ere-change-password">
                         <div id="password_reset_msgs" class="ere_messages message"></div>
                         <div class="row">
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                 <div class="form-group">
                                     <label
                                         for="oldpass"><?php esc_html_e('Old Password', 'essential-real-estate'); ?></label>
                                     <input id="oldpass" value="" class="form-control" name="oldpass" type="password">
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                 <div class="form-group">
                                     <label
                                         for="newpass"><?php esc_html_e('New Password ', 'essential-real-estate'); ?></label>
                                     <input id="newpass" value="" class="form-control" name="newpass" type="password">
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                 <div class="form-group">
                                     <label
                                         for="confirmpass"><?php esc_html_e('Confirm Password', 'essential-real-estate'); ?></label>
@@ -369,7 +369,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                                            type="password">
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                 <div class="form-group">
                                     <?php wp_nonce_field('ere_change_password_ajax_nonce', 'ere_security_change_password'); ?>
                                     <label
