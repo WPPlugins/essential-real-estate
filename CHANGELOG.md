@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.4.4 - December 28, 2017
+** New: Allow to Show/Hide User Information Fields in My Profile page
+
 #### 1.4.3 - December 21, 2017
 ** New Feature: Ratings & Reviews for Property and Agent
 

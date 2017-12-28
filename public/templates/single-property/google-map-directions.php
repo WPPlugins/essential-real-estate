@@ -120,6 +120,7 @@ $map_id = 'map-' . uniqid();
 				total += myroute.legs[i].distance.value;
 			}
 			unit = "<?php echo esc_html($map_directions_distance_units); ?>";
+			document.getElementById('total').style.display='inline-block';
 			if(unit=="kilometre")
 			{
 				total = total / 1000 ;
@@ -130,7 +131,6 @@ $map_id = 'map-' . uniqid();
 				document.getElementById('total').innerHTML = '<?php esc_html_e('Distance:','essential-real-estate'); ?> ' + total + ' mi';
 			}
 			else{
-				//total=total.toLocaleString().replace(/[^\d.]/ig, "<?php echo ere_get_option('decimal_separator', '.'); ?>");
 				document.getElementById('total').innerHTML = '<?php esc_html_e('Distance:','essential-real-estate'); ?> ' + total+' m';
 			}
 		}

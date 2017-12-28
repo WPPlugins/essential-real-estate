@@ -2196,6 +2196,39 @@ if (!class_exists('ERE_Admin')) {
                             'subtitle' => esc_html__('Display this if no user avatar', 'essential-real-estate'),
                             'default' => ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png'
                         ),
+                        array(
+                            'id' => 'section_user_info_hide_fields',
+                            'title' => esc_html__('Hide User Information Fields', 'essential-real-estate'),
+                            'type' => 'group',
+                            'fields' => array(
+                                array(
+                                    'id' => 'hide_user_info_fields',
+                                    'type' => 'checkbox_list',
+                                    'title' => esc_html__('Hide User Information Fields', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Choose which fields you want to hide on My Profile page?', 'essential-real-estate'),
+                                    'options' => array(
+                                        'user_company' => esc_html__('Company (For Agent)', 'essential-real-estate'),
+                                        'user_position' => esc_html__('Position (For Agent)', 'essential-real-estate'),
+                                        'user_office_number' => esc_html__('Office Number (For Agent)', 'essential-real-estate'),
+                                        'user_office_address' => esc_html__('Office Address (For Agent)', 'essential-real-estate'),
+                                        'user_licenses' => esc_html__('Licenses (For Agent)', 'essential-real-estate'),
+                                        'user_fax_number' => esc_html__('Fax', 'essential-real-estate'),
+                                        'user_website_url' => esc_html__('Website URL', 'essential-real-estate'),
+                                        'user_skype' => esc_html__('Skype', 'essential-real-estate'),
+                                        'user_facebook_url' => esc_html__('Facebook URL', 'essential-real-estate'),
+                                        'user_twitter_url' => esc_html__('Twitter URL', 'essential-real-estate'),
+                                        'user_linkedin_url' => esc_html__('Linkedin URL', 'essential-real-estate'),
+                                        'user_instagram_url' => esc_html__('Instagram URL', 'essential-real-estate'),
+                                        'user_pinterest_url' => esc_html__('Pinterest URL', 'essential-real-estate'),
+                                        'user_googleplus_url' => esc_html__('Google Plus URL', 'essential-real-estate'),
+                                        'user_youtube_url' => esc_html__('Youtube URL', 'essential-real-estate'),
+                                        'user_vimeo_url' => esc_html__('Vimeo URL', 'essential-real-estate'),
+                                    ),
+                                    'value_inline' => false,
+                                    'default' => array()
+                                ),
+                            )
+                        ),
                     ),
                     apply_filters('ere_register_option_login_register_bottom', array())
                 )

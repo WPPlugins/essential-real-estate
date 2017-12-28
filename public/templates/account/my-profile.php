@@ -58,6 +58,10 @@ $is_agent = ere_is_agent();
 
 wp_enqueue_script('plupload');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
+$hide_user_info_fields = ere_get_option('hide_user_info_fields', array());
+if (!is_array($hide_user_info_fields)) {
+    $hide_user_info_fields = array();
+}
 ?>
 <div class="row ere-user-dashboard">
     <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12 ere-dashboard-sidebar">
@@ -149,7 +153,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                                     <div id="errors_log"></div>
                                 </div>
                                 <div id="ere_profile_plupload_container">
-                                    <button type="button" id="ere_select_profile_image" class="btn btn-primary"><?php esc_html_e('Update Profile Picture', 'essential-real-estate'); ?></button>
+                                    <button type="button" id="ere_select_profile_image"
+                                            class="btn btn-primary"><?php esc_html_e('Update Profile Picture', 'essential-real-estate'); ?></button>
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -184,7 +189,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                                         <div class="form-group">
                                             <label
                                                 for="user_mobile_number"><?php esc_html_e('Mobile', 'essential-real-estate'); ?></label>
-                                            <input type="text" id="user_mobile_number" name="user_mobile_number" class="form-control"
+                                            <input type="text" id="user_mobile_number" name="user_mobile_number"
+                                                   class="form-control"
                                                    value="<?php echo esc_attr($user_mobile_number); ?>">
                                         </div>
                                     </div>
@@ -197,147 +203,185 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                                       rows="5"><?php echo esc_attr($user_des); ?></textarea>
                         </div>
                         <div class="row">
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_fax_number"><?php esc_html_e('Fax', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_fax_number" name="user_fax_number" class="form-control"
-                                           value="<?php echo esc_attr($user_fax_number); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_website_url"><?php esc_html_e('Website URL', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_website_url" name="user_website_url" class="form-control"
-                                           value="<?php echo esc_url($user_website_url); ?>">
-                                </div>
-                            </div>
                             <?php if (ere_is_agent()): ?>
+                                <?php if (!in_array("user_company", $hide_user_info_fields)): ?>
+                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label
+                                                for="user_company"><?php esc_html_e('Company', 'essential-real-estate'); ?></label>
+                                            <input type="text" id="user_company" name="user_company"
+                                                   class="form-control"
+                                                   value="<?php echo esc_attr($user_company); ?>">
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!in_array("user_position", $hide_user_info_fields)): ?>
+                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label
+                                                for="user_position"><?php esc_html_e('Position', 'essential-real-estate'); ?></label>
+                                            <input type="text" id="user_position" name="user_position"
+                                                   value="<?php echo esc_attr($user_position); ?>" class="form-control">
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!in_array("user_office_number", $hide_user_info_fields)): ?>
+                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label
+                                                for="user_office_number"><?php esc_html_e('Office Number', 'essential-real-estate'); ?></label>
+                                            <input type="text" id="user_office_number" name="user_office_number"
+                                                   class="form-control"
+                                                   value="<?php echo esc_attr($user_office_number); ?>">
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!in_array("user_office_address", $hide_user_info_fields)): ?>
+                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label
+                                                for="user_office_address"><?php esc_html_e('Office Address', 'essential-real-estate'); ?></label>
+                                            <input type="text" id="user_office_address" name="user_office_address"
+                                                   class="form-control"
+                                                   value="<?php echo esc_attr($user_office_address); ?>">
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                                <?php if (!in_array("user_licenses", $hide_user_info_fields)): ?>
+                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                        <div class="form-group">
+                                            <label
+                                                for="user_licenses"><?php esc_html_e('Licenses', 'essential-real-estate'); ?></label>
+                                            <input type="text" id="user_licenses" name="user_licenses"
+                                                   class="form-control"
+                                                   value="<?php echo esc_attr($user_licenses); ?>">
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_fax_number", $hide_user_info_fields)): ?>
                                 <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                     <div class="form-group">
                                         <label
-                                            for="user_company"><?php esc_html_e('Company', 'essential-real-estate'); ?></label>
-                                        <input type="text" id="user_company" name="user_company" class="form-control"
-                                               value="<?php echo esc_attr($user_company); ?>">
+                                            for="user_fax_number"><?php esc_html_e('Fax', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_fax_number" name="user_fax_number"
+                                               class="form-control"
+                                               value="<?php echo esc_attr($user_fax_number); ?>">
                                     </div>
                                 </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_website_url", $hide_user_info_fields)): ?>
                                 <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                     <div class="form-group">
                                         <label
-                                            for="user_position"><?php esc_html_e('Position', 'essential-real-estate'); ?></label>
-                                        <input type="text" id="user_position" name="user_position"
-                                               value="<?php echo esc_attr($user_position); ?>" class="form-control">
+                                            for="user_website_url"><?php esc_html_e('Website URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_website_url" name="user_website_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_website_url); ?>">
                                     </div>
                                 </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_skype", $hide_user_info_fields)): ?>
                                 <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                     <div class="form-group">
                                         <label
-                                            for="user_office_number"><?php esc_html_e('Office Number', 'essential-real-estate'); ?></label>
-                                        <input type="text" id="user_office_number" name="user_office_number" class="form-control"
-                                               value="<?php echo esc_attr($user_office_number); ?>">
+                                            for="user_skype"><?php esc_html_e('Skype', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_skype" name="user_skype" class="form-control"
+                                               value="<?php echo esc_attr($user_skype); ?>">
                                     </div>
                                 </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_facebook_url", $hide_user_info_fields)): ?>
                                 <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                     <div class="form-group">
                                         <label
-                                            for="user_office_address"><?php esc_html_e('Office Address', 'essential-real-estate'); ?></label>
-                                        <input type="text" id="user_office_address" name="user_office_address" class="form-control"
-                                               value="<?php echo esc_attr($user_office_address); ?>">
+                                            for="user_facebook_url"><?php esc_html_e('Facebook URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_facebook_url" name="user_facebook_url"
+                                               value="<?php echo esc_url($user_facebook_url); ?>" class="form-control">
                                     </div>
                                 </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_twitter_url", $hide_user_info_fields)): ?>
                                 <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                                     <div class="form-group">
                                         <label
-                                            for="user_licenses"><?php esc_html_e('Licenses', 'essential-real-estate'); ?></label>
-                                        <input type="text" id="user_licenses" name="user_licenses" class="form-control"
-                                               value="<?php echo esc_attr($user_licenses); ?>">
+                                            for="user_twitter_url"><?php esc_html_e('Twitter URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_twitter_url" name="user_twitter_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_twitter_url); ?>">
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_linkedin_url", $hide_user_info_fields)): ?>
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label
+                                            for="user_linkedin_url"><?php esc_html_e('Linkedin URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_linkedin_url" name="user_linkedin_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_linkedin_url); ?>">
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_instagram_url", $hide_user_info_fields)): ?>
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label
+                                            for="user_instagram_url"><?php esc_html_e('Instagram URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_instagram_url" name="user_instagram_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_instagram_url); ?>">
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_pinterest_url", $hide_user_info_fields)): ?>
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label
+                                            for="user_pinterest_url"><?php esc_html_e('Pinterest URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_pinterest_url" name="user_pinterest_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_pinterest_url); ?>">
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_googleplus_url", $hide_user_info_fields)): ?>
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label
+                                            for="user_googleplus_url"><?php esc_html_e('Google Plus URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_googleplus_url" name="user_googleplus_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_googleplus_url); ?>">
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_youtube_url", $hide_user_info_fields)): ?>
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label
+                                            for="user_youtube_url"><?php esc_html_e('Youtube URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_youtube_url" name="user_youtube_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_youtube_url); ?>">
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!in_array("user_vimeo_url", $hide_user_info_fields)): ?>
+                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                                    <div class="form-group">
+                                        <label
+                                            for="user_vimeo_url"><?php esc_html_e('Vimeo URL', 'essential-real-estate'); ?></label>
+                                        <input type="text" id="user_vimeo_url" name="user_vimeo_url"
+                                               class="form-control"
+                                               value="<?php echo esc_url($user_vimeo_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
                         </div>
-                        <hr>
-                        <div class="row">
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_skype"><?php esc_html_e('Skype', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_skype"  name="user_skype" class="form-control"
-                                           value="<?php echo esc_attr($user_skype); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_facebook_url"><?php esc_html_e('Facebook URL', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_facebook_url" name="user_facebook_url"
-                                           value="<?php echo esc_url($user_facebook_url); ?>" class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_twitter_url"><?php esc_html_e('Twitter URL', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_twitter_url" name="user_twitter_url" class="form-control"
-                                           value="<?php echo esc_url($user_twitter_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_linkedin_url"><?php esc_html_e('Linkedin URL', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_linkedin_url" name="user_linkedin_url" class="form-control"
-                                           value="<?php echo esc_url($user_linkedin_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_instagram_url"><?php esc_html_e('Instagram URL', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_instagram_url" name="user_instagram_url" class="form-control"
-                                           value="<?php echo esc_url($user_instagram_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_pinterest_url"><?php esc_html_e('Pinterest Url', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_pinterest_url" name="user_pinterest_url" class="form-control"
-                                           value="<?php echo esc_url($user_pinterest_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_googleplus_url"><?php esc_html_e('Google Plus Url', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_googleplus_url" name="user_googleplus_url" class="form-control"
-                                           value="<?php echo esc_url($user_googleplus_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_youtube_url"><?php esc_html_e('Youtube Url', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_youtube_url" name="user_youtube_url" class="form-control"
-                                           value="<?php echo esc_url($user_youtube_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <label
-                                        for="user_vimeo_url"><?php esc_html_e('Vimeo Url', 'essential-real-estate'); ?></label>
-                                    <input type="text" id="user_vimeo_url" name="user_vimeo_url" class="form-control"
-                                           value="<?php echo esc_url($user_vimeo_url); ?>">
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <?php wp_nonce_field('ere_update_profile_ajax_nonce', 'ere_security_update_profile'); ?>
-                                <label
-                                    for="ere_update_profile">&nbsp;</label>
-                                <button type="button" class="btn btn-primary display-block"
-                                        id="ere_update_profile"><?php esc_html_e('Update Profile', 'essential-real-estate'); ?></button>
-                            </div>
-                        </div>
+                        <?php wp_nonce_field('ere_update_profile_ajax_nonce', 'ere_security_update_profile'); ?>
+                        <button type="button" class="btn btn-primary display-block"
+                                id="ere_update_profile"><?php esc_html_e('Update Profile', 'essential-real-estate'); ?></button>
                     </form>
                 </div>
             </div>
@@ -369,16 +413,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'profile');
                                            type="password">
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                <div class="form-group">
-                                    <?php wp_nonce_field('ere_change_password_ajax_nonce', 'ere_security_change_password'); ?>
-                                    <label
-                                        for="ere_change_pass">&nbsp;</label>
-                                    <button type="button" class="btn btn-primary display-block"
-                                            id="ere_change_pass"><?php esc_html_e('Update Password', 'essential-real-estate'); ?></button>
-                                </div>
-                            </div>
+
                         </div>
+                        <?php wp_nonce_field('ere_change_password_ajax_nonce', 'ere_security_change_password'); ?>
+                        <button type="button" class="btn btn-primary display-block"
+                                id="ere_change_pass"><?php esc_html_e('Update Password', 'essential-real-estate'); ?></button>
                     </form>
                 </div>
             </div>
