@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $layout_style = $property_type = $property_status = $property_feature = $property_cities = $property_state =
 $property_neighborhood = $property_label = $color_scheme = $item_amount = $include_heading =
-$heading_sub_title = $heading_title = $heading_text_align = $property_city = $el_class = '';
+$heading_sub_title = $heading_title = $heading_text_align = $property_city = $el_class = $image_size1=$image_size2=$image_size3=$image_size4='';
 extract(shortcode_atts(array(
     'layout_style' => 'property-list-two-columns',
     'property_type' => '',
@@ -16,6 +16,10 @@ extract(shortcode_atts(array(
     'property_label' => '',
     'color_scheme' => 'color-dark',
     'item_amount' => '6',
+    'image_size1'        => '240x180',
+    'image_size2'        => '835x320',
+    'image_size3'        => '570x320',
+    'image_size4'        => '945x605',
     'include_heading' => '',
     'heading_sub_title' => '',
     'heading_title' => '',
@@ -182,8 +186,14 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
 ?>
 <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
     <?php if ($layout_style == 'property-list-two-columns'): ?>
-        <?php if ($include_heading) : ?>
-            <div class="ere-heading <?php echo sprintf("%s %s", $color_scheme, $heading_text_align); ?>">
+        <?php if ($include_heading) :
+            $heading_class=$color_scheme.' '. $heading_text_align;
+            if (!empty($heading_sub_title))
+            {
+                $heading_class.=' ere-heading-sub';
+            }
+            ?>
+            <div class="ere-heading <?php echo esc_attr($heading_class); ?>">
                 <span></span>
                 <?php if (!empty($heading_sub_title)): ?>
                     <p><?php echo esc_html($heading_sub_title); ?></p>
@@ -200,17 +210,48 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                 $height = 180;
                 $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
                 $default_image = ere_get_option('default_property_image', '');
-                if ($default_image != '') {
-                    if (is_array($default_image) && $default_image['url'] != '') {
-                        $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-                        if ($resize != null && is_array($resize)) {
-                            $no_image_src = $resize['url'];
+                $image_size=$image_size1;
+                if (preg_match('/\d+x\d+/', $image_size)) {
+                    $image_sizes = explode('x', $image_size);
+                    $width=$image_sizes[0];$height= $image_sizes[1];
+                    if($default_image!='')
+                    {
+                        if(is_array($default_image)&& $default_image['url']!='')
+                        {
+                            $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                            if ($resize != null && is_array($resize)) {
+                                $no_image_src = $resize['url'];
+                            }
+                        }
+                    }
+                } else {
+                    if($default_image!='')
+                    {
+                        if(is_array($default_image)&& $default_image['url']!='')
+                        {
+                            $no_image_src = $default_image['url'];
                         }
                     }
                 }
                 while ($data->have_posts()): $data->the_post();
                     $attach_id = get_post_thumbnail_id();
-                    $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                    $image_src  = '';
+                    if (preg_match('/\d+x\d+/', $image_size)) {
+                        $image_sizes = explode('x', $image_size);
+                        $width=$image_sizes[0];$height= $image_sizes[1];
+                        $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                    } else {
+                        if (!in_array($image_size, array('full', 'thumbnail'))) {
+                            $image_size = 'full';
+                        }
+                        $image_src = wp_get_attachment_image_src($attach_id, $image_size);
+                        if ($image_src && !empty($image_src[0])) {
+                            $image_src = $image_src[0];
+                        }
+                        if (!empty($image_src)) {
+                            list($width, $height) = getimagesize($image_src);
+                        }
+                    }
                     $excerpt = get_the_excerpt();
 
                     $property_meta_data = get_post_custom(get_the_ID());
@@ -351,10 +392,28 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
         </div>
     <?php else: ?>
         <?php ere_get_template('shortcodes/property-featured/templates/' . $layout_style . '.php',
-            array('layout_style' => $layout_style, 'data' => $data, 'color_scheme' => $color_scheme,
-                'item_amount' => $item_amount, 'include_heading' => $include_heading,
-                'heading_sub_title' => $heading_sub_title, 'heading_title' => $heading_title, 'heading_text_align' => $heading_text_align,
-                'property_cities' => $property_cities)); ?>
+            array(
+                'layout_style' => $layout_style, 'data' => $data,
+                'property_type' => $property_type,
+                'property_status' => $property_status,
+                'property_feature' => $property_feature,
+                'property_cities' => $property_cities,
+                'property_state' => $property_state,
+                'property_neighborhood' => $property_neighborhood,
+                'property_label' => $property_label,
+                'color_scheme' => $color_scheme,
+                'item_amount' => $item_amount,
+                'image_size1' => $image_size1,
+                'image_size2' => $image_size2,
+                'image_size3' => $image_size3,
+                'image_size4' => $image_size4,
+                'include_heading' => $include_heading,
+                'heading_sub_title' => $heading_sub_title,
+                'heading_title' => $heading_title,
+                'heading_text_align' => $heading_text_align,
+                'property_city' => $property_city,
+                'el_class' => $el_class,
+               )); ?>
     <?php endif; ?>
 </div>
 <?php wp_reset_postdata(); ?>

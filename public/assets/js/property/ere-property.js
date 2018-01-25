@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         if (typeof ere_property_vars !== "undefined") {
             var dtGlobals = {}; // Global storage
             dtGlobals.isMobile	= (/(Android|BlackBerry|iPhone|iPad|Palm|Symbian|Opera Mini|IEMobile|webOS)/.test(navigator.userAgent));
@@ -366,7 +366,7 @@
                     '<div class="col-sm-6">' +
                     '<div class="form-group">' +
                     '<label for="' + ere_metabox_prefix + 'floor_price_' + row_num + '">' + floor_price_text + '</label>' +
-                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_price]" type="text" id="' + ere_metabox_prefix + 'floor_price_' + row_num + '" class="form-control">' +
+                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_price]" type="number" id="' + ere_metabox_prefix + 'floor_price_' + row_num + '" class="form-control">' +
                     '</div>' +
                     '</div>' +
                     '<div class="col-sm-6">' +
@@ -378,7 +378,7 @@
                     '<div class="col-sm-6">' +
                     '<div class="form-group">' +
                     '<label for="' + ere_metabox_prefix + 'floor_size_' + row_num + '">' + floor_size_text + '</label>' +
-                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_size]" type="text" id="' + ere_metabox_prefix + 'floor_size_' + row_num + '" class="form-control">' +
+                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_size]" type="number" id="' + ere_metabox_prefix + 'floor_size_' + row_num + '" class="form-control">' +
                     '</div>' +
                     '</div>' +
                     '<div class="col-sm-6">' +
@@ -390,13 +390,13 @@
                     '<div class="col-sm-6">' +
                     '<div class="form-group">' +
                     '<label for="' + ere_metabox_prefix + 'floor_bedrooms_' + row_num + '">' + floor_bedrooms_text + '</label>' +
-                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_bedrooms]" type="text" id="' + ere_metabox_prefix + 'floor_bedrooms_' + row_num + '" class="form-control">' +
+                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_bedrooms]" type="number" id="' + ere_metabox_prefix + 'floor_bedrooms_' + row_num + '" class="form-control">' +
                     '</div>' +
                     '</div>' +
                     '<div class="col-sm-6">' +
                     '<div class="form-group">' +
                     '<label for="' + ere_metabox_prefix + 'floor_bathrooms_' + row_num + '">' + floor_bathrooms_text + '</label>' +
-                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_bathrooms]" type="text" id="' + ere_metabox_prefix + 'floor_bathrooms_' + row_num + '" class="form-control">' +
+                    '<input name="' + ere_metabox_prefix + 'floors[' + row_num + '][' + ere_metabox_prefix + 'floor_bathrooms]" type="number" id="' + ere_metabox_prefix + 'floor_bathrooms_' + row_num + '" class="form-control">' +
                     '</div>' +
                     '</div>' +
                     '<div class="col-sm-6">' +
@@ -728,9 +728,7 @@
                             }
                             $this.parent().children('.ere-loading').remove();
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                        error: function () {
                             $this.parent().children('.ere-loading').remove();
                         },
                         complete: function () {
@@ -769,9 +767,7 @@
                             }
                             $this.parent().children('.ere-loading').remove();
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                        error: function () {
                             $this.parent().children('.ere-loading').remove();
                         },
                         complete: function () {
@@ -810,9 +806,7 @@
                             }
                             $this.parent().children('.ere-loading').remove();
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                        error: function () {
                             $this.parent().children('.ere-loading').remove();
                         },
                         complete: function () {

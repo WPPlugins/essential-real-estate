@@ -146,6 +146,9 @@
 .agency-action .agency-action-item:first-child {
 	margin-right: 5px;
 }
+.agency-action .agency-action-item form {
+	margin-bottom: 0;
+}
 .agency-action .search-box {
 	margin-bottom: 0;
 }

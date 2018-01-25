@@ -28,7 +28,7 @@ global $hide_property_fields;
                 <div class="form-group">
                     <label for="property_price_short"> <?php esc_html_e( 'Price', 'essential-real-estate' ); echo ere_required_field( 'property_price' );
                         print esc_html(ere_get_option('currency_sign', '')) . ' ';?>  </label>
-                    <input type="text" id="property_price_short" class="form-control" name="property_price_short" value="">
+                    <input type="number" id="property_price_short" class="form-control" name="property_price_short" value="">
                 </div>
             </div>
             <?php if($enable_price_unit=='1'){?>

@@ -11,6 +11,7 @@ var ERE = ERE || {};
     ERE = {
         init: function () {
             this.register_pattern_validator();
+            this.view_gallery();
             this.favorite();
             this.tooltip();
 
@@ -81,6 +82,38 @@ var ERE = ERE || {};
             pattern = /\d+/g;
             return new RegExp(pattern).test($href_default) ? new RegExp(pattern).exec($href_default)[0] : 1;
         },
+        view_gallery: function () {
+            $(".property-view-gallery").on('click', function (e) {
+                e.preventDefault();
+                var $this = $(this),
+                    property_id = $this.attr('data-property-id');
+                var $parent = $('#property-gallery-' + property_id + '');
+                if (!$this.parent().hasClass('on-handle')) {
+                    $this.parent().addClass('on-handle');
+                    $.ajax({
+                        type: 'post',
+                        url: ajax_url,
+                        dataType: 'json',
+                        data: {
+                            'action': 'ere_view_gallery_ajax',
+                            'property_id': property_id
+                        },
+                        beforeSend: function () {
+                            $this.children('i').addClass('fa-spinner fa-spin');
+                        },
+                        success: function (data) {
+                            $parent.html(data);
+                            $("#property-gallery-" + property_id + "").lightGallery({thumbnail:false});
+                            $(".btn-view-gallery-" + property_id + "").trigger("click");
+                        },
+                        error: function () {
+                            $this.children('i').removeClass('fa-spinner fa-spin');
+                            $this.parent().removeClass('on-handle');
+                        }
+                    });
+                }
+            });
+        },
         favorite: function () {
             $(".property-favorite").on('click', function (e) {
                 e.preventDefault();
@@ -102,23 +135,21 @@ var ERE = ERE || {};
                             $this.children('i').addClass('fa-spinner fa-spin');
                         },
                         success: function (data) {
-                            if (data.added) {
+                            if ((typeof(data.added) == 'undefined') ||(data.added==-1)) {
+                                ERE.login_modal();
+                            }
+                            if (data.added==1) {
                                 $this.children('i').removeClass('fa-star-o').addClass('fa-star');
                                 $this.attr('data-original-title', title_favorited);
-                            } else {
+                            } else if (data.added==0) {
                                 $this.children('i').removeClass('fa-star').addClass('fa-star-o');
                                 $this.attr('data-original-title', title_not_favorite);
                             }
                             $this.children('i').removeClass('fa-spinner fa-spin');
-                            if (typeof(data.added) == 'undefined') {
-                                ERE.login_modal();
-                            }
                             $this.removeClass('on-handle');
                             property_inner.removeClass('property-active-hover');
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
+                        error: function () {
                             $this.children('i').removeClass('fa-spinner fa-spin');
                             $this.removeClass('on-handle');
                             property_inner.removeClass('property-active-hover');
@@ -350,10 +381,8 @@ var ERE = ERE || {};
                                 $('.form-messages', $form).html(response.message);
                                 $this.button('reset');
                             },
-                            error: function (xhr) {
+                            error: function () {
                                 $this.button('reset');
-                                var err = eval("(" + xhr.responseText + ")");
-                                console.log(err.Message);
                             }
                         });
                     }
@@ -433,9 +462,7 @@ var ERE = ERE || {};
                                 $this.button('reset');
                                 handle = true;
                             },
-                            error: function (xhr) {
-                                var err = eval("(" + xhr.responseText + ")");
-                                console.log(err.Message);
+                            error: function () {
                                 $this.css({
                                     'height': 'auto',
                                     'width': 'auto',

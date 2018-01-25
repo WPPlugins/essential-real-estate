@@ -4,6 +4,7 @@
  * @var $data
  * @var $color_scheme
  * @var $item_amount
+ * @var $image_size4
  * @var $include_heading
  * @var $heading_sub_title
  * @var $heading_title
@@ -23,11 +24,26 @@ $property_item_class = array('property-item');
         $height = 605;
         $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
         $default_image = ere_get_option('default_property_image', '');
-        if ($default_image != '') {
-            if (is_array($default_image) && $default_image['url'] != '') {
-                $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-                if ($resize != null && is_array($resize)) {
-                    $no_image_src = $resize['url'];
+        $image_size=$image_size4;
+        if (preg_match('/\d+x\d+/', $image_size)) {
+            $image_sizes = explode('x', $image_size);
+            $width=$image_sizes[0];$height= $image_sizes[1];
+            if($default_image!='')
+            {
+                if(is_array($default_image)&& $default_image['url']!='')
+                {
+                    $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                    if ($resize != null && is_array($resize)) {
+                        $no_image_src = $resize['url'];
+                    }
+                }
+            }
+        } else {
+            if($default_image!='')
+            {
+                if(is_array($default_image)&& $default_image['url']!='')
+                {
+                    $no_image_src = $default_image['url'];
                 }
             }
         }
@@ -35,8 +51,14 @@ $property_item_class = array('property-item');
         <div class="property-main-content col-lg-6 col-md-12">
             <div class="main-content-inner">
                 <div class="">
-                    <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) : ?>
-                        <div class="ere-heading <?php echo sprintf("%s %s", $color_scheme, $heading_text_align); ?>">
+                    <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) :
+                        $heading_class=$color_scheme.' '. $heading_text_align;
+                        if (!empty($heading_sub_title))
+                        {
+                            $heading_class.=' ere-heading-sub';
+                        }
+                        ?>
+                        <div class="ere-heading <?php echo esc_attr($heading_class); ?>">
                             <span></span>
                             <?php if (!empty($heading_sub_title)): ?>
                                 <p><?php echo esc_html($heading_sub_title); ?></p>
@@ -49,7 +71,23 @@ $property_item_class = array('property-item');
                     <div class="property-content-carousel owl-carousel manual ere-carousel-manual">
                         <?php while ($data->have_posts()): $data->the_post();
                             $attach_id = get_post_thumbnail_id();
-                            $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                            $image_src  = '';
+                            if (preg_match('/\d+x\d+/', $image_size)) {
+                                $image_sizes = explode('x', $image_size);
+                                $width=$image_sizes[0];$height= $image_sizes[1];
+                                $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                            } else {
+                                if (!in_array($image_size, array('full', 'thumbnail'))) {
+                                    $image_size = 'full';
+                                }
+                                $image_src = wp_get_attachment_image_src($attach_id, $image_size);
+                                if ($image_src && !empty($image_src[0])) {
+                                    $image_src = $image_src[0];
+                                }
+                                if (!empty($image_src)) {
+                                    list($width, $height) = getimagesize($image_src);
+                                }
+                            }
                             $list_property_img_html[] = array( $image_src,get_the_title());
                             $excerpt = get_the_excerpt();
 

@@ -138,6 +138,28 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 				<?php if ( $data->have_posts() ) :
 				$no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
 				$default_image=ere_get_option('default_property_image','');
+				if (preg_match('/\d+x\d+/', $image_size)) {
+					$image_sizes = explode('x', $image_size);
+					$width=$image_sizes[0];$height= $image_sizes[1];
+					if($default_image!='')
+					{
+						if(is_array($default_image)&& $default_image['url']!='')
+						{
+							$resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+							if ($resize != null && is_array($resize)) {
+								$no_image_src = $resize['url'];
+							}
+						}
+					}
+				} else {
+					if($default_image!='')
+					{
+						if(is_array($default_image)&& $default_image['url']!='')
+						{
+							$no_image_src = $default_image['url'];
+						}
+					}
+				}
 				while ( $data->have_posts() ): $data->the_post();
 					$attach_id  = get_post_thumbnail_id();
 					$image_src  = '';
@@ -147,16 +169,6 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						$image_sizes = explode('x', $image_size);
 						$width=$image_sizes[0];$height= $image_sizes[1];
 						$image_src = ere_image_resize_id($attach_id, $width, $height, true);
-						if($default_image!='')
-						{
-							if(is_array($default_image)&& $default_image['url']!='')
-							{
-								$resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-								if ($resize != null && is_array($resize)) {
-									$no_image_src = $resize['url'];
-								}
-							}
-						}
 					} else {
 						if (!in_array($image_size, array('full', 'thumbnail'))) {
 							$image_size = 'full';
@@ -167,13 +179,6 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 						}
 						if (!empty($image_src)) {
 							list($width, $height) = getimagesize($image_src);
-						}
-						if($default_image!='')
-						{
-							if(is_array($default_image)&& $default_image['url']!='')
-							{
-								$no_image_src = $default_image['url'];
-							}
 						}
 					}
 

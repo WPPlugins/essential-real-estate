@@ -62,10 +62,7 @@ if ($area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); ?>
-                        <span class="size-measurement-units">
-                                <?php echo ere_get_measurement_units();?>
-                                </span>
+                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units(); ?>
                     </option>
                     <?php
                 }
@@ -88,10 +85,7 @@ if ($area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_max_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); ?>
-                        <span class="size-measurement-units">
-                                <?php echo ere_get_measurement_units();?>
-                                </span>
+                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units(); ?>
                     </option>
                     <?php
                 }

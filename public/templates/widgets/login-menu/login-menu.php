@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 if(!is_user_logged_in()):?>
-    <a href="javascript:;" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user accent-color"></i><span class="hidden-xs"><?php esc_html_e('Login or Register','essential-real-estate') ?></span></a>
+    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user accent-color"></i><span class="hidden-xs"><?php esc_html_e('Login or Register','essential-real-estate') ?></span></a>
 <?php else:
     global $current_user;
     wp_get_current_user();

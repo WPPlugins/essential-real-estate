@@ -176,14 +176,6 @@ if($property_featured)
                                 echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
                             } ?>
                         </span>
-                        <?php if (empty($price_prefix) && empty($price_postfix) && !empty($property_size)): ?>
-                            <span class="price-per-unit">
-								<?php
-                                $measurement_units = ere_get_measurement_units();
-                                echo ere_get_format_money(round($price / $property_size, 2)) . '/' . $measurement_units;
-                                ?>
-							</span>
-                        <?php endif;?>
                     </div>
                 <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                     <div class="property-price">

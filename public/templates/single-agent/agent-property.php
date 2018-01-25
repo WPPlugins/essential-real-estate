@@ -56,7 +56,7 @@ $property_agent_shortcode = '[ere_property layout_style = "' . $property_of_agen
 		<div class="agent-properties-inner">
 			<div class="ere-heading text-center mg-bottom-60">
 				<span></span>
-				<h2 class="uppercase"><?php esc_html_e('My properties', 'essential-real-estate'); ?><sub>(<?php echo ere_get_format_number($total_property); ?>)</sub></h2>
+				<h2><?php esc_html_e('My properties', 'essential-real-estate'); ?><sub>(<?php echo ere_get_format_number($total_property); ?>)</sub></h2>
 			</div>
 			<?php echo do_shortcode($property_agent_shortcode); ?>
 		</div>

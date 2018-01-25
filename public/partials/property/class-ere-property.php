@@ -670,14 +670,14 @@ if (!class_exists('ERE_Property')) {
 
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'favorites_property', $my_favorites);
                 if ($added) {
-                    $ajax_response = array('added' => true, 'message' => esc_html__('Added', 'essential-real-estate'));
+                    $ajax_response = array('added' => 1, 'message' => esc_html__('Added', 'essential-real-estate'));
                 }
                 if ($removed) {
-                    $ajax_response = array('added' => false, 'message' => esc_html__('Removed', 'essential-real-estate'));
+                    $ajax_response = array('added' => 0, 'message' => esc_html__('Removed', 'essential-real-estate'));
                 }
             } else {
                 $ajax_response = array(
-                    'added' => false,
+                    'added' => -1,
                     'message' => esc_html__('You are not login', 'essential-real-estate')
                 );
             }
@@ -685,6 +685,34 @@ if (!class_exists('ERE_Property')) {
             wp_die();
         }
 
+        /**
+         * view gallery property
+         */
+        public function view_gallery_ajax()
+        {
+            $property_id = $_POST['property_id'];
+            $property_id = intval($property_id);
+            $property_gallery = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_images', true);
+            $ajax_response = '';
+            $index = 0;
+            if ($property_gallery):
+                $property_gallery = explode( '|', $property_gallery );
+                foreach ( $property_gallery as $image ):
+                    $index++;
+                    $image_full_src = wp_get_attachment_image_src($image, 'full');
+                    if ( ! empty( $image_full_src ) ) {
+                        if ( $index==1 ) {
+                            $ajax_response.='<a class="property-view-gallery btn-view-gallery-' . $property_id . '" href="'. esc_url($image_full_src[0]).'"><i class="fa fa-camera"></i></a>';
+                        }
+                        else{
+                            $ajax_response.='<a style="display:none;" href="'. esc_url($image_full_src[0]).'"></a>';
+                        }
+                    }
+                endforeach;
+            endif;
+            echo json_encode($ajax_response);
+            wp_die();
+        }
         /**
          * Get total favorite
          * @return int

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <i class="{{{data.ico}}}"></i><span>{{{data.text}}}</span>
             </div>
             <div class="btn-group">
-                <a href="javascript:;" class="btn-close"><?php esc_html_e('Close', 'essential-real-estate') ?></a>
+                <a href="javascript:void(0)" class="btn-close"><?php esc_html_e('Close', 'essential-real-estate') ?></a>
             </div>
         </div>
     </div>

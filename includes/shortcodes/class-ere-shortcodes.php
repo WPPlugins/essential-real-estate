@@ -214,12 +214,22 @@ if (!class_exists('ERE_Shortcode')) {
 		public function property_featured_fillter_city_ajax()
 		{
 			$property_city = str_replace('.', '', $_REQUEST['property_city']);
-			$layout_style = $_REQUEST['layout_style'];
-			$item_amount = $_REQUEST['item_amount'];
-			$color_scheme = $_REQUEST['color_scheme'];
-
-			$short_code = '[ere_property_featured layout_style="' . $layout_style . '" color_scheme="' . $color_scheme . '"
-		item_amount="' . $item_amount . '" property_city="' . $property_city . '"]';
+			$layout_style= $_REQUEST['layout_style'];
+			$property_type= $_REQUEST['property_type'];
+			$property_status= $_REQUEST['property_status'];
+			$property_feature= $_REQUEST['property_feature'];
+			$property_cities= $_REQUEST['property_cities'];
+			$property_state= $_REQUEST['property_state'];
+			$property_neighborhood= $_REQUEST['property_neighborhood'];
+			$property_label= $_REQUEST['property_label'];
+			$color_scheme= $_REQUEST['color_scheme'];
+			$item_amount= $_REQUEST['item_amount'];
+			$image_size= $_REQUEST['image_size'];
+			$include_heading= $_REQUEST['include_heading'];
+			$heading_sub_title= $_REQUEST['heading_sub_title'];
+			$heading_title= $_REQUEST['heading_title'];
+			$heading_text_align= $_REQUEST['heading_text_align'];
+			$short_code = '[ere_property_featured layout_style="' . $layout_style . '" property_type="' . $property_type . '" property_status="' . $property_status . '" property_feature="' . $property_feature . '" property_cities="' . $property_cities . '" property_state="' . $property_state . '" property_neighborhood="' . $property_neighborhood . '" property_label="' . $property_label . '" color_scheme="' . $color_scheme . '" color_scheme="' . $color_scheme . '" item_amount="' . $item_amount . '" image_size2="' . $image_size . '" include_heading="' . $include_heading . '" heading_sub_title="' . $heading_sub_title . '" heading_title="' . $heading_title . '" heading_text_align="' . $heading_text_align . '" property_city="' . $property_city . '"]';
 			echo do_shortcode($short_code);
 			wp_die();
 		}

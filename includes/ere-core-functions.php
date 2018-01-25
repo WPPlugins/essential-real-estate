@@ -498,7 +498,7 @@ if (!function_exists('ere_image_resize_id')) {
     {
         $output = '';
         $image_src = wp_get_attachment_image_src($images_id, 'full');
-        if (count($image_src) > 0) {
+        if (is_array($image_src)) {
             $resize = ere_image_resize_url($image_src[0], $width, $height, $crop, $retina);
             if ($resize != null && is_array($resize)) {
                 $output = $resize['url'];
@@ -1341,4 +1341,16 @@ if ( ! function_exists('ere_server_protocol') ) {
         return 'http://';
     }
 
+}
+if ( ! function_exists('ere_get_comment_time') ) {
+    function ere_get_comment_time($comment_id = 0)
+    {
+        return sprintf(
+            _x('%s ago', 'Human-readable time', 'essential-real-estate'),
+            human_time_diff(
+                get_comment_date('U', $comment_id),
+                current_time('timestamp')
+            )
+        );
+    }
 }

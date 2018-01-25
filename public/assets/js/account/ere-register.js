@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         if (typeof ere_register_vars !== "undefined") {
             var ajax_url = ere_register_vars.ajax_url;
             var loading = ere_register_vars.loading;
@@ -60,10 +60,6 @@
                                 }
                                 $messages.empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                             }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
                         }
                     });
                 }

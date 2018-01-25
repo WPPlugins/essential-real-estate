@@ -1,6 +1,6 @@
 (function ($) {
 	'use strict';
-	$(document).ready(function ($) {
+	$(document).ready(function () {
 		function ere_init_google_map_in_tab() {
 			$('[data-toggle="tab"]', '.nav-tabs').on('shown.bs.tab', function () {
 				var $this = $(this),

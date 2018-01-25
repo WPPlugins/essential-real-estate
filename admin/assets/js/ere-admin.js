@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         $('.tips, .help_tip').tipTip({
             'attribute': 'data-tip',
             'fadeIn': 50,
@@ -33,9 +33,7 @@
                         }
                         $this.parent().children('.ere-loading').remove();
                     },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
+                    error: function () {
                         $this.parent().children('.ere-loading').remove();
                     },
                     complete: function () {
@@ -74,9 +72,7 @@
                         }
                         $this.parent().children('.ere-loading').remove();
                     },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
+                    error: function () {
                         $this.parent().children('.ere-loading').remove();
                     },
                     complete: function () {
@@ -115,9 +111,7 @@
                         }
                         $this.parent().children('.ere-loading').remove();
                     },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
+                    error: function () {
                         $this.parent().children('.ere-loading').remove();
                     },
                     complete: function () {

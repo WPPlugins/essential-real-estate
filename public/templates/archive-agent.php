@@ -11,6 +11,7 @@ get_header('ere');
 do_action( 'ere_before_main_content' );
 $agency = ere_get_option('agent_agency', '');
 $agent_layout_style = ere_get_option('archive_agent_layout_style', 'agent-grid');
+$custom_agent_image_size = ere_get_option( 'archive_agent_image_size', '270x340' );
 $posts_per_page = ere_get_option('archive_agent_item_amount', 12);
 $column_lg = ere_get_option('archive_agent_column_lg', '4');
 $column_md = ere_get_option('archive_agent_column_md', '3');
@@ -99,7 +100,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-agent', ERE_PLUGIN_URL . 'public/
                     <?php while ($data->have_posts()): $data->the_post(); ?>
                         <?php ere_get_template('content-agent.php', array(
                             'gf_item_wrap' => $gf_item_wrap,
-                            'agent_layout_style' => $agent_layout_style
+                            'agent_layout_style' => $agent_layout_style,
+                            'custom_agent_image_size'=>$custom_agent_image_size
                         )); ?>
                     <?php endwhile; ?>
                 </div>

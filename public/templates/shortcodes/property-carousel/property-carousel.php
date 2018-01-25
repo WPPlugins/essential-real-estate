@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 $property_type = $property_status = $property_feature = $property_city = $property_state = $property_neighborhood =
-$property_label = $property_featured = $item_amount = $image_size = $color_scheme = $include_heading = $heading_sub_title = $heading_title = $el_class = '';
+$property_label = $property_featured = $item_amount = $columns_gap=$image_size = $color_scheme = $include_heading = $heading_sub_title = $heading_title = $el_class = '';
 extract(shortcode_atts(array(
     'property_type' => '',
     'property_status' => '',
@@ -18,6 +18,7 @@ extract(shortcode_atts(array(
     'property_label' => '',
     'property_featured' => '',
     'item_amount' => '6',
+    'columns_gap' => 'col-gap-0',
     'image_size' => '330x180',
     'color_scheme' => 'color-dark',
     'include_heading' => '',
@@ -35,19 +36,27 @@ $wrapper_classes = array(
     $color_scheme,
     $el_class
 );
-
+if ($columns_gap == 'col-gap-30') {
+    $col_gap = 30;
+} elseif ($columns_gap == 'col-gap-20') {
+    $col_gap = 20;
+} elseif ($columns_gap == 'col-gap-10') {
+    $col_gap = 10;
+} else {
+    $col_gap = 0;
+}
 $property_content_class[] = 'owl-carousel manual';
 $owl_responsive_attributes = array();
 // Mobile <= 480px
-$owl_responsive_attributes[] = '"0" : {"items" : 1, "margin": 0}';
+$owl_responsive_attributes[] = '"0" : {"items" : 1, "margin": '.$col_gap.'}';
 
 // Small devices Tablets ( < 992px)
-$owl_responsive_attributes[] = '"768" : {"items" : 2, "margin": 0}';
+$owl_responsive_attributes[] = '"768" : {"items" : 2, "margin": '.$col_gap.'}';
 
 // Medium devices ( > 1199px)
-$owl_responsive_attributes[] = '"1200" : {"items" : 3, "margin": 0}';
+$owl_responsive_attributes[] = '"1200" : {"items" : 3, "margin": '.$col_gap.'}';
 
-$owl_responsive_attributes[] = '"1820" : {"items" : 4, "margin": 0}';
+$owl_responsive_attributes[] = '"1820" : {"items" : 4, "margin": '.$col_gap.'}';
 
 $owl_attributes = array(
     '"dots": false',
@@ -149,8 +158,14 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
 <div class="ere-property-wrap">
     <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
         <div class="navigation-wrap">
-            <?php if ($include_heading) : ?>
-                <div class="ere-heading <?php echo esc_attr($color_scheme); ?>">
+            <?php if ($include_heading) :
+                $heading_class=$color_scheme;
+                if (!empty($heading_sub_title))
+                {
+                    $heading_class.=' ere-heading-sub';
+                }
+                ?>
+                <div class="ere-heading <?php echo esc_attr($heading_class); ?>">
                     <span></span>
                     <?php if (!empty($heading_sub_title)): ?>
                         <p><?php echo esc_html($heading_sub_title); ?></p>
@@ -166,6 +181,28 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
             <?php if ($data->have_posts()) :
                 $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
                 $default_image=ere_get_option('default_property_image','');
+                if (preg_match('/\d+x\d+/', $image_size)) {
+                    $image_sizes = explode('x', $image_size);
+                    $width=$image_sizes[0];$height= $image_sizes[1];
+                    if($default_image!='')
+                    {
+                        if(is_array($default_image)&& $default_image['url']!='')
+                        {
+                            $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                            if ($resize != null && is_array($resize)) {
+                                $no_image_src = $resize['url'];
+                            }
+                        }
+                    }
+                } else {
+                    if($default_image!='')
+                    {
+                        if(is_array($default_image)&& $default_image['url']!='')
+                        {
+                            $no_image_src = $default_image['url'];
+                        }
+                    }
+                }
                 while ($data->have_posts()): $data->the_post();
                     $attach_id = get_post_thumbnail_id();
                     $image_src = '';
@@ -175,16 +212,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         $image_sizes = explode('x', $image_size);
                         $width=$image_sizes[0];$height= $image_sizes[1];
                         $image_src = ere_image_resize_id($attach_id, $width, $height, true);
-                        if($default_image!='')
-                        {
-                            if(is_array($default_image)&& $default_image['url']!='')
-                            {
-                                $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-                                if ($resize != null && is_array($resize)) {
-                                    $no_image_src = $resize['url'];
-                                }
-                            }
-                        }
                     } else {
                         if (!in_array($image_size, array('full', 'thumbnail'))) {
                             $image_size = 'full';
@@ -195,13 +222,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         }
                         if (!empty($image_src)) {
                             list($width, $height) = getimagesize($image_src);
-                        }
-                        if($default_image!='')
-                        {
-                            if(is_array($default_image)&& $default_image['url']!='')
-                            {
-                                $no_image_src = $default_image['url'];
-                            }
                         }
                     }
 

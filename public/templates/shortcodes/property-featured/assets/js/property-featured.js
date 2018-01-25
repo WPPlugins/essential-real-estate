@@ -62,10 +62,23 @@
 								url: $ajax_url,
 								data: {
 									action: 'ere_property_featured_fillter_city_ajax',
-									layout_style: thisObject.parent().data('layout-style'),
+									layout_style: thisObject.parent().data('layout_style'),
+									property_type: thisObject.parent().data('property_type'),
+									property_status: thisObject.parent().data('property_status'),
+									property_feature: thisObject.parent().data('property_feature'),
+									property_cities : thisObject.parent().data('property_cities'),
+									property_state: thisObject.parent().data('property_state'),
+									property_neighborhood : thisObject.parent().data('property_neighborhood'),
+									property_label : thisObject.parent().data('property_label'),
+									color_scheme: thisObject.parent().data('color_scheme'),
+									item_amount : thisObject.parent().data('item_amount'),
+									image_size: thisObject.parent().data('image_size'),
+									include_heading: thisObject.parent().data('include_heading'),
+									heading_sub_title : thisObject.parent().data('heading_sub_title'),
+									heading_title : thisObject.parent().data('heading_title'),
+									heading_text_align : thisObject.parent().data('heading_text_align'),
 									property_city: thisObject.data('filter'),
-									item_amount: thisObject.parent().data('item-amount'),
-									color_scheme: thisObject.parent().data('color_scheme')
+									el_class: thisObject.parent().data('el_class')
 								},
 								success: function (html) {
 									var $newElems = $('.property-item', html);
@@ -93,13 +106,11 @@
 									select_filter.removeAttr('disabled');
 									select_filter.children('option').removeAttr('selected');
 									select_filter.children('option[value="' + dataFilter + '"]').attr('selected', 'selected');
-									
+
 									thisObject.parent().children('a').css('cursor', 'pointer');
 									thisObject.parent().children('.active-filter').css('cursor', 'not-allowed');
 								},
-								error: function (xhr) {
-									var err = eval("(" + xhr.responseText + ")");
-									console.log(err.Message);
+								error: function () {
 									$this.button('reset');
 									checkFilter = true;
 								}

@@ -98,10 +98,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         if (val_selected != 'undefined') {
                             $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             }
@@ -124,10 +120,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         if (val_selected != 'undefined') {
                             $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             }
@@ -150,10 +142,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         if (val_selected != 'undefined') {
                             $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             }
@@ -298,10 +286,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         }
                     }
                     ERE_Property_Map_Search.search_on_change();
-                },
-                error: function (xhr) {
-                    var err = eval("(" + xhr.responseText + ")");
-                    console.log(err.Message);
                 }
             });
         },
@@ -625,9 +609,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     }
                     map_result_content.closest('div.ere-search-properties-map').find('#ere-map-loading').fadeOut('slow');
                 },
-                error: function (xhr) {
-                    var err = eval("(" + xhr.responseText + ")");
-                    console.log(err.Message);
+                error: function () {
                     map_result_content.closest('div.ere-search-properties-map').find('#ere-map-loading').fadeOut('slow');
                 }
             });

@@ -361,6 +361,19 @@ if (!class_exists('ERE_Vc_map')) {
                     ),
                     array(
                         'type' => 'dropdown',
+                        'heading' => esc_html__('Columns Gap', 'essential-real-estate'),
+                        'param_name' => 'columns_gap',
+                        'value' => array(
+                            '0px' => 'col-gap-0',
+                            '10px' => 'col-gap-10',
+                            '20px' => 'col-gap-20',
+                            '30px' => 'col-gap-30',
+                        ),
+                        'std' => 'col-gap-0',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
+                    array(
+                        'type' => 'dropdown',
                         'heading' => esc_html__('Color Scheme', 'essential-real-estate'),
                         'param_name' => 'color_scheme',
                         'value' => array(
@@ -729,6 +742,42 @@ if (!class_exists('ERE_Vc_map')) {
                         'param_name' => 'item_amount',
                         'std' => '6',
                         'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Image Size', 'essential-real-estate'),
+                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 240x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                        'param_name' => 'image_size1',
+                        'std' => '240x180',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                        'dependency' => array('element' => 'layout_style', 'value' => array('property-list-two-columns'))
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Image Size', 'essential-real-estate'),
+                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 835x320 (Not Include Unit, Space)).', 'essential-real-estate'),
+                        'param_name' => 'image_size2',
+                        'std' => '835x320',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                        'dependency' => array('element' => 'layout_style', 'value' => array('property-cities-filter'))
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Image Size', 'essential-real-estate'),
+                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 570x320 (Not Include Unit, Space)).', 'essential-real-estate'),
+                        'param_name' => 'image_size3',
+                        'std' => '570x320',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                        'dependency' => array('element' => 'layout_style', 'value' => array('property-single-carousel'))
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Image Size', 'essential-real-estate'),
+                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 945x605 (Not Include Unit, Space)).', 'essential-real-estate'),
+                        'param_name' => 'image_size4',
+                        'std' => '945x605',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                        'dependency' => array('element' => 'layout_style', 'value' => array('property-sync-carousel'))
                     ),
                     array(
                         'param_name' => 'include_heading',

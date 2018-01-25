@@ -1,6 +1,6 @@
 (function ($) {
 	'use strict';
-	$(document).ready(function ($) {
+	$(document).ready(function () {
 		function ere_invoice_print() {
 			$('#invoice-print').on('click', function (e) {
 				e.preventDefault();

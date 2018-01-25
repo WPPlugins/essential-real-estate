@@ -47,7 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             for="<?php echo ERE_METABOX_PREFIX ?>floor_price_0"><?php esc_html_e('Floor Price (Only digits)', 'essential-real-estate'); ?></label>
                                         <input
                                             name="<?php echo ERE_METABOX_PREFIX ?>floors[0][<?php echo ERE_METABOX_PREFIX ?>floor_price]"
-                                            type="text"
+                                            type="number"
                                             id="<?php echo ERE_METABOX_PREFIX ?>floor_price_0" class="form-control">
                                     </div>
                                 </div>
@@ -68,7 +68,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             for="<?php echo ERE_METABOX_PREFIX ?>floor_size_0"><?php esc_html_e('Floor Size (Only digits)', 'essential-real-estate'); ?></label>
                                         <input
                                             name="<?php echo ERE_METABOX_PREFIX ?>floors[0][<?php echo ERE_METABOX_PREFIX ?>floor_size]"
-                                            type="text"
+                                            type="number"
                                             id="<?php echo ERE_METABOX_PREFIX ?>floor_size_0" class="form-control">
                                     </div>
                                 </div>
@@ -89,7 +89,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             for="<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms_0"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></label>
                                         <input
                                             name="<?php echo ERE_METABOX_PREFIX ?>floors[0][<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms]"
-                                            type="text"
+                                            type="number"
                                             id="<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms_0"
                                             class="form-control">
                                     </div>
@@ -100,7 +100,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                             for="<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms_0"><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></label>
                                         <input
                                             name="<?php echo ERE_METABOX_PREFIX ?>floors[0][<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms]"
-                                            type="text"
+                                            type="number"
                                             id="<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms_0" class="form-control">
                                     </div>
                                 </div>

@@ -421,7 +421,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
         <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">
             <div class="ere-heading">
                 <span></span>
-                <h2 class="uppercase"><?php printf( _n( '%s Property', '%s Properties', $total_post, 'essential-real-estate' ), ere_get_format_number( $total_post ) ); ?></h2>
+                <h2><?php printf( _n( '%s Property', '%s Properties', $total_post, 'essential-real-estate' ), ere_get_format_number( $total_post ) ); ?></h2>
             </div>
             <div class="archive-property-action">
                 <div class="sort-property property-dropdown">

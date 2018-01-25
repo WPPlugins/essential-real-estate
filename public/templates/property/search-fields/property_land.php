@@ -48,7 +48,7 @@ if ($land_area_is_slider=='true'):
 </div>
 <?php else: ?>
     <div class="<?php echo esc_attr($css_class_half_field); ?> form-group">
-        <select name="min-land-area" id=min-land-area" title="<?php esc_html_e('Min Land Area Size', 'essential-real-estate') ?>"
+        <select name="min-land-area" title="<?php esc_html_e('Min Land Area Size', 'essential-real-estate') ?>"
                 class="search-field form-control" data-default-value="">
             <option value="">
                 <?php esc_html_e('Min Land Area', 'essential-real-estate') ?>
@@ -63,10 +63,7 @@ if ($land_area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_land_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); ?>
-                        <span class="land-measurement-units">
-                                <?php echo ere_get_measurement_units();?>
-                                </span>
+                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units(); ?>
                     </option>
                     <?php
                 }
@@ -89,10 +86,7 @@ if ($land_area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_max_land_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); ?>
-                        <span class="land-measurement-units">
-                                <?php echo ere_get_measurement_units();?>
-                                </span>
+                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units();?>
                     </option>
                     <?php
                 }

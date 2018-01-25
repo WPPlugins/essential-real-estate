@@ -1,11 +1,6 @@
 (function ($) {
 	'use strict';
-	$(document).ready(function ($) {
-		ERE.contact_agent_by_email();
-	});
-})(jQuery);(function ($) {
-	'use strict';
-	$(document).ready(function ($) {
+	$(document).ready(function () {
 		ERE.contact_agent_by_email();
 	});
 })(jQuery);

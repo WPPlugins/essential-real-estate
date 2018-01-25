@@ -250,9 +250,15 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
 ?>
 <div class="ere-property-wrap">
     <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
-        <?php if ($include_heading) : ?>
+        <?php if ($include_heading) :
+            $heading_class='';
+            if (!empty($heading_sub_title))
+            {
+                $heading_class.=' ere-heading-sub';
+            }
+            ?>
         <div class="container">
-            <div class="ere-heading ere-item-wrap mg-bottom-60 sm-mg-bottom-40">
+            <div class="ere-heading ere-item-wrap mg-bottom-60 sm-mg-bottom-40 <?php echo esc_attr($heading_class); ?>">
                 <span></span>
                 <?php if (!empty($heading_sub_title)): ?>
                     <p><?php echo esc_html($heading_sub_title); ?></p>
@@ -273,6 +279,28 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                     $index = 0;
                     $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
                     $default_image=ere_get_option('default_property_image','');
+                    if (preg_match('/\d+x\d+/', $image_size)) {
+                        $image_sizes = explode('x', $image_size);
+                        $width=$image_sizes[0];$height= $image_sizes[1];
+                        if($default_image!='')
+                        {
+                            if(is_array($default_image)&& $default_image['url']!='')
+                            {
+                                $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                                if ($resize != null && is_array($resize)) {
+                                    $no_image_src = $resize['url'];
+                                }
+                            }
+                        }
+                    } else {
+                        if($default_image!='')
+                        {
+                            if(is_array($default_image)&& $default_image['url']!='')
+                            {
+                                $no_image_src = $default_image['url'];
+                            }
+                        }
+                    }
                     while ($data->have_posts()): $data->the_post();
                         $attach_id = get_post_thumbnail_id();
                         $image_src = '';
@@ -282,16 +310,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                             $image_sizes = explode('x', $image_size);
                             $width=$image_sizes[0];$height= $image_sizes[1];
                             $image_src = ere_image_resize_id($attach_id, $width, $height, true);
-                            if($default_image!='')
-                            {
-                                if(is_array($default_image)&& $default_image['url']!='')
-                                {
-                                    $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-                                    if ($resize != null && is_array($resize)) {
-                                        $no_image_src = $resize['url'];
-                                    }
-                                }
-                            }
                         } else {
                             if (!in_array($image_size, array('full', 'thumbnail'))) {
                                 $image_size = 'full';
@@ -302,13 +320,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                             }
                             if (!empty($image_src)) {
                                 list($width, $height) = getimagesize($image_src);
-                            }
-                            if($default_image!='')
-                            {
-                                if(is_array($default_image)&& $default_image['url']!='')
-                                {
-                                    $no_image_src = $default_image['url'];
-                                }
                             }
                         }
                         $excerpt = get_the_excerpt();
@@ -463,14 +474,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                         echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
                                                     } ?>
                                                 </span>
-                                                <?php if (empty($price_prefix) && empty($price_postfix) && !empty($property_size)): ?>
-                                                    <span class="price-per-unit">
-                                                        <?php
-                                                        $measurement_units = ere_get_measurement_units();
-                                                        echo ere_get_format_money(round($price / $property_size, 2)) . '/' . $measurement_units;
-                                                        ?>
-                                                    </span>
-                                                <?php endif;?>
                                             </div>
                                         <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                             <div class="property-price">

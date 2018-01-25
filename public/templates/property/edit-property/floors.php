@@ -56,7 +56,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                     for="<?php echo ERE_METABOX_PREFIX ?>floor_price_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Price (Only digits)', 'essential-real-estate'); ?></label>
                                                 <input
                                                     name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_price]"
-                                                    type="text"
+                                                    type="number"
                                                     id="<?php echo ERE_METABOX_PREFIX ?>floor_price_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_price']); ?>">
@@ -80,7 +80,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                     for="<?php echo ERE_METABOX_PREFIX ?>floor_size_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Size (Only digits)', 'essential-real-estate'); ?></label>
                                                 <input
                                                     name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_size]"
-                                                    type="text"
+                                                    type="number"
                                                     id="<?php echo ERE_METABOX_PREFIX ?>floor_size_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_size']); ?>">
@@ -104,7 +104,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                     for="<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms_<?php echo intval($row_num); ?>"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></label>
                                                 <input
                                                     name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms]"
-                                                    type="text"
+                                                    type="number"
                                                     id="<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_bedrooms']); ?>">
@@ -116,7 +116,7 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                                     for="<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms_<?php echo intval($row_num); ?>"><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></label>
                                                 <input
                                                     name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms]"
-                                                    type="text"
+                                                    type="number"
                                                     id="<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_bathrooms']); ?>">

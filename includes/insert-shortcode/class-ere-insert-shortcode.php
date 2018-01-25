@@ -64,7 +64,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 		 *
 		 */
 		public function register_button() {
-			echo '<a class="button ere-insert-shortcode-button" href="javascript:;">'. esc_html__("Add ERE Real Estate Shortcodes", 'essential-real-estate').'</a>';
+			echo '<a class="button ere-insert-shortcode-button" href="javascript:void(0)">'. esc_html__("Add ERE Real Estate Shortcodes", 'essential-real-estate').'</a>';
 		}
 		/**
 		 * option_element
@@ -400,6 +400,17 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '330x180'
 					),
+					'columns_gap' => array(
+						'type' => 'select',
+						'title' => esc_html__('Columns Gap', 'essential-real-estate'),
+						'values' => array(
+							'col-gap-0' => '0px',
+							'col-gap-10' => '10px',
+							'col-gap-20' => '20px',
+							'col-gap-30' => '30px',
+						),
+						'default' => 'col-gap-0'
+					),
 					'color_scheme' => array(
 						'type' => 'select',
 						'title' => esc_html__('Color Scheme', 'essential-real-estate'),
@@ -563,8 +574,8 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 							'col-gap-10' => '10px',
 							'col-gap-20' => '20px',
 							'col-gap-30' => '30px',
-							'default' => 'col-gap-0'
-						)
+						),
+						'default' => 'col-gap-0'
 					),
 					'dots' => array(
 						'type' => 'checkbox',
@@ -636,6 +647,34 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'text',
 						'title' => esc_html__('Items Amount', 'essential-real-estate'),
 						'default' => '6'
+					),
+					'image_size1' => array(
+						'type' => 'text',
+						'title' => esc_html__('Image Size', 'essential-real-estate'),
+						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 240x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '240x180',
+						'required' => array('element' => 'layout_style', 'value' => array('property-list-two-columns'))
+					),
+					'image_size2' => array(
+						'type' => 'text',
+						'title' => esc_html__('Image Size', 'essential-real-estate'),
+						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 835x320 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '835x320',
+						'required' => array('element' => 'layout_style', 'value' => array('property-cities-filter'))
+					),
+					'image_size3' => array(
+						'type' => 'text',
+						'title' => esc_html__('Image Size', 'essential-real-estate'),
+						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 570x320 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '570x320',
+						'required' => array('element' => 'layout_style', 'value' => array('property-single-carousel'))
+					),
+					'image_size4' => array(
+						'type' => 'text',
+						'title' => esc_html__('Image Size', 'essential-real-estate'),
+						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 945x605 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '945x605',
+						'required' => array('element' => 'layout_style', 'value' => array('property-sync-carousel'))
 					),
 					'include_heading' => array(
 						'type' => 'checkbox',

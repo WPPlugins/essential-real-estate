@@ -116,6 +116,29 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 				<?php
 				$no_avatar_src= ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
 				$default_avatar=ere_get_option('default_user_avatar','');
+				if (preg_match('/\d+x\d+/', $image_size)) {
+					$image_sizes = explode('x', $image_size);
+					$width = $image_sizes[0];
+					$height = $image_sizes[1];
+					if($default_avatar!='')
+					{
+						if(is_array($default_avatar)&& $default_avatar['url']!='')
+						{
+							$resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
+							if ($resize != null && is_array($resize)) {
+								$no_avatar_src = $resize['url'];
+							}
+						}
+					}
+				} else {
+					if($default_avatar!='')
+					{
+						if(is_array($default_avatar)&& $default_avatar['url']!='')
+						{
+							$no_avatar_src = $default_avatar['url'];
+						}
+					}
+				}
 				while ($data->have_posts()): $data->the_post();
 					$agent_id = get_the_ID();
 					$agent_name = get_the_title();
@@ -150,16 +173,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 						$width = $image_sizes[0];
 						$height = $image_sizes[1];
 						$avatar_src = ere_image_resize_id($avatar_id, $width, $height, true);
-						if($default_avatar!='')
-						{
-							if(is_array($default_avatar)&& $default_avatar['url']!='')
-							{
-								$resize = ere_image_resize_url($default_avatar['url'], $width, $height, true);
-								if ($resize != null && is_array($resize)) {
-									$no_avatar_src = $resize['url'];
-								}
-							}
-						}
 					} else {
 						if (!in_array($image_size, array('full', 'thumbnail'))) {
 							$image_size = 'full';
@@ -171,15 +184,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 						if (!empty($avatar_src)) {
 							list($width, $height) = getimagesize($avatar_src);
 						}
-						if($default_avatar!='')
-						{
-							if(is_array($default_avatar)&& $default_avatar['url']!='')
-							{
-								$no_avatar_src = $default_avatar['url'];
-							}
-						}
 					}
-
 					?>
 					<div class="agent-item <?php echo esc_attr($gf_item_wrap) ?>">
 						<div class="agent-item-inner">

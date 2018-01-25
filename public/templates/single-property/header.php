@@ -126,16 +126,21 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 	<div class="property-action">
 		<div class="property-action-inner clearfix">
 			<?php
-			/**
-			 * ere_property_action hook.
-			 *
-			 * @hooked property_social_share - 5
-			 * @hooked property_favorite - 10
-			 * @hooked property_compare - 15
-			 */
-			do_action( 'ere_property_action' ); ?>
-			<?php if(ere_get_option('enable_print_property','1')=='1'):?>
-			<a href="javascript:;" id="property-print"
+			if (ere_get_option('enable_social_share', '1') == '1') {
+				ere_get_template('global/social-share.php');
+			}
+			if (ere_get_option('enable_favorite_property', '1') == '1') {
+				ere_get_template('property/favorite.php');
+			}
+			if (ere_get_option('enable_compare_properties', '1') == '1'):?>
+				<a class="compare-property" href="javascript:void(0)"
+				   data-property-id="<?php the_ID() ?>" data-toggle="tooltip"
+				   title="<?php esc_html_e('Compare', 'essential-real-estate') ?>">
+					<i class="fa fa-plus"></i>
+				</a>
+			<?php endif;
+			if(ere_get_option('enable_print_property','1')=='1'):?>
+			<a href="javascript:void(0)" id="property-print"
 			   data-ajax-url="<?php echo ERE_AJAX_URL; ?>" data-toggle="tooltip"
 			   data-original-title="<?php esc_html_e( 'Print', 'essential-real-estate' ); ?>"
 			   data-property-id="<?php echo esc_attr( get_the_ID() ); ?>"><i class="fa fa-print"></i></a>

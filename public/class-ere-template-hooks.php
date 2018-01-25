@@ -25,6 +25,7 @@ if (!class_exists('ERE_Template_Hooks')) {
          * Instance variable for singleton pattern
          */
         private static $instance = null;
+
         /**
          * Return class instance
          * @return ERE_Template_Hooks|null
@@ -57,7 +58,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             //Archive Agent
             $this->loader->add_action('ere_archive_agent_heading', $this, 'archive_agent_heading', 10, 1);
             $this->loader->add_action('ere_archive_agent_action', $this, 'archive_agent_action', 10, 1);
-            $this->loader->add_action('ere_loop_agent', $this, 'loop_agent', 10, 2);
+            $this->loader->add_action('ere_loop_agent', $this, 'loop_agent', 10, 3);
 
             //Single Property
             $this->loader->add_action('ere_single_property_summary', $this, 'single_property_header', 5);
@@ -104,7 +105,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_taxonomy_agency_summary', $this, 'taxonomy_agency_detail', 10);
             $this->loader->add_action('ere_taxonomy_agency_agents', $this, 'taxonomy_agency_agents', 10, 1);
             //Property Action
-            $this->loader->add_action('ere_property_action', $this, 'property_social_share', 5);
+            $this->loader->add_action('ere_property_action', $this, 'property_view_gallery', 5);
             $this->loader->add_action('ere_property_action', $this, 'property_favorite', 10);
             $this->loader->add_action('ere_property_action', $this, 'property_compare', 15);
             $this->loader->run();
@@ -117,6 +118,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('global/wrapper-start.php');
         }
+
         /**
          * output_content_wrapper
          */
@@ -124,6 +126,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('global/wrapper-end.php');
         }
+
         /**
          * archive_property_search
          */
@@ -215,12 +218,12 @@ if (!class_exists('ERE_Template_Hooks')) {
             <div class="ere-heading">
                 <span></span>
                 <?php if (is_tax()): ?>
-                    <h2 class="uppercase"><?php echo esc_attr($taxonomy_title); ?>
+                    <h2><?php echo esc_attr($taxonomy_title); ?>
                         <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($agent_id) && $agent_id > 0):
                     $agent_name = get_the_title($agent_id);
                     ?>
-                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?>
+                    <h2><?php echo esc_html($agent_name); ?>
                         <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($author_id) && $author_id > 0):
                     $user_info = get_userdata($author_id);
@@ -230,10 +233,10 @@ if (!class_exists('ERE_Template_Hooks')) {
                         $agent_name = $user_info->first_name . ' ' . $user_info->last_name;
                     }
                     ?>
-                    <h2 class="uppercase"><?php echo esc_html($agent_name); ?>
+                    <h2><?php echo esc_html($agent_name); ?>
                         <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php else: ?>
-                    <h2 class="uppercase"><?php esc_html_e('Properties', 'essential-real-estate') ?>
+                    <h2><?php esc_html_e('Properties', 'essential-real-estate') ?>
                         <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php endif; ?>
             </div>
@@ -341,7 +344,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             <div class="ere-heading sm-mg-bottom-40">
                 <span></span>
 
-                <h2 class="uppercase"><?php esc_html_e('Agents', 'essential-real-estate') ?>
+                <h2><?php esc_html_e('Agents', 'essential-real-estate') ?>
                     <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
             </div>
             <?php
@@ -357,7 +360,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             <div class="archive-agent-action">
                 <div class="archive-agent-action-item">
                     <form method="get" action="<?php echo get_post_type_archive_link('agent'); ?>">
-                        <div class="form-group input-group search-box"><input type="text" name="agent_name"
+                        <div class="form-group input-group search-box"><input type="search" name="agent_name"
                                                                               value="<?php echo esc_attr($keyword); ?>"
                                                                               class="form-control"
                                                                               placeholder="<?php esc_html_e('Search...', 'essential-real-estate'); ?>"> <span
@@ -422,9 +425,9 @@ if (!class_exists('ERE_Template_Hooks')) {
          * @param $gf_item_wrap
          * @param $agent_layout_style
          */
-        public function loop_agent($gf_item_wrap, $agent_layout_style)
+        public function loop_agent($gf_item_wrap, $agent_layout_style, $custom_agent_image_size)
         {
-            ere_get_template('loop/agent.php', array('gf_item_wrap' => $gf_item_wrap, 'agent_layout_style' => $agent_layout_style));
+            ere_get_template('loop/agent.php', array('gf_item_wrap' => $gf_item_wrap, 'agent_layout_style' => $agent_layout_style, 'custom_agent_image_size' => $custom_agent_image_size));
         }
 
         /**
@@ -593,6 +596,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('single-agent/agent-info.php');
         }
+
         /**
          * single_agent_reviews
          */
@@ -600,6 +604,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ere_get_template('single-agent/review.php');
         }
+
         /**
          * single_agent_property
          */
@@ -666,11 +671,9 @@ if (!class_exists('ERE_Template_Hooks')) {
         /**
          * Social Share
          */
-        public function property_social_share()
+        public function property_view_gallery()
         {
-            if (ere_get_option('enable_social_share', '1') == '1') {
-                ere_get_template('global/social-share.php');
-            }
+            ere_get_template('property/view-galley.php');
         }
 
         /**
@@ -689,7 +692,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         public function property_compare()
         {
             if (ere_get_option('enable_compare_properties', '1') == '1'):?>
-                <a class="compare-property" href="javascript:;"
+                <a class="compare-property" href="javascript:void(0)"
                    data-property-id="<?php the_ID() ?>" data-toggle="tooltip"
                    title="<?php esc_html_e('Compare', 'essential-real-estate') ?>">
                     <i class="fa fa-plus"></i>
@@ -703,15 +706,15 @@ if (!class_exists('ERE_Template_Hooks')) {
         public function comments_template()
         {
             // If comments are open or we have at least one comment, load up the comment template
-            if ( comments_open() || get_comments_number() ) :
+            if (comments_open() || get_comments_number()) :
                 comments_template();
             endif;
         }
     }
 }
-if(!function_exists('ere_template_hooks'))
-{
-    function ere_template_hooks() {
+if (!function_exists('ere_template_hooks')) {
+    function ere_template_hooks()
+    {
         return ERE_Template_Hooks::get_instance();
     }
 }

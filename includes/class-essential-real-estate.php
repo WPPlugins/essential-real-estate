@@ -336,6 +336,11 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('transition_comment_status', $property, 'approve_review', 10, 3);
             //favorites
             $this->loader->add_action('wp_ajax_ere_favorite_ajax', $property, 'favorite_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_favorite_ajax', $property, 'favorite_ajax');
+
+            //view gallery
+            $this->loader->add_action('wp_ajax_ere_view_gallery_ajax', $property, 'view_gallery_ajax');
+            $this->loader->add_action('wp_ajax_nopriv_ere_view_gallery_ajax', $property, 'view_gallery_ajax');
 
             $invoice=new ERE_Invoice();
             $this->loader->add_action('wp_ajax_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');

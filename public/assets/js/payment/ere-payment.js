@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         if (typeof ere_payment_vars !== "undefined") {
             var ajax_url = ere_payment_vars.ajax_url;
             var processing_text = ere_payment_vars.processing_text;
@@ -65,7 +65,6 @@
                         window.location.href = data;
                     }
                 });
-
             };
 
             $('#ere_payment_package').on('click', function () {

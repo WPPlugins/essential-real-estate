@@ -74,10 +74,6 @@ var ERE_Property_Search = ERE_Property_Search || {};
                         if (val_selected != 'undefined') {
                             $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             }
@@ -100,10 +96,6 @@ var ERE_Property_Search = ERE_Property_Search || {};
                         if (val_selected != 'undefined') {
                             $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             }
@@ -126,10 +118,6 @@ var ERE_Property_Search = ERE_Property_Search || {};
                         if (val_selected != 'undefined') {
                             $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             }
@@ -273,10 +261,6 @@ var ERE_Property_Search = ERE_Property_Search || {};
                             $('select[name="max-price"]', css_class_wrap).html(response.max_price_html);
                         }
                     }
-                },
-                error: function (xhr) {
-                    var err = eval("(" + xhr.responseText + ")");
-                    console.log(err.Message);
                 }
             });
         }

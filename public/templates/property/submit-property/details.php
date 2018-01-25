@@ -21,7 +21,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_size"><?php printf(__('Size ( %s ) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size')); ?></label>
-                    <input type="text" id="property_size" class="form-control" name="property_size" value="">
+                    <input type="number" id="property_size" class="form-control" name="property_size" value="">
                 </div>
             </div>
         <?php } ?>
@@ -31,7 +31,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_land"><?php printf(__('Land Area ( %s ) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_land')); ?></label>
-                    <input type="text" id="property_land" class="form-control" name="property_land" value="">
+                    <input type="number" id="property_land" class="form-control" name="property_land" value="">
                 </div>
             </div>
         <?php } ?>
@@ -40,7 +40,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_rooms"><?php echo esc_html__('Rooms', 'essential-real-estate') . ere_required_field('property_rooms'); ?></label>
-                    <input type="text" id="property_rooms" class="form-control" name="property_rooms" value="">
+                    <input type="number" id="property_rooms" class="form-control" name="property_rooms" value="">
                 </div>
             </div>
         <?php } ?>
@@ -49,7 +49,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_bedrooms"><?php echo esc_html__('Bedrooms', 'essential-real-estate') . ere_required_field('property_bedrooms'); ?></label>
-                    <input type="text" id="property_bedrooms" class="form-control" name="property_bedrooms" value="">
+                    <input type="number" id="property_bedrooms" class="form-control" name="property_bedrooms" value="">
                 </div>
             </div>
         <?php } ?>
@@ -59,7 +59,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_bathrooms"><?php echo esc_html__('Bathrooms', 'essential-real-estate') . ere_required_field('property_bathrooms'); ?></label>
-                    <input type="text" id="property_bathrooms" class="form-control" name="property_bathrooms" value="">
+                    <input type="number" id="property_bathrooms" class="form-control" name="property_bathrooms" value="">
                 </div>
             </div>
         <?php } ?>
@@ -69,7 +69,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_garage"><?php echo esc_html__('Garages', 'essential-real-estate') . ere_required_field('property_garage'); ?></label>
-                    <input type="text" id="property_garage" class="form-control" name="property_garage" value="">
+                    <input type="number" id="property_garage" class="form-control" name="property_garage" value="">
                 </div>
             </div>
         <?php } ?>
@@ -79,7 +79,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_garage_size"><?php printf(__('Garages Size ( %s )', 'essential-real-estate'), $measurement_units); ?></label>
-                    <input type="text" id="property_garage_size" class="form-control" name="property_garage_size"
+                    <input type="number" id="property_garage_size" class="form-control" name="property_garage_size"
                            value="">
                 </div>
             </div>
@@ -89,7 +89,7 @@ $measurement_units = ere_get_measurement_units();
                 <div class="form-group">
                     <label
                         for="property_year"><?php echo esc_html__('Year Built', 'essential-real-estate') . ere_required_field('property_year'); ?></label>
-                    <input type="text" id="property_year" class="form-control" name="property_year" value="">
+                    <input type="number" id="property_year" class="form-control" name="property_year" value="">
                 </div>
             </div>
         <?php } ?>

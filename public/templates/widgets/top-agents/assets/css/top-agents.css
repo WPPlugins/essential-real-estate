@@ -11,7 +11,7 @@
 	overflow: hidden;
 }
 .ere_widget_top_agents .agent-avatar img {
-	width: 100%;
+	width: 70px;
 	height: auto;
 }
 .ere_widget_top_agents .agent-avatar + .agent-info {

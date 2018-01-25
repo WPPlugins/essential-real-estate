@@ -4,6 +4,7 @@
  * @var $data
  * @var $color_scheme
  * @var $item_amount
+ * @var $image_size2
  * @var $include_heading
  * @var $heading_sub_title
  * @var $heading_title
@@ -19,9 +20,24 @@ $property_item_class = array('property-item');
 $property_content_attributes = array('data-type="carousel"');
 $filter_class = array('hidden-mb property-filter-content');
 $filter_attributes = array();
-$filter_attributes[] = 'data-layout-style="' . $layout_style . '"';
-$filter_attributes[] = "data-item-amount='" . $item_amount . "'";
-$filter_attributes[] = "data-color-scheme='" . $color_scheme . "'";
+
+$filter_attributes[] = 'data-layout_style="' . $layout_style . '"';
+$filter_attributes[] = "data-property_type='" . $property_type . "'";
+$filter_attributes[] = "data-property_status='" . $property_status . "'";
+$filter_attributes[] = "data-property_feature='" . $property_feature . "'";
+$filter_attributes[] = "data-property_cities='" . $property_cities . "'";
+$filter_attributes[] = "data-property_state='" . $property_state . "'";
+$filter_attributes[] = "data-property_neighborhood='" . $property_neighborhood . "'";
+$filter_attributes[] = "data-property_label='" . $property_label . "'";
+$filter_attributes[] = "data-color_scheme='" . $color_scheme . "'";
+$filter_attributes[] = "data-item_amount='" . $item_amount . "'";
+$filter_attributes[] = "data-image_size='" . $image_size2 . "'";
+$filter_attributes[] = "data-include_heading='" . $include_heading . "'";
+$filter_attributes[] = "data-heading_sub_title='" . $heading_sub_title . "'";
+$filter_attributes[] = "data-heading_title='" . $heading_title . "'";
+$filter_attributes[] = "data-heading_text_align='" . $heading_text_align . "'";
+$filter_attributes[] = "data-property_city='" . $property_city . "'";
+$filter_attributes[] = "data-el_class='" . $el_class . "'";
 $filter_attributes[] = 'data-item=".property-item"';
 $property_content_attributes[] = 'data-filter-content="filter"';
 
@@ -39,9 +55,15 @@ $filter_attributes[] = 'data-filter-type="carousel"';
 $property_content_attributes[] = 'data-layout="filter"';
 ?>
 <?php $filter_id = rand(); ?>
-<?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) : ?>
+<?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) :
+    $heading_class=$color_scheme.' '. $heading_text_align;
+    if (!empty($heading_sub_title))
+    {
+        $heading_class.=' ere-heading-sub';
+    }
+    ?>
     <div
-        class="ere-heading mg-bottom-60 sm-mg-bottom-40 <?php echo sprintf("%s %s", $color_scheme, $heading_text_align); ?>">
+        class="ere-heading mg-bottom-60 sm-mg-bottom-40 <?php echo esc_attr($heading_class); ?>">
         <span></span>
         <?php if (!empty($heading_sub_title)): ?>
             <p><?php echo esc_html($heading_sub_title); ?></p>
@@ -93,17 +115,48 @@ $property_content_attributes[] = 'data-layout="filter"';
                 $height = 320;
                 $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
                 $default_image = ere_get_option('default_property_image', '');
-                if ($default_image != '') {
-                    if (is_array($default_image) && $default_image['url'] != '') {
-                        $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-                        if ($resize != null && is_array($resize)) {
-                            $no_image_src = $resize['url'];
+                $image_size=$image_size2;
+                if (preg_match('/\d+x\d+/', $image_size)) {
+                    $image_sizes = explode('x', $image_size);
+                    $width=$image_sizes[0];$height= $image_sizes[1];
+                    if($default_image!='')
+                    {
+                        if(is_array($default_image)&& $default_image['url']!='')
+                        {
+                            $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
+                            if ($resize != null && is_array($resize)) {
+                                $no_image_src = $resize['url'];
+                            }
+                        }
+                    }
+                } else {
+                    if($default_image!='')
+                    {
+                        if(is_array($default_image)&& $default_image['url']!='')
+                        {
+                            $no_image_src = $default_image['url'];
                         }
                     }
                 }
                 while ($data->have_posts()): $data->the_post();
                     $attach_id = get_post_thumbnail_id();
-                    $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                    $image_src  = '';
+                    if (preg_match('/\d+x\d+/', $image_size)) {
+                        $image_sizes = explode('x', $image_size);
+                        $width=$image_sizes[0];$height= $image_sizes[1];
+                        $image_src = ere_image_resize_id($attach_id, $width, $height, true);
+                    } else {
+                        if (!in_array($image_size, array('full', 'thumbnail'))) {
+                            $image_size = 'full';
+                        }
+                        $image_src = wp_get_attachment_image_src($attach_id, $image_size);
+                        if ($image_src && !empty($image_src[0])) {
+                            $image_src = $image_src[0];
+                        }
+                        if (!empty($image_src)) {
+                            list($width, $height) = getimagesize($image_src);
+                        }
+                    }
                     $excerpt = get_the_excerpt();
 
                     $property_meta_data = get_post_custom(get_the_ID());

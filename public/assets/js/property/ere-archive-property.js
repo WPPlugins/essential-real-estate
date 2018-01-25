@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         function ere_archive_property() {
             $('.property-filter-placeholder', '.archive-property-action .sort-property').on('click', function(event) {
                 var $this = $(this);
@@ -92,9 +92,7 @@
                             success: function () {
                                 handle = true;
                             },
-                            error: function (xhr) {
-                                var err = eval("(" + xhr.responseText + ")");
-                                console.log(err.Message);
+                            error: function () {
                                 $this.button('reset');
                                 handle = true;
                             }
@@ -139,9 +137,7 @@
                         $this.children('i').addClass('fa-check');
                     }
                 },
-                error: function (xhr) {
-                    var err = eval("(" + xhr.responseText + ")");
-                    console.log(err.Message);
+                error: function () {
                     $this.children('i').removeClass('fa-spinner fa-spin');
                     $this.children('i').addClass('fa-exclamation-triangle');
                 },

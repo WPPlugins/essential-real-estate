@@ -75,8 +75,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'top-agents');
 					<div class="agent-item">
 						<div class="agent-avatar"><a title="<?php echo esc_attr($agent_name) ?>"
 													 href="<?php echo esc_url($agent_link) ?>">
-							<img width="70px" height="auto"
-								 src="<?php echo esc_url($avatar_src) ?>"
+							<img src="<?php echo esc_url($avatar_src) ?>"
 								 onerror="this.src = '<?php echo esc_url($no_avatar_src) ?>';"
 								 alt="<?php echo esc_attr($agent_name) ?>"
 								 title="<?php echo esc_attr($agent_name) ?>"></a>

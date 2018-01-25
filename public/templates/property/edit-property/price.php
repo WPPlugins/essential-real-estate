@@ -28,7 +28,7 @@ global $hide_property_fields,$property_data, $property_meta_data;
                 <div class="form-group">
                     <label for="property_price_short"> <?php esc_html_e( 'Price', 'essential-real-estate' ); echo ere_required_field( 'property_price' );
                         print esc_html(ere_get_option('currency_sign', '')) . ' ';?>  </label>
-                    <input type="text" id="property_price_short" class="form-control" name="property_price_short" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_short'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_short'][0] ); } ?>">
+                    <input type="number" id="property_price_short" class="form-control" name="property_price_short" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_short'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_short'][0] ); } ?>">
                 </div>
             </div>
             <?php if($enable_price_unit=='1'){?>

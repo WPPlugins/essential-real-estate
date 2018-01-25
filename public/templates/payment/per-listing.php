@@ -63,7 +63,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
     <div class="col-md-6 col-sm-12">
         <div class="ere-payment-method-wrap">
             <div class="ere-heading mg-bottom-40">
-                <h2 class="uppercase"><?php esc_html_e('Payment Method','essential-real-estate'); ?></h2>
+                <h2><?php esc_html_e('Payment Method','essential-real-estate'); ?></h2>
             </div>
             <?php if ($enable_paypal != 0) : ?>
                 <div class="radio">

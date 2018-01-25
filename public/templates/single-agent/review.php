@@ -10,7 +10,7 @@ $comments_query = "SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->co
 $get_comments = $wpdb->get_results( $comments_query );
 $my_review = $wpdb->get_row( "SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = $agent_id AND comment.user_id = $user_id  AND meta.meta_key = 'agent_rating' AND meta.comment_id = comment.comment_ID ORDER BY comment.comment_ID DESC" );
 
-if ( sizeof( $get_comments ) != 0 ) {
+if ( !is_null( $get_comments )) {
     foreach ( $get_comments as $comment ) {
         if ( $comment->comment_approved == 1 ) {
             $total_reviews++;
@@ -26,7 +26,7 @@ if ( sizeof( $get_comments ) != 0 ) {
     <h2><?php esc_html_e('Ratings & Reviews', 'essential-real-estate'); ?></h2>
 </div>
 <div class="agent-reviews">
-    <div class="aggregate-rating" data-score="<?php echo round($rating, 2); ?>" itemprop="aggregateRating" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
+    <div class="aggregate-rating" data-score="<?php echo round($rating, 2); ?>" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
         <div class="ratings-summary">
             <span class="ratings-average" itemprop="ratingValue"><?php echo round($rating, 2); ?></span>
             <input class="rating ere-show-rating-only" name="rating" value="<?php echo $rating; ?>" type="text" data-size="sm">
@@ -53,7 +53,7 @@ if ( sizeof( $get_comments ) != 0 ) {
     </div>
     <h4 class="reviews-count"><?php printf( _n( '%s Review', '%s Reviews', $total_reviews, 'essential-real-estate' ), $total_reviews ); ?></h4>
     <ul class="reviews-list">
-        <?php if ( sizeof( $get_comments ) ) {
+        <?php if ( !is_null( $get_comments ) ) {
             foreach ( $get_comments as $comment ) {
                 $user_custom_picture = get_the_author_meta(ERE_METABOX_PREFIX . 'author_custom_picture', $comment->user_id);
                 $author_picture_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_picture_id', $comment->user_id);
@@ -71,7 +71,7 @@ if ( sizeof( $get_comments ) != 0 ) {
                 }
                 $user_link = get_author_posts_url($comment->user_id);
                 ?>
-                <li class="media" itemprop="review" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/Review">
+                <li class="media" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/Review">
                     <div class="media-left" itemprop="author" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/Person">
                         <figure>
                             <?php
@@ -99,9 +99,7 @@ if ( sizeof( $get_comments ) != 0 ) {
                     <div class="media-body" itemprop="reviewBody">
                         <h4 class="media-heading"><a href="<?php echo esc_url( $user_link ); ?>"><?php the_author_meta( 'display_name', $comment->user_id ); ?></a></h4>
                         <div class="">
-                            <span class="review-date" itemprop="datePublished" content="<?php echo date(DATE_W3C, strtotime( $comment->comment_date )) ?>">
-                            <time datetime="<?php echo date(DATE_W3C, strtotime( $comment->comment_date )) ?>"><?php echo date( 'F d, Y', strtotime( $comment->comment_date ) ); ?></time>
-                            </span>
+                            <span class="review-date"><?php echo ere_get_comment_time($comment->comment_id); ?></span>
                             <span class="rating-wrap">
                                     <input class="rating ere-show-rating-only" value="<?php echo $comment->meta_value; ?>" type="text" data-size="xs">
                             </span>
@@ -125,9 +123,9 @@ if ( sizeof( $get_comments ) != 0 ) {
             ?>
             <h4 class="review-title"> <?php esc_html_e( 'Write a Review', 'essential-real-estate' ); ?> </h4>
             <?php
-            if ( sizeof( $my_review ) == 0 ) {
+            if ( is_null( $my_review )) {
                 ?>
-                <form method="post" action="">
+                <form method="post" action="#">
                     <div class="form-group">
                         <label class="sr-only" for="agent_rating"> <?php esc_html_e('Write a Review', 'essential-real-estate'); ?> </label>
                         <input id="agent_rating" name="rating" value="5" type="text" data-size="md" class="rating ere-rating">
@@ -143,7 +141,7 @@ if ( sizeof( $get_comments ) != 0 ) {
                 <?php
             } else {
                 ?>
-                <form method="post" action="">
+                <form method="post" action="#">
                     <div class="form-group">
                         <label class="sr-only" for="agent_rating"> <?php esc_html_e('Rate This Property', 'essential-real-estate'); ?> </label>
                         <input id="agent_rating" name="rating" value="<?php echo $my_review->meta_value; ?>" type="text" data-size="md" class="rating ere-rating">

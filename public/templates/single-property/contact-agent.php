@@ -253,7 +253,7 @@ if ( $agent_display_option != 'no'):
 		</div>
 		<?php if ( ! empty( $email ) ): ?>
 		<div class="contact-agent">
-			<form action="" method="POST" id="contact-agent-form" class="row">
+			<form action="#" method="POST" id="contact-agent-form" class="row">
 					<input type="hidden" name="target_email" value="<?php echo esc_attr( $email ); ?>">
 					<input type="hidden" name="property_url" value="<?php echo get_permalink(); ?>">
 					<div class="col-sm-4">

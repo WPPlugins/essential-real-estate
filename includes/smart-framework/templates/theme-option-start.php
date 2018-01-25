@@ -1,7 +1,7 @@
 <div class="gsf-theme-options-wrapper wrap" style="display: none">
 	<h2 class="screen-reader-text"><?php echo esc_html($page_title) ?></h2>
 	<?php do_action("gsf/{$option_name}-theme-option-form/before") ?>
-	<form action="" method="post" enctype="multipart/form-data">
+	<form action="#" method="post" enctype="multipart/form-data">
 		<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo wp_create_nonce( $option_name); ?>" />
 		<input type="hidden" id="_current_page" name="_current_page" value="<?php echo esc_attr($page); ?>"/>
 		<div class="gsf-theme-options-title gsf-clearfix">

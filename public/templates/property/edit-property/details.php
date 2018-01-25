@@ -25,7 +25,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <div class="form-group">
                     <label
                         for="property_size"><?php printf(__('Size ( %s ) %s', 'essential-real-estate'),$measurement_units,ere_required_field('property_size')); ?></label>
-                    <input type="text" id="property_size" class="form-control" name="property_size"
+                    <input type="number" id="property_size" class="form-control" name="property_size"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0]);
                            } ?>">
@@ -38,7 +38,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <div class="form-group">
                     <label
                         for="property_land"><?php printf(__('Land Area ( %s ) %s', 'essential-real-estate'),$measurement_units, ere_required_field('property_land')); ?></label>
-                    <input type="text" id="property_land" class="form-control" name="property_land"
+                    <input type="number" id="property_land" class="form-control" name="property_land"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0]);
                            } ?>">
@@ -51,7 +51,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <div class="form-group">
                     <label
                         for="property_rooms"><?php echo esc_html__('Rooms', 'essential-real-estate') . ere_required_field('property_rooms'); ?></label>
-                    <input type="text" id="property_rooms" class="form-control" name="property_rooms"
+                    <input type="number" id="property_rooms" class="form-control" name="property_rooms"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'][0]);
                            } ?>">
@@ -64,7 +64,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <div class="form-group">
                     <label
                         for="property_bedrooms"><?php echo esc_html__('Bedrooms', 'essential-real-estate') . ere_required_field('property_bedrooms'); ?></label>
-                    <input type="text" id="property_bedrooms" class="form-control" name="property_bedrooms"
+                    <input type="number" id="property_bedrooms" class="form-control" name="property_bedrooms"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'][0]);
                            } ?>">
@@ -77,7 +77,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <div class="form-group">
                     <label
                         for="property_bathrooms"><?php echo esc_html__('Bathrooms', 'essential-real-estate') . ere_required_field('property_bathrooms'); ?></label>
-                    <input type="text" id="property_bathrooms" class="form-control" name="property_bathrooms"
+                    <input type="number" id="property_bathrooms" class="form-control" name="property_bathrooms"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0]);
                            } ?>">
@@ -90,7 +90,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 <div class="form-group">
                     <label
                         for="property_garage"><?php echo esc_html__('Garages', 'essential-real-estate') . ere_required_field('property_garage'); ?></label>
-                    <input type="text" id="property_garage" class="form-control" name="property_garage"
+                    <input type="number" id="property_garage" class="form-control" name="property_garage"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0]);
                            } ?>">
@@ -102,7 +102,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="property_garage_size"><?php printf(__('Garages Size ( %s )', 'essential-real-estate'),$measurement_units); ?></label>
-                    <input type="text" id="property_garage_size" class="form-control" name="property_garage_size"
+                    <input type="number" id="property_garage_size" class="form-control" name="property_garage_size"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'])) {
                                echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'][0]);
                            } ?>">
@@ -114,7 +114,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             <div class="form-group">
                 <label
                     for="property_year"><?php echo esc_html__('Year Built', 'essential-real-estate') . ere_required_field('property_year'); ?></label>
-                <input type="text" id="property_year" class="form-control" name="property_year"
+                <input type="number" id="property_year" class="form-control" name="property_year"
                        value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year'])) {
                            echo sanitize_text_field($property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0]);
                        } ?>">

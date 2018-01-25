@@ -39,7 +39,7 @@ if($redirect!='my_profile')
         </div>
         <?php wp_nonce_field('ere_login_ajax_nonce', 'ere_security_login'); ?>
         <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
-        <a href="javascript:;" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
+        <a href="javascript:void(0)" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
 
         <?php if (ere_enable_captcha('login')) {do_action('ere_generate_form_recaptcha');} ?>
         <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
@@ -55,5 +55,5 @@ if($redirect!='my_profile')
 </div>
 <div class="ere-reset-password-wrap" style="display: none">
     <?php echo ere_get_template_html('account/reset-password.php'); ?>
-    <a href="javascript:;" class="ere-back-to-login"><?php esc_html_e('Back to Login','essential-real-estate')?></a>
+    <a href="javascript:void(0)" class="ere-back-to-login"><?php esc_html_e('Back to Login','essential-real-estate')?></a>
 </div>

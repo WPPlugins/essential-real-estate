@@ -156,9 +156,7 @@
 									thisObject.parent().children('a').css('cursor', 'pointer');
 									thisObject.parent().children('.active-filter').css('cursor', 'not-allowed');
 								},
-								error: function (xhr) {
-									var err = eval("(" + xhr.responseText + ")");
-									console.log(err.Message);
+								error: function () {
 									$this.button('reset');
 									checkFilter = true;
 								}

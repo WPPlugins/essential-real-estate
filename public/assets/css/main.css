@@ -945,6 +945,7 @@
     font-weight: 600;
     line-height: 1;
     font-size: 32px;
+    text-transform: uppercase;
 }
 
 .ere-heading p {
@@ -954,6 +955,7 @@
     font-weight: 400;
     line-height: 1;
     margin-bottom: 14px;
+    text-transform: uppercase;
 }
 
 .ere-heading span {
@@ -1824,10 +1826,6 @@
 .list-1-column .ere-item-wrap {
     width: 100% !important;
 }
-.item-not-found
-{
-    text-align: center;
-}
 .modal {
     text-align: center;
 }
@@ -1985,4 +1983,14 @@ ul.ere-property-list li:nth-child(odd) {
 }
 .form-control.error,.form-control.error:focus,.form-control.error:active {
     border: 1px solid red !important;
+}
+.beyot-class input[type="number"]{
+    padding: 0 10px;
+    height: 44px;
+    line-height: 1;
+    background-color: transparent;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    border: 1px solid #eee;
 }

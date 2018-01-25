@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         var isRTL = $('body').hasClass('rtl');
         ERE.contact_agent_by_email();
         function ere_single_property_gallery($propertyGalleryWrap){
@@ -96,10 +96,6 @@
                         property_print_window.document.write(html);
                         property_print_window.document.close();
                         property_print_window.focus();
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             });

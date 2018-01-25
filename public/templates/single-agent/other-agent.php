@@ -42,7 +42,7 @@ $agent_shortcode = '[ere_agent agency = "' . $agency . '" layout_style = "' . $o
 	<div class="agent-other-inner">
 		<div class="ere-heading text-center mg-bottom-60">
 			<span></span>
-			<h2 class="uppercase"><?php esc_html_e('Other Agents', 'essential-real-estate'); ?></h2>
+			<h2><?php esc_html_e('Other Agents', 'essential-real-estate'); ?></h2>
 		</div>
 		<?php echo do_shortcode($agent_shortcode); ?>
 	</div>

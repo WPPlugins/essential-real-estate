@@ -34,10 +34,10 @@ if(isset( $enable_agents_of_agency ) && $enable_agents_of_agency): ?>
     }
     ?>
     <div id="agency-agent" class="mg-top-60 pd-top-40 sm-pd-top-20 xs-pd-top-0">
-        <div class="ere-heading text-center mg-bottom-60 sm-mg-bottom-40">
+        <div class="ere-heading ere-heading-sub text-center mg-bottom-60 sm-mg-bottom-40">
             <span></span>
-            <p><?php esc_html_e( 'WE HAVE PROFESSIONAL AGENTS', 'essential-real-estate'); ?></p>
-            <h2><?php esc_html_e( 'OUR AGENTS', 'essential-real-estate'); ?></h2>
+            <p><?php esc_html_e( 'We Have Professional Agents', 'essential-real-estate'); ?></p>
+            <h2><?php esc_html_e( 'Our Agents', 'essential-real-estate'); ?></h2>
         </div>
         <?php
         $agent_shortcode = '[ere_agent agency="' . $agency_term_slug . '" layout_style="' . $agents_of_agency_layout_style . '"

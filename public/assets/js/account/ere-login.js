@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         if (typeof ere_login_vars !== "undefined") {
             var ajax_url = ere_login_vars.ajax_url;
             var loading = ere_login_vars.loading;
@@ -48,10 +48,6 @@
                                 }
                                 $messages.empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                             }
-                        },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
-                            console.log(err.Message);
                         }
                     })
                 }
@@ -77,10 +73,6 @@
                             }
                             $('#ere_messages_reset_password').empty().append('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                         }
-                    },
-                    error: function (xhr) {
-                        var err = eval("(" + xhr.responseText + ")");
-                        console.log(err.Message);
                     }
                 });
             });

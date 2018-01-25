@@ -253,7 +253,14 @@
 .ere-property:not(.property-list) .hidden-md {
 	display: none;
 }
+.ere-property .property-view-gallery-wrap a {
+	color: #FFF;
+}
+.ere-property .property-view-gallery-wrap:hover a {
+	color: #fb6a19;
+}
 .ere-property .social-share,
+.ere-property .property-view-gallery-wrap,
 .ere-property .block-center-inner > a {
 	display: block;
 	float: left;
@@ -276,13 +283,16 @@
 	transition: all 0.3s;
 }
 .ere-property .social-share:hover,
+.ere-property .property-view-gallery-wrap:hover,
 .ere-property .block-center-inner > a:hover {
 	color: #fb6a19;
 	background-color: #fff;
 }
+.ere-property .property-view-gallery-wrap > a:last-of-type,
 .ere-property .block-center-inner > a:last-of-type {
 	margin-right: 0;
 }
+.ere-property .property-view-gallery-wrap > a i,
 .ere-property .block-center-inner > a i {
 	line-height: 34px;
 }

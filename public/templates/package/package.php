@@ -11,9 +11,9 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
 }
 ?>
 <div class="ere-package-wrap">
-    <div class="ere-heading text-center mg-bottom-60 sm-mg-bottom-40">
+    <div class="ere-heading ere-heading-sub text-center mg-bottom-60 sm-mg-bottom-40">
         <span></span>
-        <h2 class="uppercase mg-bottom-0"><?php esc_html_e('Listing Packages', 'essential-real-estate') ?></h2>
+        <h2 class="mg-bottom-0"><?php esc_html_e('Listing Packages', 'essential-real-estate') ?></h2>
         <p><?php esc_html_e('Please select a listing package', 'essential-real-estate') ?></p>
     </div>
     <div class="row">

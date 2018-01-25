@@ -53,16 +53,10 @@
 
 .ere-agent-single .agent-single .agent-contact {
 	margin-top: 25px;
+	line-height: 2;
 }
-
-.ere-agent-single .agent-single .agent-contact span,
-.ere-agent-single .agent-single .agent-contact a {
-	display: block;
-}
-
-.ere-agent-single .agent-single .agent-contact span i,
-.ere-agent-single .agent-single .agent-contact a i {
-	width: 15px;
+.ere-agent-single .agent-single .agent-contact i{
+	width: 20px;
 }
 
 .ere-agent-single .agent-single .agent-contact span + * {

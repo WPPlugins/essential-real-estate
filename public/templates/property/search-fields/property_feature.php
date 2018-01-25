@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         } else {
             $class_other_features = '';
         } ?>
-        <a href="javascript:;" class="btn-other-features <?php echo esc_attr($class_other_features); ?>">
+        <a href="javascript:void(0)" class="btn-other-features <?php echo esc_attr($class_other_features); ?>">
             <i class="fa fa-chevron-down"></i><?php esc_html_e('Other Features', 'essential-real-estate'); ?>
         </a>
         <input type="hidden" name="features-search" class="search-field" data-default-value="0"

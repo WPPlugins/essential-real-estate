@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.4.5 - January 10, 2018
+** New: Add button allows to view Photo gallery in the list of properties
+** New: Remove the Social Share button in the list of properties, only show in each single property
+** New: Allow to change the Image Size for ShortCode Property Featured
+
 #### 1.4.4 - December 28, 2017
 ** New: Allow to Show/Hide User Information Fields in My Profile page
 

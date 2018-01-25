@@ -44,7 +44,7 @@ if (isset($_GET['payment_method']) && $_GET['payment_method'] == 1) {
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="ere-heading mg-bottom-40">
-                    <h2 class="uppercase"><?php echo ere_get_option('thankyou_title_wire_transfer',''); ?></h2>
+                    <h2><?php echo ere_get_option('thankyou_title_wire_transfer',''); ?></h2>
                 </div>
                 <div class="mg-bottom-40"><?php echo ere_get_option('thankyou_content_wire_transfer',''); ?></div>
                 <a href="<?php echo ere_get_permalink('my_properties'); ?>"
@@ -54,7 +54,7 @@ if (isset($_GET['payment_method']) && $_GET['payment_method'] == 1) {
     <?php else: ?>
         <div class="text-center">
             <div class="ere-heading text-center mg-bottom-40">
-                <h2 class="uppercase"><?php echo ere_get_option('thankyou_title',''); ?></h2>
+                <h2><?php echo ere_get_option('thankyou_title',''); ?></h2>
             </div>
             <div class="mg-bottom-40"><?php echo ere_get_option('thankyou_content',''); ?></div>
             <a href="<?php echo ere_get_permalink('my_properties'); ?>"

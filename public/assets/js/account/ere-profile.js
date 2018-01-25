@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    $(document).ready(function ($) {
+    $(document).ready(function () {
         if (typeof ere_profile_vars !== "undefined") {
 
             var ajax_url = ere_profile_vars.ajax_url;
@@ -84,10 +84,8 @@
                                 ERE.popup_alert('fa fa-exclamation-triangle', $alert_title, response.message);
                             }
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
+                        error: function () {
                             ERE.close_loading(0);
-                            ERE.popup_alert('fa fa-exclamation-triangle', $alert_title, err.Message);
                         }
                     });
                 }
@@ -149,10 +147,8 @@
                                 ERE.popup_alert('fa fa-exclamation-triangle', $alert_title, response.message);
                             }
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
+                        error: function () {
                             ERE.close_loading(0);
-                            ERE.popup_alert('fa fa-exclamation-triangle', $alert_title, err.Message);
                         }
                     });
                 }
@@ -187,10 +183,8 @@
                                 ERE.popup_alert('fa fa-exclamation-triangle',$alert_title,response.message );
                             }
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
+                        error: function () {
                             ERE.close_loading(0);
-                            ERE.popup_alert('fa fa-exclamation-triangle',$alert_title,err.Message );
                         }
                     });
                 });
@@ -221,10 +215,8 @@
                                 ERE.popup_alert('fa fa-exclamation-triangle',$alert_title,response.message );
                             }
                         },
-                        error: function (xhr) {
-                            var err = eval("(" + xhr.responseText + ")");
+                        error: function () {
                             ERE.show_loading();
-                            ERE.popup_alert('fa fa-exclamation-triangle',$alert_title,err.Message );
                         }
                     });
                 });

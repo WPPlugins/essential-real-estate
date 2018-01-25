@@ -1,6 +1,6 @@
 (function ($) {
 	'use strict';
-	$(document).ready(function ($) {
+	$(document).ready(function () {
 		function ere_archive_agent() {
 			$('.sort-by', '.archive-agent-action .sort-agent').on('click', function(event) {
 				var $this = $(this);
@@ -82,9 +82,7 @@
 							success: function () {
 								handle = true;
 							},
-							error: function (xhr) {
-								var err = eval("(" + xhr.responseText + ")");
-								console.log(err.Message);
+							error: function () {
 								$this.button('reset');
 								handle = true;
 							}

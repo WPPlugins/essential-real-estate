@@ -72,7 +72,7 @@ if (!is_array($hide_user_info_fields)) {
             <div class="panel panel-default">
                 <div class="panel-heading"><?php esc_html_e('Account Settings', 'essential-real-estate'); ?></div>
                 <div class="panel-body profile-wrap update-profile">
-                    <form action="" class="ere-update-profile">
+                    <form action="#" class="ere-update-profile">
                         <div class="row">
                             <?php
                             if ($enable_submit_property_via_frontend == 1) {
@@ -388,7 +388,7 @@ if (!is_array($hide_user_info_fields)) {
             <div class="panel panel-default">
                 <div class="panel-heading"><?php esc_html_e('Change password', 'essential-real-estate'); ?></div>
                 <div class="panel-body profile-wrap change-password">
-                    <form action="" class="ere-change-password">
+                    <form action="#" class="ere-change-password">
                         <div id="password_reset_msgs" class="ere_messages message"></div>
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
