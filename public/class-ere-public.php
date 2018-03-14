@@ -21,7 +21,6 @@ if (!class_exists('ERE_Public')) {
             require_once ERE_PLUGIN_DIR . 'public/partials/ere-partials.php';
             require_once ERE_PLUGIN_DIR . 'public/class-ere-template-hooks.php';
         }
-
         /**
          * Register the stylesheets for the public-facing side of the site.
          */
@@ -33,7 +32,7 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_style('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/assets/owl.carousel.min.css', array(), '2.1.0', 'all');
             wp_register_style('lightgallery-all', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/css/lightgallery.min.css',array(), '1.2.18', 'all');
             wp_enqueue_style(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/css/main' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
-            wp_enqueue_style('ere-font-awesome', ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css', array(), '4.7.0', 'all');
+            wp_enqueue_style('font-awesome', ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css', array(), '4.7.0', 'all');
 
             // shortcode
             wp_register_style( ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/css/agency' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
@@ -96,9 +95,9 @@ if (!class_exists('ERE_Public')) {
             $googlemap_api_key = ere_get_option('googlemap_api_key','AIzaSyAwey_47Cen4qJOjwHQ_sK1igwKPd74J18');
             $googlemap_pin_cluster = ere_get_option('googlemap_pin_cluster',1);
             if( esc_html( $googlemap_ssl ) == 1 || is_ssl() ) {
-                wp_register_script('google-map', 'https://maps-api-ssl.google.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'));
+                wp_register_script('google-map', 'https://maps-api-ssl.google.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'),ERE_PLUGIN_VER,true);
             } else {
-                wp_register_script('google-map', 'http://maps.googleapis.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'));
+                wp_register_script('google-map', 'http://maps.googleapis.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key), array('jquery'),ERE_PLUGIN_VER,true);
             }
             if ($googlemap_pin_cluster != 0) {
                 wp_register_script('markerclusterer', ERE_PLUGIN_URL . 'public/assets/js/markerclusterer.min.js', array('jquery','google-map'), '2.1.1', true);

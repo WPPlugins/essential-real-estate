@@ -21,10 +21,10 @@ if($redirect!='my_profile')
 }
 ?>
 <div class="ere-login-wrap">
-    <div id="ere_messages_login" class="ere_messages message"></div>
+    <div class="ere_messages message"></div>
     <form class="ere-login" method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
-            <input id="login_user_login" name="user_login" class="form-control control-icon"
+            <input name="user_login" class="form-control control-icon login_user_login"
                    placeholder="<?php esc_html_e('Username', 'essential-real-estate'); ?>" type="text"/>
         </div>
         <div class="form-group control-password">
@@ -37,8 +37,9 @@ if($redirect!='my_profile')
                 <?php esc_html_e('Remember me', 'essential-real-estate'); ?>
             </label>
         </div>
-        <?php wp_nonce_field('ere_login_ajax_nonce', 'ere_security_login'); ?>
-        <input type="hidden" name="action" id="login_action" value="ere_login_ajax">
+        <input type="hidden" name="ere_security_login"
+               value="<?php echo wp_create_nonce('ere_login_ajax_nonce'); ?>"/>
+        <input type="hidden" name="action" value="ere_login_ajax">
         <a href="javascript:void(0)" class="ere-reset-password"><?php esc_html_e('Lost password','essential-real-estate')?></a>
 
         <?php if (ere_enable_captcha('login')) {do_action('ere_generate_form_recaptcha');} ?>

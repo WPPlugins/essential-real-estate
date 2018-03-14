@@ -23,7 +23,7 @@ $enable_password = ere_get_option('enable_password',0);
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
 ?>
 <div class="ere-register-wrap">
-    <div id="ere_messages_register" class="ere_messages message"></div>
+    <div class="ere_messages message"></div>
     <form class="ere-register" method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
             <input name="user_login" class="form-control control-icon" type="text"
@@ -58,8 +58,9 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'register');
             </div>
         </div>
         <?php if (ere_enable_captcha('register')) {do_action('ere_generate_form_recaptcha');} ?>
-        <?php wp_nonce_field('ere_register_ajax_nonce', 'ere_register_security'); ?>
-        <input type="hidden" name="action" value="ere_register_ajax" id="register_action">
+        <input type="hidden" name="ere_register_security"
+               value="<?php echo wp_create_nonce('ere_register_ajax_nonce'); ?>"/>
+        <input type="hidden" name="action" value="ere_register_ajax">
         <button type="submit" data-redirect-url="<?php echo esc_url($redirect_url); ?>"
                 class="ere-register-button btn btn-primary btn-block"><?php esc_html_e('Register', 'essential-real-estate'); ?></button>
     </form>

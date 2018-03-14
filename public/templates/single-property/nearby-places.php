@@ -70,7 +70,7 @@ wp_enqueue_script('google-map');
                 var map, lat = "<?php echo $lat ?>",lng = "<?php echo $lng ?>",infowindow, i;
                 var bounds = new google.maps.LatLngBounds();
                 var map_icons_path_marker = '<?php echo $map_icons_path_marker ?>';
-                var PlaceArray = [ <?php printf(esc_html__('%s', 'essential-real-estate'), $PlaceArray); ?> ];
+                var PlaceArray = [<?php echo $PlaceArray; ?>];
                 var PlacePlaceArray = '<?php echo esc_js($nearby_places_field_type); ?>'.split(',');
                 var PlaceLabelArray = '<?php echo esc_js($nearby_places_field_label); ?>'.split(',');
                 var PlaceIconArray = '<?php echo esc_js($nearby_places_field_icon); ?>'.split(',');
@@ -101,14 +101,14 @@ wp_enqueue_script('google-map');
                     if(rank_by == 'distance') {
                         request = {
                             location: myLatLng,
-                            types: PlaceArray,
+                            type: PlaceArray,
                             rankBy: google.maps.places.RankBy.DISTANCE
                         };
                     } else {
                         request = {
                             location: myLatLng,
                             radius: '<?php echo $nearby_places_radius ?>',
-                            types: PlaceArray
+                            type: PlaceArray
                         };
                     }
 
@@ -139,15 +139,12 @@ wp_enqueue_script('google-map');
                     if (PlaceType == "") {
                         return;
                     }
-                    PlaceArray = jQuery.grep(PlaceArray, function (value) {
-                        return value != PlaceType;
-                    });
                     Place_Counter++;
                     var Distance = distance(place.geometry.location.lat(), place.geometry.location.lng());
                     var place_label = PlaceDetail[PlaceType][0];
                     var place_icon = PlaceDetail[PlaceType][1];
 
-                    jQuery("#nearby-places-detail").append("<div class='near-location-info'><ul><li class='dotted-left'>" + place_label + "</li><li class='dotted-right'><span>" + Distance + " " + distance_in + "</span></li></ul><span>" + place.name + "</span></div>");
+                    jQuery("#nearby-places-detail").append("<div class='near-location-info'><ul><li class='dotted-left'>" + place.name + "</li><li class='dotted-right'><span>" + Distance + " " + distance_in + "</span></li></ul><span>" + place_label + "</span></div>");
                     var marker = new google.maps.Marker({
                         map: map,
                         position: place.geometry.location,
@@ -165,7 +162,7 @@ wp_enqueue_script('google-map');
                         var styles = JSON.parse(google_map_style);
                         map.setOptions({styles: styles});
                     }
-                    var boundsListener = google.maps.event.addListener((map), 'bounds_changed', function (event) {
+                    var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
                         this.setZoom(<?php echo $googlemap_zoom_level; ?>);
                         google.maps.event.removeListener(boundsListener);
                     });

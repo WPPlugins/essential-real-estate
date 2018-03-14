@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.4.6 - February 28, 2018
+** Fix: Nearby Place problems
+
 #### 1.4.5 - January 10, 2018
 ** New: Add button allows to view Photo gallery in the list of properties
 ** New: Remove the Social Share button in the list of properties, only show in each single property

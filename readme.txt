@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.9.1
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,8 @@ FREE plugins but already all PREMIUM FEATURES.
 * [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
 * [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
 
-> You can [buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme).
+> You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme).
+> You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693?ref=themevin).
 
 #### Video how to
 [youtube https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
@@ -95,6 +96,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 1.4.6 =
+* Fix: Nearby Place problems
+
 = 1.4.5 =
 * New: Add button allows to view Photo gallery in the list of properties
 * New: Remove the Social Share button in the list of properties, only show in each single property

@@ -78,7 +78,7 @@ $map_id = 'map-' . uniqid();
 			var styles = JSON.parse(google_map_style);
 			map.setOptions({styles: styles});
 		}
-		var boundsListener = google.maps.event.addListener((map), 'bounds_changed', function (event) {
+		var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
 			this.setZoom(<?php echo $googlemap_zoom_level; ?>);
 			google.maps.event.removeListener(boundsListener);
 		});

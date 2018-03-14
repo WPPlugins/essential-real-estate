@@ -87,7 +87,7 @@ var ERE = ERE || {};
                 e.preventDefault();
                 var $this = $(this),
                     property_id = $this.attr('data-property-id');
-                var $parent = $('#property-gallery-' + property_id + '');
+                var $parent = $this.parent();
                 if (!$this.parent().hasClass('on-handle')) {
                     $this.parent().addClass('on-handle');
                     $.ajax({
@@ -103,7 +103,7 @@ var ERE = ERE || {};
                         },
                         success: function (data) {
                             $parent.html(data);
-                            $("#property-gallery-" + property_id + "").lightGallery({thumbnail:false});
+                            $parent.lightGallery({thumbnail:false});
                             $(".btn-view-gallery-" + property_id + "").trigger("click");
                         },
                         error: function () {
