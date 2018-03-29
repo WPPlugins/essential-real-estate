@@ -97,13 +97,13 @@ if (!class_exists('ERE_Invoice_Admin')) {
                     echo ERE_Invoice::get_invoice_payment_type($invoice_meta['invoice_payment_type']);
                     break;
                 case 'invoice_price':
-                    echo esc_attr($invoice_meta['invoice_item_price']);
+                    echo esc_html($invoice_meta['invoice_item_price']);
                     break;
                 case 'invoice_user_id':
                     $user_info = get_userdata($invoice_meta['invoice_user_id']);
                     if($user_info)
                     {
-                        echo esc_attr($user_info->display_name);
+                        echo esc_html($user_info->display_name);
                     }
                     break;
                 case 'invoice_status':
@@ -149,7 +149,7 @@ if (!class_exists('ERE_Invoice_Admin')) {
                     if ($invoice->ID > 0):
                         ?>
                         <a title="<?php esc_html_e('Click to view invoice', 'essential-real-estate') ?>"
-                           href="<?php echo get_edit_post_link($invoice->ID) ?>"><?php echo $invoice->ID; ?></a>
+                           href="<?php echo get_edit_post_link($invoice->ID) ?>"><?php echo esc_html($invoice->ID); ?></a>
                         <?php
                     endif;
                 endforeach;

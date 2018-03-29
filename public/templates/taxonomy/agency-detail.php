@@ -84,27 +84,27 @@ if (!empty($logo_src)) :
 <?php endif; ?>
     <div class="agency-content-top agency-title mg-bottom-25">
         <?php if (!empty($agency_term->name)): ?>
-            <h2 class="fs-32 fw-semi-bold heading-color mg-bottom-10"><?php echo esc_attr($agency_term->name) ?></h2>
+            <h2 class="fs-32 fw-semi-bold heading-color mg-bottom-10"><?php echo esc_html($agency_term->name) ?></h2>
         <?php endif; ?>
         <?php if (!empty($agency_address)): ?>
             <div class="agency-address fw-medium fs-16">
-                <span><?php echo esc_attr($agency_address) ?></span>
+                <span><?php echo esc_html($agency_address) ?></span>
             </div>
         <?php endif; ?>
     </div>
     <div class="agency-data fw-medium mg-bottom-30">
         <div class="agency-data-item agency-data-property">
                     <span class="agency-data-item-title accent-color"><?php esc_html_e('Properties', 'essential-real-estate'); ?>: </span>
-            <span><?php echo esc_attr($total_property) ?></span>
+            <span><?php echo esc_html($total_property) ?></span>
         </div>
         <div class="agency-data-item agency-data-agent">
             <span class="agency-data-item-title accent-color"><?php esc_html_e('Agents', 'essential-real-estate'); ?>: </span>
-            <span><?php echo esc_attr($agency_term->count) ?></span>
+            <span><?php echo esc_html($agency_term->count) ?></span>
         </div>
         <?php if (!empty($agency_licenses)): ?>
             <div class="agency-data-item agency-data-licenses">
                 <span class="agency-data-item-title accent-color"><?php esc_html_e('Licenses', 'essential-real-estate'); ?>: </span>
-                <span><?php echo esc_attr($agency_licenses) ?></span>
+                <span><?php echo esc_html($agency_licenses) ?></span>
             </div>
         <?php endif; ?>
     </div>

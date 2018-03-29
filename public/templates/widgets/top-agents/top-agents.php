@@ -83,11 +83,11 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'top-agents');
 						<div class="agent-info">
 							<?php if (!empty($agent_name)): ?>
 								<h4 class="agent-name"><a title="<?php echo esc_attr($agent_name) ?>"
-														  href="<?php echo esc_url($agent_link) ?>"><?php echo esc_attr($agent_name) ?></a>
+														  href="<?php echo esc_url($agent_link) ?>"><?php echo esc_html($agent_name) ?></a>
 								</h4>
 							<?php endif;
 							if (!empty($agent_position)): ?>
-								<span class="agent-position"><?php echo esc_attr($agent_position) ?></span>
+								<span class="agent-position"><?php echo esc_html($agent_position) ?></span>
 							<?php endif; ?>
 							<div class="agent-total-properties">
 							<?php

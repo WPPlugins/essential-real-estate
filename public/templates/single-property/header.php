@@ -44,7 +44,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 					if ( $property_status ) : ?>
 						<div class="property-status">
 							<?php foreach ( $property_status as $status ) : ?>
-								<span><?php echo esc_attr( $status->name ); ?></span>
+								<span><?php echo esc_html( $status->name ); ?></span>
 							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
@@ -91,7 +91,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 				<span class="fa fa-arrows accent-color"></span>
 				<div class="content-property-info">
 					<p class="property-info-value"><?php
-						echo esc_attr( $property_size ) ?>
+						echo esc_html( $property_size ) ?>
 							<span><?php
 								$measurement_units = ere_get_measurement_units();
 								echo esc_html($measurement_units); ?></span>
@@ -104,9 +104,9 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 			<div class="property-bedrooms">
 				<span class="fa fa-hotel accent-color"></span>
 				<div class="content-property-info">
-					<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
+					<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 					<p class="property-info-title"><?php
-						printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+						echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
 						?></p>
 				</div>
 			</div>
@@ -115,9 +115,9 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 			<div class="property-bathrooms">
 				<span class="fa fa-bath accent-color"></span>
 				<div class="content-property-info">
-					<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
+					<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 					<p class="property-info-title"><?php
-						printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+						echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
 						?></p>
 				</div>
 			</div>

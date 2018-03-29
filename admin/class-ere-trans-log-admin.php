@@ -96,13 +96,13 @@ if (!class_exists('ERE_Trans_Log_Admin')) {
                     echo ERE_Invoice::get_invoice_payment_type($trans_log_meta['trans_log_payment_type']);
                     break;
                 case 'trans_log_price':
-                    echo esc_attr($trans_log_meta['trans_log_item_price']);
+                    echo esc_html($trans_log_meta['trans_log_item_price']);
                     break;
                 case 'trans_log_user_id':
                     $user_info = get_userdata($trans_log_meta['trans_log_user_id']);
                     if($user_info)
                     {
-                        echo esc_attr($user_info->display_name);
+                        echo esc_html($user_info->display_name);
                     }
                     break;
                 case 'trans_log_status':

@@ -307,7 +307,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                                                 <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                                 <p class="label-item">
 														<span class="property-label-bg"
-                                                              style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_attr($label_item->name) ?>
+                                                              style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_html($label_item->name) ?>
                                                             <span class="property-arrow"
                                                                   style="border-left-color: <?php echo esc_attr($label_color) ?>; border-right-color: <?php echo esc_attr($label_color) ?>"></span>
 														</span>
@@ -322,7 +322,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                                             <?php $status_color = get_term_meta($status->term_id, 'property_status_color', true); ?>
                                             <p class="status-item">
 											<span class="property-status-bg"
-                                                  style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_attr($status->name) ?>
+                                                  style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_html($status->name) ?>
                                                 <span class="property-arrow"
                                                       style="border-left-color: <?php echo esc_attr($status_color) ?>; border-right-color: <?php echo esc_attr($status_color) ?>"></span>
 											</span>
@@ -366,7 +366,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'pub
                                     <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
                                         <i class="fa fa-map-marker accent-color"></i>
                                         <a target="_blank"
-                                           href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+                                           href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
                                     </div>
                                 <?php endif; ?>
 

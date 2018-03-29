@@ -135,9 +135,9 @@ $my_invoices_columns = apply_filters('ere_my_invoices_columns', array(
                                 ?>
                                 <tr>
                                     <?php foreach ($my_invoices_columns as $key => $column) : ?>
-                                        <td class="<?php echo esc_attr($key); ?>" data-title="<?php echo $column; ?>">
+                                        <td class="<?php echo esc_attr($key); ?>" data-title="<?php echo esc_attr($column); ?>">
                                             <?php if ('id' === $key): ?>
-                                                <a href="<?php echo get_permalink($invoice->ID); ?>"><?php echo $invoice->ID; ?></a>
+                                                <a href="<?php echo get_permalink($invoice->ID); ?>"><?php echo esc_html($invoice->ID); ?></a>
                                                 <?php
                                             elseif ('date' === $key) :
                                                 echo date_i18n(get_option('date_format'), strtotime($invoice->post_date));

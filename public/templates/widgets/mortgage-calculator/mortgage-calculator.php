@@ -36,11 +36,11 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'mortgage-calculator', 'ere_mc_vars',
 	<div class="ere-mortgage-form">
 		<div class="form-group mc-item">
 			<span class="title-mc-item"><?php esc_html_e('Sale Price', 'essential-real-estate'); ?></span>
-			<input class="form-control" id="mc_sale_price" type="text" placeholder="<?php echo $currency ?>">
+			<input class="form-control" id="mc_sale_price" type="text" placeholder="<?php echo esc_attr($currency) ?>">
 		</div>
 		<div class="form-group mc-item">
 			<span class="title-mc-item"><?php esc_html_e('Down Payment', 'essential-real-estate'); ?></span>
-			<input class="form-control" id="mc_down_payment" type="text" placeholder="<?php echo $currency ?>">
+			<input class="form-control" id="mc_down_payment" type="text" placeholder="<?php echo esc_attr($currency) ?>">
 		</div>
 		<div class="form-group mc-item">
 			<span class="title-mc-item"><?php esc_html_e('Term[Years]', 'essential-real-estate'); ?></span>

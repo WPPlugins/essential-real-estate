@@ -60,7 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                             } else {
                                 echo '<input type="checkbox" name="other_features" value="' . esc_attr($child_item->slug) . '" />';
                             }
-                            echo esc_attr($child_item->name);
+                            echo esc_html($child_item->name);
                             echo '</label></div></div>';
                         };
                     };
@@ -75,7 +75,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     } else {
                         echo '<input type="checkbox" name="other_features" value="' . esc_attr($parents_item->slug) . '" />';
                     }
-                    echo esc_attr($parents_item->name);
+                    echo esc_html($parents_item->name);
                     echo '</label></div></div>';
                 };
                 echo '</div>';

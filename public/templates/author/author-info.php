@@ -57,7 +57,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 		<div class="agent-content col-md-9 col-sm-12">
 			<div class="agent-content-top agent-title">
 				<?php if (!empty($author_name)): ?>
-					<h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_attr($author_name) ?></h2>
+					<h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_html($author_name) ?></h2>
 				<?php endif; ?>
 				<div class="agent-social">
 					<?php if (!empty($author_facebook_url)): ?>
@@ -144,7 +144,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 			</div>
 			<?php if (!empty($author_description)): ?>
 				<div class="agent-description">
-					<p class="mg-top-20"><?php echo $author_description; ?></p>
+					<p class="mg-top-20"><?php echo esc_html($author_description); ?></p>
 				</div>
 			<?php endif; ?>
 		</div>

@@ -85,7 +85,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
             $icon_url = $icon[0];
         }
         if(!empty($lat) && !empty($lng)): ?>
-        var lat = '<?php echo $lat ?>', lng = '<?php echo $lng ?>';
+        var lat = '<?php echo esc_attr($lat) ?>', lng = '<?php echo esc_attr($lng) ?>';
         var infoWindow = new google.maps.InfoWindow(), marker;
         var position = new google.maps.LatLng(lat, lng);
         var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
@@ -101,8 +101,8 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
         marker = new google.maps.Marker({
             position: position,
             map: map,
-            title: '<?php echo $title ?>',
-            icon: '<?php echo $icon_url ?>',
+            title: '<?php echo esc_html($title) ?>',
+            icon: '<?php echo esc_url($icon_url) ?>',
             animation: google.maps.Animation.DROP
         });
         <?php if($map_style == 'property') :?>
@@ -147,8 +147,8 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
         html_content+=
             '<div class="item-body">' +
             '<a href="<?php echo esc_url($link) ?>" class="title-marker"><?php echo esc_attr($title) ?></a>' +
-            '<div class="price-marker"><?php echo $property_price; ?></div>' +
-            '<div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker accent-color"></i><?php echo esc_attr($property_address) ?></div>' +
+            '<div class="price-marker"><?php echo wp_kses_post($property_price); ?></div>' +
+            '<div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker accent-color"></i><?php echo esc_html($property_address) ?></div>' +
             '</div>' +
             '</div>' +
             '</div>';
@@ -164,7 +164,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
             map.setOptions({styles: styles});
         }
         var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
-            this.setZoom(<?php echo $googlemap_zoom_level; ?>);
+            this.setZoom(<?php echo esc_js($googlemap_zoom_level); ?>);
             google.maps.event.removeListener(boundsListener);
         });
         <?php else: ?>

@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.4.7 - March 21, 2018
+** Fix: Google Map Zoom
+
 #### 1.4.6 - February 28, 2018
 ** Fix: Nearby Place problems
 

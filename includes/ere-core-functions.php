@@ -1354,3 +1354,12 @@ if ( ! function_exists('ere_get_comment_time') ) {
         );
     }
 }
+if (!function_exists('ere_get_number_text')) {
+    function ere_get_number_text($number, $many_text, $singular_text) {
+        if($number != 1) {
+            return $many_text;
+        } else {
+            return $singular_text;
+        }
+    }
+}

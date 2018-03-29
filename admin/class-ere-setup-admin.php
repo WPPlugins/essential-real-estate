@@ -75,9 +75,9 @@ if (!class_exists('ERE_Setup_Admin')) {
                 <div class="ere-badge">
                     <img src="<?php echo ERE_PLUGIN_URL.'admin/assets/images/logo.png'; ?>" title="<?php esc_html_e('Logo', 'essential-real-estate' ) ?>">
                 </div>
-                <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_setup' ) ) ?>"
+                <a href="<?php echo admin_url( 'admin.php?page=ere_setup' )?>"
                    class="button button-primary"><?php esc_html_e( 'Setup page', 'essential-real-estate' ) ?></a>
-                <a href="<?php echo esc_attr( admin_url( 'admin.php?page=ere_options' ) ) ?>"
+                <a href="<?php echo admin_url( 'admin.php?page=ere_options' ) ?>"
                    class="button button-secondary"><?php esc_html_e( 'Settings', 'essential-real-estate' ) ?></a>
                 <div style="margin-top: 50px;">
                     <iframe width="420" height="315"

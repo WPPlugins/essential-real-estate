@@ -16,19 +16,21 @@ if($property_attachment_arg && !empty($property_attachments[0])):?>
 			$attach_url = wp_get_attachment_url( $attach_id );
 			$file_type          = wp_check_filetype( $attach_url);
 			$file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
+			if(!empty($file_type_name)):
 			$thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
 			$file_name          = basename($attach_url);
 			?>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap">
 				<figure class="media-thumb">
-					<img src="<?php echo $thumb_url ?>" alt="">
+					<img src="<?php echo esc_url($thumb_url); ?>" alt="">
 				</figure>
 				<div class="media-info">
-					<strong><?php echo $file_name ?></strong>
-					<a href="<?php echo $attach_url; ?>"><?php esc_html_e( 'Download', 'essential-real-estate' ); ?></a>
+					<strong><?php echo esc_html($file_name) ?></strong>
+					<a href="<?php echo esc_url($attach_url); ?>"><?php esc_html_e( 'Download', 'essential-real-estate' ); ?></a>
 				</div>
 			</div>
 			<?php
+			endif;
 		endforeach;
 		?>
 	</div>

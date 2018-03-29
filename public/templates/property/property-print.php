@@ -134,12 +134,12 @@ $measurement_units = ere_get_measurement_units();
                     <div class="pull-left">
                         <?php $title = get_the_title($property_id);
                         if (isset($title) && !empty($title)):?>
-                            <h3 class="property-title fs-24"><?php echo esc_attr($title); ?></h3>
+                            <h3 class="property-title fs-24"><?php echo esc_html($title); ?></h3>
                         <?php endif; ?>
                         <?php if (!empty($property_address)): ?>
                             <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
                                 <i class="fa fa-map-marker accent_color"></i>
-                                <span><?php echo esc_attr($property_address) ?></span>
+                                <span><?php echo esc_html($property_address) ?></span>
                             </div>
                         <?php endif; ?>
                         <?php if (!empty($price)): ?>
@@ -188,8 +188,8 @@ $measurement_units = ere_get_measurement_units();
                             <span class="fa fa-arrows"></span>
 
                             <div class="content-property-info">
-                                <p class="property-info-value"><?php echo esc_attr($property_size) ?>
-                                    <span><?php echo esc_attr($measurement_units) ?></span>
+                                <p class="property-info-value"><?php echo esc_html($property_size) ?>
+                                    <span><?php echo esc_html($measurement_units) ?></span>
                                 </p>
 
                                 <p class="property-info-title"><?php esc_html_e('Size', 'essential-real-estate'); ?></p>
@@ -201,10 +201,10 @@ $measurement_units = ere_get_measurement_units();
                             <span class="fa fa-hotel"></span>
 
                             <div class="content-property-info">
-                                <p class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></p>
+                                <p class="property-info-value"><?php echo esc_html($property_bedrooms) ?></p>
 
                                 <p class="property-info-title"><?php
-                                    printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+                                    echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
                                     ?></p>
                             </div>
                         </div>
@@ -214,10 +214,10 @@ $measurement_units = ere_get_measurement_units();
                             <span class="fa fa-bath"></span>
 
                             <div class="content-property-info">
-                                <p class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></p>
+                                <p class="property-info-value"><?php echo esc_html($property_bathrooms) ?></p>
 
                                 <p class="property-info-title"><?php
-                                    printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+                                    echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
                                     ?></p>
                             </div>
                         </div>
@@ -248,7 +248,7 @@ $measurement_units = ere_get_measurement_units();
                 <?php if (!empty($property_address)): ?>
                     <div class="property-address">
                         <strong><?php esc_html_e('Address:', 'essential-real-estate'); ?></strong>
-                        <span><?php echo esc_attr($property_address) ?></span>
+                        <span><?php echo esc_html($property_address) ?></span>
                     </div>
                 <?php endif; ?>
                 <ul class="list-2-col ere-property-list">
@@ -256,7 +256,7 @@ $measurement_units = ere_get_measurement_units();
                         $property_country = ere_get_country_by_code($property_country); ?>
                         <li>
                             <strong><?php esc_html_e('Country:', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_country); ?></span>
+                            <span><?php echo esc_html($property_country); ?></span>
                         </li>
                     <?php endif;
                     if (count($property_state_arr) > 0): ?>
@@ -280,7 +280,7 @@ $measurement_units = ere_get_measurement_units();
                     if (!empty($property_zip)): ?>
                         <li>
                             <strong><?php esc_html_e('Postal code / ZIP:', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_zip) ?></span>
+                            <span><?php echo esc_html($property_zip) ?></span>
                         </li>
                     <?php endif; ?>
                 </ul>
@@ -332,25 +332,25 @@ $measurement_units = ere_get_measurement_units();
                     <?php if (!empty($property_rooms)): ?>
                         <li>
                             <strong><?php esc_html_e('Rooms', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_rooms) ?></span>
+                            <span><?php echo esc_html($property_rooms) ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_bedrooms)): ?>
                         <li>
                             <strong><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_bedrooms) ?></span>
+                            <span><?php echo esc_html($property_bedrooms) ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_bathrooms)): ?>
                         <li>
                             <strong><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_bathrooms) ?></span>
+                            <span><?php echo esc_html($property_bathrooms) ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_year)): ?>
                         <li>
                             <strong><?php esc_html_e('Year Built', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_year) ?></span>
+                            <span><?php echo esc_html($property_year) ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_size)): ?>
@@ -379,7 +379,7 @@ $measurement_units = ere_get_measurement_units();
                     <?php if (!empty($property_garage)): ?>
                         <li>
                             <strong><?php esc_html_e('Garages', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_attr($property_garage) ?></span>
+                            <span><?php echo esc_html($property_garage) ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_garage_size)): ?>
@@ -391,8 +391,8 @@ $measurement_units = ere_get_measurement_units();
                     <?php for ($i = 0; $i < $additional_features; $i++) { ?>
                         <?php if (!empty($additional_feature_title[$i]) && !empty($additional_feature_value[$i])): ?>
                             <li>
-                                <strong><?php echo esc_attr($additional_feature_title[$i]); ?></strong>
-                                <span><?php echo esc_attr($additional_feature_value[$i]) ?></span>
+                                <strong><?php echo esc_html($additional_feature_title[$i]); ?></strong>
+                                <span><?php echo esc_html($additional_feature_value[$i]) ?></span>
                             </li>
                         <?php endif; ?>
                     <?php } ?>
@@ -601,10 +601,10 @@ $measurement_units = ere_get_measurement_units();
                                 <div class="agent-content">
                                     <div class="agent-heading">
                                         <?php if (!empty($agent_name)): ?>
-                                            <h4><?php echo esc_attr($agent_name) ?></h4>
+                                            <h4><?php echo esc_html($agent_name) ?></h4>
                                         <?php endif; ?>
                                         <?php if (!empty($agent_position)): ?>
-                                            <span class="fw-normal"><?php echo esc_attr($agent_position) ?></span>
+                                            <span class="fw-normal"><?php echo esc_html($agent_position) ?></span>
                                         <?php endif; ?>
                                     </div>
                                     <div class="agent-social">
@@ -622,7 +622,7 @@ $measurement_units = ere_get_measurement_units();
                                             </p>
                                         <?php endif; ?>
                                         <?php if (!empty($agent_skype)): ?>
-                                            <p><i class="fa fa-skype"></i><?php echo esc_attr($agent_skype); ?></p>
+                                            <p><i class="fa fa-skype"></i><?php echo esc_html($agent_skype); ?></p>
                                         <?php endif; ?>
                                         <?php if (!empty($agent_linkedin_url)): ?>
                                             <p><i class="fa fa-linkedin"></i><?php echo esc_url($agent_linkedin_url); ?>
@@ -650,18 +650,18 @@ $measurement_units = ere_get_measurement_units();
                                     <div class="agent_info">
                                         <?php if (!empty($agent_office_address)): ?>
                                             <p>
-                                                <i class="fa fa-map-marker accent-color"></i><?php echo esc_attr($agent_office_address); ?>
+                                                <i class="fa fa-map-marker accent-color"></i><?php echo esc_html($agent_office_address); ?>
                                             </p>
 
                                         <?php endif; ?>
                                         <?php if (!empty($agent_mobile_number)): ?>
                                             <p>
-                                                <i class="fa fa-phone accent-color"></i><?php echo esc_attr($agent_mobile_number); ?>
+                                                <i class="fa fa-phone accent-color"></i><?php echo esc_html($agent_mobile_number); ?>
                                             </p>
                                         <?php endif; ?>
                                         <?php if (!empty($email)): ?>
                                             <p>
-                                                <i class="fa fa-envelope accent-color"></i><?php echo esc_attr($email); ?>
+                                                <i class="fa fa-envelope accent-color"></i><?php echo esc_html($email); ?>
                                             </p>
                                         <?php endif; ?>
                                         <?php if (!empty($agent_website_url)): ?>
@@ -680,18 +680,18 @@ $measurement_units = ere_get_measurement_units();
                                 <div class="agent-content">
                                     <div class="agent-heading">
                                         <?php if (!empty($agent_name)): ?>
-                                            <h4><?php esc_html_e('Name: ', 'essential-real-estate') ?><?php echo esc_attr($agent_name) ?></h4>
+                                            <h4><?php esc_html_e('Name: ', 'essential-real-estate') ?><?php echo esc_html($agent_name) ?></h4>
                                         <?php endif; ?>
                                     </div>
                                     <div class="agent_info">
                                         <?php if (!empty($agent_mobile_number)): ?>
                                             <p>
-                                                <i class="fa fa-phone accent-color"></i><?php echo esc_attr($agent_mobile_number); ?>
+                                                <i class="fa fa-phone accent-color"></i><?php echo esc_html($agent_mobile_number); ?>
                                             </p>
                                         <?php endif; ?>
                                         <?php if (!empty($email)): ?>
                                             <p>
-                                                <i class="fa fa-envelope accent-color"></i><?php echo esc_attr($email); ?>
+                                                <i class="fa fa-envelope accent-color"></i><?php echo esc_html($email); ?>
                                             </p>
                                         <?php endif; ?>
                                     </div>

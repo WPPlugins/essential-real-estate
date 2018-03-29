@@ -84,7 +84,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                 foreach ($property_city_arr as $property_city) {
                     $city = get_term_by('slug', $property_city, 'property-city', 'OBJECT'); ?>
                     <a class="portfolio-filter-category<?php if ($index == 0): ?> active-filter<?php endif; ?>"
-                       data-filter=".<?php echo esc_attr($property_city); ?>"><?php echo esc_attr($city->name) ?></a>
+                       data-filter=".<?php echo esc_attr($property_city); ?>"><?php echo esc_html($city->name) ?></a>
                     <?php
                     $index++;
                 }
@@ -99,7 +99,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                     foreach ($property_city_arr as $property_city) {
                         $city = get_term_by('slug', $property_city, 'property-city', 'OBJECT'); ?>
                         <option<?php if ($index == 0): ?> selected<?php endif; ?>
-                            value=".<?php echo esc_attr($property_city); ?>"><?php echo esc_attr($city->name) ?></option>
+                            value=".<?php echo esc_attr($property_city); ?>"><?php echo esc_html($city->name) ?></option>
                         <?php
                         $index++;
                     }
@@ -228,7 +228,7 @@ $property_content_attributes[] = 'data-layout="filter"';
 
                                                     <div class="content-property-info">
                                                         <p class="property-info-value"><?php
-                                                            echo esc_attr($property_size) ?>
+                                                            echo esc_html($property_size) ?>
                                                             <span><?php
                                                                 $measurement_units = ere_get_measurement_units();
                                                                 echo esc_html($measurement_units); ?></span>
@@ -245,10 +245,10 @@ $property_content_attributes[] = 'data-layout="filter"';
                                                     <span class="fa fa-hotel accent-color"></span>
 
                                                     <div class="content-property-info">
-                                                        <p class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></p>
+                                                        <p class="property-info-value"><?php echo esc_html($property_bedrooms) ?></p>
 
                                                         <p class="property-info-title"><?php
-                                                            printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+                                                            echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
                                                             ?></p>
                                                     </div>
                                                 </div>
@@ -260,10 +260,10 @@ $property_content_attributes[] = 'data-layout="filter"';
                                                     <span class="fa fa-bath accent-color"></span>
 
                                                     <div class="content-property-info">
-                                                        <p class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></p>
+                                                        <p class="property-info-value"><?php echo esc_html($property_bathrooms) ?></p>
 
                                                         <p class="property-info-title"><?php
-                                                            printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+                                                            echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
                                                             ?></p>
                                                     </div>
                                                 </div>

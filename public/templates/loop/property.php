@@ -135,7 +135,7 @@ if($property_featured)
                                 <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                 <p class="label-item">
 														<span class="property-label-bg"
-                                                              style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_attr($label_item->name) ?>
+                                                              style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_html($label_item->name) ?>
                                                             <span class="property-arrow"
                                                                   style="border-left-color: <?php echo esc_attr($label_color) ?>; border-right-color: <?php echo esc_attr($label_color) ?>"></span>
 														</span>
@@ -150,7 +150,7 @@ if($property_featured)
                             <?php $status_color = get_term_meta($status->term_id, 'property_status_color', true); ?>
                             <p class="status-item">
 											<span class="property-status-bg"
-                                                  style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_attr($status->name) ?>
+                                                  style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_html($status->name) ?>
                                                 <span class="property-arrow"
                                                       style="border-left-color: <?php echo esc_attr($status_color) ?>; border-right-color: <?php echo esc_attr($status_color) ?>"></span>
 											</span>
@@ -188,7 +188,7 @@ if($property_featured)
                     <i class="fa fa-tag accent-color"></i>
                     <?php foreach ($property_types as $type): ?>
                         <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
-                           title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_attr($type->name); ?> </span></a>
+                           title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_html($type->name); ?> </span></a>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
@@ -215,15 +215,15 @@ if($property_featured)
                         <i class="fa fa-tag accent-color"></i>
                         <?php foreach ($property_types as $type): ?>
                             <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
-                               title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_attr($type->name); ?> </span></a>
+                               title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_html($type->name); ?> </span></a>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
                 <?php if (!empty($agent_name)): ?>
                     <div class="property-agent">
-                        <?php echo !empty($agent_link) ? ('<a href="' . $agent_link . '" title="' . $agent_name . '">') : ''; ?>
+                        <?php echo !empty($agent_link) ? ('<a href="' . esc_url($agent_link) . '" title="' . esc_attr($agent_name) . '">') : ''; ?>
                         <i class="fa fa-user accent-color"></i>
-                        <span><?php echo esc_attr($agent_name) ?></span>
+                        <span><?php echo esc_html($agent_name) ?></span>
                         <?php echo !empty($agent_link) ? ('</a>') : ''; ?>
                     </div>
                 <?php endif; ?>
@@ -250,7 +250,7 @@ if($property_featured)
                                 <span class="fa fa-arrows"></span>
 	                            <span class="property-info-value"><?php
                                     $measurement_units = ere_get_measurement_units();
-                                    echo esc_attr($property_size . ' ' . $measurement_units) ?>
+                                    echo esc_html($property_size . ' ' . $measurement_units) ?>
 		                                            </span>
                             </div>
                         </div>
@@ -260,7 +260,7 @@ if($property_featured)
                             <div class="property-bedrooms-inner property-info-item-tooltip" data-toggle="tooltip"
                                  title="<?php printf( _n( '%s Bedroom', '%s Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms ); ?>">
                                 <span class="fa fa-hotel"></span>
-                                <span class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></span>
+                                <span class="property-info-value"><?php echo esc_html($property_bedrooms) ?></span>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -269,7 +269,7 @@ if($property_featured)
                             <div class="property-bathrooms-inner property-info-item-tooltip" data-toggle="tooltip"
                                  title="<?php printf( _n( '%s Bathroom', '%s Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms ); ?>">
                                 <span class="fa fa-bath"></span>
-                                <span class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></span>
+                                <span class="property-info-value"><?php echo esc_html($property_bathrooms) ?></span>
                             </div>
                         </div>
                     <?php endif; ?>

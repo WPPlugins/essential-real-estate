@@ -135,7 +135,7 @@ if ( $agent_display_option != 'no'):
 						<h4><?php if ( ! empty( $agent_link ) ): ?><a title="<?php echo esc_attr( $agent_name ) ?>" href="<?php echo esc_url( $agent_link ) ?>"><?php endif; ?><?php echo esc_attr( $agent_name ) ?><?php if ( ! empty( $agent_link ) ): ?></a><?php endif; ?></h4>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_position ) ): ?>
-						<span class="fw-normal"><?php echo esc_attr( $agent_position ) ?></span>
+						<span class="fw-normal"><?php echo esc_html( $agent_position ) ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="agent-social">
@@ -189,19 +189,19 @@ if ( $agent_display_option != 'no'):
 					<?php if ( ! empty( $agent_office_address ) ): ?>
 						<div class="agent-address">
 							<i class="fa fa-map-marker accent-color"></i>
-							<span><?php echo esc_attr( $agent_office_address ); ?></span>
+							<span><?php echo esc_html( $agent_office_address ); ?></span>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_mobile_number ) ): ?>
 						<div class="agent-mobile">
 							<i class="fa fa-phone accent-color"></i>
-							<span><?php echo esc_attr( $agent_mobile_number ); ?></span>
+							<span><?php echo esc_html( $agent_mobile_number ); ?></span>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $email ) ): ?>
 						<div class="agent-email">
 							<i class="fa fa-envelope accent-color"></i>
-							<span><?php echo esc_attr( $email ); ?></span>
+							<span><?php echo esc_html( $email ); ?></span>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_website_url ) ): ?>
@@ -233,13 +233,13 @@ if ( $agent_display_option != 'no'):
 						<?php if ( ! empty( $agent_mobile_number ) ): ?>
 							<div class="agent-mobile">
 								<i class="fa fa-phone accent-color"></i>
-								<span><?php echo esc_attr( $agent_mobile_number ); ?></span>
+								<span><?php echo esc_html( $agent_mobile_number ); ?></span>
 							</div>
 						<?php endif; ?>
 						<?php if ( ! empty( $email ) ): ?>
 							<div class="agent-email">
 								<i class="fa fa-envelope accent-color"></i>
-								<span><?php echo esc_attr( $email ); ?></span>
+								<span><?php echo esc_html( $email ); ?></span>
 							</div>
 						<?php endif; ?>
 					</div>

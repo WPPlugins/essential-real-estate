@@ -52,11 +52,11 @@ if (!class_exists('ERE_User_Package_Admin')) {
                 case 'user_id':
                     if($user_info)
                     {
-                        echo esc_attr($user_info->display_name);
+                        echo esc_html($user_info->display_name);
                     }
                     break;
                 case 'package':
-                    echo esc_attr($package_name);
+                    echo esc_html($package_name);
                     break;
 
                 case 'num_listings':
@@ -66,21 +66,21 @@ if (!class_exists('ERE_User_Package_Admin')) {
                     }
                     else
                     {
-                        echo esc_attr($package_available_listings);
+                        echo esc_html($package_available_listings);
                     }
 
                     break;
 
                 case 'num_featured':
-                    echo esc_attr($package_featured_available_listings);
+                    echo esc_html($package_featured_available_listings);
                     break;
 
                 case 'activate_date':
-                    echo esc_attr($package_activate_date);
+                    echo esc_html($package_activate_date);
                     break;
 
                 case 'expire_date':
-                    echo esc_attr($expired_date);
+                    echo esc_html($expired_date);
                     break;
             }
         }

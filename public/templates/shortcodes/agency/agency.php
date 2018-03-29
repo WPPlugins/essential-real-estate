@@ -192,13 +192,13 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 									<div>
 										<?php if(!empty( $agency->name )): ?>
 											<h4 class="agency-title fs-18 fw-semi-bold">
-												<a href="<?php echo esc_url( $agency_link ); ?>" title="<?php echo esc_attr( $agency->name ); ?>"><?php echo esc_attr( $agency->name ); ?></a>
+												<a href="<?php echo esc_url( $agency_link ); ?>" title="<?php echo esc_attr( $agency->name ); ?>"><?php echo esc_html( $agency->name ); ?></a>
 											</h4>
 										<?php endif; ?>
 										<?php if ( ! empty( $agency_address ) ): ?>
 											<div class="agency-position">
 												<p title="<?php echo esc_attr( $agency_address ) ?>">
-													<span><?php echo esc_attr( $agency_address ) ?></span>
+													<span><?php echo esc_html( $agency_address ) ?></span>
 												</p>
 											</div>
 										<?php endif; ?>
@@ -263,25 +263,25 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 										<?php if (!empty($agency_office_number)): ?>
 											<div class="agency-info-item agency-office-number">
 												<i class="fa fa-phone accent-color"></i><strong class="agency-info-title"> <?php esc_html_e( 'Phone', 'essential-real-estate' ) ?>: </strong>
-												<span class="agency-info-value"><?php echo esc_attr($agency_office_number) ?></span>
+												<span class="agency-info-value"><?php echo esc_html($agency_office_number) ?></span>
 											</div>
 										<?php endif; ?>
 										<?php if (!empty($agency_mobile_number)):?>
 											<div class="agency-info-item agency-mobile-number">
 												<i class="fa fa-mobile-phone accent-color"></i><strong class="agency-info-title"> <?php esc_html_e( 'Mobile', 'essential-real-estate' ) ?>: </strong>
-												<span class="agency-info-value"><?php echo esc_attr($agency_mobile_number) ?></span>
+												<span class="agency-info-value"><?php echo esc_html($agency_mobile_number) ?></span>
 											</div>
 										<?php endif;?>
 										<?php if (!empty($agency_fax_number)):?>
 											<div class="agency-info-item agency-fax-number">
 												<i class="fa fa-print accent-color"></i><strong class="agency-info-title"><?php esc_html_e( 'Fax', 'essential-real-estate' ) ?>: </strong>
-												<span class="agency-info-value"><?php echo esc_attr($agency_fax_number) ?></span>
+												<span class="agency-info-value"><?php echo esc_html($agency_fax_number) ?></span>
 											</div>
 										<?php endif;?>
 										<?php if (!empty($agency_email)): ?>
 											<div class="agency-info-item agency-email">
 												<i class="fa fa-envelope accent-color"></i><strong class="agency-info-title"> <?php esc_html_e( 'Email', 'essential-real-estate' ) ?>: </strong>
-												<span class="agency-info-value"><?php echo esc_attr($agency_email) ?></span>
+												<span class="agency-info-value"><?php echo esc_html($agency_email) ?></span>
 											</div>
 										<?php endif; ?>
 										<?php if (!empty($agency_website_url)): ?>
@@ -293,7 +293,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 										<?php if(!empty( $agency_licenses )): ?>
 											<div class="agency-info-item agency-licenses">
 												<i class="fa fa-balance-scale accent-color"></i><strong class="agency-info-title"> <?php esc_html_e( 'Licenses', 'essential-real-estate' ); ?>: </strong>
-												<span><?php echo esc_attr( $agency_licenses ) ?></span>
+												<span><?php echo esc_html( $agency_licenses ) ?></span>
 											</div>
 										<?php endif; ?>
 									</div>

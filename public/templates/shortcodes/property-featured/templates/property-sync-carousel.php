@@ -129,7 +129,7 @@ $property_item_class = array('property-item');
                                         <?php if ($property_status) : ?>
                                             <div class="property-status">
                                                 <?php foreach ($property_status as $status) : ?>
-                                                    <span><?php echo esc_attr($status->name); ?></span>
+                                                    <span><?php echo esc_html($status->name); ?></span>
                                                 <?php endforeach; ?>
                                             </div>
                                         <?php endif; ?>
@@ -148,7 +148,7 @@ $property_item_class = array('property-item');
                                                  title="<?php echo esc_attr($property_address) ?>">
                                                 <i class="fa fa-map-marker accent-color"></i>
                                                 <a target="_blank"
-                                                   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+                                                   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
                                             </div>
                                         <?php endif; ?>
                                     </div>
@@ -184,7 +184,7 @@ $property_item_class = array('property-item');
                                                         <span class="fa fa-arrows accent-color"></span>
 
                                                         <div class="content-property-info">
-                                                            <p class="property-info-value"><?php echo esc_attr($property_size) ?>
+                                                            <p class="property-info-value"><?php echo esc_html($property_size) ?>
                                                                 <?php if (isset($property_size) && !empty($property_size)): ?>
                                                                     <span><?php
                                                                         $measurement_units = ere_get_measurement_units();
@@ -203,10 +203,10 @@ $property_item_class = array('property-item');
                                                         <span class="fa fa-hotel accent-color"></span>
 
                                                         <div class="content-property-info">
-                                                            <p class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></p>
+                                                            <p class="property-info-value"><?php echo esc_html($property_bedrooms) ?></p>
 
                                                             <p class="property-info-title"><?php
-                                                                printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+                                                                echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
                                                                 ?></p>
                                                         </div>
                                                     </div>
@@ -218,10 +218,10 @@ $property_item_class = array('property-item');
                                                         <span class="fa fa-bath accent-color"></span>
 
                                                         <div class="content-property-info">
-                                                            <p class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></p>
+                                                            <p class="property-info-value"><?php echo esc_html($property_bathrooms) ?></p>
 
                                                             <p class="property-info-title"><?php
-                                                                printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+                                                                echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
                                                                 ?></p>
                                                         </div>
                                                     </div>
@@ -243,8 +243,8 @@ $property_item_class = array('property-item');
                     <div class="property-item">
                         <img width="<?php echo esc_attr($width) ?>"
                              height="<?php echo esc_attr($height) ?>"
-                             src="<?php echo esc_url($item[0]) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt="<?php echo $item[1]; ?>"
-                             title="<?php echo $item[1]; ?>">
+                             src="<?php echo esc_url($item[0]) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt="<?php echo esc_attr($item[1]); ?>"
+                             title="<?php echo esc_attr($item[1]); ?>">
                     </div>
                 <?php } ?>
             </div>

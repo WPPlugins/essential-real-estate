@@ -134,25 +134,25 @@ $additional_fields = ere_render_additional_fields();
                 <?php if (!empty($property_rooms)): ?>
                     <li>
                         <strong><?php esc_html_e('Rooms', 'essential-real-estate'); ?></strong>
-                        <span><?php echo esc_attr($property_rooms) ?></span>
+                        <span><?php echo esc_html($property_rooms) ?></span>
                     </li>
                 <?php endif; ?>
                 <?php if (!empty($property_bedrooms)): ?>
                     <li>
                         <strong><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></strong>
-                        <span><?php echo esc_attr($property_bedrooms) ?></span>
+                        <span><?php echo esc_html($property_bedrooms) ?></span>
                     </li>
                 <?php endif; ?>
                 <?php if (!empty($property_bathrooms)): ?>
                     <li>
                         <strong><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></strong>
-                        <span><?php echo esc_attr($property_bathrooms) ?></span>
+                        <span><?php echo esc_html($property_bathrooms) ?></span>
                     </li>
                 <?php endif; ?>
                 <?php if (!empty($property_year)): ?>
                     <li>
                         <strong><?php esc_html_e('Year Built', 'essential-real-estate'); ?></strong>
-                        <span><?php echo esc_attr($property_year) ?></span>
+                        <span><?php echo esc_html($property_year) ?></span>
                     </li>
                 <?php endif; ?>
                 <?php if (!empty($property_size)): ?>
@@ -181,7 +181,7 @@ $additional_fields = ere_render_additional_fields();
                 <?php if (!empty($property_garage)): ?>
                     <li>
                         <strong><?php esc_html_e('Garages', 'essential-real-estate'); ?></strong>
-                        <span><?php echo esc_attr($property_garage) ?></span>
+                        <span><?php echo esc_html($property_garage) ?></span>
                     </li>
                 <?php endif; ?>
                 <?php if (!empty($property_garage_size)): ?>
@@ -196,7 +196,7 @@ $additional_fields = ere_render_additional_fields();
                         $property_field= get_post_meta(get_the_ID(), $field['id'], true);
                         if(!empty($property_field)):?>
                             <li>
-                                <strong><?php echo $field['title']; ?></strong>
+                                <strong><?php echo esc_html($field['title']); ?></strong>
                                 <span><?php
                                     if($field['type']=='checkbox_list')
                                     {
@@ -206,11 +206,11 @@ $additional_fields = ere_render_additional_fields();
                                             $text.= $v. ', ';
                                         }
                                         $text=rtrim($text, ', ');
-                                        echo esc_attr($text);
+                                        echo esc_html($text);
                                     }
                                     else
                                     {
-                                        echo esc_attr($property_field);
+                                        echo esc_html($property_field);
                                     }
                                     ?></span>
                             </li>
@@ -222,8 +222,8 @@ $additional_fields = ere_render_additional_fields();
                 <?php for ($i = 0; $i < $additional_features; $i++) { ?>
                     <?php if (!empty($additional_feature_title[$i]) && !empty($additional_feature_value[$i])): ?>
                         <li>
-                            <strong><?php echo esc_attr($additional_feature_title[$i]); ?></strong>
-                            <span><?php echo esc_attr($additional_feature_value[$i]) ?></span>
+                            <strong><?php echo esc_html($additional_feature_title[$i]); ?></strong>
+                            <span><?php echo esc_html($additional_feature_value[$i]) ?></span>
                         </li>
                     <?php endif; ?>
                 <?php } ?>

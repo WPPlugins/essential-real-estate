@@ -255,7 +255,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 														<i class="fa fa-map-marker accent-color"></i>
 														<a target="_blank"
-														   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+														   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
 													</div>
 												<?php endif; ?>
 											</div>
@@ -281,9 +281,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<div class="property-bedrooms">
 												<span class="fa fa-hotel accent-color"></span>
 												<div class="content-property-info">
-													<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
+													<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 													<p class="property-info-title"><?php
-														printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+														echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
 														?></p>
 												</div>
 											</div>
@@ -292,9 +292,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<div class="property-bathrooms">
 												<span class="fa fa-bath accent-color"></span>
 												<div class="content-property-info">
-													<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
+													<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 													<p class="property-info-title"><?php
-														printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+														echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
 														?></p>
 												</div>
 											</div>
@@ -379,7 +379,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 														<i class="fa fa-map-marker accent-color"></i>
 														<a target="_blank"
-														   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+														   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
 													</div>
 												<?php endif; ?>
 												<?php if ( ! empty( $property_title ) ): ?>
@@ -422,9 +422,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<div class="property-bedrooms">
 													<span class="fa fa-hotel accent-color"></span>
 													<div class="content-property-info">
-														<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
+														<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 														<p class="property-info-title"><?php
-															printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+															echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
 															?></p>
 													</div>
 												</div>
@@ -433,9 +433,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<div class="property-bathrooms">
 													<span class="fa fa-bath accent-color"></span>
 													<div class="content-property-info">
-														<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
+														<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 														<p class="property-info-title"><?php
-															printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+															echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
 															?></p>
 													</div>
 												</div>

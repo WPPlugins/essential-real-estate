@@ -95,7 +95,7 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 	<div class="invoice-info pull-right">
 		<p class="invoice-id mg-bottom-10">
 			<span class="fw-bold"><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
-			<?php echo esc_attr( $invoice_id ); ?>
+			<?php echo esc_html( $invoice_id ); ?>
 		</p>
 		<p class="invoice-date">
 			<span class="fw-bold"><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
@@ -110,13 +110,13 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			<?php if(!empty( $agent_name )): ?>
 				<div class="full-name">
 					<span class="fw-medium"><?php esc_html_e( 'Full name: ', 'essential-real-estate' ) ?></span>
-					<?php echo esc_attr( $agent_name ); ?>
+					<?php echo esc_html( $agent_name ); ?>
 				</div>
 			<?php endif; ?>
 			<?php if(!empty( $agent_email )): ?>
 				<div class="agent-email">
 					<span class="fw-medium"><?php esc_html_e( 'Email: ', 'essential-real-estate' ) ?></span>
-					<?php echo esc_attr( $agent_email ); ?>
+					<?php echo esc_html( $agent_email ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -125,19 +125,19 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			<?php if(!empty( $company_name )): ?>
 				<div class="company-name">
 					<span class="fw-medium"><?php esc_html_e( 'Company Name: ', 'essential-real-estate' ) ?></span>
-					<?php echo esc_attr( $company_name ); ?>
+					<?php echo esc_html( $company_name ); ?>
 				</div>
 			<?php endif; ?>
 			<?php if(!empty( $company_address )): ?>
 				<div class="company-address">
 					<span class="fw-medium"><?php esc_html_e( 'Company Address: ', 'essential-real-estate' ) ?></span>
-					<?php echo esc_attr( $company_address ); ?>
+					<?php echo esc_html( $company_address ); ?>
 				</div>
 			<?php endif; ?>
 			<?php if(!empty( $company_phone )): ?>
 				<div class="company-phone">
 					<span class="fw-medium"><?php esc_html_e( 'Phone: ', 'essential-real-estate' ) ?></span>
-					<?php echo esc_attr( $company_phone ); ?>
+					<?php echo esc_html( $company_phone ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -149,19 +149,19 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			<tbody>
 				<tr>
 					<th class="text-left"><?php esc_html_e( 'Item Name:', 'essential-real-estate' ); ?></th>
-					<td class="text-right"><?php echo esc_attr( $item_name ); ?></td>
+					<td class="text-right"><?php echo esc_html( $item_name ); ?></td>
 				</tr>
 				<tr>
 					<th class="text-left"><?php esc_html_e( 'Payment Type:', 'essential-real-estate' ); ?></th>
-					<td class="text-right"><?php echo esc_attr( $payment_type ); ?></td>
+					<td class="text-right"><?php echo esc_html( $payment_type ); ?></td>
 				</tr>
 				<tr>
 					<th class="text-left"><?php esc_html_e( 'Payment Method:', 'essential-real-estate' ); ?></th>
-					<td class="text-right"><?php echo esc_attr( $payment_method ); ?></td>
+					<td class="text-right"><?php echo esc_html( $payment_method ); ?></td>
 				</tr>
 				<tr>
 					<th class="text-left"><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
-					<td class="accent-color fw-bold text-right"><?php echo esc_attr( $total_price ); ?></td>
+					<td class="accent-color fw-bold text-right"><?php echo esc_html( $total_price ); ?></td>
 				</tr>
 			</tbody>
 		</table>

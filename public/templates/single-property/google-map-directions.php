@@ -34,7 +34,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 $map_id = 'map-' . uniqid();
 ?>
 <div class="ere-google-map-directions">
-	<div id="<?php echo $map_id ?>" class="ere-google-map-direction">
+	<div id="<?php echo esc_attr($map_id) ?>" class="ere-google-map-direction">
 	</div>
 	<div class="ere-directions">
 		<input id="directions-input" class="controls" type="text"
@@ -54,7 +54,7 @@ $map_id = 'map-' . uniqid();
 			draggable: isDraggable,
 			scrollwheel: false
 		};
-		var map = new google.maps.Map(document.getElementById("<?php echo $map_id ?>"), mapOptions);
+		var map = new google.maps.Map(document.getElementById("<?php echo esc_attr($map_id) ?>"), mapOptions);
 
 		var infoWindow = new google.maps.InfoWindow(), marker, i;
 		var property_position = new google.maps.LatLng(<?php echo esc_html($lat) ?>, <?php echo esc_html($lng) ?>);
@@ -79,7 +79,7 @@ $map_id = 'map-' . uniqid();
 			map.setOptions({styles: styles});
 		}
 		var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
-			this.setZoom(<?php echo $googlemap_zoom_level; ?>);
+			this.setZoom(<?php echo esc_html($googlemap_zoom_level); ?>);
 			google.maps.event.removeListener(boundsListener);
 		});
 

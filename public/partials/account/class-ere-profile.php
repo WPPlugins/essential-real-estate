@@ -253,7 +253,7 @@ if (!class_exists('ERE_Profile')) {
                         $return = wp_update_user(array('ID' => $user_id, 'user_email' => $user_email));
                         if (is_wp_error($return)) {
                             $error = $return->get_error_message();
-                            echo esc_attr($error);
+                            echo esc_html($error);
                             wp_die();
                         }
                     }

@@ -95,7 +95,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
         <div class="agent-content col-md-5 col-sm-12">
             <div class="agent-content-top agent-title">
                 <?php if (!empty($agent_name)): ?>
-                    <h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_attr($agent_name) ?></h2>
+                    <h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_html($agent_name) ?></h2>
                 <?php endif; ?>
                 <div class="agent-social">
                     <?php if (!empty($agent_facebook_url)): ?>
@@ -260,7 +260,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
         </div>
         <?php if (!empty($agent_description)): ?>
             <div class="col-md-12 mg-top-40 mg-bottom-40">
-                <p class="fs-14 line-2x"><?php echo esc_attr($agent_description) ?></p>
+                <p class="fs-14 line-2x"><?php echo esc_html($agent_description) ?></p>
             </div>
         <?php endif; ?>
     </div>

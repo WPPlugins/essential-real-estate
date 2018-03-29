@@ -97,7 +97,7 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
                                 <?php if ($package_unlimited_time == 1) {
                                         esc_html_e('Never Expires', 'essential-real-estate');
                                     } else {
-                                        echo esc_attr($package_period) . ' ' . ERE_Package::get_time_unit($package_time_unit);
+                                        echo esc_html($package_period) . ' ' . ERE_Package::get_time_unit($package_time_unit);
                                     }
                                 ?>
                             </span>
@@ -107,11 +107,11 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
                                     <?php if ($package_unlimited_listing == 1) {
                                         esc_html_e('Unlimited', 'essential-real-estate');
                                     } else {
-                                        echo esc_attr($package_num_properties);
+                                        echo esc_html($package_num_properties);
                                     } ?>
                                 </span><?php esc_html_e('Property Listing', 'essential-real-estate'); ?></li>
                         <li class="list-group-item"><span
-                                class="badge"><?php echo esc_attr($package_num_featured_listings); ?></span><?php esc_html_e('Featured Listings', 'essential-real-estate') ?>
+                                class="badge"><?php echo esc_html($package_num_featured_listings); ?></span><?php esc_html_e('Featured Listings', 'essential-real-estate') ?>
                         </li>
                         <li class="list-group-item text-center">
                             <a href="<?php echo esc_url($payment_process_link); ?>"

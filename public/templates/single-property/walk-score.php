@@ -33,13 +33,13 @@ if ($walkscore_api_key != '') {
                     <?php if (isset($response['walkscore'])) : ?>
                         <li>
                             <span
-                                    class="walkscore-score"><?php echo $response['walkscore']; ?></span>
+                                    class="walkscore-score"><?php echo wp_kses_post($response['walkscore']); ?></span>
                             <div class="walkscore-info">
-                                <a href="<?php echo $response['ws_link']; ?>"><strong><?php esc_html_e('Walk Scores', 'essential-real-estate'); ?></strong></a>
+                                <a href="<?php echo esc_url($response['ws_link']); ?>"><strong><?php esc_html_e('Walk Scores', 'essential-real-estate'); ?></strong></a>
                                 <address>
-                                    <?php echo $response['description']; ?>
+                                    <?php echo wp_kses_post($response['description']); ?>
                                 </address>
-                                <a href="<?php echo $response['ws_link']; ?>"
+                                <a href="<?php echo esc_url($response['ws_link']); ?>"
                                    class="walk-score-more-detail accent-color"><?php esc_html_e('View more', 'essential-real-estate'); ?></a>
                             </div>
                         </li>
@@ -47,13 +47,13 @@ if ($walkscore_api_key != '') {
                     <?php if (isset($response['transit']) && !empty($response['transit']['score'])) : ?>
                         <li class="walkscore-transit">
                             <span
-                                    class="walkscore-score"><?php echo $response['transit']['score']; ?></span>
+                                    class="walkscore-score"><?php echo wp_kses_post($response['transit']['score']); ?></span>
                             <div class="walkscore-info">
-                                <a href="<?php echo $response['ws_link']; ?>"><strong><?php esc_html_e('Transit Score', 'essential-real-estate'); ?></strong></a>
+                                <a href="<?php echo esc_url($response['ws_link']); ?>"><strong><?php esc_html_e('Transit Score', 'essential-real-estate'); ?></strong></a>
                                 <address>
-                                    <?php echo $response['transit']['description']; ?>
+                                    <?php echo wp_kses_post($response['transit']['description']); ?>
                                 </address>
-                                <a href="<?php echo $response['ws_link']; ?>"
+                                <a href="<?php echo esc_url($response['ws_link']); ?>"
                                    class="walk-score-more-detail accent-color"><?php esc_html_e('View more', 'essential-real-estate'); ?></a>
                             </div>
                         </li>
@@ -62,13 +62,13 @@ if ($walkscore_api_key != '') {
                     <?php if (isset($response['bike']) && !empty($response['bike']['score'])) : ?>
                         <li class="walkscore-bike">
                             <span
-                                    class="walkscore-score"><?php echo $response['bike']['score']; ?></span>
+                                    class="walkscore-score"><?php echo wp_kses_post($response['bike']['score']); ?></span>
                             <div class="walkscore-info">
-                                <a href="<?php echo $response['ws_link']; ?>"><strong><?php esc_html_e('Bike Score', 'essential-real-estate');?></strong></a>
+                                <a href="<?php echo esc_url($response['ws_link']); ?>"><strong><?php esc_html_e('Bike Score', 'essential-real-estate');?></strong></a>
                                 <address>
-                                    <?php echo $response['bike']['description']; ?>
+                                    <?php echo wp_kses_post($response['bike']['description']); ?>
                                 </address>
-                                <a href="<?php echo $response['ws_link']; ?>"
+                                <a href="<?php echo esc_url($response['ws_link']); ?>"
                                    class="walk-score-more-detail accent-color"><?php esc_html_e('View more', 'essential-real-estate'); ?></a>
                             </div>
                         </li>

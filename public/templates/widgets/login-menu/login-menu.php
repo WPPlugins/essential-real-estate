@@ -26,7 +26,7 @@ if(!is_user_logged_in()):?>
     $total_save_search=$ere_save_search->get_total_save_search();
     ?>
     <div class="user-dropdown">
-        <span class="user-display-name"><i class="fa fa-user accent-color"></i><span class="hidden-xs"><?php echo $user_login; ?></span></span>
+        <span class="user-display-name"><i class="fa fa-user accent-color"></i><span class="hidden-xs"><?php echo esc_html($user_login); ?></span></span>
         <ul class="user-dropdown-menu list-group">
             <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
                 <li class="list-group-item<?php if ($cur_menu == 'my_profile') echo ' active' ?>">

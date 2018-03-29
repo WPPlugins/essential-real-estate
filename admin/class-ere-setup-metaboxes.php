@@ -66,35 +66,35 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                 <tbody>
                 <tr>
                     <th scope="row"><label><?php esc_html_e('Buyer:', 'essential-real-estate'); ?></label></th>
-                    <td><strong><?php if($user_info) echo esc_attr($user_info->display_name); ?></strong>
+                    <td><strong><?php if($user_info) echo esc_html($user_info->display_name); ?></strong>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label><?php esc_html_e('Package:', 'essential-real-estate'); ?></label></th>
-                    <td><strong><?php echo esc_attr($package_name); ?></strong>
+                    <td><strong><?php echo esc_html($package_name); ?></strong>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label><?php esc_html_e('Number Listings:', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><strong><?php echo esc_attr($package_number_listings); ?></strong>
+                    <td><strong><?php echo esc_html($package_number_listings); ?></strong>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row">
                         <label><?php esc_html_e('Number Featured Listings:', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><strong><?php echo esc_attr($package_number_featured); ?></strong>
+                    <td><strong><?php echo esc_html($package_number_featured); ?></strong>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label><?php esc_html_e('Activate Date:', 'essential-real-estate'); ?></label></th>
-                    <td><strong><?php echo esc_attr($package_activate_date); ?></strong>
+                    <td><strong><?php echo esc_html($package_activate_date); ?></strong>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label><?php esc_html_e('Expire Date:', 'essential-real-estate'); ?></label></th>
-                    <td><strong><?php echo esc_attr($expired_date); ?></strong>
+                    <td><strong><?php echo esc_html($expired_date); ?></strong>
                     </td>
                 </tr>
                 </tbody>
@@ -154,7 +154,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <th scope="row"><?php esc_html_e('PaymentID (PayPal,Stripe):', 'essential-real-estate'); ?></th>
                         <td>
                             <strong>
-                                <?php echo esc_attr($ere_meta['trans_payment_id']); ?>
+                                <?php echo esc_html($ere_meta['trans_payment_id']); ?>
                             </strong>
                         </td>
                     </tr>
@@ -162,7 +162,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <th scope="row"><?php esc_html_e('PayerID (PayPal,Stripe):', 'essential-real-estate'); ?></th>
                         <td>
                             <strong>
-                                <?php echo esc_attr($ere_meta['trans_payer_id']); ?>
+                                <?php echo esc_html($ere_meta['trans_payer_id']); ?>
                             </strong>
                         </td>
                     </tr>
@@ -184,7 +184,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         ?>
                     </th>
                     <td>
-                        <strong><?php echo esc_attr($ere_meta['invoice_item_id']); ?></strong>
+                        <strong><?php echo esc_html($ere_meta['invoice_item_id']); ?></strong>
                         <?php
                         if ($ere_meta['invoice_payment_type'] == 'Package') {
                             ?>
@@ -210,7 +210,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <td>
                         <strong><?php
                             $item_price = ere_get_format_money($ere_meta['invoice_item_price']);
-                            echo esc_attr($item_price);
+                            echo esc_html($item_price);
                             ?></strong>
                     </td>
                 </tr>
@@ -218,7 +218,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <th scope="row"><?php esc_html_e('Purchase Date:', 'essential-real-estate'); ?>
                     </th>
                     <td>
-                        <strong><?php echo esc_attr($ere_meta['invoice_purchase_date']); ?></strong>
+                        <strong><?php echo esc_html($ere_meta['invoice_purchase_date']); ?></strong>
                     </td>
                 </tr>
                 <tr>
@@ -230,7 +230,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                             if (current_user_can('edit_users') && $user_info) {
                                 echo '<a href="' . get_edit_user_link($ere_meta['invoice_user_id']) . '">' . esc_attr($user_info->display_name) . '</a>';
                             } else {
-                                if($user_info) echo esc_attr($user_info->display_name);
+                                if($user_info) echo esc_html($user_info->display_name);
                             }
                             ?>
                         </strong>
@@ -242,7 +242,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <strong>
                             <?php
                             $agent_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $ere_meta['invoice_user_id']);
-                            echo esc_attr($agent_mobile_number);
+                            echo esc_html($agent_mobile_number);
                             ?>
                         </strong>
                     </td>
@@ -251,7 +251,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <th scope="row"><?php esc_html_e('Buyer Email:', 'essential-real-estate'); ?></th>
                     <td>
                         <strong>
-                            <?php if($user_info) echo esc_attr($user_info->user_email); ?>
+                            <?php if($user_info) echo esc_html($user_info->user_email); ?>
                         </strong>
                     </td>
                 </tr>
@@ -314,7 +314,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <th scope="row"><?php esc_html_e('PaymentID (PayPal,Stripe):', 'essential-real-estate'); ?></th>
                         <td>
                             <strong>
-                                <?php echo esc_attr($ere_meta['trans_payment_id']); ?>
+                                <?php echo esc_html($ere_meta['trans_payment_id']); ?>
                             </strong>
                         </td>
                     </tr>
@@ -322,7 +322,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <th scope="row"><?php esc_html_e('PayerID (PayPal,Stripe):', 'essential-real-estate'); ?></th>
                         <td>
                             <strong>
-                                <?php echo esc_attr($ere_meta['trans_payer_id']); ?>
+                                <?php echo esc_html($ere_meta['trans_payer_id']); ?>
                             </strong>
                         </td>
                     </tr>
@@ -344,7 +344,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         ?>
                     </th>
                     <td>
-                        <strong><?php echo esc_attr($ere_meta['trans_log_item_id']); ?></strong>
+                        <strong><?php echo esc_html($ere_meta['trans_log_item_id']); ?></strong>
                         <?php
                         if ($ere_meta['trans_log_payment_type'] == 'Package') {
                             ?>
@@ -370,7 +370,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <td>
                         <strong><?php
                             $item_price = ere_get_format_money($ere_meta['trans_log_item_price']);
-                            echo esc_attr($item_price);
+                            echo esc_html($item_price);
                             ?></strong>
                     </td>
                 </tr>
@@ -378,7 +378,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                     <th scope="row"><?php esc_html_e('Purchase Date:', 'essential-real-estate'); ?>
                     </th>
                     <td>
-                        <strong><?php echo esc_attr($ere_meta['trans_log_purchase_date']); ?></strong>
+                        <strong><?php echo esc_html($ere_meta['trans_log_purchase_date']); ?></strong>
                     </td>
                 </tr>
                 <tr>
@@ -391,7 +391,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                                 if (current_user_can('edit_users')) {
                                     echo '<a href="' . get_edit_user_link($ere_meta['trans_log_user_id']) . '">' . esc_attr($user_info->display_name) . '</a>';
                                 } else {
-                                    echo esc_attr($user_info->display_name);
+                                    echo esc_html($user_info->display_name);
                                 }
                             }
                             ?>
@@ -404,7 +404,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <strong>
                             <?php
                             $agent_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $ere_meta['trans_log_user_id']);
-                            echo esc_attr($agent_mobile_number);
+                            echo esc_html($agent_mobile_number);
                             ?>
                         </strong>
                     </td>
@@ -415,7 +415,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                         <strong>
                             <?php
                             if ($user_info) {
-                                echo esc_attr($user_info->user_email);
+                                echo esc_html($user_info->user_email);
                             }
                             ?>
                         </strong>
@@ -643,7 +643,7 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
                 $property_country=$default_country;
             }
             ?>
-            <div id="property-country-<?php echo $property_country; ?>" class="selectdiv ere-property-select-meta-box-wrap">
+            <div id="property-country-<?php echo esc_attr($property_country); ?>" class="selectdiv ere-property-select-meta-box-wrap">
                 <select id="ere[ere_property_country]" name="ere[ere_property_country]" class="widefat ere-property-country-ajax">
                     <?php
                     $countries = ere_get_countries();

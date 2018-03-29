@@ -201,7 +201,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 							<div class="agent-info">
 								<?php if (!empty($agent_name)): ?>
 									<h4 class="mg-bottom-0"><a title="<?php echo esc_attr($agent_name) ?>"
-															   href="<?php echo esc_url($agent_link) ?>"><?php echo esc_attr($agent_name) ?></a>
+															   href="<?php echo esc_url($agent_link) ?>"><?php echo esc_html($agent_name) ?></a>
 									</h4>
 								<?php endif; ?>
 								<span class="fw-normal"><?php
@@ -210,7 +210,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 									printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
 									?></span>
 								<?php if (!empty($agent_description) && ($layout_style == 'agent-list')): ?>
-									<p><?php echo esc_attr($agent_description) ?></p>
+									<p><?php echo esc_html($agent_description) ?></p>
 								<?php endif; ?>
 							</div>
 							<div class="agent-social">

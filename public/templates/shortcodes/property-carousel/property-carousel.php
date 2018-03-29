@@ -281,7 +281,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                 <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                                 <p class="label-item">
                                                     <span class="property-label-bg"
-                                                          style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_attr($label_item->name) ?>
+                                                          style="background-color: <?php echo esc_attr($label_color) ?>"><?php echo esc_html($label_item->name) ?>
                                                         <span class="property-arrow"
                                                               style="border-left-color: <?php echo esc_attr($label_color) ?>; border-right-color: <?php echo esc_attr($label_color) ?>"></span>
                                                     </span>
@@ -296,7 +296,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                 <?php $status_color = get_term_meta($status->term_id, 'property_status_color', true); ?>
                                                 <p class="status-item">
 											<span class="property-status-bg"
-                                                  style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_attr($status->name) ?>
+                                                  style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_html($status->name) ?>
                                                 <span class="property-arrow"
                                                       style="border-left-color: <?php echo esc_attr($status_color) ?>; border-right-color: <?php echo esc_attr($status_color) ?>"></span>
 											</span>
@@ -339,7 +339,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                     <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
                                         <i class="fa fa-map-marker accent-color"></i>
                                         <a target="_blank"
-                                           href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+                                           href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (isset($excerpt) && !empty($excerpt)): ?>
@@ -371,7 +371,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                      ?>">
                                                     <span class="fa fa-hotel"></span>
                                                     <span
-                                                        class="property-info-value"><?php echo esc_attr($property_bedrooms) ?></span>
+                                                        class="property-info-value"><?php echo esc_html($property_bedrooms) ?></span>
                                                 </div>
                                             </div>
                                         <?php endif; ?>
@@ -384,7 +384,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                      ?>">
                                                     <span class="fa fa-bath"></span>
                                                     <span
-                                                        class="property-info-value"><?php echo esc_attr($property_bathrooms) ?></span>
+                                                        class="property-info-value"><?php echo esc_html($property_bathrooms) ?></span>
                                                 </div>
                                             </div>
                                         <?php endif; ?>

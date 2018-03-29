@@ -31,6 +31,7 @@
 #map-property-single .marker-content {
   background-color: #fff;
   padding: 22px 20px;
+  text-align: left;
 }
 #map-property-single .marker-content:after {
   border: solid transparent;

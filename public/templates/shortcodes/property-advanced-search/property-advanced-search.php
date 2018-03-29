@@ -116,7 +116,7 @@ if ($column == '1') {
                             if ($property_status) :
                                 foreach ($property_status as $status):?>
                                     <button type="button" data-value="<?php echo esc_attr($status->slug) ?>"
-                                            class="btn-status-filter<?php if ($request_status == $status->slug) echo " active" ?>"><?php echo esc_attr($status->name) ?></button>
+                                            class="btn-status-filter<?php if ($request_status == $status->slug) echo " active" ?>"><?php echo esc_html($status->name) ?></button>
                                 <?php endforeach;
                             endif;
                             ?>

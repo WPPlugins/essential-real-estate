@@ -73,7 +73,7 @@ if (!class_exists('ERE_Compare')) {
 							<?php if( $key != 0 ) :
                                     $attach_id=get_post_thumbnail_id( (double) $key );
                                     $image_src = ere_image_resize_id($attach_id, $width, $height, true); ?>
-								<div class="compare-thumb compare-property" data-property-id="<?php echo $key; ?>">
+								<div class="compare-thumb compare-property" data-property-id="<?php echo esc_attr($key); ?>">
                                     <img class="compare-property-img" width="<?php echo esc_attr($width) ?>"
                                          height="<?php echo esc_attr($height) ?>"
                                          src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt=""

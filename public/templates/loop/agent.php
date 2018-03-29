@@ -94,7 +94,7 @@ if (preg_match('/\d+x\d+/', $custom_agent_image_size)) {
                     printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
                     ?></span>
                 <?php if (!empty($agent_description)): ?>
-                    <p class="fs-12 line-2x"><?php echo esc_attr($agent_description) ?></p>
+                    <p class="fs-12 line-2x"><?php echo esc_html($agent_description) ?></p>
                 <?php endif; ?>
             </div>
             <div class="agent-social">

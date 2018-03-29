@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     if ($child_item->parent == $parents_item->term_id) {
                         echo '<div class="col-sm-3"><div class="checkbox"><label>';
                         echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($child_item->term_id) . '" />';
-                        echo esc_attr($child_item->name);
+                        echo esc_html($child_item->name);
                         echo '</label></div></div>';
                     };
                 };
@@ -47,7 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             foreach ($parents_items as $parents_item) {
                 echo '<div class="col-sm-3"><div class="checkbox"><label>';
                 echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($parents_item->term_id) . '" />';
-                echo esc_attr($parents_item->name);
+                echo esc_html($parents_item->name);
                 echo '</label></div></div>';
             };
             echo '</div>';

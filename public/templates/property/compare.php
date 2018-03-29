@@ -214,72 +214,72 @@ if (!empty($property_ids)) {
 				<thead>
 				<tr>
 					<th class="title-list-check"></th>
-					<?php echo $property_item; ?>
+					<?php echo esc_html($property_item); ?>
 				</tr>
 				</thead>
 				<tbody>
 				<?php if (!empty($types)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Type', 'essential-real-estate'); ?></td>
-						<?php echo $types; ?>
+						<?php echo esc_html($types); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($status)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Status', 'essential-real-estate'); ?></td>
-						<?php echo $status; ?>
+						<?php echo esc_html($status); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($size)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Size', 'essential-real-estate'); ?></td>
-						<?php echo $size; ?>
+						<?php echo esc_html($size); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($land)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Land Area', 'essential-real-estate'); ?></td>
-						<?php echo $land; ?>
+						<?php echo esc_html($land); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($rooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Rooms', 'essential-real-estate'); ?></td>
-						<?php echo $rooms; ?>
+						<?php echo esc_html($rooms); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($bedrooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></td>
-						<?php echo $bedrooms; ?>
+						<?php echo esc_html($bedrooms); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($bathrooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></td>
-						<?php echo $bathrooms; ?>
+						<?php echo esc_html($bathrooms); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($garage)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Garages', 'essential-real-estate'); ?></td>
-						<?php echo $garage; ?>
+						<?php echo esc_html($garage); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($garage_size)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Garages Size', 'essential-real-estate'); ?></td>
-						<?php echo $garage_size; ?>
+						<?php echo esc_html($garage_size); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($year)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Year Built', 'essential-real-estate'); ?></td>
-						<?php echo $year; ?>
+						<?php echo esc_html($year); ?>
 					</tr>
 				<?php } ?>
 				<?php
@@ -295,7 +295,7 @@ if (!empty($property_ids)) {
 				{
 					?>
 					<tr>
-						<td class="title-list-check"><?php echo $feature->name; ?></td>
+						<td class="title-list-check"><?php echo esc_html($feature->name); ?></td>
 						<?php
 						foreach ($property_ids as $post_id)
 						{

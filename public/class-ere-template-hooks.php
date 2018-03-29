@@ -218,7 +218,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             <div class="ere-heading">
                 <span></span>
                 <?php if (is_tax()): ?>
-                    <h2><?php echo esc_attr($taxonomy_title); ?>
+                    <h2><?php echo esc_html($taxonomy_title); ?>
                         <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
                 <?php elseif (!empty($agent_id) && $agent_id > 0):
                     $agent_name = get_the_title($agent_id);
@@ -268,7 +268,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                                         <li><a data-status="<?php echo esc_attr($status->slug) ?>" href="<?php
                                             $pot_link_status = add_query_arg('status', $status->slug, $property_archive_link);
                                             echo esc_url($pot_link_status) ?>"
-                                               title="<?php echo esc_attr($status->name) ?>"><?php echo esc_attr($status->name) ?></a>
+                                               title="<?php echo esc_attr($status->name) ?>"><?php echo esc_html($status->name) ?></a>
                                         </li>
                                     <?php endforeach;
                                 endif;

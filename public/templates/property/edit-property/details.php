@@ -141,9 +141,9 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                         <div class="col-sm-4">
                             <div class="form-group">
                                 <label
-                                    for="<?php echo $field['id']; ?>"><?php echo $field['title']; ?></label>
-                                <input type="text" id="<?php echo $field['id']; ?>" class="form-control"
-                                       name="<?php echo $field['id']; ?>"
+                                    for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
+                                <input type="text" id="<?php echo esc_attr($field['id']); ?>" class="form-control"
+                                       name="<?php echo esc_attr($field['id']); ?>"
                                        value="<?php if (isset($property_meta_data[$field['id']])) {
                                            echo sanitize_text_field($property_meta_data[$field['id']][0]);
                                        } ?>">
@@ -155,11 +155,11 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label for="<?php echo $field['id']; ?>"><?php echo $field['title']; ?></label>
+                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
                                 <textarea
-                                    name="<?php echo $field['id']; ?>"
+                                    name="<?php echo esc_attr($field['id']); ?>"
                                     rows="3"
-                                    id="<?php echo $field['id']; ?>"
+                                    id="<?php echo esc_attr($field['id']); ?>"
                                     class="form-control"><?php if (isset($property_meta_data[$field['id']])) {
                                         echo sanitize_text_field($property_meta_data[$field['id']][0]);
                                     } ?></textarea>
@@ -171,12 +171,12 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                         ?>
                         <div class="col-sm-4">
                             <div class="form-group">
-                                <label for="<?php echo $field['id']; ?>"><?php echo $field['title']; ?></label>
-                                <select name="<?php echo $field['id']; ?>" id="<?php echo $field['id']; ?>"
+                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
+                                <select name="<?php echo esc_attr($field['id']); ?>" id="<?php echo esc_attr($field['id']); ?>"
                                         class="form-control">
                                     <?php
                                     foreach ($field['options'] as $opt_value):?>
-                                        <option value="<?php echo $opt_value; ?>" <?php if( isset( $property_meta_data[$field['id']] ) &&  $property_meta_data[$field['id']][0]==$opt_value) { echo 'selected';} ?>><?php echo $opt_value; ?></option>
+                                        <option value="<?php echo esc_attr($opt_value); ?>" <?php if( isset( $property_meta_data[$field['id']] ) &&  $property_meta_data[$field['id']][0]==$opt_value) { echo 'selected';} ?>><?php echo esc_html($opt_value); ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
@@ -187,8 +187,8 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label><?php echo $field['title']; ?></label>
-                                <div class="ere-field-<?php echo $field['id']; ?>">
+                                <label><?php echo esc_html($field['title']); ?></label>
+                                <div class="ere-field-<?php echo esc_attr($field['id']); ?>">
                                 <?php
                                 $property_field= get_post_meta($property_data->ID, $field['id'], true);
                                 if(empty($property_field))
@@ -198,13 +198,13 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                                 foreach ($field['options'] as $opt_value):
                                     if ( in_array( $opt_value, $property_field ) ):?>
                                         <label class="checkbox-inline"><input type="checkbox"
-                                                                              name="<?php echo $field['id']; ?>[]"
-                                                                              value="<?php echo $opt_value; ?>" checked><?php echo $opt_value; ?>
+                                                                              name="<?php echo esc_attr($field['id']); ?>[]"
+                                                                              value="<?php echo esc_attr($opt_value); ?>" checked><?php echo esc_html($opt_value); ?>
                                         </label>
                                     <?php else:?>
                                         <label class="checkbox-inline"><input type="checkbox"
-                                                                              name="<?php echo $field['id']; ?>[]"
-                                                                              value="<?php echo $opt_value; ?>"><?php echo $opt_value; ?>
+                                                                              name="<?php echo esc_attr($field['id']); ?>[]"
+                                                                              value="<?php echo esc_attr($opt_value); ?>"><?php echo esc_html($opt_value); ?>
                                         </label>
                                     <?php endif;
                                 endforeach; ?>
@@ -217,12 +217,12 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label><?php echo $field['title']; ?></label>
-                                <div class="ere-field-<?php echo $field['id']; ?>">
+                                <label><?php echo esc_html($field['title']); ?></label>
+                                <div class="ere-field-<?php echo esc_attr($field['id']); ?>">
                                 <?php
                                 foreach ($field['options'] as $opt_value):?>
-                                    <label class="radio-inline"><input type="radio" name="<?php echo $field['id']; ?>"
-                                                                       value="<?php echo $opt_value; ?>" <?php if( isset( $property_meta_data[$field['id']] ) &&  $property_meta_data[$field['id']][0]==$opt_value) { echo 'checked';} ?>><?php echo $opt_value; ?>
+                                    <label class="radio-inline"><input type="radio" name="<?php echo esc_attr($field['id']); ?>"
+                                                                       value="<?php echo esc_attr($opt_value); ?>" <?php if( isset( $property_meta_data[$field['id']] ) &&  $property_meta_data[$field['id']][0]==$opt_value) { echo 'checked';} ?>><?php echo esc_html($opt_value); ?>
                                     </label>
                                 <?php endforeach; ?>
                                 </div>

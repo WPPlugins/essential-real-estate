@@ -63,7 +63,7 @@ $select_packages_link = ere_get_permalink('packages');
                 }
                 else
                 {
-                    echo esc_attr($package_billing_frquency) . ' ' . ERE_Package::get_time_unit($package_time_unit);
+                    echo esc_html($package_billing_frquency) . ' ' . ERE_Package::get_time_unit($package_time_unit);
                 }
                 ?></span><?php esc_html_e('Package Time:', 'essential-real-estate'); ?>
 
@@ -79,7 +79,7 @@ $select_packages_link = ere_get_permalink('packages');
                 </li>
                 <li class="list-group-item">
             <span
-                class="badge"> <?php echo esc_attr($package_featured_listings); ?></span><?php esc_html_e('Featured Listing Included:', 'essential-real-estate'); ?>
+                class="badge"> <?php echo esc_html($package_featured_listings); ?></span><?php esc_html_e('Featured Listing Included:', 'essential-real-estate'); ?>
 
                 </li>
                 <li class="list-group-item">

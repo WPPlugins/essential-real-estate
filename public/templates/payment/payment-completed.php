@@ -24,7 +24,7 @@ if (isset($_GET['payment_method']) && $_GET['payment_method'] == 1) {
                     <div class="panel-heading"><?php esc_html_e('My Order', 'essential-real-estate'); ?></div>
                     <ul class="list-group">
                         <li class="list-group-item"><?php esc_html_e('Order Number', 'essential-real-estate'); ?>
-                            <strong class="pull-right"><?php echo esc_attr($order_id); ?></strong></li>
+                            <strong class="pull-right"><?php echo esc_html($order_id); ?></strong></li>
                         <li class="list-group-item"><?php esc_html_e('Date', 'essential-real-estate'); ?>
                             <strong class="pull-right"><?php echo get_the_date('', $order_id); ?></strong></li>
                         <li class="list-group-item"><?php esc_html_e('Total', 'essential-real-estate'); ?>

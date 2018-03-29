@@ -25,9 +25,9 @@ if (!is_user_logged_in()) {
                         ?>
                         <div class="ere-my-saved-search-item">
                             <h4>
-                                <a target="_blank" title="<?php echo $item->title; ?>"
-                                   href="<?php echo $item->url; ?>">
-                                    <?php echo $item->title; ?></a>
+                                <a target="_blank" title="<?php echo esc_attr($item->title); ?>"
+                                   href="<?php echo esc_url($item->url); ?>">
+                                    <?php echo esc_html($item->title); ?></a>
                             </h4>
 
                             <p>

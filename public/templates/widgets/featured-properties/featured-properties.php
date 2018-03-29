@@ -96,7 +96,7 @@ $wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes
                             <?php if ($property_label): ?>
                                 <div class="property-label">
                                     <?php foreach ($property_label as $label_item): ?>
-                                        <p class="label-item"><span><?php echo esc_attr($label_item->name) ?></span>
+                                        <p class="label-item"><span><?php echo esc_html($label_item->name) ?></span>
                                         </p>
                                     <?php endforeach; ?>
                                 </div>
@@ -137,7 +137,7 @@ $wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes
                                 <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
                                     <i class="fa fa-map-marker accent-color"></i>
                                     <a target="_blank"
-                                       href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+                                       href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
                                 </div>
                             <?php endif; ?>
                         </div>

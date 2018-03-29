@@ -164,7 +164,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 										<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
 											<i class="fa fa-map-marker accent-color"></i>
 											<a target="_blank"
-											   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+											   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
 										</div>
 									<?php endif; ?>
 								</div>
@@ -199,7 +199,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 												<div class="property-info-item-inner">
 													<span class="fa fa-arrows accent-color"></span>
 													<div class="content-property-info">
-														<p class="property-info-value"><?php echo esc_attr( $property_size ) ?>
+														<p class="property-info-value"><?php echo esc_html( $property_size ) ?>
 																<span><?php
 																	$measurement_units = ere_get_measurement_units();
 																	echo esc_html($measurement_units) ?></span>
@@ -214,9 +214,9 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 												<div class="property-info-item-inner">
 													<span class="fa fa-hotel accent-color"></span>
 													<div class="content-property-info">
-														<p class="property-info-value"><?php echo esc_attr( $property_bedrooms ) ?></p>
+														<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 														<p class="property-info-title"><?php
-															printf( _n( 'Bedroom', 'Bedrooms', $property_bedrooms, 'essential-real-estate' ), $property_bedrooms );
+															echo ere_get_number_text($property_bedrooms, esc_html__( 'Bedrooms', 'essential-real-estate' ), esc_html__( 'Bedroom', 'essential-real-estate' ));
 															?></p>
 													</div>
 												</div>
@@ -227,9 +227,9 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 												<div class="property-info-item-inner">
 													<span class="fa fa-bath accent-color"></span>
 													<div class="content-property-info">
-														<p class="property-info-value"><?php echo esc_attr( $property_bathrooms ) ?></p>
+														<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 														<p class="property-info-title"><?php
-															printf( _n( 'Bathroom', 'Bathrooms', $property_bathrooms, 'essential-real-estate' ), $property_bathrooms );
+															echo ere_get_number_text($property_bathrooms, esc_html__( 'Bathrooms', 'essential-real-estate' ), esc_html__( 'Bathroom', 'essential-real-estate' ));
 															?></p>
 													</div>
 												</div>

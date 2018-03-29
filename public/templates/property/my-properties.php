@@ -148,7 +148,7 @@ $user_id = $current_user->ID;
                     <?php foreach ($properties as $property) : ?>
                         <div class="ere-post-container">
                             <div class="ere-post-thumb">
-                                <span class="ere-property-status ere-<?php echo $property->post_status; ?>">
+                                <span class="ere-property-status ere-<?php echo esc_attr($property->post_status); ?>">
                                     <?php
                                     switch ($property->post_status) {
                                         case 'publish':
@@ -164,7 +164,7 @@ $user_id = $current_user->ID;
                                             esc_html_e('Hidden', 'essential-real-estate');
                                             break;
                                         default:
-                                            echo $property->post_status;
+                                            echo esc_html($property->post_status);
                                     }?>
                                 </span>
                                 <?php
@@ -175,32 +175,32 @@ $user_id = $current_user->ID;
                                 $attach_id = get_post_thumbnail_id($property);
                                 $image_src = ere_image_resize_id($attach_id, $width, $height, true);
                                 if ($property->post_status == 'publish') : ?>
-                                    <a target="_blank" title="<?php echo $property->post_title; ?>"
+                                    <a target="_blank" title="<?php echo esc_attr($property->post_title); ?>"
                                        href="<?php echo get_permalink($property->ID); ?>">
                                         <img width="<?php echo esc_attr($width) ?>"
                                              height="<?php echo esc_attr($height) ?>"
                                              src="<?php echo esc_url($image_src) ?>"
                                              onerror="this.src = '<?php echo esc_url($no_image_src) ?>';"
-                                             alt="<?php echo $property->post_title; ?>"
-                                             title="<?php echo $property->post_title; ?>">
+                                             alt="<?php echo esc_attr($property->post_title); ?>"
+                                             title="<?php echo esc_attr($property->post_title); ?>">
                                     </a>
                                 <?php else : ?>
                                     <img width="<?php echo esc_attr($width) ?>"
                                          height="<?php echo esc_attr($height) ?>"
                                          src="<?php echo esc_url($image_src) ?>"
                                          onerror="this.src = '<?php echo esc_url($no_image_src) ?>';"
-                                         alt="<?php echo $property->post_title; ?>"
-                                         title="<?php echo $property->post_title; ?>">
+                                         alt="<?php echo esc_attr($property->post_title); ?>"
+                                         title="<?php echo esc_attr($property->post_title); ?>">
                                 <?php endif; ?>
                             </div>
                             <div class="ere-post-content">
                                 <?php if ($property->post_status == 'publish') : ?>
                                     <h4 class="ere-post-title">
-                                        <a target="_blank" title="<?php echo $property->post_title; ?>"
-                                           href="<?php echo get_permalink($property->ID); ?>"><?php echo $property->post_title; ?></a>
+                                        <a target="_blank" title="<?php echo esc_attr($property->post_title); ?>"
+                                           href="<?php echo get_permalink($property->ID); ?>"><?php echo esc_html($property->post_title); ?></a>
                                     </h4>
                                 <?php else : ?>
-                                    <h4 class="ere-post-title"><?php echo $property->post_title; ?></h4>
+                                    <h4 class="ere-post-title"><?php echo esc_html($property->post_title); ?></h4>
                                 <?php endif; ?>
                                 <span class="ere-my-property-address"><i class="fa fa-map-marker accent-color"></i>
                                     <?php echo get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true); ?>

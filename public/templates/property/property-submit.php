@@ -104,7 +104,7 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'submit-property');
                     break;
             }
             ?>
-            <button class="ere-btn-arrow<?php if($i==1) echo ' active'; ?>" type="button" disabled><?php echo $step_name; ?></button>
+            <button class="ere-btn-arrow<?php if($i==1) echo ' active'; ?>" type="button" disabled><?php echo esc_html($step_name); ?></button>
         <?php endforeach;?>
     </div>
     <form action="<?php echo esc_url($action); ?>" method="post" id="submit_property_form" class="property-manager-form"
@@ -121,18 +121,18 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'submit-property');
                 $next_key = $keys[$index+1];
             }
             ?>
-            <fieldset tabindex="-1" id="step-<?php echo $value; ?>">
+            <fieldset tabindex="-1" id="step-<?php echo esc_attr($value); ?>">
                 <?php
                 ere_get_template('property/' . $form . '/'.$value.'.php');?>
                 <div class="ere-step-nav">
                 <?php
                 if($prev_key!=''):?>
-                    <button class="ere-btn-prev" aria-controls="step-<?php echo $prev_key; ?>"
+                    <button class="ere-btn-prev" aria-controls="step-<?php echo esc_attr($prev_key); ?>"
                         type="button" title="<?php esc_html_e('Previous', 'essential-real-estate') ?>"><i class="fa fa-angle-left"></i><span><?php esc_html_e('Previous', 'essential-real-estate') ?></span></button>
                 <?php endif; ?>
                     <button class="ere-btn-edit" type="button" title="<?php esc_html_e('Show All Fields', 'essential-real-estate') ?>"><?php esc_html_e('Show All', 'essential-real-estate') ?></button>
                 <?php if($next_key!=''):?>
-                    <button class="ere-btn-next" aria-controls="step-<?php echo $next_key; ?>"
+                    <button class="ere-btn-next" aria-controls="step-<?php echo esc_attr($next_key); ?>"
                         type="button" title="<?php esc_html_e('Next', 'essential-real-estate') ?>"><span><?php esc_html_e('Next', 'essential-real-estate') ?></span><i class="fa fa-angle-right"></i></button>
                 <?php else:?>
                     <input type="submit" name="submit_property" class="button btn-submit-property"

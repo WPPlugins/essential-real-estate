@@ -50,7 +50,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                     $email = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'agent_email', true);
 
                     if (!empty($email)) {
-                        echo esc_attr($email);
+                        echo esc_html($email);
                     } else {
                         echo '&ndash;';
                     }
@@ -59,7 +59,7 @@ if (!class_exists('ERE_Agent_Admin')) {
                     $phone = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'agent_mobile_number', true);
 
                     if (!empty($phone)) {
-                        echo esc_attr($phone);
+                        echo esc_html($phone);
                     } else {
                         echo '&ndash;';
                     }

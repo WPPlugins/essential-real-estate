@@ -51,7 +51,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 wp_enqueue_script('google-map');
 ?>
 <div class="row">
-    <div class="col-md-5 col-sm-12 col-xs-12 near-location-map" style="height:<?php echo $set_map_height?>px;">
+    <div class="col-md-5 col-sm-12 col-xs-12 near-location-map" style="height:<?php echo esc_attr($set_map_height)?>px;">
         <div class="near-location-map" style="width:100%;height:100%;">
             <div id="googleMapNearestPlaces"
                  style="width:100%;height:100%;"></div>
@@ -67,16 +67,16 @@ wp_enqueue_script('google-map');
                 G5PlusGoogleMap.settingMap();
             },
             settingMap: function () {
-                var map, lat = "<?php echo $lat ?>",lng = "<?php echo $lng ?>",infowindow, i;
+                var map, lat = "<?php echo esc_html($lat) ?>",lng = "<?php echo esc_html($lng) ?>",infowindow, i;
                 var bounds = new google.maps.LatLngBounds();
-                var map_icons_path_marker = '<?php echo $map_icons_path_marker ?>';
-                var PlaceArray = [<?php echo $PlaceArray; ?>];
+                var map_icons_path_marker = '<?php echo esc_url($map_icons_path_marker) ?>';
+                var PlaceArray = [<?php echo wp_kses_post($PlaceArray); ?>];
                 var PlacePlaceArray = '<?php echo esc_js($nearby_places_field_type); ?>'.split(',');
                 var PlaceLabelArray = '<?php echo esc_js($nearby_places_field_label); ?>'.split(',');
                 var PlaceIconArray = '<?php echo esc_js($nearby_places_field_icon); ?>'.split(',');
-                var distance_in = '<?php echo $nearby_places_distance_in ?>';
+                var distance_in = '<?php echo esc_html($nearby_places_distance_in) ?>';
                 var Place_Counter = 0;
-                var rank_by =  '<?php echo $nearby_places_rank_by ?>';
+                var rank_by =  '<?php echo esc_html($nearby_places_rank_by) ?>';
                 var PlaceDetail = [];
                 for (var n = 0; n < PlacePlaceArray.length; n++) {
                     PlaceDetail[PlacePlaceArray[n]] = [PlaceLabelArray[n], PlaceIconArray[n]];
@@ -107,7 +107,7 @@ wp_enqueue_script('google-map');
                     } else {
                         request = {
                             location: myLatLng,
-                            radius: '<?php echo $nearby_places_radius ?>',
+                            radius: '<?php echo esc_html($nearby_places_radius) ?>',
                             type: PlaceArray
                         };
                     }
@@ -163,7 +163,7 @@ wp_enqueue_script('google-map');
                         map.setOptions({styles: styles});
                     }
                     var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
-                        this.setZoom(<?php echo $googlemap_zoom_level; ?>);
+                        this.setZoom(<?php echo esc_html($googlemap_zoom_level); ?>);
                         google.maps.event.removeListener(boundsListener);
                     });
                 }

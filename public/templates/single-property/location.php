@@ -46,7 +46,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
     <?php if (!empty($property_address)): ?>
         <div class="property-address">
             <strong><?php esc_html_e('Address:', 'essential-real-estate'); ?></strong>
-            <span><?php echo esc_attr($property_address) ?></span>
+            <span><?php echo esc_html($property_address) ?></span>
         </div>
     <?php endif; ?>
     <ul class="list-2-col">
@@ -54,7 +54,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
             $property_country = ere_get_country_by_code($property_country); ?>
             <li>
                 <strong><?php esc_html_e('Country:', 'essential-real-estate'); ?></strong>
-                <span><?php echo esc_attr($property_country); ?></span>
+                <span><?php echo esc_html($property_country); ?></span>
             </li>
         <?php endif;
         if (count($property_state_arr) > 0): ?>
@@ -78,7 +78,7 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
         if (!empty($property_zip)): ?>
             <li>
                 <strong><?php esc_html_e('Postal code / ZIP:', 'essential-real-estate'); ?></strong>
-                <span><?php echo esc_attr($property_zip) ?></span>
+                <span><?php echo esc_html($property_zip) ?></span>
             </li>
         <?php endif; ?>
     </ul>

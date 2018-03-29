@@ -277,7 +277,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                 foreach ($property_type_arr as $property_type) {
                                     $type = get_term_by('slug', $property_type, 'property-type', 'OBJECT'); ?>
                                     <option
-                                        value=".<?php echo esc_attr($property_type); ?>"<?php echo ($index == 1) ? ' selected' : '' ?>><?php echo esc_attr($type->name) ?></option>
+                                        value=".<?php echo esc_attr($property_type); ?>"<?php echo ($index == 1) ? ' selected' : '' ?>><?php echo esc_html($type->name) ?></option>
                                     <?php
                                     $index++;
                                 }
@@ -401,7 +401,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                      title="<?php echo esc_attr($property_address) ?>">
                                                     <i class="fa fa-map-marker accent-color"></i>
                                                     <a target="_blank"
-                                                       href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
+                                                       href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
                                                 </div>
                                             <?php endif; ?>
                                         </div>

@@ -29,7 +29,7 @@ if ( !is_null( $get_comments )) {
     <div class="aggregate-rating" data-score="<?php echo round($rating, 2); ?>" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
         <div class="ratings-summary">
             <span class="ratings-average" itemprop="ratingValue"><?php echo round($rating, 2); ?></span>
-            <input class="rating ere-show-rating-only" name="rating" value="<?php echo $rating; ?>" type="text" data-size="sm">
+            <input class="rating ere-show-rating-only" name="rating" value="<?php echo esc_attr($rating); ?>" type="text" data-size="sm">
             <span class="ratings-count" itemprop="reviewCount"><?php printf( _n( '%s Review', '%s Reviews', $total_reviews, 'essential-real-estate' ), $total_reviews ); ?></span>
         </div>
         <div class="overall-rating">
@@ -37,7 +37,7 @@ if ( !is_null( $get_comments )) {
                 <?php
                 for($i = 5; $i >= 1; $i--):?>
                     <li>
-                        <span class="label"><?php echo $i; ?></span>
+                        <span class="label"><?php echo esc_html($i); ?></span>
                             <span class="item-list">
                                 <?php if ( $total_reviews > 0 ) { ?>
                                     <span style="width: <?php echo ($property_rating[$i] > 0 && $total_reviews > 0 ? (round(( $property_rating[$i] / $total_reviews ) * 100, 2)) : 0); ?>%"></span>
@@ -101,10 +101,10 @@ if ( !is_null( $get_comments )) {
                         <div class="">
                             <span class="review-date"><?php echo ere_get_comment_time($comment->comment_id); ?></span>
                             <span class="rating-wrap">
-                                    <input class="rating ere-show-rating-only" value="<?php echo $comment->meta_value; ?>" type="text" data-size="xs">
+                                    <input class="rating ere-show-rating-only" value="<?php echo esc_attr($comment->meta_value); ?>" type="text" data-size="xs">
                             </span>
                         </div>
-                        <p class="review-content"> <?php echo $comment->comment_content; ?> </p>
+                        <p class="review-content"> <?php echo esc_html($comment->comment_content); ?> </p>
                         <?php if ( $comment->comment_approved == 0 ) { ?>
                             <span class="waiting-for-approval"> <?php esc_html_e( 'Waiting for approval', 'essential-real-estate' ); ?> </span>
                         <?php } ?>
@@ -144,10 +144,10 @@ if ( !is_null( $get_comments )) {
                 <form method="post" action="#">
                     <div class="form-group">
                         <label class="sr-only" for="property_rating"> <?php esc_html_e('Rate This Property', 'essential-real-estate'); ?> </label>
-                        <input id="property_rating" name="rating" value="<?php echo $my_review->meta_value; ?>" type="text" data-size="md" class="rating ere-rating">
+                        <input id="property_rating" name="rating" value="<?php echo esc_attr($my_review->meta_value); ?>" type="text" data-size="md" class="rating ere-rating">
                     </div>
                     <div class="form-group">
-                        <textarea class="form-control" rows="5" name="message" placeholder="<?php esc_html_e('Your review', 'essential-real-estate'); ?>"><?php echo $my_review->comment_content; ?></textarea>
+                        <textarea class="form-control" rows="5" name="message" placeholder="<?php esc_html_e('Your review', 'essential-real-estate'); ?>"><?php echo esc_html($my_review->comment_content); ?></textarea>
                     </div>
                     <button type="submit" class="ere-submit-property-rating btn btn-default"><?php esc_html_e('Update Review', 'essential-real-estate'); ?></button>
                     <?php wp_nonce_field('ere_submit_review_ajax_nonce', 'ere_security_submit_review'); ?>

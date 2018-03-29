@@ -1164,7 +1164,7 @@ if (!class_exists('ERE_Admin')) {
             $selected = wp_get_object_terms($post->ID, $taxonomy, array('fields' => 'ids'));
             $hierarchical = $tax->hierarchical;
             ?>
-            <div id="taxonomy-<?php echo $taxonomy; ?>" class="selectdiv ere-property-select-meta-box-wrap">
+            <div id="taxonomy-<?php echo esc_attr($taxonomy); ?>" class="selectdiv ere-property-select-meta-box-wrap">
                 <?php if (current_user_can($tax->cap->edit_terms)): ?>
                     <?php
                     $class='widefat';
