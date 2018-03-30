@@ -228,7 +228,7 @@ $property_content_attributes[] = 'data-layout="filter"';
 
                                                     <div class="content-property-info">
                                                         <p class="property-info-value"><?php
-                                                            echo esc_html($property_size) ?>
+                                                            echo ere_get_format_number($property_size) ?>
                                                             <span><?php
                                                                 $measurement_units = ere_get_measurement_units();
                                                                 echo esc_html($measurement_units); ?></span>

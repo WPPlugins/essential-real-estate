@@ -158,7 +158,7 @@ if (!empty($property_ids)) {
 		}
 		if (!in_array("property_size", $hide_compare_fields)) {
 			if (!empty($property_size)) {
-				$size .= '<td>' . $property_size . ' ' . $measurement_units . '</td>';
+				$size .= '<td>' . ere_get_format_number($property_size) . ' ' . $measurement_units . '</td>';
 			} else {
 				$size .= $empty_field;
 			}
@@ -201,7 +201,7 @@ if (!empty($property_ids)) {
 		if (!in_array("property_land", $hide_compare_fields)) {
 			if (!empty($property_land)) {
 				$measurement_units = ere_get_measurement_units();
-				$land .= '<td>' . $property_land . ' ' . $measurement_units . '</td>';
+				$land .= '<td>' . ere_get_format_number($property_land) . ' ' . $measurement_units . '</td>';
 			} else {
 				$land .= $empty_field;
 			}
@@ -214,72 +214,72 @@ if (!empty($property_ids)) {
 				<thead>
 				<tr>
 					<th class="title-list-check"></th>
-					<?php echo esc_html($property_item); ?>
+					<?php echo wp_kses_post($property_item); ?>
 				</tr>
 				</thead>
 				<tbody>
 				<?php if (!empty($types)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Type', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($types); ?>
+						<?php echo wp_kses_post($types); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($status)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Status', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($status); ?>
+						<?php echo wp_kses_post($status); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($size)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Size', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($size); ?>
+						<?php echo wp_kses_post($size); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($land)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Land Area', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($land); ?>
+						<?php echo wp_kses_post($land); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($rooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Rooms', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($rooms); ?>
+						<?php echo wp_kses_post($rooms); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($bedrooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($bedrooms); ?>
+						<?php echo wp_kses_post($bedrooms); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($bathrooms)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($bathrooms); ?>
+						<?php echo wp_kses_post($bathrooms); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($garage)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Garages', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($garage); ?>
+						<?php echo wp_kses_post($garage); ?>
 					</tr>
 				<?php } ?>
 
 				<?php if (!empty($garage_size)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Garages Size', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($garage_size); ?>
+						<?php echo wp_kses_post($garage_size); ?>
 					</tr>
 				<?php } ?>
 				<?php if (!empty($year)) { ?>
 					<tr>
 						<td class="title-list-check"><?php esc_html_e('Year Built', 'essential-real-estate'); ?></td>
-						<?php echo esc_html($year); ?>
+						<?php echo wp_kses_post($year); ?>
 					</tr>
 				<?php } ?>
 				<?php

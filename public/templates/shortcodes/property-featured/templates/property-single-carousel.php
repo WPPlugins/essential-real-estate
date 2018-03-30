@@ -199,7 +199,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 												<div class="property-info-item-inner">
 													<span class="fa fa-arrows accent-color"></span>
 													<div class="content-property-info">
-														<p class="property-info-value"><?php echo esc_html( $property_size ) ?>
+														<p class="property-info-value"><?php echo ere_get_format_number( $property_size ) ?>
 																<span><?php
 																	$measurement_units = ere_get_measurement_units();
 																	echo esc_html($measurement_units) ?></span>

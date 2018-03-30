@@ -1,5 +1,11 @@
 Changelog
 =========
+
+#### 1.4.8 - March 30, 2018
+** Fix: Some words can not translate
+** Fix: Remove html tag on Compare page
+** New: Format number for Property Land, Property Size
+
 #### 1.4.7 - March 21, 2018
 ** Fix: Google Map Zoom
 

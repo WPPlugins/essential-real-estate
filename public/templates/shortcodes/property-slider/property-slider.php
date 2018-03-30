@@ -268,7 +268,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 												<span class="fa fa-arrows accent-color"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php
-														echo esc_attr( $property_size ) ?>
+														echo ere_get_format_number( $property_size ) ?>
 														<span><?php
 															$measurement_units = ere_get_measurement_units();
 															echo esc_html($measurement_units); ?></span>
@@ -409,7 +409,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													<span class="fa fa-arrows accent-color"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php
-															echo esc_attr( $property_size ) ?>
+															echo ere_get_format_number( $property_size ) ?>
 															<span><?php
 																$measurement_units = ere_get_measurement_units();
 																echo esc_html($measurement_units); ?></span>

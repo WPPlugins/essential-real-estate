@@ -91,7 +91,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 				<span class="fa fa-arrows accent-color"></span>
 				<div class="content-property-info">
 					<p class="property-info-value"><?php
-						echo esc_html( $property_size ) ?>
+						echo ere_get_format_number( $property_size ); ?>
 							<span><?php
 								$measurement_units = ere_get_measurement_units();
 								echo esc_html($measurement_units); ?></span>

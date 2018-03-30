@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2018-03-29 10:55+0700\n"
+"POT-Creation-Date: 2018-03-30 10:46+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -7711,12 +7711,6 @@ msgstr[1] ""
 #, php-format
 msgctxt "%s = human-readable time difference"
 msgid " %s ago"
-msgstr ""
-
-#: public/templates/loop/property.php:253
-#: public/templates/shortcodes/property-carousel/property-carousel.php:360
-#: public/templates/shortcodes/property/property.php:552
-msgid " "
 msgstr ""
 
 #: public/templates/loop/property.php:261
