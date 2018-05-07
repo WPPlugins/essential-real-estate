@@ -2345,6 +2345,7 @@ select {
 }
 .ere-search-properties {
 	/* Search For Property Styles*/
+
 }
 .ere-search-properties .infoBox > img {
 	padding: 10px 0 0 10px;
@@ -2601,9 +2602,9 @@ select {
 	float: right;
 }
 .compare-listing-header {
-	-webkit-box-shadow: -3px 1px 5px 0 #777;
-	-moz-box-shadow: -3px 1px 5px 0 #777;
-	box-shadow: -3px 1px 5px 0 #777;
+	-webkit-box-shadow: -3px 1px 5px 0 #777777;
+	-moz-box-shadow: -3px 1px 5px 0 #777777;
+	box-shadow: -3px 1px 5px 0 #777777;
 }
 .paging-navigation .page-numbers {
 	margin-left: 6px;
@@ -3125,4 +3126,21 @@ button.ere-btn-arrow:hover:after {
 .ratings-summary {
 	margin-right: 0;
 	margin-left: 30px;
+}
+.agent-info .agent-agency a {
+	padding-right: 0;
+	padding-left: 10px;
+}
+.agent-info .agent-agency a:last-child {
+	padding-right: 0;
+}
+.agent-info .agent-agency a:first-child {
+	padding-left: 0;
+}
+div.ere-agent-single-wrap .agent-single-inner .agent-contact span,
+div.ere-agent-single-wrap .agent-single-inner .agent-contact a {
+	display: inline-block;
+}
+.agency-info-value {
+	display: inline-block;
 }

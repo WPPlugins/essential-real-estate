@@ -186,7 +186,21 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
                     </div>
                 <?php endif; ?>
                 <hr class="mg-top-20">
-                <?php if (!empty($agent_company)): ?>
+                <?php
+                $agencies =  wp_get_post_terms( get_the_id(), 'agency');
+                if(count($agencies)>0){?>
+                <div class="agent-agency">
+                    <strong><?php esc_html_e('Agency:', 'essential-real-estate'); ?></strong>
+                <?php
+                foreach ($agencies as $agency)
+                {
+                    echo '<a href="' . esc_url( get_category_link( $agency->term_id ) ) . '">' . esc_html( $agency->name ) . '</a>';
+                }
+                ?>
+                </div>
+                <?php
+                }
+                if (!empty($agent_company)): ?>
                     <div>
                         <strong><?php esc_html_e('Company:', 'essential-real-estate'); ?></strong>
                         <span><?php echo esc_html($agent_company); ?></span>

@@ -26,8 +26,8 @@ $state = isset($_GET['state']) ? $_GET['state'] : '';
 $neighborhood = isset($_GET['neighborhood']) ? $_GET['neighborhood'] : '';
 $garage = isset($_GET['garage']) ? $_GET['garage'] : '';
 $label = isset($_GET['label']) ? $_GET['label'] : '';
-$land_area_min = isset($_GET['min-land-area']) ? $_GET['min-land-area'] : '';
-$land_area_max = isset($_GET['max-land-area']) ? $_GET['max-land-area'] : '';
+$min_land_area = isset($_GET['min-land-area']) ? $_GET['min-land-area'] : '';
+$max_land_area = isset($_GET['max-land-area']) ? $_GET['max-land-area'] : '';
 $property_identity = isset($_GET['property_identity']) ? $_GET['property_identity'] : '';
 $featured_search = isset($_GET['features-search']) ? $_GET['features-search'] : '';
 if($featured_search == '1'){

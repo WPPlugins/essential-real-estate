@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.4.9 - May 07, 2018
+** New: Add the Agency link on single agent page
+** Fix: Search with Land Area field problem
+** Fix: RTL style
 
 #### 1.4.8 - March 30, 2018
 ** Fix: Some words can not translate

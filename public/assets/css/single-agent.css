@@ -399,3 +399,10 @@
 {
 	color: #fb6a19;
 }
+.agent-info .agent-agency a{
+	padding-right: 10px;
+	text-decoration: underline;
+}
+.agent-info .agent-agency a:last-child{
+	padding-right: 0;
+}

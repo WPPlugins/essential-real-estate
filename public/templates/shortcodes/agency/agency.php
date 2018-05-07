@@ -293,7 +293,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 										<?php if(!empty( $agency_licenses )): ?>
 											<div class="agency-info-item agency-licenses">
 												<i class="fa fa-balance-scale accent-color"></i><strong class="agency-info-title"> <?php esc_html_e( 'Licenses', 'essential-real-estate' ); ?>: </strong>
-												<span><?php echo esc_html( $agency_licenses ) ?></span>
+												<span class="agency-info-value"><?php echo esc_html( $agency_licenses ) ?></span>
 											</div>
 										<?php endif; ?>
 									</div>
