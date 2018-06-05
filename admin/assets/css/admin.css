@@ -92,7 +92,7 @@
     color: blue;
     font-weight: bold;
 }
-.post-type-property .column-viewcount,
+
 .post-type-property .column-status,
 .post-type-property .column-price,
 .post-type-property .column-featured{
@@ -133,62 +133,4 @@
     font-size: 12px;
     z-index: 9999999;
     line-height: 28px;
-}
-.user-profile-picture
-{
-    display: none;
-}
-#col-left .ere-property-country-ajax,#col-left .ere-property-state-ajax,#col-left .ere-property-city-ajax,.form-table .ere-property-country-ajax,.form-table .ere-property-state-ajax,.form-table .ere-property-city-ajax
-{
-    width: 95%;
-}
-
-.ere-property-select-meta-box-wrap > td{
-    position: relative;
-}
-
-#real_estate_additional_features {
-    padding: 0;
-}
-.gsf-field-additional-details table {
-    width: 100%;
-    text-align: left;
-}
-.gsf-field-additional-details .sort,
-.gsf-field-additional-details .remove {
-    width: 30px;
-}
-.gsf-field-additional-details .remove {
-    text-align: right;
-
-}
-.gsf-field-additional-details .remove i {
-    color: #d23636;
-    cursor: pointer;
-}
-
-.gsf-field-additional-details .value input,
-.gsf-field-additional-details .title input {
-    padding-left: 10px;
-    padding-right: 10px;
-    width: 100%;
-}
-.gsf-field-additional-details .sort > span {
-    cursor: move;
-}
-
-.gsf-field-additional-details  tr.ui-sortable-placeholder {
-    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-opacity='0.76' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E") !important;
-    outline: 1px dashed #bbb;
-    visibility: visible !important;
-}
-.gsf-field-additional-details tr.ui-sortable-helper {
-    display: table;
-    background-color: #f9f9f9;
-    cursor: move;
-}
-
-.taxonomy-property-label .form-field.term-parent-wrap,
-.taxonomy-property-status .form-field.term-parent-wrap {
-    display: none;
 }

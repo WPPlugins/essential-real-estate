@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 18/11/16
+ * Time: 5:46 PM
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
@@ -27,49 +33,43 @@ global $property_data, $property_meta_data;
         };
         if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
             foreach ($parents_items as $parents_item) {
-                echo '<div class="ere-heading-style2 property-fields-title">';
-                echo '<h2>' . esc_html($parents_item->name)  . '</h2>';
+                echo '<div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">';
+                echo '<h2>' . $parents_item->name . '</h2>';
                 echo '</div>';
-                echo '<div class="property-fields property-feature">';
-                echo '<div class="row">';
+                echo '<div class="property-fields property-feature row">';
                 foreach ($child_items as $child_item) {
                     if ($child_item->parent == $parents_item->term_id) {
-                        echo '<div class="col-sm-3"><div class="form-check form-group">';
+                        echo '<div class="col-sm-3"><div class="checkbox"><label>';
                         if ( in_array( $child_item->term_id, $features_terms_id ) ) {
-                            echo '<input class="form-check-input" id="ere__feature_'. esc_attr($child_item->term_id) .'" type="checkbox" name="property_feature[]" value="' . esc_attr($child_item->term_id) . '" checked/>';
+                            echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($child_item->term_id) . '" checked/>';
                         }
                         else
                         {
-                            echo '<input class="form-check-input" id="ere__feature_'. esc_attr($child_item->term_id) .'" type="checkbox" name="property_feature[]" value="' . esc_attr($child_item->term_id) . '" />';
+                            echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($child_item->term_id) . '" />';
                         }
-                        echo '<label class="form-check-label" for="ere__feature_'. esc_attr($child_item->term_id) .'">';
                         echo esc_html($child_item->name);
                         echo '</label></div></div>';
                     };
                 };
                 echo '</div>';
-                echo '</div>';
             };
         } else {
-            echo '<div class="ere-heading-style2 property-fields-title">';
+            echo '<div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">';
             echo '<h2>' . esc_html__( 'Property Features', 'essential-real-estate' ). '</h2>';
             echo '</div>';
-            echo '<div class="property-fields property-feature">';
-            echo '<div class="row">';
+            echo '<div class="property-fields property-feature row">';
             foreach ($parents_items as $parents_item) {
-                echo '<div class="col-sm-3"><div class="form-check form-group">';
+                echo '<div class="col-sm-3"><div class="checkbox"><label>';
                 if ( in_array( $parents_item->term_id, $features_terms_id ) ) {
-                    echo '<input class="form-check-input" id="ere__feature_'. esc_attr($parents_item->term_id) .'" type="checkbox" name="property_feature[]" value="' . esc_attr($parents_item->term_id) . '" checked/>';
+                    echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($parents_item->term_id) . '" checked/>';
                 }
                 else
                 {
-                    echo '<input class="form-check-input" id="ere__feature_'. esc_attr($parents_item->term_id) .'" type="checkbox" name="property_feature[]" value="' . esc_attr($parents_item->term_id) . '" />';
+                    echo '<input type="checkbox" name="property_feature[]" value="' . esc_attr($parents_item->term_id) . '" />';
                 }
-                echo '<label class="form-check-label" for="ere__feature_'. esc_attr($parents_item->term_id) .'">';
                 echo esc_html($parents_item->name);
                 echo '</label></div></div>';
             };
-            echo '</div>';
             echo '</div>';
         };
     };

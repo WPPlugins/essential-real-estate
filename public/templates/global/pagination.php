@@ -37,7 +37,7 @@ $format .= $wp_rewrite->using_permalinks() ? user_trailingslashit( $wp_rewrite->
 		'total'    => $max_num_pages,
 		'current'  => $paged,
 		'mid_size' => 1,
-		'add_args' => array_map( 'ere_urlencode', $query_args ),
+		'add_args' => array_map( 'urlencode', $query_args ),
 		'prev_text' => esc_html__('Previous','essential-real-estate') ,
 		'next_text' => esc_html__('Next','essential-real-estate'),
 	) )); ?>

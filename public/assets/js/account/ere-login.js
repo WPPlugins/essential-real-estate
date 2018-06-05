@@ -1,7 +1,6 @@
 (function ($) {
     'use strict';
     $(document).ready(function () {
-        return;
         if (typeof ere_login_vars !== "undefined") {
             var ajax_url = ere_login_vars.ajax_url;
             var loading = ere_login_vars.loading;

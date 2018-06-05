@@ -13,7 +13,6 @@ if (!is_user_logged_in()) {
     echo ere_get_template_html('global/access-denied.php', array('type' => 'not_login'));
     return;
 }
-
 $allow_submit = ere_allow_submit();
 if (!$allow_submit) {
     echo ere_get_template_html('global/access-denied.php', array('type' => 'not_allow_submit'));
@@ -36,16 +35,16 @@ if ($form == 'edit-property') {
         $check_package = $ere_profile->user_package_available($user_id);
         $select_packages_link = ere_get_permalink('packages');
         if ($check_package == 0) {
-            echo '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('You are not yet subscribed to a listing! Before you can list a property, you must select a listing package. Click the button below to select a listing package.', 'essential-real-estate') . ' </div>
-                   <a class="btn btn-default" href="' . esc_url($select_packages_link) . '">' . esc_html__('Get a Listing Package', 'essential-real-estate') . '</a>';
+            print '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('You are not yet subscribed to a listing! Before you can list a property, you must select a listing package. Click the button below to select a listing package.', 'essential-real-estate') . ' </div>
+                   <a class="btn btn-default" href="' . $select_packages_link . '">' . esc_html__('Get a Listing Package', 'essential-real-estate') . '</a>';
             return;
         } elseif ($check_package == -1) {
-            echo '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package has expired! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
-                   <a class="btn btn-default" href="' . esc_url($select_packages_link) . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
+            print '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package has expired! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
+                   <a class="btn btn-default" href="' . $select_packages_link . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
             return;
         } elseif ($check_package == -2) {
-            echo '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package doesn\'t allow you to publish any more properties! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
-                   <a class="btn btn-default" href="' . esc_url($select_packages_link) . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
+            print '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package doesn\'t allow you to publish any more properties! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
+                   <a class="btn btn-default" href="' . $select_packages_link . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
             return;
         }
     }
@@ -53,7 +52,9 @@ if ($form == 'edit-property') {
 wp_enqueue_script('plupload');
 wp_enqueue_script('jquery-ui-sortable');
 wp_enqueue_script('jquery-geocomplete');
+wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_steps');
+wp_print_styles(ERE_PLUGIN_PREFIX . 'submit-property');
 ?>
 <section class="ere-property-multi-step">
     <?php
@@ -127,15 +128,15 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_steps');
                 <?php
                 if($prev_key!=''):?>
                     <button class="ere-btn-prev" aria-controls="step-<?php echo esc_attr($prev_key); ?>"
-                        type="button" title="<?php esc_attr_e('Previous', 'essential-real-estate') ?>"><i class="fa fa-angle-left"></i><span><?php esc_html_e('Previous', 'essential-real-estate') ?></span></button>
+                        type="button" title="<?php esc_html_e('Previous', 'essential-real-estate') ?>"><i class="fa fa-angle-left"></i><span><?php esc_html_e('Previous', 'essential-real-estate') ?></span></button>
                 <?php endif; ?>
-                    <button class="ere-btn-edit" type="button" title="<?php esc_attr_e('Show All Fields', 'essential-real-estate') ?>"><?php esc_html_e('Show All', 'essential-real-estate') ?></button>
+                    <button class="ere-btn-edit" type="button" title="<?php esc_html_e('Show All Fields', 'essential-real-estate') ?>"><?php esc_html_e('Show All', 'essential-real-estate') ?></button>
                 <?php if($next_key!=''):?>
                     <button class="ere-btn-next" aria-controls="step-<?php echo esc_attr($next_key); ?>"
-                        type="button" title="<?php esc_attr_e('Next', 'essential-real-estate') ?>"><span><?php esc_html_e('Next', 'essential-real-estate') ?></span><i class="fa fa-angle-right"></i></button>
+                        type="button" title="<?php esc_html_e('Next', 'essential-real-estate') ?>"><span><?php esc_html_e('Next', 'essential-real-estate') ?></span><i class="fa fa-angle-right"></i></button>
                 <?php else:?>
                     <input type="submit" name="submit_property" class="button btn-submit-property"
-                           value="<?php echo esc_attr($submit_button_text); ?>"/>
+                           value="<?php esc_attr_e($submit_button_text); ?>"/>
                 <?php endif;?>
                 </div>
             </fieldset>

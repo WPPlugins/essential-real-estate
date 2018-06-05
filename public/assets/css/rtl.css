@@ -1598,6 +1598,11 @@ select {
 .agency-action .sort-agency {
 	text-align: right;
 }
+.archive-agent-action .sort-agent,
+.agency-action .sort-agency {
+	margin-left: 5px;
+	margin-right: 0;
+}
 .archive-agent-action .sort-agent a:after,
 .agency-action .sort-agency a:after {
 	content: '\200E';
@@ -1692,6 +1697,10 @@ select {
 .archive-property-action .property-status ul li:last-child {
 	margin-left: 0;
 }
+.archive-property-action .sort-property {
+	margin-left: 5px;
+	margin-right: 0;
+}
 .archive-property-action .sort-property span:after {
 	left: 20px;
 	right: auto;
@@ -1778,6 +1787,17 @@ select {
 .property-info-action .property-main-info .property-location i {
 	margin-left: 5px;
 	margin-right: 0;
+}
+.property-info-action .property-main-info .property-status span {
+	padding-right: 20px;
+	padding-left: 15px;
+}
+.property-info-action .property-main-info .property-status span:before {
+	left: 100%;
+	right: auto;
+	border-left-width: 10px;
+	border-left-style: solid;
+	border-right: none;
 }
 @media (max-width: 767px) {
 	.property-info-action .property-main-info .property-location {
@@ -2126,6 +2146,10 @@ select {
 	border-left: 1px solid #fff;
 	border-right: none;
 }
+.ere-property-featured.property-cities-filter .filter-wrap .ps-scrollbar-y-rail {
+	left: 10px !important;
+	right: auto !important;
+}
 .ere-property-featured.property-cities-filter .property-content-inner {
 	padding-right: 15px;
 	padding-left: 30px;
@@ -2142,6 +2166,19 @@ select {
 .ere-property-featured.property-sync-carousel .property-price {
 	margin-left: 17px;
 	margin-right: 0;
+}
+.ere-property-featured.property-single-carousel .property-status span,
+.ere-property-featured.property-sync-carousel .property-status span {
+	padding-right: 20px;
+	padding-left: 15px;
+}
+.ere-property-featured.property-single-carousel .property-status span:before,
+.ere-property-featured.property-sync-carousel .property-status span:before {
+	left: 100%;
+	right: auto;
+	border-left-width: 10px;
+	border-left-style: solid;
+	border-right: none;
 }
 .ere-property-featured.property-single-carousel .property-location i,
 .ere-property-featured.property-sync-carousel .property-location i {
@@ -2283,6 +2320,11 @@ select {
 	margin-left: 10px;
 	margin-right: 0;
 }
+.ere-search-properties input[type="text"],
+.ere-property-advanced-search input[type="text"] {
+	padding-right: 15px;
+	padding-left: 0;
+}
 .ere-search-properties .other-features-wrap .enable-other-features a i,
 .ere-property-advanced-search .other-features-wrap .enable-other-features a i {
 	margin-right: 0;
@@ -2414,6 +2456,17 @@ select {
 	padding-right: 20px;
 	padding-left: 0;
 }
+.ere-property-slider.navigation-middle .property-inner .property-main-info .property-status span {
+	padding-right: 20px;
+	padding-left: 15px;
+}
+.ere-property-slider.navigation-middle .property-inner .property-main-info .property-status span:before {
+	left: 100%;
+	right: auto;
+	border-left-width: 10px;
+	border-left-style: solid;
+	border-right: none;
+}
 .ere-property-slider.navigation-middle .property-inner .property-info {
 	padding: 8px 23px 0 20px;
 }
@@ -2442,6 +2495,17 @@ select {
 .ere-property-slider.navigation-middle .owl-carousel:hover .owl-nav .owl-next {
 	left: auto;
 	right: 9px;
+}
+.ere-property-slider.pagination-image .property-inner .property-main-info .property-status span {
+	padding-right: 20px;
+	padding-left: 15px;
+}
+.ere-property-slider.pagination-image .property-inner .property-main-info .property-status span:before {
+	left: 100%;
+	right: auto;
+	border-left-width: 10px;
+	border-left-style: solid;
+	border-left: none;
 }
 .ere-property-slider.pagination-image .property-inner .property-info > div {
 	text-align: right;
@@ -2731,8 +2795,14 @@ select {
 	padding: 0 13px 0 11px;
 }
 .ere-google-map-directions .ere-directions {
-	right: 0;
+	right: 120px;
 	left: auto;
+}
+@media (max-width: 767px) {
+	.ere-google-map-directions .ere-directions {
+		right: 10px;
+		left: auto;
+	}
 }
 .property-media .media-item-actions > * {
 	margin-left: 5px;
@@ -3065,33 +3135,4 @@ div.ere-agent-single-wrap .agent-single-inner .agent-contact a {
 }
 .agency-info-value {
 	display: inline-block;
-}
-.above-archive-property .archive-property-action .archive-property-action-item:first-child,
-.ere-advanced-search-wrap .above-archive-property .ere-heading {
-	float: right;
-}
-.above-archive-property .archive-property-action .archive-property-action-item:last-child {
-	float: left;
-}
-.ere-advanced-search-wrap .above-archive-property .archive-property-action {
-	text-align: left;
-}
-.archive-property-action .sort-view-property .view-as,
-.archive-agent-action .sort-view-agent .view-as {
-	left: 0;
-	right: auto;
-}
-.archive-property-action .sort-property ul,
-.archive-agent-action .sort-agent ul {
-	left: 70px;
-	right: 0;
-}
-.archive-property-action .sort-property span,
-.archive-agent-action .sort-agent span {
-	margin-left: 70px;
-	margin-right: 0;
-}
-.rating-container .filled-stars {
-	left:auto;
-	right: 0;
 }

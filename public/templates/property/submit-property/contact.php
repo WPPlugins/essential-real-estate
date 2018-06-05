@@ -11,29 +11,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $hide_property_fields;
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 property-fields-title">
+    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
         <h2><?php esc_html_e( 'Contact Information', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-contact">
-        <div class="row">
+    <div class="property-fields property-detail row">
         <div class="col-sm-6">
             <p><?php esc_html_e('What to display in contact information box?', 'essential-real-estate'); ?></p>
             <?php if (!in_array("author_info", $hide_property_fields)) : ?>
-            <div class="form-check form-group">
-                <input class="form-check-input" type="radio" name="agent_display_option" id="agent_display_option_1" value="author_info" checked>
-                <label class="form-check-label" for="agent_display_option_1">
-                    <?php esc_html_e('My profile information', 'essential-real-estate'); ?>
-                </label>
+            <div class="radio">
+                <label><input value="author_info" type="radio" name="agent_display_option"
+                              checked="checked"><?php esc_html_e('My profile information', 'essential-real-estate'); ?></label>
             </div>
             <?php endif;?>
             <?php if (!in_array("other_info", $hide_property_fields)) : ?>
-            <div class="form-check form-group">
-                <input class="form-check-input" type="radio" name="agent_display_option" id="agent_display_option_2" value="other_info">
-                <label class="form-check-label" for="agent_display_option_2">
-                    <?php esc_html_e('Other contact', 'essential-real-estate'); ?>
+            <div class="radio">
+                <label><input value="other_info" type="radio"
+                              name="agent_display_option"><?php esc_html_e('Other contact', 'essential-real-estate'); ?>
                 </label>
             </div>
-
             <div id="property_other_contact" style="display: none">
                 <div class="form-group">
                     <label
@@ -57,7 +52,6 @@ global $hide_property_fields;
                 </div>
             </div>
             <?php endif;?>
-        </div>
         </div>
     </div>
 </div>
