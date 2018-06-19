@@ -2,11 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-if (!class_exists('ERE_User_Package_Admin')) {
+if (!class_exists('ERE_Admin_User_Package')) {
     /**
-     * Class ERE_User_Package_Admin
+     * Class ERE_Admin_User_Package
      */
-    class ERE_User_Package_Admin
+    class ERE_Admin_User_Package
     {
         /**
          * Register custom columns

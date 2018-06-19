@@ -2,11 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-if (!class_exists('ERE_Invoice_Admin')) {
+if (!class_exists('ERE_Admin_Invoice')) {
     /**
-     * Class ERE_Invoice_Admin
+     * Class ERE_Admin_Invoice
      */
-    class ERE_Invoice_Admin
+    class ERE_Admin_Invoice
     {
         /**
          * Register custom columns

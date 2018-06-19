@@ -2,11 +2,11 @@
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
-if (!class_exists('ERE_Property_Admin')) {
+if (!class_exists('ERE_Admin_Property')) {
     /**
-     * Class ERE_Property_Admin
+     * Class ERE_Admin_Property
      */
-    class ERE_Property_Admin
+    class ERE_Admin_Property
     {
         /**
          * Register custom columns

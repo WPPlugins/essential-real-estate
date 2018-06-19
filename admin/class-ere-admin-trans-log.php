@@ -2,11 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-if (!class_exists('ERE_Trans_Log_Admin')) {
+if (!class_exists('ERE_Admin_Trans_Log')) {
     /**
-     * Class ERE_Trans_Log_Admin
+     * Class ERE_Admin_Trans_Log
      */
-    class ERE_Trans_Log_Admin
+    class ERE_Admin_Trans_Log
     {
         /**
          * Register custom columns

@@ -60,8 +60,8 @@ if (!class_exists('ERE_Schedule')) {
 					$property_id = get_the_id();
 					$links .= get_the_permalink($property_id)."\r\n";
 				endwhile;
+				wp_reset_postdata();
 			}
-			wp_reset_postdata();
 			return $links;
 		}
 
@@ -101,6 +101,7 @@ if (!class_exists('ERE_Schedule')) {
 						endif;
 					}
 				}
+				wp_reset_postdata();
 			}
 		}
 		/**

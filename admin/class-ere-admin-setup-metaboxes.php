@@ -2,11 +2,11 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (!class_exists('ERE_Setup_Metaboxes')) {
+if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
     /**
-     * Class ERE_Setup_Metaboxes
+     * Class ERE_Admin_Setup_Metaboxes
      */
-    class ERE_Setup_Metaboxes
+    class ERE_Admin_Setup_Metaboxes
     {
         /**
          * Meta boxes setup
@@ -623,8 +623,8 @@ if (!class_exists('ERE_Setup_Metaboxes')) {
             }
             ?>
             <div class="ere_meta_control custom_sidebar_js">
-                <p><?php esc_html_e('View Invoice: ', 'essential-real-estate'); $ere_invoice_admin = new ERE_Invoice_Admin();
-                $ere_invoice_admin->get_invoices_by_property($object->ID); ?>
+                <p><?php esc_html_e('View Invoice: ', 'essential-real-estate'); $ere_admin_invoice = new ERE_Admin_Invoice();
+                $ere_admin_invoice->get_invoices_by_property($object->ID); ?>
                 </p>
             </div>
             <?php

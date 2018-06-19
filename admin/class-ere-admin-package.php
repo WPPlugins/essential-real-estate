@@ -2,11 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-if (!class_exists('ERE_Package_Admin')) {
+if (!class_exists('ERE_Admin_Package')) {
     /**
-     * Class ERE_Package_Admin
+     * Class ERE_Admin_Package
      */
-    class ERE_Package_Admin
+    class ERE_Admin_Package
     {
         /**
          * Modify package slug

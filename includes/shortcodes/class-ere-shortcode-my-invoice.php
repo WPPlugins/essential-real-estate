@@ -3,28 +3,19 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (!class_exists('ERE_Shortcode_Invoice')) {
+if (!class_exists('ERE_Shortcode_My_Invoice')) {
     /**
      * Class ERE_Shortcode_Invoice
      */
-    class ERE_Shortcode_Invoice
+    class ERE_Shortcode_My_Invoice
     {
-        private $ere_message = '';
-
-        /**
-         * Constructor.
-         */
-        public function __construct()
-        {
-            add_shortcode('ere_my_invoices', array($this, 'my_invoices'));
-        }
-
         /**
          * My invoices Shortcode
          * @param $atts
          * @return null|string
          */
-        public function my_invoices($atts)
+
+        public static function output($atts)
         {
             if (!is_user_logged_in()) {
                 echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
@@ -114,7 +105,6 @@ if (!class_exists('ERE_Shortcode_Invoice')) {
                 'meta_query' => $meta_query
             ));
             $invoices = new WP_Query;
-            echo $this->ere_message;
 
             ere_get_template('invoice/my-invoices.php', array('invoices' => $invoices->query($args), 'max_num_pages' => $invoices->max_num_pages, 'start_date' => $start_date, 'end_date' => $end_date, 'invoice_status' => $invoice_status, 'invoice_type' => $invoice_type));
             wp_reset_postdata();
@@ -122,4 +112,3 @@ if (!class_exists('ERE_Shortcode_Invoice')) {
         }
     }
 }
-new ERE_Shortcode_Invoice();

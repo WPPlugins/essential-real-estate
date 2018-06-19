@@ -202,9 +202,12 @@ wp_enqueue_script('bootstrap-tabcollapse');
                                     if($field['type']=='checkbox_list')
                                     {
                                         $text='';
-                                        foreach($property_field as $value=>$v)
+                                        if(count($property_field)>0)
                                         {
-                                            $text.= $v. ', ';
+                                            foreach($property_field as $value=>$v)
+                                            {
+                                                $text.= $v. ', ';
+                                            }
                                         }
                                         $text=rtrim($text, ', ');
                                         echo esc_html($text);

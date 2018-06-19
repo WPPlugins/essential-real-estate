@@ -18,7 +18,6 @@ if (!class_exists('ERE_Public')) {
          */
         public function __construct()
         {
-            require_once ERE_PLUGIN_DIR . 'public/partials/ere-partials.php';
             require_once ERE_PLUGIN_DIR . 'public/class-ere-template-hooks.php';
         }
         /**
@@ -28,12 +27,22 @@ if (!class_exists('ERE_Public')) {
         {
             $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
             wp_enqueue_style('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.css', array(), '1.11.4', 'all');
-            wp_enqueue_style('bootstrap', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/css/bootstrap.min.css', array(), '3.3.7', 'all');
+            $cdn_bootstrap_css = ere_get_option('cdn_bootstrap_css', '');
+            $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/css/bootstrap.min.css';
+            if (!empty($cdn_bootstrap_css)) {
+                $url_bootstrap = $cdn_bootstrap_css;
+            }
+            wp_enqueue_style('bootstrap', $url_bootstrap, array());
+
             wp_enqueue_style('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/assets/owl.carousel.min.css', array(), '2.1.0', 'all');
             wp_register_style('lightgallery-all', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/css/lightgallery.min.css',array(), '1.2.18', 'all');
             wp_enqueue_style(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/css/main' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
-            wp_enqueue_style('font-awesome', ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css', array(), '4.7.0', 'all');
-
+            $url_font_awesome = ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css';
+            $cdn_font_awesome = ere_get_option('cdn_font_awesome', '');
+            if ($cdn_font_awesome) {
+                $url_font_awesome = $cdn_font_awesome;
+            }
+            wp_enqueue_style('font-awesome', $url_font_awesome, array());
             // shortcode
             wp_register_style( ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/css/agency' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templates/shortcodes/agent/assets/css/agent' . $min_suffix . '.css',array(), ERE_PLUGIN_VER, 'all');
@@ -84,7 +93,14 @@ if (!class_exists('ERE_Public')) {
         {
             $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
             wp_enqueue_script('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.js', array('jquery'), '1.11.4', true);
-            wp_enqueue_script('bootstrap', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js', array('jquery'), '3.3.7', true);
+            $cdn_bootstrap_js = ere_get_option('cdn_bootstrap_js', '');
+            $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js';
+            if (!empty($cdn_bootstrap_css)) {
+                $url_bootstrap = $cdn_bootstrap_js;
+            }
+            wp_enqueue_script('bootstrap', $url_bootstrap, array('jquery'));
+
+
             wp_register_script('lightgallery-all', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/js/lightgallery-all.min.js', array('jquery'), '1.2.18', true);
             wp_register_script('moment', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/moment.min.js', array('jquery'), '2.11.1', true);
             wp_register_script('bootstrap-datetimepicker', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap-datetimepicker.min.js', array('jquery','moment'), '4.17.42', true);

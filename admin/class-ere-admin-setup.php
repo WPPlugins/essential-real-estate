@@ -2,11 +2,11 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (!class_exists('ERE_Setup_Admin')) {
+if (!class_exists('ERE_Admin_Setup')) {
     /**
-     * Class ERE_Setup_Admin
+     * Class ERE_Admin_Setup
      */
-    class ERE_Setup_Admin
+    class ERE_Admin_Setup
     {
         /**
          * admin_menu

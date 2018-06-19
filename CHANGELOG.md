@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.5.1 - June 15, 2018
+** New: Improve system performance: add autoloader, push sending mail process to queue and send by background
+** New: Allow to enqueue resources by CDN: Bootstrap Script, Bootstrap Stylesheet, Font Awesome
+** New: Make Featured Properties always on the top list
+
 #### 1.5.0 - May 28, 2018
 ** New: Responsive: tabs to accordion on mobile
 ** Fix: Shortcode Property Featured: Wrong Property Identity

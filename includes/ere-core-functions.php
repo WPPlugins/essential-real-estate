@@ -689,30 +689,9 @@ if (!function_exists('ere_admin_taxonomy_terms')) {
 if (!function_exists('ere_send_email')) {
     function ere_send_email($email, $email_type, $args = array())
     {
-        $message = ere_get_option($email_type, '');
-        $subject = ere_get_option('subject_' . $email_type, '');
-
-        if (function_exists('icl_translate')) {
-            $message = icl_translate('essential-real-estate', 'ere_email_' . $message, $message);
-            $subject = icl_translate('essential-real-estate', 'ere_email_subject_' . $subject, $subject);
-        }
-        $args ['website_url'] = get_option('siteurl');
-        $args ['website_name'] = get_option('blogname');
-        $args ['user_email'] = $email;
-        $user = get_user_by('email', $email);
-        $args ['username'] = $user->user_login;
-
-        foreach ($args as $key => $val) {
-            $subject = str_replace('%' . $key, $val, $subject);
-            $message = str_replace('%' . $key, $val, $message);
-        }
-        $headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
-        @wp_mail(
-            $email,
-            $subject,
-            $message,
-            $headers
-        );
+        global $ere_background_emailer;
+        $ere_background_emailer->push_to_queue( array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args) );
+        $ere_background_emailer->save()->dispatch();
     }
 }
 /**
