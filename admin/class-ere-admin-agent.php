@@ -285,5 +285,20 @@ if (!class_exists('ERE_Admin_Agent')) {
                 }
             }
         }
+
+        /***
+         * @param $query
+         */
+        public function post_types_admin_order( $query ) {
+            if (is_admin()) {
+                $post_type = $query->query['post_type'];
+                if ( $post_type == 'agent') {
+                    if($query->get('orderby') == ''){
+                        $query->set('orderby', 'menu_order');
+                        $query->set('order', 'ASC');
+                    }
+                }
+            }
+        }
     }
 }

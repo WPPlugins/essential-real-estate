@@ -93,7 +93,6 @@
                                 handle = true;
                             },
                             error: function () {
-                                $this.button('reset');
                                 handle = true;
                             }
                         });

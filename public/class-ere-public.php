@@ -26,7 +26,7 @@ if (!class_exists('ERE_Public')) {
         public function enqueue_styles()
         {
             $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-            wp_enqueue_style('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.css', array(), '1.11.4', 'all');
+            wp_enqueue_style('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.css', array(), '1.12.1', 'all');
             $cdn_bootstrap_css = ere_get_option('cdn_bootstrap_css', '');
             $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/css/bootstrap.min.css';
             if (!empty($cdn_bootstrap_css)) {
@@ -92,7 +92,7 @@ if (!class_exists('ERE_Public')) {
         public function enqueue_scripts()
         {
             $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-            wp_enqueue_script('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.js', array('jquery'), '1.11.4', true);
+            wp_enqueue_script('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.js', array('jquery'), '1.12.1', true);
             $cdn_bootstrap_js = ere_get_option('cdn_bootstrap_js', '');
             $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js';
             if (!empty($cdn_bootstrap_css)) {
@@ -132,6 +132,7 @@ if (!class_exists('ERE_Public')) {
                 'confirm_yes_text' => esc_html__('Yes', 'essential-real-estate'),
                 'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
                 'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
+                'sending_text' => esc_html__('Sending email, Please wait...', 'essential-real-estate'),
                 'decimals' => 0,
                 'dec_point' => $dec_point,
                 'thousands_sep' => $thousands_sep,
@@ -158,7 +159,7 @@ if (!class_exists('ERE_Public')) {
                     'ajax_url' => ERE_AJAX_URL,
                     'compare_button_url' => ere_get_permalink('compare'),
 					'alert_title' => esc_html__('Information!', 'essential-real-estate'),
-					'alert_message' => esc_html__('Just Compare 4 Elements!', 'essential-real-estate'),
+					'alert_message' => esc_html__('Only allowed to compare up to 4 properties!', 'essential-real-estate'),
                     'alert_not_found' => esc_html__('Compare Page Not Found!', 'essential-real-estate')
                 )
             );

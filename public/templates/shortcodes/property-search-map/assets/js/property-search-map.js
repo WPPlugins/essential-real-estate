@@ -6,6 +6,15 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
     var item_amount = ere_search_map_vars.item_amount;
     var css_class_wrap = '.ere-search-map-properties';
     var handle = true;
+    var ere_map;
+    var markers = [];
+    var is_mobile = false;
+    var drgflag = true;
+    var infobox;
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        drgflag = false;
+        is_mobile = true;
+    }
     ERE_Property_Map_Search = {
         init: function () {
             this.full_screen();
@@ -328,9 +337,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
         property_map_paging: function () {
             handle = true;
             $('.paging-navigation', '.property-search-map-paging-wrap').each(function () {
-                $('a', $(this)).button({
-                    loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-                });
                 $('a', $(this)).off('click').on('click', function (event) {
                     event.preventDefault();
                     var $this = $(this);
@@ -409,18 +415,12 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             }
             var ere_security_search_map = $('#ere_security_search_map').val(),
                 map_result_content = $('#' + map_result);
-            var ere_map,
-                markers = [],
-                marker_cluster = null,
+            var marker_cluster = null,
                 googlemap_default_zoom = ere_search_map_vars.googlemap_default_zoom,
                 not_found = ere_search_map_vars.not_found,
                 clusterIcon = ere_search_map_vars.clusterIcon,
                 google_map_style = ere_search_map_vars.google_map_style,
                 pin_cluster_enable = ere_search_map_vars.pin_cluster_enable;
-            var drgflag = true;
-            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-                drgflag = false;
-            }
 
             var ere_search_map_option = {
                 zoomControlOptions: {
@@ -437,7 +437,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 }
             };
 
-            var infobox = new InfoBox({
+            infobox = new InfoBox({
                 disableAutoPan: true, //false
                 maxWidth: 310,
                 alignBottom: true,
@@ -513,12 +513,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
 
             var paged = 1;
             if (element != undefined) {
-                element.css({
-                    'padding': '0px',
-                    'height': element.outerHeight(),
-                    'width': element.outerWidth()
-                });
-                element.button('loading');
                 var href = element.attr('href');
                 paged = ERE.get_page_number_from_href(href);
             }
@@ -595,14 +589,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                             }
                         }
                     }
-                    if (element != undefined) {
-                        element.css({
-                            'height': 'auto',
-                            'width': 'auto',
-                            'padding': ''
-                        });
-                        element.button('reset');
-                    }
                     handle = true;
                     ere_map = new google.maps.Map(document.getElementById(map_result), ere_search_map_option);
                     ere_map.set('scrollwheel', false);
@@ -652,6 +638,10 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                                 ]
                             });
                         }
+                        if(!is_mobile)
+                        {
+                            ere_infobox_trigger();
+                        }
                     } else {
                         map_result_content.empty().html('<div class="map-notfound">' + not_found + '</div>');
                     }
@@ -659,18 +649,23 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 },
                 error: function () {
                     map_result_content.closest('div.ere-search-map-properties').find('#ere-map-loading').fadeOut('slow');
-                    if (element != undefined) {
-                        element.css({
-                            'height': 'auto',
-                            'width': 'auto',
-                            'padding': ''
-                        });
-                        element.button('reset');
-                    }
                     handle = true;
                 }
             });
         }
+    };
+    var ere_infobox_trigger = function() {
+        $('.property-item',css_class_wrap).each(function(i) {
+            $(this).on('mouseenter', function() {
+                if(ere_map) {
+                    google.maps.event.trigger(markers[i], 'click');
+                }
+            });
+            $(this).on('mouseleave', function() {
+                infobox.open(null,null);
+            });
+        });
+        return false;
     };
     $(document).ready(function () {
         ERE_Property_Map_Search.init();

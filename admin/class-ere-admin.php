@@ -190,7 +190,7 @@ if (!class_exists('ERE_Admin')) {
                 'rewrite' => array(
                     'slug' => apply_filters('ere_invoice_slug', 'invoice'),
                 ),
-                'supports' => array('title', 'excerpt', 'page-attributes'),
+                'supports' => array('title', 'excerpt'),
                 'menu_icon' => 'dashicons-list-view',
                 'capabilities' => $this->get_invoice_capabilities(),
                 'map_meta_cap' => true

@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.5.2 - June 25, 2018
+** Fix: Ajax paging, contact agent, contact agency
+** New: Allow to compare with Additional Fields
+** New: Improve Home Map
+
 #### 1.5.1 - June 15, 2018
 ** New: Improve system performance: add autoloader, push sending mail process to queue and send by background
 ** New: Allow to enqueue resources by CDN: Bootstrap Script, Bootstrap Stylesheet, Font Awesome

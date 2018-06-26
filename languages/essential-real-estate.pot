@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2018-06-19 10:50+0700\n"
+"POT-Creation-Date: 2018-06-26 10:44+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -1311,7 +1311,7 @@ msgstr ""
 msgid "Floor"
 msgstr ""
 
-#: admin/class-ere-admin.php:520 public/class-ere-public.php:204
+#: admin/class-ere-admin.php:520 public/class-ere-public.php:205
 #: public/templates/property/edit-property/floors.php:43
 #: public/templates/property/submit-property/floors.php:36
 msgid "Floor Name"
@@ -1321,7 +1321,7 @@ msgstr ""
 msgid "Example Value: Ground Floor"
 msgstr ""
 
-#: admin/class-ere-admin.php:532 public/class-ere-public.php:209
+#: admin/class-ere-admin.php:532 public/class-ere-public.php:210
 msgid "Floor Price"
 msgstr ""
 
@@ -1335,7 +1335,7 @@ msgstr ""
 msgid "Price Postfix"
 msgstr ""
 
-#: admin/class-ere-admin.php:553 public/class-ere-public.php:205
+#: admin/class-ere-admin.php:553 public/class-ere-public.php:206
 msgid "Floor Size"
 msgstr ""
 
@@ -6829,69 +6829,69 @@ msgstr ""
 msgid "Number of top agents"
 msgstr ""
 
-#: public/assets/packages/jquery-ui/jquery-ui.min.js:8
-msgid "'"
-msgstr ""
-
-#: public/class-ere-public.php:134 public/class-ere-public.php:241
+#: public/class-ere-public.php:134 public/class-ere-public.php:242
 msgid "Processing, Please wait..."
 msgstr ""
 
-#: public/class-ere-public.php:144 public/class-ere-public.php:152
+#: public/class-ere-public.php:135
+msgid "Sending email, Please wait..."
+msgstr ""
+
+#: public/class-ere-public.php:145 public/class-ere-public.php:153
 msgid "Sending user info, please wait..."
 msgstr ""
 
-#: public/class-ere-public.php:160
+#: public/class-ere-public.php:161
 msgid "Information!"
 msgstr ""
 
-#: public/class-ere-public.php:161
-msgid "Just Compare 4 Elements!"
+#: public/class-ere-public.php:162
+msgid "Only allowed to compare up to 4 properties!"
 msgstr ""
 
-#: public/class-ere-public.php:162
+#: public/class-ere-public.php:163
 msgid "Compare Page Not Found!"
 msgstr ""
 
-#: public/class-ere-public.php:170 public/class-ere-public.php:198
+#: public/class-ere-public.php:171 public/class-ere-public.php:199
 msgid "Valid file formats"
 msgstr ""
 
-#: public/class-ere-public.php:172
+#: public/class-ere-public.php:173
 msgid "Are you sure you want to become an agent."
 msgstr ""
 
-#: public/class-ere-public.php:173
+#: public/class-ere-public.php:174
 msgid "Are you sure you want to leave agent account and comeback normal account."
 msgstr ""
 
-#: public/class-ere-public.php:206
+#: public/class-ere-public.php:207
 msgid "Floor Size Postfix"
 msgstr ""
 
-#: public/class-ere-public.php:207
+#: public/class-ere-public.php:208
 msgid "Floor Bedrooms"
 msgstr ""
 
-#: public/class-ere-public.php:208
+#: public/class-ere-public.php:209
 msgid "Floor Bathrooms"
 msgstr ""
 
-#: public/class-ere-public.php:210
+#: public/class-ere-public.php:211
 msgid "Floor Price Postfix"
 msgstr ""
 
-#: public/class-ere-public.php:211
+#: public/class-ere-public.php:212
 #: public/templates/property/edit-property/floors.php:128
 #: public/templates/property/submit-property/floors.php:110
 msgid "Floor Image"
 msgstr ""
 
-#: public/class-ere-public.php:212
+#: public/class-ere-public.php:213
 msgid "Floor Description"
 msgstr ""
 
-#: public/class-ere-public.php:213
+#: public/class-ere-public.php:214
 #: public/templates/property/edit-property/floors.php:141
 #: public/templates/property/edit-property/media.php:151
 #: public/templates/property/submit-property/floors.php:121
@@ -8020,7 +8020,7 @@ msgid_plural "%s Properties"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/templates/property/compare.php:332
+#: public/templates/property/compare.php:366
 msgid "No item compare"
 msgstr ""
 

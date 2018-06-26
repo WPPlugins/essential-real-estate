@@ -151,6 +151,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $admin_property = new ERE_Admin_Property();
             $this->loader->add_action('restrict_manage_posts', $admin_property, 'filter_restrict_manage_property');
             $this->loader->add_filter('parse_query', $admin_property, 'property_filter');
+            $this->loader->add_filter('pre_get_posts', $admin_property, 'post_types_admin_order');
             $this->loader->add_action('admin_init', $admin_property, 'approve_property');
             $this->loader->add_action('admin_init', $admin_property, 'expire_property');
             $this->loader->add_action('admin_init', $admin_property, 'hidden_property');
@@ -172,6 +173,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
             $this->loader->add_action('restrict_manage_posts', $admin_agent, 'filter_restrict_manage_agent');
             $this->loader->add_filter('parse_query', $admin_agent, 'agent_filter');
+            $this->loader->add_filter('pre_get_posts', $admin_agent, 'post_types_admin_order');
 
             $this->loader->add_action('save_post', $admin_agent, 'save_agent_meta', 10, 2);
             $this->loader->add_action('admin_init', $admin_agent, 'approve_agent');

@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $hide_compare_fields;
 
 $hide_compare_fields = ere_get_option('hide_compare_fields', array());
-
+$additional_fields = ere_render_additional_fields();
 if (!is_array($hide_compare_fields)) {
 	$hide_compare_fields = array();
 }
@@ -22,7 +22,7 @@ if (!empty($property_ids)) {
 
 	$data = New WP_Query($args);
 
-	$property_item = $types = $status = $year = $size = $rooms= $bedrooms = $bathrooms = $garage = $garage_size = $land = '';
+	$property_item = $types = $status = $year = $size = $rooms= $bedrooms = $bathrooms = $garage = $garage_size = $land = $additional='';
 	$empty_field='<td class="check-no"><i class="fa fa-minus"></i></td>';
 	if ($data->have_posts()): while ($data->have_posts()): $data->the_post();
 
@@ -311,7 +311,41 @@ if (!empty($property_ids)) {
 						?>
 					</tr>
 					<?php
-				} ?>
+				}
+				if(count($additional_fields)>0){
+					foreach ($additional_fields as $key => $field){
+						$additional.='<tr>';
+						$additional.='<td class="title-list-check">'.esc_html($field['title']).'</td>';
+						foreach ($property_ids as $post_id)
+						{
+							$property_field= get_post_meta($post_id, $field['id'], true);
+							if(!empty($property_field)) {
+								if ($field['type'] == 'checkbox_list') {
+									$text = '';
+									if (count($property_field) > 0) {
+										foreach ($property_field as $value => $v) {
+											$text .= $v . ', ';
+										}
+									}
+									$text = rtrim($text, ', ');
+									$additional.='<td>'. esc_html($text).'</td>';
+								} else {
+									$additional.='<td>'.  esc_html($property_field).'</td>';
+								}
+
+							}
+							else{
+								$additional.=$empty_field;
+							};
+						}
+						$additional.='</tr>';
+					}
+				}
+				if(!empty($additional))
+				{
+					echo wp_kses_post($additional);
+				}
+				?>
 				</tbody>
 			</table>
 		</div>

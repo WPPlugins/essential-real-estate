@@ -5,6 +5,7 @@ var ERE = ERE || {};
         confirm_yes_text = ere_main_vars.confirm_yes_text,
         confirm_no_text = ere_main_vars.confirm_no_text,
         loading_text = ere_main_vars.loading_text,
+        sending_text = ere_main_vars.sending_text,
         decimals= ere_main_vars.decimals,
         dec_point= ere_main_vars.dec_point,
         thousands_sep= ere_main_vars.thousands_sep;
@@ -361,28 +362,27 @@ var ERE = ERE || {};
                     } else if(!$('.message-error', $form).hasClass('hidden')) {
                         $('.message-error', $form).addClass('hidden');
                     }
-                    $this.button({
-                        loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-                    });
                     if(!error) {
-                        $this.button('loading');
                         $.ajax({
                             type: 'post',
                             url: ajax_url,
                             dataType: 'json',
                             data: $form.serialize(),
+                            beforeSend: function () {
+                                $('.form-messages', $form).html('<span class="success text-success"> ' + sending_text + '</span>');
+                            },
                             success: function (response) {
                                 if (response.success) {
+                                    $('.form-messages', $form).html('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
+
                                 } else {
                                     if (typeof ere_reset_recaptcha == 'function') {
                                         ere_reset_recaptcha();
                                     }
+                                    $('.form-messages', $form).html('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                                 }
-                                $('.form-messages', $form).html(response.message);
-                                $this.button('reset');
                             },
                             error: function () {
-                                $this.button('reset');
                             }
                         });
                     }
@@ -393,20 +393,11 @@ var ERE = ERE || {};
         property_paging: function() {
             var handle = true;
             $('.paging-navigation', '.property-paging-wrap').each(function () {
-                $('a', $(this)).button({
-                    loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-                });
                 $('a', $(this)).off('click').on('click', function (event) {
                     event.preventDefault();
                     if(handle) {
                         handle = false;
                         var $this = $(this);
-                        $this.css({
-                            'padding': '0px',
-                            'height': $this.outerHeight(),
-                            'width': $this.outerWidth()
-                        });
-                        $this.button('loading');
                         var href = $this.attr('href'),
                             data_paged = ERE.get_page_number_from_href(href),
                             data_contain = $this.closest('.property-paging-wrap'),
@@ -454,21 +445,9 @@ var ERE = ERE || {};
                                     ERE.tooltip();
                                     ERE_Compare.register_event_compare();
                                 });
-                                $this.css({
-                                    'height': 'auto',
-                                    'width': 'auto',
-                                    'padding': ''
-                                });
-                                $this.button('reset');
                                 handle = true;
                             },
                             error: function () {
-                                $this.css({
-                                    'height': 'auto',
-                                    'width': 'auto',
-                                    'padding': ''
-                                });
-                                $this.button('reset');
                                 handle = true;
                             }
                         });

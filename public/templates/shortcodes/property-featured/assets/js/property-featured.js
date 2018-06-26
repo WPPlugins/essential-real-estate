@@ -28,12 +28,6 @@
 			});
 		},
 		executeFilter: function (objectClick) {
-			$(objectClick).button({
-				loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-			});
-			$(objectClick).parent().next().children('select').children().button({
-				loadingText: '<span class="fa fa-spinner fa-spin"> Loading ...</span>'
-			});
 			objectClick.on('click', function (event) {
 				event.preventDefault();
 				var thisObject = $(this),
@@ -55,9 +49,7 @@
 						ere_property.css('height',ere_property.outerHeight());
 						if (typeof ERE_property_featured.vars.property_items[dataFilter + '-' + ERE_property_featured.vars.filter_id] == 'undefined') {
 							thisObject.css('width', thisObject.outerWidth());
-							select_filter.children().button('loading');
-							var $this = thisObject.button('loading'),
-								$ajax_url = objectClick.closest('.filter-wrap').data('admin-url');
+							var $ajax_url = objectClick.closest('.filter-wrap').data('admin-url');
 							$.ajax({
 								url: $ajax_url,
 								data: {
@@ -101,8 +93,6 @@
 										thisObject.css('width', 'auto');
 									},100);
 									checkFilter = true;
-									$this.button('reset');
-									select_filter.children().button('reset');
 									select_filter.removeAttr('disabled');
 									select_filter.children('option').removeAttr('selected');
 									select_filter.children('option[value="' + dataFilter + '"]').attr('selected', 'selected');
@@ -111,7 +101,6 @@
 									thisObject.parent().children('.active-filter').css('cursor', 'not-allowed');
 								},
 								error: function () {
-									$this.button('reset');
 									checkFilter = true;
 								}
 							});

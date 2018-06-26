@@ -4,17 +4,11 @@
 		function ere_agent_paging() {
 			var handle = true;
 			$('.paging-navigation', '.agent-paging-wrap').each(function () {
-				$('a', $(this)).button({
-					loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-				});
 				$('a', $(this)).off('click').on('click', function (event) {
 					event.preventDefault();
 					if(handle) {
 						handle = false;
 						var $this = $(this);
-						$this.button('loading');
-						$this.css('height', $this.outerHeight());
-						$this.css('width', $this.outerWidth());
 						var href = $this.attr('href'),
 							data_paged = ERE.get_page_number_from_href(href),
 							data_contain = $this.closest('.agent-paging-wrap'),
@@ -51,15 +45,9 @@
 									ere_agent_paging();
 									ere_agent_paging_control();
 								});
-								$this.button('reset');
-								$this.css('height', 'auto');
-								$this.css('width', 'auto');
 								handle = true;
 							},
 							error: function () {
-								$this.button('reset');
-								$this.css('height', 'auto');
-								$this.css('width', 'auto');
 								handle = true;
 							}
 						});
