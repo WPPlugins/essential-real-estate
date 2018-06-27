@@ -79,6 +79,24 @@ if (!class_exists('ERE_Updater')) {
 				wp_reset_postdata();
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
+			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.5.3', '<' ) ) {
+				$args = array(
+					'post_type' => 'property',
+					'posts_per_page' => -1
+				);
+				$properties = new WP_Query($args);
+				if ($properties->have_posts()) :
+					while ($properties->have_posts()): $properties->the_post();
+						$post_id=get_the_ID();
+						$property_featured = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_featured', true);
+						if (empty($property_featured)) {
+							update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_featured', 0);
+						}
+					endwhile;
+				endif;
+				wp_reset_postdata();
+				update_option('ere_version', ERE_PLUGIN_VER);
+			}
 		}
 	}
 }

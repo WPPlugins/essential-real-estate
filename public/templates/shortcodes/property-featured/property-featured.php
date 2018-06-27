@@ -38,8 +38,10 @@ if (empty($property_cities)) {
     $args1 = array(
         'posts_per_page' => -1,
         'post_type' => 'property',
-        'orderby' => 'date',
-        'order' => 'DESC',
+        'orderby'   => array(
+            'menu_order'=>'ASC',
+            'date' =>'DESC',
+        ),
         'post_status' => 'publish',
         'meta_query' => array(
             array(
@@ -90,8 +92,10 @@ if ($layout_style == 'property-list-two-columns') {
 $args = array(
     'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
     'post_type' => 'property',
-    'orderby' => 'date',
-    'order' => 'DESC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'post_status' => 'publish',
     'meta_query' => array(
         array(

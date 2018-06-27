@@ -2432,6 +2432,17 @@ if (!class_exists('ERE_Admin')) {
                                     'subtitle' => esc_html__('Display this if no property image', 'essential-real-estate'),
                                     'default' => ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png'
                                 ),
+                                array(
+                                    'id' => 'featured_toplist',
+                                    'title' => esc_html__('Show featured properties at the top of the list?', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Show featured properties at the top of the list', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
                             )
                         ),
                         array(

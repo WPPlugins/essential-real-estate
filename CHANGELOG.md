@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.5.3 - June 27, 2018
+** New: Allow to change the order display of agent, property by set the order attribute on admin dashboard
+** New: On/Off: Show featured properties at the top of the list
+** New: Improve: Filter and sort properties on archive page
+** Fix: Problems: Only display the featured listing on the archive page (If submit property via frontend)
+
 #### 1.5.2 - June 25, 2018
 ** Fix: Ajax paging, contact agent, contact agency
 ** New: Allow to compare with Additional Fields

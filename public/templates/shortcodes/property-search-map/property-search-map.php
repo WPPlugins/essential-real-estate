@@ -333,10 +333,12 @@ $map_ID = 'ere_result_map-' . rand();
                     $args_prop = array(
                         'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
                         'post_type' => 'property',
-                        'orderby' => 'date',
                         'paged' => $request_paged,
-                        'order' => 'DESC',
                         'post_status' => 'publish',
+                        'orderby'   => array(
+                            'menu_order'=>'ASC',
+                            'date' =>'DESC',
+                        ),
                     );
 
                     if ($city_enable == 'true' && !empty($initial_city)) {

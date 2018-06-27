@@ -57,8 +57,10 @@ $property_item_class[] = 'ere-item-wrap';
 $args = array(
     'posts_per_page' => $custom_property_items_amount,
     'post_type' => 'property',
-    'orderby' => 'menu_order',
-    'order' => 'ASC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'offset' => (max(1, get_query_var('paged')) - 1) * $custom_property_items_amount,
     'ignore_sticky_posts' => 1,
     'post_status' => 'publish'
@@ -74,7 +76,7 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
         $args['order'] = 'DESC';
     } else if ($_GET['sortby'] == 'featured') {
         $args['orderby'] = array(
-            ERE_METABOX_PREFIX . 'property_featured' => 'DESC',
+            'meta_value_num' => 'DESC',
             'date' => 'DESC',
         );
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
@@ -93,11 +95,16 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
     }
 }
 else{
-    $args['orderby'] = array(
-        ERE_METABOX_PREFIX . 'property_featured' => 'DESC',
-        'date' => 'DESC',
-    );
-    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+    $featured_toplist = ere_get_option('featured_toplist', 1);
+    if($featured_toplist!=0)
+    {
+        $args['orderby'] = array(
+            'menu_order'=>'ASC',
+            'meta_value_num' => 'DESC',
+            'date' => 'DESC',
+        );
+        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+    }
 }
 $property_status=ere_get_property_status_search();
 $property_status_arr = array();

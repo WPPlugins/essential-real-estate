@@ -93,14 +93,15 @@ $order   = 'DESC';
 $args = array(
     'posts_per_page'      => $custom_property_items_amount,
     'post_type'           => 'property',
-    'orderby' => 'date',
-    'order' => 'DESC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'offset'              => ( max( 1, get_query_var( 'paged' ) ) - 1 ) * $custom_property_items_amount,
     'ignore_sticky_posts' => 1,
     'post_status'         => 'publish',
 );
-
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date','d_date', 'featured', 'most_viewed'))) {
+if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
     if ($_GET['sortby'] == 'a_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
@@ -110,8 +111,11 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
         $args['order'] = 'DESC';
     } else if ($_GET['sortby'] == 'featured') {
+        $args['orderby'] = array(
+            'meta_value_num' => 'DESC',
+            'date' => 'DESC',
+        );
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
-        $args['meta_value'] = '1';
     }
     else if ($_GET['sortby'] == 'most_viewed') {
         $args['orderby'] = 'meta_value_num';
@@ -124,6 +128,18 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
     } else if ($_GET['sortby'] == 'd_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'DESC';
+    }
+}
+else{
+    $featured_toplist = ere_get_option('featured_toplist', 1);
+    if($featured_toplist!=0)
+    {
+        $args['orderby'] = array(
+            'menu_order'=>'ASC',
+            'meta_value_num' => 'DESC',
+            'date' => 'DESC',
+        );
+        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
     }
 }
 //Query get properties with keyword location

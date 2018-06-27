@@ -249,7 +249,7 @@ if (!class_exists('ERE_Template_Hooks')) {
          */
         public function archive_property_action($taxonomy_name)
         {
-            $property_archive_link = get_post_type_archive_link('property');
+            $current_url = $_SERVER['REQUEST_URI'];
             ?>
             <div class="archive-property-action">
                 <?php if ($taxonomy_name != 'property-status'): ?>
@@ -257,7 +257,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                         <div class="property-status property-filter">
                             <ul>
                                 <li class="active"><a data-status="all" href="<?php
-                                    $pot_link_status = add_query_arg('status', 'all', $property_archive_link);
+                                    $pot_link_status = add_query_arg('status', 'all', $current_url);
                                     echo esc_url($pot_link_status) ?>"
                                                       title="<?php esc_html_e('All', 'essential-real-estate'); ?>"><?php esc_html_e('All', 'essential-real-estate'); ?></a>
                                 </li>
@@ -266,7 +266,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                                 if ($property_status) :
                                     foreach ($property_status as $status):?>
                                         <li><a data-status="<?php echo esc_attr($status->slug) ?>" href="<?php
-                                            $pot_link_status = add_query_arg('status', $status->slug, $property_archive_link);
+                                            $pot_link_status = add_query_arg('status', $status->slug, $current_url);
                                             echo esc_url($pot_link_status) ?>"
                                                title="<?php echo esc_attr($status->name) ?>"><?php echo esc_html($status->name) ?></a>
                                         </li>

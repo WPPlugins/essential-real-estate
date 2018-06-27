@@ -232,6 +232,7 @@ if (!class_exists('ERE_Property')) {
                         }
                     }
                     do_action('wp_insert_post', 'wp_insert_post');
+                    update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 0);
                 }
             } else if ($submit_action == 'edit-property') {
                 $property_id = $_POST['property_id'];

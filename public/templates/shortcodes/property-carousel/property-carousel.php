@@ -68,11 +68,22 @@ $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_a
 $args = array(
     'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
     'post_type' => 'property',
-    'orderby' => 'date',
-    'order' => 'DESC',
     'post_status' => 'publish',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
 );
-
+$featured_toplist = ere_get_option('featured_toplist', 1);
+if($featured_toplist!=0)
+{
+    $args['orderby'] = array(
+        'menu_order'=>'ASC',
+        'meta_value_num' => 'DESC',
+        'date' => 'DESC',
+    );
+    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+}
 if (!empty($property_type) || !empty($property_status) || !empty($property_feature) || !empty($property_city)
     || !empty($property_state) || !empty($property_neighborhood) || !empty($property_label)
 ) {

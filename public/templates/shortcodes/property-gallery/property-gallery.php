@@ -128,10 +128,22 @@ if ($is_carousel) {
 $args = array(
     'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
     'post_type' => 'property',
-    'orderby' => 'date',
-    'order' => 'DESC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'post_status' => 'publish',
 );
+$featured_toplist = ere_get_option('featured_toplist', 1);
+if($featured_toplist!=0)
+{
+    $args['orderby'] = array(
+        'menu_order'=>'ASC',
+        'meta_value_num' => 'DESC',
+        'date' => 'DESC',
+    );
+    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+}
 if (!empty($author)) {
     $args['author'] = $author;
 }

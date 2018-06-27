@@ -15,49 +15,23 @@ if (!class_exists('ERE_Search')) {
             $data = array(
                 'post_type' => 'property',
                 'posts_per_page' => -1,
-                'post_status' => 'publish'
+                'post_status' => 'publish',
+                'orderby'   => array(
+                    'menu_order'=>'ASC',
+                    'date' =>'DESC',
+                ),
             );
+            $featured_toplist = ere_get_option('featured_toplist', 1);
+            if($featured_toplist!=0)
+            {
+                $data['orderby'] = array(
+                    'menu_order'=>'ASC',
+                    'meta_value_num' => 'DESC',
+                    'date' => 'DESC',
+                );
+                $data['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+            }
             return new WP_Query($data);
-        }
-
-        public function keyword_auto_complete_search()
-        {
-            $loop = $this->query_all_properties();
-            $suggestions_address = array();
-            while ($loop->have_posts()) {
-                $loop->the_post();
-                $suggestions_address[] = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_address', true);
-            }
-            wp_reset_postdata();
-            $suggestions_address = array_unique($suggestions_address);
-            $suggestions_address = array_values($suggestions_address);
-            $response = json_encode($suggestions_address);
-            return $response;
-        }
-
-        public function get_property_countries($country_target_code)
-        {
-            $data = array(
-                'post_type' => 'property',
-                'posts_per_page' => -1,
-                'post_status' => 'publish'
-            );
-            $properties = get_posts($data);
-            $key_country = array();
-            foreach($properties as $prop){
-                $key_country[] = get_post_meta($prop->ID, ERE_METABOX_PREFIX . 'property_country', true);
-            }
-            $key_country = array_unique($key_country);
-            foreach($key_country as $key){
-                $country_name = ere_get_country_by_code($key);
-                if($key == $country_target_code){
-                    echo '<option value="' . $key . '" selected>' . $country_name . '</option>';
-                }else{
-                    echo '<option value="' . $key . '">' . $country_name . '</option>';
-                }
-
-            }
-            wp_reset_query();
         }
 
         public function ere_property_search_ajax()
@@ -96,7 +70,21 @@ if (!class_exists('ERE_Search')) {
                 'post_type' => 'property',
                 'posts_per_page' => -1,
                 'post_status' => 'publish',
+                'orderby'   => array(
+                    'menu_order'=>'ASC',
+                    'date' =>'DESC',
+                ),
             );
+            $featured_toplist = ere_get_option('featured_toplist', 1);
+            if($featured_toplist!=0)
+            {
+                $query_args['orderby'] = array(
+                    'menu_order'=>'ASC',
+                    'meta_value_num' => 'DESC',
+                    'date' => 'DESC',
+                );
+                $query_args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+            }
             if (!empty($address)) {
                 $address = sanitize_text_field($address);
                 $meta_query[] = array(
@@ -464,11 +452,23 @@ if (!class_exists('ERE_Search')) {
             $query_args = array(
                 'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
                 'post_type' => 'property',
-                'orderby' => 'date',
                 'paged' => $paged,
-                'order' => 'DESC',
                 'post_status' => 'publish',
+                'orderby'   => array(
+                    'menu_order'=>'ASC',
+                    'date' =>'DESC',
+                ),
             );
+            $featured_toplist = ere_get_option('featured_toplist', 1);
+            if($featured_toplist!=0)
+            {
+                $query_args['orderby'] = array(
+                    'menu_order'=>'ASC',
+                    'meta_value_num' => 'DESC',
+                    'date' => 'DESC',
+                );
+                $query_args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+            }
             if (!empty($address)) {
                 $address = sanitize_text_field($address);
                 $meta_query[] = array(

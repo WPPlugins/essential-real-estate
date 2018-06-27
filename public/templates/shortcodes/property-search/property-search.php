@@ -381,7 +381,21 @@ $map_ID = 'ere_result_map-'.rand();
                         'post_type' => 'property',
                         'posts_per_page' => -1,
                         'post_status' => 'publish',
+                        'orderby'   => array(
+                            'menu_order'=>'ASC',
+                            'date' =>'DESC',
+                        ),
                     );
+                    $featured_toplist = ere_get_option('featured_toplist', 1);
+                    if($featured_toplist!=0)
+                    {
+                        $args_prop['orderby'] = array(
+                            'menu_order'=>'ASC',
+                            'meta_value_num' => 'DESC',
+                            'date' => 'DESC',
+                        );
+                        $args_prop['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+                    }
                     if ($city_enable=='true' && !empty($initial_city)) {
                         $args_prop['tax_query'][] = array(
                             'taxonomy' => 'property-city',

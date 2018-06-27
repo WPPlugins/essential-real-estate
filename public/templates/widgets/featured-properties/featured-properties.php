@@ -16,8 +16,10 @@ $args = array(
     'post_type' => 'property',
     'ignore_sticky_posts' => true,
     'posts_per_page' => $number,
-    'orderby' => 'date',
-    'order' => 'DESC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'post_status' => 'publish',
     'meta_query' => array(
         array(

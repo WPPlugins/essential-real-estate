@@ -39,8 +39,10 @@ $wrapper_classes[] = 'row columns-' . $column_lg . ' columns-md-' . $column_md .
 $args = array(
     'posts_per_page' => $posts_per_page,
     'post_type' => 'agent',
-    'orderby' => 'menu_order',
-    'order' => 'ASC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'offset' => (max(1, get_query_var('paged')) - 1) * $posts_per_page,
     'ignore_sticky_posts' => 1,
     'post_status' => 'publish'

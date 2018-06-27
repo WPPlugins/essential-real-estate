@@ -83,8 +83,10 @@ $args = array(
 	'post_type'      => 'agent',
 	'paged'          => $paged,
 	'posts_per_page' => $posts_per_page,
-	'orderby'        => 'post_date',
-	'order'          => 'DESC',
+	'orderby'   => array(
+		'menu_order'=>'ASC',
+		'date' =>'DESC',
+	),
 	'post_status'    => 'publish',
 	'post__not_in'   => array($post_not_in)
 );
