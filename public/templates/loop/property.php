@@ -250,7 +250,7 @@ if($property_featured)
                                 <span class="fa fa-arrows"></span>
 	                            <span class="property-info-value"><?php
                                     $measurement_units = ere_get_measurement_units();
-                                    echo (ere_get_format_number($property_size) . ' ' . $measurement_units); ?>
+                                    echo sprintf( '%s %s',ere_get_format_number($property_size), $measurement_units); ?>
 		                                            </span>
                             </div>
                         </div>

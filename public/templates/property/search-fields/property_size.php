@@ -13,6 +13,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+$measurement_units = ere_get_measurement_units();
 if ($area_is_slider=='true'):
     $min_area = ere_get_option('property_size_slider_min', 0);
     $max_area = ere_get_option('property_size_slider_max', 1000);
@@ -34,8 +35,7 @@ if ($area_is_slider=='true'):
                 <span><?php esc_html_e('Size', 'essential-real-estate') ?> [</span><span
                     class="min-value"><?php echo ere_get_format_number($min_area_change) ?></span> - <span
                     class="max-value"><?php echo ere_get_format_number($max_area_change) ?></span><span>]
-                    <?php $measurement_units = ere_get_measurement_units();
-                    echo esc_html($measurement_units) . '</span>'; ?>
+                    <?php echo esc_html($measurement_units) . '</span>'; ?>
                     <input type="hidden" name="min-area" class="min-input-request"
                            value="<?php echo esc_attr($min_area_change) ?>">
                                         <input type="hidden" name="max-area" class="max-input-request"
@@ -62,7 +62,7 @@ if ($area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units(); ?>
+                        <?php echo sprintf( '%s %s',ere_get_format_number($n), $measurement_units); ?>
                     </option>
                     <?php
                 }
@@ -85,7 +85,7 @@ if ($area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_max_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units(); ?>
+                        <?php echo sprintf('%s %s',ere_get_format_number($n), $measurement_units); ?>
                     </option>
                     <?php
                 }

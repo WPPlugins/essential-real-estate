@@ -13,6 +13,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+$measurement_units_land_area=ere_get_measurement_units_land_area();
 if ($land_area_is_slider=='true'):
     $min_land_area = ere_get_option('property_land_slider_min',0);
     $max_land_area = ere_get_option('property_land_slider_max',1000);
@@ -35,8 +36,7 @@ if ($land_area_is_slider=='true'):
                 class="min-value"><?php echo ere_get_format_number($min_land_area_change) ?></span>
             - <span
                 class="max-value"><?php echo ere_get_format_number($max_land_area_change) ?></span><span>]
-                <?php $measurement_units = ere_get_measurement_units();
-                echo esc_html($measurement_units).'</span>'; ?>
+                <?php echo esc_html($measurement_units_land_area).'</span>'; ?>
                 <input type="hidden" name="min-land-area" class="min-input-request"
                        value="<?php echo esc_attr($min_land_area_change) ?>">
                                                 <input type="hidden" name="max-land-area" class="max-input-request"
@@ -62,8 +62,7 @@ if ($land_area_is_slider=='true'):
                     <option
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_land_area) {
                         echo esc_attr('selected');
-                    } ?>>
-                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units(); ?>
+                    } ?>><?php echo sprintf('%s %s',ere_get_format_number($n), $measurement_units_land_area); ?>
                     </option>
                     <?php
                 }
@@ -86,7 +85,7 @@ if ($land_area_is_slider=='true'):
                         value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_max_land_area) {
                         echo esc_attr('selected');
                     } ?>>
-                        <?php echo ere_get_format_number($n); echo ere_get_measurement_units();?>
+                        <?php echo sprintf( '%s %s',ere_get_format_number($n), $measurement_units_land_area); ?>
                     </option>
                     <?php
                 }

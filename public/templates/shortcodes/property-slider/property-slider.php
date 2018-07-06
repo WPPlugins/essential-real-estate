@@ -46,11 +46,22 @@ if($layout_style == 'navigation-middle') {
 $args = array(
 	'posts_per_page' => ( $item_amount > 0 ) ? $item_amount : - 1,
 	'post_type'      => 'property',
-	'orderby'        => 'date',
-	'order'          => 'DESC',
 	'post_status'    => 'publish',
+	'orderby'   => array(
+		'menu_order'=>'ASC',
+		'date' =>'DESC',
+	),
 );
-
+$featured_toplist = ere_get_option('featured_toplist', 1);
+if($featured_toplist!=0)
+{
+	$args['orderby'] = array(
+		'menu_order'=>'ASC',
+		'meta_value_num' => 'DESC',
+		'date' => 'DESC',
+	);
+	$args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+}
 if (!empty( $property_type ) || !empty( $property_status ) || !empty( $property_feature ) || !empty( $property_city )
 	|| !empty( $property_state ) || !empty( $property_neighborhood ) || !empty( $property_label )) {
 	$args['tax_query'] = array();
@@ -235,8 +246,9 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													$property_status = get_the_terms( get_the_ID(), 'property-status' );
 													if ( $property_status ) : ?>
 														<div class="property-status">
-															<?php foreach ( $property_status as $status ) : ?>
-																<span><?php echo esc_attr( $status->name ); ?></span>
+															<?php foreach ( $property_status as $status ) :
+																$status_color = get_term_meta($status->term_id, 'property_status_color', true);?>
+																<span style="background-color: <?php echo esc_attr($status_color) ?>"><?php echo esc_attr( $status->name ); ?></span>
 															<?php endforeach; ?>
 														</div>
 													<?php endif; ?>

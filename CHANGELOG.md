@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.5.4 - June 29, 2018
+** New: Allow to change the measurement units for Land Area
+
 #### 1.5.3 - June 27, 2018
 ** New: Allow to change the order display of agent, property by set the order attribute on admin dashboard
 ** New: On/Off: Show featured properties at the top of the list

@@ -235,10 +235,12 @@ if (!function_exists('ere_get_format_money')) {
                 }
                 if($unit_text!='')
                 {
-                    $formatted_price=$formatted_price.' '.$unit_text .' ';
                     $enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
                     if (is_rtl() || ($enable_rtl_mode==1) || isset($_GET['RTL'])) {
                         $formatted_price=' '.$unit_text. ' '. $formatted_price;
+                    }
+                    else{
+                        $formatted_price=$formatted_price.' '.$unit_text .' ';
                     }
                 }
                 else
@@ -1259,6 +1261,23 @@ if (!function_exists('ere_get_measurement_units')) {
         $measurement_units = ere_get_option('measurement_units', 'SqFt');
         if ($measurement_units == 'custom') {
             return ere_get_option('custom_measurement_units', 'SqFt');
+        }
+        else
+        {
+            return $measurement_units;
+        }
+    }
+}
+if (!function_exists('ere_get_measurement_units_land_area')) {
+    function ere_get_measurement_units_land_area()
+    {
+        $measurement_units = ere_get_option('measurement_units_land_area', '');
+        if(empty($measurement_units))
+        {
+            $measurement_units = ere_get_measurement_units();
+        }
+        if ($measurement_units == 'custom') {
+            return ere_get_option('custom_measurement_units_land_area', 'SqFt');
         }
         else
         {

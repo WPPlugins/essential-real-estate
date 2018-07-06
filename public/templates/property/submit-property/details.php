@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 global $hide_property_fields;
 $measurement_units = ere_get_measurement_units();
+$measurement_units_land_area = ere_get_measurement_units_land_area();
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
@@ -20,7 +21,7 @@ $measurement_units = ere_get_measurement_units();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_size"><?php printf(__('Size ( %s ) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size')); ?></label>
+                        for="property_size"><?php printf(__('Size (%s) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size')); ?></label>
                     <input type="number" id="property_size" class="form-control" name="property_size" value="">
                 </div>
             </div>
@@ -30,7 +31,7 @@ $measurement_units = ere_get_measurement_units();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_land"><?php printf(__('Land Area ( %s ) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_land')); ?></label>
+                        for="property_land"><?php printf(__('Land Area (%s) %s', 'essential-real-estate'), $measurement_units_land_area, ere_required_field('property_land')); ?></label>
                     <input type="number" id="property_land" class="form-control" name="property_land" value="">
                 </div>
             </div>
@@ -78,7 +79,7 @@ $measurement_units = ere_get_measurement_units();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_garage_size"><?php printf(__('Garages Size ( %s )', 'essential-real-estate'), $measurement_units); ?></label>
+                        for="property_garage_size"><?php printf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units); ?></label>
                     <input type="number" id="property_garage_size" class="form-control" name="property_garage_size"
                            value="">
                 </div>

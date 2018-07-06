@@ -92,7 +92,6 @@ if (!empty($property_ids)) {
 								<a href="' . $property_link . '" title="' . get_the_title() . '"></a>
 								<img src="'. esc_url($image_src) .'" class="ere-property-image" alt="' . get_the_title() . '" title="' . get_the_title() . '">
 							</div>';
-		//https://www.sociomantic.com/blog/2010/07/html-onerror-the-good-the-bad-and-the-ugly/#.WbEbE7JJaUk
 		if (!empty($property_label)) {
 			$property_item .= '<div class="property-label">';
 			foreach ($property_label as $label_item):
@@ -158,7 +157,7 @@ if (!empty($property_ids)) {
 		}
 		if (!in_array("property_size", $hide_compare_fields)) {
 			if (!empty($property_size)) {
-				$size .= '<td>' . ere_get_format_number($property_size) . ' ' . $measurement_units . '</td>';
+				$size .= '<td>' . sprintf( '%s %s',ere_get_format_number($property_size), $measurement_units) . '</td>';
 			} else {
 				$size .= $empty_field;
 			}
@@ -193,15 +192,15 @@ if (!empty($property_ids)) {
 		}
 		if (!in_array("property_garage_size", $hide_compare_fields)) {
 			if (!empty($property_garage_size)) {
-				$garage_size .= '<td>' . $property_garage_size . ' ' . $measurement_units . '</td>';
+				$garage_size .= '<td>' . sprintf( '%s %s',$property_garage_size, $measurement_units) . '</td>';
 			} else {
 				$garage_size .= $empty_field;
 			}
 		}
 		if (!in_array("property_land", $hide_compare_fields)) {
 			if (!empty($property_land)) {
-				$measurement_units = ere_get_measurement_units();
-				$land .= '<td>' . ere_get_format_number($property_land) . ' ' . $measurement_units . '</td>';
+				$measurement_units_land_area = ere_get_measurement_units_land_area();
+				$land .= '<td>' . sprintf( '%s %s',ere_get_format_number($property_land), $measurement_units_land_area) . '</td>';
 			} else {
 				$land .= $empty_field;
 			}

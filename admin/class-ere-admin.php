@@ -218,6 +218,8 @@ if (!class_exists('ERE_Admin')) {
         public function register_meta_boxes($configs)
         {
             $meta_prefix = ERE_METABOX_PREFIX;
+            $measurement_units = ere_get_measurement_units();
+            $measurement_units_land_area=ere_get_measurement_units_land_area();
             $dec_point = ere_get_option('decimal_separator', '.');
             $format_number='^[0-9]+(['.$dec_point.'][0-9]+)?$';
             $price_unit=array();
@@ -328,15 +330,15 @@ if (!class_exists('ERE_Admin')) {
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}property_size",
-                                            'title' => esc_html__('Size', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: 2500', 'essential-real-estate'),
+                                            'title' => sprintf( __( 'Size (%s)', 'essential-real-estate' ), $measurement_units),
+                                            'desc' => esc_html__('Example Value: 200', 'essential-real-estate'),
                                             'type' => 'text',
                                             'pattern' => "{$format_number}",
                                             'default' => '',
                                         ),
                                         array(
                                             'id' => "{$meta_prefix}property_land",
-                                            'title' => esc_html__('Land Area', 'essential-real-estate'),
+                                            'title' => sprintf( __( 'Land Area (%s)', 'essential-real-estate' ), $measurement_units_land_area),
                                             'desc' => esc_html__('Example Value: 2000', 'essential-real-estate'),
                                             'type' => 'text',
                                             'pattern' => "{$format_number}",
@@ -390,7 +392,7 @@ if (!class_exists('ERE_Admin')) {
                                         ),
                                         array(
                                             'id' => "{$meta_prefix}property_garage_size",
-                                            'title' => esc_html__('Garages Size', 'essential-real-estate'),
+                                            'title' => sprintf( __( 'Garages Size (%s)', 'essential-real-estate' ), $measurement_units),
                                             'type' => 'text',
                                             'pattern' => "{$format_number}",
                                             'default' => '',
@@ -1712,10 +1714,17 @@ if (!class_exists('ERE_Admin')) {
                             'default' => 'USD',
                         ),
                         array(
+                            'id' => 'date_language',
+                            'type' => 'select',
+                            'title' => esc_html__('Language for datepicker', 'essential-real-estate'),
+                            'options' => $date_languages,
+                            'default' => 'en-GB'
+                        ),
+                        array(
                             'id' => 'measurement_units',
                             'type' => 'select',
-                            'title' => esc_html__('Measurement units', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Choose Measurement units.', 'essential-real-estate'),
+                            'title' => esc_html__('Measurement units for Property Size,Garage Size', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Choose Measurement units for Property Size,Garage Size.', 'essential-real-estate'),
                             'options' => array(
                                 'SqFt' => esc_html__('Square Feet (SqFt)', 'essential-real-estate'),
                                 'm2' => esc_html__('Square Meters (m2)', 'essential-real-estate'),
@@ -1731,11 +1740,23 @@ if (!class_exists('ERE_Admin')) {
                             'default' => 'SqFt',
                         ),
                         array(
-                            'id' => 'date_language',
+                            'id' => 'measurement_units_land_area',
                             'type' => 'select',
-                            'title' => esc_html__('Language for datepicker', 'essential-real-estate'),
-                            'options' => $date_languages,
-                            'default' => 'en-GB'
+                            'title' => esc_html__('Measurement units for Land Area', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Choose Measurement units for Land Area.', 'essential-real-estate'),
+                            'options' => array(
+                                'SqFt' => esc_html__('Square Feet (SqFt)', 'essential-real-estate'),
+                                'm2' => esc_html__('Square Meters (m2)', 'essential-real-estate'),
+                                'custom' => esc_html__('Custom Units', 'essential-real-estate'),
+                            ),
+                            'default' => 'SqFt'
+                        ),
+                        array(
+                            'id' => 'custom_measurement_units_land_area',
+                            'type' => 'text',
+                            'required' => array('measurement_units_land_area', '=', 'custom'),
+                            'title' => esc_html__('Custom Measurement Units for Land Area', 'essential-real-estate'),
+                            'default' => 'SqFt',
                         ),
                     ),
                     array(
