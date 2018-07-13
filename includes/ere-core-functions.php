@@ -693,7 +693,7 @@ if (!function_exists('ere_send_email')) {
     {
         global $ere_background_emailer;
         $ere_background_emailer->push_to_queue( array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args) );
-        $ere_background_emailer->save()->dispatch();
+        //$ere_background_emailer->data(array(array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args)) )->save()->dispatch();
     }
 }
 /**
