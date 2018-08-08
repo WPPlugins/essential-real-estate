@@ -15,8 +15,8 @@ if (!class_exists('GSF_Field_Ace_Editor')) {
 	{
 		function enqueue()
 		{
-			wp_enqueue_script('ace_editor', '//cdnjs.cloudflare.com/ajax/libs/ace/1.2.5/ace.js', array( 'jquery' ), '1.2.5', true);
-			wp_enqueue_script(GSF_PLUGIN_RESOURCE_PREFIX . 'ace_editor', GSF_PLUGIN_URL . 'fields/ace_editor/assets/ace-editor.js', array(), GSF_VER, true);
+			wp_enqueue_script('ace_editor', '//cdnjs.cloudflare.com/ajax/libs/ace/1.2.9/ace.js', array( 'jquery' ), '1.2.9', true);
+			wp_enqueue_script(GSF_PLUGIN_RESOURCE_PREFIX . 'ace_editor', GSF_PLUGIN_URL . 'fields/ace_editor/assets/ace-editor.js', array('ace_editor'), GSF_VER, true);
 		}
 		function render_content($content_args = '')
 		{

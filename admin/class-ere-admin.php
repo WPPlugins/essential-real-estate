@@ -137,7 +137,7 @@ if (!class_exists('ERE_Admin')) {
          */
         public function register_post_type($post_types)
         {
-            $post_types ['property'] = array(
+            $post_types ['property'] = apply_filters('ere_register_post_type_property', array(
                 'label' => esc_html__('Properties', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property', 'essential-real-estate'),
                 'rewrite' => array(
@@ -148,8 +148,8 @@ if (!class_exists('ERE_Admin')) {
                 'can_export' => true,
                 'capability_type' => 'property',
                 'map_meta_cap' => true,
-            );
-            $post_types ['agent'] = array(
+            ));
+            $post_types ['agent'] = apply_filters('ere_register_post_type_agent', array(
                 'label' => esc_html__('Agents', 'essential-real-estate'),
                 'singular_name' => esc_html__('Agent', 'essential-real-estate'),
                 'rewrite' => array(
@@ -160,8 +160,8 @@ if (!class_exists('ERE_Admin')) {
                 'can_export' => true,
                 'capability_type' => 'agent',
                 'map_meta_cap' => true
-            );
-            $post_types ['package'] = array(
+            ));
+            $post_types ['package'] = apply_filters('ere_register_post_type_package', array(
                 'label' => esc_html__('Packages', 'essential-real-estate'),
                 'singular_name' => esc_html__('Package', 'essential-real-estate'),
                 'rewrite' => array(
@@ -171,8 +171,8 @@ if (!class_exists('ERE_Admin')) {
                 'menu_icon' => 'dashicons-editor-table',
                 'capability_type' => 'package',
                 'map_meta_cap' => true
-            );
-            $post_types ['user_package'] = array(
+            ));
+            $post_types ['user_package'] = apply_filters('ere_register_post_type_user_package', array(
                 'label' => esc_html__('User Packages', 'essential-real-estate'),
                 'singular_name' => esc_html__('User Packages', 'essential-real-estate'),
                 'rewrite' => array(
@@ -183,8 +183,8 @@ if (!class_exists('ERE_Admin')) {
                 'can_export' => true,
                 'capabilities' => $this->get_user_package_capabilities(),
                 'map_meta_cap' => true
-            );
-            $post_types ['invoice'] = array(
+            ));
+            $post_types ['invoice'] = apply_filters('ere_register_post_type_invoice', array(
                 'label' => esc_html__('Invoices', 'essential-real-estate'),
                 'singular_name' => esc_html__('Invoice', 'essential-real-estate'),
                 'rewrite' => array(
@@ -194,8 +194,8 @@ if (!class_exists('ERE_Admin')) {
                 'menu_icon' => 'dashicons-list-view',
                 'capabilities' => $this->get_invoice_capabilities(),
                 'map_meta_cap' => true
-            );
-            $post_types ['trans_log'] = array(
+            ));
+            $post_types ['trans_log'] = apply_filters('ere_register_post_type_trans_log', array(
                 'label' => esc_html__('Transaction logs', 'essential-real-estate'),
                 'singular_name' => esc_html__('Transaction logs', 'essential-real-estate'),
                 'rewrite' => array(
@@ -206,7 +206,7 @@ if (!class_exists('ERE_Admin')) {
                 'can_export' => true,
                 'capabilities' => $this->get_trans_log_capabilities(),
                 'map_meta_cap' => true
-            );
+            ));
             return apply_filters('ere_register_post_type', $post_types);
         }
 
@@ -219,16 +219,15 @@ if (!class_exists('ERE_Admin')) {
         {
             $meta_prefix = ERE_METABOX_PREFIX;
             $measurement_units = ere_get_measurement_units();
-            $measurement_units_land_area=ere_get_measurement_units_land_area();
+            $measurement_units_land_area = ere_get_measurement_units_land_area();
             $dec_point = ere_get_option('decimal_separator', '.');
-            $format_number='^[0-9]+(['.$dec_point.'][0-9]+)?$';
-            $price_unit=array();
-            $enable_price_unit=ere_get_option('enable_price_unit', '1');
-            $price_short_col='6';
-            if($enable_price_unit=='1')
-            {
-                $price_short_col='3';
-                $price_unit= array(
+            $format_number = '^[0-9]+([' . $dec_point . '][0-9]+)?$';
+            $price_unit = array();
+            $enable_price_unit = ere_get_option('enable_price_unit', '1');
+            $price_short_col = '6';
+            if ($enable_price_unit == '1') {
+                $price_short_col = '3';
+                $price_unit = array(
                     'id' => "{$meta_prefix}property_price_unit",
                     'title' => esc_html__('Price Unit', 'essential-real-estate'),
                     'type' => 'button_set',
@@ -243,10 +242,9 @@ if (!class_exists('ERE_Admin')) {
                     'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
                 );
             }
-            $render_additional_fields=ere_render_additional_fields();
-            $additional_fields=array();
-            if(count($render_additional_fields)>0)
-            {
+            $render_additional_fields = ere_render_additional_fields();
+            $additional_fields = array();
+            if (count($render_additional_fields) > 0) {
                 $additional_fields = array(
                     array(
                         'id' => "{$meta_prefix}additional_fields_tab",
@@ -256,8 +254,8 @@ if (!class_exists('ERE_Admin')) {
                     ),
                 );
             }
-            $configs['property_meta_boxes'] = array(
-                'name' => esc_html__('Settings', 'essential-real-estate'),
+            $configs['property_meta_boxes'] = apply_filters('ere_register_meta_boxes_property', array(
+                'name' => esc_html__('Property Information', 'essential-real-estate'),
                 'post_type' => array('property'),
                 'section' => array_merge(
                     array(
@@ -330,7 +328,7 @@ if (!class_exists('ERE_Admin')) {
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}property_size",
-                                            'title' => sprintf( __( 'Size (%s)', 'essential-real-estate' ), $measurement_units),
+                                            'title' => sprintf(__('Size (%s)', 'essential-real-estate'), $measurement_units),
                                             'desc' => esc_html__('Example Value: 200', 'essential-real-estate'),
                                             'type' => 'text',
                                             'pattern' => "{$format_number}",
@@ -338,7 +336,7 @@ if (!class_exists('ERE_Admin')) {
                                         ),
                                         array(
                                             'id' => "{$meta_prefix}property_land",
-                                            'title' => sprintf( __( 'Land Area (%s)', 'essential-real-estate' ), $measurement_units_land_area),
+                                            'title' => sprintf(__('Land Area (%s)', 'essential-real-estate'), $measurement_units_land_area),
                                             'desc' => esc_html__('Example Value: 2000', 'essential-real-estate'),
                                             'type' => 'text',
                                             'pattern' => "{$format_number}",
@@ -392,7 +390,7 @@ if (!class_exists('ERE_Admin')) {
                                         ),
                                         array(
                                             'id' => "{$meta_prefix}property_garage_size",
-                                            'title' => sprintf( __( 'Garages Size (%s)', 'essential-real-estate' ), $measurement_units),
+                                            'title' => sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units),
                                             'type' => 'text',
                                             'pattern' => "{$format_number}",
                                             'default' => '',
@@ -754,189 +752,194 @@ if (!class_exists('ERE_Admin')) {
                         )
                     )
                 )
-            );
-            $configs['agent_meta_boxes'] = array(
-                'name' => esc_html__('Agent Setting', 'essential-real-estate'),
+            ));
+            $configs['agent_meta_boxes'] = apply_filters('ere_register_meta_boxes_agent', array(
+                'name' => esc_html__('Agent Information', 'essential-real-estate'),
                 'post_type' => array('agent'),
-                'fields' => array(
+                'section' => array(
                     array(
-                        'type' => 'row',
-                        'col' => '12',
+                        'id' => "{$meta_prefix}agent_general_tab",
+                        'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
+                        'icon' => 'dashicons-businessman',
                         'fields' => array(
                             array(
-                                'id' => "{$meta_prefix}agent_description",
-                                'title' => esc_html__('Description', 'essential-real-estate'),
-                                'type' => 'textarea',
+                                'type' => 'row',
+                                'col' => '12',
+                                'fields' => array(
+                                    array(
+                                        'id' => "{$meta_prefix}agent_description",
+                                        'title' => esc_html__('Description', 'essential-real-estate'),
+                                        'type' => 'textarea',
+                                    ),
+                                )
                             ),
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
                             array(
-                                'id' => "{$meta_prefix}agent_position",
-                                'title' => esc_html__('Position', 'essential-real-estate'),
-                                'type' => 'text',
-                            ),
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'id' => "{$meta_prefix}agent_position",
+                                        'title' => esc_html__('Position', 'essential-real-estate'),
+                                        'type' => 'text',
+                                    ),
 
+                                    array(
+                                        'id' => "{$meta_prefix}agent_email",
+                                        'title' => esc_html__('Email', 'essential-real-estate'),
+                                        'type' => 'text',
+                                        'input_type' => 'email',
+                                    ),
+                                )
+                            ),
                             array(
-                                'id' => "{$meta_prefix}agent_email",
-                                'title' => esc_html__('Email', 'essential-real-estate'),
-                                'type' => 'text',
-                                'input_type' => 'email',
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Mobile Number', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_mobile_number",
+                                        'type' => 'text',
+                                    ),
+                                    array(
+                                        'title' => __('Fax Number', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_fax_number",
+                                        'type' => 'text',
+                                    ),
+                                )
+                            ),
+                            array(
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Company Name', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_company",
+                                        'type' => 'text',
+                                    ),
+                                    array(
+                                        'title' => __('Office Number', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_office_number",
+                                        'type' => 'text',
+                                    ),
+                                )
+                            ),
+                            array(
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Office Address', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_office_address",
+                                        'type' => 'text',
+                                    ),
+                                    array(
+                                        'title' => __('Website', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_website_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    )
+                                )
+                            ),
+                            array(
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Licenses', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_licenses",
+                                        'type' => 'text',
+                                    ),
+                                    array(
+                                        'title' => __('Skype', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_skype",
+                                        'type' => 'text',
+                                    ),
+                                )
                             ),
                         )
                     ),
                     array(
-                        'type' => 'row',
-                        'col' => '6',
+                        'id' => "{$meta_prefix}agent_social_profiles_tab",
+                        'title' => esc_html__('Social Profiles', 'essential-real-estate'),
+                        'icon' => 'dashicons-share',
                         'fields' => array(
                             array(
-                                'title' => __('Mobile Number', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_mobile_number",
-                                'type' => 'text',
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Facebook URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_facebook_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    ),
+                                    array(
+                                        'title' => __('Twitter URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_twitter_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    ),
+                                )
                             ),
                             array(
-                                'title' => __('Fax Number', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_fax_number",
-                                'type' => 'text',
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Company Name', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_company",
-                                'type' => 'text',
-                            ),
-                            array(
-                                'title' => __('Office Number', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_office_number",
-                                'type' => 'text',
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Office Address', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_office_address",
-                                'type' => 'text',
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Google Plus URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_googleplus_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    ),
+                                    array(
+                                        'title' => __('LinkedIn URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_linkedin_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    ),
+                                )
                             ),
                             array(
-                                'title' => __('Website', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_website_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Pinterest URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_pinterest_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    ),
+                                    array(
+                                        'title' => __('Instagram URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_instagram_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    )
+                                )
+                            ),
+                            array(
+                                'type' => 'row',
+                                'col' => '6',
+                                'fields' => array(
+                                    array(
+                                        'title' => __('Vimeo URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_vimeo_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    ),
+                                    array(
+                                        'title' => __('Youtube URL', 'essential-real-estate'),
+                                        'id' => "{$meta_prefix}agent_youtube_url",
+                                        'type' => 'text',
+                                        'input_type' => 'url',
+                                    )
+                                )
                             )
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Licenses', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_licenses",
-                                'type' => 'text',
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'divide'
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Facebook URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_facebook_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                            array(
-                                'title' => __('Twitter URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_twitter_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Google Plus URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_googleplus_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                            array(
-                                'title' => __('LinkedIn URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_linkedin_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Pinterest URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_pinterest_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                            array(
-                                'title' => __('Instagram URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_instagram_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            )
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Vimeo URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_vimeo_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                            array(
-                                'title' => __('Youtube URL', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_youtube_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            )
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Skype', 'essential-real-estate'),
-                                'id' => "{$meta_prefix}agent_skype",
-                                'type' => 'text',
-                            ),
                         )
                     ),
                 ),
-            );
-            $configs['package_meta_boxes'] = array(
+            ));
+            $configs['package_meta_boxes'] = apply_filters('ere_register_meta_boxes_package', array(
                 'name' => esc_html__('Package Setting', 'essential-real-estate'),
                 'post_type' => array('package'),
                 'fields' => array(
@@ -1079,9 +1082,10 @@ if (!class_exists('ERE_Admin')) {
                         )
                     ),
                 ),
-            );
+            ));
             return apply_filters('ere_register_meta_boxes', $configs);
         }
+
         /**
          * Register taxonomy
          * @param $taxonomies
@@ -1089,83 +1093,85 @@ if (!class_exists('ERE_Admin')) {
          */
         public function register_taxonomy($taxonomies)
         {
-            $taxonomies['property-type'] = array(
+            $taxonomies['property-type'] = apply_filters('ere_register_taxonomy_property_type', array(
                 'post_type' => 'property',
                 'label' => esc_html__('Property Type', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Type', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_type_slug', 'property-type'),
                 ),
-            );
-            $taxonomies['property-status'] = array(
+            ));
+            $taxonomies['property-status'] = apply_filters('ere_register_taxonomy_property_status', array(
                 'post_type' => 'property',
                 'label' => esc_html__('Property Status', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Status', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_status_slug', 'property-status'),
                 ),
-            );
-            $taxonomies['property-feature'] = array(
+            ));
+            $taxonomies['property-feature'] = apply_filters('ere_register_taxonomy_property_feature', array(
                 'post_type' => 'property',
-                'hierarchical'      => true,
+                'hierarchical' => true,
                 'label' => esc_html__('Property Feature', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Feature', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_feature_slug', 'property-feature'),
                 ),
-            );
-            $taxonomies['property-label'] = array(
+            ));
+            $taxonomies['property-label'] = apply_filters('ere_register_taxonomy_property_label', array(
                 'post_type' => 'property',
                 'label' => esc_html__('Property Label', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Label', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_label_slug', 'property-label'),
                 ),
-            );
-            $taxonomies['property-state'] = array(
+            ));
+            $taxonomies['property-state'] = apply_filters('ere_register_taxonomy_property_state', array(
                 'post_type' => 'property',
-                'hierarchical'      => false,
-                'meta_box_cb'       => array($this,'taxonomy_select_meta_box'),
+                'hierarchical' => false,
+                'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('Province / State', 'essential-real-estate'),
                 'singular_name' => esc_html__('Province / State', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_state_slug', 'property-state'),
                 ),
-            );
-            $taxonomies['property-city'] = array(
+            ));
+            $taxonomies['property-city'] = apply_filters('ere_register_taxonomy_property_city', array(
                 'post_type' => 'property',
-                'hierarchical'      => false,
-                'meta_box_cb'       => array($this,'taxonomy_select_meta_box'),
+                'hierarchical' => false,
+                'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('City / Town', 'essential-real-estate'),
                 'singular_name' => esc_html__('City / Town', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_city_slug', 'property-city'),
                 ),
-            );
-            $taxonomies['property-neighborhood'] = array(
+            ));
+            $taxonomies['property-neighborhood'] = apply_filters('ere_register_taxonomy_property_neighborhood', array(
                 'post_type' => 'property',
-                'hierarchical'      => false,
-                'meta_box_cb'       => array($this,'taxonomy_select_meta_box'),
+                'hierarchical' => false,
+                'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'singular_name' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_neighborhood_slug', 'property-neighborhood'),
                 ),
-            );
-            $taxonomies['agency'] = array(
+            ));
+            $taxonomies['agency'] = apply_filters('ere_register_taxonomy_property_agency', array(
                 'post_type' => 'agent',
                 'label' => esc_html__('Agency', 'essential-real-estate'),
                 'singular_name' => esc_html__('Agency', 'essential-real-estate'),
                 'rewrite' => array(
                     'slug' => apply_filters('ere_agency_slug', 'agency'),
                 ),
-            );
+            ));
             return apply_filters('ere_register_taxonomy', $taxonomies);
         }
+
         /**
          * taxonomy_select_meta_box
          */
-        public function taxonomy_select_meta_box($post, $box) {
+        public function taxonomy_select_meta_box($post, $box)
+        {
             $defaults = array('taxonomy' => 'category');
 
             if (!isset($box['args']) || !is_array($box['args']))
@@ -1181,18 +1187,13 @@ if (!class_exists('ERE_Admin')) {
             <div id="taxonomy-<?php echo esc_attr($taxonomy); ?>" class="selectdiv ere-property-select-meta-box-wrap">
                 <?php if (current_user_can($tax->cap->edit_terms)): ?>
                     <?php
-                    $class='widefat';
-                    if($taxonomy=='property-state')
-                    {
-                        $class.=' ere-property-state-ajax';
-                    }
-                    elseif($taxonomy=='property-city')
-                    {
-                        $class.=' ere-property-city-ajax';
-                    }
-                    elseif(($taxonomy=='property-neighborhood'))
-                    {
-                        $class.=' ere-property-neighborhood-ajax';
+                    $class = 'widefat';
+                    if ($taxonomy == 'property-state') {
+                        $class .= ' ere-property-state-ajax';
+                    } elseif ($taxonomy == 'property-city') {
+                        $class .= ' ere-property-city-ajax';
+                    } elseif (($taxonomy == 'property-neighborhood')) {
+                        $class .= ' ere-property-neighborhood-ajax';
                     }
                     if ($hierarchical) {
                         wp_dropdown_categories(array(
@@ -1203,12 +1204,13 @@ if (!class_exists('ERE_Admin')) {
                             'selected' => count($selected) >= 1 ? $selected[0] : '',
                             'orderby' => 'name',
                             'hierarchical' => false,
-                            'show_option_all' => esc_html__('None','essential-real-estate')
+                            'show_option_all' => esc_html__('None', 'essential-real-estate')
                         ));
                     } else {
                         ?>
-                        <select name="<?php echo "tax_input[$taxonomy][]"; ?>" class="<?php echo esc_attr($class); ?>" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($post->ID, $taxonomy);?>">
-                            <option value=""><?php esc_html_e('None','essential-real-estate'); ?></option>
+                        <select name="<?php echo "tax_input[$taxonomy][]"; ?>" class="<?php echo esc_attr($class); ?>"
+                                data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($post->ID, $taxonomy); ?>">
+                            <option value=""><?php esc_html_e('None', 'essential-real-estate'); ?></option>
                             <?php
                             $terms = get_categories(
                                 array(
@@ -1220,7 +1222,8 @@ if (!class_exists('ERE_Admin')) {
                                 )
                             );
                             foreach ($terms as $term): ?>
-                                <option value="<?php echo esc_attr($term->slug); ?>" <?php echo selected($term->term_id, count($selected) >= 1 ? $selected[0] : ''); ?>><?php echo esc_html($term->name); ?></option>
+                                <option
+                                    value="<?php echo esc_attr($term->slug); ?>" <?php echo selected($term->term_id, count($selected) >= 1 ? $selected[0] : ''); ?>><?php echo esc_html($term->name); ?></option>
                             <?php endforeach; ?>
                         </select>
                         <?php
@@ -1230,29 +1233,29 @@ if (!class_exists('ERE_Admin')) {
             </div>
             <?php
         }
+
         /**
          * Remove taxonomy parent category
          */
         public function remove_taxonomy_parent_category()
         {
-            if( !in_array($_GET['taxonomy'],array('property-type','property-status','property-feature','property-label')))
-            {
+            if (!in_array($_GET['taxonomy'], array('property-type', 'property-status', 'property-feature', 'property-label'))) {
                 return;
             }
 
             $parent = 'parent()';
 
-            if ( isset( $_GET['action'] ) )
+            if (isset($_GET['action']))
                 $parent = 'parent().parent()';
             ?>
             <script type="text/javascript">
-                jQuery(document).ready(function($)
-                {
+                jQuery(document).ready(function ($) {
                     $('label[for=parent]').<?php echo $parent; ?>.remove();
                 });
             </script>
             <?php
         }
+
         /**
          * Register term_meta
          * @param $configs
@@ -1262,7 +1265,7 @@ if (!class_exists('ERE_Admin')) {
         {
             $countries = ere_get_countries();
             $default_country = ere_get_option('default_country', 'US');
-            $configs['property-type-settings'] = array(
+            $configs['property-type-settings'] = apply_filters('ere_register_term_meta_property_type', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-type'),
@@ -1275,9 +1278,9 @@ if (!class_exists('ERE_Admin')) {
                         'default' => '',
                     ),
                 )
-            );
+            ));
 
-            $configs['property-state-settings'] = array(
+            $configs['property-state-settings'] = apply_filters('ere_register_term_meta_property_state', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-state'),
@@ -1290,8 +1293,8 @@ if (!class_exists('ERE_Admin')) {
                         'options' => $countries,
                     ),
                 )
-            );
-            $configs['property-city-settings'] = array(
+            ));
+            $configs['property-city-settings'] = apply_filters('ere_register_term_meta_property_city', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-city'),
@@ -1306,8 +1309,8 @@ if (!class_exists('ERE_Admin')) {
                         'data_args' => array('taxonomy' => 'property-state', 'hide_empty' => 0)
                     ),
                 )
-            );
-            $configs['property-neighborhood-settings'] = array(
+            ));
+            $configs['property-neighborhood-settings'] = apply_filters('ere_register_term_meta_property_neighborhood', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-neighborhood'),
@@ -1322,8 +1325,8 @@ if (!class_exists('ERE_Admin')) {
                         'data_args' => array('taxonomy' => 'property-city', 'hide_empty' => 0)
                     ),
                 )
-            );
-            $configs['property-label-settings'] = array(
+            ));
+            $configs['property-label-settings'] = apply_filters('ere_register_term_meta_property_label', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-label'),
@@ -1336,8 +1339,8 @@ if (!class_exists('ERE_Admin')) {
                         'default' => '#888',
                     ),
                 )
-            );
-            $configs['property-status-settings'] = array(
+            ));
+            $configs['property-status-settings'] = apply_filters('ere_register_term_meta_property_status', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-status'),
@@ -1358,8 +1361,8 @@ if (!class_exists('ERE_Admin')) {
                         'pattern' => '[0-9]*'
                     ),
                 )
-            );
-            $configs['agency-settings'] = array(
+            ));
+            $configs['agency-settings'] = apply_filters('ere_register_term_meta_agency', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
                 'layout' => 'horizontal',
                 'taxonomy' => array('agency'),
@@ -1542,9 +1545,10 @@ if (!class_exists('ERE_Admin')) {
                         )
                     ),
                 )
-            );
+            ));
             return apply_filters('ere_register_term_meta', $configs);
         }
+
         /**
          * Register options config
          * @param $configs
@@ -1568,7 +1572,7 @@ if (!class_exists('ERE_Admin')) {
                 'permission' => 'edit_theme_options',
                 'section' => array_merge(
                     apply_filters('ere_register_options_config_top', array()),
-                    array(
+                    apply_filters('ere_register_options_config_main', array(
                         $this->general_option($cities),
                         $this->setup_page_option(),
                         $this->url_slugs_option(),
@@ -1594,7 +1598,7 @@ if (!class_exists('ERE_Admin')) {
                         $this->agent_page_option(),
                         $this->agency_page_option(),
                         $this->email_management_option(),
-                    ),
+                    )),
                     apply_filters('ere_register_options_config_bottom', array())
                 )
             );
@@ -1688,7 +1692,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-admin-multisite',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_general_top', array()),
-                    array(
+                    apply_filters('ere_register_option_general_main', array(
                         array(
                             'id' => 'default_country',
                             'type' => 'select',
@@ -1758,8 +1762,6 @@ if (!class_exists('ERE_Admin')) {
                             'title' => esc_html__('Custom Measurement Units for Land Area', 'essential-real-estate'),
                             'default' => 'SqFt',
                         ),
-                    ),
-                    array(
                         array(
                             'id' => 'ere_other_options',
                             'title' => esc_html__('Other Options', 'essential-real-estate'),
@@ -1800,28 +1802,28 @@ if (!class_exists('ERE_Admin')) {
                                     'default' => '1',
                                 ),
                                 array(
-                                    'id'       => 'cdn_bootstrap_js',
-                                    'type'     => 'text',
-                                    'title'    => esc_html__('CDN Bootstrap Script', 'beyot-framework'),
+                                    'id' => 'cdn_bootstrap_js',
+                                    'type' => 'text',
+                                    'title' => esc_html__('CDN Bootstrap Script', 'beyot-framework'),
                                     'subtitle' => esc_html__('Url CDN Bootstrap Script', 'beyot-framework'),
-                                    'desc'     => '',
-                                    'default'  => '',
+                                    'desc' => '',
+                                    'default' => '',
                                 ),
                                 array(
-                                    'id'       => 'cdn_bootstrap_css',
-                                    'type'     => 'text',
-                                    'title'    => esc_html__('CDN Bootstrap Stylesheet', 'beyot-framework'),
+                                    'id' => 'cdn_bootstrap_css',
+                                    'type' => 'text',
+                                    'title' => esc_html__('CDN Bootstrap Stylesheet', 'beyot-framework'),
                                     'subtitle' => esc_html__('Url CDN Bootstrap Stylesheet', 'beyot-framework'),
-                                    'desc'     => '',
-                                    'default'  => '',
+                                    'desc' => '',
+                                    'default' => '',
                                 ),
                                 array(
-                                    'id'       => 'cdn_font_awesome',
-                                    'type'     => 'text',
-                                    'title'    => esc_html__('CDN Font Awesome', 'beyot-framework'),
+                                    'id' => 'cdn_font_awesome',
+                                    'type' => 'text',
+                                    'title' => esc_html__('CDN Font Awesome', 'beyot-framework'),
                                     'subtitle' => esc_html__('Url CDN Font Awesome', 'beyot-framework'),
-                                    'desc'     => '',
-                                    'default'  => '',
+                                    'desc' => '',
+                                    'default' => '',
                                 ),
                                 array(
                                     'id' => 'enable_add_shortcode_tool',
@@ -1836,7 +1838,7 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                             )
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_general_bottom', array())
                 )
             ));
@@ -1853,7 +1855,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-admin-page',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_setup_page_top', array()),
-                    array(
+                    apply_filters('ere_register_option_setup_page_main', array(
                         array(
                             'id' => 'ere_submit_property_page_id',
                             'title' => esc_html__('New Property', 'essential-real-estate'),
@@ -1971,11 +1973,12 @@ if (!class_exists('ERE_Admin')) {
                                 'numberposts' => -1,
                             )
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_setup_page_bottom', array())
                 )
             ));
         }
+
         /**
          * @return mixed|void
          */
@@ -1987,7 +1990,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-admin-links',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_url_slugs_top', array()),
-                    array(
+                    apply_filters('ere_register_option_url_slugs_main', array(
                         array(
                             'id' => 'property_url_slug',
                             'title' => esc_html__('Property Slug', 'essential-real-estate'),
@@ -2072,7 +2075,7 @@ if (!class_exists('ERE_Admin')) {
                             'type' => 'text',
                             'default' => 'invoice',
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_url_slugs_bottom', array())
                 )
             ));
@@ -2089,7 +2092,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-money',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_price_format_top', array()),
-                    array(
+                    apply_filters('ere_register_option_price_format_main', array(
                         array(
                             'id' => 'enable_price_unit',
                             'title' => esc_html__('Enable Price Unit', 'essential-real-estate'),
@@ -2135,7 +2138,7 @@ if (!class_exists('ERE_Admin')) {
                             'type' => 'text',
                             'default' => 'Price on call',
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_price_format_bottom', array())
                 )
             ));
@@ -2152,7 +2155,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-admin-network',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_login_register_top', array()),
-                    array(
+                    apply_filters('ere_register_option_login_register_main', array(
                         array(
                             'id' => 'enable_submit_property_via_frontend',
                             'title' => esc_html__('Allow to submit property via frontend', 'essential-real-estate'),
@@ -2233,7 +2236,7 @@ if (!class_exists('ERE_Admin')) {
                         array(
                             'id' => 'enable_social_login',
                             'title' => esc_html__('Enable Social Login', 'essential-real-estate'),
-                            'subtitle' => sprintf( __( 'Please activate %s WordPress Social Login %s plugin', 'framework' ),
+                            'subtitle' => sprintf(__('Please activate %s WordPress Social Login %s plugin', 'framework'),
                                 '<a href="https://wordpress.org/plugins/wordpress-social-login/" target="_blank">',
                                 '</a>'
                             ),
@@ -2295,7 +2298,7 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                             )
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_login_register_bottom', array())
                 )
             ));
@@ -2312,7 +2315,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-building',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_property_top', array()),
-                    array(
+                    apply_filters('ere_register_option_property_main', array(
                         array(
                             'id' => 'section_property_main_option',
                             'title' => esc_html__('Main Options', 'essential-real-estate'),
@@ -2553,7 +2556,7 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                             )
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_property_bottom', array())
                 )
             ));
@@ -2570,52 +2573,53 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-welcome-add-page',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_additional_fields_top', array()),
-                    array(
+                    apply_filters('ere_register_option_additional_fields_main', array(
                         array(
-                            'id'          => "additional_fields",
-                            'type'        => 'panel',
-                            'title'       => esc_html__( 'Property Field', 'essential-real-estate' ),
-                            'sort'        => true,
+                            'id' => "additional_fields",
+                            'type' => 'panel',
+                            'title' => esc_html__('Property Field', 'essential-real-estate'),
+                            'sort' => true,
                             'panel_title' => 'label',
-                            'fields'      => array(
+                            'fields' => array(
                                 array(
-                                    'title'   => esc_html__( 'Label', 'essential-real-estate' ),
-                                    'id'      => "label",
-                                    'type'    => 'text',
+                                    'title' => esc_html__('Label', 'essential-real-estate'),
+                                    'id' => "label",
+                                    'type' => 'text',
                                     'default' => '',
                                 ),
                                 array(
-                                    'title'   => esc_html__( 'Field Type', 'essential-real-estate' ),
-                                    'id'      => "field_type",
-                                    'type'    => 'select',
+                                    'title' => esc_html__('Field Type', 'essential-real-estate'),
+                                    'id' => "field_type",
+                                    'type' => 'select',
                                     'default' => 'text',
                                     'options' => array(
-                                        'text'          => esc_html__( 'Text', 'essential-real-estate' ),
-                                        'textarea'          => esc_html__( 'Text Multiple Line', 'essential-real-estate' ),
-                                        'select'        => esc_html__( 'Select', 'essential-real-estate' ),
-                                        'checkbox_list' => esc_html__( 'Checkbox List', 'essential-real-estate' ),
-                                        'radio'         => esc_html__( 'Radio', 'essential-real-estate' ),
+                                        'text' => esc_html__('Text', 'essential-real-estate'),
+                                        'textarea' => esc_html__('Text Multiple Line', 'essential-real-estate'),
+                                        'select' => esc_html__('Select', 'essential-real-estate'),
+                                        'checkbox_list' => esc_html__('Checkbox List', 'essential-real-estate'),
+                                        'radio' => esc_html__('Radio', 'essential-real-estate'),
                                     )
                                 ),
                                 array(
-                                    'title'    => esc_html__( 'Options Value', 'essential-real-estate' ),
-                                    'subtitle' => esc_html__( 'Input each per line', 'essential-real-estate' ),
-                                    'id'       => "select_choices",
-                                    'type'     => 'textarea',
-                                    'default'  => '',
+                                    'title' => esc_html__('Options Value', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Input each per line', 'essential-real-estate'),
+                                    'id' => "select_choices",
+                                    'type' => 'textarea',
+                                    'default' => '',
                                     'required' => array(
                                         "field_type",
                                         'in',
-                                        array( 'checkbox_list', 'radio', 'select' )
+                                        array('checkbox_list', 'radio', 'select')
                                     ),
                                 ),
                             )
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_additional_fields_bottom', array())
                 )
             ));
         }
+
         /**
          * @return mixed|void
          */
@@ -2627,7 +2631,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-search',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_search_top', array()),
-                    array(
+                    apply_filters('ere_register_option_search_main', array(
                         array(
                             'id' => 'section_search_field_option',
                             'title' => esc_html__('Show / Hide / Arrange Search Fields', 'essential-real-estate'),
@@ -2658,7 +2662,7 @@ if (!class_exists('ERE_Admin')) {
                                         'property_feature' => esc_html__('Other Features', 'essential-real-estate'),
                                     ),
                                     'default' => array(
-                                        'property_status',  'property_type', 'property_title', 'property_address','property_country', 'property_state', 'property_city', 'property_neighborhood', 'property_bedrooms', 'property_bathrooms', 'property_price', 'property_size', 'property_land', 'property_label', 'property_garage', 'property_identity', 'property_feature'
+                                        'property_status', 'property_type', 'property_title', 'property_address', 'property_country', 'property_state', 'property_city', 'property_neighborhood', 'property_bedrooms', 'property_bathrooms', 'property_price', 'property_size', 'property_land', 'property_label', 'property_garage', 'property_identity', 'property_feature'
                                     )
                                 ),
                             )
@@ -3059,11 +3063,12 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                             )
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_search_bottom', array())
                 )
             ));
         }
+
         /**
          * @return mixed|void
          */
@@ -3075,7 +3080,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-cart',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_payment_top', array()),
-                    array(
+                    apply_filters('ere_register_option_payment_main', array(
                         array(
                             'id' => 'paid_submission_type',
                             'type' => 'select',
@@ -3252,7 +3257,7 @@ if (!class_exists('ERE_Admin')) {
                             'default' => '0',
                             'required' => array('paid_submission_type', '!=', 'no'),
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_payment_bottom', array())
                 )
             ));
@@ -3269,7 +3274,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-feedback',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_payment_complete_top', array()),
-                    array(
+                    apply_filters('ere_register_option_payment_complete_main', array(
                         array(
                             'id' => 'ere_thankyou',
                             'type' => 'info',
@@ -3306,7 +3311,7 @@ if (!class_exists('ERE_Admin')) {
                             'type' => 'editor',
                             'default' => esc_html__('Make your payment directly into our bank account. Please use your Order ID as payment reference.', 'essential-real-estate'),
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_payment_complete_bottom', array())
                 )
             ));
@@ -3323,7 +3328,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-clipboard',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_invoices_top', array()),
-                    array(
+                    apply_filters('ere_register_option_invoices_main', array(
                         array(
                             'id' => 'company_name',
                             'type' => 'text',
@@ -3342,11 +3347,12 @@ if (!class_exists('ERE_Admin')) {
                             'title' => esc_html__('Company Phone', 'essential-real-estate'),
                             'default' => ''
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_invoices_bottom', array())
                 )
             ));
         }
+
         /**
          * @return mixed|void
          */
@@ -3358,7 +3364,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-heart',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_favorite_top', array()),
-                    array(
+                    apply_filters('ere_register_option_favorite_main', array(
                         array(
                             'id' => 'enable_favorite_property',
                             'title' => esc_html__('Enable Favorite Properties', 'essential-real-estate'),
@@ -3369,7 +3375,7 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             'default' => '1',
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_favorite_bottom', array())
                 )
             ));
@@ -3386,7 +3392,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-share',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_social_share_top', array()),
-                    array(
+                    apply_filters('ere_register_option_social_share_main', array(
                         array(
                             'id' => 'enable_social_share',
                             'title' => esc_html__('Enable Social Share', 'essential-real-estate'),
@@ -3424,7 +3430,7 @@ if (!class_exists('ERE_Admin')) {
                                 'pinterest' => '1'
                             )
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_social_share_bottom', array())
                 )
             ));
@@ -3441,7 +3447,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-media-document',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_print_top', array()),
-                    array(
+                    apply_filters('ere_register_option_print_main', array(
                         array(
                             'id' => 'enable_print_property',
                             'title' => esc_html__('Enable Print Property', 'essential-real-estate'),
@@ -3478,7 +3484,7 @@ if (!class_exists('ERE_Admin')) {
                             'default' => '200x100',
                             'required' => array('print_logo[id]', '!=', '')
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_print_bottom', array())
                 )
             ));
@@ -3495,7 +3501,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-location-alt',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_nearby_places_top', array()),
-                    array(
+                    apply_filters('ere_register_option_nearby_places_main', array(
                         array(
                             'id' => 'enable_nearby_places',
                             'title' => esc_html__('Enable Nearby Places', 'essential-real-estate'),
@@ -3662,7 +3668,7 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             'required' => array('enable_nearby_places', '=', '1')
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_nearby_places_bottom', array())
                 )
             ));
@@ -3679,7 +3685,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-location',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_walk_score_top', array()),
-                    array(
+                    apply_filters('ere_register_option_walk_score_main', array(
                         array(
                             'id' => 'enable_walk_score',
                             'title' => esc_html__('Enable Walk Score', 'essential-real-estate'),
@@ -3699,7 +3705,7 @@ if (!class_exists('ERE_Admin')) {
                             'subtitle' => '',
                             'default' => '',
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_walk_score_bottom', array())
                 )
             ));
@@ -3716,7 +3722,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-redo',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_google_map_directions_top', array()),
-                    array(
+                    apply_filters('ere_register_option_google_map_directions_main', array(
                         array(
                             'id' => 'enable_map_directions',
                             'title' => esc_html__('Enable Google Map Directions', 'essential-real-estate'),
@@ -3739,13 +3745,13 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             'default' => 'no',
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_google_map_directions_bottom', array())
                 )
             ));
         }
 
-        private  function  comments_reviews_option()
+        private function  comments_reviews_option()
         {
             return apply_filters('ere_register_option_comments_reviews', array(
                 'id' => 'ere_comments_reviews_option',
@@ -3753,7 +3759,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-admin-comments',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_comments_reviews_top', array()),
-                    array(
+                    apply_filters('ere_register_option_comments_reviews_main', array(
                         array(
                             'id' => 'section_comments_reviews_property',
                             'title' => esc_html__('Property', 'essential-real-estate'),
@@ -3812,11 +3818,12 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                             )
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_comments_reviews_bottom', array())
                 )
             ));
         }
+
         /**
          * @return mixed|void
          */
@@ -3828,7 +3835,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-controls-repeat',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_compare_top', array()),
-                    array(
+                    apply_filters('ere_register_option_compare_main', array(
                         array(
                             'id' => 'enable_compare_properties',
                             'title' => esc_html__('Enable Compare Properties', 'essential-real-estate'),
@@ -3861,7 +3868,7 @@ if (!class_exists('ERE_Admin')) {
                             'value_inline' => false,
                             'default' => array()
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_compare_bottom', array())
                 )
             ));
@@ -3891,7 +3898,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-admin-site',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_google_map_top', array()),
-                    array(
+                    apply_filters('ere_register_option_google_map_main', array(
                         array(
                             'id' => 'googlemap_ssl',
                             'title' => esc_html__('Google Maps SSL', 'essential-real-estate'),
@@ -3909,7 +3916,7 @@ if (!class_exists('ERE_Admin')) {
                             'title' => esc_html__('Google Maps API KEY', 'essential-real-estate'),
                             'desc' => wp_kses(__('We strongly encourage you to get an APIs Console key and post the code in Theme Options. You can get it from <a target="_blank" href="https://developers.google.com/maps/documentation/javascript/tutorial#api_key">here</a>.', 'essential-real-estate'), $allowed_html),
                             'subtitle' => esc_html__('Enter your google maps api key', 'essential-real-estate'),
-                            'default' => 'AIzaSyAwey_47Cen4qJOjwHQ_sK1igwKPd74J18'
+                            'default' => 'AIzaSyBqmFdSPp4-iY_BG14j_eUeLwOn9Oj4a4Q'
                         ),
                         array(
                             'id' => 'googlemap_zoom_level',
@@ -3937,12 +3944,11 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'googlemap_style',
                             'type' => 'ace_editor',
                             'title' => esc_html__('Style for Google Map', 'essential-real-estate'),
-                            'subtitle' => sprintf( __( 'Use %s https://snazzymaps.com/ %s to create styles', 'framework' ),
+                            'subtitle' => sprintf(__('Use %s https://snazzymaps.com/ %s to create styles', 'framework'),
                                 '<a href="https://snazzymaps.com/" target="_blank">',
                                 '</a>'
                             ),
-                            'default' => '',
-                            'mode' => 'plain'
+                            'default' => ''
                         ),
                         array(
                             'id' => 'marker_icon',
@@ -3958,7 +3964,7 @@ if (!class_exists('ERE_Admin')) {
                             'title' => esc_html__('Map Cluster Icon', 'essential-real-estate'),
                             'default' => ERE_PLUGIN_URL . 'public/assets/images/map-cluster-icon.png'
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_google_map_bottom', array())
                 )
             ));
@@ -3966,6 +3972,7 @@ if (!class_exists('ERE_Admin')) {
 
         /**
          * @return mixed|void
+         * https://perishablepress.com/integrating-google-no-captcha-recaptcha-wordpress-forms/
          */
         private function captcha_option()
         {
@@ -3974,13 +3981,12 @@ if (!class_exists('ERE_Admin')) {
                 'title' => esc_html__('Google Captcha', 'essential-real-estate'),
                 'icon' => 'dashicons-lock',
                 'fields' => array_merge(
-                //https://perishablepress.com/integrating-google-no-captcha-recaptcha-wordpress-forms/
                     apply_filters('ere_register_option_captcha_top', array()),
-                    array(
+                    apply_filters('ere_register_option_captcha_main', array(
                         array(
                             'id' => 'enable_captcha',
                             'title' => esc_html__('Enable Google Captcha', 'essential-real-estate'),
-                            'subtitle' => sprintf( __( 'Enable Google Captcha to submit forms. To get reCAPTCHA site key and secret key for your website by %s signing up here %s', 'essential-real-estate' ),
+                            'subtitle' => sprintf(__('Enable Google Captcha to submit forms. To get reCAPTCHA site key and secret key for your website by %s signing up here %s', 'essential-real-estate'),
                                 '<a href="https://www.google.com/recaptcha/admin" target="_blank">',
                                 '</a>'),
                             'type' => 'checkbox_list',
@@ -4008,7 +4014,7 @@ if (!class_exists('ERE_Admin')) {
                             'subtitle' => '',
                             'default' => '',
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_captcha_bottom', array())
                 )
             ));
@@ -4026,8 +4032,8 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-welcome-widgets-menus',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_property_page_top', array()),
-                    array(
-                        array(
+                    apply_filters('ere_register_option_property_page_main', array(
+                        apply_filters('ere_register_option_property_page_main_archive', array(
                             'id' => 'ere_property_archive',
                             'title' => esc_html__('Archive Property', 'essential-real-estate'),
                             'type' => 'group',
@@ -4068,7 +4074,7 @@ if (!class_exists('ERE_Admin')) {
                                     ),
                                     'value_inline' => false,
                                     'default' => array(
-                                        'property_country','property_state','property_neighborhood','property_label'
+                                        'property_country', 'property_state', 'property_neighborhood', 'property_label'
                                     ),
                                     'required' => array('enable_archive_search_form', '=', array('1'))
                                 ),
@@ -4228,8 +4234,8 @@ if (!class_exists('ERE_Admin')) {
                                     )
                                 ),
                             )
-                        ),
-                        array(
+                        )),
+                        apply_filters('ere_register_option_property_page_main_single', array(
                             'id' => 'ere_property_single',
                             'title' => esc_html__('Single Property', 'essential-real-estate'),
                             'type' => 'group',
@@ -4245,8 +4251,8 @@ if (!class_exists('ERE_Admin')) {
                                     'default' => '0',
                                 ),
                             )
-                        ),
-                    ),
+                        )),
+                    )),
                     apply_filters('ere_register_option_property_page_bottom', array())
                 )
             ));
@@ -4264,8 +4270,8 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-businessman',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_agent_page_top', array()),
-                    array(
-                        array(
+                    apply_filters('ere_register_option_agent_page_main', array(
+                        apply_filters('ere_register_option_agent_page_main_archive', array(
                             'id' => 'ere_archive_agent',
                             'title' => esc_html__('Archive Agent', 'essential-real-estate'),
                             'type' => 'group',
@@ -4388,8 +4394,8 @@ if (!class_exists('ERE_Admin')) {
                                     ),
                                 ),
                             )
-                        ),
-                        array(
+                        )),
+                        apply_filters('ere_register_option_agent_page_main_single', array(
                             'id' => 'ere_single_agent',
                             'title' => esc_html__('Single Agent', 'essential-real-estate'),
                             'type' => 'group',
@@ -4706,8 +4712,8 @@ if (!class_exists('ERE_Admin')) {
                                     )
                                 )
                             )
-                        )
-                    ),
+                        ))
+                    )),
                     apply_filters('ere_register_option_agent_page_bottom', array())
                 )
             ));
@@ -4725,7 +4731,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-groups',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_agency_page_top', array()),
-                    array(
+                    apply_filters('ere_register_option_agency_page_main', array(
                         array(
                             'id' => 'ere_single_agency',
                             'title' => esc_html__('Single Agency', 'essential-real-estate'),
@@ -5047,7 +5053,7 @@ if (!class_exists('ERE_Admin')) {
                                 )
                             )
                         )
-                    ),
+                    )),
                     apply_filters('ere_register_option_agency_page_bottom', array())
                 )
             ));
@@ -5064,7 +5070,7 @@ if (!class_exists('ERE_Admin')) {
                 'icon' => 'dashicons-email-alt',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_email_management_top', array()),
-                    array(
+                    apply_filters('ere_register_option_email_management_main', array(
                         array(
                             'id' => 'email-new-user',
                             'title' => esc_html__('New Registered User', 'essential-real-estate'),
@@ -5085,10 +5091,10 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                                 array(
                                     'id' => 'mail_register_user',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi there,
@@ -5112,10 +5118,10 @@ Thank you!', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_register_user',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('New user registration on %website_url.
@@ -5144,10 +5150,10 @@ E-mail: %user_email_register', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_approved_agent',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__("Hi there,
@@ -5169,10 +5175,10 @@ Agent Url: %agent_url", 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_approved_agent',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('We received a request register as agent on  %website_url !
@@ -5202,10 +5208,10 @@ Agent Url: %agent_url', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_activated_package',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__("Hi there,
@@ -5235,10 +5241,10 @@ You plan on  %website_url activated! You can now list your properties according 
                                 ),
                                 array(
                                     'id' => 'mail_activated_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi there,Your purchase on %website_url is activated! You should go and check it out.', 'essential-real-estate'),
@@ -5265,10 +5271,10 @@ You plan on  %website_url activated! You can now list your properties according 
                                 ),
                                 array(
                                     'id' => 'mail_approved_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__("Hi there,
@@ -5299,10 +5305,10 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_expired_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__("Hi,
@@ -5333,10 +5339,10 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_new_wire_transfer',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('We received your Wire Transfer payment request on  %website_url !
@@ -5357,10 +5363,10 @@ The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-esta
                                 ),
                                 array(
                                     'id' => 'admin_mail_new_wire_transfer',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('We received your Wire Transfer payment request on  %website_url !
@@ -5389,10 +5395,10 @@ The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-esta
                                 ),
                                 array(
                                     'id' => 'mail_paid_submission_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5415,10 +5421,10 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_paid_submission_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5449,10 +5455,10 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_featured_submission_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5475,10 +5481,10 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_featured_submission_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5490,7 +5496,7 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                             )
                         ),
                         array(
-                            'id' => 'email-new-submission_listing',
+                            'id' => 'email-new-submission-listing',
                             'title' => esc_html__('New Submission Listing', 'essential-real-estate'),
                             'type' => 'group',
                             'toggle_default' => false,
@@ -5509,10 +5515,10 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_new_submission_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5534,10 +5540,10 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_new_submission_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5548,7 +5554,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                             )
                         ),
                         array(
-                            'id' => 'email-new-modification_listing',
+                            'id' => 'email-new-modification-listing',
                             'title' => esc_html__('New Modification Listing', 'essential-real-estate'),
                             'type' => 'group',
                             'toggle_default' => false,
@@ -5567,10 +5573,10 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_new_modification_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5592,10 +5598,10 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_new_modification_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5625,10 +5631,10 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_relist_listing',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5657,10 +5663,10 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                 ),
                                 array(
                                     'id' => 'mail_matching_saved_search',
-                                    'type'     => 'editor',
-                                    'args'     => array(
+                                    'type' => 'editor',
+                                    'args' => array(
                                         'media_buttons' => true,
-                                        'quicktags'     => true,
+                                        'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi,
@@ -5671,7 +5677,7 @@ Thank you!', 'essential-real-estate'),
                                 ),
                             )
                         ),
-                    ),
+                    )),
                     apply_filters('ere_register_option_email_management_bottom', array())
                 )
             ));
