@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.9.1
-Stable tag: 1.5.6
+Stable tag: 1.5.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ There are full features needed for a real estate website, easy to customize and 
 FREE plugins but already all PREMIUM FEATURES.
 
 == Website Introduction ==
-* [http://plugins.g5plus.net/ere/](http://plugins.g5plus.net/ere/)
+* [http://plugins.g5plus.net/ere/](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction)
 
 = Documents =
 * [http://document.g5plus.net/essential-real-estate/](http://document.g5plus.net/essential-real-estate/)
@@ -24,19 +24,20 @@ FREE plugins but already all PREMIUM FEATURES.
 * Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
 
 == Add-ons ==
-* [ERE Colors - Addons Free](http://plugins.g5plus.net/ere/add-ons/#ere_colors)
-* [ERE Recently Viewed - Addons Free](http://plugins.g5plus.net/ere/add-ons/#ere_recently_viewed)
+* [ERE Colors - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors)
+* [ERE Recently Viewed - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_recently_viewed#ere_recently_viewed)
+* [ERE Similar Properties - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_similar_properties#ere_similar_properties)
 
 = Demo with premium theme =
 * [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
 * [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
 
-> You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme).
+> You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot).
 > You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693?ref=themevin).
-> You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?ref=g5theme).
+> You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_benaa).
 
 #### Video how to
-[youtube https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H]
+[youtube https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&utm_source=wp&utm_medium=ere_description&utm_content=video_howto]
 
 = Features =
 
@@ -98,6 +99,10 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 1.5.7 =
+* New: Optimize code, Update print layout, target blank on download file attachments
+* New: New Add-on: ERE Recently Viewed, ERE Similar Properties
+
 = 1.5.6 =
 * Fix: "For development purposes only" problem of property map on admin dashboard
 * New: Allow to update all user information via admin dashboard

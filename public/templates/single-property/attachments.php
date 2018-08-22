@@ -26,7 +26,7 @@ if($property_attachment_arg && !empty($property_attachments[0])):?>
 				</figure>
 				<div class="media-info">
 					<strong><?php echo esc_html($file_name) ?></strong>
-					<a href="<?php echo esc_url($attach_url); ?>"><?php esc_html_e( 'Download', 'essential-real-estate' ); ?></a>
+					<a target="_blank" href="<?php echo esc_url($attach_url); ?>"><?php esc_html_e( 'Download', 'essential-real-estate' ); ?></a>
 				</div>
 			</div>
 			<?php

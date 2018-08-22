@@ -22,7 +22,7 @@ if ( ! $sharing_facebook && ! $sharing_twitter && ! $sharing_google && ! $sharin
     return;
 }
 ?>
-<div class="social-share" data-toggle="tooltip" title="<?php esc_html_e( 'Share', 'essential-real-estate' )?>">
+<div class="social-share">
     <div class="social-share-hover">
         <i class="fa fa-share-alt" aria-hidden="true"></i>
         <div class="social-share-list">

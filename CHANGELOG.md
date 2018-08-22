@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.5.7 - August 15, 2018
+** New: Optimize code, Update print layout, target blank on download file attachments
+** New: New Add-on: ERE Recently Viewed, ERE Similar Properties
+
 #### 1.5.6 - July 26, 2018
 ** Fix: "For development purposes only" problem of property map on admin dashboard
 ** New: Allow to update all user information via admin dashboard

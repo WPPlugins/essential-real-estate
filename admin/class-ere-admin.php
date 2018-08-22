@@ -1710,14 +1710,6 @@ if (!class_exists('ERE_Admin')) {
                             'default' => '',
                         ),
                         array(
-                            'id' => 'currency_code',
-                            'type' => 'text',
-                            'required' => array('paid_submission_type', '!=', 'no'),
-                            'title' => esc_html__('Currency Code', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Provide the currency code that you want to use. Ex. USD', 'essential-real-estate'),
-                            'default' => 'USD',
-                        ),
-                        array(
                             'id' => 'date_language',
                             'type' => 'select',
                             'title' => esc_html__('Language for datepicker', 'essential-real-estate'),
@@ -1727,8 +1719,8 @@ if (!class_exists('ERE_Admin')) {
                         array(
                             'id' => 'measurement_units',
                             'type' => 'select',
-                            'title' => esc_html__('Measurement units for Property Size,Garage Size', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Choose Measurement units for Property Size,Garage Size.', 'essential-real-estate'),
+                            'title' => esc_html__('Measurement units for Property Size, Garage Size', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Choose Measurement units for Property Size, Garage Size.', 'essential-real-estate'),
                             'options' => array(
                                 'SqFt' => esc_html__('Square Feet (SqFt)', 'essential-real-estate'),
                                 'm2' => esc_html__('Square Meters (m2)', 'essential-real-estate'),
@@ -3141,6 +3133,14 @@ if (!class_exists('ERE_Admin')) {
                             'data_args' => array(
                                 'numberposts' => -1,
                             )
+                        ),
+                        array(
+                            'id' => 'currency_code',
+                            'type' => 'text',
+                            'required' => array('paid_submission_type', '!=', 'no'),
+                            'title' => esc_html__('Currency Code', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Provide the currency code that you want to use. Ex. USD', 'essential-real-estate'),
+                            'default' => 'USD',
                         ),
                         array(
                             'id' => 'ere_paypal',
