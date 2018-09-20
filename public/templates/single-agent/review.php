@@ -22,10 +22,10 @@ if ( !is_null( $get_comments )) {
     }
 }
 ?>
-<div class="ere-heading-style2 mg-bottom-35 text-left">
-    <h2><?php esc_html_e('Ratings & Reviews', 'essential-real-estate'); ?></h2>
-</div>
-<div class="agent-reviews">
+<div class="single-agent-element agent-reviews">
+    <div class="ere-heading-style2">
+        <h2><?php esc_html_e('Ratings & Reviews', 'essential-real-estate'); ?></h2>
+    </div>
     <div class="aggregate-rating" data-score="<?php echo round($rating, 2); ?>" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
         <div class="ratings-summary">
             <span class="ratings-average" itemprop="ratingValue"><?php echo round($rating, 2); ?></span>
@@ -159,36 +159,36 @@ if ( !is_null( $get_comments )) {
         }
         ?>
     </div>
-</div>
-<script>
-    jQuery(document).ready(function ($) {
-        $('.ere-rating').rating({
-            step: 1,
-            showClear: false,
-            showCaption:false
-        });
-        $('.ere-show-rating-only').rating({disabled: true, showClear: false,showCaption:false});
-        $('.ere-submit-agent-rating').click(function(e) {
-            e.preventDefault();
-            var $this = $(this);
-            var $form = $this.parents( 'form' );
-            $.ajax({
-                type: 'POST',
-                url: '<?php echo ERE_AJAX_URL ?>',
-                data: $form.serialize(),
-                dataType: 'json',
-                beforeSend: function( ) {
-                    $this.children('i').remove();
-                    $this.append('<i class="fa-left fa fa-spinner fa-spin"></i>');
-                },
-                success: function() {
-                    window.location.reload();
-                },
-                complete: function(){
-                    $this.children('i').removeClass('fa fa-spinner fa-spin');
-                    $this.children('i').addClass('fa fa-check');
-                }
+    <script>
+        jQuery(document).ready(function ($) {
+            $('.ere-rating').rating({
+                step: 1,
+                showClear: false,
+                showCaption:false
+            });
+            $('.ere-show-rating-only').rating({disabled: true, showClear: false,showCaption:false});
+            $('.ere-submit-agent-rating').click(function(e) {
+                e.preventDefault();
+                var $this = $(this);
+                var $form = $this.parents( 'form' );
+                $.ajax({
+                    type: 'POST',
+                    url: '<?php echo ERE_AJAX_URL ?>',
+                    data: $form.serialize(),
+                    dataType: 'json',
+                    beforeSend: function( ) {
+                        $this.children('i').remove();
+                        $this.append('<i class="fa-left fa fa-spinner fa-spin"></i>');
+                    },
+                    success: function() {
+                        window.location.reload();
+                    },
+                    complete: function(){
+                        $this.children('i').removeClass('fa fa-spinner fa-spin');
+                        $this.children('i').addClass('fa fa-check');
+                    }
+                });
             });
         });
-    });
-</script>
+    </script>
+</div>

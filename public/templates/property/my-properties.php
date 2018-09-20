@@ -202,16 +202,16 @@ $user_id = $current_user->ID;
                                 <?php else : ?>
                                     <h4 class="ere-post-title"><?php echo esc_html($property->post_title); ?></h4>
                                 <?php endif; ?>
-                                <span class="ere-my-property-address"><i class="fa fa-map-marker accent-color"></i>
+                                <span class="ere-my-property-address"><i class="fa fa-map-marker"></i>
                                     <?php echo get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true); ?>
                                     </span>
-                                <span class="ere-my-property-total-views"><i class="fa fa-eye accent-color"></i>
+                                <span class="ere-my-property-total-views"><i class="fa fa-eye"></i>
                                     <?php
                                     $total_views = $ere_property->get_total_views($property->ID);
                                     printf(_n('%s view', '%s views', $total_views, 'essential-real-estate'), ere_get_format_number($total_views));
                                     ?>
                                 </span>
-                                <span class="ere-my-property-date"><i class="fa fa-calendar accent-color"></i>
+                                <span class="ere-my-property-date"><i class="fa fa-calendar"></i>
                                 <?php echo date_i18n(get_option('date_format'), strtotime($property->post_date)); ?>
                                 </span>
                                 <?php

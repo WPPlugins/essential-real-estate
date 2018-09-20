@@ -225,18 +225,18 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 									<div class="property-main-info">
 										<div class="property-heading">
 											<?php if ( ! empty( $property_title ) ): ?>
-												<h4><a href="<?php echo esc_url( $property_link ) ?>" title="<?php the_title() ?>" ><?php the_title(); ?></a></h4>
+												<h2><a href="<?php echo esc_url( $property_link ) ?>" title="<?php the_title() ?>" ><?php the_title(); ?></a></h2>
 											<?php endif; ?>
 											<div class="property-info-block-inline">
 												<div>
 													<?php if (!empty( $price ) ): ?>
 														<span class="property-price">
 															<?php if (!empty($price_prefix)) {
-																echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+																echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
 															} ?>
 															<?php echo ere_get_format_money($price_short,$price_unit) ?>
 															<?php if (!empty($price_postfix)) {
-																echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+																echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
 															} ?>
 														</span>
 													<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
@@ -265,7 +265,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													}
 													?>
 													<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
-														<i class="fa fa-map-marker accent-color"></i>
+														<i class="fa fa-map-marker"></i>
 														<a target="_blank"
 														   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
 													</div>
@@ -277,7 +277,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 									<div class="property-info">
 										<?php if ( ! empty( $property_size ) ): ?>
 											<div class="property-area">
-												<span class="fa fa-arrows accent-color"></span>
+												<span class="fa fa-arrows"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php
 														echo ere_get_format_number( $property_size ) ?>
@@ -291,7 +291,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 										<?php endif; ?>
 										<?php if ( ! empty( $property_bedrooms ) ): ?>
 											<div class="property-bedrooms">
-												<span class="fa fa-hotel accent-color"></span>
+												<span class="fa fa-hotel"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 													<p class="property-info-title"><?php
@@ -302,7 +302,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 										<?php endif; ?>
 										<?php if ( ! empty( $property_bathrooms ) ): ?>
 											<div class="property-bathrooms">
-												<span class="fa fa-bath accent-color"></span>
+												<span class="fa fa-bath"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 													<p class="property-info-title"><?php
@@ -389,23 +389,23 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 													}
 													?>
 													<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
-														<i class="fa fa-map-marker accent-color"></i>
+														<i class="fa fa-map-marker"></i>
 														<a target="_blank"
 														   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
 													</div>
 												<?php endif; ?>
 												<?php if ( ! empty( $property_title ) ): ?>
-													<h4><a href="<?php echo esc_url( $property_link ) ?>" title="<?php the_title() ?>" ><?php the_title(); ?></a></h4>
+													<h2><a href="<?php echo esc_url( $property_link ) ?>" title="<?php the_title() ?>" ><?php the_title(); ?></a></h2>
 												<?php endif; ?>
 												<div class="property-info-block-inline">
 													<?php if (!empty( $price ) ): ?>
 														<span class="property-price">
 															<?php if (!empty($price_prefix)) {
-																echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+																echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
 															} ?>
 															<?php echo ere_get_format_money($price_short,$price_unit) ?>
 															<?php if (!empty($price_postfix)) {
-																echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+																echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
 															} ?>
 														</span>
 													<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
@@ -418,7 +418,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 										<div class="property-info">
 											<?php if ( ! empty( $property_size ) ): ?>
 												<div class="property-area">
-													<span class="fa fa-arrows accent-color"></span>
+													<span class="fa fa-arrows"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php
 															echo ere_get_format_number( $property_size ) ?>
@@ -432,7 +432,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<?php endif; ?>
 											<?php if ( ! empty( $property_bedrooms ) ): ?>
 												<div class="property-bedrooms">
-													<span class="fa fa-hotel accent-color"></span>
+													<span class="fa fa-hotel"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 														<p class="property-info-title"><?php
@@ -443,7 +443,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 											<?php endif; ?>
 											<?php if ( ! empty( $property_bathrooms ) ): ?>
 												<div class="property-bathrooms">
-													<span class="fa fa-bath accent-color"></span>
+													<span class="fa fa-bath"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 														<p class="property-info-title"><?php

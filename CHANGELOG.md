@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.5.8 - September 20, 2018
+** New: Change the html structure for easy customization and optimize SEO
+
 #### 1.5.7 - August 15, 2018
 ** New: Optimize code, Update print layout, target blank on download file attachments
 ** New: New Add-on: ERE Recently Viewed, ERE Similar Properties

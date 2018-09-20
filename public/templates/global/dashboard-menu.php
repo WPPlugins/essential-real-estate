@@ -61,7 +61,7 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'dashboard');
             <h4 class="ere-dashboard-title"><?php echo esc_html($user_login); ?></h4>
             <a class="ere-dashboard-logout" href="<?php $permalink = get_permalink();
             echo wp_logout_url($permalink); ?>"><i
-                    class="fa fa-sign-out accent-color"></i><?php esc_html_e('Logout', 'essential-real-estate'); ?>
+                    class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate'); ?>
             </a>
         </div>
     </div>

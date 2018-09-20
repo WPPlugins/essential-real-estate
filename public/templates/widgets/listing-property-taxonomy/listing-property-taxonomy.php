@@ -58,7 +58,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget');
                     }
                     echo '<li>
                     <a href="'.get_term_link( $item, 'property-'.$taxonomy ).'">
-                        <i class="fa fa-caret-right accent-color"></i> '.$term->name.$count.'</a>
+                        <i class="fa fa-caret-right"></i> '.$term->name.$count.'</a>
                 </li>';
                 }
             }?>

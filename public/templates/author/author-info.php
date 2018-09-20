@@ -46,7 +46,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 			}
 		}
 		?>
-		<div class="agent-avatar text-center col-md-3 col-sm-12">
+		<div class="agent-avatar col-md-3 col-sm-12">
 			<img width="<?php echo esc_attr($width) ?>"
 				 height="<?php echo esc_attr($height) ?>"
 				 src="<?php echo esc_url($avatar_src) ?>"
@@ -57,7 +57,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 		<div class="agent-content col-md-9 col-sm-12">
 			<div class="agent-content-top agent-title">
 				<?php if (!empty($author_name)): ?>
-					<h2 class="fs-32 fw-semi-bold heading-color"><?php echo esc_html($author_name) ?></h2>
+					<h2 class="agent-name"><?php echo esc_html($author_name) ?></h2>
 				<?php endif; ?>
 				<div class="agent-social">
 					<?php if (!empty($author_facebook_url)): ?>
@@ -112,8 +112,8 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 			</div>
 			<div class="agent-contact agent-info">
 				<?php if (!empty($author_email)): ?>
-					<span class="fw-normal"><i
-							class="fa fa-envelope accent-color"></i> <?php esc_attr_e('Email:', 'essential-real-estate'); ?>
+					<span class="agent-contact-info"><i
+							class="fa fa-envelope"></i> <?php esc_attr_e('Email:', 'essential-real-estate'); ?>
 						<a style="display: inline;" href="mailto:<?php echo esc_attr($author_email) ?>"
 						   title="<?php esc_attr_e('Website:', 'essential-real-estate'); ?>">
 							<strong>
@@ -123,7 +123,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
                     </span>
 				<?php endif; ?>
 				<?php if (!empty($author_mobile_number)): ?>
-					<span class="fw-normal"><i class="fa fa-phone accent-color"></i>
+					<span class="agent-contact-info"><i class="fa fa-phone"></i>
 						<?php esc_attr_e('Phone:', 'essential-real-estate'); ?>
 						<strong>
 							<?php echo esc_html($author_mobile_number) ?>
@@ -131,9 +131,9 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
                     </span>
 				<?php endif; ?>
 				<?php if (!empty($author_website_url)): ?>
-					<span class="fw-normal">
+					<span class="agent-contact-info">
                         <i
-							class="fa fa-link accent-color"></i>
+							class="fa fa-link"></i>
 						<?php esc_attr_e('Website:', 'essential-real-estate'); ?>
 						<a style="display: inline;" href="<?php echo esc_url($author_website_url) ?>"
 						   title="<?php esc_attr_e('Website:', 'essential-real-estate'); ?>">
@@ -144,7 +144,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 			</div>
 			<?php if (!empty($author_description)): ?>
 				<div class="agent-description">
-					<p class="mg-top-20"><?php echo esc_html($author_description); ?></p>
+					<?php echo esc_html($author_description); ?>
 				</div>
 			<?php endif; ?>
 		</div>

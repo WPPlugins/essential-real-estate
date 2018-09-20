@@ -1,18 +1,15 @@
-
 <?php
 /**
  * @var $property_id
  */
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 $map_icons_path_marker = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
-$default_marker=ere_get_option('marker_icon','');
-if($default_marker!='')
-{
-    if(is_array($default_marker)&& $default_marker['url']!='')
-    {
-        $map_icons_path_marker=$default_marker['url'];
+$default_marker = ere_get_option('marker_icon', '');
+if ($default_marker != '') {
+    if (is_array($default_marker) && $default_marker['url'] != '') {
+        $map_icons_path_marker = $default_marker['url'];
     }
 }
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
@@ -50,14 +47,17 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 );
 wp_enqueue_script('google-map');
 ?>
-<div class="row">
-    <div class="col-md-5 col-sm-12 col-xs-12 near-location-map" style="height:<?php echo esc_attr($set_map_height)?>px;">
-        <div class="near-location-map" style="width:100%;height:100%;">
-            <div id="googleMapNearestPlaces"
-                 style="width:100%;height:100%;"></div>
+<div class="single-property-element property-nearby-places">
+    <div class="ere-property-element row">
+        <div class="col-md-5 col-sm-12 col-xs-12 near-location-map"
+             style="height:<?php echo esc_attr($set_map_height) ?>px;">
+            <div class="near-location-map" style="width:100%;height:100%;">
+                <div id="googleMapNearestPlaces"
+                     style="width:100%;height:100%;"></div>
+            </div>
         </div>
+        <div class="col-md-7 col-sm-12 col-xs-12 nearby-places-detail" id="nearby-places-detail"></div>
     </div>
-    <div class="col-md-7 col-sm-12 col-xs-12 nearby-places-detail" id="nearby-places-detail"></div>
 </div>
 <script>
     (function ($) {
@@ -67,7 +67,7 @@ wp_enqueue_script('google-map');
                 G5PlusGoogleMap.settingMap();
             },
             settingMap: function () {
-                var map, lat = "<?php echo esc_html($lat) ?>",lng = "<?php echo esc_html($lng) ?>",infowindow, i;
+                var map, lat = "<?php echo esc_html($lat) ?>", lng = "<?php echo esc_html($lng) ?>", infowindow, i;
                 var bounds = new google.maps.LatLngBounds();
                 var map_icons_path_marker = '<?php echo esc_url($map_icons_path_marker) ?>';
                 var PlaceArray = [<?php echo wp_kses_post($PlaceArray); ?>];
@@ -76,14 +76,14 @@ wp_enqueue_script('google-map');
                 var PlaceIconArray = '<?php echo esc_js($nearby_places_field_icon); ?>'.split(',');
                 var distance_in = '<?php echo esc_html($nearby_places_distance_in) ?>';
                 var Place_Counter = 0;
-                var rank_by =  '<?php echo esc_html($nearby_places_rank_by) ?>';
+                var rank_by = '<?php echo esc_html($nearby_places_rank_by) ?>';
                 var PlaceDetail = [];
                 for (var n = 0; n < PlacePlaceArray.length; n++) {
                     PlaceDetail[PlacePlaceArray[n]] = [PlaceLabelArray[n], PlaceIconArray[n]];
                 }
                 function initialize() {
                     "use strict";
-                    var myLatLng = new google.maps.LatLng(lat,lng);
+                    var myLatLng = new google.maps.LatLng(lat, lng);
                     infowindow = new google.maps.InfoWindow();
                     map = new google.maps.Map(document.getElementById('googleMapNearestPlaces'), {
                         center: myLatLng,
@@ -98,7 +98,7 @@ wp_enqueue_script('google-map');
                     });
                     marker.setMap(map);
                     var request = '';
-                    if(rank_by == 'distance') {
+                    if (rank_by == 'distance') {
                         request = {
                             location: myLatLng,
                             type: PlaceArray,
@@ -115,6 +115,7 @@ wp_enqueue_script('google-map');
                     var service = new google.maps.places.PlacesService(map);
                     service.nearbySearch(request, callback);
                 }
+
                 function callback(results, status) {
                     "use strict";
                     if (status == google.maps.places.PlacesServiceStatus.OK) {
@@ -127,6 +128,7 @@ wp_enqueue_script('google-map');
                         $('.nearby-places-detail').append('<p>No result!</p>');
                     }
                 }
+
                 function createMarker(place) {
                     "use strict";
 
@@ -151,7 +153,7 @@ wp_enqueue_script('google-map');
                         icon: place_icon
                     });
                     google.maps.event.addListener(marker, 'click', function () {
-                        infowindow.setContent('<strong>'+place_label+'</strong>' +'</br>'+place.name);
+                        infowindow.setContent('<strong>' + place_label + '</strong>' + '</br>' + place.name);
                         infowindow.open(map, this);
                     });
                     bounds.extend(marker.position);
@@ -167,6 +169,7 @@ wp_enqueue_script('google-map');
                         google.maps.event.removeListener(boundsListener);
                     });
                 }
+
                 google.maps.event.addDomListener(window, 'load', initialize);
                 function distance(latitude, longitude) {
                     var lat1 = lat;
@@ -183,13 +186,14 @@ wp_enqueue_script('google-map');
                     dist = dist * 60 * 1.1515;
                     if (distance_in == "km") {
                         dist = dist * 1.609344;
-                    } else if (distance_in == "m"){
+                    } else if (distance_in == "m") {
                         dist = dist * 1.609344 * 1000;
                     }
-                    var result=Math.round(dist * 100) / 100;
-                    result=result.toLocaleString().replace(/[^\d.]/ig, '<?php echo ere_get_option('decimal_separator', '.'); ?>');
+                    var result = Math.round(dist * 100) / 100;
+                    result = result.toLocaleString().replace(/[^\d.]/ig, '<?php echo ere_get_option('decimal_separator', '.'); ?>');
                     return result;
                 }
+
                 function setScroll() {
                     var $this = $('#nearby-places-detail');
                     var map_height = $('#googleMapNearestPlaces');

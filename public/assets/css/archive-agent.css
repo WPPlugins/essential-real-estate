@@ -58,8 +58,7 @@
 .archive-agent-action .sort-agent {
 	position: relative;
 	display: inline-block;
-	width: 195px;
-	margin-right: 5px;
+	width: 230px;
 }
 
 .archive-agent-action .sort-agent span {
@@ -70,6 +69,7 @@
 	font-size: 12px;
 	font-weight: 400;
 	position: relative;
+	margin-right: 70px;
 }
 
 .archive-agent-action .sort-agent span:after {
@@ -97,7 +97,7 @@
 	position: absolute;
 	top: 100%;
 	left: 0;
-	right: 0;
+	right: 70px;
 	z-index: 9999;
 	background-color: #fff;
 	-webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
@@ -190,6 +190,17 @@
 	border-top-color: #fb6a19;
 	border-bottom-color: #fb6a19;
 }
+.sort-view-agent
+{
+	position: relative;
+}
+.archive-agent-action .sort-view-agent .view-as
+{
+	display: inline-block;
+	position: absolute;
+	right: 0;
+	top: 0;
+}
 @media (max-width: 991px) {
 	.above-archive-agent {
 		display: block;
@@ -206,7 +217,7 @@
 		vertical-align: bottom;
 	}
 }
-@media (max-width: 600px) {
+@media (max-width: 767px) {
 	.above-archive-agent .archive-agent-action {
 		display: block;
 	}
@@ -214,10 +225,13 @@
 		text-align: left;
 		display: block;
 		width: 100%;
-		max-width: 270px;
 	}
 	.above-archive-agent .archive-agent-action .archive-agent-action-item:first-child {
 		margin-right: 0;
 		margin-bottom: 20px;
+	}
+	.archive-agent-action .sort-agent
+	{
+		width: 100%;
 	}
 }

@@ -13,10 +13,10 @@ $agent_display_option = isset($property_meta_data[ERE_METABOX_PREFIX . 'agent_di
 $property_agent = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_agent'][0]) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_agent'][0] : '';
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Contact Information', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-detail row">
+    <div class="property-fields property-contact row">
         <div class="col-sm-6">
             <p><?php esc_html_e('What to display in contact information box?', 'essential-real-estate'); ?></p>
             <?php if (!in_array("author_info", $hide_property_fields)) : ?>

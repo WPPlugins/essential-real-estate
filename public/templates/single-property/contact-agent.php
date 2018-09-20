@@ -7,15 +7,16 @@ $property_meta_data = get_post_custom(get_the_ID());
 $agent_display_option = isset($property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ][0] : '';
 if ( $agent_display_option != 'no'):
 ?>
-<div class="ere-heading-style2 mg-bottom-35 text-left">
-	<h2><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h2>
-</div>
-<div class="property-contact-agent">
+<div class="single-property-element property-contact-agent">
+	<div class="ere-heading-style2">
+		<h2><?php esc_html_e( 'Contact', 'essential-real-estate' ); ?></h2>
+	</div>
+	<div class="ere-property-element">
 	<?php
 	$property_agent       = isset($property_meta_data[ ERE_METABOX_PREFIX . 'property_agent' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_agent' ][0] : '';
 	$agent_type = '';$user_id=0;
 	if ( $agent_display_option == 'author_info' || ( $agent_display_option == 'other_info') || ( $agent_display_option == 'agent_info' && ! empty( $property_agent ) ) ): ?>
-		<div class="agent-info row mg-bottom-40">
+		<div class="agent-info row">
 			<?php
 			$email = $avatar_src = $agent_link = $agent_name = $agent_position = $agent_facebook_url = $agent_twitter_url =
 			$agent_googleplus_url = $agent_linkedin_url = $agent_pinterest_url = $agent_skype =
@@ -135,7 +136,7 @@ if ( $agent_display_option != 'no'):
 						<h4><?php if ( ! empty( $agent_link ) ): ?><a title="<?php echo esc_attr( $agent_name ) ?>" href="<?php echo esc_url( $agent_link ) ?>"><?php endif; ?><?php echo esc_attr( $agent_name ) ?><?php if ( ! empty( $agent_link ) ): ?></a><?php endif; ?></h4>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_position ) ): ?>
-						<span class="fw-normal"><?php echo esc_html( $agent_position ) ?></span>
+						<span><?php echo esc_html( $agent_position ) ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="agent-social">
@@ -185,28 +186,28 @@ if ( $agent_display_option != 'no'):
 						</a>
 					<?php endif; ?>
 				</div>
-				<div class="agent_info">
+				<div class="agent-info-contact">
 					<?php if ( ! empty( $agent_office_address ) ): ?>
 						<div class="agent-address">
-							<i class="fa fa-map-marker accent-color"></i>
+							<i class="fa fa-map-marker"></i>
 							<span><?php echo esc_html( $agent_office_address ); ?></span>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_mobile_number ) ): ?>
 						<div class="agent-mobile">
-							<i class="fa fa-phone accent-color"></i>
+							<i class="fa fa-phone"></i>
 							<span><?php echo esc_html( $agent_mobile_number ); ?></span>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $email ) ): ?>
 						<div class="agent-email">
-							<i class="fa fa-envelope accent-color"></i>
+							<i class="fa fa-envelope"></i>
 							<span><?php echo esc_html( $email ); ?></span>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_website_url ) ): ?>
 						<div class="agent-website">
-							<i class="fa fa-link accent-color"></i>
+							<i class="fa fa-link"></i>
 							<a href="<?php echo esc_url( $agent_website_url ); ?>" title=""><?php echo esc_url( $agent_website_url ); ?></a>
 						</div>
 					<?php endif; ?>
@@ -226,19 +227,19 @@ if ( $agent_display_option != 'no'):
 				<div class="agent-content col-md-12 col-sm-12 col-xs-12">
 					<div class="agent-heading">
 						<?php if ( ! empty( $agent_name ) ): ?>
-							<h4><span class="accent-color fs-12"><?php esc_html_e('Name: ','essential-real-estate') ?></span><?php echo esc_attr( $agent_name ) ?></h4>
+							<h4><span><?php esc_html_e('Name: ','essential-real-estate') ?></span><?php echo esc_attr( $agent_name ) ?></h4>
 						<?php endif; ?>
 					</div>
-					<div class="agent_info">
+					<div class="agent-info-contact">
 						<?php if ( ! empty( $agent_mobile_number ) ): ?>
 							<div class="agent-mobile">
-								<i class="fa fa-phone accent-color"></i>
+								<i class="fa fa-phone"></i>
 								<span><?php echo esc_html( $agent_mobile_number ); ?></span>
 							</div>
 						<?php endif; ?>
 						<?php if ( ! empty( $email ) ): ?>
 							<div class="agent-email">
-								<i class="fa fa-envelope accent-color"></i>
+								<i class="fa fa-envelope"></i>
 								<span><?php echo esc_html( $email ); ?></span>
 							</div>
 						<?php endif; ?>
@@ -303,5 +304,6 @@ if ( $agent_display_option != 'no'):
 		</div>
 		<?php endif; ?>
 	<?php endif; ?>
+	</div>
 </div>
 <?php endif;

@@ -14,7 +14,7 @@ $default_country = ere_get_option('default_country', 'US');
 $default_city = ere_get_option('default_city', '');
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Property Location', 'essential-real-estate'); ?></h2>
     </div>
     <div class="property-fields property-location row">
@@ -103,7 +103,7 @@ $default_city = ere_get_option('default_city', '');
 
 </div>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Google Map Location', 'essential-real-estate'); ?></h2>
     </div>
     <div class="property-fields property-location row">

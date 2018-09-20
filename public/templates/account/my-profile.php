@@ -117,9 +117,9 @@ if (!is_array($hide_user_info_fields)) {
                                     </div>
                                 <?php endif;
                             } ?>
-                            <div class="col-sm-6 text-center mg-bottom-30">
+                            <div class="col-sm-6 ere-profile-avatar">
                                 <div id="user-profile-img">
-                                    <div class="profile-thumb text-center">
+                                    <div class="profile-thumb">
                                         <?php
                                         if (!empty($author_picture_id)) {
                                             $author_picture_id = intval($author_picture_id);

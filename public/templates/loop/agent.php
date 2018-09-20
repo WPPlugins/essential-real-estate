@@ -71,7 +71,7 @@ if (preg_match('/\d+x\d+/', $custom_agent_image_size)) {
 ?>
 <div class="agent-item <?php echo esc_attr($gf_item_wrap) ?>">
     <div class="agent-item-inner">
-        <div class="agent-avatar text-center">
+        <div class="agent-avatar">
             <a
                 title="<?php echo esc_attr($agent_name) ?>"
                 href="<?php echo esc_url($agent_link) ?>"><img width="<?php echo esc_attr($width) ?>"
@@ -84,17 +84,17 @@ if (preg_match('/\d+x\d+/', $custom_agent_image_size)) {
         <div class="agent-content">
             <div class="agent-info">
                 <?php if (!empty($agent_name)): ?>
-                    <h4 class="fs-18 fw-medium mg-bottom-0"><a
+                    <h2 class="agent-name"><a
                             title="<?php echo esc_attr($agent_name) ?>"
                             href="<?php echo esc_url($agent_link) ?>"><?php echo esc_attr($agent_name) ?></a>
-                    </h4>
+                    </h2>
                 <?php endif; ?>
-                <span class="fw-normal"><?php
+                <span class="agent-total-properties"><?php
                     $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_user_id);
                     printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
                     ?></span>
                 <?php if (!empty($agent_description)): ?>
-                    <p class="fs-12 line-2x"><?php echo esc_html($agent_description) ?></p>
+                    <p class="agent-description"><?php echo esc_html($agent_description) ?></p>
                 <?php endif; ?>
             </div>
             <div class="agent-social">

@@ -33,7 +33,7 @@ global $property_data, $property_meta_data;
         };
         if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
             foreach ($parents_items as $parents_item) {
-                echo '<div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">';
+                echo '<div class="ere-heading-style2 property-fields-title">';
                 echo '<h2>' . $parents_item->name . '</h2>';
                 echo '</div>';
                 echo '<div class="property-fields property-feature row">';
@@ -54,7 +54,7 @@ global $property_data, $property_meta_data;
                 echo '</div>';
             };
         } else {
-            echo '<div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">';
+            echo '<div class="ere-heading-style2 property-fields-title">';
             echo '<h2>' . esc_html__( 'Property Features', 'essential-real-estate' ). '</h2>';
             echo '</div>';
             echo '<div class="property-fields property-feature row">';

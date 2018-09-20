@@ -111,11 +111,11 @@ if (!empty($property_ids)) {
 		if (!empty($price))
 		{
 			if (!empty($price_prefix)) {
-				$property_price='<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+				$property_price='<span class="property-price-prefix">' . $price_prefix . ' </span>';
 			}
 			$property_price.=ere_get_format_money( $price_short,$price_unit );
 			if (!empty($price_postfix)) {
-				$property_price.='<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+				$property_price.='<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
 			}
 		}
 		else
@@ -124,7 +124,7 @@ if (!empty($property_ids)) {
 		}
 
 		$property_item .= '<div class="property-item-content">
-								<h4 class="property-title fs-18"><a href="' . $property_link . '" title="' . get_the_title() . '">' . get_the_title() . '</a></h4>
+								<h2 class="property-title"><a href="' . $property_link . '" title="' . get_the_title() . '">' . get_the_title() . '</a></h2>
 								<div class="property-info">
 									'.$property_price.'
 									<div class="property-location" title="' . $property_address . '">

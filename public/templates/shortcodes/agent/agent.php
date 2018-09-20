@@ -190,7 +190,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 					?>
 					<div class="agent-item <?php echo esc_attr($gf_item_wrap) ?>">
 						<div class="agent-item-inner">
-							<div class="agent-avatar text-center">
+							<div class="agent-avatar">
 								<a title="<?php echo esc_attr($agent_name) ?>"
 								   href="<?php echo esc_url($agent_link) ?>"><img width="<?php echo esc_attr($width) ?>"
 									 height="<?php echo esc_attr($height) ?>"
@@ -202,11 +202,11 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 							<div class="agent-content">
 							<div class="agent-info">
 								<?php if (!empty($agent_name)): ?>
-									<h4 class="mg-bottom-0"><a title="<?php echo esc_attr($agent_name) ?>"
+									<h2 class="agent-name"><a title="<?php echo esc_attr($agent_name) ?>"
 															   href="<?php echo esc_url($agent_link) ?>"><?php echo esc_html($agent_name) ?></a>
-									</h4>
+									</h2>
 								<?php endif; ?>
-								<span class="fw-normal"><?php
+								<span><?php
 									$ere_property = new ERE_Property();
 									$total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_user_id);
 									printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));

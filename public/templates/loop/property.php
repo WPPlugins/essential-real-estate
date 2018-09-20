@@ -162,18 +162,18 @@ if($property_featured)
         </div>
         <div class="property-item-content">
             <div class="property-heading">
-                <h4 class="property-title fs-18"><a href="<?php echo esc_url($property_link); ?>"
+                <h2 class="property-title"><a href="<?php echo esc_url($property_link); ?>"
                                                     title="<?php the_title(); ?>"><?php the_title() ?></a>
-                </h4>
+                </h2>
                 <?php if (!empty($price)): ?>
                     <div class="property-price">
                         <span>
                             <?php if (!empty($price_prefix)) {
-                                echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
                             } ?>
                             <?php echo ere_get_format_money($price_short,$price_unit) ?>
                             <?php if (!empty($price_postfix)) {
-                                echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
                             } ?>
                         </span>
                     </div>
@@ -185,7 +185,7 @@ if($property_featured)
             </div>
             <?php if ($property_types): ?>
                 <div class="property-type">
-                    <i class="fa fa-tag accent-color"></i>
+                    <i class="fa fa-tag"></i>
                     <?php foreach ($property_types as $type): ?>
                         <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
                            title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_html($type->name); ?> </span></a>
@@ -204,7 +204,7 @@ if($property_featured)
                 }
                 ?>
                 <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
-                    <i class="fa fa-map-marker accent-color"></i>
+                    <i class="fa fa-map-marker"></i>
                     <a target="_blank"
                        href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
                 </div>
@@ -212,7 +212,7 @@ if($property_featured)
             <div class="property-element-inline">
                 <?php if ($property_types): ?>
                     <div class="property-type-list">
-                        <i class="fa fa-tag accent-color"></i>
+                        <i class="fa fa-tag"></i>
                         <?php foreach ($property_types as $type): ?>
                             <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
                                title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_html($type->name); ?> </span></a>
@@ -222,14 +222,14 @@ if($property_featured)
                 <?php if (!empty($agent_name)): ?>
                     <div class="property-agent">
                         <?php echo !empty($agent_link) ? ('<a href="' . esc_url($agent_link) . '" title="' . esc_attr($agent_name) . '">') : ''; ?>
-                        <i class="fa fa-user accent-color"></i>
+                        <i class="fa fa-user"></i>
                         <span><?php echo esc_html($agent_name) ?></span>
                         <?php echo !empty($agent_link) ? ('</a>') : ''; ?>
                     </div>
                 <?php endif; ?>
                 <div
                     class="property-date">
-                    <i class="fa fa-calendar accent-color"></i>
+                    <i class="fa fa-calendar"></i>
                     <?php
                     $get_the_time=get_the_time('U');
                     $current_time=current_time('timestamp');

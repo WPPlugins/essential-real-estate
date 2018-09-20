@@ -15,7 +15,7 @@ $property_map_address = isset($property_location['address']) ? $property_locatio
 list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $property_location['location'] ) : array('', '');
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Location', 'essential-real-estate' ); ?></h2>
     </div>
     <div class="property-fields property-location row">
@@ -116,7 +116,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
 
 </div>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Google Map Location', 'essential-real-estate' ); ?></h2>
     </div>
     <div class="property-fields property-location row">

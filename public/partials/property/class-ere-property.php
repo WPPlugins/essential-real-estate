@@ -85,7 +85,7 @@ if (!class_exists('ERE_Property')) {
         {
             $nonce = $_REQUEST['nonce'];
             if (!wp_verify_nonce($nonce, 'property_allow_upload')) {
-                $ajax_response = array('success' => false, 'reason' => 'Security check failed!');
+                $ajax_response = array('success' => false, 'reason' => esc_html__('Security check failed!', 'essential-real-estate'));
                 echo json_encode($ajax_response);
                 wp_die();
             }
@@ -120,7 +120,7 @@ if (!class_exists('ERE_Property')) {
                 wp_die();
 
             } else {
-                $ajax_response = array('success' => false, 'reason' => 'Image upload failed!');
+                $ajax_response = array('success' => false, 'reason' => esc_html__('Image upload failed!', 'essential-real-estate'));
                 echo json_encode($ajax_response);
                 wp_die();
             }
@@ -130,7 +130,7 @@ if (!class_exists('ERE_Property')) {
         {
             $nonce = $_REQUEST['nonce'];
             if (!wp_verify_nonce($nonce, 'property_allow_upload')) {
-                $ajax_response = array('success' => false, 'reason' => 'Security check failed!');
+                $ajax_response = array('success' => false, 'reason' => esc_html__('Security check failed!', 'essential-real-estate'));
                 echo json_encode($ajax_response);
                 wp_die();
             }
@@ -169,7 +169,7 @@ if (!class_exists('ERE_Property')) {
                 wp_die();
 
             } else {
-                $ajax_response = array('success' => false, 'reason' => 'Document upload failed!');
+                $ajax_response = array('success' => false, 'reason' => esc_html__('Document upload failed!', 'essential-real-estate'));
                 echo json_encode($ajax_response);
                 wp_die();
             }

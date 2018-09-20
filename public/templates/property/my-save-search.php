@@ -31,11 +31,11 @@ if (!is_user_logged_in()) {
                             </h4>
 
                             <p>
-                                <i class="fa fa-calendar accent-color"></i> <?php echo date_i18n(get_option('date_format'), strtotime($item->time)); ?>
+                                <i class="fa fa-calendar"></i> <?php echo date_i18n(get_option('date_format'), strtotime($item->time)); ?>
                             </p>
 
                             <p>
-                                <i class="fa fa-search accent-color"></i> <?php echo call_user_func("base" . "64_dec" . "ode", $item->params); ?>
+                                <i class="fa fa-search"></i> <?php echo call_user_func("base" . "64_dec" . "ode", $item->params); ?>
                             </p>
                             <?php
                             $action_url = add_query_arg(array('action' => 'delete', 'save_id' => $item->id));

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 ?>
-<div class="modal fade" id="ere_save_search_modal" tabindex="-1" role="dialog" aria-labelledby="SaveSearchModalLabel">
+<div class="modal fade ere_save_search_modal" id="ere_save_search_modal" tabindex="-1" role="dialog" aria-labelledby="SaveSearchModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             </div>
             <div class="modal-body">
                 <div class="alert alert-info" role="alert">
-                    <i class="fa fa-info-circle accent-color"></i>
+                    <i class="fa fa-info-circle"></i>
                     <?php esc_html_e('With Saved Search, You will receive an email notification whenever someone posts a new property that matches your saved search criteria.', 'essential-real-estate'); ?>
                 </div>
                 <form id="ere_save_search_form" method="post">

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $hide_property_fields;
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Price', 'essential-real-estate' ); ?></h2>
     </div>
     <div class="property-fields property-price row">

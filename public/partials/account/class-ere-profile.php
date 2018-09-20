@@ -16,7 +16,7 @@ if (!class_exists('ERE_Profile')) {
             // Verify Nonce
             $nonce = $_REQUEST['nonce'];
             if (!wp_verify_nonce($nonce, 'ere_allow_upload_nonce')) {
-                $ajax_response = array('success' => false, 'reason' => 'Security check failed!');
+                $ajax_response = array('success' => false, 'reason' => esc_html__('Security check failed!', 'essential-real-estate'));
                 echo json_encode($ajax_response);
                 wp_die();
             }
@@ -51,7 +51,7 @@ if (!class_exists('ERE_Profile')) {
                 wp_die();
 
             } else {
-                $ajax_response = array('success' => false, 'reason' => 'Image upload failed!');
+                $ajax_response = array('success' => false, 'reason' => esc_html__('Image upload failed!!', 'essential-real-estate'));
                 echo json_encode($ajax_response);
                 wp_die();
             }
@@ -308,7 +308,7 @@ if (!class_exists('ERE_Profile')) {
                 wp_delete_post($agent_id);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_agent_id', '');
             }
-            $ajax_response = array('success' => true, 'message' => 'Success!');
+            $ajax_response = array('success' => true, 'message' => esc_html__('Success!', 'essential-real-estate'));
             echo json_encode($ajax_response);
             wp_die();
         }
@@ -395,15 +395,15 @@ if (!class_exists('ERE_Profile')) {
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_website_url', $agent_website_url);
                     update_post_meta($agent_id, '_thumbnail_id', $author_picture_id);
                     if ($auto_approved_agent != 1) {
-                        $ajax_response = array('success' => true, 'message' => 'You have successfully registered and is pending approval by an admin!');
+                        $ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered and is pending approval by an admin!', 'essential-real-estate'));
                     } else {
-                        $ajax_response = array('success' => true, 'message' => 'You have successfully registered!');
+                        $ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered!', 'essential-real-estate'));
                     }
                 } else {
-                    $ajax_response = array('success' => true, 'message' => 'Failed!');
+                    $ajax_response = array('success' => true, 'message' => esc_html__('Failed!', 'essential-real-estate'));
                 }
             } else {
-                $ajax_response = array('success' => false, 'message' => 'Failed!');
+                $ajax_response = array('success' => false, 'message' => esc_html__('Failed!', 'essential-real-estate'));
             }
             echo json_encode($ajax_response);
             wp_die();

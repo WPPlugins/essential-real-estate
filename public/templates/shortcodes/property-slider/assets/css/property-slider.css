@@ -12,7 +12,7 @@
 .ere-property-slider .property-inner .property-main-info {
 	display: inline-block;
 }
-.ere-property-slider .property-inner .property-main-info .property-heading h4 {
+.ere-property-slider .property-inner .property-main-info .property-heading h2 {
 	font-weight: 500;
 	display: inline-block;
 	overflow: hidden;
@@ -77,7 +77,7 @@
 	padding: 19px 20px 10px 23px;
 	background-color: rgba(34, 34, 34, 0.9);
 }
-.ere-property-slider.navigation-middle .property-inner .property-main-info .property-heading h4 {
+.ere-property-slider.navigation-middle .property-inner .property-main-info .property-heading h2 {
 	font-size: 32px;
 	position: relative;
 	top: -5px;
@@ -198,7 +198,7 @@
 	background-color: rgba(0, 0, 0, 0.6);
 	padding: 35px 15px 23px;
 }
-.ere-property-slider.pagination-image .property-inner .property-main-info .property-heading h4 {
+.ere-property-slider.pagination-image .property-inner .property-main-info .property-heading h2 {
 	margin-top: 2px;
 	font-size: 48px;
 	margin-bottom: -7px;

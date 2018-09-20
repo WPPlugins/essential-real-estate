@@ -57,19 +57,13 @@ $property_content_attributes[] = 'data-layout="filter"';
 <?php $filter_id = rand(); ?>
 <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) :
     $heading_class=$color_scheme.' '. $heading_text_align;
-    if (!empty($heading_sub_title))
-    {
-        $heading_class.=' ere-heading-sub';
-    }
     ?>
-    <div
-        class="ere-heading mg-bottom-60 sm-mg-bottom-40 <?php echo esc_attr($heading_class); ?>">
-        <span></span>
-        <?php if (!empty($heading_sub_title)): ?>
-            <p><?php echo esc_html($heading_sub_title); ?></p>
-        <?php endif; ?>
+    <div class="ere-heading <?php echo esc_attr($heading_class); ?>">
         <?php if (!empty($heading_title)): ?>
             <h2><?php echo esc_html($heading_title); ?></h2>
+        <?php endif; ?>
+        <?php if (!empty($heading_sub_title)): ?>
+            <p><?php echo esc_html($heading_sub_title); ?></p>
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -190,11 +184,11 @@ $property_content_attributes[] = 'data-layout="filter"';
                                     <?php if (!empty($price)): ?>
                                         <span class="property-price">
                                             <?php if (!empty($price_prefix)) {
-                                                echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                                echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
                                             } ?>
                                             <?php echo ere_get_format_money($price_short,$price_unit) ?>
                                             <?php if (!empty($price_postfix)) {
-                                                echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                                echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
                                             } ?>
                                         </span>
                                     <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
@@ -206,7 +200,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                     <div class="property-info-inner">
                                         <div class="property-id">
                                             <div class="property-info-item-inner">
-                                                <span class="fa fa-barcode accent-color"></span>
+                                                <span class="fa fa-barcode"></span>
 
                                                 <div class="content-property-info">
                                                     <p class="property-info-value"><?php
@@ -228,7 +222,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                         <?php if (!empty($property_size)): ?>
                                             <div class="property-area">
                                                 <div class="property-info-item-inner">
-                                                    <span class="fa fa-arrows accent-color"></span>
+                                                    <span class="fa fa-arrows"></span>
 
                                                     <div class="content-property-info">
                                                         <p class="property-info-value"><?php
@@ -246,7 +240,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                         <?php if (!empty($property_bedrooms)): ?>
                                             <div class="property-bedrooms">
                                                 <div class="property-info-item-inner">
-                                                    <span class="fa fa-hotel accent-color"></span>
+                                                    <span class="fa fa-hotel"></span>
 
                                                     <div class="content-property-info">
                                                         <p class="property-info-value"><?php echo esc_html($property_bedrooms) ?></p>
@@ -261,7 +255,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                         <?php if (!empty($property_bathrooms)): ?>
                                             <div class="property-bathrooms">
                                                 <div class="property-info-item-inner">
-                                                    <span class="fa fa-bath accent-color"></span>
+                                                    <span class="fa fa-bath"></span>
 
                                                     <div class="content-property-info">
                                                         <p class="property-info-value"><?php echo esc_html($property_bathrooms) ?></p>

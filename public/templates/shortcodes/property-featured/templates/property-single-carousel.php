@@ -28,19 +28,14 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 ?>
 <?php if($include_heading) :
 	$heading_class=$color_scheme.' '. $heading_text_align;
-	if ( ! empty( $heading_sub_title ) )
-	{
-		$heading_class.=' ere-heading-sub';
-	}
 	?>
 	<div
-		class="ere-heading mg-bottom-60 sm-mg-bottom-40 <?php echo esc_attr($heading_class); ?>">
-		<span></span>
-		<?php if ( ! empty( $heading_sub_title ) ): ?>
-			<p><?php echo esc_html( $heading_sub_title ); ?></p>
-		<?php endif; ?>
+		class="ere-heading <?php echo esc_attr($heading_class); ?>">
 		<?php if ( ! empty( $heading_title ) ): ?>
 			<h2><?php echo esc_html( $heading_title ); ?></h2>
+		<?php endif; ?>
+		<?php if ( ! empty( $heading_sub_title ) ): ?>
+			<p><?php echo esc_html( $heading_sub_title ); ?></p>
 		<?php endif; ?>
 	</div>
 <?php endif; ?>
@@ -125,17 +120,17 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 							</div>
 							<div class="property-item-content col-md-6">
 								<div class="property-heading">
-									<h4><a href="<?php echo esc_url( $property_link ); ?>"
-									       title="<?php the_title(); ?>"><?php the_title(); ?></a></h4>
+									<h2><a href="<?php echo esc_url( $property_link ); ?>"
+									       title="<?php the_title(); ?>"><?php the_title(); ?></a></h2>
 
 											<?php if ( ! empty( $price ) ): ?>
 												<span class="property-price">
 													<?php if (!empty($price_prefix)) {
-														echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+														echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
 													} ?>
 													<?php echo ere_get_format_money($price_short,$price_unit) ?>
 													<?php if (!empty($price_postfix)) {
-														echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+														echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
 													} ?>
 												</span>
 											<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
@@ -163,7 +158,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 											$google_map_address_url = "http://maps.google.com/?q=" . $property_address;
 										}?>
 										<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
-											<i class="fa fa-map-marker accent-color"></i>
+											<i class="fa fa-map-marker"></i>
 											<a target="_blank"
 											   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
 										</div>
@@ -178,7 +173,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 									<div class="property-info-inner">
 										<div class="property-id">
 											<div class="property-info-item-inner">
-												<span class="fa fa-barcode accent-color"></span>
+												<span class="fa fa-barcode"></span>
 												<div class="content-property-info">
 													<p class="property-info-value"><?php
 														$property_identity  = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ][0] : '';
@@ -198,7 +193,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 										<?php if ( ! empty( $property_size ) ): ?>
 											<div class="property-area">
 												<div class="property-info-item-inner">
-													<span class="fa fa-arrows accent-color"></span>
+													<span class="fa fa-arrows"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo ere_get_format_number( $property_size ) ?>
 																<span><?php
@@ -213,7 +208,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 										<?php if ( ! empty( $property_bedrooms ) ): ?>
 											<div class="property-bedrooms">
 												<div class="property-info-item-inner">
-													<span class="fa fa-hotel accent-color"></span>
+													<span class="fa fa-hotel"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 														<p class="property-info-title"><?php
@@ -226,7 +221,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 										<?php if ( ! empty( $property_bathrooms ) ): ?>
 											<div class="property-bathrooms">
 												<div class="property-info-item-inner">
-													<span class="fa fa-bath accent-color"></span>
+													<span class="fa fa-bath"></span>
 													<div class="content-property-info">
 														<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 														<p class="property-info-title"><?php

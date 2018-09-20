@@ -131,11 +131,11 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 		if (!empty($price))
 		{
 			if (!empty($price_prefix)) {
-				$property_price='<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+				$property_price='<span class="property-price-prefix">' . $price_prefix . ' </span>';
 			}
 			$property_price.=ere_get_format_money( $price_short,$price_unit );
 			if (!empty($price_postfix)) {
-				$property_price.='<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+				$property_price.='<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
 			}
 		}
 		else
@@ -148,7 +148,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
             '<div class="item-body">' +
             '<a href="<?php echo esc_url($link) ?>" class="title-marker"><?php echo esc_attr($title) ?></a>' +
             '<div class="price-marker"><?php echo wp_kses_post($property_price); ?></div>' +
-            '<div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker accent-color"></i><?php echo esc_html($property_address) ?></div>' +
+            '<div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker"></i><?php echo esc_html($property_address) ?></div>' +
             '</div>' +
             '</div>' +
             '</div>';

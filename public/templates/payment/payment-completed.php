@@ -43,23 +43,21 @@ if (isset($_GET['payment_method']) && $_GET['payment_method'] == 1) {
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
-                <div class="ere-heading mg-bottom-40">
+                <div class="ere-heading">
                     <h2><?php echo ere_get_option('thankyou_title_wire_transfer',''); ?></h2>
                 </div>
-                <div class="mg-bottom-40"><?php echo ere_get_option('thankyou_content_wire_transfer',''); ?></div>
+                <div class="ere-thankyou-content"><?php echo ere_get_option('thankyou_content_wire_transfer',''); ?></div>
                 <a href="<?php echo ere_get_permalink('my_properties'); ?>"
                    class="btn btn-primary"> <?php esc_html_e('Go to Dashboard', 'essential-real-estate'); ?> </a>
             </div>
         </div>
     <?php else: ?>
-        <div class="text-center">
-            <div class="ere-heading text-center mg-bottom-40">
-                <h2><?php echo ere_get_option('thankyou_title',''); ?></h2>
-            </div>
-            <div class="mg-bottom-40"><?php echo ere_get_option('thankyou_content',''); ?></div>
-            <a href="<?php echo ere_get_permalink('my_properties'); ?>"
-               class="btn btn-primary"> <?php esc_html_e('Go to Dashboard', 'essential-real-estate'); ?> </a>
+        <div class="ere-heading">
+            <h2><?php echo ere_get_option('thankyou_title',''); ?></h2>
         </div>
+        <div class="ere-thankyou-content"><?php echo ere_get_option('thankyou_content',''); ?></div>
+        <a href="<?php echo ere_get_permalink('my_properties'); ?>"
+           class="btn btn-primary"> <?php esc_html_e('Go to Dashboard', 'essential-real-estate'); ?> </a>
     <?php endif;
     do_action('ere_after_payment_completed');
     ?>

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
-    <input type="text" class="ere-location form-control search-field" data-default-value=""
+    <input type="text" class="form-control search-field" data-default-value=""
            value="<?php echo esc_attr($request_title); ?>"
            name="title"
            placeholder="<?php esc_html_e('Title', 'essential-real-estate') ?>">

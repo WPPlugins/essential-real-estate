@@ -17,7 +17,7 @@ $additional_feature_title = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
 $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'additional_feature_value', true);
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Details', 'essential-real-estate' ); ?></h2>
     </div>
     <div class="property-fields property-detail row">

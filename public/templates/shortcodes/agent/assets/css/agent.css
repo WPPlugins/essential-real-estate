@@ -1,18 +1,18 @@
-.ere-agent h4 {
+.ere-agent h2 {
 	margin-top: 0;
 	font-size: 18px;
 	font-weight: 500;
 }
-.ere-agent h4 a {
+.ere-agent h2 a {
 	color: #fff;
 	border: none;
 	text-decoration: none;
-	-webkit-transition: all .3s;
-	-moz-transition: all .3s;
-	-o-transition: all .3s;
-	transition: all .3s;
+	-webkit-transition: all 0.3s;
+	-moz-transition: all 0.3s;
+	-o-transition: all 0.3s;
+	transition: all 0.3s;
 }
-.ere-agent h4 a:hover {
+.ere-agent h2 a:hover {
 	color: #fb6a19;
 }
 .ere-agent:not(.agent-list) .paging-navigation {
@@ -21,10 +21,6 @@
 }
 .ere-agent span {
 	font-weight: 400;
-}
-.ere-agent p {
-	font-size: 12px;
-	line-height: 2;
 }
 .ere-agent .agent-item {
 	position: relative;
@@ -51,10 +47,10 @@
 .ere-agent .agent-social a i {
 	font-size: 13px;
 	line-height: 35px;
-	-webkit-transition: all .3s;
-	-moz-transition: all .3s;
-	-o-transition: all .3s;
-	transition: all .3s;
+	-webkit-transition: all 0.3s;
+	-moz-transition: all 0.3s;
+	-o-transition: all 0.3s;
+	transition: all 0.3s;
 }
 .ere-agent.agent-slider .agent-item {
 	margin-bottom: -17.5px;
@@ -96,7 +92,7 @@
 .ere-agent.agent-list .agent-social a:hover i {
 	color: #fb6a19;
 }
-.ere-agent.agent-list h4 a {
+.ere-agent.agent-list h2 a {
 	color: #222;
 }
 .ere-agent.agent-list .agent-avatar {
@@ -151,6 +147,9 @@
 }
 .ere-agent .agent-paging-wrap {
 	clear: both;
+}
+.ere-agent .agent-total-properties {
+	font-weight: 400;
 }
 @media (min-width: 600px) {
 	.ere-agent.agent-list .agent-avatar-bg {

@@ -20,21 +20,21 @@ $property_price_prefix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . '
 $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
 
 ?>
-<div class="property-info-header property-info-action mg-bottom-60 sm-mg-bottom-40">
+<div class="single-property-element property-info-header property-info-action">
 	<div class="property-main-info">
 		<div class="property-heading">
 			<?php if ( ! empty( $property_title ) ): ?>
-				<h4><?php the_title(); ?></h4>
+				<h2><?php the_title(); ?></h2>
 			<?php endif; ?>
 			<div class="property-info-block-inline">
 				<div>
 					<?php if (!empty( $property_price ) ): ?>
 						<span class="property-price">
-						<?php if(!empty( $property_price_prefix )) {echo '<span class="property-price-prefix fs-14 accent-color">'.$property_price_prefix.' </span>';} ?>
+						<?php if(!empty( $property_price_prefix )) {echo '<span class="property-price-prefix">'.$property_price_prefix.' </span>';} ?>
 						<?php
 						echo ere_get_format_money( $property_price_short,$property_price_unit );
 						?>
-						<?php if(!empty( $property_price_postfix )) {echo '<span class="property-price-postfix fs-14 accent-color"> / '.$property_price_postfix.'</span>';} ?>
+						<?php if(!empty( $property_price_postfix )) {echo '<span class="property-price-postfix"> / '.$property_price_postfix.'</span>';} ?>
 					</span>
 					<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
 						<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
@@ -62,7 +62,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 					}
 					?>
 					<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
-						<i class="fa fa-map-marker accent-color"></i>
+						<i class="fa fa-map-marker"></i>
 						<a target="_blank"
 						   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_attr($property_address) ?></span></a>
 					</div>
@@ -72,7 +72,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 	</div>
 	<div class="property-info">
 		<div class="property-id">
-			<span class="fa fa-barcode accent-color"></span>
+			<span class="fa fa-barcode"></span>
 			<div class="content-property-info">
 				<p class="property-info-value"><?php
 					if(!empty($property_identity))
@@ -89,7 +89,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 		</div>
 		<?php if ( ! empty( $property_size ) ): ?>
 			<div class="property-area">
-				<span class="fa fa-arrows accent-color"></span>
+				<span class="fa fa-arrows"></span>
 				<div class="content-property-info">
 					<p class="property-info-value"><?php
 						echo ere_get_format_number( $property_size ); ?>
@@ -103,7 +103,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 		<?php endif; ?>
 		<?php if ( ! empty( $property_bedrooms ) ): ?>
 			<div class="property-bedrooms">
-				<span class="fa fa-hotel accent-color"></span>
+				<span class="fa fa-hotel"></span>
 				<div class="content-property-info">
 					<p class="property-info-value"><?php echo esc_html( $property_bedrooms ) ?></p>
 					<p class="property-info-title"><?php
@@ -114,7 +114,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 		<?php endif; ?>
 		<?php if ( ! empty( $property_bathrooms ) ): ?>
 			<div class="property-bathrooms">
-				<span class="fa fa-bath accent-color"></span>
+				<span class="fa fa-bath"></span>
 				<div class="content-property-info">
 					<p class="property-info-value"><?php echo esc_html( $property_bathrooms ) ?></p>
 					<p class="property-info-title"><?php

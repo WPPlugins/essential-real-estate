@@ -433,14 +433,14 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
         </div>
         <?php ere_get_template('global/save-search-modal.php',array('parameters'=>$parameters,'search_query'=>$search_query));
     endif; ?>
-    <div class="ere-archive-property mg-top-60">
-        <div class="above-archive-property mg-bottom-60 sm-mg-bottom-40">
+    <div class="ere-archive-property">
+        <div class="above-archive-property">
             <div class="ere-heading">
-                <span></span>
-                <h2><?php printf( _n( '%s Property', '%s Properties', $total_post, 'essential-real-estate' ), ere_get_format_number( $total_post ) ); ?></h2>
+                <h2><?php esc_html_e('Results', 'essential-real-estate') ?>
+                    <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
             </div>
-            <div class="archive-property-action">
-                <div class="sort-property property-dropdown">
+            <div class="archive-property-action sort-view-property">
+                <div class="sort-property property-filter property-dropdown">
                     <span class="property-filter-placeholder"><?php esc_html_e( 'Sort By', 'essential-real-estate' ); ?></span>
                     <ul>
                         <li><a data-sortby="default" href="<?php

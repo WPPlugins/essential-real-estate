@@ -78,65 +78,65 @@ if (!empty($logo_src)) :
                  title="<?php echo esc_attr($agency_term->name) ?>">
         </div>
     </div>
-    <div class="agency-content col-md-5 col-sm-7 xs-pd-top-60">
+    <div class="agency-content col-md-5 col-sm-7 xs-pd-top-40">
     <?php else: ?>
     <div class="agency-content col-md-8 col-sm-12">
 <?php endif; ?>
-    <div class="agency-content-top agency-title mg-bottom-25">
+    <div class="agency-content-top">
         <?php if (!empty($agency_term->name)): ?>
-            <h2 class="fs-32 fw-semi-bold heading-color mg-bottom-10"><?php echo esc_html($agency_term->name) ?></h2>
+            <h2 class="agency-title"><?php echo esc_html($agency_term->name) ?></h2>
         <?php endif; ?>
         <?php if (!empty($agency_address)): ?>
-            <div class="agency-address fw-medium fs-16">
+            <div class="agency-address">
                 <span><?php echo esc_html($agency_address) ?></span>
             </div>
         <?php endif; ?>
     </div>
-    <div class="agency-data fw-medium mg-bottom-30">
+    <div class="agency-data">
         <div class="agency-data-item agency-data-property">
-                    <span class="agency-data-item-title accent-color"><?php esc_html_e('Properties', 'essential-real-estate'); ?>: </span>
+                    <span class="agency-data-item-title"><?php esc_html_e('Properties', 'essential-real-estate'); ?>: </span>
             <span><?php echo esc_html($total_property) ?></span>
         </div>
         <div class="agency-data-item agency-data-agent">
-            <span class="agency-data-item-title accent-color"><?php esc_html_e('Agents', 'essential-real-estate'); ?>: </span>
+            <span class="agency-data-item-title"><?php esc_html_e('Agents', 'essential-real-estate'); ?>: </span>
             <span><?php echo esc_html($agency_term->count) ?></span>
         </div>
         <?php if (!empty($agency_licenses)): ?>
             <div class="agency-data-item agency-data-licenses">
-                <span class="agency-data-item-title accent-color"><?php esc_html_e('Licenses', 'essential-real-estate'); ?>: </span>
+                <span class="agency-data-item-title"><?php esc_html_e('Licenses', 'essential-real-estate'); ?>: </span>
                 <span><?php echo esc_html($agency_licenses) ?></span>
             </div>
         <?php endif; ?>
     </div>
-    <div class="agency-contact fw-normal">
+    <div class="agency-contact">
         <div class="agency-info">
             <?php if (!empty($agency_office_number)): ?>
                 <div class="agency-info-item agency-office-number">
-                    <i class="fa fa-phone accent-color"></i><strong class="agency-info-title"><?php esc_html_e('Phone', 'essential-real-estate') ?>: </strong>
+                    <i class="fa fa-phone"></i><strong class="agency-info-title"><?php esc_html_e('Phone', 'essential-real-estate') ?>: </strong>
                     <span class="agency-info-value"><?php echo esc_attr($agency_office_number) ?></span>
                 </div>
             <?php endif; ?>
             <?php if (!empty($agency_mobile_number)): ?>
                 <div class="agency-info-item agency-mobile-number">
-                    <i class="fa fa-mobile-phone accent-color"></i><strong class="agency-info-title"><?php esc_html_e('Mobile', 'essential-real-estate') ?>: </strong>
+                    <i class="fa fa-mobile-phone"></i><strong class="agency-info-title"><?php esc_html_e('Mobile', 'essential-real-estate') ?>: </strong>
                     <span class="agency-info-value"><?php echo esc_attr($agency_mobile_number) ?></span>
                 </div>
             <?php endif; ?>
             <?php if (!empty($agency_fax_number)): ?>
                 <div class="agency-info-item agency-fax-number">
-                    <i class="fa fa-print accent-color"></i><strong class="agency-info-title"><?php esc_html_e('Fax', 'essential-real-estate') ?>: </strong>
+                    <i class="fa fa-print"></i><strong class="agency-info-title"><?php esc_html_e('Fax', 'essential-real-estate') ?>: </strong>
                     <span class="agency-info-value"><?php echo esc_attr($agency_fax_number) ?></span>
                 </div>
             <?php endif; ?>
             <?php if (!empty($agency_website_url)): ?>
                 <div class="agency-info-item agency-website">
-                    <i class="fa fa-external-link-square accent-color"></i><strong class="agency-info-title"><?php esc_html_e('Website', 'essential-real-estate') ?>: </strong>
+                    <i class="fa fa-external-link-square "></i><strong class="agency-info-title"><?php esc_html_e('Website', 'essential-real-estate') ?>: </strong>
                     <a href="<?php echo esc_url($agency_website_url) ?>" title="" class="agency-info-value"><?php echo esc_url($agency_website_url) ?></a>
                 </div>
             <?php endif; ?>
             <?php if (!empty($agency_email)): ?>
                 <div class="agency-info-item agency-email">
-                    <i class="fa fa-envelope accent-color"></i><strong class="agency-info-title"><?php esc_html_e('Email', 'essential-real-estate') ?>: </strong>
+                    <i class="fa fa-envelope"></i><strong class="agency-info-title"><?php esc_html_e('Email', 'essential-real-estate') ?>: </strong>
                     <span class="agency-info-value"><?php echo esc_attr($agency_email) ?></span>
                 </div>
             <?php endif; ?>
@@ -190,11 +190,9 @@ if (!empty($logo_src)) :
         <?php endif; ?>
     </div>
     </div>
-    <div class="contact-agency col-md-4 col-sm-12 sm-pd-top-60">
-        <div class="contact-agency-title">
-            <h4 class="uppercase fw-semi-bold fs-18 mg-bottom-30"><i
-                    class="icon-mail-envelope-open6 accent-color"></i> <?php esc_html_e('Contact Agency', 'essential-real-estate'); ?>
-            </h4>
+    <div class="contact-agency col-md-4 col-sm-12 sm-pd-top-40">
+        <div class="ere-heading-style2 contact-agency-title">
+            <h2><?php esc_html_e('Contact Agency', 'essential-real-estate'); ?></h2>
         </div>
         <form method="post" enctype="multipart/form-data" action="#" id="contact-agent-form">
             <input type="hidden" name="target_email" value="<?php echo esc_attr($agency_email); ?>">
@@ -238,7 +236,7 @@ if (!empty($logo_src)) :
     </div>
     </div>
 <?php $enable_property_of_agency = ere_get_option('enable_property_of_agency', '1'); ?>
-    <div class="agency-details-tab mg-top-45 pd-bottom-60 sm-pd-bottom-40">
+    <div class="agency-details-tab">
         <ul class="nav nav-tabs" id="ere-agency-details-tabs">
             <?php if (!empty($agency_content)): ?>
                 <li class="active"><a data-toggle="tab"
@@ -309,7 +307,7 @@ if (!empty($logo_src)) :
                 <?php
                 list($lat, $lng) = explode(',', $agency_map_address['location']);
                 $map_shortcode = '[ere_property_map map_style="normal"
-                            lat="' . $lat . '" lng="' . $lng . '" map_height=""400px]';
+                            lat="' . $lat . '" lng="' . $lng . '" map_height="400px"]';
                 echo do_shortcode($map_shortcode);
                 ?>
             </div>

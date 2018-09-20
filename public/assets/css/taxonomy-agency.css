@@ -96,7 +96,7 @@
 	z-index: 2;
 }
 .agency-details-tab .tab-content > .tab-pane {
-	padding: 30px 30px 60px;
+	padding: 30px;
 	background-color: #fff;
 }
 @media (max-width: 767px) {
@@ -124,4 +124,36 @@
 }
 .ere-agency-single-wrap .panel-title>a{
 	display: block;
+}
+.agency-content-top
+{
+	margin-bottom: 25px;
+}
+.agency-title
+{
+	font-size: 21px;
+	text-transform: uppercase;
+	margin-bottom: 10px;
+}
+.agency-data-item-title
+{
+	font-weight: bold;
+}
+.agency-data
+{
+	margin-bottom: 30px;
+}
+.agency-agent,.agency-details-tab
+{
+	margin-top: 60px;
+}
+.agency-details-tab
+{
+	padding-bottom: 30px;
+}
+@media (max-width: 768px) {
+	.agency-agent,.agency-details-tab
+	{
+		margin-top: 40px;
+	}
 }

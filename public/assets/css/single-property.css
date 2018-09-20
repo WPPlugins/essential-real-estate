@@ -167,13 +167,13 @@
 	padding: 19px 20px 10px 23px;
 	background-color: rgba(34, 34, 34, 0.9);
 }
-.property-info-action .property-main-info .property-heading h4 {
+.property-info-action .property-main-info .property-heading h2 {
 	position: relative;
 	top: -5px;
 	max-height: 48px;
 	overflow: hidden;
 	margin-bottom: -5px;
-	font-size: 40px;
+	font-size: 35px;
 	font-weight: 500;
 	color: #fff;
 	display: inline-block;
@@ -737,7 +737,7 @@ ul.walkscore-list li:last-child
 {
 	position: absolute;
 	right: 0;
-	top: -50px;
+	top: 0;
 }
 .single-property-area .property-location ul{
 	list-style-type: none;
@@ -1088,4 +1088,23 @@ ul.walkscore-list li:last-child
 }
 .content-single-property .panel-title>a{
 	display: block;
+}
+.single-property-element
+{
+	margin-bottom: 60px;
+}
+@media screen and (max-width: 768px) {
+	.single-property-element
+	{
+		margin-bottom: 40px;
+	}
+}
+.single-property-element .agent-info
+{
+	margin-bottom: 15px;
+}
+.single-property-element .agent-info i
+{
+	width: 20px;
+	display: inline-block;
 }

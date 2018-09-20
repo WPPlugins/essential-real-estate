@@ -11,9 +11,8 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
 }
 ?>
 <div class="ere-package-wrap">
-    <div class="ere-heading ere-heading-sub text-center mg-bottom-60 sm-mg-bottom-40">
-        <span></span>
-        <h2 class="mg-bottom-0"><?php esc_html_e('Listing Packages', 'essential-real-estate') ?></h2>
+    <div class="ere-heading">
+        <h2><?php esc_html_e('Listing Packages', 'essential-real-estate') ?></h2>
         <p><?php esc_html_e('Please select a listing package', 'essential-real-estate') ?></p>
     </div>
     <div class="row">
@@ -76,10 +75,10 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
             ?>
             <div class="<?php echo esc_attr($css_class); ?>">
                 <div class="ere-package-item panel panel-default <?php echo esc_attr($is_featured); ?>">
-                    <div class="ere-package-title panel-heading text-center"><?php the_title(); ?></div>
+                    <div class="ere-package-title panel-heading"><?php the_title(); ?></div>
                     <ul class="list-group">
-                        <li class="list-group-item text-center">
-                            <h2 class="ere-package-price fs-50 fw-bold">
+                        <li class="list-group-item">
+                            <h2 class="ere-package-price">
                                 <?php
                                 if($package_price>0)
                                 {
@@ -113,7 +112,7 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
                         <li class="list-group-item"><span
                                 class="badge"><?php echo esc_html($package_num_featured_listings); ?></span><?php esc_html_e('Featured Listings', 'essential-real-estate') ?>
                         </li>
-                        <li class="list-group-item text-center">
+                        <li class="list-group-item ere-package-choose">
                             <a href="<?php echo esc_url($payment_process_link); ?>"
                                class="btn btn-primary"><?php esc_html_e('Choose', 'essential-real-estate'); ?></a>
                         </li>

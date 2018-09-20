@@ -171,18 +171,13 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
         <div class="navigation-wrap">
             <?php if ($include_heading) :
                 $heading_class=$color_scheme;
-                if (!empty($heading_sub_title))
-                {
-                    $heading_class.=' ere-heading-sub';
-                }
                 ?>
                 <div class="ere-heading <?php echo esc_attr($heading_class); ?>">
-                    <span></span>
-                    <?php if (!empty($heading_sub_title)): ?>
-                        <p><?php echo esc_html($heading_sub_title); ?></p>
-                    <?php endif; ?>
                     <?php if (!empty($heading_title)): ?>
                         <h2><?php echo esc_html($heading_title); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($heading_sub_title)): ?>
+                        <p><?php echo esc_html($heading_sub_title); ?></p>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
@@ -317,18 +312,18 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                     <?php endif; ?>
                             </div>
                             <div class="property-item-content">
-                                <h4 class="property-title fs-18"><a href="<?php echo esc_url($property_link); ?>"
+                                <h2 class="property-title"><a href="<?php echo esc_url($property_link); ?>"
                                                                     title="<?php the_title(); ?>"><?php the_title() ?></a>
-                                </h4>
+                                </h2>
                                 <?php if (!empty($price)): ?>
                                     <div class="property-price">
                                         <span>
                                             <?php if (!empty($price_prefix)) {
-                                                echo '<span class="property-price-prefix fs-12 accent-color">' . $price_prefix . ' </span>';
+                                                echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
                                             } ?>
                                             <?php echo ere_get_format_money($price_short,$price_unit) ?>
                                             <?php if (!empty($price_postfix)) {
-                                                echo '<span class="property-price-postfix fs-12 accent-color"> / ' . $price_postfix . '</span>';
+                                                echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
                                             } ?>
                                         </span>
                                     </div>
@@ -348,7 +343,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                         $google_map_address_url = "http://maps.google.com/?q=" . $property_address;
                                     }?>
                                     <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
-                                        <i class="fa fa-map-marker accent-color"></i>
+                                        <i class="fa fa-map-marker"></i>
                                         <a target="_blank"
                                            href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
                                     </div>

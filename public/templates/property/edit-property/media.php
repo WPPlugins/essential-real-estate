@@ -11,11 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $property_data,$hide_property_fields,$property_meta_data;
 ?>
 <div class="property-fields-wrap">
+    <div class="ere-heading-style2 property-fields-title">
+        <h2><?php esc_html_e( 'Property Media', 'essential-real-estate' ); ?></h2>
+    </div>
     <div class="property-fields property-media">
+        <label class="media-gallery-title"><?php esc_html_e( 'Photo Gallery', 'essential-real-estate' ); ?></label>
         <div class="ere-property-gallery">
-            <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-                <h2><?php esc_html_e( 'Photo Gallery', 'essential-real-estate' ); ?></h2>
-            </div>
             <div class="media-gallery">
                 <div class="row">
                     <div id="property_gallery_thumbs_container">
@@ -58,7 +59,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                     </div>
                 </div>
             </div>
-            <div id="ere_gallery_plupload_container" class="media-drag-drop mg-bottom-20">
+            <div id="ere_gallery_plupload_container" class="media-drag-drop">
                 <h4>
                     <i class="fa fa-cloud-upload"></i> <?php esc_html_e('Drag and drop file here', 'essential-real-estate'); ?>
                 </h4>
@@ -69,9 +70,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
             <div id="ere_gallery_errors_log"></div>
         </div>
         <?php if (!in_array("property_attachments", $hide_property_fields)): ?>
-        <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
-            <h2><?php esc_html_e( 'File Attachments', 'essential-real-estate' ); ?></h2>
-        </div>
+        <label class="media-attachments-title"><?php esc_html_e( 'File Attachments', 'essential-real-estate' ); ?></label>
         <div class="ere-property-attachments">
             <div class="media-attachments">
                 <div class="row">
@@ -109,7 +108,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                     </div>
                 </div>
             </div>
-            <div id="ere_attachments_plupload_container" class="media-drag-drop mg-bottom-20">
+            <div id="ere_attachments_plupload_container" class="media-drag-drop">
                 <h4>
                     <i class="fa fa-cloud-upload"></i> <?php esc_html_e('Drag and drop file here', 'essential-real-estate'); ?>
                 </h4>
@@ -118,15 +117,15 @@ global $property_data,$hide_property_fields,$property_meta_data;
                         class="btn btn-primary"><?php esc_html_e('Select Files', 'essential-real-estate'); ?></button>
                 <p><?php
                     $attachment_file_type=ere_get_option('attachment_file_type','pdf,txt,doc,docx');
-                    echo sprintf(__('Allowed Extensions: <span class="accent-color">%s</span>','essential-real-estate'),$attachment_file_type);
+                    echo sprintf(__('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate'),$attachment_file_type);
                     ?></p>
             </div>
             <div id="ere_attachments_errors_log"></div>
         </div>
         <?php endif; ?>
-        <div class="row">
+        <div class="property-media-other row">
             <?php if (!in_array("property_video_url", $hide_property_fields)):?>
-                <div class="property-video-url mg-bottom-20 col-sm-6">
+                <div class="property-video-url col-sm-6">
                     <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
                     <input type="text" class="form-control" name="property_video_url" id="property_video_url"
                            placeholder="<?php esc_html_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>"
@@ -140,7 +139,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                 $property_image_360_id=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['id']: '';
                 $property_image_360_url=(isset($property_image_360_arr) && is_array($property_image_360_arr) && count( $property_image_360_arr ) > 0)? $property_image_360_arr[0]['url']: '';
             ?>
-            <div class="property-image-360 mg-bottom-20 col-sm-6">
+            <div class="property-image-360 col-sm-6">
                 <label for="image_360_url"><?php esc_html_e('Image 360', 'essential-real-estate'); ?></label>
                 <div id="ere_image_360_plupload_container" class="file-upload-block">
                     <input

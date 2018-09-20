@@ -126,7 +126,7 @@ $my_invoices_columns = apply_filters('ere_my_invoices_columns', array(
                         <tbody>
                         <?php if (!$invoices) : ?>
                             <tr>
-                                <td colspan="7"><?php esc_html_e('You don\'t have any invoices listed.', 'essential-real-estate'); ?></td>
+                                <td colspan="7" data-title="<?php esc_html_e('Results', 'essential-real-estate'); ?>"><?php esc_html_e('You don\'t have any invoices listed.', 'essential-real-estate'); ?></td>
                             </tr>
                         <?php else : ?>
                             <?php foreach ($invoices as $invoice) :

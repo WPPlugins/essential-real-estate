@@ -13,7 +13,7 @@ $floors = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors', true)
 $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_enable', true);
 ?>
 <div class="property-fields-wrap">
-    <div class="ere-heading-style2 mg-bottom-20 text-left property-fields-title">
+    <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Floor Plans', 'essential-real-estate'); ?></h2>
     </div>
     <div class="property-fields">

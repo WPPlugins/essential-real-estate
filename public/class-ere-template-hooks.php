@@ -156,7 +156,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                 $property_identity_enable = !in_array("property_identity", $hide_archive_search_fields);
                 $other_features_enable = !in_array("property_feature", $hide_archive_search_fields);
                 ?>
-                <div class="ere-heading-style2 mg-bottom-35 text-left">
+                <div class="ere-heading-style2">
                     <h2><?php esc_html_e('Search Property', 'essential-real-estate') ?></h2>
                 </div>
                 <?php
@@ -216,7 +216,6 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ?>
             <div class="ere-heading">
-                <span></span>
                 <?php if (is_tax()): ?>
                     <h2><?php echo esc_html($taxonomy_title); ?>
                         <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
@@ -251,7 +250,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             $current_url = $_SERVER['REQUEST_URI'];
             ?>
-            <div class="archive-property-action">
+            <div class="archive-property-action property-status-filter">
                 <?php if ($taxonomy_name != 'property-status'): ?>
                     <div class="archive-property-action-item">
                         <div class="property-status property-filter">
@@ -277,7 +276,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                         </div>
                     </div>
                 <?php endif; ?>
-                <div class="archive-property-action-item">
+                <div class="archive-property-action-item sort-view-property">
                     <div class="sort-property property-filter">
                         <span
                             class="property-filter-placeholder"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
@@ -341,9 +340,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         public function archive_agent_heading($total_post)
         {
             ?>
-            <div class="ere-heading sm-mg-bottom-40">
-                <span></span>
-
+            <div class="ere-heading">
                 <h2><?php esc_html_e('Agents', 'essential-real-estate') ?>
                     <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
             </div>
@@ -358,7 +355,7 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             ?>
             <div class="archive-agent-action">
-                <div class="archive-agent-action-item">
+                <div class="archive-agent-action-item agent-filter">
                     <form method="get" action="<?php echo get_post_type_archive_link('agent'); ?>">
                         <div class="form-group input-group search-box"><input type="search" name="agent_name"
                                                                               value="<?php echo esc_attr($keyword); ?>"
@@ -369,7 +366,7 @@ if (!class_exists('ERE_Template_Hooks')) {
                         </div>
                     </form>
                 </div>
-                <div class="archive-agent-action-item">
+                <div class="archive-agent-action-item sort-view-agent">
                     <div class="sort-agent">
                         <span class="sort-by"><?php esc_html_e('Sort By', 'essential-real-estate'); ?></span>
                         <ul>
@@ -516,8 +513,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             global $post;
             $enable_map_directions = ere_get_option('enable_map_directions', 1);
             if ($enable_map_directions == 1):?>
-                <div class="property-directions mg-bottom-60 sm-mg-bottom-40">
-                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                <div class="single-property-element property-directions">
+                    <div class="ere-heading-style2">
                         <h2><?php esc_html_e('Get Directions', 'essential-real-estate'); ?></h2>
                     </div>
                     <?php ere_get_template('single-property/google-map-directions.php', array('property_id' => $post->ID)); ?>
@@ -533,8 +530,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             global $post;
             $enable_nearby_places = ere_get_option('enable_nearby_places', 1);
             if ($enable_nearby_places == 1):?>
-                <div class="property-nearby-places mg-bottom-60 sm-mg-bottom-40">
-                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                <div class="single-property-element property-nearby-places">
+                    <div class="ere-heading-style2">
                         <h2><?php esc_html_e('Nearby Places', 'essential-real-estate'); ?></h2>
                     </div>
                     <?php ere_get_template('single-property/nearby-places.php', array('property_id' => $post->ID)); ?>
@@ -550,8 +547,8 @@ if (!class_exists('ERE_Template_Hooks')) {
             global $post;
             $enable_walk_score = ere_get_option('enable_walk_score', 0);
             if ($enable_walk_score == 1):?>
-                <div class="property-walk-score mg-bottom-60 sm-mg-bottom-40">
-                    <div class="ere-heading-style2 mg-bottom-35 text-left">
+                <div class="single-property-element property-walk-score">
+                    <div class="ere-heading-style2">
                         <h2><?php esc_html_e('Walk Score', 'essential-real-estate'); ?></h2>
                     </div>
                     <?php ere_get_template('single-property/walk-score.php', array('property_id' => $post->ID)); ?>

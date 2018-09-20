@@ -65,7 +65,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'property-type');
 					<?php echo esc_html( $type_name ); ?>
 				</a>
 			</div>
-			<div class="property-count"><span class="accent-color"><?php echo esc_attr( $type_count ); ?></span> <?php
+			<div class="property-count"><span><?php echo esc_attr( $type_count ); ?></span> <?php
 				if($type_count=='1')
 				{
 					esc_html_e('Property','essential-real-estate');

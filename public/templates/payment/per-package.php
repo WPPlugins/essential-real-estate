@@ -100,7 +100,7 @@ $select_packages_link = ere_get_permalink('packages');
         <?php else:?>
         <?php if ($package_price > 0): ?>
             <div class="ere-payment-method-wrap">
-                <div class="ere-heading mg-bottom-40">
+                <div class="ere-heading">
                     <h2><?php esc_html_e('Payment Method','essential-real-estate'); ?></h2>
                 </div>
                 <?php if ($enable_paypal != 0) : ?>

@@ -109,12 +109,16 @@
 	border-radius: 0;
 	background-clip: padding-box;
 }
-
-.ere-agent-single .agent-other,
-.ere-agent-single .agent-properties {
-	padding-top: 60px;
+.single-agent-element
+{
+	margin-bottom: 60px;
 }
-
+@media screen and (max-width: 768px) {
+	.single-agent-element
+	{
+		margin-bottom: 40px;
+	}
+}
 .ere-agent-single .agent-other .ere-agents {
 	margin-bottom: -60px;
 }
@@ -405,4 +409,14 @@
 }
 .agent-info .agent-agency a:last-child{
 	padding-right: 0;
+}
+.agent-number-property
+{
+	display: block;
+	font-weight: bold;
+}
+.agent-single .agent-description
+{
+	margin-top: 40px;
+	margin-bottom: 40px;
 }

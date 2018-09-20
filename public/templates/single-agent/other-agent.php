@@ -38,12 +38,9 @@ $agent_shortcode = '[ere_agent agency = "' . $agency . '" layout_style = "' . $o
     image_size="' . $other_agent_image_size . '" show_paging = "' . $agent_show_paging . '"
     post_not_in = "' . get_the_ID() . '"]';
 ?>
-<div class="agent-other">
-	<div class="agent-other-inner">
-		<div class="ere-heading text-center mg-bottom-60">
-			<span></span>
-			<h2><?php esc_html_e('Other Agents', 'essential-real-estate'); ?></h2>
-		</div>
-		<?php echo do_shortcode($agent_shortcode); ?>
+<div class="single-agent-element agent-other">
+	<div class="ere-heading">
+		<h2><?php esc_html_e('Other Agents', 'essential-real-estate'); ?></h2>
 	</div>
+	<?php echo do_shortcode($agent_shortcode); ?>
 </div>

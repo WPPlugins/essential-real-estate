@@ -1675,11 +1675,6 @@ select {
 	text-align: right;
 }
 
-.archive-agent-action .sort-agent,.agency-action .sort-agency {
-	margin-left: 5px;
-	margin-right: 0;
-}
-
 .archive-agent-action .sort-agent a:after,.agency-action .sort-agency a:after {
 	content: '\200E';
 }
@@ -1800,11 +1795,6 @@ select {
 
 .archive-property-action .property-status ul li:last-child {
 	margin-left: 0;
-}
-
-.archive-property-action .sort-property {
-	margin-left: 5px;
-	margin-right: 0;
 }
 
 .archive-property-action .sort-property span:after {
@@ -3703,4 +3693,28 @@ div.ere-agent-single-wrap .agent-single-inner .agent-contact {
 
 .agency-info-value {
   display: inline-block;
+}
+.above-archive-property .archive-property-action .archive-property-action-item:first-child, .ere-advanced-search-wrap .above-archive-property .ere-heading
+{
+  float: right;
+}
+.above-archive-property .archive-property-action .archive-property-action-item:last-child
+{
+  float: left;
+}
+.ere-advanced-search-wrap .above-archive-property .archive-property-action {
+  text-align: left;
+}
+.archive-property-action .sort-view-property .view-as,.archive-agent-action .sort-view-agent .view-as
+{
+  left: 0;
+  right: auto;
+}
+.archive-property-action .sort-property ul,.archive-agent-action .sort-agent ul {
+  left: 70px;
+  right: 0;
+}
+.archive-property-action .sort-property span,.archive-agent-action .sort-agent span {
+  margin-left: 70px;
+  margin-right: 0;
 }

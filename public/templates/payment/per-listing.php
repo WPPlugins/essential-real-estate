@@ -46,14 +46,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                 <li class="list-group-item list-group-item-info">
                     <?php
                     $number_expire_days=ere_get_option('number_expire_days',0);
-                    if($number_expire_days>1)
-                    {
-                        printf(__('Note: Number expire days: <strong>%s days</strong>','essential-real-estate'),$number_expire_days);
-                    }
-                    else
-                    {
-                        printf(__('Note: Number expire days: <strong>%s day</strong>','essential-real-estate'),$number_expire_days);
-                    }
+                    printf( _n( 'Note: Number expire days: <strong>%s day</strong>', 'Note: Number expire days: <strong>%s days</strong>', $number_expire_days, 'essential-real-estate' ), $number_expire_days );
                     ?>
                 </li>
                 <?php endif;?>
@@ -62,7 +55,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
     </div>
     <div class="col-md-6 col-sm-12">
         <div class="ere-payment-method-wrap">
-            <div class="ere-heading mg-bottom-40">
+            <div class="ere-heading">
                 <h2><?php esc_html_e('Payment Method','essential-real-estate'); ?></h2>
             </div>
             <?php if ($enable_paypal != 0) : ?>

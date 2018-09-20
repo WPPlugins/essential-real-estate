@@ -10,10 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $content = get_the_content();
 if (isset($content) && !empty($content)): ?>
-<div class="ere-heading-style2 mg-bottom-35 text-left">
-    <h2><?php esc_html_e( 'Description', 'essential-real-estate' ); ?></h2>
-</div>
-<div class="property-description mg-bottom-45 sm-mg-bottom-25">
-    <?php the_content(); ?>
+<div class="single-property-element property-description">
+    <div class="ere-heading-style2">
+        <h2><?php esc_html_e( 'Description', 'essential-real-estate' ); ?></h2>
+    </div>
+    <div class="ere-property-element">
+        <?php the_content(); ?>
+    </div>
 </div>
 <?php endif; ?>

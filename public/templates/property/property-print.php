@@ -134,11 +134,11 @@ $measurement_units = ere_get_measurement_units();
                     <div class="pull-left">
                         <?php $title = get_the_title($property_id);
                         if (isset($title) && !empty($title)):?>
-                            <h3 class="property-title fs-24"><?php echo esc_html($title); ?></h3>
+                            <h2 class="property-title"><?php echo esc_html($title); ?></h2>
                         <?php endif; ?>
                         <?php if (!empty($property_address)): ?>
                             <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
-                                <i class="fa fa-map-marker accent_color"></i>
+                                <i class="fa fa-map-marker"></i>
                                 <span><?php echo esc_html($property_address) ?></span>
                             </div>
                         <?php endif; ?>
@@ -673,26 +673,26 @@ $measurement_units = ere_get_measurement_units();
                                                 </p>
                                             <?php endif; ?>
                                         </div>
-                                        <div class="agent_info">
+                                        <div class="agent-info">
                                             <?php if (!empty($agent_office_address)): ?>
                                                 <p>
-                                                    <i class="fa fa-map-marker accent-color"></i><?php echo esc_html($agent_office_address); ?>
+                                                    <i class="fa fa-map-marker"></i><?php echo esc_html($agent_office_address); ?>
                                                 </p>
 
                                             <?php endif; ?>
                                             <?php if (!empty($agent_mobile_number)): ?>
                                                 <p>
-                                                    <i class="fa fa-phone accent-color"></i><?php echo esc_html($agent_mobile_number); ?>
+                                                    <i class="fa fa-phone"></i><?php echo esc_html($agent_mobile_number); ?>
                                                 </p>
                                             <?php endif; ?>
                                             <?php if (!empty($email)): ?>
                                                 <p>
-                                                    <i class="fa fa-envelope accent-color"></i><?php echo esc_html($email); ?>
+                                                    <i class="fa fa-envelope"></i><?php echo esc_html($email); ?>
                                                 </p>
                                             <?php endif; ?>
                                             <?php if (!empty($agent_website_url)): ?>
                                                 <p>
-                                                    <i class="fa fa-link accent-color"></i><?php echo esc_url($agent_website_url); ?>
+                                                    <i class="fa fa-link"></i><?php echo esc_url($agent_website_url); ?>
                                                 </p>
                                             <?php endif; ?>
                                         </div>
@@ -710,15 +710,15 @@ $measurement_units = ere_get_measurement_units();
                                             <h4><?php esc_html_e('Name: ', 'essential-real-estate') ?><?php echo esc_html($agent_name) ?></h4>
                                         <?php endif; ?>
                                     </div>
-                                    <div class="agent_info">
+                                    <div class="agent-info">
                                         <?php if (!empty($agent_mobile_number)): ?>
                                             <p>
-                                                <i class="fa fa-phone accent-color"></i><?php echo esc_html($agent_mobile_number); ?>
+                                                <i class="fa fa-phone"></i><?php echo esc_html($agent_mobile_number); ?>
                                             </p>
                                         <?php endif; ?>
                                         <?php if (!empty($email)): ?>
                                             <p>
-                                                <i class="fa fa-envelope accent-color"></i><?php echo esc_html($email); ?>
+                                                <i class="fa fa-envelope"></i><?php echo esc_html($email); ?>
                                             </p>
                                         <?php endif; ?>
                                     </div>
