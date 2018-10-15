@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.5.9 - October 10, 2018
+** New: Allow to choose a list of countries (submit property, search form, input province/state, input city, input neighborhood)
+** New: Allow to filter by country, by province/state, by city on input city and neighborhood (backend)
+
 #### 1.5.8 - September 20, 2018
 ** New: Change the html structure for easy customization and optimize SEO
 

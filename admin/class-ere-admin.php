@@ -1142,6 +1142,7 @@ if (!class_exists('ERE_Admin')) {
                 'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('City / Town', 'essential-real-estate'),
                 'singular_name' => esc_html__('City / Town', 'essential-real-estate'),
+                'custom_css'=>'trungpq',
                 'rewrite' => array(
                     'slug' => apply_filters('ere_property_city_slug', 'property-city'),
                 ),
@@ -1263,7 +1264,7 @@ if (!class_exists('ERE_Admin')) {
          */
         public function register_term_meta($configs)
         {
-            $countries = ere_get_countries();
+            $countries = ere_get_selected_countries();
             $default_country = ere_get_option('default_country', 'US');
             $configs['property-type-settings'] = apply_filters('ere_register_term_meta_property_type', array(
                 'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
@@ -1281,7 +1282,7 @@ if (!class_exists('ERE_Admin')) {
             ));
 
             $configs['property-state-settings'] = apply_filters('ere_register_term_meta_property_state', array(
-                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
+                'name' => '',
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-state'),
                 'fields' => array(
@@ -1294,40 +1295,8 @@ if (!class_exists('ERE_Admin')) {
                     ),
                 )
             ));
-            $configs['property-city-settings'] = apply_filters('ere_register_term_meta_property_city', array(
-                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
-                'layout' => 'horizontal',
-                'taxonomy' => array('property-city'),
-                'fields' => array(
-                    array(
-                        'id' => 'property_city_state',
-                        'title' => esc_html__('Province / State', 'essential-real-estate'),
-                        'subtitle' => esc_html__('Select Province / State for this city', 'essential-real-estate'),
-                        'type' => 'selectize',
-                        'multiple' => false,
-                        'data' => 'taxonomy',
-                        'data_args' => array('taxonomy' => 'property-state', 'hide_empty' => 0)
-                    ),
-                )
-            ));
-            $configs['property-neighborhood-settings'] = apply_filters('ere_register_term_meta_property_neighborhood', array(
-                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
-                'layout' => 'horizontal',
-                'taxonomy' => array('property-neighborhood'),
-                'fields' => array(
-                    array(
-                        'id' => 'property_neighborhood_city',
-                        'title' => esc_html__('City / Town', 'essential-real-estate'),
-                        'subtitle' => esc_html__('Select City for this neighborhood', 'essential-real-estate'),
-                        'type' => 'selectize',
-                        'multiple' => false,
-                        'data' => 'taxonomy',
-                        'data_args' => array('taxonomy' => 'property-city', 'hide_empty' => 0)
-                    ),
-                )
-            ));
             $configs['property-label-settings'] = apply_filters('ere_register_term_meta_property_label', array(
-                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
+                'name' => '',
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-label'),
                 'fields' => array(
@@ -1341,7 +1310,7 @@ if (!class_exists('ERE_Admin')) {
                 )
             ));
             $configs['property-status-settings'] = apply_filters('ere_register_term_meta_property_status', array(
-                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
+                'name' => '',
                 'layout' => 'horizontal',
                 'taxonomy' => array('property-status'),
                 'fields' => array(
@@ -1363,7 +1332,7 @@ if (!class_exists('ERE_Admin')) {
                 )
             ));
             $configs['agency-settings'] = apply_filters('ere_register_term_meta_agency', array(
-                'name' => esc_html__('Taxonomy Setting', 'essential-real-estate'),
+                'name' => '',
                 'layout' => 'horizontal',
                 'taxonomy' => array('agency'),
                 'fields' => array(
@@ -1698,7 +1667,7 @@ if (!class_exists('ERE_Admin')) {
                             'type' => 'select',
                             'title' => esc_html__('Country', 'essential-real-estate'),
                             'subtitle' => esc_html__('Select default country', 'essential-real-estate'),
-                            'options' => ere_get_countries(),
+                            'options' => ere_get_selected_countries(),
                             'default' => 'US'
                         ),
                         array(
@@ -3751,7 +3720,7 @@ if (!class_exists('ERE_Admin')) {
             ));
         }
 
-        private function  comments_reviews_option()
+        private function comments_reviews_option()
         {
             return apply_filters('ere_register_option_comments_reviews', array(
                 'id' => 'ere_comments_reviews_option',

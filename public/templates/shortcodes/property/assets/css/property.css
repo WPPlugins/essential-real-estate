@@ -1,3 +1,7 @@
+.ere-property .view-all-link
+{
+	text-align: center;
+}
 .ere-property a {
 	-webkit-transition: all 0.3s;
 	-moz-transition: all 0.3s;

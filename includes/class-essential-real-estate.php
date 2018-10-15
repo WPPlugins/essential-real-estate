@@ -135,6 +135,26 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
             $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
             $this->loader->add_action('init', $plugin_admin, 'register_post_status');
+            //Countries
+            $admin_location = new ERE_Admin_Location();
+            $this->loader->add_action('admin_menu', $admin_location, 'countries_create_menu');
+            $this->loader->add_action('admin_init', $admin_location, 'countries_register_setting');
+            //Provice / State
+            $this->loader->add_action('property-city_add_form_fields',  $admin_location, 'add_form_fields_property_city', 10, 2 );
+            $this->loader->add_action('created_property-city',  $admin_location, 'save_property_city_meta', 10, 2 );
+            $this->loader->add_action('property-city_edit_form_fields',  $admin_location, 'edit_form_fields_property_city', 10, 2 );
+            $this->loader->add_action('edited_property-city',  $admin_location, 'update_property_city_meta', 10, 2 );
+            $this->loader->add_filter('manage_edit-property-city_columns', $admin_location,  'add_columns_property_city');
+            $this->loader->add_filter('manage_property-city_custom_column', $admin_location,  'add_columns_property_city_content', 10, 3 );
+            $this->loader->add_filter('manage_edit-property-city_sortable_columns',  $admin_location, 'add_columns_property_city_sortable' );
+            //City
+            $this->loader->add_action('property-neighborhood_add_form_fields',  $admin_location, 'add_form_fields_property_neighborhood', 10, 2 );
+            $this->loader->add_action('created_property-neighborhood',  $admin_location, 'save_property_neighborhood_meta', 10, 2 );
+            $this->loader->add_action('property-neighborhood_edit_form_fields',  $admin_location, 'edit_form_fields_property_neighborhood', 10, 2 );
+            $this->loader->add_action('edited_property-neighborhood',  $admin_location, 'update_property_neighborhood_meta', 10, 2 );
+            $this->loader->add_filter('manage_edit-property-neighborhood_columns', $admin_location,  'add_columns_property_neighborhood');
+            $this->loader->add_filter('manage_property-neighborhood_custom_column', $admin_location,  'add_columns_property_neighborhood_content', 10, 3 );
+            $this->loader->add_filter('manage_edit-property-neighborhood_sortable_columns',  $admin_location, 'add_columns_property_neighborhood_sortable' );
 
             $widgets = new ERE_Widgets();
             $this->loader->add_action('widgets_init', $widgets, 'register_widgets');

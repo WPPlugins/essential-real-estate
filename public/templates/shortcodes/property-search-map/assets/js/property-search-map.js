@@ -104,12 +104,13 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     data: {
                         'action': 'ere_get_states_by_country_ajax',
                         'country': selected_country,
-                        'type': 1
+                        'type': 1,
+                        'is_slug':'1'
                     },
                     success: function (response) {
                         $(".ere-property-state-ajax", css_class_wrap).html(response);
                         var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
-                        if (val_selected != 'undefined') {
+                        if (typeof val_selected !== 'undefined') {
                             $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                         }
                     }
@@ -126,12 +127,13 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     data: {
                         'action': 'ere_get_cities_by_state_ajax',
                         'state': selected_state,
-                        'type': 1
+                        'type': 1,
+                        'is_slug':'1'
                     },
                     success: function (response) {
                         $(".ere-property-city-ajax", css_class_wrap).html(response);
                         var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
-                        if (val_selected != 'undefined') {
+                        if (typeof val_selected !== 'undefined') {
                             $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                         }
                     }
@@ -148,12 +150,13 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     data: {
                         'action': 'ere_get_neighborhoods_by_city_ajax',
                         'city': selected_city,
-                        'type': 1
+                        'type': 1,
+                        'is_slug':'1'
                     },
                     success: function (response) {
                         $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
                         var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
-                        if (val_selected != 'undefined') {
+                        if (typeof val_selected !== 'undefined') {
                             $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                         }
                     }

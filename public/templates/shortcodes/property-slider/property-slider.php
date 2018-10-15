@@ -38,7 +38,9 @@ if($layout_style == 'navigation-middle') {
 	$owl_attributes = array(
 		'"items": 1',
 		'"dots": false',
-		'"nav": true'
+		'"nav": true',
+		'"autoplay": true',
+		'"autoplayTimeout": 5000'
 	);
 	$property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_attributes ) . "}'";
 }

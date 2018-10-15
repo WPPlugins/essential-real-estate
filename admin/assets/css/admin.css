@@ -138,3 +138,11 @@
 {
     display: none;
 }
+#col-left .ere-property-country-ajax,#col-left .ere-property-state-ajax,#col-left .ere-property-city-ajax,.form-table .ere-property-country-ajax,.form-table .ere-property-state-ajax,.form-table .ere-property-city-ajax
+{
+    width: 95%;
+}
+
+.ere-property-select-meta-box-wrap > td{
+    position: relative;
+}

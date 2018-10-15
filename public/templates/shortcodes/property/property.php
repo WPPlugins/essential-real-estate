@@ -39,7 +39,7 @@ extract(shortcode_atts(array(
     'move_nav' => '',
     'nav_position' => '',
     'autoplay' => 'true',
-    'autoplaytimeout' => '5000',
+    'autoplaytimeout' => '1000',
     'paged' => '1',
     'author_id' => '',
     'agent_id' => '',
@@ -100,7 +100,7 @@ if ($layout_style == 'property-carousel') {
         '"dots": ' . ($dots ? 'true' : 'false'),
         '"nav": ' . ($nav ? 'true' : 'false'),
         '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplaySpeed": ' . $autoplaytimeout,
+        '"autoplayTimeout": ' . $autoplaytimeout,
         '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
     );
     $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";

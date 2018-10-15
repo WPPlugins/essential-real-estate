@@ -36,7 +36,7 @@ $default_city = ere_get_option('default_city', '');
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_country" id="country" class="ere-property-country-ajax form-control">
                             <?php
-                            $countries = ere_get_countries();
+                            $countries = ere_get_selected_countries();
                             foreach ($countries as $key => $country):
                                 echo '<option ' . selected($default_country, $key, false) . ' value="' . $key . '">' . $country . '</option>';
                             endforeach;

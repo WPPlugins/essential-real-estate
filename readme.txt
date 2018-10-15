@@ -4,21 +4,19 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.9.1
-Stable tag: 1.5.8
+Stable tag: 1.5.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Completely plugins Real Estate. Management system which allows you to own and maintain a real estate marketplace, intro website.
 
 == Description ==
+
+[Main Site](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction) | [Docs](http://document.g5plus.net/essential-real-estate/) | [Add-on](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors) | [Premium Theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot)
+
 There are full features needed for a real estate website, easy to customize and overwrite templates. Allow to manage property listings and submit property via back-end and front-end. Supported global payment, build market, agent management,...etc.
 FREE plugins but already all PREMIUM FEATURES.
 
-== Website Introduction ==
-* [http://plugins.g5plus.net/ere/](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction)
-
-= Documents =
-* [http://document.g5plus.net/essential-real-estate/](http://document.g5plus.net/essential-real-estate/)
 = Sample Data Demo =
 * Download xml file: [sample-data.xml](http://document.g5plus.net/essential-real-estate/sample-data.xml)
 * Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
@@ -99,6 +97,10 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 1.5.9 =
+* New: Allow to choose a list of countries (submit property, search form, input province/state, input city, input neighborhood)
+* New: Allow to filter by country, by province/state, by city on input city and neighborhood (backend)
+
 = 1.5.8 =
 * New: Change the html structure for easy customization and optimize SEO
 

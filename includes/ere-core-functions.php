@@ -1219,6 +1219,32 @@ if (!function_exists('ere_get_countries')) {
         return $countries;
     }
 }
+
+if (!function_exists('ere_get_selected_countries')) {
+    function ere_get_selected_countries()
+    {
+        $countries=ere_get_countries();
+        $countries_selected = get_option( 'country_list' );
+        if(!empty($countries_selected) && is_array($countries_selected))
+        {
+            $results=array();
+            foreach($countries_selected as $country){
+                foreach($countries as $key => $value)
+                {
+                    if($country===$key)
+                    {
+                        $results[$key]=$value;
+                    }
+                }
+            }
+            return $results;
+        }
+        else
+        {
+            return $countries;
+        }
+    }
+}
 /**
  * Get countries by code
  */

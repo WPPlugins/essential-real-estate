@@ -276,7 +276,7 @@ if (!class_exists('ERE_Vc_map')) {
                         'param_name' => 'autoplaytimeout',
                         'description' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
                         'value' => '',
-                        'std' => 5000,
+                        'std' => 1000,
                         'dependency' => array('element' => 'autoplay', 'value' => 'true'),
                         'edit_field_class' => 'vc_col-sm-6 vc_column',
                         'group' => esc_html__('Carousel Options', 'essential-real-estate')
@@ -659,7 +659,7 @@ if (!class_exists('ERE_Vc_map')) {
                         'param_name' => 'autoplaytimeout',
                         'description' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
                         'value' => '',
-                        'std' => 5000,
+                        'std' => 1000,
                         'dependency' => array('element' => 'autoplay', 'value' => 'true'),
                         'edit_field_class' => 'vc_col-sm-6 vc_column',
                         'group' => esc_html__('Carousel Options', 'essential-real-estate')
@@ -1564,7 +1564,7 @@ if (!class_exists('ERE_Vc_map')) {
                         'param_name' => 'autoplaytimeout',
                         'description' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
                         'value' => '',
-                        'std' => 5000,
+                        'std' => 1000,
                         'dependency' => array('element' => 'autoplay', 'value' => 'true'),
                         'edit_field_class' => 'vc_col-sm-4 vc_column',
                         'group' => esc_html__('Carousel Options', 'essential-real-estate')

@@ -844,8 +844,16 @@ if (!class_exists('ERE_Property')) {
                 $html = '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
             }
             if (!empty($taxonomy_terms)) {
-                foreach ($taxonomy_terms as $term) {
-                    $html .= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
+                    foreach ($taxonomy_terms as $term) {
+                        $html .= '<option value="' . $term->term_id . '">' . $term->name . '</option>';
+                    }
+                }
+                else
+                {
+                    foreach ($taxonomy_terms as $term) {
+                        $html .= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                    }
                 }
             }
             if ($type == 1) {
@@ -862,7 +870,13 @@ if (!class_exists('ERE_Property')) {
             }
             $state = $_POST['state'];
             $type = $_POST['type'];
-            $property_state = get_term_by('slug', $state, 'property-state');
+            if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
+                $property_state = get_term_by('id', $state, 'property-state');
+            }
+            else{
+                $property_state = get_term_by('slug', $state, 'property-state');
+            }
+
             if (!empty($state) && $property_state) {
                 $taxonomy_terms = get_categories(
                     array(
@@ -896,8 +910,16 @@ if (!class_exists('ERE_Property')) {
                 $html = '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
             }
             if (!empty($taxonomy_terms)) {
-                foreach ($taxonomy_terms as $term) {
-                    $html .= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
+                    foreach ($taxonomy_terms as $term) {
+                        $html .= '<option value="' . $term->term_id . '">' . $term->name . '</option>';
+                    }
+                }
+                else
+                {
+                    foreach ($taxonomy_terms as $term) {
+                        $html .= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                    }
                 }
             }
             if ($type == 1) {
@@ -914,7 +936,13 @@ if (!class_exists('ERE_Property')) {
             }
             $city = $_POST['city'];
             $type = $_POST['type'];
-            $property_city = get_term_by('slug', $city, 'property-city');
+            if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
+                $property_city = get_term_by('id', $city, 'property-city');
+            }
+            else{
+                $property_city = get_term_by('slug', $city, 'property-city');
+            }
+
             if (!empty($city) && $property_city) {
                 $taxonomy_terms = get_categories(
                     array(
@@ -949,8 +977,16 @@ if (!class_exists('ERE_Property')) {
                 $html = '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
             }
             if (!empty($taxonomy_terms)) {
-                foreach ($taxonomy_terms as $term) {
-                    $html .= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
+                    foreach ($taxonomy_terms as $term) {
+                        $html .= '<option value="' . $term->term_id . '">' . $term->name . '</option>';
+                    }
+                }
+                else
+                {
+                    foreach ($taxonomy_terms as $term) {
+                        $html .= '<option value="' . $term->slug . '">' . $term->name . '</option>';
+                    }
                 }
             }
             if ($type == 1) {

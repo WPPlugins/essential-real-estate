@@ -46,7 +46,7 @@ $owl_attributes = array(
     '"nav": false',
     '"items": 1',
     '"autoplay": true',
-    '"autoplaySpeed": 5000'
+    '"autoplayTimeout": 1000'
 );
 
 $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";

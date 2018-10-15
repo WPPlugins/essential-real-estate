@@ -646,7 +646,7 @@ if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
             <div id="property-country-<?php echo esc_attr($property_country); ?>" class="selectdiv ere-property-select-meta-box-wrap">
                 <select id="ere[ere_property_country]" name="ere[ere_property_country]" class="widefat ere-property-country-ajax">
                     <?php
-                    $countries = ere_get_countries();
+                    $countries = ere_get_selected_countries();
                     foreach ($countries as $key => $country):
                         echo '<option ' . selected($property_country, $key, false) . ' value="' . $key . '">' . $country . '</option>';
                     endforeach;

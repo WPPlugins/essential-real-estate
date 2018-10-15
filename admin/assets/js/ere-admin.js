@@ -11,7 +11,12 @@
         var ajax_url = ere_admin_vars.ajax_url;
         var ere_get_states_by_country = function () {
             var $this = $(".ere-property-country-ajax", css_class_wrap);
-            if ($this.length) {
+            var $property_state = $(".ere-property-state-ajax", css_class_wrap);
+            var $is_slug = $property_state.attr('data-slug');
+            if (typeof($is_slug) === 'undefined') {
+                $is_slug='1';
+            }
+            if ($this.length && $property_state.length) {
                 var selected_country = $this.val();
                 $.ajax({
                     type: "POST",
@@ -19,17 +24,18 @@
                     data: {
                         'action': 'ere_get_states_by_country_ajax',
                         'country': selected_country,
-                        'type': 0
+                        'type': 0,
+                        'is_slug':$is_slug
                     },
                     beforeSend: function () {
                         $this.parent().children('.ere-loading').remove();
                         $this.parent().append('<span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>');
                     },
                     success: function (response) {
-                        $(".ere-property-state-ajax", css_class_wrap).html(response);
-                        var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
-                        if (val_selected != 'undefined') {
-                            $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
+                        $property_state.html(response);
+                        var val_selected =$property_state.attr('data-selected');
+                        if (typeof val_selected !== 'undefined') {
+                            $property_state.val(val_selected);
                         }
                         $this.parent().children('.ere-loading').remove();
                     },
@@ -50,7 +56,12 @@
 
         var ere_get_cities_by_state = function () {
             var $this = $(".ere-property-state-ajax", css_class_wrap);
-            if ($this.length) {
+            var $property_city = $(".ere-property-city-ajax", css_class_wrap);
+            var $is_slug = $property_city.attr('data-slug');
+            if (typeof($is_slug) === 'undefined') {
+                $is_slug='1';
+            }
+            if ($this.length && $property_city.length) {
                 var selected_state = $this.val();
                 $.ajax({
                     type: "POST",
@@ -58,17 +69,18 @@
                     data: {
                         'action': 'ere_get_cities_by_state_ajax',
                         'state': selected_state,
-                        'type': 0
+                        'type': 0,
+                        'is_slug':$is_slug
                     },
                     beforeSend: function () {
                         $this.parent().children('.ere-loading').remove();
                         $this.parent().append('<span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>');
                     },
                     success: function (response) {
-                        $(".ere-property-city-ajax", css_class_wrap).html(response);
-                        var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
-                        if (val_selected != 'undefined') {
-                            $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
+                        $property_city.html(response);
+                        var val_selected = $property_city.attr('data-selected');
+                        if (typeof val_selected !== 'undefined') {
+                            $property_city.val(val_selected);
                         }
                         $this.parent().children('.ere-loading').remove();
                     },
@@ -89,7 +101,12 @@
 
         var ere_get_neighborhoods_by_city = function () {
             var $this = $(".ere-property-city-ajax", css_class_wrap);
-            if ($this.length) {
+            var $property_neighborhood = $(".ere-property-neighborhood-ajax", css_class_wrap);
+            var $is_slug = $property_neighborhood.attr('data-slug');
+            if (typeof($is_slug) === 'undefined') {
+                $is_slug='1';
+            }
+            if ($this.length && $property_neighborhood.length) {
                 var selected_city = $this.val();
                 $.ajax({
                     type: "POST",
@@ -97,17 +114,18 @@
                     data: {
                         'action': 'ere_get_neighborhoods_by_city_ajax',
                         'city': selected_city,
-                        'type': 0
+                        'type': 0,
+                        'is_slug':$is_slug
                     },
                     beforeSend: function () {
                         $this.parent().children('.ere-loading').remove();
                         $this.parent().append('<span class="ere-loading"><i class="fa fa-spinner fa-spin"></i></span>');
                     },
                     success: function (response) {
-                        $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
-                        var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
-                        if (val_selected != 'undefined') {
-                            $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
+                        $property_neighborhood.html(response);
+                        var val_selected = $property_neighborhood.attr('data-selected');
+                        if (typeof val_selected !== 'undefined') {
+                            $property_neighborhood.val(val_selected);
                         }
                         $this.parent().children('.ere-loading').remove();
                     },

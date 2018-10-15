@@ -19,7 +19,7 @@ extract(shortcode_atts(array(
 	'nav'             => 'true',
 	'nav_position'    => 'center',
 	'autoplay'        => 'true',
-	'autoplaytimeout' => '5000',
+	'autoplaytimeout' => '1000',
 	'items_md'        => '3',
 	'items_sm'        => '2',
 	'items_xs'        => '2',
@@ -68,7 +68,7 @@ if ($layout_style == 'agent-slider') {
 		'"dots": ' . ($dots ? 'true' : 'false'),
 		'"nav": ' . ($nav ? 'true' : 'false'),
 		'"autoplay": ' . ($autoplay ? 'true' : 'false'),
-		'"autoplaySpeed": ' . $autoplaytimeout,
+		'"autoplayTimeout": ' . $autoplaytimeout,
 		'"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
 	);
 	$wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";

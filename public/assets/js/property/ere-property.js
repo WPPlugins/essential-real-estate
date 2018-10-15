@@ -714,7 +714,8 @@
                         data: {
                             'action': 'ere_get_states_by_country_ajax',
                             'country': selected_country,
-                            'type': 0
+                            'type': 0,
+                            'is_slug':'1'
                         },
                         beforeSend: function () {
                             $this.parent().children('.ere-loading').remove();
@@ -723,7 +724,7 @@
                         success: function (response) {
                             $(".ere-property-state-ajax", css_class_wrap).html(response);
                             var val_selected = $(".ere-property-state-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
+                            if (typeof val_selected !== 'undefined') {
                                 $(".ere-property-state-ajax", css_class_wrap).val(val_selected);
                             }
                             $this.parent().children('.ere-loading').remove();
@@ -753,7 +754,8 @@
                         data: {
                             'action': 'ere_get_cities_by_state_ajax',
                             'state': selected_state,
-                            'type': 0
+                            'type': 0,
+                            'is_slug':'1'
                         },
                         beforeSend: function () {
                             $this.parent().children('.ere-loading').remove();
@@ -762,7 +764,7 @@
                         success: function (response) {
                             $(".ere-property-city-ajax", css_class_wrap).html(response);
                             var val_selected = $(".ere-property-city-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
+                            if (typeof val_selected !== 'undefined') {
                                 $(".ere-property-city-ajax", css_class_wrap).val(val_selected);
                             }
                             $this.parent().children('.ere-loading').remove();
@@ -792,7 +794,8 @@
                         data: {
                             'action': 'ere_get_neighborhoods_by_city_ajax',
                             'city': selected_city,
-                            'type': 0
+                            'type': 0,
+                            'is_slug':'1'
                         },
                         beforeSend: function () {
                             $this.parent().children('.ere-loading').remove();
@@ -801,7 +804,7 @@
                         success: function (response) {
                             $(".ere-property-neighborhood-ajax", css_class_wrap).html(response);
                             var val_selected = $(".ere-property-neighborhood-ajax", css_class_wrap).attr('data-selected');
-                            if (val_selected != 'undefined') {
+                            if (typeof val_selected !== 'undefined') {
                                 $(".ere-property-neighborhood-ajax", css_class_wrap).val(val_selected);
                             }
                             $this.parent().children('.ere-loading').remove();

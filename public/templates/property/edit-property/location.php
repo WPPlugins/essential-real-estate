@@ -37,7 +37,7 @@ list( $lat, $long ) =  isset($property_location['location']) ? explode( ',', $pr
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_country" id="country" class="ere-property-country-ajax form-control">
                             <?php
-                            $countries = ere_get_countries();
+                            $countries = ere_get_selected_countries();
                             foreach ($countries as $key => $country):
                                 echo '<option ' . selected($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0], $key, false) . ' value="' . $key . '">' . $country . '</option>';
                             endforeach;

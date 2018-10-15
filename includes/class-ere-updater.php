@@ -97,6 +97,45 @@ if (!class_exists('ERE_Updater')) {
 				wp_reset_postdata();
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
+
+			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.5.9', '<' ) ) {
+				$terms_city = get_categories(
+					array(
+						'taxonomy' => 'property-city',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0
+					)
+				);
+
+				foreach ($terms_city as $term):
+					$term_id=$term->term_id;
+					$property_city_state_tax_id  = get_term_meta( $term_id, 'property_city_state', true );
+					$property_city_country  = get_term_meta( $property_city_state_tax_id, 'property_state_country', true );
+					add_term_meta( $term_id, 'property_city_country', strtoupper($property_city_country), true );
+				endforeach;
+
+				$terms_neighborhood = get_categories(
+					array(
+						'taxonomy' => 'property-neighborhood',
+						'orderby' => 'name',
+						'order' => 'ASC',
+						'hide_empty' => false,
+						'parent' => 0
+					)
+				);
+
+				foreach ($terms_neighborhood as $term):
+					$term_id=$term->term_id;
+					$property_neighborhood_city_tax_id  = get_term_meta( $term_id, 'property_neighborhood_city', true );
+					$property_neighborhood_state_tax_id  = get_term_meta( $property_neighborhood_city_tax_id, 'property_city_state', true );
+					$property_neighborhood_country  = get_term_meta( $property_neighborhood_state_tax_id, 'property_state_country', true );
+					add_term_meta( $term_id, 'property_neighborhood_state', $property_neighborhood_state_tax_id, true );
+					add_term_meta( $term_id, 'property_neighborhood_country', strtoupper($property_neighborhood_country), true );
+				endforeach;
+				update_option('ere_version', ERE_PLUGIN_VER);
+			}
 		}
 	}
 }

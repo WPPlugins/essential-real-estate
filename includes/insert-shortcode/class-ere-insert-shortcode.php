@@ -355,7 +355,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'autoplay' => array(
 						'type' => 'checkbox',
-						'default' => 'true',
+						'default' => 'false',
 						'title' => esc_html__('Auto play', 'essential-real-estate'),
 						'required' => array('element' => 'layout_style', 'value' => 'property-carousel')
 					),
@@ -363,7 +363,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'text',
 						'title' => esc_html__('Autoplay Timeout', 'essential-real-estate'),
 						'des' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
-						'default' => 5000,
+						'default' => 1000,
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
 					'property_type' => $this-> add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
@@ -591,12 +591,12 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'checkbox',
 						'title' => esc_html__('Auto play', 'essential-real-estate'),
 						'required' => array('element' => 'is_carousel', 'value' => 'true'),
-						'default' => 'true'
+						'default' => 'false'
 					),
 					'autoplaytimeout' => array(
 						'type' => 'text',
 						'title' => esc_html__('Autoplay Timeout', 'essential-real-estate'),
-						'default' => 5000,
+						'default' => 1000,
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
 					'property_type' => $this->add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
@@ -1252,13 +1252,13 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'checkbox',
 						'title' => esc_html__('Auto play', 'essential-real-estate'),
 						'required' => array('element' => 'layout_style', 'value' => 'agent-slider'),
-						'default' => 'true'
+						'default' => 'false'
 					),
 					'autoplaytimeout' => array(
 						'type' => 'text',
 						'title' => esc_html__('Autoplay Timeout', 'essential-real-estate'),
 						'des' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
-						'default' => 5000,
+						'default' => 1000,
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
 					'items_md' => array(
