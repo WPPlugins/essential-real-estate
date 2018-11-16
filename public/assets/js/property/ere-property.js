@@ -850,6 +850,10 @@
                     }
                 }
             });
+            $('.ere-property-country-ajax', css_class_wrap).select2();
+            $('.ere-property-state-ajax', css_class_wrap).select2();
+            $('.ere-property-city-ajax', css_class_wrap).select2();
+            $('.ere-property-neighborhood-ajax', css_class_wrap).select2();
         }
     });
 })(jQuery);

@@ -278,8 +278,12 @@
     background-color: #2C2C2C;
 }
 .ere-search-properties.style-default .form-search-wrap input,
-.ere-search-properties.style-default .form-search-wrap select {
+.ere-search-properties.style-default .form-search-wrap select,
+.ere-search-properties.style-default .form-search-wrap .select2-container .select2-selection--single {
     border-color: #565656;
+    color: #bababa;
+}
+.ere-search-properties.style-default .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #bababa;
 }
 .ere-search-properties.style-default .form-search-wrap input::-webkit-input-placeholder {
@@ -305,8 +309,12 @@
     background-color: transparent;
 }
 .ere-search-properties.style-default.color-dark .form-search-wrap input,
-.ere-search-properties.style-default.color-dark .form-search-wrap select {
+.ere-search-properties.style-default.color-dark .form-search-wrap select,
+.ere-search-properties.style-default.color-dark .form-search-wrap .select2-container .select2-selection--single {
     border-color: #dedede;
+    color: #8f8f8f;
+}
+.ere-search-properties.style-default.color-dark .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #8f8f8f;
 }
 .ere-search-properties.style-default.color-dark .form-search-wrap .title-slider-filter {
@@ -332,9 +340,13 @@
     padding-top: 16px;
 }
 .ere-search-properties.style-default-small .form-search-wrap input,
-.ere-search-properties.style-default-small .form-search-wrap select {
+.ere-search-properties.style-default-small .form-search-wrap select,
+.ere-search-properties.style-default-small .form-search-wrap .select2-container .select2-selection--single {
     color: #bababa;
     border-color: #565656;
+}
+.ere-search-properties.style-default-small .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #bababa;
 }
 .ere-search-properties.style-default-small .form-search-wrap input::-webkit-input-placeholder {
     /* Chrome/Opera/Safari */
@@ -363,8 +375,12 @@
     background-color: transparent;
 }
 .ere-search-properties.style-default-small.color-dark .form-search-wrap input,
-.ere-search-properties.style-default-small.color-dark .form-search-wrap select {
+.ere-search-properties.style-default-small.color-dark .form-search-wrap select,
+.ere-search-properties.style-default-small.color-dark .form-search-wrap .select2-container .select2-selection--single {
     border-color: #dedede;
+    color: #8f8f8f;
+}
+.ere-search-properties.style-default-small.color-dark .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #8f8f8f;
 }
 .ere-search-properties.style-default-small.color-dark .form-search-wrap .title-slider-filter {
@@ -390,9 +406,13 @@
     padding-top: 16px;
 }
 .ere-search-properties.style-mini-line .form-search-wrap input,
-.ere-search-properties.style-mini-line .form-search-wrap select {
+.ere-search-properties.style-mini-line .form-search-wrap select,
+.ere-search-properties.style-mini-line .form-search-wrap .select2-container .select2-selection--single {
     color: #bababa;
     border-color: #565656;
+}
+.ere-search-properties.style-mini-line .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #bababa;
 }
 .ere-search-properties.style-mini-line .form-search-wrap input::-webkit-input-placeholder {
     /* Chrome/Opera/Safari */
@@ -430,8 +450,12 @@
     max-width: 370px;
 }
 .ere-search-properties.style-absolute .form-search-wrap input,
-.ere-search-properties.style-absolute .form-search-wrap select {
+.ere-search-properties.style-absolute .form-search-wrap select,
+.ere-search-properties.style-absolute .form-search-wrap .select2-container .select2-selection--single {
     border-color: #dedede;
+    color: #8f8f8f;
+}
+.ere-search-properties.style-absolute .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #8f8f8f;
 }
 .ere-search-properties.style-absolute .form-search-wrap .search-title {
@@ -531,7 +555,8 @@
     background-color: #2C2C2C;
 }
 .ere-search-properties.style-vertical .form-search-wrap input,
-.ere-search-properties.style-vertical .form-search-wrap select {
+.ere-search-properties.style-vertical .form-search-wrap select,
+.ere-search-properties.style-vertical .form-search-wrap .select2-container .select2-selection--single {
     border-color: #565656;
 }
 .ere-search-properties.style-vertical .form-search-wrap .title-slider-filter {

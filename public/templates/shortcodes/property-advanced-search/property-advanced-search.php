@@ -40,6 +40,8 @@ extract(shortcode_atts(array(
     'color_scheme' => 'color-light',
     'el_class' => ''
 ), $atts));
+
+
 $status_default=ere_get_property_status_default_value();
 $request_city = isset($_GET['city']) ? $_GET['city'] : '';
 $request_title = isset($_GET['title']) ? $_GET['title'] : '';
@@ -76,12 +78,18 @@ $wrapper_classes = array(
 );
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-
+$enable_filter_location = ere_get_option('enable_filter_location', 0);
+if($enable_filter_location==1)
+{
+    wp_enqueue_style( 'select2_css');
+    wp_enqueue_script('select2_js');
+}
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'advanced_search_js', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-advanced-search/assets/js/property-advanced-search' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 wp_localize_script(ERE_PLUGIN_PREFIX . 'advanced_search_js', 'ere_property_advanced_search_vars',
     array(
         'ajax_url' => ERE_AJAX_URL,
-        'price_is_slider' => $price_is_slider
+        'price_is_slider' => $price_is_slider,
+        'enable_filter_location'=>$enable_filter_location
     )
 );
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property-advanced-search');

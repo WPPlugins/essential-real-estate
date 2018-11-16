@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.6.0 - November 16, 2018
+** New: Allow to filter country, filter city, filter neighborhood on submit property page (backend, frontend) and on search forms
+** Fix: Category Filter by Isotope on Property Shortcode
+** Fix: Allow back to set "none" value for Property Label, Property Type on submit property page (frontend)
+** Fix: Remove unused function: Choose parent Property Status, Type, Label, Feature
+
 #### 1.5.9 - October 10, 2018
 ** New: Allow to choose a list of countries (submit property, search form, input province/state, input city, input neighborhood)
 ** New: Allow to filter by country, by province/state, by city on input city and neighborhood (backend)

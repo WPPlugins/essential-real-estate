@@ -96,13 +96,17 @@ $wrapper_classes = array(
 $ere_search = new ERE_Search();
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
+$enable_filter_location = ere_get_option('enable_filter_location', 0);
+if($enable_filter_location==1)
+{
+    wp_enqueue_style( 'select2_css');
+    wp_enqueue_script('select2_js');
+}
 if ($map_search_enable=='true'){
     $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
     $pin_cluster_enable = ere_get_option('googlemap_pin_cluster', '1');
     $google_map_style = ere_get_option('googlemap_style', '');
     wp_enqueue_script('google-map');
-    //wp_enqueue_script('infobox');
-    //wp_enqueue_script('moment');
     wp_enqueue_script('markerclusterer');
     $google_map_needed = 'true';
     $map_cluster_icon_url = ERE_PLUGIN_URL . 'public/assets/images/map-cluster-icon.png';
@@ -125,7 +129,8 @@ if ($map_search_enable=='true'){
             'google_map_needed' => $google_map_needed,
             'google_map_style' => $google_map_style,
             'pin_cluster_enable' => $pin_cluster_enable,
-            'price_is_slider'=> $price_is_slider
+            'price_is_slider'=> $price_is_slider,
+            'enable_filter_location'=>$enable_filter_location
         )
     );
 }else{
@@ -134,6 +139,7 @@ if ($map_search_enable=='true'){
         array(
             'ajax_url' => ERE_AJAX_URL,
             'price_is_slider'=> $price_is_slider,
+            'enable_filter_location'=>$enable_filter_location
         )
     );
 }

@@ -126,8 +126,12 @@
     background-color: #2C2C2C;
 }
 .ere-property-advanced-search.color-light .form-search-wrap input,
-.ere-property-advanced-search.color-light .form-search-wrap select {
+.ere-property-advanced-search.color-light .form-search-wrap select,
+.ere-property-advanced-search.color-light .form-search-wrap .select2-container .select2-selection--single {
     border-color: #565656;
+    color: #bababa;
+}
+.ere-property-advanced-search.color-light .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #bababa;
 }
 .ere-property-advanced-search.color-light .form-search-wrap input::-webkit-input-placeholder {
@@ -157,8 +161,12 @@
     background-color: transparent;
 }
 .ere-property-advanced-search.color-dark .form-search-wrap input,
-.ere-property-advanced-search.color-dark .form-search-wrap select {
+.ere-property-advanced-search.color-dark .form-search-wrap select,
+.ere-property-advanced-search.color-dark .form-search-wrap .select2-container .select2-selection--single {
     border-color: #dedede;
+    color: #8f8f8f;
+}
+.ere-property-advanced-search.color-dark .form-search-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #8f8f8f;
 }
 .ere-property-advanced-search.color-dark .form-search-wrap .title-slider-filter {

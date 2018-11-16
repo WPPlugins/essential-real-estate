@@ -4,8 +4,18 @@ var ERE_Property_Advanced_Search = ERE_Property_Advanced_Search || {};
     var ajax_url = ere_property_advanced_search_vars.ajax_url;
     var price_is_slider = ere_property_advanced_search_vars.price_is_slider;
     var css_class_wrap = '.ere-property-advanced-search';
+
     ERE_Property_Advanced_Search = {
         init: function () {
+            var enable_filter_location=ere_property_advanced_search_vars.enable_filter_location;
+            if(enable_filter_location=='1')
+            {
+                $('.ere-property-country-ajax', css_class_wrap).select2();
+                $('.ere-property-state-ajax', css_class_wrap).select2();
+                $('.ere-property-city-ajax', css_class_wrap).select2();
+                $('.ere-property-neighborhood-ajax', css_class_wrap).select2();
+            }
+
             this.get_states_by_country();
             $(".ere-property-country-ajax", css_class_wrap).on('change', function () {
                 ERE_Property_Advanced_Search.get_states_by_country();

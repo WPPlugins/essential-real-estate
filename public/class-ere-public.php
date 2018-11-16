@@ -27,7 +27,7 @@ if (!class_exists('ERE_Public')) {
         public function enqueue_styles()
         {
             $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-            wp_enqueue_style('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.css', array(), '1.12.1', 'all');
+            wp_enqueue_style('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.css', array(), '1.11.4', 'all');
             $cdn_bootstrap_css = ere_get_option('cdn_bootstrap_css', '');
             $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/css/bootstrap.min.css';
             if (!empty($cdn_bootstrap_css)) {
@@ -37,6 +37,13 @@ if (!class_exists('ERE_Public')) {
 
             wp_enqueue_style('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/assets/owl.carousel.min.css', array(), '2.1.0', 'all');
             wp_register_style('lightgallery-all', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/css/lightgallery.min.css', array(), '1.2.18', 'all');
+
+            $enable_filter_location = ere_get_option('enable_filter_location', 0);
+            if($enable_filter_location==1)
+            {
+                wp_register_style('select2_css', ERE_PLUGIN_URL . 'public/assets/packages/select2/css/select2.min.css', array(), '4.0.6-rc.1', 'all');
+            }
+
             wp_enqueue_style(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/css/main' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             $url_font_awesome = ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css';
             $cdn_font_awesome = ere_get_option('cdn_font_awesome', '');
@@ -93,7 +100,7 @@ if (!class_exists('ERE_Public')) {
         public function enqueue_scripts()
         {
             $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-            wp_enqueue_script('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.js', array('jquery'), '1.12.1', true);
+            wp_enqueue_script('jquery-ui', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery-ui.min.js', array('jquery'), '1.11.4', true);
             $cdn_bootstrap_js = ere_get_option('cdn_bootstrap_js', '');
             $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js';
             if (!empty($cdn_bootstrap_css)) {
@@ -109,6 +116,13 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_script('jquery-validate', ERE_PLUGIN_URL . 'public/assets/js/jquery.validate.min.js', array('jquery'), '1.17.0', true);
             wp_register_script('jquery-geocomplete', ERE_PLUGIN_URL . 'public/assets/js/jquery.geocomplete.min.js', array('jquery'), '1.7.0', true);
             wp_enqueue_script('imagesloaded', ERE_PLUGIN_URL . 'public/assets/js/imagesloaded.pkgd.min.js', array('jquery'), '4.1.3', true);
+
+            $enable_filter_location = ere_get_option('enable_filter_location', 0);
+            if($enable_filter_location==1)
+            {
+                wp_register_script('select2_js', ERE_PLUGIN_URL . 'public/assets/packages/select2/js/select2.full.min.js', array('jquery'), '4.0.6-rc.1', true);
+            }
+
             $googlemap_ssl = ere_get_option('googlemap_ssl', 0);
             $googlemap_api_key = ere_get_option('googlemap_api_key', 'AIzaSyBqmFdSPp4-iY_BG14j_eUeLwOn9Oj4a4Q');
             $googlemap_pin_cluster = ere_get_option('googlemap_pin_cluster', 1);
@@ -371,11 +385,12 @@ if (!class_exists('ERE_Public')) {
         public function set_posts_per_page($query)
         {
             global $wp_the_query;
-            if ((!is_admin()) && ($query === $wp_the_query) && ($query->is_archive())) {
+            if ((!is_admin()) && ($query === $wp_the_query) && ($query->is_archive() || $query->is_tax())) {
                 if (is_post_type_archive('agent')) {
                     $archive_agent_item_amount = ere_get_option('archive_agent_item_amount', 12);
                     $query->set('posts_per_page', $archive_agent_item_amount);
-                } elseif (is_post_type_archive('property')) {
+                } elseif (is_post_type_archive('property') || is_tax('property-type') || is_tax('property-status') || is_tax('property-feature')
+                    || is_tax('property-label') || is_tax('property-state') || is_tax('property-city') || is_tax('property-neighborhood')) {
                     $custom_property_items_amount = ere_get_option('archive_property_items_amount', 6);
                     $query->set('posts_per_page', $custom_property_items_amount);
                 }

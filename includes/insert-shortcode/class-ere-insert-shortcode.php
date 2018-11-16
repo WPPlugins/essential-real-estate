@@ -49,10 +49,12 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 		 * enqueue_generator_scripts
 		 */
 		public function enqueue_generator_scripts() {
+			wp_enqueue_style('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.css', array(), '0.12.3');
+			wp_enqueue_style('selectize_default', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.default.css', array(), '0.12.3');
 			wp_enqueue_style(ERE_PLUGIN_PREFIX.'insert-shortcode', ERE_PLUGIN_URL . 'includes/insert-shortcode/assets/css/insert-shortcode.min.css', array(), ERE_PLUGIN_VER, 'all');
 			wp_enqueue_style('chosen', ERE_PLUGIN_URL . 'includes/insert-shortcode/assets/packages/chosen/chosen.min.css');
 			wp_enqueue_style('magnific-popup', ERE_PLUGIN_URL . 'includes/insert-shortcode/assets/packages/magnific-popup/magnific-popup.min.css');
-
+			wp_enqueue_script('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/js/selectize.js', array('jquery'), '0.12.3', true);
 			wp_enqueue_script('chosen', ERE_PLUGIN_URL . 'includes/insert-shortcode/assets/packages/chosen/chosen.jquery.min.js', array('jquery'), ERE_PLUGIN_VER, true);
 			wp_enqueue_script('magnific-popup', ERE_PLUGIN_URL . 'includes/insert-shortcode/assets/packages/magnific-popup/magnific-popup.min.js', array('jquery'), ERE_PLUGIN_VER, true);
 			wp_enqueue_script(ERE_PLUGIN_PREFIX . 'insert-shortcode-popup', ERE_PLUGIN_URL . 'includes/insert-shortcode/assets/js/popup.min.js', array('jquery'), ERE_PLUGIN_VER, true);
@@ -122,8 +124,8 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 
 					 <input type="hidden" id="options-item-id" name="'.$name.'" value="" />
 			         <img class="ere-image-screenshot" id="'.$name.'" src=""/>
-			         <a data-update="Select File" data-choose="Choose a File" href="javascript:void(0);" class="ere-image-upload button-secondary" rel-id="">' . __('Upload', 'essential-real-estate') . '</a>
-			         <a href="javascript:void(0);" class="ere-image-upload-remove" style="display: none;">' . __('Remove Upload', 'essential-real-estate') . '</a>';
+			         <a data-update="Select File" data-choose="Choose a File" href="javascript:void(0);" class="ere-image-upload button-secondary" rel-id="">' . esc_html__('Upload', 'essential-real-estate') . '</a>
+			         <a href="javascript:void(0);" class="ere-image-upload-remove" style="display: none;">' . esc_html__('Remove Upload', 'essential-real-estate') . '</a>';
 
 					if (!empty($desc)) $option_element .= $desc;
 					$option_element .= '
@@ -159,7 +161,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			return array(
 				'type' => 'ere_selectize',
 				'title' => esc_html__( 'Narrow ', 'essential-real-estate' ) . $title,
-				'desc' => __('Enter ' . $title . ' by names to narrow output.', 'essential-real-estate'),
+				'desc' => esc_html__('Enter ' . $title . ' by names to narrow output.', 'essential-real-estate'),
 				'values' => $taxonomies
 			);
 		}
@@ -181,7 +183,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 				'type'        => 'select',
 				'title'     => esc_html__('Narrow Type', 'essential-real-estate'),
 				'values'       => $type,
-				'des' => esc_html__('Enter type by names to narrow output.', 'essential-real-estate')
+				'desc' => esc_html__('Enter type by names to narrow output.', 'essential-real-estate')
 			);
 		}
 
@@ -192,16 +194,16 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			//Image with Animation
 			$ere_shortcodes['ere_property'] = array(
 				'type' => 'custom',
-				'title' => __('Property', 'essential-real-estate'),
+				'title' => esc_html__('Property', 'essential-real-estate'),
 				'attr' => array(
 					'layout_style' => array(
 						'type' => 'select',
-						'title' => __('Layout Style', 'essential-real-estate'),
+						'title' => esc_html__('Layout Style', 'essential-real-estate'),
 						'values' => array(
-							"property-grid" => __("Grid", 'essential-real-estate'),
-							"property-list" => __("List", 'essential-real-estate'),
-							"property-zigzac" => __("Zigzac", 'essential-real-estate'),
-							"property-carousel" => __("Carousel", 'essential-real-estate')
+							"property-grid" => esc_html__("Grid", 'essential-real-estate'),
+							"property-list" => esc_html__("List", 'essential-real-estate'),
+							"property-zigzac" => esc_html__("Zigzac", 'essential-real-estate'),
+							"property-carousel" => esc_html__("Carousel", 'essential-real-estate')
 						),
 						'default' => 'property-grid'
 					),
@@ -226,7 +228,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_md' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Desktop Small', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 1199', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 1199', 'essential-real-estate'),
 						'values' => array(
 							'2' => '2',
 							'3' => '3',
@@ -240,7 +242,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_sm' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Tablet', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 992', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 992', 'essential-real-estate'),
 						'values' => array(
 							'2' => '2',
 							'3' => '3',
@@ -254,7 +256,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_xs' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Tablet Small', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 768', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 768', 'essential-real-estate'),
 						'values' => array(
 							'1' => '1',
 							'2' => '2',
@@ -269,7 +271,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_mb' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Mobile', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 480', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 480', 'essential-real-estate'),
 						'values' => array(
 							'1' => '1',
 							'2' => '2',
@@ -284,7 +286,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '330x180',
 						'required' => array('element' => 'layout_style', 'value' => array('property-grid', 'property-carousel'))
 					),
@@ -362,7 +364,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'autoplaytimeout' => array(
 						'type' => 'text',
 						'title' => esc_html__('Autoplay Timeout', 'essential-real-estate'),
-						'des' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
+						'desc' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
 						'default' => 1000,
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
@@ -380,14 +382,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
                     ),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_carousel'] = array(
 				'type' => 'custom',
-				'title' => __('Property Carousel', 'essential-real-estate'),
+				'title' => esc_html__('Property Carousel', 'essential-real-estate'),
 				'attr' => array(
 					'item_amount' => array(
 						'type' => 'text',
@@ -397,7 +399,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '330x180'
 					),
 					'columns_gap' => array(
@@ -450,14 +452,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
                     ),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_slider'] = array(
 				'type' => 'custom',
-				'title' => __('Property Slider', 'essential-real-estate'),
+				'title' => esc_html__('Property Slider', 'essential-real-estate'),
 				'attr' => array(
 					'layout_style' => array(
 						'type' => 'select',
@@ -476,7 +478,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 1200x600 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 1200x600 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '1200x600'
 					),
 					'property_type' => $this->add_narrow_taxonomy('property-type', esc_html__( 'Type', 'essential-real-estate')),
@@ -493,14 +495,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
                     ),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_gallery'] = array(
 				'type' => 'custom',
-				'title' => __('Property Gallery', 'essential-real-estate'),
+				'title' => esc_html__('Property Gallery', 'essential-real-estate'),
 				'attr' => array(
 					'is_carousel' => array(
 						'type' => 'checkbox',
@@ -525,7 +527,8 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 							'filter-isotope' => esc_html__('Isotope', 'essential-real-estate'),
 							'filter-ajax' => esc_html__('Ajax', 'essential-real-estate')
 						),
-						'des' => 'Not applicable for carousel',
+						'desc' => esc_html__('Not applicable for carousel', 'essential-real-estate'),
+						'required' => array('element' => 'category_filter', 'value' => 'true'),
 						'default' => 'filter-isotope'
 					),
 					'include_heading' => array(
@@ -553,7 +556,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 290x270 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 290x270 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '290x270'
 					),
 					'columns' => array(
@@ -613,14 +616,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
                     ),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_featured'] = array(
 				'type' => 'custom',
-				'title' => __('Property Featured', 'essential-real-estate'),
+				'title' => esc_html__('Property Featured', 'essential-real-estate'),
 				'attr' => array(
 					'layout_style' => array(
 						'type' => 'select',
@@ -632,7 +635,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 							'property-sync-carousel' => esc_html__('Sync Carousel', 'essential-real-estate')
 						),
 						'default' => 'property-list-two-columns',
-						'des' => esc_html__('Select Layout Style.', 'essential-real-estate')
+						'desc' => esc_html__('Select Layout Style.', 'essential-real-estate')
 					),
 					'color_scheme' => array(
 						'type' => 'select',
@@ -651,28 +654,28 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size1' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 240x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 240x180 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '240x180',
 						'required' => array('element' => 'layout_style', 'value' => array('property-list-two-columns'))
 					),
 					'image_size2' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 835x320 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 835x320 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '835x320',
 						'required' => array('element' => 'layout_style', 'value' => array('property-cities-filter'))
 					),
 					'image_size3' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 570x320 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 570x320 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '570x320',
 						'required' => array('element' => 'layout_style', 'value' => array('property-single-carousel'))
 					),
 					'image_size4' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 945x605 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 945x605 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '945x605',
 						'required' => array('element' => 'layout_style', 'value' => array('property-sync-carousel'))
 					),
@@ -695,7 +698,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'heading_text_align' => array(
 						'type' => 'select',
 						'title' => esc_html__('Text Align', 'essential-real-estate'),
-						'des' => esc_html__('Select title alignment.', 'essential-real-estate'),
+						'desc' => esc_html__('Select title alignment.', 'essential-real-estate'),
 						'values' => array(
 							'text-left' => esc_html__('Left', 'essential-real-estate'),
 							'text-center' => esc_html__('Center', 'essential-real-estate'),
@@ -712,38 +715,38 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'property_label' => $this->add_narrow_taxonomy('property-label', esc_html__( 'Label', 'essential-real-estate')),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_type'] = array(
 				'type' => 'custom',
-				'title' => __('Property Type', 'essential-real-estate'),
+				'title' => esc_html__('Property Type', 'essential-real-estate'),
 				'attr' => array(
 					'property-type' => $this->add_narrow_property_type(),
 					'type_image' => array(
 						'type' => 'image',
 						'title' => esc_html__('Upload Type Image', 'essential-real-estate'),
 						'value' => '',
-						'des' => esc_html__('Upload the custom image.', 'essential-real-estate')
+						'desc' => esc_html__('Upload the custom image.', 'essential-real-estate')
 					),
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
 						'value' => 'full',
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 200x100 (Not Include Unit, Space)).', 'essential-real-estate')
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 200x100 (Not Include Unit, Space)).', 'essential-real-estate')
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_map'] = array(
 				'type' => 'custom',
-				'title' => __('Property Map', 'essential-real-estate'),
+				'title' => esc_html__('Property Map', 'essential-real-estate'),
 				'attr' => array(
 					'map_style' => array(
 						'type' => 'select',
@@ -758,7 +761,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'image',
 						'title' => esc_html__( 'Marker Icon', 'essential-real-estate' ),
 						'value' => '',
-						'des' => esc_html__( 'Choose an image from media library.', 'essential-real-estate' ),
+						'desc' => esc_html__( 'Choose an image from media library.', 'essential-real-estate' ),
 					),
 					'lat' => array(
 						'type' => 'text',
@@ -785,14 +788,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_property_advanced_search'] = array(
 				'type' => 'custom',
-				'title' => __('Property Advanced Search', 'essential-real-estate'),
+				'title' => esc_html__('Property Advanced Search', 'essential-real-estate'),
 				'attr' => array(
 					'layout' => array(
 						'type' => 'select',
@@ -903,7 +906,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'color_scheme' => array(
 						'type' => 'select',
 						'title' => esc_html__('Color Scheme','essential-real-estate'),
-						'des' => __('Select color scheme for form search', 'essential-real-estate'),
+						'desc' => esc_html__('Select color scheme for form search', 'essential-real-estate'),
 						'values' => array(
 							'color-dark' => esc_html__('Dark','essential-real-estate'),
 							'color-light' => esc_html__('Light','essential-real-estate')
@@ -911,19 +914,19 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					),
 				)
 			);
 			$ere_shortcodes['ere_property_search'] = array(
 				'type' => 'custom',
-				'title' => __('Property Search', 'essential-real-estate'),
+				'title' => esc_html__('Property Search', 'essential-real-estate'),
 				'attr' => array(
 					'search_styles' => array(
 						'type' => 'select',
 						'title' => esc_html__('Search Form Style','essential-real-estate'),
-						'des' => __('Select one in styles below for search form. Almost, you should use layout full-width for search form to can display it best', 'essential-real-estate'),
+						'desc' => esc_html__('Select one in styles below for search form. Almost, you should use layout full-width for search form to can display it best', 'essential-real-estate'),
 						'values' => array(
 							'style-default' => esc_html__('Form Default ','essential-real-estate'),
 							'style-default-small' => esc_html__('Form Default Small ','essential-real-estate'),
@@ -935,7 +938,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'show_status_tab' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Show status tab', 'essential-real-estate'),
-						'des' => __('Select property status field like tab', 'essential-real-estate'),
+						'desc' => esc_html__('Select property status field like tab', 'essential-real-estate'),
 						'default' => 'true',
 						'required' => array( 'element' => 'search_styles', 'value' => array('style-default', 'style-default-small','style-absolute','style-vertical'))
 					),
@@ -1030,14 +1033,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'map_search_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Map Search  Enable', 'essential-real-estate'),
-						'des' => __('Show map and search properties with form and show result by map', 'essential-real-estate'),
+						'desc' => esc_html__('Show map and search properties with form and show result by map', 'essential-real-estate'),
 						'default' => 'true',
 						'required' => array( 'element' => 'search_styles', 'value' => array('style-mini-line', 'style-default','style-default-small'))
 					),
 					'color_scheme' => array(
 						'type' => 'select',
 						'title' => esc_html__('Color Scheme','essential-real-estate'),
-						'des' => __('Select color scheme for form search', 'essential-real-estate'),
+						'desc' => esc_html__('Select color scheme for form search', 'essential-real-estate'),
 						'values' => array(
 							'color-dark' => esc_html__('Dark','essential-real-estate'),
 							'color-light' => esc_html__('Light','essential-real-estate')
@@ -1045,20 +1048,20 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					),
 				)
 			);
 
 			$ere_shortcodes['ere_property_search_map'] = array(
 				'type' => 'custom',
-				'title' => __('Property Search Map', 'essential-real-estate'),
+				'title' => esc_html__('Property Search Map', 'essential-real-estate'),
 				'attr' => array(
 					'show_status_tab' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Show status tab', 'essential-real-estate'),
-						'des' => __('Select property status field like tab', 'essential-real-estate'),
+						'desc' => esc_html__('Select property status field like tab', 'essential-real-estate'),
 						'default' => 'true',
 					),
 					'status_enable' => array(
@@ -1155,36 +1158,36 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'item_amount' => array(
 						'type' => 'text',
-						'title' => __('Items Amount', 'essential-real-estate'),
+						'title' => esc_html__('Items Amount', 'essential-real-estate'),
 						'default' => '18',
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					),
 				)
 			);
 
 			$ere_shortcodes['ere_property_mini_search'] = array(
 				'type' => 'custom',
-				'title' => __('Property Mini Search', 'essential-real-estate'),
+				'title' => esc_html__('Property Mini Search', 'essential-real-estate'),
 				'attr' => array(
 					'status_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Status Enable','essential-real-estate'),
-						'des' => __('Check to show status search field.', 'essential-real-estate')
+						'desc' => esc_html__('Check to show status search field.', 'essential-real-estate')
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					),
 				)
 			);
 			$ere_shortcodes['ere_agent'] = array(
 				'type' => 'custom',
-				'title' => __('Agent', 'essential-real-estate'),
+				'title' => esc_html__('Agent', 'essential-real-estate'),
 				'attr' => array(
 					'agency' => $this->add_narrow_taxonomy('agency', esc_html__( 'Agency', 'essential-real-estate' )),
 					'layout_style' => array(
@@ -1219,7 +1222,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'des' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
 						'default' => '270x340'
 					),
 					'show_paging' => array(
@@ -1257,14 +1260,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'autoplaytimeout' => array(
 						'type' => 'text',
 						'title' => esc_html__('Autoplay Timeout', 'essential-real-estate'),
-						'des' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
+						'desc' => esc_html__('Autoplay interval timeout.', 'essential-real-estate'),
 						'default' => 1000,
 						'required' => array('element' => 'autoplay', 'value' => 'true')
 					),
 					'items_md' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Desktop Small', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 1199', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 1199', 'essential-real-estate'),
 						'values' => array(
 							'1' => '1',
 							'2' => '2',
@@ -1279,7 +1282,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_sm' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Tablet', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 992', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 992', 'essential-real-estate'),
 						'values' => array(
 							'1' => '1',
 							'2' => '2',
@@ -1294,7 +1297,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_xs' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Tablet Small', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 768', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 768', 'essential-real-estate'),
 						'values' => array(
 							'1' => '1',
 							'2' => '2',
@@ -1309,7 +1312,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'items_mb' => array(
 						'type' => 'select',
 						'title' => esc_html__('Items Mobile', 'essential-real-estate'),
-						'des' => esc_html__('Browser Width < 480', 'essential-real-estate'),
+						'desc' => esc_html__('Browser Width < 480', 'essential-real-estate'),
 						'values' => array(
 							'1' => '1',
 							'2' => '2',
@@ -1323,14 +1326,14 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_agency'] = array(
 				'type' => 'custom',
-				'title' => __('Agency', 'essential-real-estate'),
+				'title' => esc_html__('Agency', 'essential-real-estate'),
 				'attr' => array(
 					'item_amount' => array(
 						'type' => 'text',
@@ -1358,7 +1361,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'heading_text_align' => array(
 						'type' => 'select',
 						'title' => esc_html__('Text Align', 'essential-real-estate'),
-						'des' => esc_html__('Select title alignment.', 'essential-real-estate'),
+						'desc' => esc_html__('Select title alignment.', 'essential-real-estate'),
 						'values' => array(
 							'text-left' => esc_html__('Left', 'essential-real-estate'),
 							'text-center' => esc_html__('Center', 'essential-real-estate'),
@@ -1369,19 +1372,19 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					),
 					'el_class' => array(
 						'type' => 'text',
-						'title' => __('Extra class name', 'essential-real-estate'),
-						'des' => __('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+						'title' => esc_html__('Extra class name', 'essential-real-estate'),
+						'desc' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
 					)
 				)
 			);
 			$ere_shortcodes['ere_login'] = array(
 				'type' => 'custom',
-				'title' => __('Login', 'essential-real-estate'),
+				'title' => esc_html__('Login', 'essential-real-estate'),
 				'attr' => array(
 					'redirect' => array(
 						'type' => 'select',
 						'title' => esc_html__('Redirect Page', 'essential-real-estate'),
-						'des' => esc_html__('After Login Redirect Page.', 'essential-real-estate'),
+						'desc' => esc_html__('After Login Redirect Page.', 'essential-real-estate'),
 						'values' => array(
 							'my_profile' => esc_html__('My Profile', 'essential-real-estate'),
 							'current_page' => esc_html__('Current Page', 'essential-real-estate')
@@ -1391,47 +1394,47 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			);
 			$ere_shortcodes['ere_register'] = array(
 				'type' => 'custom',
-				'title' => __('Register', 'essential-real-estate')
+				'title' => esc_html__('Register', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_profile'] = array(
 				'type' => 'custom',
-				'title' => __('Profile', 'essential-real-estate')
+				'title' => esc_html__('Profile', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_reset_password'] = array(
 				'type' => 'custom',
-				'title' => __('Reset Password', 'essential-real-estate')
+				'title' => esc_html__('Reset Password', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_my_invoices'] = array(
 				'type' => 'custom',
-				'title' => __('My Invoice', 'essential-real-estate')
+				'title' => esc_html__('My Invoice', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_package'] = array(
 				'type' => 'custom',
-				'title' => __('Package', 'essential-real-estate')
+				'title' => esc_html__('Package', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_my_properties'] = array(
 				'type' => 'custom',
-				'title' => __('My Properties', 'essential-real-estate')
+				'title' => esc_html__('My Properties', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_submit_property'] = array(
 				'type' => 'custom',
-				'title' => __('Submit Property', 'essential-real-estate')
+				'title' => esc_html__('Submit Property', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_my_favorites'] = array(
 				'type' => 'custom',
-				'title' => __('My Favorites', 'essential-real-estate')
+				'title' => esc_html__('My Favorites', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_advanced_search'] = array(
 				'type' => 'custom',
-				'title' => __('Advanced Search Page', 'essential-real-estate')
+				'title' => esc_html__('Advanced Search Page', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_compare'] = array(
 				'type' => 'custom',
-				'title' => __('Compare', 'essential-real-estate')
+				'title' => esc_html__('Compare', 'essential-real-estate')
 			);
 			$ere_shortcodes['ere_my_save_search'] = array(
 				'type' => 'custom',
-				'title' => __('My Saved Searches', 'essential-real-estate')
+				'title' => esc_html__('My Saved Searches', 'essential-real-estate')
 			);
 
 			//Shortcode html
@@ -1441,9 +1444,9 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 		<div id="ere-input-shortcode" class="mfp-hide mfp-with-anim">
 			<div class="shortcode-content">
 				<div id="ere-sc-header">
-					<div class="label"><strong>' . __('ERE Shortcodes', 'essential-real-estate') . '</strong></div>
+					<div class="label"><strong>' . esc_html__('ERE Shortcodes', 'essential-real-estate') . '</strong></div>
 					<div class="content">
-					<select id="ere-shortcodes" data-placeholder="' . __("Choose a shortcode", 'essential-real-estate') . '">
+					<select id="ere-shortcodes" data-placeholder="' . esc_html__("Choose a shortcode", 'essential-real-estate') . '">
 				    <option></option>';
 			foreach ($ere_shortcodes as $shortcode => $options) {
 				if (strpos($shortcode, 'header') !== false) {

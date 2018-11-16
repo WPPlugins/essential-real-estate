@@ -63,9 +63,6 @@ if ($category_filter) {
     $filter_attributes[] = "data-color-scheme='" . $color_scheme . "'";
     $filter_attributes[] = 'data-item=".property-item"';
     $content_attributes[] = 'data-filter-content="filter"';
-    if (!empty($property_types) && empty($property_type)) {
-        $property_type = explode(',', $property_types)[0];
-    }
 }
 $wrapper_classes = array(
     'ere-property-gallery clearfix',
@@ -234,10 +231,10 @@ $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property-gallery');
 
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/property-gallery' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
-wp_enqueue_script('isotope', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/isotope.min.js', array('jquery'), 'v2.2.0', true);
+wp_enqueue_script('isotope', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/isotope.pkgd.min.js', array('jquery'), 'v3.0.5', true);
 wp_enqueue_script('imageLoaded', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/imageLoaded.min.js', array('jquery'), 'v3.1.8', true);
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/property-gallery' . $min_suffix_js . '.js', array('jquery','imageLoaded','isotope',ERE_PLUGIN_PREFIX.'owl_carousel'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
     <div class="<?php echo join(' ', $wrapper_classes) ?>">
@@ -264,14 +261,14 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         class="<?php echo implode(' ', $filter_class); ?>">
                         <?php
                         if (!empty($property_types)) {
-                            $index = 1;
-                            $property_type_arr = explode(',', $property_types);
-                            foreach ($property_type_arr as $property_type) {
-                                $type = get_term_by('slug', $property_type, 'property-type', 'OBJECT'); ?>
-                                <a class="<?php echo esc_attr($filter_item_class); ?><?php echo ($index == 1) ? ' active-filter' : '' ?>"
-                                   data-filter=".<?php echo esc_attr($property_type); ?>"><?php echo esc_attr($type->name) ?></a>
+                            $property_type_arr = explode(',', $property_types);?>
+                            <a data-filter="*" class="<?php echo esc_attr($filter_item_class); ?> active-filter"><?php esc_html_e('All', 'essential-real-estate') ?></a>
+                            <?php
+                            foreach ($property_type_arr as $type_item) {
+                                $type = get_term_by('slug', $type_item, 'property-type', 'OBJECT'); ?>
+                                <a class="<?php echo esc_attr($filter_item_class); ?>"
+                                   data-filter=".<?php echo esc_attr($type_item); ?>"><?php echo esc_attr($type->name) ?></a>
                                 <?php
-                                $index++;
                             }
                         } ?>
                     </div>
@@ -279,14 +276,14 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         <select class="property-filter-mb form-control" title="">
                             <?php
                             if (!empty($property_types)) {
-                                $index = 1;
-                                $property_type_arr = explode(',', $property_types);
-                                foreach ($property_type_arr as $property_type) {
-                                    $type = get_term_by('slug', $property_type, 'property-type', 'OBJECT'); ?>
+                                $property_type_arr = explode(',', $property_types);?>
+                                <option value="*" selected><?php esc_html_e('All', 'essential-real-estate') ?></option>
+                                <?php
+                                foreach ($property_type_arr as $type_item) {
+                                    $type = get_term_by('slug', $type_item, 'property-type', 'OBJECT'); ?>
                                     <option
-                                        value=".<?php echo esc_attr($property_type); ?>"<?php echo ($index == 1) ? ' selected' : '' ?>><?php echo esc_html($type->name) ?></option>
+                                        value=".<?php echo esc_attr($type_item); ?>"><?php echo esc_html($type->name) ?></option>
                                     <?php
-                                    $index++;
                                 }
                             } ?>
                         </select>
@@ -426,5 +423,3 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
             <?php wp_reset_postdata(); ?>
         </div>
     </div>
-
-

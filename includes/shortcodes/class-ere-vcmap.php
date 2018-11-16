@@ -527,8 +527,9 @@ if (!class_exists('ERE_Vc_map')) {
                             esc_html__('Isotope', 'essential-real-estate') => 'filter-isotope',
                             esc_html__('Ajax', 'essential-real-estate') => 'filter-ajax'
                         ),
-                        'description' => 'Not applicable for carousel',
+                        'description' => esc_html__('Not applicable for carousel', 'essential-real-estate'),
                         'std' => 'filter-isotope',
+                        'dependency' => array('element' => 'category_filter', 'value' => 'true'),
                         'edit_field_class' => 'vc_col-sm-6 vc_column'
                     ),
                     array(

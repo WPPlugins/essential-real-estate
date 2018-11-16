@@ -9,37 +9,6 @@ if (!class_exists('ERE_Admin')) {
     class ERE_Admin
     {
         /**
-         * Register the stylesheets for the admin area.
-         */
-        public function enqueue_styles()
-        {
-            $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-            wp_enqueue_style(ERE_PLUGIN_PREFIX . 'admin-css', ERE_PLUGIN_URL . 'admin/assets/css/admin' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
-            if (isset($_GET['page']) && (($_GET['page'] == 'ere_setup') || ($_GET['page'] == 'ere_welcome'))) {
-                wp_enqueue_style(ERE_PLUGIN_PREFIX . 'setup_css', ERE_PLUGIN_URL . 'admin/assets/css/setup' . $min_suffix . '.css', array('dashicons'), ERE_PLUGIN_VER, 'all');
-            }
-            //selectize
-            wp_enqueue_style('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.css', array(), '0.12.3');
-            wp_enqueue_style('selectize_default', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.default.css', array(), '0.12.3');
-        }
-
-        /**
-         * Register the JavaScript for the admin area.
-         */
-        public function enqueue_scripts()
-        {
-            $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-            wp_enqueue_script('jquery-tipTip', ERE_PLUGIN_URL . 'admin/assets/js/jquery-tiptip/jquery.tipTip' . $min_suffix . '.js', array('jquery', 'jquery-ui-sortable'), '1.3', true);
-            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'admin_js', ERE_PLUGIN_URL . 'admin/assets/js/ere-admin' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
-            wp_localize_script(ERE_PLUGIN_PREFIX . 'admin_js', 'ere_admin_vars',
-                array(
-                    'ajax_url' => ERE_AJAX_URL
-                )
-            );
-            wp_enqueue_script('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/js/selectize.js', array(), '0.12.3', true);
-        }
-
-        /**
          * Check if it is a property edit page.
          * @return bool
          */
@@ -55,6 +24,50 @@ if (!class_exists('ERE_Admin')) {
                 }
             }
             return false;
+        }
+        /**
+         * Register the stylesheets for the admin area.
+         */
+        public function enqueue_styles()
+        {
+            $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+            wp_enqueue_style(ERE_PLUGIN_PREFIX . 'admin-css', ERE_PLUGIN_URL . 'admin/assets/css/admin' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+            if (isset($_GET['page']) && (($_GET['page'] == 'ere_setup') || ($_GET['page'] == 'ere_welcome'))) {
+                wp_enqueue_style(ERE_PLUGIN_PREFIX . 'setup_css', ERE_PLUGIN_URL . 'admin/assets/css/setup' . $min_suffix . '.css', array('dashicons'), ERE_PLUGIN_VER, 'all');
+            }
+            if($this->is_ere_admin())
+            {
+                $enable_filter_location = ere_get_option('enable_filter_location', 0);
+                if($enable_filter_location==1)
+                {
+                    //select2
+                    wp_enqueue_style('select2', ERE_PLUGIN_URL . 'public/assets/packages/select2/css/select2.min.css', array(), '4.0.6-rc.1', 'all');
+                }
+            }
+        }
+
+        /**
+         * Register the JavaScript for the admin area.
+         */
+        public function enqueue_scripts()
+        {
+            $min_suffix = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
+            wp_enqueue_script('jquery-tipTip', ERE_PLUGIN_URL . 'admin/assets/js/jquery-tiptip/jquery.tipTip' . $min_suffix . '.js', array('jquery', 'jquery-ui-sortable'), '1.3', true);
+            if($this->is_ere_admin())
+            {
+                $enable_filter_location = ere_get_option('enable_filter_location', 0);
+                if($enable_filter_location==1)
+                {
+                    wp_enqueue_script('select2', ERE_PLUGIN_URL . 'public/assets/packages/select2/js/select2.full.min.js', array('jquery'), '4.0.6-rc.1', true);
+                }
+                wp_enqueue_script(ERE_PLUGIN_PREFIX . 'admin_js', ERE_PLUGIN_URL . 'admin/assets/js/ere-admin' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+                wp_localize_script(ERE_PLUGIN_PREFIX . 'admin_js', 'ere_admin_vars',
+                    array(
+                        'ajax_url' => ERE_AJAX_URL,
+                        'enable_filter_location'=>$enable_filter_location
+                    )
+                );
+            }
         }
 
         /**
@@ -1095,6 +1108,9 @@ if (!class_exists('ERE_Admin')) {
         {
             $taxonomies['property-type'] = apply_filters('ere_register_taxonomy_property_type', array(
                 'post_type' => 'property',
+                'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'label' => esc_html__('Property Type', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Type', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1103,6 +1119,9 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['property-status'] = apply_filters('ere_register_taxonomy_property_status', array(
                 'post_type' => 'property',
+                'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'label' => esc_html__('Property Status', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Status', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1111,7 +1130,9 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['property-feature'] = apply_filters('ere_register_taxonomy_property_feature', array(
                 'post_type' => 'property',
-                'hierarchical' => true,
+                'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'label' => esc_html__('Property Feature', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Feature', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1120,6 +1141,9 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['property-label'] = apply_filters('ere_register_taxonomy_property_label', array(
                 'post_type' => 'property',
+                'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'label' => esc_html__('Property Label', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Label', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1129,6 +1153,8 @@ if (!class_exists('ERE_Admin')) {
             $taxonomies['property-state'] = apply_filters('ere_register_taxonomy_property_state', array(
                 'post_type' => 'property',
                 'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('Province / State', 'essential-real-estate'),
                 'singular_name' => esc_html__('Province / State', 'essential-real-estate'),
@@ -1139,6 +1165,8 @@ if (!class_exists('ERE_Admin')) {
             $taxonomies['property-city'] = apply_filters('ere_register_taxonomy_property_city', array(
                 'post_type' => 'property',
                 'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('City / Town', 'essential-real-estate'),
                 'singular_name' => esc_html__('City / Town', 'essential-real-estate'),
@@ -1150,6 +1178,8 @@ if (!class_exists('ERE_Admin')) {
             $taxonomies['property-neighborhood'] = apply_filters('ere_register_taxonomy_property_neighborhood', array(
                 'post_type' => 'property',
                 'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'meta_box_cb' => array($this, 'taxonomy_select_meta_box'),
                 'label' => esc_html__('Neighborhood', 'essential-real-estate'),
                 'singular_name' => esc_html__('Neighborhood', 'essential-real-estate'),
@@ -1159,6 +1189,9 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['agency'] = apply_filters('ere_register_taxonomy_property_agency', array(
                 'post_type' => 'agent',
+                'hierarchical' => false,
+                'parent_item'  => null,
+                'parent_item_colon' => null,
                 'label' => esc_html__('Agency', 'essential-real-estate'),
                 'singular_name' => esc_html__('Agency', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1232,28 +1265,6 @@ if (!class_exists('ERE_Admin')) {
                     ?>
                 <?php endif; ?>
             </div>
-            <?php
-        }
-
-        /**
-         * Remove taxonomy parent category
-         */
-        public function remove_taxonomy_parent_category()
-        {
-            if (!in_array($_GET['taxonomy'], array('property-type', 'property-status', 'property-feature', 'property-label'))) {
-                return;
-            }
-
-            $parent = 'parent()';
-
-            if (isset($_GET['action']))
-                $parent = 'parent().parent()';
-            ?>
-            <script type="text/javascript">
-                jQuery(document).ready(function ($) {
-                    $('label[for=parent]').<?php echo $parent; ?>.remove();
-                });
-            </script>
             <?php
         }
 
@@ -1677,6 +1688,18 @@ if (!class_exists('ERE_Admin')) {
                             'subtitle' => esc_html__('Select default city', 'essential-real-estate'),
                             'options' => $cities,
                             'default' => '',
+                        ),
+                        array(
+                            'id' => 'enable_filter_location',
+                            'type' => 'button_set',
+                            'title' => esc_html__('Enable Filter Location', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Enable/Disable filter Country, State, City, Neighborhood on Search form and Submit property page', 'essential-real-estate'),
+                            'desc' => '',
+                            'options' => array(
+                                '1' => esc_html__('On', 'essential-real-estate'),
+                                '0' => esc_html__('Off', 'essential-real-estate'),
+                            ),
+                            'default' => 0
                         ),
                         array(
                             'id' => 'date_language',

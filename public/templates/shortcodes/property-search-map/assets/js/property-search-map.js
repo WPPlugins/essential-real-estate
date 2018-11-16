@@ -17,6 +17,15 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
     }
     ERE_Property_Map_Search = {
         init: function () {
+            var enable_filter_location=ere_search_map_vars.enable_filter_location;
+            if(enable_filter_location=='1')
+            {
+                $('.ere-property-country-ajax', css_class_wrap).select2();
+                $('.ere-property-state-ajax', css_class_wrap).select2();
+                $('.ere-property-city-ajax', css_class_wrap).select2();
+                $('.ere-property-neighborhood-ajax', css_class_wrap).select2();
+            }
+
             this.full_screen();
             this.get_states_by_country();
             $(".ere-property-country-ajax", css_class_wrap).on('change', function () {

@@ -134,8 +134,12 @@
     padding-bottom: 44px;
     background-color: #2C2C2C;
     input,
-    select {
+    select,.select2-container .select2-selection--single {
       border-color: #565656;
+      color: #bababa;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__rendered
+    {
       color: #bababa;
     }
     input::-webkit-input-placeholder {
@@ -166,8 +170,12 @@
     .form-search-wrap {
       background-color: transparent;
       input,
-      select {
+      select,.select2-container .select2-selection--single {
         border-color: #dedede;
+        color: #8f8f8f;
+      }
+      .select2-container--default .select2-selection--single .select2-selection__rendered
+      {
         color: #8f8f8f;
       }
       .title-slider-filter {

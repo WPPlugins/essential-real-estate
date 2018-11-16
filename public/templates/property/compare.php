@@ -39,8 +39,8 @@ if (!empty($property_ids)) {
 		$property_status = get_the_terms(get_the_ID(), 'property-status');
 		$property_status_arr = array();
 		if ($property_status) {
-			foreach ($property_status as $statuss) {
-				$property_status_arr[] = $statuss->name;
+			foreach ($property_status as $s) {
+				$property_status_arr[] = $s->name;
 			}
 		}
 

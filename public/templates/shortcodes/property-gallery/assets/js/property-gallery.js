@@ -94,6 +94,10 @@
 						ere_property.css('height',ere_property.outerHeight());
 						if (typeof ERE_property_gallery.vars.property_items[dataFilter + '-' + ERE_property_gallery.vars.filter_id] == 'undefined') {
 							thisObject.css('width', thisObject.outerWidth());
+							var property_type = thisObject.data('filter');
+							if('*' === property_type) {
+                                property_type = '';
+							}
 							var $ajax_url = objectClick.closest('.filter-inner').data('admin-url');
 							$.ajax({
 								url: $ajax_url,
@@ -102,7 +106,7 @@
 									is_carousel: thisObject.parent().data('is-carousel'),
 									columns_gap: thisObject.parent().data('columns-gap'),
 									columns: thisObject.parent().data('columns'),
-									property_type: thisObject.data('filter'),
+									property_type: property_type,
 									item_amount: thisObject.parent().data('item-amount'),
 									image_size: thisObject.parent().data('image-size'),
 									color_scheme: thisObject.parent().data('color_scheme')

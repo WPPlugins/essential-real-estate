@@ -12,6 +12,8 @@ global $hide_property_fields;
 $location_dropdowns = ere_get_option('location_dropdowns', 1);
 $default_country = ere_get_option('default_country', 'US');
 $default_city = ere_get_option('default_city', '');
+wp_enqueue_style( 'select2_css');
+wp_enqueue_script('select2_js');
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">

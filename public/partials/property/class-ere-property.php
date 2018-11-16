@@ -395,19 +395,32 @@ if (!class_exists('ERE_Property')) {
                     }
                 }
 
-                if (isset($_POST['property_type']) && ($_POST['property_type'] != '-1')) {
-                    $object_id = $_POST['property_type'];
-                    wp_set_object_terms($property_id, intval($object_id), 'property-type');
+                if (isset($_POST['property_type'])) {
+                    if($_POST['property_type'] != '-1')
+                    {
+                        $object_id = $_POST['property_type'];
+                        wp_set_object_terms($property_id, intval($object_id), 'property-type');
+                    }
+                    else{
+                        wp_set_object_terms($property_id, null, 'property-type');
+                    }
                 }
 
-                if (isset($_POST['property_status']) && ($_POST['property_status'] != '-1')) {
+                if (isset($_POST['property_status'])) {
                     $object_id = $_POST['property_status'];
                     wp_set_object_terms($property_id, intval($object_id), 'property-status');
                 }
 
-                if (isset($_POST['property_label']) && ($_POST['property_label'] != '-1')) {
-                    $object_id = $_POST['property_label'];
-                    wp_set_object_terms($property_id, intval($object_id), 'property-label');
+                if (isset($_POST['property_label'])) {
+                    if($_POST['property_label'] != '-1')
+                    {
+                        $object_id = $_POST['property_label'];
+                        wp_set_object_terms($property_id, intval($object_id), 'property-label');
+                    }
+                    else
+                    {
+                        wp_set_object_terms($property_id, null, 'property-label');
+                    }
                 }
 
                 if (isset($_POST['locality'])) {

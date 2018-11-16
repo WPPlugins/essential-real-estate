@@ -7,8 +7,18 @@
             'fadeOut': 50,
             'delay': 200
         });
+
         var css_class_wrap = '.ere-property-select-meta-box-wrap';
         var ajax_url = ere_admin_vars.ajax_url;
+        var enable_filter_location=ere_admin_vars.enable_filter_location;
+        if(enable_filter_location=='1')
+        {
+            $('.ere-property-country-ajax', css_class_wrap).select2();
+            $('.ere-property-state-ajax', css_class_wrap).select2();
+            $('.ere-property-city-ajax', css_class_wrap).select2();
+            $('.ere-property-neighborhood-ajax', css_class_wrap).select2();
+        }
+
         var ere_get_states_by_country = function () {
             var $this = $(".ere-property-country-ajax", css_class_wrap);
             var $property_state = $(".ere-property-state-ajax", css_class_wrap);

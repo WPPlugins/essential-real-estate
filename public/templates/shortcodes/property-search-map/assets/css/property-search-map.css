@@ -286,7 +286,8 @@
     background-color: #2C2C2C;
 }
 .ere-search-map-properties .form-search-wrap input,
-.ere-search-map-properties .form-search-wrap select {
+.ere-search-map-properties .form-search-wrap select,
+.ere-search-map-properties .form-search-wrap .select2-container .select2-selection--single {
     border-color: #565656;
 }
 .ere-search-map-properties .form-search-wrap .title-slider-filter {

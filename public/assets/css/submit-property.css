@@ -292,3 +292,8 @@ fieldset:focus,fieldset:active{
 		display: none;
 	}
 }
+.select2-container
+{
+	display: block !important;
+	width: 100% !important;
+}

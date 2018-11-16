@@ -89,6 +89,12 @@ $pin_cluster_enable = ere_get_option('googlemap_pin_cluster', '1');
 $google_map_style = ere_get_option('googlemap_style', '');
 wp_enqueue_script('google-map');
 wp_enqueue_script('markerclusterer');
+$enable_filter_location = ere_get_option('enable_filter_location', 0);
+if($enable_filter_location==1)
+{
+    wp_enqueue_style( 'select2_css');
+    wp_enqueue_script('select2_js');
+}
 $google_map_needed = 'true';
 $map_cluster_icon_url = ERE_PLUGIN_URL . 'public/assets/images/map-cluster-icon.png';
 $default_cluster = ere_get_option('cluster_icon', '');
@@ -109,7 +115,8 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'search_map', 'ere_search_map_vars',
         'google_map_style' => $google_map_style,
         'pin_cluster_enable' => $pin_cluster_enable,
         'price_is_slider' => $price_is_slider,
-        'item_amount' => $item_amount
+        'item_amount' => $item_amount,
+        'enable_filter_location'=>$enable_filter_location
     )
 );
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property-search-map');

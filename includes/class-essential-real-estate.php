@@ -162,7 +162,6 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_filter('gsf_register_post_type', $plugin_admin, 'register_post_type');
             $this->loader->add_filter('gsf_meta_box_config', $plugin_admin, 'register_meta_boxes');
             $this->loader->add_filter('gsf_register_taxonomy', $plugin_admin, 'register_taxonomy');
-            $this->loader->add_action('admin_head-edit-tags.php', $plugin_admin, 'remove_taxonomy_parent_category');
             $this->loader->add_filter('gsf_term_meta_config', $plugin_admin, 'register_term_meta');
             $this->loader->add_filter('gsf_option_config', $plugin_admin, 'register_options_config');
             $this->loader->add_filter('gsf_image_default_dir', $plugin_admin, 'image_default_dir');
