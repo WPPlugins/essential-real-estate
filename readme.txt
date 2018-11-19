@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 4.9.1
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 1.6.1 =
+* Fix: Broke Widgets page
+
 = 1.6.0 =
 * New: Allow to filter country, filter city, filter neighborhood on submit property page (backend, frontend) and on search forms
 * Fix: Category Filter by Isotope on Property Shortcode

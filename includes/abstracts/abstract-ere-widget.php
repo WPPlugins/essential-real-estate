@@ -49,6 +49,9 @@ abstract class ERE_Widget extends WP_Widget {
 
 	public function enqueue_resources(){
 		// base
+		wp_enqueue_style('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.css', array(), '0.12.3');
+		wp_enqueue_style('selectize_default', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.default.css', array(), '0.12.3');
+		wp_enqueue_script('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/js/selectize.js', array(), '0.12.3', true);
 		wp_enqueue_style(ERE_PLUGIN_PREFIX.'widget', ERE_PLUGIN_URL . 'includes/widgets/assets/css/widget.css', array(), ERE_PLUGIN_VER, 'all');
 		wp_enqueue_script(ERE_PLUGIN_PREFIX.'widget',ERE_PLUGIN_URL . 'includes/widgets/assets/js/widget.js',array(),ERE_PLUGIN_VER,true);
 	}

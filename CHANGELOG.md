@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.6.1 - November 19, 2018
+** Fix: Broke Widgets page
+
 #### 1.6.0 - November 16, 2018
 ** New: Allow to filter country, filter city, filter neighborhood on submit property page (backend, frontend) and on search forms
 ** Fix: Category Filter by Isotope on Property Shortcode
