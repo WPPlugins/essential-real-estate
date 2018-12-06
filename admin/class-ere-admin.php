@@ -423,7 +423,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => "{$meta_prefix}property_identity",
                                             'title' => esc_html__('Property ID', 'essential-real-estate'),
-                                            'desc' => esc_html__('Property ID will help to search property directly (default=postId).', 'essential-real-estate'),
+                                            'desc' => esc_html__('Property ID will help to search property directly (default=postId)', 'essential-real-estate'),
                                             'type' => 'text',
                                             'default' => '',
                                         ),
@@ -500,7 +500,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}property_location",
                                     'title' => esc_html__('Property Location at Google Map', 'essential-real-estate'),
-                                    'desc' => esc_html__('Drag the google map marker to point your property location. You can also use the address field above to search for your property.', 'essential-real-estate'),
+                                    'desc' => esc_html__('Drag the google map marker to point your property location. You can also use the address field above to search for your property', 'essential-real-estate'),
                                     'type' => 'map',
                                     'address_field' => "{$meta_prefix}property_address",
                                 ),
@@ -650,7 +650,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}property_video_url",
                                     'title' => __('Video URL', 'essential-real-estate'),
-                                    'desc' => __('Input only URL. YouTube, Vimeo, SWF File and MOV File.', 'essential-real-estate'),
+                                    'desc' => __('Input only URL. YouTube, Vimeo, SWF File and MOV File', 'essential-real-estate'),
                                     'type' => 'text',
                                     'col' => 12,
                                 ),
@@ -702,7 +702,7 @@ if (!class_exists('ERE_Admin')) {
                                     'title' => __('What to display in contact information box ?', 'essential-real-estate'),
                                     'type' => 'radio',
                                     'options' => array(
-                                        'author_info' => __('Author information.', 'essential-real-estate'),
+                                        'author_info' => __('Author information', 'essential-real-estate'),
                                         'agent_info' => __('Agent Information. (Select the agent below)', 'essential-real-estate'),
                                         'other_info' => __('Other contact', 'essential-real-estate'),
                                         'no' => __('Hide contact information', 'essential-real-estate'),
@@ -1720,7 +1720,7 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'measurement_units',
                             'type' => 'select',
                             'title' => esc_html__('Measurement units for Property Size, Garage Size', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Choose Measurement units for Property Size, Garage Size.', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Choose Measurement units for Property Size, Garage Size', 'essential-real-estate'),
                             'options' => array(
                                 'SqFt' => esc_html__('Square Feet (SqFt)', 'essential-real-estate'),
                                 'm2' => esc_html__('Square Meters (m2)', 'essential-real-estate'),
@@ -1739,7 +1739,7 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'measurement_units_land_area',
                             'type' => 'select',
                             'title' => esc_html__('Measurement units for Land Area', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Choose Measurement units for Land Area.', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Choose Measurement units for Land Area', 'essential-real-estate'),
                             'options' => array(
                                 'SqFt' => esc_html__('Square Feet (SqFt)', 'essential-real-estate'),
                                 'm2' => esc_html__('Square Meters (m2)', 'essential-real-estate'),
@@ -2347,7 +2347,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'property_form_sections',
                                     'type' => 'sortable',
                                     'title' => esc_html__('Submission Form Layout Manager', 'essential-real-estate'),
-                                    'desc' => esc_html__('Drag and drop layout manager, to quickly organize your property submission form layout.', 'essential-real-estate'),
+                                    'desc' => esc_html__('Drag and drop layout manager, to quickly organize your property submission form layout', 'essential-real-estate'),
                                     'options' => array(
                                         'title_des' => esc_html__('Title & Description', 'essential-real-estate'),
                                         'location' => esc_html__('Property Location', 'essential-real-estate'),
@@ -2365,8 +2365,8 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                                 array(
                                     'id' => 'location_dropdowns',
-                                    'title' => esc_html__('Show dropdowns for Property Location ?', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Show dropdowns for Property Location ( Neighborhood, City, Province / State, country ) ?', 'essential-real-estate'),
+                                    'title' => esc_html__('Show dropdowns for Property Location?', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Show dropdowns for Property Location ( Neighborhood, City, Province / State, country )?', 'essential-real-estate'),
                                     'type' => 'button_set',
                                     'options' => array(
                                         '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -2379,7 +2379,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'max_property_images',
                                     'type' => 'text',
                                     'title' => esc_html__('Maximum Images', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Maximum number of images allowed for single property.', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum number of images allowed for single property', 'essential-real-estate'),
                                     'default' => '10',
                                     'required' => array(
                                         array(
@@ -2405,7 +2405,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'max_property_attachments',
                                     'type' => 'text',
                                     'title' => esc_html__('Maximum Attachments', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Maximum number of attachments allowed for single property.', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Maximum number of attachments allowed for single property', 'essential-real-estate'),
                                     'default' => '2',
                                     'required' => array(
                                         array(
@@ -2633,7 +2633,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'search_fields',
                                     'type' => 'sortable',
                                     'title' => esc_html__('Search Fields', 'essential-real-estate'),
-                                    'desc' => esc_html__('Drag and drop layout manager, to quickly organize your form search layout.', 'essential-real-estate'),
+                                    'desc' => esc_html__('Drag and drop layout manager, to quickly organize your form search layout', 'essential-real-estate'),
                                     'options' => array(
                                         'property_status' => esc_html__('Status', 'essential-real-estate'),
                                         'property_type' => esc_html__('Type', 'essential-real-estate'),
@@ -2959,13 +2959,13 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'search_property_items_amount',
                                     'type' => 'text',
                                     'title' => esc_html__('Items Amount', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Enter number for items amount property show in search page.', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Enter number for items amount property show in search page', 'essential-real-estate'),
                                     'default' => '12'
                                 ),
                                 array(
                                     'type' => 'text',
                                     'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space))', 'essential-real-estate'),
                                     'id' => 'search_property_image_size',
                                     'default' => '330x180',
                                 ),
@@ -2986,7 +2986,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'search_property_columns_gap',
                                     'type' => 'select',
                                     'title' => esc_html__('Columns Gap', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Select columns gap between properties for page search.', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Select columns gap between properties for page search', 'essential-real-estate'),
                                     'options' => array(
                                         'col-gap-0' => esc_html__('0px', 'essential-real-estate'),
                                         'col-gap-10' => esc_html__('10px', 'essential-real-estate'),
@@ -3309,7 +3309,7 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'thankyou_content_wire_transfer',
                             'title' => esc_html__('Thank-you Content', 'essential-real-estate'),
                             'type' => 'editor',
-                            'default' => esc_html__('Make your payment directly into our bank account. Please use your Order ID as payment reference.', 'essential-real-estate'),
+                            'default' => esc_html__('Make your payment directly into our bank account. Please use your Order ID as payment reference', 'essential-real-estate'),
                         ),
                     )),
                     apply_filters('ere_register_option_payment_complete_bottom', array())
@@ -3473,13 +3473,13 @@ if (!class_exists('ERE_Admin')) {
                             'type' => 'image',
                             'url' => true,
                             'title' => esc_html__('Print Logo', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Upload logo for Print pages.', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Upload logo for Print pages', 'essential-real-estate'),
                             'default' => ''
                         ),
                         array(
                             'type' => 'text',
                             'title' => esc_html__('Print Logo Size', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Enter print logo size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 100x100, 200x100, 200x200 (Not Include Unit, Space)).', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Enter print logo size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 100x100, 200x100, 200x200 (Not Include Unit, Space))', 'essential-real-estate'),
                             'id' => 'print_logo_size',
                             'default' => '200x100',
                             'required' => array('print_logo[id]', '!=', '')
@@ -3914,7 +3914,7 @@ if (!class_exists('ERE_Admin')) {
                             'id' => 'googlemap_api_key',
                             'type' => 'text',
                             'title' => esc_html__('Google Maps API KEY', 'essential-real-estate'),
-                            'desc' => wp_kses(__('We strongly encourage you to get an APIs Console key and post the code in Theme Options. You can get it from <a target="_blank" href="https://developers.google.com/maps/documentation/javascript/tutorial#api_key">here</a>.', 'essential-real-estate'), $allowed_html),
+                            'desc' => wp_kses(__('We strongly encourage you to get an APIs Console key and post the code in Theme Options. You can get it from <a target="_blank" href="https://developers.google.com/maps/documentation/javascript/tutorial#api_key">here</a>', 'essential-real-estate'), $allowed_html),
                             'subtitle' => esc_html__('Enter your google maps api key', 'essential-real-estate'),
                             'default' => 'AIzaSyBqmFdSPp4-iY_BG14j_eUeLwOn9Oj4a4Q'
                         ),
@@ -3932,7 +3932,7 @@ if (!class_exists('ERE_Admin')) {
                         array(
                             'id' => 'googlemap_pin_cluster',
                             'title' => esc_html__('Pin Cluster', 'essential-real-estate'),
-                            'subtitle' => esc_html__('Use pin cluster on google map.', 'essential-real-estate'),
+                            'subtitle' => esc_html__('Use pin cluster on google map', 'essential-real-estate'),
                             'type' => 'button_set',
                             'options' => array(
                                 '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -4136,7 +4136,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'type' => 'text',
                                             'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'id' => 'archive_property_image_size',
                                             'default' => '330x180',
                                         ),
@@ -4250,6 +4250,26 @@ if (!class_exists('ERE_Admin')) {
                                     ),
                                     'default' => '0',
                                 ),
+                                array(
+                                    'id' => 'enable_create_date',
+                                    'title' => esc_html__('Show Create Date', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
+                                array(
+                                    'id' => 'enable_views_count',
+                                    'title' => esc_html__('Show Views Count', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
                             )
                         )),
                     )),
@@ -4298,20 +4318,20 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => 'archive_agent_item_amount',
                                     'type' => 'text',
-                                    'title' => esc_html__('Agent Items Amount', 'essential-real-estate'),
+                                    'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                     'default' => 12,
                                     'pattern' => '[0-9]*',
                                 ),
                                 array(
                                     'type' => 'text',
                                     'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space))', 'essential-real-estate'),
                                     'id' => 'archive_agent_image_size',
                                     'default' => '270x340',
                                 ),
                                 array(
                                     'id' => 'archive_agent_columns',
-                                    'title' => esc_html__('Agent Columns', 'essential-real-estate'),
+                                    'title' => esc_html__('Columns', 'essential-real-estate'),
                                     'type' => 'group',
                                     'toggle_default' => false,
                                     'required' => array('archive_agent_layout_style', '=', array('agent-grid')),
@@ -4403,18 +4423,18 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'type' => 'text',
                                     'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 370x490 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 370x490 (Not Include Unit, Space))', 'essential-real-estate'),
                                     'id' => 'single_agent_image_size',
                                     'default' => '370x490',
                                 ),
                                 array(
                                     'id' => 'ere_property_of_agent',
-                                    'title' => esc_html__('Property of Agent', 'essential-real-estate'),
+                                    'title' => esc_html__('Properties of Agent', 'essential-real-estate'),
                                     'type' => 'group',
                                     'fields' => array(
                                         array(
                                             'id' => 'enable_property_of_agent',
-                                            'title' => esc_html__('Show Property of Agent', 'essential-real-estate'),
+                                            'title' => esc_html__('Show Properties of Agent', 'essential-real-estate'),
                                             'type' => 'button_set',
                                             'options' => array(
                                                 '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -4425,7 +4445,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'property_of_agent_layout_style',
                                             'type' => 'button_set',
-                                            'title' => esc_html__('Property Layout Style', 'essential-real-estate'),
+                                            'title' => esc_html__('Layout Style', 'essential-real-estate'),
                                             'default' => 'property-grid',
                                             'options' => array(
                                                 'property-grid' => esc_html__('Grid', 'essential-real-estate'),
@@ -4436,7 +4456,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'property_of_agent_items_amount',
                                             'type' => 'text',
-                                            'title' => esc_html__('Property Items Amount', 'essential-real-estate'),
+                                            'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                             'default' => 6,
                                             'pattern' => '[0-9]*',
                                             'required' => array('enable_property_of_agent', '=', array('1'))
@@ -4444,8 +4464,8 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'property_of_agent_image_size',
                                             'type' => 'text',
-                                            'title' => esc_html__('Property Image Size', 'essential-real-estate'),
-                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                            'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'default' => '330x180',
                                             'required' => array(
                                                 array('property_of_agent_layout_style', '=', array('property-grid')),
@@ -4477,7 +4497,7 @@ if (!class_exists('ERE_Admin')) {
                                         ),
                                         array(
                                             'id' => 'property_of_agent_columns',
-                                            'title' => esc_html__('Property Columns', 'essential-real-estate'),
+                                            'title' => esc_html__('Columns', 'essential-real-estate'),
                                             'type' => 'group',
                                             'toggle_default' => false,
                                             'required' => array(
@@ -4566,12 +4586,12 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                                 array(
                                     'id' => 'ere_other_agent',
-                                    'title' => esc_html__('Other Agent', 'essential-real-estate'),
+                                    'title' => esc_html__('Other Agents', 'essential-real-estate'),
                                     'type' => 'group',
                                     'fields' => array(
                                         array(
                                             'id' => 'enable_other_agent',
-                                            'title' => esc_html__('Show Other Agent', 'essential-real-estate'),
+                                            'title' => esc_html__('Show Other Agents', 'essential-real-estate'),
                                             'type' => 'button_set',
                                             'options' => array(
                                                 '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -4594,14 +4614,14 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'other_agents_item_amount',
                                             'type' => 'text',
-                                            'title' => esc_html__('Agent Items Amount', 'essential-real-estate'),
+                                            'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                             'default' => 12,
                                             'required' => array('enable_other_agent', '=', array('1'))
                                         ),
                                         array(
                                             'type' => 'text',
                                             'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'id' => 'other_agent_image_size',
                                             'default' => '270x340',
                                             'required' => array(
@@ -4625,7 +4645,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'other_agent_columns',
                                             'type' => 'group',
-                                            'title' => esc_html__('Other Agent Columns', 'essential-real-estate'),
+                                            'title' => esc_html__('Columns', 'essential-real-estate'),
                                             'toggle_default' => false,
                                             'required' => array(
                                                 array('other_agent_layout_style', 'in', array('agent-grid', 'agent-slider')),
@@ -4739,12 +4759,12 @@ if (!class_exists('ERE_Admin')) {
                             'fields' => array(
                                 array(
                                     'id' => 'ere_property_of_agency',
-                                    'title' => esc_html__('Property of Agency', 'essential-real-estate'),
+                                    'title' => esc_html__('Properties of Agency', 'essential-real-estate'),
                                     'type' => 'group',
                                     'fields' => array(
                                         array(
                                             'id' => 'enable_property_of_agency',
-                                            'title' => esc_html__('Show Property of Agency', 'essential-real-estate'),
+                                            'title' => esc_html__('Show Properties of Agency', 'essential-real-estate'),
                                             'type' => 'button_set',
                                             'options' => array(
                                                 '1' => esc_html__('Yes', 'essential-real-estate'),
@@ -4755,7 +4775,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'property_of_agency_layout_style',
                                             'type' => 'button_set',
-                                            'title' => esc_html__('Property Layout Style', 'essential-real-estate'),
+                                            'title' => esc_html__('Layout Style', 'essential-real-estate'),
                                             'default' => 'property-grid',
                                             'options' => array(
                                                 'property-grid' => esc_html__('Grid', 'essential-real-estate'),
@@ -4777,7 +4797,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'property_of_agency_items_amount',
                                             'type' => 'text',
-                                            'title' => esc_html__('Property Items Amount', 'essential-real-estate'),
+                                            'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                             'default' => 6,
                                             'pattern' => '[0-9]*',
                                             'required' => array(
@@ -4788,8 +4808,8 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'property_of_agency_image_size',
                                             'type' => 'text',
-                                            'title' => esc_html__('Property Image Size', 'essential-real-estate'),
-                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                            'title' => esc_html__('Image Size', 'essential-real-estate'),
+                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'default' => '330x180',
                                             'required' => array(
                                                 array('property_of_agency_layout_style', '=', array('property-grid')),
@@ -4814,7 +4834,7 @@ if (!class_exists('ERE_Admin')) {
                                         ),
                                         array(
                                             'id' => 'property_of_agency_columns',
-                                            'title' => esc_html__('Property Columns', 'essential-real-estate'),
+                                            'title' => esc_html__('Columns', 'essential-real-estate'),
                                             'type' => 'group',
                                             'toggle_default' => false,
                                             'required' => array(
@@ -4903,7 +4923,7 @@ if (!class_exists('ERE_Admin')) {
                                 ),
                                 array(
                                     'id' => 'ere_agent_of_agency',
-                                    'title' => esc_html__('Agent of Agency', 'essential-real-estate'),
+                                    'title' => esc_html__('Agents of Agency', 'essential-real-estate'),
                                     'type' => 'group',
                                     'fields' => array(
                                         array(
@@ -4945,7 +4965,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'agents_of_agency_item_amount',
                                             'type' => 'text',
-                                            'title' => esc_html__('Agent Items Amount', 'essential-real-estate'),
+                                            'title' => esc_html__('Items Amount', 'essential-real-estate'),
                                             'default' => 12,
                                             'required' => array(
                                                 array('enable_agents_of_agency', '=', array('1')),
@@ -4955,7 +4975,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'type' => 'text',
                                             'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space)).', 'essential-real-estate'),
+                                            'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 270x340 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'id' => 'agents_of_agency_image_size',
                                             'default' => '270x340',
                                             'required' => array(
@@ -4965,7 +4985,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => 'agents_of_agency_columns',
                                             'type' => 'group',
-                                            'title' => esc_html__('Agent of Agency Columns', 'essential-real-estate'),
+                                            'title' => esc_html__('Columns', 'essential-real-estate'),
                                             'toggle_default' => false,
                                             'required' => array(
                                                 array('agents_of_agency_layout_style', 'in', array('agent-grid', 'agent-slider')),
@@ -5314,7 +5334,7 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                     'default' => esc_html__("Hi,
 Your listing on %website_url has been expired.
 
-Listins Title:%listing_title
+Listing Title:%listing_title
 Listing Url: %listing_url", 'essential-real-estate'),
                                 )
                             )

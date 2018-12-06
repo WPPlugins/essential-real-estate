@@ -10,6 +10,7 @@ if (!class_exists('GSF_Field_Selectize')) {
 			wp_enqueue_style('selectize', GSF_PLUGIN_URL . 'assets/vendors/selectize/css/selectize.css', array(), '0.12.3');
 			wp_enqueue_style('selectize_default', GSF_PLUGIN_URL . 'assets/vendors/selectize/css/selectize.default.css', array(), '0.12.3');
 			wp_enqueue_script('selectize', GSF_PLUGIN_URL . 'assets/vendors/selectize/js/selectize.js', array(), '0.12.3', true);
+			wp_enqueue_script(GSF_PLUGIN_RESOURCE_PREFIX . 'selectize', GSF_PLUGIN_URL . 'fields/selectize/assets/selectize.js', array(), GSF_VER, true);
 		}
 
 		function render_content($content_args = '')

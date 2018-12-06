@@ -487,15 +487,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                             </div>
                                         <?php endif; ?>
                                     </div>
-                                    <?php if ($property_item_type && $layout_style != 'property-zigzac'): ?>
-                                        <div class="property-type">
-                                            <i class="fa fa-tag"></i>
-                                            <?php foreach ($property_item_type as $type): ?>
-                                                <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
-                                                   title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_html($type->name); ?> </span></a>
-                                            <?php endforeach; ?>
-                                        </div>
-                                    <?php endif; ?>
                                     <?php if (!empty($property_address)):
                                         $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
                                         if($property_location)

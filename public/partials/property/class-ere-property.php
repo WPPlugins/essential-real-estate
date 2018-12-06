@@ -790,7 +790,7 @@ if (!class_exists('ERE_Property')) {
                 update_post_meta($post->ID, ERE_METABOX_PREFIX . 'property_views_count', $views + 1);
                 // Add post id and set cookie
                 $visited_posts[] = $post->ID;
-                // Set cookie for one hour, it shoudl be set on all pages se we use / as path
+                // Set cookie for one hour, it should be set on all pages se we use / as path
                 setcookie('property_views', implode(',', $visited_posts), time() + 3600, '/');
             }
         }

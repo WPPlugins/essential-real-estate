@@ -712,9 +712,8 @@ ul.walkscore-list li:last-child
 }
 .property-info-footer {
 	margin-top: 30px;
-	padding: 24px 0;
+	padding-top: 10px;
 	border-top: 1px solid #eee;
-	border-bottom: 1px solid #eee;
 	text-align: center;
 	margin-bottom: 60px;
 }
@@ -766,10 +765,9 @@ ul.walkscore-list li:last-child
 
 .ere-google-map-directions .ere-directions {
 	position: absolute;
-	left: 120px;
-	top: 0;
+	left: 0;
+	bottom: 0;
 	z-index: 1;
-	width: 100%;
 }
 
 .ere-google-map-directions #get-direction {
@@ -785,7 +783,7 @@ ul.walkscore-list li:last-child
 	background-color: #fff;
 	padding: 0 11px 0 13px;
 	text-overflow: ellipsis;
-	width: 30%;
+	width: 250px;
 	color: #222;
 	height: 34px;
 	vertical-align: bottom;
@@ -806,11 +804,6 @@ ul.walkscore-list li:last-child
 @media (max-width: 767px) {
 	.ere-google-map-directions #directions-input {
 		width: 170px;
-	}
-
-	.ere-google-map-directions .ere-directions {
-		left: 10px;
-		top: 40px;
 	}
 }
 .property-attachments .media-thumb{
@@ -1078,10 +1071,10 @@ ul.walkscore-list li:last-child
 	}
 }
 .login-for-review
- {
-	 text-decoration: underline;
-	 color: #fb6a19;
- }
+{
+	text-decoration: underline;
+	color: #fb6a19;
+}
 .waiting-for-approval
 {
 	color: #fb6a19;

@@ -285,7 +285,7 @@ if ( $agent_display_option != 'no'):
 					<div class="col-sm-12">
 						<div class="form-group">
 							<textarea class="form-control" name="sender_msg" rows="4"
-									  placeholder="<?php esc_html_e( 'Message', 'essential-real-estate' ); ?> *"></textarea>
+									  placeholder="<?php esc_html_e( 'Message', 'essential-real-estate' ); ?> *"><?php $title=get_the_title(); echo sprintf(__( 'Hello, I am interested in [%s]', 'essential-real-estate' ), $title) ?></textarea>
 							<div
 								class="hidden message-error form-error"><?php esc_html_e( 'Please enter your Message!', 'essential-real-estate' ); ?></div>
 						</div>

@@ -258,8 +258,8 @@
     .property-inner {
       padding-bottom: 0;
     }
-    .property-type-list, .hidden-md {
-      display: none;
+    .property-type-list {
+      display: table-row;
     }
   }
   .property-view-gallery-wrap a{
@@ -467,7 +467,7 @@
       }
       .property-element-inline {
         > div {
-          width: 33.33333333%;
+          display: table-cell;
         }
       }
       .property-agent {
@@ -833,17 +833,11 @@
         }
         .property-element-inline {
           .property-type-list {
-            display: none;
-          }
-          .property-agent, .property-date {
-            width: 50%;
+            display: table-row;
           }
         }
         .property-agent {
           text-align: left;
-        }
-        .property-excerpt {
-          display: none;
         }
         .property-info {
           margin-top: 13px;
@@ -861,6 +855,7 @@
       left: auto;
       text-align: center;
     }
+
     &.property-list {
       .property-inner {
         padding-bottom: 15px;
@@ -875,7 +870,7 @@
         top: 0;
         padding-top: 17px;
         .property-info {
-          margin-top: 35px;
+          margin-top: 15px;
         }
       }
     }

@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.6.2 - December 04, 2018
+** New: Allow to show/hide Create Date, View Count on single property page
+** Fix: Multiple select agency doesn't work on Real Estate Options page (backend)
+
 #### 1.6.1 - November 19, 2018
 ** Fix: Broke Widgets page
 
