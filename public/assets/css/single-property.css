@@ -621,7 +621,7 @@ ul.walkscore-list li:last-child
 {
 	margin-bottom: 0;
 }
-.walkscore-wrap
+.walkscore-wrap .ere-property-element
 {
 	position: relative;
 	background-color: #f8f8f8;

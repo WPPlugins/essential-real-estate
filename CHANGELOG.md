@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.6.3 - December 11, 2018
+** New: Allow to override templates: All templates on single property, single agent, archive property, archive agent page
+
 #### 1.6.2 - December 04, 2018
 ** New: Allow to show/hide Create Date, View Count on single property page
 ** Fix: Multiple select agency doesn't work on Real Estate Options page (backend)

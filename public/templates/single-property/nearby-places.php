@@ -48,6 +48,9 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 wp_enqueue_script('google-map');
 ?>
 <div class="single-property-element property-nearby-places">
+    <div class="ere-heading-style2">
+        <h2><?php esc_html_e('Nearby Places', 'essential-real-estate'); ?></h2>
+    </div>
     <div class="ere-property-element row">
         <div class="col-md-5 col-sm-12 col-xs-12 near-location-map"
              style="height:<?php echo esc_attr($set_map_height) ?>px;">

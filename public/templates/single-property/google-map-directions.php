@@ -32,6 +32,9 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 $map_id = 'map-' . uniqid();
 ?>
 <div class="single-property-element property-google-map-directions ere-google-map-directions">
+    <div class="ere-heading-style2">
+        <h2><?php esc_html_e('Get Directions', 'essential-real-estate'); ?></h2>
+    </div>
     <div class="ere-property-element">
         <div id="<?php echo esc_attr($map_id) ?>" class="ere-google-map-direction">
         </div>

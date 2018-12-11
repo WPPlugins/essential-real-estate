@@ -22,6 +22,9 @@ if ($walkscore_api_key != '') {
         $response = json_decode($response['body'], true);
         ?>
         <div class="single-property-element property-walkscore walkscore-wrap">
+            <div class="ere-heading-style2">
+                <h2><?php esc_html_e('Walk Score', 'essential-real-estate'); ?></h2>
+            </div>
             <div class="ere-property-element">
                 <div class="walkscore-logo">
                     <a href="https://www.walkscore.com" target="_blank">
