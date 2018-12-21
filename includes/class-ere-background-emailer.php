@@ -52,7 +52,9 @@ class ERE_Background_Emailer extends WP_Background_Process {
 				$email=$callback['email'];
 				$email_type=$callback['email_type'];
 				$args = $callback['args'];
-
+				if ($args['user_lang']) {
+					do_action( 'wpml_switch_language', $args['user_lang'] );
+				}
 
 				$message = ere_get_option($email_type, '');
 				$subject = ere_get_option('subject_' . $email_type, '');

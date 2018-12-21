@@ -692,6 +692,7 @@ if (!function_exists('ere_send_email')) {
     function ere_send_email($email, $email_type, $args = array())
     {
         global $ere_background_emailer;
+        $args['user_lang'] = apply_filters( 'wpml_current_language', NULL );
         $ere_background_emailer->push_to_queue( array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args) );
         //$ere_background_emailer->data(array(array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args)) )->save()->dispatch();
     }

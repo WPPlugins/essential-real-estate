@@ -74,10 +74,9 @@ if (!class_exists('ERE_Login_Register')) {
             check_ajax_referer('ere_register_ajax_nonce', 'ere_register_security');
 
             $allowed_html = array();
-
-            $user_login          = trim( sanitize_text_field( wp_kses( $_POST['user_login'], $allowed_html ) ));
+            $user_login          = trim($_POST['user_login']);
             $user_pass='';
-            $email             = trim( sanitize_text_field( wp_kses( $_POST['user_email'], $allowed_html ) ));
+            $email             = trim( $_POST['user_email']);
             $term_condition    = wp_kses( $_POST['term_condition'], $allowed_html );
             $enable_password = ere_get_option('enable_password',0);
 
@@ -87,34 +86,34 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('You need to agree with terms & conditions.', 'essential-real-estate') ) );
                 wp_die();
             }
-
+            $user_login = sanitize_user( $user_login );
+            $email= sanitize_email($email);
             if( empty( $user_login ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__(' The username field is empty.', 'essential-real-estate') ) );
+                echo json_encode( array( 'success' => false, 'message' => esc_html__('The username field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
             if( strlen( $user_login ) < 3 ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__(' Minimum 3 characters required', 'essential-real-estate') ) );
+                echo json_encode( array( 'success' => false, 'message' => esc_html__('Minimum 3 characters required', 'essential-real-estate') ) );
                 wp_die();
             }
-            if (preg_match("/^[0-9A-Za-z_]+$/", $user_login) == 0) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid username (do not use special characters or spaces)!', 'essential-real-estate') ) );
-                wp_die();
-            }
-            if( empty( $email ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('The email field is empty.', 'essential-real-estate') ) );
+            if ( ! validate_username( $user_login ) ) {
+                echo json_encode( array( 'success' => false, 'message' => esc_html__('Please enter a valid account username.', 'essential-real-estate') ) );
                 wp_die();
             }
             if( username_exists( $user_login ) ) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('This username is already registered.', 'essential-real-estate') ) );
                 wp_die();
             }
-            if( email_exists( $email ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('This email address is already registered.', 'essential-real-estate') ) );
+            if( empty( $email ) ) {
+                echo json_encode( array( 'success' => false, 'message' => esc_html__('The email field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
-
-            if( !is_email( $email ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid email address.', 'essential-real-estate') ) );
+             if( !is_email( $email ) ) {
+                 echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid email address.', 'essential-real-estate') ) );
+                 wp_die();
+             }
+            if( email_exists( $email ) ) {
+                echo json_encode( array( 'success' => false, 'message' => esc_html__('This email address is already registered.', 'essential-real-estate') ) );
                 wp_die();
             }
             //recaptcha

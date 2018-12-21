@@ -132,6 +132,10 @@ if (!class_exists('ERE_Profile')) {
             // Update Mobile
             if (!empty($_POST['user_mobile_number'])) {
                 $user_mobile_number = sanitize_text_field($_POST['user_mobile_number']);
+                if ( 0 < strlen( trim( preg_replace( '/[\s\#0-9_\-\+\/\(\)\.]/', '', $user_mobile_number ) ) ) ) {
+                    echo json_encode(array('success' => false, 'message' => esc_html__('The Mobile phone number you entered is not valid. Please try again.', 'essential-real-estate')));
+                    wp_die();
+                }
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_mobile_number', $user_mobile_number);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_mobile_number');

@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.6.4 - December 22, 2018
+** Fix: Support WPML for send email
+** Fix: Allow to enter the Arabic characters for first name, last name on the Update profile form
+** New: Allow to validate phone number on the Update profile form
+
 #### 1.6.3 - December 11, 2018
 ** New: Allow to override templates: All templates on single property, single agent, archive property, archive agent page
 

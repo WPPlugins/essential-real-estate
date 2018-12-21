@@ -15,16 +15,13 @@
                 errorElement: "span", // wrap error elements in span not label
                 rules: {
                     user_firstname: {
-                        required: true,
-                        pattern: /^[a-zA-Z ]+/
+                        required: true
                     },
                     user_lastname: {
-                        required: true,
-                        pattern: /^[a-zA-Z ]+/
+                        required: true
                     },
                     user_email: {
-                        required: true,
-                        pattern: /^[\w\-\.\+]+\@[a-zA-Z0-9\.\-]+\.[a-zA-z0-9]{2,4}$/
+                        required: true
                     },
                     user_mobile_number: {
                         required: true

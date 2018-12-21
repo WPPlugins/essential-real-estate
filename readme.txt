@@ -3,8 +3,8 @@ Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 5.0
-Stable tag: 1.6.3
+Tested up to: 5.0.2
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,11 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 1.6.4 =
+* Fix: Support WPML for send email
+* Fix: Allow to enter the Arabic characters for first name, last name on the Update profile form
+* New: Allow to validate phone number on the Update profile form
+
 = 1.6.3 =
 * New: Allow to override templates: All templates on single property, single agent, archive property, archive agent page
 

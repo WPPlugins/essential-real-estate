@@ -123,7 +123,9 @@ var ERE = ERE || {};
                         property_inner = $this.closest('.property-inner').addClass('property-active-hover'),
                         property_id = $this.attr('data-property-id'),
                         title_not_favorite = $this.attr('data-title-not-favorite'),
-                        title_favorited = $this.attr('data-title-favorited');
+                        icon_not_favorite = $this.attr('data-icon-not-favorite'),
+                        title_favorited = $this.attr('data-title-favorited'),
+                        icon_favorited = $this.attr('data-icon-favorited');
                     $.ajax({
                         type: 'post',
                         url: ajax_url,
@@ -140,11 +142,11 @@ var ERE = ERE || {};
                                 ERE.login_modal();
                             }
                             if (data.added==1) {
-                                $this.children('i').removeClass('fa-star-o').addClass('fa-star');
-                                $this.attr('data-original-title', title_favorited);
+                                $this.children('i').removeClass(icon_not_favorite).addClass(icon_favorited);
+                                $this.attr('title', title_favorited);
                             } else if (data.added==0) {
-                                $this.children('i').removeClass('fa-star').addClass('fa-star-o');
-                                $this.attr('data-original-title', title_not_favorite);
+                                $this.children('i').removeClass(icon_favorited).addClass(icon_not_favorite);
+                                $this.attr('title', title_not_favorite);
                             }
                             $this.children('i').removeClass('fa-spinner fa-spin');
                             $this.removeClass('on-handle');
