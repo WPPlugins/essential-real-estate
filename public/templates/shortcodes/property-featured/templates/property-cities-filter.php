@@ -133,6 +133,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                     }
                 }
                 while ($data->have_posts()): $data->the_post();
+                    $property_id=get_the_ID();
                     $attach_id = get_post_thumbnail_id();
                     $image_src  = '';
                     if (preg_match('/\d+x\d+/', $image_size)) {
@@ -153,7 +154,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                     }
                     $excerpt = get_the_excerpt();
 
-                    $property_meta_data = get_post_custom(get_the_ID());
+                    $property_meta_data = get_post_custom($property_id);
 
                     $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
                     $price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
@@ -211,7 +212,7 @@ $property_content_attributes[] = 'data-layout="filter"';
                                                         }
                                                         else
                                                         {
-                                                            echo get_the_ID();
+                                                            echo esc_html($property_id);
                                                         }?>
                                                     </p>
 

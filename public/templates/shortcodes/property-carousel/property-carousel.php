@@ -210,6 +210,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                     }
                 }
                 while ($data->have_posts()): $data->the_post();
+                    $property_id=get_the_ID();
                     $attach_id = get_post_thumbnail_id();
                     $image_src = '';
                     $item_class = '';
@@ -233,7 +234,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
 
                     $excerpt = get_the_excerpt();
 
-                    $property_meta_data = get_post_custom(get_the_ID());
+                    $property_meta_data = get_post_custom($property_id);
 
                     $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
                     $price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
@@ -246,8 +247,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                     $property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '0';
                     $property_featured = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_featured']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_featured'][0] : '0';
 
-                    $property_label = get_the_terms(get_the_ID(), 'property-label');
-                    $property_item_status = get_the_terms(get_the_ID(), 'property-status');
+                    $property_label = get_the_terms($property_id, 'property-label');
+                    $property_item_status = get_the_terms($property_id, 'property-status');
 
                     $property_link = get_the_permalink();
                     ?>
@@ -333,7 +334,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                     </div>
                                 <?php endif; ?>
                                 <?php if (!empty($property_address)):
-                                    $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+                                    $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
                                     if($property_location)
                                     {
                                         $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];

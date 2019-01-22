@@ -9,8 +9,9 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 global $post;
-$property_meta_data = get_post_custom(get_the_ID());
-$property_types = get_the_terms(get_the_ID(), 'property-type');
+$property_id=get_the_ID();
+$property_meta_data = get_post_custom($property_id);
+$property_types = get_the_terms($property_id, 'property-type');
 $property_type_arr = array();
 if ($property_types) {
     foreach ($property_types as $property_type) {
@@ -18,7 +19,7 @@ if ($property_types) {
     }
 }
 
-$property_status = get_the_terms(get_the_ID(), 'property-status');
+$property_status = get_the_terms($property_id, 'property-status');
 $property_status_arr = array();
 if ($property_status) {
     foreach ($property_status as $property_stt) {
@@ -26,9 +27,9 @@ if ($property_status) {
     }
 }
 
-$property_features = get_the_terms(get_the_ID(), 'property-feature');
+$property_features = get_the_terms($property_id, 'property-feature');
 
-$property_label = get_the_terms(get_the_ID(), 'property-label');
+$property_label = get_the_terms($property_id, 'property-label');
 $property_label_arr = array();
 if ($property_label) {
     foreach ($property_label as $label) {
@@ -38,10 +39,10 @@ if ($property_label) {
 $property_identity = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_identity']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_identity'][0] : '';
 $property_video = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0] : '';
 $property_video_image = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_image']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_video_image'][0] : '';
-$property_image_360 = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_image_360', true);
+$property_image_360 = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_image_360', true);
 $property_image_360 = (isset($property_image_360) && is_array($property_image_360)) ? $property_image_360['url'] : '';
-$property_virtual_tour = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_virtual_tour', true);
-$property_virtual_tour_type = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_virtual_tour_type', true);
+$property_virtual_tour = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_virtual_tour', true);
+$property_virtual_tour_type = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_virtual_tour_type', true);
 if (empty($property_virtual_tour_type)) {
     $property_virtual_tour_type = '0';
 }
@@ -62,8 +63,8 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
 
 $additional_feature_title = $additional_feature_value = null;
 if ($additional_features > 0) {
-    $additional_feature_title = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'additional_feature_title', true);
-    $additional_feature_value = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'additional_feature_value', true);
+    $additional_feature_title = get_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_feature_title', true);
+    $additional_feature_value = get_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_feature_value', true);
 }
 $property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '0';
 $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0] : '';
@@ -72,7 +73,6 @@ wp_enqueue_script('bootstrap-tabcollapse');
 ?>
 
 <div class="single-property-element property-info-tabs property-tab">
-    <?php $content = get_the_content(); ?>
     <div class="ere-property-element">
         <ul id="ere-features-tabs" class="nav nav-tabs">
             <li class="active"><a data-toggle="tab"
@@ -102,7 +102,7 @@ wp_enqueue_script('bootstrap-tabcollapse');
                         if (!empty($property_identity)) {
                             echo esc_html($property_identity);
                         } else {
-                            echo get_the_ID();
+                            echo esc_html($property_id);
                         }
                         ?></span>
                     </li>
@@ -199,7 +199,7 @@ wp_enqueue_script('bootstrap-tabcollapse');
                     <?php
                     if (count($additional_fields) > 0):
                         foreach ($additional_fields as $key => $field):
-                            $property_field = get_post_meta(get_the_ID(), $field['id'], true);
+                            $property_field = get_post_meta($property_id, $field['id'], true);
                             if (!empty($property_field)):?>
                                 <li>
                                     <strong><?php echo esc_html($field['title']); ?></strong>
@@ -263,13 +263,15 @@ wp_enqueue_script('bootstrap-tabcollapse');
                                 foreach ($child_items as $child_item) {
                                     if ($child_item->parent == $parents_item->term_id) {
                                         $term_link = get_term_link($child_item, 'property-feature');
-                                        echo '<div class="col-md-3 col-xs-6 col-mb-12 mg-bottom-10">';
+
                                         if (in_array($child_item->term_id, $features_terms_id)) {
-                                            echo '<a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $child_item->name . '</a>';
+                                            echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $child_item->name . '</a></div>';
                                         } else {
-                                            echo '<a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $child_item->name . '</a>';
+                                            $hide_empty_features = ere_get_option('hide_empty_features', 1);
+                                            if ($hide_empty_features != 1) {
+                                                echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $child_item->name . '</a></div>';
+                                            }
                                         }
-                                        echo '</div>';
                                     };
                                 };
                                 echo '</div>';
@@ -278,13 +280,15 @@ wp_enqueue_script('bootstrap-tabcollapse');
                             echo '<div class="row">';
                             foreach ($parents_items as $parents_item) {
                                 $term_link = get_term_link($parents_item, 'property-feature');
-                                echo '<div class="col-md-3 col-xs-6 col-mb-12 mg-bottom-10">';
+
                                 if (in_array($parents_item->term_id, $features_terms_id)) {
-                                    echo '<a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $parents_item->name . '</a>';
+                                    echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $parents_item->name . '</a></div>';
                                 } else {
-                                    echo '<a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $parents_item->name . '</a>';
+                                    $hide_empty_features = ere_get_option('hide_empty_features', 1);
+                                    if ($hide_empty_features != 1) {
+                                        echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $parents_item->name . '</a></div>';
+                                    }
                                 }
-                                echo '</div>';
                             };
                             echo '</div>';
                         };

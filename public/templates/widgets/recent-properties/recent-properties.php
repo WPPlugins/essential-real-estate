@@ -117,7 +117,7 @@ $wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes
                                 </div>
                             <?php endif; ?>
                             <?php if (!empty($property_address)):
-                                $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+                                $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
                                 if($property_location)
                                 {
                                     $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];

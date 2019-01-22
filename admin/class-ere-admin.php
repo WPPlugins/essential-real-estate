@@ -271,309 +271,91 @@ if (!class_exists('ERE_Admin')) {
                 'name' => esc_html__('Property Information', 'essential-real-estate'),
                 'post_type' => array('property'),
                 'section' => array_merge(
-                    array(
-                        array(
-                            'id' => "{$meta_prefix}details_tab",
-                            'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
-                            'icon' => 'dashicons-admin-home',
-                            'fields' => array(
+                    apply_filters('ere_register_meta_boxes_property_top', array()),
+                    apply_filters('ere_register_meta_boxes_property_main',
+                        array_merge(
+                            array(
                                 array(
-                                    'type' => 'row',
-                                    'col' => '6',
+                                    'id' => "{$meta_prefix}details_tab",
+                                    'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
+                                    'icon' => 'dashicons-admin-home',
                                     'fields' => array(
                                         array(
-                                            'id' => "{$meta_prefix}property_price_short",
-                                            'title' => esc_html__('Price', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: 50', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                            'col' => $price_short_col,
-                                            'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
-                                        ),
-                                        $price_unit
-                                    )
-                                ),
-                                array(
-                                    'type' => 'row',
-                                    'col' => '6',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_price_prefix",
-                                            'title' => esc_html__('Before Price Label', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: Start From', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                            'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_price_postfix",
-                                            'title' => esc_html__('After Price Label', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: Per Month', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                            'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
-                                        ),
-                                    )
-                                ),
-                                array(
-                                    'type' => 'row',
-                                    'col' => '12',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_price_on_call",
-                                            'title' => esc_html__('Price on Call ?', 'essential-real-estate'),
-                                            'type' => 'button_set',
-                                            'options' => array(
-                                                '1' => esc_html__('Yes', 'essential-real-estate'),
-                                                '0' => esc_html__('No', 'essential-real-estate'),
-                                            ),
-                                            'default' => '0',
-                                        ),
-                                    )
-                                ),
-                                array(
-                                    'type' => 'divide'
-                                ),
-                                array(
-                                    'type' => 'row',
-                                    'col' => '6',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_size",
-                                            'title' => sprintf(__('Size (%s)', 'essential-real-estate'), $measurement_units),
-                                            'desc' => esc_html__('Example Value: 200', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_land",
-                                            'title' => sprintf(__('Land Area (%s)', 'essential-real-estate'), $measurement_units_land_area),
-                                            'desc' => esc_html__('Example Value: 2000', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                    )
-                                ),
-
-                                array(
-                                    'type' => 'row',
-                                    'col' => '6',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_rooms",
-                                            'title' => esc_html__('Rooms', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: 6', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_bedrooms",
-                                            'title' => esc_html__('Bedrooms', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: 4', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_bathrooms",
-                                            'title' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: 2', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                    )
-                                ),
-
-                                array(
-                                    'type' => 'row',
-                                    'col' => '6',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_garage",
-                                            'title' => esc_html__('Garages', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: 1', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_garage_size",
-                                            'title' => sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units),
-                                            'type' => 'text',
-                                            'pattern' => "{$format_number}",
-                                            'default' => '',
-                                        ),
-                                    )
-                                ),
-                                array(
-                                    'type' => 'row',
-                                    'col' => '6',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_year",
-                                            'title' => esc_html__('Year Built', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_identity",
-                                            'title' => esc_html__('Property ID', 'essential-real-estate'),
-                                            'desc' => esc_html__('Property ID will help to search property directly (default=postId)', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                        ),
-                                    )
-                                ),
-                                array(
-                                    'type' => 'divide'
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}additional_features",
-                                    'type' => 'repeater',
-                                    'title' => esc_html__('Additional details:', 'essential-real-estate'),
-                                    'col' => '6',
-                                    'sort' => true,
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}additional_feature_title",
-                                            'title' => esc_html__('Title:', 'essential-real-estate'),
-                                            'desc' => esc_html__('Enter additional title', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                            'col' => '5',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}additional_feature_value",
-                                            'title' => esc_html__('Value', 'essential-real-estate'),
-                                            'desc' => esc_html__('Enter additional value', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                            'col' => '7',
-                                        ),
-                                    )
-                                ),
-                                array(
-                                    'type' => 'divide'
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_featured",
-                                    'title' => esc_html__('Mark this property as featured ?', 'essential-real-estate'),
-                                    'type' => 'button_set',
-                                    'options' => array(
-                                        '1' => esc_html__('Yes', 'essential-real-estate'),
-                                        '0' => esc_html__('No', 'essential-real-estate'),
-                                    ),
-                                    'default' => '0',
-                                ),
-                            )
-                        )
-                    ),
-                    $additional_fields,
-                    array(
-                        array(
-                            'id' => "{$meta_prefix}location_tab",
-                            'title' => esc_html__('Location', 'essential-real-estate'),
-                            'icon' => 'dashicons-location',
-                            'fields' => array(
-                                array(
-                                    'type' => 'row',
-                                    'col' => '6',
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}property_address",
-                                            'title' => esc_html__('Property Address', 'essential-real-estate'),
-                                            'desc' => esc_html__('Full Address', 'essential-real-estate'),
-                                            'type' => 'text',
-                                        ),
-                                        array(
-                                            'id' => "{$meta_prefix}property_zip",
-                                            'title' => esc_html__('Zip', 'essential-real-estate'),
-                                            'type' => 'text',
-                                        ),
-                                    )
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_location",
-                                    'title' => esc_html__('Property Location at Google Map', 'essential-real-estate'),
-                                    'desc' => esc_html__('Drag the google map marker to point your property location. You can also use the address field above to search for your property', 'essential-real-estate'),
-                                    'type' => 'map',
-                                    'address_field' => "{$meta_prefix}property_address",
-                                ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}floors_tab",
-                            'title' => esc_html__('Floor Plans', 'essential-real-estate'),
-                            'icon' => 'dashicons-grid-view',
-                            'fields' => array(
-                                array(
-                                    'id' => "{$meta_prefix}floors_enable",
-                                    'title' => esc_html__('Enable Floors', 'essential-real-estate'),
-                                    'type' => 'button_set',
-                                    'options' => array(
-                                        '1' => esc_html__('Yes', 'essential-real-estate'),
-                                        '0' => esc_html__('No', 'essential-real-estate'),
-                                    ),
-                                    'default' => '0',
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}floors",
-                                    'type' => 'panel',
-                                    'title' => esc_html__('Floor', 'essential-real-estate'),
-                                    'sort' => true,
-                                    'required' => array("{$meta_prefix}floors_enable", '=', '1'),
-                                    'fields' => array(
-                                        array(
-                                            'id' => "{$meta_prefix}floor_name",
-                                            'title' => esc_html__('Floor Name', 'essential-real-estate'),
-                                            'desc' => esc_html__('Example Value: Ground Floor', 'essential-real-estate'),
-                                            'type' => 'text',
-                                            'default' => '',
-                                            'panel_title' => true,
+                                            'type' => 'row',
+                                            'col' => '6',
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}property_price_short",
+                                                    'title' => esc_html__('Price', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Example Value: 50', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'pattern' => "{$format_number}",
+                                                    'default' => '',
+                                                    'col' => $price_short_col,
+                                                    'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
+                                                ),
+                                                $price_unit
+                                            )
                                         ),
                                         array(
                                             'type' => 'row',
                                             'col' => '6',
                                             'fields' => array(
                                                 array(
-                                                    'id' => "{$meta_prefix}floor_price",
-                                                    'title' => esc_html__('Floor Price', 'essential-real-estate'),
-                                                    'desc' => esc_html__('Example Value: 4200', 'essential-real-estate'),
+                                                    'id' => "{$meta_prefix}property_price_prefix",
+                                                    'title' => esc_html__('Before Price Label', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Example Value: Start From', 'essential-real-estate'),
                                                     'type' => 'text',
-                                                    'pattern' => "{$format_number}",
                                                     'default' => '',
+                                                    'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
                                                 ),
                                                 array(
-                                                    'id' => "{$meta_prefix}floor_price_postfix",
-                                                    'title' => esc_html__('Price Postfix', 'essential-real-estate'),
+                                                    'id' => "{$meta_prefix}property_price_postfix",
+                                                    'title' => esc_html__('After Price Label', 'essential-real-estate'),
                                                     'desc' => esc_html__('Example Value: Per Month', 'essential-real-estate'),
                                                     'type' => 'text',
                                                     'default' => '',
+                                                    'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
                                                 ),
                                             )
+                                        ),
+                                        array(
+                                            'type' => 'row',
+                                            'col' => '12',
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}property_price_on_call",
+                                                    'title' => esc_html__('Price on Call ?', 'essential-real-estate'),
+                                                    'type' => 'button_set',
+                                                    'options' => array(
+                                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                                    ),
+                                                    'default' => '0',
+                                                ),
+                                            )
+                                        ),
+                                        array(
+                                            'type' => 'divide'
                                         ),
                                         array(
                                             'type' => 'row',
                                             'col' => '6',
                                             'fields' => array(
                                                 array(
-                                                    'id' => "{$meta_prefix}floor_size",
-                                                    'title' => esc_html__('Floor Size', 'essential-real-estate'),
-                                                    'desc' => esc_html__('Example Value: 4200', 'essential-real-estate'),
+                                                    'id' => "{$meta_prefix}property_size",
+                                                    'title' => sprintf(__('Size (%s)', 'essential-real-estate'), $measurement_units),
+                                                    'desc' => esc_html__('Example Value: 200', 'essential-real-estate'),
                                                     'type' => 'text',
                                                     'pattern' => "{$format_number}",
                                                     'default' => '',
                                                 ),
                                                 array(
-                                                    'id' => "{$meta_prefix}floor_size_postfix",
-                                                    'title' => esc_html__('Size Postfix', 'essential-real-estate'),
-                                                    'desc' => esc_html__('Example Value: Sq Ft', 'essential-real-estate'),
+                                                    'id' => "{$meta_prefix}property_land",
+                                                    'title' => sprintf(__('Land Area (%s)', 'essential-real-estate'), $measurement_units_land_area),
+                                                    'desc' => esc_html__('Example Value: 2000', 'essential-real-estate'),
                                                     'type' => 'text',
+                                                    'pattern' => "{$format_number}",
                                                     'default' => '',
                                                 ),
                                             )
@@ -584,7 +366,15 @@ if (!class_exists('ERE_Admin')) {
                                             'col' => '6',
                                             'fields' => array(
                                                 array(
-                                                    'id' => "{$meta_prefix}floor_bedrooms",
+                                                    'id' => "{$meta_prefix}property_rooms",
+                                                    'title' => esc_html__('Rooms', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Example Value: 6', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'pattern' => "{$format_number}",
+                                                    'default' => '',
+                                                ),
+                                                array(
+                                                    'id' => "{$meta_prefix}property_bedrooms",
                                                     'title' => esc_html__('Bedrooms', 'essential-real-estate'),
                                                     'desc' => esc_html__('Example Value: 4', 'essential-real-estate'),
                                                     'type' => 'text',
@@ -592,7 +382,7 @@ if (!class_exists('ERE_Admin')) {
                                                     'default' => '',
                                                 ),
                                                 array(
-                                                    'id' => "{$meta_prefix}floor_bathrooms",
+                                                    'id' => "{$meta_prefix}property_bathrooms",
                                                     'title' => esc_html__('Bathrooms', 'essential-real-estate'),
                                                     'desc' => esc_html__('Example Value: 2', 'essential-real-estate'),
                                                     'type' => 'text',
@@ -603,497 +393,722 @@ if (!class_exists('ERE_Admin')) {
                                         ),
 
                                         array(
-                                            'id' => "{$meta_prefix}floor_description",
-                                            'title' => esc_html__('Description', 'essential-real-estate'),
-                                            'type' => 'textarea',
-                                            'default' => '',
+                                            'type' => 'row',
+                                            'col' => '6',
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}property_garage",
+                                                    'title' => esc_html__('Garages', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Example Value: 1', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'pattern' => "{$format_number}",
+                                                    'default' => '',
+                                                ),
+                                                array(
+                                                    'id' => "{$meta_prefix}property_garage_size",
+                                                    'title' => sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units),
+                                                    'type' => 'text',
+                                                    'pattern' => "{$format_number}",
+                                                    'default' => '',
+                                                ),
+                                            )
                                         ),
-
                                         array(
-                                            'id' => "{$meta_prefix}floor_image",
-                                            'title' => esc_html__('Floor Plan Image', 'essential-real-estate'),
-                                            'type' => 'image',
+                                            'type' => 'row',
+                                            'col' => '6',
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}property_year",
+                                                    'title' => esc_html__('Year Built', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'default' => '',
+                                                ),
+                                                array(
+                                                    'id' => "{$meta_prefix}property_identity",
+                                                    'title' => esc_html__('Property ID', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Property ID will help to search property directly (default=postId)', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'default' => '',
+                                                ),
+                                            )
+                                        ),
+                                        array(
+                                            'type' => 'divide'
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}additional_features",
+                                            'type' => 'repeater',
+                                            'title' => esc_html__('Additional details:', 'essential-real-estate'),
+                                            'col' => '6',
+                                            'sort' => true,
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}additional_feature_title",
+                                                    'title' => esc_html__('Title:', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Enter additional title', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'default' => '',
+                                                    'col' => '5',
+                                                ),
+                                                array(
+                                                    'id' => "{$meta_prefix}additional_feature_value",
+                                                    'title' => esc_html__('Value', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Enter additional value', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'default' => '',
+                                                    'col' => '7',
+                                                ),
+                                            )
+                                        ),
+                                        array(
+                                            'type' => 'divide'
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_featured",
+                                            'title' => esc_html__('Mark this property as featured ?', 'essential-real-estate'),
+                                            'type' => 'button_set',
+                                            'options' => array(
+                                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                                '0' => esc_html__('No', 'essential-real-estate'),
+                                            ),
+                                            'default' => '0',
+                                        ),
+                                    )
+                                )
+                            ),
+                            $additional_fields,
+                            array(
+                                array(
+                                    'id' => "{$meta_prefix}location_tab",
+                                    'title' => esc_html__('Location', 'essential-real-estate'),
+                                    'icon' => 'dashicons-location',
+                                    'fields' => array(
+                                        array(
+                                            'type' => 'row',
+                                            'col' => '6',
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}property_address",
+                                                    'title' => esc_html__('Property Address', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Full Address', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                ),
+                                                array(
+                                                    'id' => "{$meta_prefix}property_zip",
+                                                    'title' => esc_html__('Zip', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                ),
+                                            )
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_location",
+                                            'title' => esc_html__('Property Location at Google Map', 'essential-real-estate'),
+                                            'desc' => esc_html__('Drag the google map marker to point your property location. You can also use the address field above to search for your property', 'essential-real-estate'),
+                                            'type' => 'map',
+                                            'address_field' => "{$meta_prefix}property_address",
                                         ),
                                     )
                                 ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}gallery_tab",
-                            'title' => esc_html__('Gallery Images', 'essential-real-estate'),
-                            'icon' => 'dashicons-format-gallery',
-                            'fields' => array(
                                 array(
-                                    'id' => "{$meta_prefix}property_images",
-                                    'title' => esc_html__('Property Gallery Images', 'essential-real-estate'),
-                                    'type' => 'gallery',
+                                    'id' => "{$meta_prefix}floors_tab",
+                                    'title' => esc_html__('Floor Plans', 'essential-real-estate'),
+                                    'icon' => 'dashicons-grid-view',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}floors_enable",
+                                            'title' => esc_html__('Enable Floors', 'essential-real-estate'),
+                                            'type' => 'button_set',
+                                            'options' => array(
+                                                '1' => esc_html__('Yes', 'essential-real-estate'),
+                                                '0' => esc_html__('No', 'essential-real-estate'),
+                                            ),
+                                            'default' => '0',
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}floors",
+                                            'type' => 'panel',
+                                            'title' => esc_html__('Floor', 'essential-real-estate'),
+                                            'sort' => true,
+                                            'required' => array("{$meta_prefix}floors_enable", '=', '1'),
+                                            'fields' => array(
+                                                array(
+                                                    'id' => "{$meta_prefix}floor_name",
+                                                    'title' => esc_html__('Floor Name', 'essential-real-estate'),
+                                                    'desc' => esc_html__('Example Value: Ground Floor', 'essential-real-estate'),
+                                                    'type' => 'text',
+                                                    'default' => '',
+                                                    'panel_title' => true,
+                                                ),
+                                                array(
+                                                    'type' => 'row',
+                                                    'col' => '6',
+                                                    'fields' => array(
+                                                        array(
+                                                            'id' => "{$meta_prefix}floor_price",
+                                                            'title' => esc_html__('Floor Price', 'essential-real-estate'),
+                                                            'desc' => esc_html__('Example Value: 4200', 'essential-real-estate'),
+                                                            'type' => 'text',
+                                                            'pattern' => "{$format_number}",
+                                                            'default' => '',
+                                                        ),
+                                                        array(
+                                                            'id' => "{$meta_prefix}floor_price_postfix",
+                                                            'title' => esc_html__('Price Postfix', 'essential-real-estate'),
+                                                            'desc' => esc_html__('Example Value: Per Month', 'essential-real-estate'),
+                                                            'type' => 'text',
+                                                            'default' => '',
+                                                        ),
+                                                    )
+                                                ),
+                                                array(
+                                                    'type' => 'row',
+                                                    'col' => '6',
+                                                    'fields' => array(
+                                                        array(
+                                                            'id' => "{$meta_prefix}floor_size",
+                                                            'title' => esc_html__('Floor Size', 'essential-real-estate'),
+                                                            'desc' => esc_html__('Example Value: 4200', 'essential-real-estate'),
+                                                            'type' => 'text',
+                                                            'pattern' => "{$format_number}",
+                                                            'default' => '',
+                                                        ),
+                                                        array(
+                                                            'id' => "{$meta_prefix}floor_size_postfix",
+                                                            'title' => esc_html__('Size Postfix', 'essential-real-estate'),
+                                                            'desc' => esc_html__('Example Value: Sq Ft', 'essential-real-estate'),
+                                                            'type' => 'text',
+                                                            'default' => '',
+                                                        ),
+                                                    )
+                                                ),
+
+                                                array(
+                                                    'type' => 'row',
+                                                    'col' => '6',
+                                                    'fields' => array(
+                                                        array(
+                                                            'id' => "{$meta_prefix}floor_bedrooms",
+                                                            'title' => esc_html__('Bedrooms', 'essential-real-estate'),
+                                                            'desc' => esc_html__('Example Value: 4', 'essential-real-estate'),
+                                                            'type' => 'text',
+                                                            'pattern' => "{$format_number}",
+                                                            'default' => '',
+                                                        ),
+                                                        array(
+                                                            'id' => "{$meta_prefix}floor_bathrooms",
+                                                            'title' => esc_html__('Bathrooms', 'essential-real-estate'),
+                                                            'desc' => esc_html__('Example Value: 2', 'essential-real-estate'),
+                                                            'type' => 'text',
+                                                            'pattern' => "{$format_number}",
+                                                            'default' => '',
+                                                        ),
+                                                    )
+                                                ),
+
+                                                array(
+                                                    'id' => "{$meta_prefix}floor_description",
+                                                    'title' => esc_html__('Description', 'essential-real-estate'),
+                                                    'type' => 'textarea',
+                                                    'default' => '',
+                                                ),
+
+                                                array(
+                                                    'id' => "{$meta_prefix}floor_image",
+                                                    'title' => esc_html__('Floor Plan Image', 'essential-real-estate'),
+                                                    'type' => 'image',
+                                                ),
+                                            )
+                                        ),
+                                    )
                                 ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}documents_tab",
-                            'title' => esc_html__('File Attachments', 'essential-real-estate'),
-                            'icon' => 'dashicons-media-default',
-                            'fields' => array(
                                 array(
-                                    'id' => "{$meta_prefix}property_attachments",
+                                    'id' => "{$meta_prefix}gallery_tab",
+                                    'title' => esc_html__('Gallery Images', 'essential-real-estate'),
+                                    'icon' => 'dashicons-format-gallery',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}property_images",
+                                            'title' => esc_html__('Property Gallery Images', 'essential-real-estate'),
+                                            'type' => 'gallery',
+                                        ),
+                                    )
+                                ),
+                                array(
+                                    'id' => "{$meta_prefix}documents_tab",
                                     'title' => esc_html__('File Attachments', 'essential-real-estate'),
-                                    'type' => 'file',
-                                ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}video_tab",
-                            'title' => esc_html__('Property Video', 'essential-real-estate'),
-                            'icon' => 'dashicons-video-alt3',
-                            'fields' => array(
-                                array(
-                                    'id' => "{$meta_prefix}property_video_url",
-                                    'title' => __('Video URL', 'essential-real-estate'),
-                                    'desc' => __('Input only URL. YouTube, Vimeo, SWF File and MOV File', 'essential-real-estate'),
-                                    'type' => 'text',
-                                    'col' => 12,
+                                    'icon' => 'dashicons-media-default',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}property_attachments",
+                                            'title' => esc_html__('File Attachments', 'essential-real-estate'),
+                                            'type' => 'file',
+                                        ),
+                                    )
                                 ),
                                 array(
-                                    'id' => "{$meta_prefix}property_video_image",
-                                    'title' => esc_html__('Video Image', 'essential-real-estate'),
-                                    'type' => 'gallery',
-                                    'col' => 12,
+                                    'id' => "{$meta_prefix}video_tab",
+                                    'title' => esc_html__('Property Video', 'essential-real-estate'),
+                                    'icon' => 'dashicons-video-alt3',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}property_video_url",
+                                            'title' => __('Video URL', 'essential-real-estate'),
+                                            'desc' => __('Input only URL. YouTube, Vimeo, SWF File and MOV File', 'essential-real-estate'),
+                                            'type' => 'text',
+                                            'col' => 12,
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_video_image",
+                                            'title' => esc_html__('Video Image', 'essential-real-estate'),
+                                            'type' => 'gallery',
+                                            'col' => 12,
+                                        ),
+                                    )
                                 ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}virtual_tour_tab",
-                            'title' => esc_html__('Virtual Tour', 'essential-real-estate'),
-                            'icon' => 'dashicons dashicons-format-image',
-                            'fields' => array(
                                 array(
-                                    'id' => "{$meta_prefix}property_virtual_tour_type",
+                                    'id' => "{$meta_prefix}virtual_tour_tab",
                                     'title' => esc_html__('Virtual Tour', 'essential-real-estate'),
-                                    'type' => 'button_set',
-                                    'options' => array(
-                                        '1' => esc_html__('Embeded code', 'essential-real-estate'),
-                                        '0' => esc_html__('Upload image', 'essential-real-estate'),
-                                    ),
-                                    'default' => '0',
+                                    'icon' => 'dashicons dashicons-format-image',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}property_virtual_tour_type",
+                                            'title' => esc_html__('Virtual Tour', 'essential-real-estate'),
+                                            'type' => 'button_set',
+                                            'options' => array(
+                                                '1' => esc_html__('Embeded code', 'essential-real-estate'),
+                                                '0' => esc_html__('Upload image', 'essential-real-estate'),
+                                            ),
+                                            'default' => '0',
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_virtual_tour",
+                                            'title' => esc_html__('Enter virtual tour embeded code', 'essential-real-estate'),
+                                            'type' => 'textarea',
+                                            'default' => '',
+                                            'required' => array("{$meta_prefix}property_virtual_tour_type", '=', '1')
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_image_360",
+                                            'title' => esc_html__('Property Image 360', 'essential-real-estate'),
+                                            'type' => 'image',
+                                            'required' => array("{$meta_prefix}property_virtual_tour_type", '=', '0'),
+                                        ),
+                                    )
                                 ),
                                 array(
-                                    'id' => "{$meta_prefix}property_virtual_tour",
-                                    'title' => esc_html__('Enter virtual tour embeded code', 'essential-real-estate'),
-                                    'type' => 'textarea',
-                                    'default' => '',
-                                    'required' => array("{$meta_prefix}property_virtual_tour_type", '=', '1')
+                                    'id' => "{$meta_prefix}agent_tab",
+                                    'title' => esc_html__('Agent', 'essential-real-estate'),
+                                    'icon' => 'dashicons-admin-users',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}agent_display_option",
+                                            'title' => __('What to display in contact information box ?', 'essential-real-estate'),
+                                            'type' => 'radio',
+                                            'options' => array(
+                                                'author_info' => __('Author information', 'essential-real-estate'),
+                                                'agent_info' => __('Agent Information. (Select the agent below)', 'essential-real-estate'),
+                                                'other_info' => __('Other contact', 'essential-real-estate'),
+                                                'no' => __('Hide contact information', 'essential-real-estate'),
+                                            ),
+                                            'default' => 'agent_info',
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_agent",
+                                            'title' => esc_html__('Agent:', 'essential-real-estate'),
+                                            'type' => 'selectize',
+                                            'multiple' => false,
+                                            'data' => 'agent',
+                                            'data_args' => array(
+                                                'numberposts' => -1,
+                                            ),
+                                            'required' => array("{$meta_prefix}agent_display_option", '=', 'agent_info')
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_other_contact_name",
+                                            'title' => esc_html__('Other contact Name', 'essential-real-estate'),
+                                            'type' => 'text',
+                                            'default' => '',
+                                            'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_other_contact_mail",
+                                            'title' => esc_html__('Other contact Email', 'essential-real-estate'),
+                                            'type' => 'text',
+                                            'default' => '',
+                                            'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_other_contact_phone",
+                                            'title' => esc_html__('Other contact Phone', 'essential-real-estate'),
+                                            'type' => 'text',
+                                            'default' => '',
+                                            'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
+                                        ),
+                                        array(
+                                            'id' => "{$meta_prefix}property_other_contact_description",
+                                            'title' => esc_html__('Other contact more info', 'essential-real-estate'),
+                                            'type' => 'textarea',
+                                            'default' => '',
+                                            'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
+                                        ),
+                                    )
                                 ),
                                 array(
-                                    'id' => "{$meta_prefix}property_image_360",
-                                    'title' => esc_html__('Property Image 360', 'essential-real-estate'),
-                                    'type' => 'image',
-                                    'required' => array("{$meta_prefix}property_virtual_tour_type", '=', '0'),
-                                ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}agent_tab",
-                            'title' => esc_html__('Agent', 'essential-real-estate'),
-                            'icon' => 'dashicons-admin-users',
-                            'fields' => array(
-                                array(
-                                    'id' => "{$meta_prefix}agent_display_option",
-                                    'title' => __('What to display in contact information box ?', 'essential-real-estate'),
-                                    'type' => 'radio',
-                                    'options' => array(
-                                        'author_info' => __('Author information', 'essential-real-estate'),
-                                        'agent_info' => __('Agent Information. (Select the agent below)', 'essential-real-estate'),
-                                        'other_info' => __('Other contact', 'essential-real-estate'),
-                                        'no' => __('Hide contact information', 'essential-real-estate'),
-                                    ),
-                                    'default' => 'agent_info',
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_agent",
-                                    'title' => esc_html__('Agent:', 'essential-real-estate'),
-                                    'type' => 'selectize',
-                                    'multiple' => false,
-                                    'data' => 'agent',
-                                    'data_args' => array(
-                                        'numberposts' => -1,
-                                    ),
-                                    'required' => array("{$meta_prefix}agent_display_option", '=', 'agent_info')
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_other_contact_name",
-                                    'title' => esc_html__('Other contact Name', 'essential-real-estate'),
-                                    'type' => 'text',
-                                    'default' => '',
-                                    'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_other_contact_mail",
-                                    'title' => esc_html__('Other contact Email', 'essential-real-estate'),
-                                    'type' => 'text',
-                                    'default' => '',
-                                    'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_other_contact_phone",
-                                    'title' => esc_html__('Other contact Phone', 'essential-real-estate'),
-                                    'type' => 'text',
-                                    'default' => '',
-                                    'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
-                                ),
-                                array(
-                                    'id' => "{$meta_prefix}property_other_contact_description",
-                                    'title' => esc_html__('Other contact more info', 'essential-real-estate'),
-                                    'type' => 'textarea',
-                                    'default' => '',
-                                    'required' => array("{$meta_prefix}agent_display_option", '=', 'other_info')
-                                ),
-                            )
-                        ),
-                        array(
-                            'id' => "{$meta_prefix}private_note_tab",
-                            'title' => esc_html__('Private Note', 'essential-real-estate'),
-                            'icon' => 'dashicons-testimonial',
-                            'fields' => array(
-                                array(
-                                    'id' => "{$meta_prefix}private_note",
+                                    'id' => "{$meta_prefix}private_note_tab",
                                     'title' => esc_html__('Private Note', 'essential-real-estate'),
-                                    'desc' => esc_html__('Create a private note for this property, it will not be displayed to public', 'essential-real-estate'),
-                                    'type' => 'textarea',
-                                ),
+                                    'icon' => 'dashicons-testimonial',
+                                    'fields' => array(
+                                        array(
+                                            'id' => "{$meta_prefix}private_note",
+                                            'title' => esc_html__('Private Note', 'essential-real-estate'),
+                                            'desc' => esc_html__('Create a private note for this property, it will not be displayed to public', 'essential-real-estate'),
+                                            'type' => 'textarea',
+                                        ),
+                                    )
+                                )
                             )
                         )
-                    )
+                    ),
+                    apply_filters('ere_register_meta_boxes_property_bottom', array())
                 )
             ));
             $configs['agent_meta_boxes'] = apply_filters('ere_register_meta_boxes_agent', array(
                 'name' => esc_html__('Agent Information', 'essential-real-estate'),
                 'post_type' => array('agent'),
-                'section' => array(
-                    array(
-                        'id' => "{$meta_prefix}agent_general_tab",
-                        'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
-                        'icon' => 'dashicons-businessman',
-                        'fields' => array(
+                'section' => array_merge(
+                    apply_filters('ere_register_meta_boxes_agent_top', array()),
+                    apply_filters('ere_register_meta_boxes_agent_main', array(
                             array(
-                                'type' => 'row',
-                                'col' => '12',
+                                'id' => "{$meta_prefix}agent_general_tab",
+                                'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
+                                'icon' => 'dashicons-businessman',
                                 'fields' => array(
                                     array(
-                                        'id' => "{$meta_prefix}agent_description",
-                                        'title' => esc_html__('Description', 'essential-real-estate'),
-                                        'type' => 'textarea',
+                                        'type' => 'row',
+                                        'col' => '12',
+                                        'fields' => array(
+                                            array(
+                                                'id' => "{$meta_prefix}agent_description",
+                                                'title' => esc_html__('Description', 'essential-real-estate'),
+                                                'type' => 'textarea',
+                                            ),
+                                        )
                                     ),
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
                                     array(
-                                        'id' => "{$meta_prefix}agent_position",
-                                        'title' => esc_html__('Position', 'essential-real-estate'),
-                                        'type' => 'text',
-                                    ),
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'id' => "{$meta_prefix}agent_position",
+                                                'title' => esc_html__('Position', 'essential-real-estate'),
+                                                'type' => 'text',
+                                            ),
 
+                                            array(
+                                                'id' => "{$meta_prefix}agent_email",
+                                                'title' => esc_html__('Email', 'essential-real-estate'),
+                                                'type' => 'text',
+                                                'input_type' => 'email',
+                                            ),
+                                        )
+                                    ),
                                     array(
-                                        'id' => "{$meta_prefix}agent_email",
-                                        'title' => esc_html__('Email', 'essential-real-estate'),
-                                        'type' => 'text',
-                                        'input_type' => 'email',
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Mobile Number', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_mobile_number",
+                                                'type' => 'text',
+                                            ),
+                                            array(
+                                                'title' => __('Fax Number', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_fax_number",
+                                                'type' => 'text',
+                                            ),
+                                        )
+                                    ),
+                                    array(
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Company Name', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_company",
+                                                'type' => 'text',
+                                            ),
+                                            array(
+                                                'title' => __('Office Number', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_office_number",
+                                                'type' => 'text',
+                                            ),
+                                        )
+                                    ),
+                                    array(
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Office Address', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_office_address",
+                                                'type' => 'text',
+                                            ),
+                                            array(
+                                                'title' => __('Website', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_website_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            )
+                                        )
+                                    ),
+                                    array(
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Licenses', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_licenses",
+                                                'type' => 'text',
+                                            ),
+                                            array(
+                                                'title' => __('Skype', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_skype",
+                                                'type' => 'text',
+                                            ),
+                                        )
                                     ),
                                 )
                             ),
                             array(
-                                'type' => 'row',
-                                'col' => '6',
+                                'id' => "{$meta_prefix}agent_social_profiles_tab",
+                                'title' => esc_html__('Social Profiles', 'essential-real-estate'),
+                                'icon' => 'dashicons-share',
                                 'fields' => array(
                                     array(
-                                        'title' => __('Mobile Number', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_mobile_number",
-                                        'type' => 'text',
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Facebook URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_facebook_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                            array(
+                                                'title' => __('Twitter URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_twitter_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                        )
                                     ),
                                     array(
-                                        'title' => __('Fax Number', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_fax_number",
-                                        'type' => 'text',
-                                    ),
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Company Name', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_company",
-                                        'type' => 'text',
-                                    ),
-                                    array(
-                                        'title' => __('Office Number', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_office_number",
-                                        'type' => 'text',
-                                    ),
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Office Address', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_office_address",
-                                        'type' => 'text',
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Google Plus URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_googleplus_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                            array(
+                                                'title' => __('LinkedIn URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_linkedin_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                        )
                                     ),
                                     array(
-                                        'title' => __('Website', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_website_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    )
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Licenses', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_licenses",
-                                        'type' => 'text',
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Pinterest URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_pinterest_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                            array(
+                                                'title' => __('Instagram URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_instagram_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            )
+                                        )
                                     ),
                                     array(
-                                        'title' => __('Skype', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_skype",
-                                        'type' => 'text',
-                                    ),
-                                )
-                            ),
-                        )
-                    ),
-                    array(
-                        'id' => "{$meta_prefix}agent_social_profiles_tab",
-                        'title' => esc_html__('Social Profiles', 'essential-real-estate'),
-                        'icon' => 'dashicons-share',
-                        'fields' => array(
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Facebook URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_facebook_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    ),
-                                    array(
-                                        'title' => __('Twitter URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_twitter_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    ),
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Google Plus URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_googleplus_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    ),
-                                    array(
-                                        'title' => __('LinkedIn URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_linkedin_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    ),
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Pinterest URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_pinterest_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    ),
-                                    array(
-                                        'title' => __('Instagram URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_instagram_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    )
-                                )
-                            ),
-                            array(
-                                'type' => 'row',
-                                'col' => '6',
-                                'fields' => array(
-                                    array(
-                                        'title' => __('Vimeo URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_vimeo_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
-                                    ),
-                                    array(
-                                        'title' => __('Youtube URL', 'essential-real-estate'),
-                                        'id' => "{$meta_prefix}agent_youtube_url",
-                                        'type' => 'text',
-                                        'input_type' => 'url',
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('Vimeo URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_vimeo_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                            array(
+                                                'title' => __('Youtube URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_youtube_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            )
+                                        )
                                     )
                                 )
                             )
                         )
                     ),
+                    apply_filters('ere_register_meta_boxes_agent_bottom', array())
                 ),
             ));
             $configs['package_meta_boxes'] = apply_filters('ere_register_meta_boxes_package', array(
                 'name' => esc_html__('Package Setting', 'essential-real-estate'),
                 'post_type' => array('package'),
-                'fields' => array(
-                    array(
-                        'type' => 'row',
-                        'col' => '4',
-                        'fields' => array(
-                            array(
-                                'id' => "{$meta_prefix}package_free",
-                                'title' => esc_html__('Free package', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    '1' => esc_html__('Yes', 'essential-real-estate'),
-                                    '0' => esc_html__('No', 'essential-real-estate'),
+                'fields' => array_merge(
+                    apply_filters('ere_register_meta_boxes_package_top', array()),
+                    apply_filters('ere_register_meta_boxes_package_main', array(
+                        array(
+                            'type' => 'row',
+                            'col' => '4',
+                            'fields' => array(
+                                array(
+                                    'id' => "{$meta_prefix}package_free",
+                                    'title' => esc_html__('Free package', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
                                 ),
-                                'default' => '0',
-                            ),
-                            array(
-                                'id' => "{$meta_prefix}package_price",
-                                'title' => esc_html__('Package Price', 'essential-real-estate'),
-                                'type' => 'text',
-                                'required' => array("{$meta_prefix}package_free", '=', '0'),
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'divide'
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '4',
-                        'fields' => array(
-                            array(
-                                'id' => "{$meta_prefix}package_unlimited_time",
-                                'title' => esc_html__('Unlimited time', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    '1' => esc_html__('Yes', 'essential-real-estate'),
-                                    '0' => esc_html__('No', 'essential-real-estate'),
+                                array(
+                                    'id' => "{$meta_prefix}package_price",
+                                    'title' => esc_html__('Package Price', 'essential-real-estate'),
+                                    'type' => 'text',
+                                    'required' => array("{$meta_prefix}package_free", '=', '0'),
                                 ),
-                                'default' => '0',
-                            ),
-                            array(
-                                'id' => "{$meta_prefix}package_time_unit",
-                                'title' => esc_html__('Time Unit', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    'Day' => esc_html__('Day', 'essential-real-estate'),
-                                    'Week' => esc_html__('Week', 'essential-real-estate'),
-                                    'Month' => esc_html__('Month', 'essential-real-estate'),
-                                    'Year' => esc_html__('Year', 'essential-real-estate'),
+                            )
+                        ),
+                        array(
+                            'type' => 'divide'
+                        ),
+                        array(
+                            'type' => 'row',
+                            'col' => '4',
+                            'fields' => array(
+                                array(
+                                    'id' => "{$meta_prefix}package_unlimited_time",
+                                    'title' => esc_html__('Unlimited time', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
                                 ),
-                                'default' => 'Day',
-                                'required' => array("{$meta_prefix}package_unlimited_time", '=', '0'),
-                            ),
-                            array(
-                                'id' => "{$meta_prefix}package_period",
-                                'title' => esc_html__('Number Of "Time Unit"', 'essential-real-estate'),
-                                'type' => 'text',
-                                'default' => '1',
-                                'pattern' => '[0-9]*',
-                                'required' => array("{$meta_prefix}package_unlimited_time", '=', '0'),
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'divide'
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '4',
-                        'fields' => array(
-                            array(
-                                'id' => "{$meta_prefix}package_unlimited_listing",
-                                'title' => esc_html__('Unlimited listings', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    '1' => esc_html__('Yes', 'essential-real-estate'),
-                                    '0' => esc_html__('No', 'essential-real-estate'),
+                                array(
+                                    'id' => "{$meta_prefix}package_time_unit",
+                                    'title' => esc_html__('Time Unit', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        'Day' => esc_html__('Day', 'essential-real-estate'),
+                                        'Week' => esc_html__('Week', 'essential-real-estate'),
+                                        'Month' => esc_html__('Month', 'essential-real-estate'),
+                                        'Year' => esc_html__('Year', 'essential-real-estate'),
+                                    ),
+                                    'default' => 'Day',
+                                    'required' => array("{$meta_prefix}package_unlimited_time", '=', '0'),
                                 ),
-                                'default' => '0',
-                            ),
-                            array(
-                                'id' => "{$meta_prefix}package_number_listings",
-                                'title' => esc_html__('Number Listings', 'essential-real-estate'),
-                                'type' => 'text',
-                                'default' => '',
-                                'pattern' => '[0-9]*',
-                                'required' => array("{$meta_prefix}package_unlimited_listing", '=', '0'),
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'divide'
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '4',
-                        'fields' => array(
-                            array(
-                                'id' => "{$meta_prefix}package_number_featured",
-                                'title' => esc_html__('Number Featured Listings', 'essential-real-estate'),
-                                'type' => 'text',
-                                'default' => '',
-                                'pattern' => '[0-9]*',
-                            ),
-                            array(
-                                'id' => "{$meta_prefix}package_order_display",
-                                'title' => esc_html__('Order Number Display Via Frontend', 'essential-real-estate'),
-                                'type' => 'text',
-                                'default' => '1',
-                                'pattern' => '[0-9]*',
-                            ),
-                        )
-                    ),
-                    array(
-                        'type' => 'row',
-                        'col' => '4',
-                        'fields' => array(
-                            array(
-                                'id' => "{$meta_prefix}package_featured",
-                                'title' => esc_html__('Is Featured?', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    '1' => esc_html__('Yes', 'essential-real-estate'),
-                                    '0' => esc_html__('No', 'essential-real-estate'),
+                                array(
+                                    'id' => "{$meta_prefix}package_period",
+                                    'title' => esc_html__('Number Of "Time Unit"', 'essential-real-estate'),
+                                    'type' => 'text',
+                                    'default' => '1',
+                                    'pattern' => '[0-9]*',
+                                    'required' => array("{$meta_prefix}package_unlimited_time", '=', '0'),
                                 ),
-                                'default' => '0',
-                            ),
-                            array(
-                                'id' => "{$meta_prefix}package_visible",
-                                'title' => esc_html__('Is Visible?', 'essential-real-estate'),
-                                'type' => 'button_set',
-                                'options' => array(
-                                    '1' => esc_html__('Yes', 'essential-real-estate'),
-                                    '0' => esc_html__('No', 'essential-real-estate'),
+                            )
+                        ),
+                        array(
+                            'type' => 'divide'
+                        ),
+                        array(
+                            'type' => 'row',
+                            'col' => '4',
+                            'fields' => array(
+                                array(
+                                    'id' => "{$meta_prefix}package_unlimited_listing",
+                                    'title' => esc_html__('Unlimited listings', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
                                 ),
-                                'default' => '1',
-                            ),
-                        )
-                    ),
+                                array(
+                                    'id' => "{$meta_prefix}package_number_listings",
+                                    'title' => esc_html__('Number Listings', 'essential-real-estate'),
+                                    'type' => 'text',
+                                    'default' => '',
+                                    'pattern' => '[0-9]*',
+                                    'required' => array("{$meta_prefix}package_unlimited_listing", '=', '0'),
+                                ),
+                            )
+                        ),
+                        array(
+                            'type' => 'divide'
+                        ),
+                        array(
+                            'type' => 'row',
+                            'col' => '4',
+                            'fields' => array(
+                                array(
+                                    'id' => "{$meta_prefix}package_number_featured",
+                                    'title' => esc_html__('Number Featured Listings', 'essential-real-estate'),
+                                    'type' => 'text',
+                                    'default' => '',
+                                    'pattern' => '[0-9]*',
+                                ),
+                                array(
+                                    'id' => "{$meta_prefix}package_order_display",
+                                    'title' => esc_html__('Order Number Display Via Frontend', 'essential-real-estate'),
+                                    'type' => 'text',
+                                    'default' => '1',
+                                    'pattern' => '[0-9]*',
+                                ),
+                            )
+                        ),
+                        array(
+                            'type' => 'row',
+                            'col' => '4',
+                            'fields' => array(
+                                array(
+                                    'id' => "{$meta_prefix}package_featured",
+                                    'title' => esc_html__('Is Featured?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '0',
+                                ),
+                                array(
+                                    'id' => "{$meta_prefix}package_visible",
+                                    'title' => esc_html__('Is Visible?', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
+                                ),
+                            )
+                        ),
+                    )),
+                    apply_filters('ere_register_meta_boxes_package_bottom', array())
                 ),
             ));
             return apply_filters('ere_register_meta_boxes', $configs);
@@ -4249,6 +4264,16 @@ if (!class_exists('ERE_Admin')) {
                                         '0' => esc_html__('No', 'essential-real-estate'),
                                     ),
                                     'default' => '0',
+                                ),
+                                array(
+                                    'id' => 'hide_empty_features',
+                                    'title' => esc_html__('Hide the empty features on the single property page', 'essential-real-estate'),
+                                    'type' => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__('Yes', 'essential-real-estate'),
+                                        '0' => esc_html__('No', 'essential-real-estate'),
+                                    ),
+                                    'default' => '1',
                                 ),
                                 array(
                                     'id' => 'enable_create_date',

@@ -25,10 +25,10 @@ if (!empty($property_ids)) {
 	$property_item = $types = $status = $year = $size = $rooms= $bedrooms = $bathrooms = $garage = $garage_size = $land = $additional='';
 	$empty_field='<td class="check-no"><i class="fa fa-minus"></i></td>';
 	if ($data->have_posts()): while ($data->have_posts()): $data->the_post();
+		$property_id=get_the_ID();
+		$property_meta_data = get_post_custom($property_id);
 
-		$property_meta_data = get_post_custom(get_the_ID());
-
-		$property_types = get_the_terms(get_the_ID(), 'property-type');
+		$property_types = get_the_terms($property_id, 'property-type');
 		$property_type_arr = array();
 		if ($property_types) {
 			foreach ($property_types as $property_type) {
@@ -36,7 +36,7 @@ if (!empty($property_ids)) {
 			}
 		}
 
-		$property_status = get_the_terms(get_the_ID(), 'property-status');
+		$property_status = get_the_terms($property_id, 'property-status');
 		$property_status_arr = array();
 		if ($property_status) {
 			foreach ($property_status as $s) {
@@ -44,7 +44,7 @@ if (!empty($property_ids)) {
 			}
 		}
 
-		$property_label = get_the_terms(get_the_ID(), 'property-label');
+		$property_label = get_the_terms($property_id, 'property-label');
 		$property_label_arr = array();
 		if ($property_label) {
 			foreach ($property_label as $label) {

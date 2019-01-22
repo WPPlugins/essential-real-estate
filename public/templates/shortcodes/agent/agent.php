@@ -146,7 +146,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 					$agent_name = get_the_title();
 					$agent_link = get_the_permalink();
 
-					$agent_post_meta_data = get_post_custom(get_the_ID());
+					$agent_post_meta_data = get_post_custom($agent_id);
 
 					$agent_position = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position'][0] : '';
 					$agent_description = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description'][0] : '';

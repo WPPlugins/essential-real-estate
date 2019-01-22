@@ -45,22 +45,23 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
             $css_class = 'col-md-3 col-sm-6';
         }
         while ($data->have_posts()): $data->the_post();
-            $package_time_unit = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_time_unit', true);
-            $package_period = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_period', true);
-            $package_num_properties = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_number_listings', true);
-            $package_free = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_free', true);
+            $package_id=get_the_ID();
+            $package_time_unit = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_time_unit', true);
+            $package_period = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_period', true);
+            $package_num_properties = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_number_listings', true);
+            $package_free = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_free', true);
             if($package_free==1)
             {
                 $package_price=0;
             }
             else
             {
-                $package_price = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_price', true);
+                $package_price = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_price', true);
             }
-            $package_unlimited_listing = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_unlimited_listing', true);
-            $package_unlimited_time = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_unlimited_time', true);
-            $package_num_featured_listings = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_number_featured', true);
-            $package_featured = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'package_featured', true);
+            $package_unlimited_listing = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_listing', true);
+            $package_unlimited_time = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true);
+            $package_num_featured_listings = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_number_featured', true);
+            $package_featured = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_featured', true);
 
             if ($package_period > 1) {
                 $package_time_unit .= 's';
@@ -71,7 +72,7 @@ if ((!$allow_submit)||($paid_submission_type != 'per_package'))
                 $is_featured = '';
             }
             $payment_link = ere_get_permalink('payment');
-            $payment_process_link = add_query_arg('package_id', get_the_ID(), $payment_link);
+            $payment_process_link = add_query_arg('package_id', $package_id, $payment_link);
             ?>
             <div class="<?php echo esc_attr($css_class); ?>">
                 <div class="ere-package-item panel panel-default <?php echo esc_attr($is_featured); ?>">

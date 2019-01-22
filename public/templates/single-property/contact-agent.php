@@ -3,7 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 global $post;
-$property_meta_data = get_post_custom(get_the_ID());
+$property_id=get_the_ID();
+$property_meta_data = get_post_custom($property_id);
 $agent_display_option = isset($property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'agent_display_option' ][0] : '';
 if ( $agent_display_option != 'no'):
 ?>

@@ -9,8 +9,9 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 global $post;
-$property_meta_data = get_post_custom(get_the_ID());
-$property_neighborhood = get_the_terms(get_the_ID(), 'property-neighborhood');
+$property_id=get_the_ID();
+$property_meta_data = get_post_custom($property_id);
+$property_neighborhood = get_the_terms($property_id, 'property-neighborhood');
 $property_neighborhood_arr = array();
 if ($property_neighborhood) {
     foreach ($property_neighborhood as $neighborhood_item) {
@@ -18,7 +19,7 @@ if ($property_neighborhood) {
     }
 }
 
-$property_city = get_the_terms(get_the_ID(), 'property-city');
+$property_city = get_the_terms($property_id, 'property-city');
 $property_city_arr = array();
 if ($property_city) {
     foreach ($property_city as $city_item) {
@@ -26,7 +27,7 @@ if ($property_city) {
     }
 }
 
-$property_state = get_the_terms(get_the_ID(), 'property-state');
+$property_state = get_the_terms($property_id, 'property-state');
 $property_state_arr = array();
 if ($property_state) {
     foreach ($property_state as $state_item) {
@@ -34,7 +35,7 @@ if ($property_state) {
     }
 }
 
-$property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+$property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 $property_country = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_country']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0] : '';
 $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0] : '';

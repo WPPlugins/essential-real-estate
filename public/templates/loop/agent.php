@@ -11,7 +11,7 @@ $agent_id = get_the_ID();
 $agent_name = get_the_title();
 $agent_link = get_the_permalink();
 
-$agent_post_meta_data = get_post_custom(get_the_ID());
+$agent_post_meta_data = get_post_custom($agent_id);
 
 $agent_description = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description'][0] : '';
 $email = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_email'][0] : '';

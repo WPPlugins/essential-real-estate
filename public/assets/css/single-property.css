@@ -1101,3 +1101,11 @@ ul.walkscore-list li:last-child
 	width: 20px;
 	display: inline-block;
 }
+.feature-unchecked
+{
+	opacity: 0.4;
+}
+.property-feature-wrap
+{
+	margin-bottom: 10px;
+}

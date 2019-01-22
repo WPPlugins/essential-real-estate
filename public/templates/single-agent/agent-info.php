@@ -3,10 +3,10 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
 global $post;
-$agent_post_meta_data = get_post_custom(get_the_ID());
+$agent_id = get_the_ID();
+$agent_post_meta_data = get_post_custom($agent_id);
 $custom_agent_image_size_single = ere_get_option('custom_agent_image_size_single', '270x340');
 $agent_name = get_the_title();
-$agent_id = get_the_ID();
 $agent_position = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_position'][0] : '';
 
 $agent_description = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_description'][0] : '';
@@ -42,7 +42,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 <div class="single-agent-element agent-single">
     <div class="agent-single-inner row">
         <?php
-        $avatar_id = get_post_thumbnail_id(get_the_ID());
+        $avatar_id = get_post_thumbnail_id($agent_id);
         $avatar_src = '';
         $width = 270;
         $height = 340;
@@ -187,7 +187,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
                 <?php endif; ?>
                 <hr class="mg-top-20">
                 <?php
-                $agencies =  wp_get_post_terms( get_the_id(), 'agency');
+                $agencies =  wp_get_post_terms( $agent_id, 'agency');
                 if(count($agencies)>0){?>
                 <div class="agent-agency">
                     <strong><?php esc_html_e('Agency:', 'essential-real-estate'); ?></strong>

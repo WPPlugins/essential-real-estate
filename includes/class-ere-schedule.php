@@ -57,7 +57,7 @@ if (!class_exists('ERE_Schedule')) {
 			$data = new WP_Query($search_query);
 			if($data->have_posts()){
 				while ($data->have_posts()): $data->the_post();
-					$property_id = get_the_id();
+					$property_id = get_the_ID();
 					$links .= get_the_permalink($property_id)."\r\n";
 				endwhile;
 				wp_reset_postdata();

@@ -324,6 +324,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'publ
                         }
                     }
                     while ($data->have_posts()): $data->the_post();
+                        $property_id=get_the_ID();
                         $attach_id = get_post_thumbnail_id();
                         $width = 290;
                         $height = 270;
@@ -346,16 +347,16 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'publ
                             }
                         }
 
-                        $price = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price', true);
-                        $price_short = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_short', true);
-                        $price_unit = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_unit', true);
+                        $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
+                        $price_short = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_short', true);
+                        $price_unit = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
 
-                        $price_prefix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_prefix', true);
-                        $price_postfix = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_price_postfix', true);
-                        $property_address = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_address', true);
+                        $price_prefix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_prefix', true);
+                        $price_postfix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_postfix', true);
+                        $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
                         $property_link = get_the_permalink();
 
-                        $property_type_list = get_the_terms(get_the_ID(), 'property-type');
+                        $property_type_list = get_the_terms($property_id, 'property-type');
                         $property_type_class = array();
                         if ($property_type_list) {
                             foreach ($property_type_list as $type) {
@@ -395,7 +396,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'publ
                                                     class="property-price"><?php echo ere_get_option('empty_price_text', '') ?></span>
                                             <?php endif; ?>
                                             <?php if (!empty($property_address)):
-                                                $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+                                                $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
                                                 if ($property_location) {
                                                     $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
                                                 } else {

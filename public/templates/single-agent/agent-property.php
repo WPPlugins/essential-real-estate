@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 global $post;
-$agent_post_meta_data = get_post_custom( get_the_ID());
 $agent_id = get_the_ID();
+$agent_post_meta_data = get_post_custom( $agent_id);
 $property_of_agent_layout_style = ere_get_option('property_of_agent_layout_style', 'property-grid');
 $property_of_agent_items_amount = ere_get_option('property_of_agent_items_amount', 6);
 $property_of_agent_image_size = ere_get_option('property_of_agent_image_size', '330x180');

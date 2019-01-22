@@ -44,9 +44,10 @@ $agent_data = new WP_Query($args);
 $agent_id_arr = $author_id_arr = '';
 if($agent_data->have_posts()){
     while ($agent_data->have_posts()){
+        $agent_id=get_the_ID();
         $agent_data->the_post();
-        $agent_id_arr .= get_the_ID() . ',';
-        $author_id_arr .= get_post_meta( get_the_ID(), ERE_METABOX_PREFIX . 'agent_user_id', true ) . ',';
+        $agent_id_arr .= $agent_id . ',';
+        $author_id_arr .= get_post_meta( $agent_id, ERE_METABOX_PREFIX . 'agent_user_id', true ) . ',';
     }
     $agent_id_arr = substr( $agent_id_arr, 0, strlen( $agent_id_arr ) - 1 );
     $author_id_arr = substr( $author_id_arr, 0, strlen( $author_id_arr ) - 1 );

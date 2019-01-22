@@ -3095,3 +3095,7 @@ div.ere-agent-single-wrap .agent-single-inner .agent-contact a {
 	margin-left: 70px;
 	margin-right: 0;
 }
+.rating-container .filled-stars {
+	left:auto;
+	right: 0;
+}

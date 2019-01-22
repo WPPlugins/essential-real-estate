@@ -71,6 +71,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 					}
 				}
 				while ( $data->have_posts() ): $data->the_post();
+					$property_id=get_the_ID();
 					$attach_id = get_post_thumbnail_id();
 					$image_src  = '';
 					if (preg_match('/\d+x\d+/', $image_size)) {
@@ -91,7 +92,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 					}
 					$excerpt = get_the_excerpt();
 
-					$property_meta_data = get_post_custom( get_the_ID() );
+					$property_meta_data = get_post_custom( $property_id );
 
 					$price                 = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
 					$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
@@ -103,7 +104,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 					$property_bedrooms     = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ][0] : '0';
 					$property_bathrooms    = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bathrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bathrooms' ][0] : '0';
 
-					$property_status = get_the_terms( get_the_ID(), 'property-status' );
+					$property_status = get_the_terms( $property_id, 'property-status' );
 
 					$property_link = get_the_permalink();
 					?>
@@ -148,7 +149,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 
 
 									<?php if ( ! empty( $property_address ) ):
-										$property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+										$property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 										if($property_location)
 										{
 											$google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
@@ -183,7 +184,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 														}
 														else
 														{
-															echo get_the_ID();
+															echo esc_html($property_id);
 														}
 														?></p>
 													<p class="property-info-title"><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></p>

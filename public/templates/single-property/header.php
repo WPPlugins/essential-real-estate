@@ -3,7 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 global $post;
-$property_meta_data = get_post_custom( get_the_ID() );
+$property_id=get_the_ID();
+$property_meta_data = get_post_custom( $property_id );
 $property_identity         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_identity' ][0] : '';
 $property_size         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ][0] : '';
 $property_bedrooms    = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ][0] : '0';
@@ -11,7 +12,7 @@ $property_bathrooms   = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'proper
 
 $property_title = get_the_title();
 $property_address     = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
-$property_status = get_the_terms( get_the_ID(), 'property-status' );
+$property_status = get_the_terms( $property_id, 'property-status' );
 $property_price              = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
 $property_price_short              = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_short' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_short' ][0] : '';
 $property_price_unit             = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_unit' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_unit' ][0] : '';
@@ -40,7 +41,6 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 						<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
 					<?php endif; ?>
 					<?php
-					$property_status = get_the_terms( get_the_ID(), 'property-status' );
 					if ( $property_status ) : ?>
 						<div class="property-status">
 							<?php foreach ( $property_status as $status ) :
@@ -51,7 +51,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 					<?php endif; ?>
 				</div>
 				<?php if ( ! empty( $property_address ) ):
-					$property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+					$property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 					if($property_location)
 					{
 						$google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
@@ -81,7 +81,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 					}
 					else
 					{
-						echo get_the_ID();
+						echo esc_html($property_id);
 					}
 					?></p>
 				<p class="property-info-title"><?php esc_html_e( 'Property ID', 'essential-real-estate' ); ?></p>
@@ -144,7 +144,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 			<a href="javascript:void(0)" id="property-print"
 			   data-ajax-url="<?php echo ERE_AJAX_URL; ?>" data-toggle="tooltip"
 			   data-original-title="<?php esc_html_e( 'Print', 'essential-real-estate' ); ?>"
-			   data-property-id="<?php echo esc_attr( get_the_ID() ); ?>"><i class="fa fa-print"></i></a>
+			   data-property-id="<?php echo esc_attr( $property_id ); ?>"><i class="fa fa-print"></i></a>
 			<?php endif;?>
 		</div>
 	</div>

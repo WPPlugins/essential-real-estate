@@ -6,6 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+$property_id=get_the_ID();
 $attach_id = get_post_thumbnail_id();
 $no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
 $default_image=ere_get_option('default_property_image','');
@@ -43,7 +44,7 @@ if (preg_match('/\d+x\d+/', $custom_property_image_size)) {
         }
     }
 }
-$property_meta_data = get_post_custom(get_the_ID());
+$property_meta_data = get_post_custom($property_id);
 $excerpt = get_the_excerpt();
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
 $price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
@@ -90,9 +91,9 @@ if ($agent_display_option == 'author_info') {
     $agent_link = get_the_permalink($property_agent);
 }
 
-$property_types = get_the_terms(get_the_ID(), 'property-type');
-$property_label = get_the_terms(get_the_ID(), 'property-label');
-$property_item_status = get_the_terms(get_the_ID(), 'property-status');
+$property_types = get_the_terms($property_id, 'property-type');
+$property_label = get_the_terms($property_id, 'property-label');
+$property_item_status = get_the_terms($property_id, 'property-status');
 $property_link = get_the_permalink();
 if($property_featured)
 {
@@ -184,7 +185,7 @@ if($property_featured)
                 <?php endif; ?>
             </div>
             <?php if (!empty($property_address)):
-                $property_location = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'property_location', true);
+                $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
                 if($property_location)
                 {
                     $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];

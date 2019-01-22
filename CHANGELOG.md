@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.6.5 - January 22, 2019
+** New: Allow to Show/Hide the empty features on single property page
+
 #### 1.6.4 - December 22, 2018
 ** Fix: Support WPML for send email
 ** Fix: Allow to enter the Arabic characters for first name, last name on the Update profile form

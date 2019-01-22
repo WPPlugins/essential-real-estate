@@ -3,9 +3,10 @@ global $wpdb;
 wp_enqueue_script('star-rating');
 $current_user = wp_get_current_user();
 $user_id = $current_user->ID;
-$agent_rating = get_post_meta(get_the_ID(), ERE_METABOX_PREFIX . 'agent_rating', true);
-$rating = $total_reviews = $total_stars = 0;
 $agent_id = get_the_ID();
+$agent_rating = get_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_rating', true);
+$rating = $total_reviews = $total_stars = 0;
+
 $comments_query = "SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = $agent_id AND meta.meta_key = 'agent_rating' AND meta.comment_id = comment.comment_ID AND ( comment.comment_approved = 1 OR comment.user_id = $user_id )";
 $get_comments = $wpdb->get_results( $comments_query );
 $my_review = $wpdb->get_row( "SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = $agent_id AND comment.user_id = $user_id  AND meta.meta_key = 'agent_rating' AND meta.comment_id = comment.comment_ID ORDER BY comment.comment_ID DESC" );
