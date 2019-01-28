@@ -166,11 +166,10 @@ if (!class_exists('ERE_Vc_map')) {
                     array(
                         'type' => 'textfield',
                         'heading' => esc_html__('Image Size', 'essential-real-estate'),
-                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
+                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 , Zic Zac: 290x270 (Not Include Unit, Space)).', 'essential-real-estate'),
                         'param_name' => 'image_size',
                         'std' => '330x180',
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'layout_style', 'value' => array('property-grid', 'property-carousel'))
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
                     ),
                     array(
                         'type' => 'dropdown',

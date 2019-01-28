@@ -16,6 +16,7 @@ if (!class_exists('ERE_Admin_Property')) {
         public function register_custom_column_titles($columns)
         {
             unset($columns['tags']);
+            $columns['cb'] = "<input type=\"checkbox\" />";
             $columns['thumb'] = esc_html__('Image', 'essential-real-estate');
             $columns['title'] = esc_html__('Property Title', 'essential-real-estate');
             $columns['type'] =  esc_html__('Type', 'essential-real-estate');

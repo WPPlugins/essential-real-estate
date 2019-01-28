@@ -286,9 +286,8 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'image_size' => array(
 						'type' => 'text',
 						'title' => esc_html__('Image Size', 'essential-real-estate'),
-						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate'),
-						'default' => '330x180',
-						'required' => array('element' => 'layout_style', 'value' => array('property-grid', 'property-carousel'))
+						'desc' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 , Zic Zac: 290x270 (Not Include Unit, Space)).', 'essential-real-estate'),
+						'default' => '330x180'
 					),
 					'columns_gap' => array(
 						'type' => 'select',

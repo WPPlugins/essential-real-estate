@@ -45,7 +45,7 @@ extract(shortcode_atts(array(
     'agent_id' => '',
     'el_class' => ''
 ), $atts));
-$property_item_class = array('property-item');
+$property_item_class = array('ere-item-wrap property-item');
 $property_content_class = array('property-content');
 $property_content_attributes = array();
 $wrapper_attributes = array();
@@ -116,16 +116,14 @@ if ($layout_style == 'property-carousel') {
 
     if ($layout_style == 'property-grid') {
         $property_content_class[] = 'columns-' . $columns . ' columns-md-' . $items_md . ' columns-sm-' . $items_sm . ' columns-xs-' . $items_xs . ' columns-mb-' . $items_mb;
-        $property_item_class[] = 'ere-item-wrap';
     }
     if ($layout_style == 'property-list') {
-        $image_size = '330x180';
+        //$image_size = '330x180';
         $property_item_class[] = 'mg-bottom-30';
     }
     if ($layout_style == 'property-zigzac') {
-        $image_size = '290x270';
+        //$image_size = '290x270';
         $property_content_class[] = 'columns-2 columns-md-2 columns-sm-1';
-        $property_item_class[] = 'ere-item-wrap';
     }
 }
 
@@ -381,7 +379,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                         }
 
                         $property_item_type = get_the_terms($property_id, 'property-type');
-                        $property_item_lable = get_the_terms($property_id, 'property-label');
+                        $property_item_label = get_the_terms($property_id, 'property-label');
                         $property_item_status = get_the_terms($property_id, 'property-status');
 
                         $property_link = get_the_permalink();
@@ -425,7 +423,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                         <a class="property-link" href="<?php echo esc_url($property_link); ?>"
                                            title="<?php the_title(); ?>"></a>
                                     </div>
-                                    <?php if ($property_item_lable || $property_item_featured): ?>
+                                    <?php if ($property_item_label || $property_item_featured): ?>
                                         <div class="property-label property-featured">
                                             <?php if ($property_item_featured): ?>
                                                 <p class="label-item">
@@ -434,8 +432,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                         <span class="property-arrow"></span></span>
                                                 </p>
                                             <?php endif; ?>
-                                            <?php if ($property_item_lable): ?>
-                                                <?php foreach ($property_item_lable as $label_item): ?>
+                                            <?php if ($property_item_label): ?>
+                                                <?php foreach ($property_item_label as $label_item): ?>
                                                     <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                                     <p class="label-item">
                                                     <span class="property-label-bg"

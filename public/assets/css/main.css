@@ -23,6 +23,11 @@
     padding-left: 15px;
     padding-right: 15px;
 }
+.property-carousel .ere-item-wrap {
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+}
 .list-2-col {
     columns: 2;
     -webkit-columns: 2;

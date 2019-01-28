@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.6.6 - January 25, 2019
+** New: Allow to change the image size for all property layout styles (grid, list, carousel, ziczac)
+** New: When not logged in, to perform the Saved Search feature, the Login window must appear first
+** Fix: Remove PHP notices
+
 #### 1.6.5 - January 22, 2019
 ** New: Allow to Show/Hide the empty features on single property page
 

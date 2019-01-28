@@ -4446,13 +4446,6 @@ if (!class_exists('ERE_Admin')) {
                             'type' => 'group',
                             'fields' => array(
                                 array(
-                                    'type' => 'text',
-                                    'title' => esc_html__('Image Size', 'essential-real-estate'),
-                                    'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 370x490 (Not Include Unit, Space))', 'essential-real-estate'),
-                                    'id' => 'single_agent_image_size',
-                                    'default' => '370x490',
-                                ),
-                                array(
                                     'id' => 'ere_property_of_agent',
                                     'title' => esc_html__('Properties of Agent', 'essential-real-estate'),
                                     'type' => 'group',
@@ -4493,7 +4486,6 @@ if (!class_exists('ERE_Admin')) {
                                             'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'default' => '330x180',
                                             'required' => array(
-                                                array('property_of_agent_layout_style', '=', array('property-grid')),
                                                 array('enable_property_of_agent', '=', array('1'))
                                             )
                                         ),
@@ -4837,7 +4829,6 @@ if (!class_exists('ERE_Admin')) {
                                             'subtitle' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))', 'essential-real-estate'),
                                             'default' => '330x180',
                                             'required' => array(
-                                                array('property_of_agency_layout_style', '=', array('property-grid')),
                                                 array('enable_property_of_agency', '=', array('1'))
                                             )
                                         ),

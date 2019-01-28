@@ -144,6 +144,7 @@ if (!class_exists('ERE_Admin_Location')) {
         }
 
         public function add_columns_property_city($columns ){
+            $columns['cb'] = "<input type=\"checkbox\" />";
             $columns['name'] = esc_html__('Name', 'essential-real-estate');
             $columns['description'] = esc_html__('Description', 'essential-real-estate');
             $columns['slug'] = esc_html__('Slug', 'essential-real-estate');
@@ -325,6 +326,7 @@ if (!class_exists('ERE_Admin_Location')) {
         }
 
         public function add_columns_property_neighborhood($columns ){
+            $columns['cb'] = "<input type=\"checkbox\" />";
             $columns['name'] = esc_html__('Name', 'essential-real-estate');
             $columns['description'] = esc_html__('Description', 'essential-real-estate');
             $columns['slug'] = esc_html__('Slug', 'essential-real-estate');

@@ -91,9 +91,10 @@ if ($agent_display_option == 'author_info') {
     $agent_link = get_the_permalink($property_agent);
 }
 
-$property_types = get_the_terms($property_id, 'property-type');
-$property_label = get_the_terms($property_id, 'property-label');
+$property_item_type = get_the_terms($property_id, 'property-type');
+$property_item_label = get_the_terms($property_id, 'property-label');
 $property_item_status = get_the_terms($property_id, 'property-status');
+
 $property_link = get_the_permalink();
 if($property_featured)
 {
@@ -122,7 +123,7 @@ if($property_featured)
                     <a class="property-link" href="<?php echo esc_url($property_link); ?>"
                        title="<?php the_title(); ?>"></a>
                 </div>
-                <?php if ($property_label || $property_featured): ?>
+                <?php if ($property_item_label || $property_featured): ?>
                     <div class="property-label property-featured">
                         <?php if ($property_featured): ?>
                             <p class="label-item">
@@ -131,8 +132,8 @@ if($property_featured)
                                     <span class="property-arrow"></span></span>
                             </p>
                         <?php endif; ?>
-                        <?php if ($property_label): ?>
-                            <?php foreach ($property_label as $label_item): ?>
+                        <?php if ($property_item_label): ?>
+                            <?php foreach ($property_item_label as $label_item): ?>
                                 <?php $label_color = get_term_meta($label_item->term_id, 'property_label_color', true); ?>
                                 <p class="label-item">
 														<span class="property-label-bg"
@@ -202,10 +203,10 @@ if($property_featured)
                 </div>
             <?php endif; ?>
             <div class="property-element-inline">
-                <?php if ($property_types): ?>
+                <?php if ($property_item_type): ?>
                     <div class="property-type-list">
                         <i class="fa fa-tag"></i>
-                        <?php foreach ($property_types as $type): ?>
+                        <?php foreach ($property_item_type as $type): ?>
                             <a href="<?php echo esc_url(get_term_link($type->slug, 'property-type')); ?>"
                                title="<?php echo esc_attr($type->name); ?>"><span><?php echo esc_html($type->name); ?> </span></a>
                         <?php endforeach; ?>
