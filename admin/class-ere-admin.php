@@ -16,7 +16,7 @@ if (!class_exists('ERE_Admin')) {
         {
             if (is_admin()) {
                 global $pagenow;
-                if (in_array($pagenow, array('edit.php', 'post.php', 'post-new.php'))) {
+                if (in_array($pagenow, array('edit.php', 'post.php', 'post-new.php','edit-tags.php'))) {
                     global $post_type;
                     if (('property' == $post_type) || ('agent' == $post_type) || ('package' == $post_type) || ('user_package' == $post_type) || ('invoice' == $post_type)) {
                         return true;

@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.6.7 - February 11, 2019
+** Fix: Filter provinces, cities to only show the provinces, cities linked to a selected country, selected state when create city, neighborhood
+
 #### 1.6.6 - January 25, 2019
 ** New: Allow to change the image size for all property layout styles (grid, list, carousel, ziczac)
 ** New: When not logged in, to perform the Saved Search feature, the Login window must appear first

@@ -330,6 +330,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 				<div class="property-content-slider owl-carousel manual ere-carousel-manual">
 					<?php
 					while ( $data->have_posts() ): $data->the_post();
+						$property_id=get_the_ID();
 						$attach_id  = get_post_thumbnail_id();
 						$image_src  = '';
 						$width      = '';
