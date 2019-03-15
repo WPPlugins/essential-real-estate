@@ -239,7 +239,7 @@ if (!class_exists('ERE_Vc_map')) {
                     ),
                     array(
                         'type' => 'checkbox',
-                        'heading' => esc_html__('Move Navigation Par With Top Heading', 'essential-real-estate'),
+                        'heading' => esc_html__('Heading Contain Navigation Bar', 'essential-real-estate'),
                         'param_name' => 'move_nav',
                         'dependency' => array('element' => 'nav', 'value' => 'true'),
                         'std' => 'false',

@@ -1203,7 +1203,7 @@ if (!class_exists('ERE_Admin')) {
          */
         public function remove_taxonomy_parent_category()
         {
-            if (!in_array($_GET['taxonomy'], array('property-type', 'property-status', 'property-feature', 'property-label'))) {
+            if (!in_array($_GET['taxonomy'], array('property-type', 'property-status', 'property-label'))) {
                 return;
             }
             $screen = get_current_screen();

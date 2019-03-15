@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2019-02-11 13:37+0700\n"
+"POT-Creation-Date: 2019-03-09 11:05+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -32,7 +32,7 @@ msgstr ""
 #: admin/class-ere-admin.php:1434 public/templates/account/my-profile.php:183
 #: public/templates/account/register.php:34
 #: public/templates/shortcodes/agency/agency.php:278
-#: public/templates/taxonomy/agency-detail.php:140
+#: public/templates/taxonomy/agency-detail.php:148
 msgid "Email"
 msgstr ""
 
@@ -40,7 +40,7 @@ msgstr ""
 #: public/partials/account/class-ere-profile.php:508
 #: public/templates/account/my-profile.php:191
 #: public/templates/shortcodes/agency/agency.php:266
-#: public/templates/taxonomy/agency-detail.php:122
+#: public/templates/taxonomy/agency-detail.php:130
 msgid "Mobile"
 msgstr ""
 
@@ -53,7 +53,7 @@ msgstr ""
 msgid "Agency"
 msgstr ""
 
-#: admin/class-ere-admin-agent.php:95 admin/class-ere-admin-property.php:88
+#: admin/class-ere-admin-agent.php:95 admin/class-ere-admin-property.php:93
 msgid "Approve"
 msgstr ""
 
@@ -330,7 +330,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: admin/class-ere-admin-package.php:72 admin/class-ere-admin-property.php:68
+#: admin/class-ere-admin-package.php:72 admin/class-ere-admin-property.php:69
 #: public/templates/archive-property/action.php:49
 #: public/templates/loop/property.php:131
 #: public/templates/property/advanced-search.php:458
@@ -342,7 +342,7 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: admin/class-ere-admin-package.php:74 admin/class-ere-admin-property.php:70
+#: admin/class-ere-admin-package.php:74 admin/class-ere-admin-property.php:71
 msgid "Not Feature"
 msgstr ""
 
@@ -386,25 +386,29 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: admin/class-ere-admin-property.php:26 admin/class-ere-admin-property.php:357
+#: admin/class-ere-admin-property.php:26 admin/class-ere-admin-property.php:362
 msgid "Author"
 msgstr ""
 
-#: admin/class-ere-admin-property.php:91
+#: admin/class-ere-admin-property.php:27
+msgid "View Count"
+msgstr ""
+
+#: admin/class-ere-admin-property.php:96
 msgid "Expire"
 msgstr ""
 
-#: admin/class-ere-admin-property.php:94 admin/class-ere-admin.php:3788
+#: admin/class-ere-admin-property.php:99 admin/class-ere-admin.php:3788
 #: admin/class-ere-admin.php:3817 public/templates/property/my-properties.php:297
 msgid "Hide"
 msgstr ""
 
-#: admin/class-ere-admin-property.php:97
+#: admin/class-ere-admin-property.php:102
 #: public/templates/property/my-properties.php:292
 msgid "Show"
 msgstr ""
 
-#: admin/class-ere-admin-property.php:358 admin/class-ere-admin.php:428
+#: admin/class-ere-admin-property.php:363 admin/class-ere-admin.php:428
 #: admin/class-ere-admin.php:2490 admin/class-ere-admin.php:2668
 #: admin/class-ere-admin.php:4087
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:778
@@ -992,8 +996,8 @@ msgstr[1] ""
 
 #: admin/class-ere-admin.php:154 public/templates/archive-property/heading.php:32
 #: public/templates/shortcodes/property-type/property-type.php:74
-#: public/templates/taxonomy/agency-detail.php:98
-#: public/templates/taxonomy/agency-detail.php:249
+#: public/templates/taxonomy/agency-detail.php:106
+#: public/templates/taxonomy/agency-detail.php:257
 msgid "Properties"
 msgstr ""
 
@@ -1006,7 +1010,7 @@ msgid "Property"
 msgstr ""
 
 #: admin/class-ere-admin.php:166 public/templates/archive-agent/heading.php:10
-#: public/templates/taxonomy/agency-detail.php:102
+#: public/templates/taxonomy/agency-detail.php:110
 msgid "Agents"
 msgstr ""
 
@@ -1205,7 +1209,7 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:216
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:206
 #: public/templates/shortcodes/property-slider/property-slider.php:301
-#: public/templates/shortcodes/property-slider/property-slider.php:442
+#: public/templates/shortcodes/property-slider/property-slider.php:443
 #: public/templates/single-property/features.php:148
 #: public/templates/single-property/floors.php:68
 #: public/templates/single-property/header.php:110
@@ -1238,7 +1242,7 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:229
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:221
 #: public/templates/shortcodes/property-slider/property-slider.php:312
-#: public/templates/shortcodes/property-slider/property-slider.php:453
+#: public/templates/shortcodes/property-slider/property-slider.php:454
 #: public/templates/single-property/features.php:154
 #: public/templates/single-property/floors.php:74
 #: public/templates/single-property/header.php:121
@@ -1313,7 +1317,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:483 public/templates/property/property-print.php:247
 #: public/templates/property/property-submit.php:79
-#: public/templates/taxonomy/agency-detail.php:254
+#: public/templates/taxonomy/agency-detail.php:262
 msgid "Location"
 msgstr ""
 
@@ -1550,7 +1554,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:857 admin/class-ere-admin.php:1466
 #: public/templates/shortcodes/agency/agency.php:284
-#: public/templates/taxonomy/agency-detail.php:134
+#: public/templates/taxonomy/agency-detail.php:142
 msgid "Website"
 msgstr ""
 
@@ -1558,7 +1562,7 @@ msgstr ""
 #: public/partials/account/class-ere-profile.php:573
 #: public/templates/account/my-profile.php:254
 #: public/templates/shortcodes/agency/agency.php:290
-#: public/templates/taxonomy/agency-detail.php:107
+#: public/templates/taxonomy/agency-detail.php:115
 msgid "Licenses"
 msgstr ""
 
@@ -2210,7 +2214,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:2291 public/templates/account/my-profile.php:266
 #: public/templates/shortcodes/agency/agency.php:272
-#: public/templates/taxonomy/agency-detail.php:128
+#: public/templates/taxonomy/agency-detail.php:136
 msgid "Fax"
 msgstr ""
 
@@ -2412,7 +2416,7 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:204
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:192
 #: public/templates/shortcodes/property-slider/property-slider.php:291
-#: public/templates/shortcodes/property-slider/property-slider.php:432
+#: public/templates/shortcodes/property-slider/property-slider.php:433
 #: public/templates/shortcodes/property/property.php:544
 #: public/templates/single-property/features.php:166
 #: public/templates/single-property/floors.php:60
@@ -3801,7 +3805,7 @@ msgstr ""
 msgid "Contact Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:4013 public/templates/taxonomy/agency-detail.php:196
+#: admin/class-ere-admin.php:4013 public/templates/taxonomy/agency-detail.php:204
 msgid "Contact Agency"
 msgstr ""
 
@@ -6304,7 +6308,7 @@ msgid "Carousel Options"
 msgstr ""
 
 #: includes/shortcodes/class-ere-vcmap.php:242
-msgid "Move Navigation Par With Top Heading"
+msgid "Heading Contain Navigation Bar"
 msgstr ""
 
 #: includes/shortcodes/class-ere-vcmap.php:307
@@ -6772,6 +6776,11 @@ msgstr ""
 #: includes/widgets/class-ere-widget-featured-properties.php:32
 #: includes/widgets/class-ere-widget-recent-properties.php:32
 msgid "View More Link"
+msgstr ""
+
+#: includes/widgets/class-ere-widget-featured-properties.php:37
+#: includes/widgets/class-ere-widget-recent-properties.php:37
+msgid "Filter by agent if current page is Single Agent page?"
 msgstr ""
 
 #: includes/widgets/class-ere-widget-listing-property-taxonomy.php:16
@@ -7564,10 +7573,10 @@ msgstr ""
 #: public/templates/shortcodes/property-gallery/property-gallery.php:421
 #: public/templates/shortcodes/property-search/property-search.php:458
 #: public/templates/shortcodes/property-slider/property-slider.php:324
-#: public/templates/shortcodes/property-slider/property-slider.php:484
+#: public/templates/shortcodes/property-slider/property-slider.php:485
 #: public/templates/shortcodes/property/property.php:587
-#: public/templates/widgets/featured-properties/featured-properties.php:151
-#: public/templates/widgets/recent-properties/recent-properties.php:142
+#: public/templates/widgets/featured-properties/featured-properties.php:187
+#: public/templates/widgets/recent-properties/recent-properties.php:179
 #: public/templates/widgets/top-agents/top-agents.php:102
 msgid "No item found"
 msgstr ""
@@ -8548,7 +8557,7 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:216
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:206
 #: public/templates/shortcodes/property-slider/property-slider.php:301
-#: public/templates/shortcodes/property-slider/property-slider.php:442
+#: public/templates/shortcodes/property-slider/property-slider.php:443
 #: public/templates/single-property/header.php:110
 msgid "Bedroom"
 msgstr ""
@@ -8558,7 +8567,7 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:229
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:221
 #: public/templates/shortcodes/property-slider/property-slider.php:312
-#: public/templates/shortcodes/property-slider/property-slider.php:453
+#: public/templates/shortcodes/property-slider/property-slider.php:454
 #: public/templates/single-property/header.php:121
 msgid "Bathroom"
 msgstr ""
@@ -8595,7 +8604,7 @@ msgstr ""
 
 #: public/templates/property/property-print.php:289
 #: public/templates/single-property/features.php:79
-#: public/templates/taxonomy/agency-detail.php:244
+#: public/templates/taxonomy/agency-detail.php:252
 msgid "Overview"
 msgstr ""
 
@@ -8815,7 +8824,7 @@ msgid "Name or Location"
 msgstr ""
 
 #: public/templates/shortcodes/agency/agency.php:260
-#: public/templates/taxonomy/agency-detail.php:116
+#: public/templates/taxonomy/agency-detail.php:124
 msgid "Phone"
 msgstr ""
 
@@ -8872,61 +8881,61 @@ msgstr ""
 
 #: public/templates/single-agent/agent-info.php:238
 #: public/templates/single-property/contact-agent.php:264
-#: public/templates/taxonomy/agency-detail.php:203
+#: public/templates/taxonomy/agency-detail.php:211
 msgid "Full Name"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:241
 #: public/templates/single-property/contact-agent.php:266
-#: public/templates/taxonomy/agency-detail.php:206
+#: public/templates/taxonomy/agency-detail.php:214
 msgid "Please enter your Name!"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:245
 #: public/templates/single-property/contact-agent.php:272
-#: public/templates/taxonomy/agency-detail.php:210
+#: public/templates/taxonomy/agency-detail.php:218
 msgid "Phone Number"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:248
 #: public/templates/single-property/contact-agent.php:274
-#: public/templates/taxonomy/agency-detail.php:213
+#: public/templates/taxonomy/agency-detail.php:221
 msgid "Please enter your Phone!"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:252
 #: public/templates/single-property/contact-agent.php:280
-#: public/templates/taxonomy/agency-detail.php:217
+#: public/templates/taxonomy/agency-detail.php:225
 msgid "Email Adress"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:255
 #: public/templates/single-property/contact-agent.php:282
-#: public/templates/taxonomy/agency-detail.php:220
+#: public/templates/taxonomy/agency-detail.php:228
 msgid "Your Email address is not Valid!"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:256
 #: public/templates/single-property/contact-agent.php:283
-#: public/templates/taxonomy/agency-detail.php:221
+#: public/templates/taxonomy/agency-detail.php:229
 msgid "Please enter your Email!"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:260
 #: public/templates/single-property/contact-agent.php:289
-#: public/templates/taxonomy/agency-detail.php:225
+#: public/templates/taxonomy/agency-detail.php:233
 msgid "Message"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:263
 #: public/templates/single-property/contact-agent.php:291
-#: public/templates/taxonomy/agency-detail.php:228
+#: public/templates/taxonomy/agency-detail.php:236
 msgid "Please enter your Message!"
 msgstr ""
 
 #: public/templates/single-agent/agent-info.php:271
 #: public/templates/single-property/contact-agent.php:301
-#: public/templates/taxonomy/agency-detail.php:234
+#: public/templates/taxonomy/agency-detail.php:242
 msgid "Submit Request"
 msgstr ""
 
@@ -9031,6 +9040,10 @@ msgstr ""
 msgid "Open on Google Maps"
 msgstr ""
 
+#: public/templates/single-property/nearby-places.php:131
+msgid "No result!"
+msgstr ""
+
 #: public/templates/single-property/walk-score.php:32
 #: public/templates/single-property/walk-score.php:43
 msgid "Walk Scores"
@@ -9062,8 +9075,8 @@ msgstr ""
 msgid "We Have Professional Agents"
 msgstr ""
 
-#: public/templates/widgets/featured-properties/featured-properties.php:155
-#: public/templates/widgets/recent-properties/recent-properties.php:146
+#: public/templates/widgets/featured-properties/featured-properties.php:191
+#: public/templates/widgets/recent-properties/recent-properties.php:183
 msgid "More..."
 msgstr ""
 

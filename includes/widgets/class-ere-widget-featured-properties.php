@@ -31,6 +31,11 @@ if (!class_exists('ERE_Widget_Featured_Properties')) {
 					'type' => 'text',
 					'label' => esc_html__('View More Link', 'essential-real-estate')
 				),
+				'filter_by_agent'=>array(
+					'type' => 'checkbox',
+					'std' => '0',
+					'label' => esc_html__('Filter by agent if current page is Single Agent page?', 'essential-real-estate')
+				),
 			);
 
 			parent::__construct();

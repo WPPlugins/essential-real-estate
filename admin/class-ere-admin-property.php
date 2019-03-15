@@ -24,8 +24,9 @@ if (!class_exists('ERE_Admin_Property')) {
             $columns['price'] = esc_html__('Price', 'essential-real-estate');
             $columns['featured'] = '<span data-tip="'.  esc_html__('Featured?', 'essential-real-estate') .'" class="tips dashicons dashicons-star-filled"></span>';
             $columns['author'] = esc_html__('Author', 'essential-real-estate');
+            $columns['viewcount'] = esc_html__('View Count', 'essential-real-estate');
             $new_columns = array();
-            $custom_order = array('cb','thumb', 'title', 'type','status','price','featured','author','date');
+            $custom_order = array('cb','thumb', 'title', 'type','status','price','featured','author','viewcount','date');
             foreach ($custom_order as $colname){
                 $new_columns[$colname] = $columns[$colname];
             }
@@ -72,6 +73,10 @@ if (!class_exists('ERE_Admin_Property')) {
                     break;
                 case 'author' :
                     echo '<a href="' . esc_url(add_query_arg('author', $post->post_author)) . '">' . get_the_author() . '</a>';
+                    break;
+                case 'viewcount' :
+                    $views = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'property_views_count', true);
+                    echo  ere_get_format_number($views);
                     break;
             }
         }

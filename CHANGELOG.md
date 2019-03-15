@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.6.8 - March 07, 2019
+** New: Display the total number of views of property via Backend
+** New: Widget: ERE Recent Properties, ERE Featured Properties: Allow to Filter by agent if current page is Single Agent page
+** Fix: Total number properties of agency
+
 #### 1.6.7 - February 11, 2019
 ** Fix: Filter provinces, cities to only show the provinces, cities linked to a selected country, selected state when create city, neighborhood
 

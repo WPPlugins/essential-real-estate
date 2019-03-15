@@ -8,6 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+
 $number = (!empty($instance['number'])) ? absint($instance['number']) : 3;
 if (!$number)
     $number = 3;
@@ -21,15 +22,50 @@ $args = array(
         'date' =>'DESC',
     ),
     'post_status' => 'publish',
-    'meta_query' => array(
-        array(
-            'key' => ERE_METABOX_PREFIX . 'property_featured',
-            'value' => true,
-            'compare' => '=',
-        )
-    )
 );
-
+$filter_by_agent= (!empty($instance['filter_by_agent'])) ? ($instance['filter_by_agent']) : '0';
+if ($filter_by_agent==1 && is_single() &&  get_post_type() == 'agent') {
+    $agent_id = get_the_ID();
+    $agent_post_meta_data = get_post_custom( $agent_id);
+    $agent_user_id = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_user_id']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_user_id'][0] : '';
+    $user = get_user_by('id', $agent_user_id);
+    if (empty($user)) {
+        $agent_user_id = 0;
+    }
+    $args['meta_query'] = array();
+    if (!empty($agent_user_id) && !empty($agent_id)) {
+        $args['meta_query'] = array(
+            'relation' => 'OR',
+            array(
+                'key' => ERE_METABOX_PREFIX . 'property_agent',
+                'value' => explode(',', $agent_id),
+                'compare' => 'IN'
+            ),
+            array(
+                'key' => ERE_METABOX_PREFIX . 'property_author',
+                'value' => explode(',', $agent_user_id),
+                'compare' => 'IN'
+            )
+        );
+    } else {
+        if (!empty($agent_user_id)) {
+            $args['author'] = $agent_user_id;
+        } else if (!empty($agent_id)) {
+            $args['meta_query'] = array(
+                array(
+                    'key' => ERE_METABOX_PREFIX . 'property_agent',
+                    'value' => explode(',', $agent_id),
+                    'compare' => 'IN'
+                )
+            );
+        }
+    }
+}
+$args['meta_query'][] = array(
+    'key' => ERE_METABOX_PREFIX . 'property_featured',
+    'value' => true,
+    'compare' => '=',
+);
 $data = new WP_Query($args);
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
 $owl_attributes = array(

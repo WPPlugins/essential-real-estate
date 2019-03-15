@@ -92,7 +92,7 @@
     color: blue;
     font-weight: bold;
 }
-
+.post-type-property .column-viewcount,
 .post-type-property .column-status,
 .post-type-property .column-price,
 .post-type-property .column-featured{

@@ -226,6 +226,7 @@ if (!class_exists('ERE_Public')) {
                 'floor_description_text' => esc_html__('Floor Description', 'essential-real-estate'),
                 'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
                 'ere_metabox_prefix' => ERE_METABOX_PREFIX,
+                'enable_filter_location'=>$enable_filter_location
             ));
             wp_register_script(ERE_PLUGIN_PREFIX . 'property_steps', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property-steps' . $min_suffix . '.js', array('jquery', 'jquery-validate', ERE_PLUGIN_PREFIX . 'property'), ERE_PLUGIN_VER, true);
             $property_req_fields = ere_get_option('required_fields', array('property_title', 'property_type', 'property_price', 'property_map_address'));

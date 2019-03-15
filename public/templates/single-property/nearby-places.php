@@ -128,7 +128,7 @@ wp_enqueue_script('google-map');
                         setScroll();
                     }
                     else {
-                        $('.nearby-places-detail').append('<p>No result!</p>');
+                        $('.nearby-places-detail').append('<p><?php  esc_html_e( 'No result!', 'essential-real-estate' ) ?></p>');
                     }
                 }
 

@@ -43,14 +43,22 @@ $args = array(
 $agent_data = new WP_Query($args);
 $agent_id_arr = $author_id_arr = '';
 if($agent_data->have_posts()){
-    while ($agent_data->have_posts()){
+    while ($agent_data->have_posts()): $agent_data->the_post();
         $agent_id=get_the_ID();
-        $agent_data->the_post();
         $agent_id_arr .= $agent_id . ',';
         $author_id_arr .= get_post_meta( $agent_id, ERE_METABOX_PREFIX . 'agent_user_id', true ) . ',';
-    }
-    $agent_id_arr = substr( $agent_id_arr, 0, strlen( $agent_id_arr ) - 1 );
-    $author_id_arr = substr( $author_id_arr, 0, strlen( $author_id_arr ) - 1 );
+    endwhile;
+    wp_reset_postdata();
+    $agent_id_arr = rtrim($agent_id_arr,',');
+    $author_id_arr = rtrim($author_id_arr,',');
+}
+if($agent_id_arr =='')
+{
+    $agent_id_arr = '-1';
+}
+if($author_id_arr =='')
+{
+    $author_id_arr = '-1';
 }
 $ere_property = new ERE_Property();
 $total_property = $ere_property->get_total_properties_by_user($agent_id_arr, $author_id_arr);
