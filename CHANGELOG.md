@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 1.6.9 - March 16, 2019
+** Fix: Compare properties with Property Feature field
+** Fix: Filter Country, States, City, Neighborhood on Submit property page
+
 #### 1.6.8 - March 07, 2019
 ** New: Display the total number of views of property via Backend
 ** New: Widget: ERE Recent Properties, ERE Featured Properties: Allow to Filter by agent if current page is Single Agent page

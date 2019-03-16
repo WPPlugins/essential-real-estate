@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2019-03-09 11:05+0700\n"
+"POT-Creation-Date: 2019-03-16 14:54+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -6930,7 +6930,7 @@ msgstr ""
 msgid "'"
 msgstr ""
 
-#: public/class-ere-public.php:149 public/class-ere-public.php:255
+#: public/class-ere-public.php:149 public/class-ere-public.php:256
 msgid "Processing, Please wait..."
 msgstr ""
 

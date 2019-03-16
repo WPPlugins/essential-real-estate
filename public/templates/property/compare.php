@@ -12,14 +12,14 @@ if (!is_array($hide_compare_fields)) {
 
 $property_ids = $_SESSION['ere_compare_properties'];
 $property_ids = array_diff($property_ids, ["0"]);
-
 if (!empty($property_ids)) {
 	$args = array(
-		'post_type'   => 'property',
-		'post__in'    => $property_ids,
-		'post_status' => 'publish'
+		'post_type' => 'property',
+		'post__in' => $property_ids,
+		'post_status' => 'publish',
+		'orderby' => 'post__in',
+		'posts_per_page' => sizeof( $property_ids )
 	);
-
 	$data = New WP_Query($args);
 
 	$property_item = $types = $status = $year = $size = $rooms= $bedrooms = $bathrooms = $garage = $garage_size = $land = $additional='';
