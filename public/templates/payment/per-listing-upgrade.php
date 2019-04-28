@@ -62,8 +62,13 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
                 <div class="radio">
                     <label>
                         <input type="radio" name="ere_payment_method" value="wire_transfer">
-                        <?php esc_html_e('Wire transfer', 'essential-real-estate'); ?>
+                        <i class="fa fa-send-o"></i> <?php esc_html_e('Wire transfer', 'essential-real-estate'); ?>
                     </label>
+                </div>
+                <div class="ere-wire-transfer-info">
+                    <?php
+                    $html_info=ere_get_option('wire_transfer_info','');
+                    echo wpautop($html_info); ?>
                 </div>
             <?php endif; ?>
         </div>

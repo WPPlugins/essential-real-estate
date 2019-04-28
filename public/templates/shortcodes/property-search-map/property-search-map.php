@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $show_status_tab = $title_enable = $address_enable = $city_enable = $type_enable = $status_enable = $bedrooms_enable =
 $bathrooms_enable = $price_enable = $price_is_slider = $area_enable = $area_is_slider = $land_area_enable = $land_area_is_slider = $map_search_enable = $advanced_search_enable =
 $country_enable = $state_enable = $neighborhood_enable = $label_enable = $garage_enable =
-$property_identity_enable = $other_features_enable = $color_scheme = $el_class = $request_city = $item_amount = $show_advanced_search_btn='';
+$property_identity_enable = $other_features_enable = $color_scheme = $el_class = $request_city = $item_amount=$marker_image_size = $show_advanced_search_btn='';
 extract(shortcode_atts(array(
     'show_status_tab' => 'true',
     'status_enable' => 'true',
@@ -39,6 +39,7 @@ extract(shortcode_atts(array(
     'other_features_enable' => '',
     'show_advanced_search_btn' => 'true',
     'item_amount' => '18',
+    'marker_image_size'=>'100x100',
     'el_class' => '',
 ), $atts));
 
@@ -116,6 +117,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'search_map', 'ere_search_map_vars',
         'pin_cluster_enable' => $pin_cluster_enable,
         'price_is_slider' => $price_is_slider,
         'item_amount' => $item_amount,
+        'marker_image_size' => $marker_image_size,
         'enable_filter_location'=>$enable_filter_location
     )
 );

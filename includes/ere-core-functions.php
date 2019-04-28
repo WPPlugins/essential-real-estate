@@ -221,16 +221,24 @@ if (!function_exists('ere_get_format_money')) {
             else
             {
                 $price_unit = intval($price_unit);
+                $thousand_text_default=esc_html__('thousand', 'essential-real-estate');
+                $thousand_text = ere_get_option('thousand_text', $thousand_text_default);
+
+                $million_text_default=esc_html__('million', 'essential-real-estate');
+                $million_text= ere_get_option('million_text', $million_text_default);
+
+                $billion_text_default=esc_html__('billion', 'essential-real-estate');
+                $billion_text = ere_get_option('billion_text', $billion_text_default);
                 $unit_text='';
                 switch ($price_unit) {
                     case 1000:
-                        $unit_text= esc_html__('thousand', 'essential-real-estate');
+                        $unit_text= $thousand_text;
                         break;
                     case 1000000:
-                        $unit_text= esc_html__('million', 'essential-real-estate');
+                        $unit_text= $million_text;
                         break;
                     case 1000000000:
-                        $unit_text= esc_html__('billion', 'essential-real-estate');
+                        $unit_text= $billion_text;
                         break;
                 }
                 if($unit_text!='')
@@ -694,7 +702,6 @@ if (!function_exists('ere_send_email')) {
         global $ere_background_emailer;
         $args['user_lang'] = apply_filters( 'wpml_current_language', NULL );
         $ere_background_emailer->push_to_queue( array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args) );
-        //$ere_background_emailer->data(array(array( 'email' => $email, 'email_type' =>$email_type, 'args'=>$args)) )->save()->dispatch();
     }
 }
 /**

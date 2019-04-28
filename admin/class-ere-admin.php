@@ -2112,6 +2112,30 @@ if (!class_exists('ERE_Admin')) {
                             'default' => '1',
                         ),
                         array(
+                            'id' => 'thousand_text',
+                            'title' => esc_html__('Thousand Text', 'essential-real-estate'),
+                            'subtitle' => esc_html__('K or Thousand', 'essential-real-estate'),
+                            'type' => 'text',
+                            'default' => 'K',
+                            'required' => array('enable_price_unit', '=', '1')
+                        ),
+                        array(
+                            'id' => 'million_text',
+                            'title' => esc_html__('Million Text', 'essential-real-estate'),
+                            'subtitle' => esc_html__('M or Million', 'essential-real-estate'),
+                            'type' => 'text',
+                            'default' => 'M',
+                            'required' => array('enable_price_unit', '=', '1')
+                        ),
+                        array(
+                            'id' => 'billion_text',
+                            'title' => esc_html__('Billion Text', 'essential-real-estate'),
+                            'subtitle' => esc_html__('B or Billion', 'essential-real-estate'),
+                            'type' => 'text',
+                            'default' => 'B',
+                            'required' => array('enable_price_unit', '=', '1')
+                        ),
+                        array(
                             'id' => 'currency_sign',
                             'title' => esc_html__('Currency Sign', 'essential-real-estate'),
                             'type' => 'text',
@@ -3272,6 +3296,12 @@ if (!class_exists('ERE_Admin')) {
                             'default' => '0',
                             'required' => array('paid_submission_type', '!=', 'no'),
                         ),
+                        array(
+                            'id' => 'wire_transfer_info',
+                            'type' => 'editor',
+                            'title' => esc_html__('Wire Transfer Information', 'essential-real-estate'),
+                            'required' => array('enable_wire_transfer', '=', '1'),
+                        )
                     )),
                     apply_filters('ere_register_option_payment_bottom', array())
                 )

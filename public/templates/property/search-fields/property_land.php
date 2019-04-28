@@ -70,7 +70,7 @@ if ($land_area_is_slider=='true'):
         </select>
     </div>
     <div class="<?php echo esc_attr($css_class_half_field); ?> form-group">
-        <select name="max-land-area" id="max-land-area" title="<?php esc_html_e('Max Land Area Size', 'essential-real-estate') ?>"
+        <select name="max-land-area" title="<?php esc_html_e('Max Land Area Size', 'essential-real-estate') ?>"
                 class="search-field form-control" data-default-value="">
             <option value="">
                 <?php esc_html_e('Max Land Area', 'essential-real-estate') ?>

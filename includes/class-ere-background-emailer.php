@@ -57,6 +57,7 @@ class ERE_Background_Emailer extends WP_Background_Process {
 				}
 
 				$message = ere_get_option($email_type, '');
+				$message =wpautop($message);
 				$subject = ere_get_option('subject_' . $email_type, '');
 
 				if (function_exists('icl_translate')) {

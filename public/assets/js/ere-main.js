@@ -12,22 +12,32 @@ var ERE = ERE || {};
     ERE = {
         init: function () {
             this.register_pattern_validator();
+            this.show_wire_transfer_info();
             this.view_gallery();
             this.favorite();
             this.tooltip();
-
             // Property Shortcode
             this.property_paging();
             this.move_link_to_carousel();
 
             // Property Carousel
             this.execute_nav();
-
             // Property Slider
             this.execute_slider_nav();
             var $property_sync_wrap = $('.pagination-image.ere-property-slider');
             this.sync_property_carousel($property_sync_wrap);
             this.light_gallery();
+        },
+        show_wire_transfer_info: function(){
+            $('input[type=radio][name=ere_payment_method]').on('change', function() {
+                if ($(this).val()=='wire_transfer')
+                {
+                    $('.ere-wire-transfer-info').show();
+                }
+                else{
+                    $('.ere-wire-transfer-info').hide();
+                }
+            });
         },
         register_pattern_validator: function(){
             $.validator.addMethod("pattern", function (value, element, param) {

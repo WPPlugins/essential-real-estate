@@ -54,6 +54,7 @@ if (!class_exists('ERE_Schedule')) {
 
 		public function search_query_results($search_query){
 			$links   = '';
+			$search_query['posts_per_page'] = -1;
 			$data = new WP_Query($search_query);
 			if($data->have_posts()){
 				while ($data->have_posts()): $data->the_post();

@@ -1260,6 +1260,14 @@ if (!class_exists('ERE_Vc_map')) {
                     ),
                     array(
                         'type' => 'textfield',
+                        'heading' => esc_html__('Marker Property Image Size', 'essential-real-estate'),
+                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 100x100 (Not Include Unit, Space)).', 'essential-real-estate'),
+                        'param_name' => 'marker_image_size',
+                        'std' => '100x100',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                    ),
+                    array(
+                        'type' => 'textfield',
                         'heading' => __('Extra class name', 'essential-real-estate'),
                         'param_name' => 'el_class',
                         'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),

@@ -4,6 +4,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
     var ajax_url = ere_search_map_vars.ajax_url;
     var price_is_slider = ere_search_map_vars.price_is_slider;
     var item_amount = ere_search_map_vars.item_amount;
+    var marker_image_size = ere_search_map_vars.marker_image_size;
     var css_class_wrap = '.ere-search-map-properties';
     var handle = true;
     var ere_map;
@@ -494,7 +495,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     contentString.innerHTML = '<div class="marker-content-inner clearfix">' +
                         '<div class = "item-thumb" ' + display_css + '>' +
                         '<a href="' + prop.url + '">' +
-                        '<img src="' + prop.image_url + '" alt="' + prop_title + '" style="width: 100px;">' +
+                        '<img src="' + prop.image_url + '" alt="' + prop_title + '">' +
                         '</a>' +
                         '</div>' +
                         '<div class="item-body">' +
@@ -556,6 +557,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     'search_type': search_type,
                     'paged': paged,
                     'item_amount': item_amount,
+                    'marker_image_size':marker_image_size,
                     'ere_security_search_map': ere_security_search_map
                 },
                 beforeSend: function () {

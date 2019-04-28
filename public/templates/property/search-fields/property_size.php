@@ -47,7 +47,7 @@ if ($area_is_slider=='true'):
     </div>
 <?php else: ?>
     <div class="<?php echo esc_attr($css_class_half_field); ?> form-group">
-        <select name="min-area" id="min-area" title="<?php esc_html_e('Min Size', 'essential-real-estate') ?>"
+        <select name="min-area" title="<?php esc_html_e('Min Size', 'essential-real-estate') ?>"
                 class="search-field form-control" data-default-value="">
             <option value="">
                 <?php esc_html_e('Min Size', 'essential-real-estate') ?>
@@ -70,7 +70,7 @@ if ($area_is_slider=='true'):
         </select>
     </div>
     <div class="<?php echo esc_attr($css_class_half_field); ?> form-group">
-        <select name="max-area" id="max-area" title="<?php esc_html_e('Max Size', 'essential-real-estate') ?>"
+        <select name="max-area" title="<?php esc_html_e('Max Size', 'essential-real-estate') ?>"
                 class="search-field form-control" data-default-value="">
             <option value="">
                 <?php esc_html_e('Max Size', 'essential-real-estate') ?>

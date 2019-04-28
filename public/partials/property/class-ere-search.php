@@ -449,6 +449,7 @@ if (!class_exists('ERE_Search')) {
             $search_type = isset($_REQUEST['search_type']) ? $_REQUEST['search_type'] : '';
             $paged = isset($_REQUEST['paged']) ? $_REQUEST['paged'] : '1';
             $item_amount = isset($_REQUEST['item_amount']) ? $_REQUEST['item_amount'] : '18';
+            $marker_image_size = isset($_REQUEST['marker_image_size']) ? $_REQUEST['marker_image_size'] : '100x100';
             $query_args = array(
                 'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
                 'post_type' => 'property',
@@ -729,6 +730,7 @@ if (!class_exists('ERE_Search')) {
                 ?>
                 <div class="ere-property clearfix property-grid property-vertical-map-listing col-gap-10 columns-3 columns-md-3 columns-sm-2 columns-xs-1 columns-mb-1">
                 <?php
+                $default_image=ere_get_option('default_property_image','');
                 while ($data->have_posts()): $data->the_post();
                     $property_id = get_the_ID();
                     $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
@@ -738,18 +740,17 @@ if (!class_exists('ERE_Search')) {
                         $lat_lng = array();
                     }
                     $attach_id = get_post_thumbnail_id();
-                    $width = 100;
-                    $height = 100;
-                    if (!empty($attach_id)) {
-                        $image_src = ere_image_resize_id($attach_id, $height, $width, true);
+                    if (preg_match('/\d+x\d+/', $marker_image_size)) {
+                        $image_sizes = explode('x', $marker_image_size);
+                        $width=$image_sizes[0];$height= $image_sizes[1];
+                        $image_src = ere_image_resize_id($attach_id, $width, $height, true);
                     } else {
-                        $image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
-                        $default_image=ere_get_option('default_property_image','');
-                        if($default_image!='')
-                        {
-                            $image_src=$default_image['url'];
+                        if (!in_array($marker_image_size, array('full', 'thumbnail'))) {
+                            $marker_image_size = 'full';
                         }
+                        $image_src = wp_get_attachment_image_src($attach_id, $marker_image_size);
                     }
+                    //$marker_image_size
                     $property_type = get_the_terms($property_id, 'property-type');
                     $property_url = '';
                     if ($property_type) {

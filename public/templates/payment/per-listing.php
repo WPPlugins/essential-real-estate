@@ -88,6 +88,11 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                         <i class="fa fa-send-o"></i> <?php esc_html_e('Wire transfer', 'essential-real-estate'); ?>
                     </label>
                 </div>
+                <div class="ere-wire-transfer-info">
+                    <?php
+                    $html_info=ere_get_option('wire_transfer_info','');
+                    echo wpautop($html_info); ?>
+                </div>
             <?php endif; ?>
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo intval($property_id); ?>">

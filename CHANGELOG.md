@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.7.0 - April 1, 2019
+** Fix: Email content, agency description, thankyou page content... not respecting line break
+** New: Allow to Input and Display Wire Transfer payment Information
+** New: Allow to change the currency text: Ex: Thousand -> K, Million -> M, Billion -> B
+** New: Shortcode Property Search Map -> Allow to change the Image Size of Marker Property
+
 #### 1.6.9 - March 16, 2019
 ** Fix: Compare properties with Property Feature field
 ** Fix: Filter Country, States, City, Neighborhood on Submit property page

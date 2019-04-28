@@ -133,6 +133,11 @@ $select_packages_link = ere_get_permalink('packages');
                             <i class="fa fa-send-o"></i> <?php esc_html_e('Wire Transfer', 'essential-real-estate'); ?>
                         </label>
                     </div>
+                    <div class="ere-wire-transfer-info">
+                        <?php
+                        $html_info=ere_get_option('wire_transfer_info','');
+                        echo wpautop($html_info); ?>
+                    </div>
                 <?php endif; ?>
             </div>
         <?php endif; ?>

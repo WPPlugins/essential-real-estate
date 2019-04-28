@@ -4,6 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $agency_term = get_term_by( 'slug', get_query_var( 'term' ), get_query_var( 'taxonomy' ) );
 $agency_content = get_term_meta( $agency_term->term_id, 'agency_des', true );
+$agency_content=wpautop($agency_content);
 $agency_address = get_term_meta( $agency_term->term_id, 'agency_address', true );
 $agency_map_address = get_term_meta( $agency_term->term_id, 'agency_map_address', true );
 

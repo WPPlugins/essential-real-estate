@@ -325,4 +325,3 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 		wp_reset_postdata(); ?>
 	</div>
 </div>
-

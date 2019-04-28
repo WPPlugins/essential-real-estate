@@ -29,9 +29,6 @@ if (!class_exists('GSF_Field_Editor')) {
 			?>
 			<div class="gsf-field-editor-inner">
 				<?php wp_editor( $field_value, $editor_id, $args ); ?>
-				<!--<div class="gsf-editor-data"
-				     data-args="<?php /*echo esc_attr(json_encode($args)); */?>"
-				     data-url="<?php /*echo esc_url(admin_url('admin-ajax.php?action=gsf_get_wp_editor')); */?>"></div>-->
 			</div>
 		<?php
 		}
