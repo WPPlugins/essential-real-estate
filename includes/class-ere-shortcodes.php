@@ -253,14 +253,14 @@ class ERE_Shortcodes {
 				$property = get_post($property_id);
 				$ere_property = new ERE_Property();
 				if (!$ere_property->user_can_edit_property($property_id)) {
-					throw new Exception(__('Invalid ID', 'essential-real-estate'));
+					throw new Exception(esc_html__('Invalid ID', 'essential-real-estate'));
 				}
 				switch ($action) {
 					case 'delete' :
 						// Trash it
 						wp_trash_post($property_id);
 						// Message
-						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been deleted', 'essential-real-estate'), $property->post_title) . '</div>';
+						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been deleted', 'essential-real-estate'), $property->post_title))  . '</div>';
 
 						break;
 					case 'mark_featured' :
@@ -279,9 +279,9 @@ class ERE_Shortcodes {
 									update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_featured', $package_num_featured_listings - 1);
 								}
 								update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
-								self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been featured', 'essential-real-estate'), $property->post_title) . '</div>';
+								self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been featured', 'essential-real-estate'), $property->post_title))  . '</div>';
 							} else {
-								self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . sprintf(__('<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate'), $property->post_title) . '</div>';
+								self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post(sprintf(__('<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate'), $property->post_title))  . '</div>';
 							}
 						} elseif ($paid_submission_type == 'per_listing') {
 							$price_featured_listing = ere_get_option('price_featured_listing',0);
@@ -305,9 +305,9 @@ class ERE_Shortcodes {
 							}
 							$package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
 							update_post_meta( $property_id, ERE_METABOX_PREFIX . 'package_key', $package_key );
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been allow edit', 'essential-real-estate'), $property->post_title) . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been allow edit', 'essential-real-estate'), $property->post_title))  . '</div>';
 						} else {
-							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . __('<strong>Warning!</strong> Can not make "Allow Edit" this property', 'essential-real-estate') . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Warning!</strong> Can not make "Allow Edit" this property', 'essential-real-estate'))  . '</div>';
 						}
 						break;
 					case 'relist_per_package' :
@@ -338,9 +338,9 @@ class ERE_Shortcodes {
 							if ($listing_avl != -1) {
 								update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', $listing_avl - 1);
 							}
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been reactivate', 'essential-real-estate'), $property->post_title) . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been reactivate', 'essential-real-estate'), $property->post_title))  . '</div>';
 						} else {
-							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . __('<strong>Warning!</strong> Can not relist this property', 'essential-real-estate') . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Warning!</strong> Can not relist this property', 'essential-real-estate'))  . '</div>';
 						}
 						break;
 					case 'relist_per_listing' :
@@ -381,7 +381,7 @@ class ERE_Shortcodes {
 							'post_status' => 'hidden'
 						);
 						wp_update_post($data);
-						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been hidden', 'essential-real-estate'), $property->post_title) . '</div>';
+						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been hidden', 'essential-real-estate'), $property->post_title))  . '</div>';
 						break;
 					case 'show' :
 						if($property->post_status=='hidden')
@@ -392,10 +392,10 @@ class ERE_Shortcodes {
 								'post_status' => 'publish'
 							);
 							wp_update_post($data);
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(__('<strong>Success!</strong> %s has been publish', 'essential-real-estate'), $property->post_title) . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been publish', 'essential-real-estate'), $property->post_title))  . '</div>';
 						}
 						else{
-							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . __('<strong>Warning!</strong> Can not publish this property', 'essential-real-estate') . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Warning!</strong> Can not publish this property', 'essential-real-estate'))  . '</div>';
 						}
 						break;
 					default :

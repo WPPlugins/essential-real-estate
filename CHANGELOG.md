@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 1.7.1 - June 29, 2019
+** Fix: Reflected XSS
 #### 1.7.0 - April 1, 2019
 ** Fix: Email content, agency description, thankyou page content... not respecting line break
 ** New: Allow to Input and Display Wire Transfer payment Information

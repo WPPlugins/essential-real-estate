@@ -70,7 +70,7 @@ if (!class_exists('ERE_Agent')) {
         {
             $agent_rating = get_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_rating', true);
             if ($comment_exist == true) {
-                echo $old_rating_value;
+                echo esc_html($old_rating_value);
                 if (!empty($agent_rating)) {
                     $agent_rating[$rating_value]++;
                 } else {

@@ -73,7 +73,7 @@ if (!class_exists('ERE_Admin_Setup')) {
                     <?php esc_html_e( 'Essential Real Estate is a latest plugins of Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.', 'essential-real-estate' ) ?>
                 </div>
                 <div class="ere-badge">
-                    <img src="<?php echo ERE_PLUGIN_URL.'admin/assets/images/logo.png'; ?>" title="<?php esc_html_e('Logo', 'essential-real-estate' ) ?>">
+                    <img src="<?php echo ERE_PLUGIN_URL.'admin/assets/images/logo.png'; ?>" title="<?php esc_attr_e('Logo', 'essential-real-estate' ) ?>">
                 </div>
                 <a href="<?php echo admin_url( 'admin.php?page=ere_setup' )?>"
                    class="button button-primary"><?php esc_html_e( 'Setup page', 'essential-real-estate' ) ?></a>

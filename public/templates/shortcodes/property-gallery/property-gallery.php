@@ -273,7 +273,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'publ
                         } ?>
                     </div>
                     <div class="visible-mb">
-                        <select class="property-filter-mb form-control" title="">
+                        <select class="property-filter-mb form-control">
                             <?php
                             if (!empty($property_types)) {
                                 $property_type_arr = explode(',', $property_types);?>

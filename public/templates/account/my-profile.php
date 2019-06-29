@@ -102,7 +102,7 @@ if (!is_array($hide_user_info_fields)) {
                                         <div class="jumbotron ere-account-agent">
                                             <h4><?php esc_html_e('Agent Account', 'essential-real-estate'); ?></h4>
 
-                                            <p><?php echo($message); ?></p>
+                                            <p><?php echo esc_html($message); ?></p>
                                             <?php if (!$is_agent): ?>
                                                 <?php wp_nonce_field('ere_become_agent_ajax_nonce', 'ere_security_become_agent'); ?>
                                                 <button type="button" class="btn btn-primary"
@@ -297,7 +297,7 @@ if (!is_array($hide_user_info_fields)) {
                                         <label
                                             for="user_facebook_url"><?php esc_html_e('Facebook URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_facebook_url" name="user_facebook_url"
-                                               value="<?php echo esc_url($user_facebook_url); ?>" class="form-control">
+                                               value="<?php echo esc_attr($user_facebook_url); ?>" class="form-control">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -308,7 +308,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_twitter_url"><?php esc_html_e('Twitter URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_twitter_url" name="user_twitter_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_twitter_url); ?>">
+                                               value="<?php echo esc_attr($user_twitter_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -319,7 +319,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_linkedin_url"><?php esc_html_e('Linkedin URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_linkedin_url" name="user_linkedin_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_linkedin_url); ?>">
+                                               value="<?php echo esc_attr($user_linkedin_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -330,7 +330,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_instagram_url"><?php esc_html_e('Instagram URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_instagram_url" name="user_instagram_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_instagram_url); ?>">
+                                               value="<?php echo esc_attr($user_instagram_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -341,7 +341,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_pinterest_url"><?php esc_html_e('Pinterest URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_pinterest_url" name="user_pinterest_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_pinterest_url); ?>">
+                                               value="<?php echo esc_attr($user_pinterest_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -352,7 +352,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_googleplus_url"><?php esc_html_e('Google Plus URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_googleplus_url" name="user_googleplus_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_googleplus_url); ?>">
+                                               value="<?php echo esc_attr($user_googleplus_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -363,7 +363,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_youtube_url"><?php esc_html_e('Youtube URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_youtube_url" name="user_youtube_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_youtube_url); ?>">
+                                               value="<?php echo esc_attr($user_youtube_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -374,7 +374,7 @@ if (!is_array($hide_user_info_fields)) {
                                             for="user_vimeo_url"><?php esc_html_e('Vimeo URL', 'essential-real-estate'); ?></label>
                                         <input type="text" id="user_vimeo_url" name="user_vimeo_url"
                                                class="form-control"
-                                               value="<?php echo esc_url($user_vimeo_url); ?>">
+                                               value="<?php echo esc_attr($user_vimeo_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>

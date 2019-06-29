@@ -268,7 +268,7 @@
 
                 if (response.success) {
 
-                    var profileThumbHTML = '<img src="' + response.url + '" alt="" />' +
+                    var profileThumbHTML = '<img src="' + response.url + '"/>' +
                         '<input type="hidden" class="profile-pic-id" id="profile-pic-id" name="profile-pic-id" value="' + response.attachment_id + '"/>';
 
                     document.getElementById("holder-" + file.id).innerHTML = profileThumbHTML;

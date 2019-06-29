@@ -614,7 +614,7 @@ if (!function_exists('gsf_ajax_select_default_image')) {
 						<div class="gsf-image-default-popup-item">
 							<div class="thumbnail">
 								<div class="centered">
-									<img title="<?php echo esc_attr($file); ?>" src="<?php echo esc_url($imageDefaultDir['url'] . $file); ?>" alt=""/>
+									<img title="<?php echo esc_attr($file); ?>" src="<?php echo esc_url($imageDefaultDir['url'] . $file); ?>"/>
 								</div>
 							</div>
 						</div>

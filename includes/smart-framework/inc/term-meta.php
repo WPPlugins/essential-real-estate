@@ -69,6 +69,9 @@ if (!class_exists('GSF_Term_Meta')) {
 					continue;
 				}
 				$taxonomies = isset($config['taxonomy']) ? $config['taxonomy'] : array();
+				if (!is_array($taxonomies)) {
+				    $taxonomies = array($taxonomies);
+                }
 				$taxonomy_priority = isset($config['priority']) ? $config['priority'] : 10;
 				foreach ($taxonomies as $taxonomy) {
 					add_action( $taxonomy . '_add_form_fields', array($this, 'term_meta_add_display'), $taxonomy_priority, 2 );

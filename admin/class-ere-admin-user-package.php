@@ -104,8 +104,9 @@ if (!class_exists('ERE_Admin_User_Package')) {
         public function filter_restrict_manage_user_package() {
             global $typenow;
             $post_type = 'user_package';
+            $package_user = isset($_GET['package_user'])? $_GET['package_user']:'';
             if ($typenow == $post_type){?>
-                <input type="text" placeholder="<?php esc_html_e('Buyer','essential-real-estate');?>" name="package_user" value="<?php echo (isset($_GET['package_user'])? $_GET['package_user']:'');?>">
+                <input type="text" placeholder="<?php esc_attr_e('Buyer','essential-real-estate');?>" name="package_user" value="<?php echo esc_attr($package_user);?>">
             <?php }
         }
 

@@ -209,7 +209,7 @@ if ( $agent_display_option != 'no'):
 					<?php if ( ! empty( $agent_website_url ) ): ?>
 						<div class="agent-website">
 							<i class="fa fa-link"></i>
-							<a href="<?php echo esc_url( $agent_website_url ); ?>" title=""><?php echo esc_url( $agent_website_url ); ?></a>
+							<a href="<?php echo esc_url( $agent_website_url ); ?>"><?php echo esc_url( $agent_website_url ); ?></a>
 						</div>
 					<?php endif; ?>
 				</div>
@@ -261,7 +261,7 @@ if ( $agent_display_option != 'no'):
 					<div class="col-sm-4">
 						<div class="form-group">
 							<input class="form-control" name="sender_name" type="text"
-								   placeholder="<?php esc_html_e( 'Full Name', 'essential-real-estate' ); ?> *">
+								   placeholder="<?php esc_attr_e( 'Full Name', 'essential-real-estate' ); ?> *">
 							<div
 								class="hidden name-error form-error"><?php esc_html_e( 'Please enter your Name!', 'essential-real-estate' ); ?></div>
 						</div>
@@ -269,7 +269,7 @@ if ( $agent_display_option != 'no'):
 					<div class="col-sm-4">
 						<div class="form-group">
 							<input class="form-control" name="sender_phone" type="text"
-								   placeholder="<?php esc_html_e( 'Phone Number', 'essential-real-estate' ); ?> *">
+								   placeholder="<?php esc_attr_e( 'Phone Number', 'essential-real-estate' ); ?> *">
 							<div
 								class="hidden phone-error form-error"><?php esc_html_e( 'Please enter your Phone!', 'essential-real-estate' ); ?></div>
 						</div>
@@ -277,16 +277,16 @@ if ( $agent_display_option != 'no'):
 					<div class="col-sm-4">
 						<div class="form-group">
 							<input class="form-control" name="sender_email" type="email"
-								   placeholder="<?php esc_html_e( 'Email Adress', 'essential-real-estate' ); ?> *">
+								   placeholder="<?php esc_attr_e( 'Email Adress', 'essential-real-estate' ); ?> *">
 							<div class="hidden email-error form-error"
-								 data-not-valid="<?php esc_html_e( 'Your Email address is not Valid!', 'essential-real-estate' ) ?>"
-								 data-error="<?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ) ?>"><?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ); ?></div>
+								 data-not-valid="<?php esc_attr_e( 'Your Email address is not Valid!', 'essential-real-estate' ) ?>"
+								 data-error="<?php esc_attr_e( 'Please enter your Email!', 'essential-real-estate' ) ?>"><?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ); ?></div>
 						</div>
 					</div>
 					<div class="col-sm-12">
 						<div class="form-group">
 							<textarea class="form-control" name="sender_msg" rows="4"
-									  placeholder="<?php esc_html_e( 'Message', 'essential-real-estate' ); ?> *"><?php $title=get_the_title(); echo sprintf(__( 'Hello, I am interested in [%s]', 'essential-real-estate' ), $title) ?></textarea>
+									  placeholder="<?php esc_attr_e( 'Message', 'essential-real-estate' ); ?> *"><?php $title=get_the_title(); echo sprintf(esc_html__( 'Hello, I am interested in [%s]', 'essential-real-estate' ), esc_html($title)) ?></textarea>
 							<div
 								class="hidden message-error form-error"><?php esc_html_e( 'Please enter your Message!', 'essential-real-estate' ); ?></div>
 						</div>

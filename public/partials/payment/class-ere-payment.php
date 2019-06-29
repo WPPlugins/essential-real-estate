@@ -54,19 +54,19 @@ if (!class_exists('ERE_Payment')) {
             <div class="ere_stripe_per_package ere_payment_stripe" id="' . sanitize_title($package_name) . '">
                 <script src="https://checkout.stripe.com/checkout.js" id="stripe_script"
                 class="stripe-button"
-                data-key="' . $stripe_publishable_key . '"
-                data-amount="' . $package_price . '"
-                data-email="' . $user_email . '"
-                data-currency="' . $currency_code . '"
+                data-key="' . esc_attr($stripe_publishable_key) . '"
+                data-amount="' . esc_attr($package_price) . '"
+                data-email="' . esc_attr($user_email) . '"
+                data-currency="' . esc_attr($currency_code) . '"
                 data-zip-code="true"
                 data-billing-address="true"
-                data-label="' . __('Pay with Credit Card', 'essential-real-estate') . '"
-                data-description="' . $package_name . ' ' . __('Package Payment', 'essential-real-estate') . '">
+                data-label="' . esc_attr__('Pay with Credit Card', 'essential-real-estate') . '"
+                data-description="' . esc_attr($package_name) . ' ' . esc_attr__('Package Payment', 'essential-real-estate') . '">
                 </script>
             </div>
-            <input type="hidden" id="package_id" name="package_id" value="' . $package_id . '">
-            <input type="hidden" name="user_id" value="' . $user_id . '">
-            <input type="hidden" id="payment_money" name="payment_money" value="' . $package_price . '">
+            <input type="hidden" id="package_id" name="package_id" value="' . esc_attr($package_id) . '">
+            <input type="hidden" name="user_id" value="' . esc_attr($user_id) . '">
+            <input type="hidden" id="payment_money" name="payment_money" value="' . esc_attr($package_price) . '">
             </form>';
         }
 
@@ -94,19 +94,19 @@ if (!class_exists('ERE_Payment')) {
             print '<div class="ere_stripe_upgrade_listing ere_payment_stripe">
                 <script src="https://checkout.stripe.com/checkout.js"
                 class="stripe-button"
-                data-key="' . $stripe_publishable_key . '"
-                data-amount="' . $price_submission . '"
-                data-email="' . $user_email . '"
+                data-key="' . esc_attr($stripe_publishable_key)  . '"
+                data-amount="' . esc_attr($price_submission) . '"
+                data-email="' . esc_attr($user_email) . '"
                 data-zip-code="true"
-                data-currency="' . $currency_code . '"
-                data-label="' . esc_html__('Upgrade to Featured', 'essential-real-estate') . '"
-                data-description="' . esc_html__('Upgrade to Featured', 'essential-real-estate') . '">
+                data-currency="' . esc_attr($currency_code) . '"
+                data-label="' . esc_attr__('Upgrade to Featured', 'essential-real-estate') . '"
+                data-description="' . esc_attr__('Upgrade to Featured', 'essential-real-estate') . '">
                 </script>
             </div>
-            <input type="hidden" id="property_id" name="property_id" value="' . $property_id . '">
+            <input type="hidden" id="property_id" name="property_id" value="' . esc_attr($property_id) . '">
             <input type="hidden" id="payment_for" name="payment_for" value="3">
-            <input type="hidden" name="user_id" value="' . $user_id . '">
-            <input type="hidden" id="payment_money" name="payment_money" value="' . $price_submission . '">';
+            <input type="hidden" name="user_id" value="' . esc_attr($user_id) . '">
+            <input type="hidden" id="payment_money" name="payment_money" value="' . esc_attr($price_submission) . '">';
         }
 
         /**
@@ -137,19 +137,19 @@ if (!class_exists('ERE_Payment')) {
             <div class="ere_stripe_per_listing ere_payment_stripe">
                 <script src="https://checkout.stripe.com/checkout.js"
                 class="stripe-button"
-                data-key="' . $stripe_publishable_key . '"
-                data-amount="' . $price_submission . '"
-                data-email="' . $user_email . '"
+                data-key="' . esc_attr($stripe_publishable_key) . '"
+                data-amount="' . esc_attr($price_submission) . '"
+                data-email="' . esc_attr($user_email) . '"
                 data-zip-code="true"
-                data-currency="' . $currency_code . '"
-                data-label="' . esc_html__('Submission Property', 'essential-real-estate') . '"
-                data-description="' . esc_html__('Submission Property', 'essential-real-estate') . '">
+                data-currency="' . esc_attr($currency_code) . '"
+                data-label="' . esc_attr__('Submission Property', 'essential-real-estate') . '"
+                data-description="' . esc_attr__('Submission Property', 'essential-real-estate') . '">
                 </script>
             </div>
-            <input type="hidden" id="property_id" name="property_id" value="' . $property_id . '">
+            <input type="hidden" id="property_id" name="property_id" value="' . esc_attr($property_id) . '">
             <input type="hidden" id="payment_for" name="payment_for" value="1">
-            <input type="hidden" name="user_id" value="' . $user_id . '">
-            <input type="hidden" id="payment_money" name="payment_money" value="' . $price_submission . '">
+            <input type="hidden" name="user_id" value="' . esc_attr($user_id). '">
+            <input type="hidden" id="payment_money" name="payment_money" value="' . esc_attr($price_submission) . '">
              </form>';
         }
 
@@ -341,7 +341,7 @@ if (!class_exists('ERE_Payment')) {
             $output['property_id'] = $property_id;
             $output['payment_for'] = $payment_for;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
-            print $payment_approval_url;
+            echo esc_url($payment_approval_url);
             wp_die();
         }
 
@@ -426,7 +426,7 @@ if (!class_exists('ERE_Payment')) {
             $output['package_id'] = $package_id;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
 
-            print $payment_approval_url;
+            echo esc_url($payment_approval_url);
             wp_die();
         }
 
@@ -463,7 +463,7 @@ if (!class_exists('ERE_Payment')) {
             ere_send_email($admin_email, 'admin_mail_new_wire_transfer', $args);
             $payment_completed_link = ere_get_permalink('payment_completed');
             $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
-            print $return_link;
+            echo esc_url($return_link);
             wp_die();
         }
 
@@ -512,7 +512,7 @@ if (!class_exists('ERE_Payment')) {
             }
             $payment_completed_link = ere_get_permalink('payment_completed');
             $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
-            print $return_link;
+            echo esc_url($return_link);
             wp_die();
         }
 
@@ -538,7 +538,7 @@ if (!class_exists('ERE_Payment')) {
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'free_package', 'yes');
             $payment_completed_link = ere_get_permalink('payment_completed');
             $return_link = add_query_arg(array('payment_method' => 3, 'free_package' => $invoice_id), $payment_completed_link);
-            print $return_link;
+            echo esc_url($return_link);
             wp_die();
         }
 
@@ -724,12 +724,12 @@ if (!class_exists('ERE_Payment')) {
                         $this->ere_trans_log->insert_trans_log('Package', $package_id, $user_id, 0, $payment_method, 0, $paymentId, $payerId,0, $message);
                     }
 
-                    $error = '<div class="alert alert-danger" role="alert">' . sprintf(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
-                    print $error;
+                    $error = '<div class="alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
+                    echo wp_kses_post($error);
                 }
             } catch (Exception $e) {
-                $error = '<div class="alert alert-danger" role="alert"><strong>Error!</strong> ' . $e->getMessage() . '</div>';
-                print $error;
+                $error = '<div class="alert alert-danger" role="alert"><strong>'. esc_html__( 'Error!', 'essential-real-estate' ) .' </strong> ' . $e->getMessage() . '</div>';
+                echo wp_kses_post($error);
             }
         }
 
@@ -842,13 +842,13 @@ if (!class_exists('ERE_Payment')) {
                             $package_id = $transfered_data['package_id'];
                             $this->ere_trans_log->insert_trans_log('Package', $package_id, $user_id, 0, $payment_method, 0, $paymentId, $payerId,0, $message);
                         }
-                        $error = '<div class="alert alert-danger" role="alert">' . sprintf(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
-                        print $error;
+                        $error = '<div class="alert alert-danger" role="alert">' . wp_kses_post(__('<strong>Error!</strong> Transaction failed', 'essential-real-estate')) . '</div>';
+                        echo wp_kses_post($error);
                     }
                 }
             } catch (Exception $e) {
-                $error = '<div class="alert alert-danger" role="alert"><strong>Error!</strong> ' . $e->getMessage() . '</div>';
-                print $error;
+                $error = '<div class="alert alert-danger" role="alert"><strong>'. esc_html__( 'Error!', 'essential-real-estate' ) .'</strong> ' . $e->getMessage() . '</div>';
+                echo wp_kses_post($error);
             }
         }
     }

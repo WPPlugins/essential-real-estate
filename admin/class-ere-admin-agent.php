@@ -157,23 +157,23 @@ if (!class_exists('ERE_Admin_Agent')) {
 
                 $agent_description = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_description'], $allowed_html);
                 $agent_position = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_position'], $allowed_html);
-                $agent_email = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_email'], $allowed_html);
-                $agent_mobile_number = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_mobile_number'], $allowed_html);
-                $agent_fax_number = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_fax_number'], $allowed_html);
-                $agent_company = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_company'], $allowed_html);
-                $agent_licenses = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_licenses'], $allowed_html);
-                $agent_office_number = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_office_number'], $allowed_html);
-                $agent_office_address = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_office_address'], $allowed_html);
-                $agent_facebook_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_facebook_url'], $allowed_html);
-                $agent_twitter_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_twitter_url'], $allowed_html);
-                $agent_googleplus_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_googleplus_url'], $allowed_html);
-                $agent_linkedin_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_linkedin_url'], $allowed_html);
-                $agent_pinterest_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_pinterest_url'], $allowed_html);
-                $agent_instagram_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_instagram_url'], $allowed_html);
-                $agent_skype = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_skype'], $allowed_html);
-                $agent_youtube_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_youtube_url'], $allowed_html);
-                $agent_vimeo_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_vimeo_url'], $allowed_html);
-                $agent_website_url = wp_kses($_POST[ERE_METABOX_PREFIX . 'agent_website_url'], $allowed_html);
+                $agent_email = sanitize_email($_POST[ERE_METABOX_PREFIX . 'agent_email']);
+                $agent_mobile_number = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_mobile_number']);
+                $agent_fax_number = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_fax_number']);
+                $agent_company = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_company']);
+                $agent_licenses = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_licenses']);
+                $agent_office_number = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_office_number']);
+                $agent_office_address = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_office_address']);
+                $agent_facebook_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_facebook_url']);
+                $agent_twitter_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_twitter_url']);
+                $agent_googleplus_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_googleplus_url']);
+                $agent_linkedin_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_linkedin_url']);
+                $agent_pinterest_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_pinterest_url']);
+                $agent_instagram_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_instagram_url']);
+                $agent_skype = sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_skype']);
+                $agent_youtube_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_youtube_url']);
+                $agent_vimeo_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_vimeo_url']);
+                $agent_website_url = esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_website_url']);
 
                 $image_id = get_post_thumbnail_id($post_id);
                 $full_img = wp_get_attachment_image_src($image_id, 'full');
@@ -258,7 +258,7 @@ if (!class_exists('ERE_Admin_Agent')) {
                 $selected      = isset($_GET[$taxonomy]) ? $_GET[$taxonomy] : '';
                 $info_taxonomy = get_taxonomy($taxonomy);
                 wp_dropdown_categories(array(
-                    'show_option_all' => __("All {$info_taxonomy->label}"),
+                    'show_option_all' => sprintf(esc_html__('All %s','essential-real-estate'), esc_html($info_taxonomy->label)),
                     'taxonomy'        => $taxonomy,
                     'name'            => $taxonomy,
                     'orderby'         => 'name',

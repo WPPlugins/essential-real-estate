@@ -17,7 +17,7 @@ if (!class_exists('ERE_Captcha')) {
 				?>
 				<script type="text/javascript">
 					var ere_widget_ids = [];
-					var ere_captcha_site_key = '<?php echo $captcha_site_key; ?>';
+					var ere_captcha_site_key = '<?php echo esc_js($captcha_site_key); ?>';
 					/**
 					 * reCAPTCHA render
 					 */

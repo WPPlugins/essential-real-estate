@@ -109,9 +109,9 @@ if (!class_exists('ERE_Admin_Invoice')) {
                 case 'invoice_status':
                     $invoice_status = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'invoice_payment_status', true);
                     if ($invoice_status == 0) {
-                        echo '<span class="ere-label-red">' . __('Not Paid', 'essential-real-estate') . '</span>';
+                        echo '<span class="ere-label-red">' . esc_html__('Not Paid', 'essential-real-estate') . '</span>';
                     } else {
-                        echo '<span class="ere-label-blue">' . __('Paid', 'essential-real-estate') . '</span>';
+                        echo '<span class="ere-label-blue">' . esc_html__('Paid', 'essential-real-estate') . '</span>';
                     }
                     break;
             }
@@ -148,7 +148,7 @@ if (!class_exists('ERE_Admin_Invoice')) {
                 foreach ($invoices as $invoice):
                     if ($invoice->ID > 0):
                         ?>
-                        <a title="<?php esc_html_e('Click to view invoice', 'essential-real-estate') ?>"
+                        <a title="<?php esc_attr_e('Click to view invoice', 'essential-real-estate') ?>"
                            href="<?php echo get_edit_post_link($invoice->ID) ?>"><?php echo esc_html($invoice->ID); ?></a>
                         <?php
                     endif;
@@ -184,7 +184,7 @@ if (!class_exists('ERE_Admin_Invoice')) {
                 );
                 ?>
                 <select name="invoice_status">
-                    <option value=""><?php _e('All Status', 'essential-real-estate'); ?></option>
+                    <option value=""><?php esc_html_e('All Status', 'essential-real-estate'); ?></option>
                     <?php $current_v = isset($_GET['invoice_status'])? $_GET['invoice_status']:'';
                     foreach ($values as $value => $label) {
                         printf
@@ -207,7 +207,7 @@ if (!class_exists('ERE_Admin_Invoice')) {
                 );
                 ?>
                 <select name="invoice_payment_method">
-                    <option value=""><?php _e('All Payment Methods', 'essential-real-estate'); ?></option>
+                    <option value=""><?php esc_html_e('All Payment Methods', 'essential-real-estate'); ?></option>
                     <?php $current_v = isset($_GET['invoice_payment_method'])? $_GET['invoice_payment_method']:'';
                     foreach ($values as $value => $label) {
                         printf
@@ -230,7 +230,7 @@ if (!class_exists('ERE_Admin_Invoice')) {
                 );
                 ?>
                 <select name="invoice_payment_type">
-                    <option value=""><?php _e('All Payment Types', 'essential-real-estate'); ?></option>
+                    <option value=""><?php esc_html_e('All Payment Types', 'essential-real-estate'); ?></option>
                     <?php $current_v = isset($_GET['invoice_payment_type'])? $_GET['invoice_payment_type']:'';
                     foreach ($values as $value => $label) {
                         printf
@@ -241,9 +241,10 @@ if (!class_exists('ERE_Admin_Invoice')) {
                             $label
                         );
                     }
+                    $invoice_user = isset($_GET['invoice_user'])? $_GET['invoice_user']:'';
                     ?>
                 </select>
-                <input type="text" placeholder="<?php esc_html_e('Buyer','essential-real-estate');?>" name="invoice_user" value="<?php echo (isset($_GET['invoice_user'])? $_GET['invoice_user']:'');?>">
+                <input type="text" placeholder="<?php esc_attr_e('Buyer','essential-real-estate');?>" name="invoice_user" value="<?php echo esc_attr($invoice_user);?>">
             <?php }
         }
 

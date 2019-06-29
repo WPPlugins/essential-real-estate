@@ -108,9 +108,9 @@ if (!class_exists('ERE_Admin_Trans_Log')) {
                 case 'trans_log_status':
                     $trans_log_status = get_post_meta($post->ID, ERE_METABOX_PREFIX . 'trans_log_status', true);
                     if ($trans_log_status == 1) {
-                        echo '<span class="ere-label-blue">' . __('Succeeded', 'essential-real-estate') . '</span>';
+                        echo '<span class="ere-label-blue">' . esc_html__('Succeeded', 'essential-real-estate') . '</span>';
                     } else {
-                        echo '<span class="ere-label-red">' . __('Failed', 'essential-real-estate') . '</span>';
+                        echo '<span class="ere-label-red">' . esc_html__('Failed', 'essential-real-estate') . '</span>';
                     }
                     break;
             }
@@ -200,9 +200,10 @@ if (!class_exists('ERE_Admin_Trans_Log')) {
                             $label
                         );
                     }
+                    $trans_log_user = isset($_GET['trans_log_user'])? $_GET['trans_log_user']:'';
                     ?>
                 </select>
-                <input type="text" placeholder="<?php esc_html_e('Buyer','essential-real-estate');?>" name="trans_log_user" value="<?php echo (isset($_GET['trans_log_user'])? $_GET['trans_log_user']:'');?>">
+                <input type="text" placeholder="<?php esc_attr_e('Buyer','essential-real-estate');?>" name="trans_log_user" value="<?php echo esc_attr($trans_log_user);?>">
             <?php }
         }
 

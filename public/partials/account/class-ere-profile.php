@@ -505,28 +505,28 @@ if (!class_exists('ERE_Profile')) {
                 </tr>
                 <tr class="author-mobile-number-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_mobile_number"><?php echo esc_html__('Mobile', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_mobile_number');?>"><?php echo esc_html__('Mobile', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_mobile_number"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_mobile_number"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_mobile_number');?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_mobile_number'); ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-fax-number-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_fax_number"><?php echo esc_html__('Fax Number', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_fax_number'); ?>"><?php echo esc_html__('Fax Number', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_fax_number"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_fax_number"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_fax_number'); ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_fax_number'); ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_fax_number', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-skype-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_skype"><?php echo esc_html__('Skype', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_skype'); ?>"><?php echo esc_html__('Skype', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_skype"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_skype"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_skype'); ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_skype') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_skype', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
@@ -534,56 +534,56 @@ if (!class_exists('ERE_Profile')) {
                 if ($is_agent):?>
                     <tr class="author-company-wrap">
                         <th><label
-                                for="<?php echo ERE_METABOX_PREFIX; ?>author_company"><?php echo esc_html__('Company Name', 'essential-real-estate'); ?></label>
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_company'); ?>"><?php echo esc_html__('Company Name', 'essential-real-estate'); ?></label>
                         </th>
-                        <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_company"
-                                   id="<?php echo ERE_METABOX_PREFIX; ?>author_company"
+                        <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_company'); ?>"
+                                   id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_company') ; ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_company', $user->ID)); ?>"
                                    class="regular-text"></td>
                     </tr>
                     <tr class="author_position-wrap">
                         <th><label
-                                for="<?php echo ERE_METABOX_PREFIX; ?>author_position"><?php esc_html_e('Position', 'essential-real-estate'); ?></label>
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_position'); ?>"><?php esc_html_e('Position', 'essential-real-estate'); ?></label>
                         </th>
-                        <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_position"
-                                   id="<?php echo ERE_METABOX_PREFIX; ?>author_position"
+                        <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_position'); ?>"
+                                   id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_position'); ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_position', $user->ID)); ?>"
                                    class="regular-text"></td>
                     </tr>
                     <tr class="author-office-address-wrap">
                         <th><label
-                                for="<?php echo ERE_METABOX_PREFIX; ?>author_office_address"><?php echo esc_html__('Office Address', 'essential-real-estate'); ?></label>
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_office_address'); ?>"><?php echo esc_html__('Office Address', 'essential-real-estate'); ?></label>
                         </th>
-                        <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_office_address"
-                                   id="<?php echo ERE_METABOX_PREFIX; ?>author_office_address"
+                        <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_office_address') ; ?>"
+                                   id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_office_address'); ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user->ID)); ?>"
                                    class="regular-text"></td>
                     </tr>
                     <tr class="author-office-number-wrap">
                         <th><label
-                                for="<?php echo ERE_METABOX_PREFIX; ?>author_office_number"><?php echo esc_html__('Office Number', 'essential-real-estate'); ?></label>
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_office_number') ; ?>"><?php echo esc_html__('Office Number', 'essential-real-estate'); ?></label>
                         </th>
-                        <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_office_number"
-                                   id="<?php echo ERE_METABOX_PREFIX; ?>author_office_number"
+                        <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_office_number'); ?>"
+                                   id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_office_number'); ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_number', $user->ID)); ?>"
                                    class="regular-text"></td>
                     </tr>
                     <tr class="author-licenses-wrap">
                         <th><label
-                                for="<?php echo ERE_METABOX_PREFIX; ?>author_licenses"><?php echo esc_html__('Licenses', 'essential-real-estate'); ?></label>
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_licenses') ; ?>"><?php echo esc_html__('Licenses', 'essential-real-estate'); ?></label>
                         </th>
-                        <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_licenses"
-                                   id="<?php echo ERE_METABOX_PREFIX; ?>author_licenses"
+                        <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_licenses') ; ?>"
+                                   id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_licenses') ; ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_licenses', $user->ID)); ?>"
                                    class="regular-text"></td>
                     </tr>
                 <?php endif; ?>
                     <tr class="author-agent-id-wrap">
                         <th><label
-                                for="<?php echo ERE_METABOX_PREFIX; ?>author_agent_id"><?php echo esc_html__('Agent Id', 'essential-real-estate'); ?></label>
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_agent_id') ; ?>"><?php echo esc_html__('Agent Id', 'essential-real-estate'); ?></label>
                         </th>
-                        <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_agent_id"
-                                   id="<?php echo ERE_METABOX_PREFIX; ?>author_agent_id"
+                        <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_agent_id') ; ?>"
+                                   id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_agent_id') ; ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user->ID)); ?>"
                                    class="regular-text"></td>
                     </tr>
@@ -621,7 +621,7 @@ if (!class_exists('ERE_Profile')) {
                             <th><label><?php echo esc_html__('Listings Included', 'essential-real-estate'); ?></label>
                             </th>
                             <td><?php if ($package_unlimited_listing == 1) {
-                                    echo($package_remaining_listings);
+                                    echo wp_kses_post($package_remaining_listings);
                                 } else {
                                     echo esc_html($package_listings);
                                 }
@@ -655,73 +655,73 @@ if (!class_exists('ERE_Profile')) {
                 <tbody>
                 <tr class="author-facebook-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_facebook_url"><?php echo esc_html__('Facebook', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_facebook_url') ; ?>"><?php echo esc_html__('Facebook', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_facebook_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_facebook_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_facebook_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_facebook_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_facebook_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-twitter-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_twitter_url"><?php echo esc_html__('Twitter', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_twitter_url') ; ?>"><?php echo esc_html__('Twitter', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_twitter_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_twitter_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_twitter_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_twitter_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_twitter_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-linkedin-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_linkedin_url"><?php echo esc_html__('LinkedIn', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_linkedin_url') ; ?>"><?php echo esc_html__('LinkedIn', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_linkedin_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_linkedin_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_linkedin_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_linkedin_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-pinterest-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_pinterest_url"><?php echo esc_html__('Pinterest', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_pinterest_url'); ?>"><?php echo esc_html__('Pinterest', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_pinterest_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_pinterest_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_pinterest_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_pinterest_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_pinterest_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-instagram-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_instagram_url"><?php echo esc_html__('Instagram', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_instagram_url') ; ?>"><?php echo esc_html__('Instagram', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_instagram_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_instagram_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_instagram_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_instagram_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_instagram_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-youtube-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_youtube_url"><?php echo esc_html__('Youtube', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_youtube_url') ; ?>"><?php echo esc_html__('Youtube', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_youtube_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_youtube_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_youtube_url'); ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_youtube_url'); ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_youtube_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-vimeo-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_vimeo_url"><?php echo esc_html__('Vimeo', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_vimeo_url'); ?>"><?php echo esc_html__('Vimeo', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_vimeo_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_vimeo_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_vimeo_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_vimeo_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_vimeo_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
                 <tr class="author-googleplus-url-wrap">
                     <th><label
-                            for="<?php echo ERE_METABOX_PREFIX; ?>author_googleplus_url"><?php echo esc_html__('Google Plus', 'essential-real-estate'); ?></label>
+                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_googleplus_url') ; ?>"><?php echo esc_html__('Google Plus', 'essential-real-estate'); ?></label>
                     </th>
-                    <td><input type="text" name="<?php echo ERE_METABOX_PREFIX; ?>author_googleplus_url"
-                               id="<?php echo ERE_METABOX_PREFIX; ?>author_googleplus_url"
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_googleplus_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_googleplus_url') ; ?>"
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_googleplus_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>

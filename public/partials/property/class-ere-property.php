@@ -872,7 +872,7 @@ if (!class_exists('ERE_Property')) {
             if ($type == 1) {
                 $html .= '<option value="" selected="selected">' . esc_html__('All States', 'essential-real-estate') . '</option>';
             }
-            echo $html;
+            echo wp_kses_post($html);
             wp_die();
         }
 
@@ -938,7 +938,7 @@ if (!class_exists('ERE_Property')) {
             if ($type == 1) {
                 $html .= '<option value="" selected="selected">' . esc_html__('All Cities', 'essential-real-estate') . '</option>';
             }
-            echo $html;
+            echo wp_kses_post($html);
             wp_die();
         }
 
@@ -1005,7 +1005,7 @@ if (!class_exists('ERE_Property')) {
             if ($type == 1) {
                 $html .= '<option value="" selected="selected">' . esc_html__('All Neighborhoods', 'essential-real-estate') . '</option>';
             }
-            echo $html;
+            echo wp_kses_post($html);
             wp_die();
         }
 
@@ -1071,7 +1071,7 @@ if (!class_exists('ERE_Property')) {
         {
             $property_rating = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_rating', true);
             if ($comment_exist == true) {
-                echo $old_rating_value;
+                echo esc_html($old_rating_value);
                 if (!empty($property_rating)) {
                     $property_rating[$rating_value]++;
                 } else {
