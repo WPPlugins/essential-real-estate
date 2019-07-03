@@ -250,24 +250,25 @@ if (!class_exists('ERE_Property_Admin')) {
          */
         public function approve_property()
         {
-            if (!empty($_GET['approve_listing']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'approve_listing') && current_user_can('publish_post', $_GET['approve_listing'])) {
-                $post_id = absint($_GET['approve_listing']);
+            $approve_listing = isset($_GET['approve_listing']) ? absint(wp_unslash($_GET['approve_listing'])) : '';
+            $_wpnonce = isset($_GET['_wpnonce']) ? ere_clean(wp_unslash($_GET['_wpnonce'])) : '';
+            if ($approve_listing !== '' && wp_verify_nonce($_wpnonce, 'approve_listing') && current_user_can('publish_post', $approve_listing)) {
                 $listing_data = array(
-                    'ID' => $post_id,
+                    'ID' => $approve_listing,
                     'post_status' => 'publish'
                 );
                 wp_update_post($listing_data);
 
-                $author_id = get_post_field('post_author', $post_id);
+                $author_id = get_post_field('post_author', $approve_listing);
                 $user = get_user_by('id', $author_id);
                 $user_email = $user->user_email;
 
                 $args = array(
-                    'listing_title' => get_the_title($post_id),
-                    'listing_url' => get_permalink($post_id)
+                    'listing_title' => get_the_title($approve_listing),
+                    'listing_url' => get_permalink($approve_listing)
                 );
                 ere_send_email($user_email, 'mail_approved_listing', $args);
-                wp_redirect(remove_query_arg('approve_listing', add_query_arg('approve_listing', $post_id, admin_url('edit.php?post_type=property'))));
+                wp_redirect(remove_query_arg('approve_listing', add_query_arg('approve_listing', $approve_listing, admin_url('edit.php?post_type=property'))));
                 exit;
             }
         }
@@ -277,25 +278,26 @@ if (!class_exists('ERE_Property_Admin')) {
          */
         public function expire_property()
         {
-            if (!empty($_GET['expire_listing']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'expire_listing') && current_user_can('publish_post', $_GET['expire_listing'])) {
-                $post_id = absint($_GET['expire_listing']);
+            $expire_listing = isset($_GET['expire_listing']) ? absint(wp_unslash($_GET['expire_listing'])) : '';
+            $_wpnonce = isset($_GET['_wpnonce']) ? ere_clean(wp_unslash($_GET['_wpnonce'])) : '';
+            if ($expire_listing !== '' && wp_verify_nonce($_wpnonce, 'expire_listing') && current_user_can('publish_post', $expire_listing)) {
                 $listing_data = array(
-                    'ID' => $post_id,
+                    'ID' => $expire_listing,
                     'post_status' => 'expired'
                 );
                 wp_update_post($listing_data);
 
-                $author_id = get_post_field('post_author', $post_id);
+                $author_id = get_post_field('post_author', $expire_listing);
                 $user = get_user_by('id', $author_id);
                 $user_email = $user->user_email;
 
                 $args = array(
-                    'listing_title' => get_the_title($post_id),
-                    'listing_url' => get_permalink($post_id)
+                    'listing_title' => get_the_title($expire_listing),
+                    'listing_url' => get_permalink($expire_listing)
                 );
                 ere_send_email($user_email, 'mail_expired_listing', $args);
 
-                wp_redirect(remove_query_arg('expire_listing', add_query_arg('expire_listing', $post_id, admin_url('edit.php?post_type=property'))));
+                wp_redirect(remove_query_arg('expire_listing', add_query_arg('expire_listing', $expire_listing, admin_url('edit.php?post_type=property'))));
                 exit;
             }
         }
@@ -304,14 +306,15 @@ if (!class_exists('ERE_Property_Admin')) {
          */
         public function hidden_property()
         {
-            if (!empty($_GET['hidden_listing']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'hidden_listing') && current_user_can('publish_post', $_GET['hidden_listing'])) {
-                $post_id = absint($_GET['hidden_listing']);
+            $hidden_listing = isset($_GET['hidden_listing']) ? absint(wp_unslash($_GET['hidden_listing'])) : '';
+            $_wpnonce = isset($_GET['_wpnonce']) ? ere_clean(wp_unslash($_GET['_wpnonce'])) : '';
+            if ($hidden_listing !== '' && wp_verify_nonce($_wpnonce, 'hidden_listing') && current_user_can('publish_post', $hidden_listing)) {
                 $listing_data = array(
-                    'ID' => $post_id,
+                    'ID' => $hidden_listing,
                     'post_status' => 'hidden'
                 );
                 wp_update_post($listing_data);
-                wp_redirect(remove_query_arg('hidden_listing', add_query_arg('hidden_listing', $post_id, admin_url('edit.php?post_type=property'))));
+                wp_redirect(remove_query_arg('hidden_listing', add_query_arg('hidden_listing', $hidden_listing, admin_url('edit.php?post_type=property'))));
                 exit;
             }
         }
@@ -320,14 +323,15 @@ if (!class_exists('ERE_Property_Admin')) {
          */
         public function show_property()
         {
-            if (!empty($_GET['show_listing']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'show_listing') && current_user_can('publish_post', $_GET['show_listing'])) {
-                $post_id = absint($_GET['show_listing']);
+            $show_listing = isset($_GET['show_listing']) ? absint(wp_unslash($_GET['show_listing'])) : '';
+            $_wpnonce = isset($_GET['_wpnonce']) ? ere_clean(wp_unslash($_GET['_wpnonce'])) : '';
+            if ($show_listing !== '' && wp_verify_nonce($_wpnonce, 'show_listing') && current_user_can('publish_post', $show_listing)) {
                 $listing_data = array(
-                    'ID' => $post_id,
+                    'ID' => $show_listing,
                     'post_status' => 'publish'
                 );
                 wp_update_post($listing_data);
-                wp_redirect(remove_query_arg('show_listing', add_query_arg('show_listing', $post_id, admin_url('edit.php?post_type=property'))));
+                wp_redirect(remove_query_arg('show_listing', add_query_arg('show_listing', $show_listing, admin_url('edit.php?post_type=property'))));
                 exit;
             }
         }
@@ -340,7 +344,7 @@ if (!class_exists('ERE_Property_Admin')) {
             if ($typenow == $post_type) {
                 $taxonomy_arr  = array('property-status','property-type');
                 foreach($taxonomy_arr as $taxonomy){
-                    $selected      = isset($_GET[$taxonomy]) ? $_GET[$taxonomy] : '';
+                    $selected      = isset($_GET[$taxonomy]) ? ere_clean(wp_unslash($_GET[$taxonomy] )) : '';
                     $info_taxonomy = get_taxonomy($taxonomy);
                     wp_dropdown_categories(array(
                         'show_option_all' => sprintf(esc_html__('All %s','essential-real-estate'), esc_html($info_taxonomy->label)) ,
@@ -352,8 +356,8 @@ if (!class_exists('ERE_Property_Admin')) {
                         'hide_empty'      => false,
                     ));
                 }
-                $property_author = isset($_GET['property_author'])? $_GET['property_author']:'';
-                $property_identity = isset($_GET['property_identity'])? $_GET['property_identity']:'';
+                $property_author = isset($_GET['property_author'])? ere_clean(wp_unslash($_GET['property_author'])) :'';
+                $property_identity = isset($_GET['property_identity'])? ere_clean(wp_unslash($_GET['property_identity'])) :'';
                 ?>
                 <input type="text" placeholder="<?php esc_attr_e('Author','essential-real-estate');?>" name="property_author" value="<?php echo esc_attr($property_author);?>">
                 <input type="text" placeholder="<?php esc_attr_e('Property ID','essential-real-estate');?>" name="property_identity" value="<?php echo esc_attr($property_identity);?>">
@@ -380,12 +384,12 @@ if (!class_exists('ERE_Property_Admin')) {
                 }
                 if(isset($_GET['property_author']) && $_GET['property_author'] != '')
                 {
-                    $q_vars['author_name'] = $_GET['property_author'];
+                    $q_vars['author_name'] = ere_clean(wp_unslash($_GET['property_author'])) ;
                 }
                 if(isset($_GET['property_identity']) && $_GET['property_identity'] != '')
                 {
                     $q_vars['meta_key'] = ERE_METABOX_PREFIX.'property_identity';
-                    $q_vars['meta_value'] =  $_GET['property_identity'];
+                    $q_vars['meta_value'] =  ere_clean(wp_unslash($_GET['property_identity']));
                     $q_vars['meta_compare'] = '=';
                 }
             }

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2019-06-29 18:11+0700\n"
+"POT-Creation-Date: 2019-07-03 15:11+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #: admin/class-ere-admin-agent.php:22 admin/class-ere-admin.php:809
 #: admin/class-ere-admin.php:1434 admin/class-ere-agent-admin.php:21
-#: public/templates/account/my-profile.php:183
+#: public/templates/account/my-profile.php:177
 #: public/templates/account/register.php:34
 #: public/templates/shortcodes/agency/agency.php:278
 #: public/templates/taxonomy/agency-detail.php:149
@@ -40,7 +40,7 @@ msgstr ""
 
 #: admin/class-ere-admin-agent.php:23 admin/class-ere-agent-admin.php:22
 #: public/partials/account/class-ere-profile.php:508
-#: public/templates/account/my-profile.php:191
+#: public/templates/account/my-profile.php:185
 #: public/templates/shortcodes/agency/agency.php:266
 #: public/templates/taxonomy/agency-detail.php:131
 msgid "Mobile"
@@ -62,7 +62,7 @@ msgid "Approve"
 msgstr ""
 
 #: admin/class-ere-admin-agent.php:261 admin/class-ere-admin-property.php:354
-#: admin/class-ere-agent-admin.php:260 admin/class-ere-property-admin.php:346
+#: admin/class-ere-agent-admin.php:261 admin/class-ere-property-admin.php:350
 #: includes/smart-framework/inc/post-type.php:62
 #: includes/smart-framework/inc/taxonomy.php:45
 #, php-format
@@ -108,7 +108,7 @@ msgstr ""
 #: admin/class-ere-admin-invoice.php:21 admin/class-ere-admin-trans-log.php:20
 #: admin/class-ere-invoice-admin.php:21 admin/class-ere-trans-log-admin.php:20
 #: public/templates/payment/payment-completed.php:32
-#: public/templates/payment/per-listing.php:59
+#: public/templates/payment/per-listing.php:51
 #: public/templates/payment/per-package.php:104
 msgid "Payment Method"
 msgstr ""
@@ -223,10 +223,10 @@ msgstr ""
 #: admin/class-ere-admin-invoice.php:228 admin/class-ere-admin-trans-log.php:187
 #: admin/class-ere-invoice-admin.php:228 admin/class-ere-trans-log-admin.php:187
 #: public/partials/invoice/class-ere-invoice.php:158
-#: public/partials/payment/class-ere-payment.php:102
-#: public/partials/payment/class-ere-payment.php:103
+#: public/partials/payment/class-ere-payment.php:112
+#: public/partials/payment/class-ere-payment.php:113
 #: public/templates/invoice/my-invoices.php:89
-#: public/templates/payment/per-listing-upgrade.php:30
+#: public/templates/payment/per-listing-upgrade.php:23
 msgid "Upgrade to Featured"
 msgstr ""
 
@@ -305,9 +305,9 @@ msgstr ""
 #: includes/ere-core-functions.php:794 includes/ere-core-functions.php:796
 #: includes/ere-core-functions.php:810 includes/ere-core-functions.php:812
 #: includes/ere-core-functions.php:847
-#: public/partials/property/class-ere-property.php:857
-#: public/partials/property/class-ere-property.php:923
-#: public/partials/property/class-ere-property.php:990
+#: public/partials/property/class-ere-property.php:851
+#: public/partials/property/class-ere-property.php:917
+#: public/partials/property/class-ere-property.php:984
 #: public/templates/property/edit-property/price.php:40
 #: public/templates/property/submit-property/price.php:40
 msgid "None"
@@ -315,7 +315,7 @@ msgstr ""
 
 #: admin/class-ere-admin-location.php:149 admin/class-ere-admin-location.php:331
 #: admin/class-ere-admin.php:610 admin/class-ere-admin.php:792
-#: admin/class-ere-admin.php:2515 public/templates/property/property-print.php:242
+#: admin/class-ere-admin.php:2515 public/templates/property/property-print.php:265
 #: public/templates/single-property/description.php:15
 msgid "Description"
 msgstr ""
@@ -345,10 +345,10 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1186
 #: includes/shortcodes/class-ere-vcmap.php:1371
 #: includes/widgets/class-ere-widget-search-form.php:88
-#: public/partials/property/class-ere-search.php:840
+#: public/partials/property/class-ere-search.php:835
 #: public/templates/property/edit-property/price.php:29
-#: public/templates/property/property-print.php:303
-#: public/templates/property/property-print.php:316
+#: public/templates/property/property-print.php:326
+#: public/templates/property/property-print.php:339
 #: public/templates/property/property-submit.php:85
 #: public/templates/property/search-fields/property_price.php:51
 #: public/templates/property/submit-property/price.php:29
@@ -431,7 +431,7 @@ msgid "Type"
 msgstr ""
 
 #: admin/class-ere-admin-property.php:26 admin/class-ere-admin-property.php:364
-#: admin/class-ere-property-admin.php:25 admin/class-ere-property-admin.php:358
+#: admin/class-ere-property-admin.php:25 admin/class-ere-property-admin.php:362
 msgid "Author"
 msgstr ""
 
@@ -456,7 +456,7 @@ msgstr ""
 
 #: admin/class-ere-admin-property.php:365 admin/class-ere-admin.php:428
 #: admin/class-ere-admin.php:2514 admin/class-ere-admin.php:2692
-#: admin/class-ere-admin.php:4117 admin/class-ere-property-admin.php:359
+#: admin/class-ere-admin.php:4117 admin/class-ere-property-admin.php:363
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:778
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:899
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1026
@@ -469,8 +469,8 @@ msgstr ""
 #: public/templates/property/edit-property/details.php:128
 #: public/templates/property/my-properties.php:93
 #: public/templates/property/my-properties.php:97
-#: public/templates/property/property-print.php:183
-#: public/templates/property/property-print.php:292
+#: public/templates/property/property-print.php:206
+#: public/templates/property/property-print.php:315
 #: public/templates/property/search-fields/property_identity.php:18
 #: public/templates/property/submit-property/details.php:100
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:219
@@ -524,7 +524,7 @@ msgstr ""
 
 #: admin/class-ere-admin-setup-metaboxes.php:145
 #: admin/class-ere-admin-setup-metaboxes.php:305
-#: public/templates/invoice/invoice-print.php:159
+#: public/templates/invoice/invoice-print.php:189
 #: public/templates/single-invoice/invoice.php:154
 msgid "Payment Method:"
 msgstr ""
@@ -541,7 +541,7 @@ msgstr ""
 
 #: admin/class-ere-admin-setup-metaboxes.php:171
 #: admin/class-ere-admin-setup-metaboxes.php:331
-#: public/templates/invoice/invoice-print.php:155
+#: public/templates/invoice/invoice-print.php:185
 #: public/templates/single-invoice/invoice.php:150
 msgid "Payment Type:"
 msgstr ""
@@ -1080,8 +1080,8 @@ msgstr ""
 #: admin/class-ere-admin.php:3839
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1189
 #: includes/shortcodes/class-ere-vcmap.php:1474
-#: public/templates/property/property-print.php:579
-#: public/templates/property/property-print.php:604
+#: public/templates/property/property-print.php:602
+#: public/templates/property/property-print.php:627
 #: public/templates/single-property/contact-agent.php:81
 #: public/templates/single-property/contact-agent.php:106
 msgid "Agent"
@@ -1188,7 +1188,7 @@ msgstr ""
 #: admin/class-ere-admin.php:4838 admin/class-ere-admin.php:4980
 #: admin/class-ere-admin.php:5002 includes/shortcodes/class-ere-vcmap.php:945
 #: includes/shortcodes/class-ere-vcmap.php:1082
-#: includes/shortcodes/class-ere-vcmap.php:1116 public/class-ere-public.php:147
+#: includes/shortcodes/class-ere-vcmap.php:1116 public/class-ere-public.php:134
 msgid "Yes"
 msgstr ""
 
@@ -1213,7 +1213,7 @@ msgstr ""
 #: admin/class-ere-admin.php:4304 admin/class-ere-admin.php:4314
 #: admin/class-ere-admin.php:4324 admin/class-ere-admin.php:4489
 #: admin/class-ere-admin.php:4645 admin/class-ere-admin.php:4818
-#: admin/class-ere-admin.php:4981 public/class-ere-public.php:148
+#: admin/class-ere-admin.php:4981 public/class-ere-public.php:135
 msgid "No"
 msgstr ""
 
@@ -1239,7 +1239,7 @@ msgstr ""
 #: admin/class-ere-admin.php:2571 admin/class-ere-admin.php:3904
 #: public/templates/property/compare.php:247
 #: public/templates/property/edit-property/details.php:54
-#: public/templates/property/property-print.php:334
+#: public/templates/property/property-print.php:357
 #: public/templates/property/submit-property/details.php:43
 #: public/templates/single-property/features.php:142
 msgid "Rooms"
@@ -1263,15 +1263,15 @@ msgstr ""
 #: public/templates/property/compare.php:253
 #: public/templates/property/edit-property/details.php:67
 #: public/templates/property/edit-property/floors.php:104
-#: public/templates/property/property-print.php:207
-#: public/templates/property/property-print.php:340
+#: public/templates/property/property-print.php:230
+#: public/templates/property/property-print.php:363
 #: public/templates/property/submit-property/details.php:52
 #: public/templates/property/submit-property/floors.php:89
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:250
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:216
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:206
-#: public/templates/shortcodes/property-slider/property-slider.php:301
-#: public/templates/shortcodes/property-slider/property-slider.php:443
+#: public/templates/shortcodes/property-slider/property-slider.php:300
+#: public/templates/shortcodes/property-slider/property-slider.php:442
 #: public/templates/single-property/features.php:148
 #: public/templates/single-property/floors.php:68
 #: public/templates/single-property/header.php:110
@@ -1296,15 +1296,15 @@ msgstr ""
 #: public/templates/property/compare.php:260
 #: public/templates/property/edit-property/details.php:80
 #: public/templates/property/edit-property/floors.php:116
-#: public/templates/property/property-print.php:220
-#: public/templates/property/property-print.php:346
+#: public/templates/property/property-print.php:243
+#: public/templates/property/property-print.php:369
 #: public/templates/property/submit-property/details.php:62
 #: public/templates/property/submit-property/floors.php:100
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:265
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:229
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:221
-#: public/templates/shortcodes/property-slider/property-slider.php:312
-#: public/templates/shortcodes/property-slider/property-slider.php:454
+#: public/templates/shortcodes/property-slider/property-slider.php:311
+#: public/templates/shortcodes/property-slider/property-slider.php:453
 #: public/templates/single-property/features.php:154
 #: public/templates/single-property/floors.php:74
 #: public/templates/single-property/header.php:121
@@ -1318,7 +1318,7 @@ msgstr ""
 #: admin/class-ere-admin.php:401 admin/class-ere-admin.php:2576
 #: admin/class-ere-admin.php:3909 public/templates/property/compare.php:267
 #: public/templates/property/edit-property/details.php:93
-#: public/templates/property/property-print.php:381
+#: public/templates/property/property-print.php:404
 #: public/templates/property/submit-property/details.php:72
 #: public/templates/single-property/features.php:189
 msgid "Garages"
@@ -1339,7 +1339,7 @@ msgstr ""
 #: admin/class-ere-admin.php:2577 admin/class-ere-admin.php:3911
 #: public/templates/property/compare.php:280
 #: public/templates/property/edit-property/details.php:117
-#: public/templates/property/property-print.php:352
+#: public/templates/property/property-print.php:375
 #: public/templates/property/submit-property/details.php:92
 #: public/templates/single-property/features.php:160
 msgid "Year Built"
@@ -1377,7 +1377,7 @@ msgstr ""
 msgid "Mark this property as featured ?"
 msgstr ""
 
-#: admin/class-ere-admin.php:483 public/templates/property/property-print.php:247
+#: admin/class-ere-admin.php:483 public/templates/property/property-print.php:270
 #: public/templates/property/property-submit.php:79
 #: public/templates/taxonomy/agency-detail.php:263
 msgid "Location"
@@ -1407,7 +1407,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:514 admin/class-ere-admin.php:2398
 #: public/templates/property/edit-property/floors.php:17
-#: public/templates/property/property-print.php:441
+#: public/templates/property/property-print.php:464
 #: public/templates/property/submit-property/floors.php:14
 msgid "Floor Plans"
 msgstr ""
@@ -1416,12 +1416,12 @@ msgstr ""
 msgid "Enable Floors"
 msgstr ""
 
-#: admin/class-ere-admin.php:530 public/templates/property/property-print.php:461
+#: admin/class-ere-admin.php:530 public/templates/property/property-print.php:484
 #: public/templates/single-property/floors.php:17
 msgid "Floor"
 msgstr ""
 
-#: admin/class-ere-admin.php:536 public/class-ere-public.php:218
+#: admin/class-ere-admin.php:536 public/class-ere-public.php:205
 #: public/templates/property/edit-property/floors.php:43
 #: public/templates/property/submit-property/floors.php:36
 msgid "Floor Name"
@@ -1431,7 +1431,7 @@ msgstr ""
 msgid "Example Value: Ground Floor"
 msgstr ""
 
-#: admin/class-ere-admin.php:548 public/class-ere-public.php:223
+#: admin/class-ere-admin.php:548 public/class-ere-public.php:210
 msgid "Floor Price"
 msgstr ""
 
@@ -1445,7 +1445,7 @@ msgstr ""
 msgid "Price Postfix"
 msgstr ""
 
-#: admin/class-ere-admin.php:569 public/class-ere-public.php:219
+#: admin/class-ere-admin.php:569 public/class-ere-public.php:206
 msgid "Floor Size"
 msgstr ""
 
@@ -1585,7 +1585,7 @@ msgid "Agent Information"
 msgstr ""
 
 #: admin/class-ere-admin.php:803 public/partials/account/class-ere-profile.php:546
-#: public/templates/account/my-profile.php:222
+#: public/templates/account/my-profile.php:216
 msgid "Position"
 msgstr ""
 
@@ -1605,12 +1605,12 @@ msgstr ""
 
 #: admin/class-ere-admin.php:841 admin/class-ere-admin.php:1455
 #: public/partials/account/class-ere-profile.php:564
-#: public/templates/account/my-profile.php:232
+#: public/templates/account/my-profile.php:226
 msgid "Office Number"
 msgstr ""
 
 #: admin/class-ere-admin.php:852 public/partials/account/class-ere-profile.php:555
-#: public/templates/account/my-profile.php:243
+#: public/templates/account/my-profile.php:237
 msgid "Office Address"
 msgstr ""
 
@@ -1622,7 +1622,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:869 admin/class-ere-admin.php:1411
 #: public/partials/account/class-ere-profile.php:573
-#: public/templates/account/my-profile.php:254
+#: public/templates/account/my-profile.php:248
 #: public/templates/shortcodes/agency/agency.php:290
 #: public/templates/taxonomy/agency-detail.php:116
 msgid "Licenses"
@@ -1630,7 +1630,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:874 admin/class-ere-admin.php:1538
 #: admin/class-ere-admin.php:2317 public/partials/account/class-ere-profile.php:526
-#: public/templates/account/my-profile.php:288
+#: public/templates/account/my-profile.php:282
 msgid "Skype"
 msgstr ""
 
@@ -1639,17 +1639,17 @@ msgid "Social Profiles"
 msgstr ""
 
 #: admin/class-ere-admin.php:892 admin/class-ere-admin.php:1484
-#: admin/class-ere-admin.php:2318 public/templates/account/my-profile.php:298
+#: admin/class-ere-admin.php:2318 public/templates/account/my-profile.php:292
 msgid "Facebook URL"
 msgstr ""
 
 #: admin/class-ere-admin.php:898 admin/class-ere-admin.php:1490
-#: admin/class-ere-admin.php:2319 public/templates/account/my-profile.php:308
+#: admin/class-ere-admin.php:2319 public/templates/account/my-profile.php:302
 msgid "Twitter URL"
 msgstr ""
 
 #: admin/class-ere-admin.php:910 admin/class-ere-admin.php:1502
-#: admin/class-ere-admin.php:2323 public/templates/account/my-profile.php:352
+#: admin/class-ere-admin.php:2323 public/templates/account/my-profile.php:346
 msgid "Google Plus URL"
 msgstr ""
 
@@ -1658,22 +1658,22 @@ msgid "LinkedIn URL"
 msgstr ""
 
 #: admin/class-ere-admin.php:928 admin/class-ere-admin.php:1520
-#: admin/class-ere-admin.php:2322 public/templates/account/my-profile.php:341
+#: admin/class-ere-admin.php:2322 public/templates/account/my-profile.php:335
 msgid "Pinterest URL"
 msgstr ""
 
 #: admin/class-ere-admin.php:934 admin/class-ere-admin.php:1526
-#: admin/class-ere-admin.php:2321 public/templates/account/my-profile.php:330
+#: admin/class-ere-admin.php:2321 public/templates/account/my-profile.php:324
 msgid "Instagram URL"
 msgstr ""
 
 #: admin/class-ere-admin.php:946 admin/class-ere-admin.php:1472
-#: admin/class-ere-admin.php:2325 public/templates/account/my-profile.php:374
+#: admin/class-ere-admin.php:2325 public/templates/account/my-profile.php:368
 msgid "Vimeo URL"
 msgstr ""
 
 #: admin/class-ere-admin.php:952 admin/class-ere-admin.php:1543
-#: admin/class-ere-admin.php:2324 public/templates/account/my-profile.php:363
+#: admin/class-ere-admin.php:2324 public/templates/account/my-profile.php:357
 msgid "Youtube URL"
 msgstr ""
 
@@ -1744,7 +1744,7 @@ msgstr ""
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:724
 #: includes/shortcodes/class-ere-vcmap.php:832
 #: public/templates/property/edit-property/type.php:15
-#: public/templates/property/property-print.php:322
+#: public/templates/property/property-print.php:345
 #: public/templates/property/submit-property/type.php:15
 #: public/templates/single-property/features.php:130
 msgid "Property Type"
@@ -2298,17 +2298,17 @@ msgstr ""
 msgid "Licenses (For Agent)"
 msgstr ""
 
-#: admin/class-ere-admin.php:2315 public/templates/account/my-profile.php:266
+#: admin/class-ere-admin.php:2315 public/templates/account/my-profile.php:260
 #: public/templates/shortcodes/agency/agency.php:272
 #: public/templates/taxonomy/agency-detail.php:137
 msgid "Fax"
 msgstr ""
 
-#: admin/class-ere-admin.php:2316 public/templates/account/my-profile.php:277
+#: admin/class-ere-admin.php:2316 public/templates/account/my-profile.php:271
 msgid "Website URL"
 msgstr ""
 
-#: admin/class-ere-admin.php:2320 public/templates/account/my-profile.php:319
+#: admin/class-ere-admin.php:2320 public/templates/account/my-profile.php:313
 msgid "Linkedin URL"
 msgstr ""
 
@@ -2471,7 +2471,7 @@ msgstr ""
 #: includes/widgets/class-ere-widget-listing-property-taxonomy.php:39
 #: includes/widgets/class-ere-widget-search-form.php:118
 #: public/templates/property/edit-property/type.php:46
-#: public/templates/property/property-print.php:373
+#: public/templates/property/property-print.php:396
 #: public/templates/property/submit-property/type.php:43
 #: public/templates/single-property/features.php:181
 msgid "Label"
@@ -2494,15 +2494,15 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1385
 #: includes/widgets/class-ere-widget-search-form.php:98
 #: public/templates/loop/property.php:242 public/templates/property/compare.php:235
-#: public/templates/property/property-print.php:195
-#: public/templates/property/property-print.php:358
+#: public/templates/property/property-print.php:218
+#: public/templates/property/property-print.php:381
 #: public/templates/property/search-fields/property_size.php:35
 #: public/templates/shortcodes/property-carousel/property-carousel.php:363
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:236
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:204
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:192
-#: public/templates/shortcodes/property-slider/property-slider.php:291
-#: public/templates/shortcodes/property-slider/property-slider.php:433
+#: public/templates/shortcodes/property-slider/property-slider.php:290
+#: public/templates/shortcodes/property-slider/property-slider.php:432
 #: public/templates/shortcodes/property/property.php:544
 #: public/templates/single-property/features.php:166
 #: public/templates/single-property/floors.php:60
@@ -2534,7 +2534,7 @@ msgid "Garage"
 msgstr ""
 
 #: admin/class-ere-admin.php:2532 admin/class-ere-admin.php:3910
-#: public/templates/property/property-print.php:387
+#: public/templates/property/property-print.php:410
 #: public/templates/single-property/features.php:195
 msgid "Garage Size"
 msgstr ""
@@ -6486,8 +6486,8 @@ msgstr ""
 
 #: includes/smart-framework/fields/border/border.class.php:71
 #: public/templates/archive-property/action.php:18
-#: public/templates/shortcodes/property-gallery/property-gallery.php:265
-#: public/templates/shortcodes/property-gallery/property-gallery.php:280
+#: public/templates/shortcodes/property-gallery/property-gallery.php:268
+#: public/templates/shortcodes/property-gallery/property-gallery.php:283
 msgid "All"
 msgstr ""
 
@@ -6798,11 +6798,11 @@ msgstr ""
 msgid "Settings have changed, you should save them!"
 msgstr ""
 
-#: includes/smart-framework/inc/theme-options.php:304
+#: includes/smart-framework/inc/theme-options.php:305
 msgid "Settings saved"
 msgstr ""
 
-#: includes/smart-framework/inc/theme-options.php:307
+#: includes/smart-framework/inc/theme-options.php:308
 msgid "There has been an error when update options"
 msgstr ""
 
@@ -6935,7 +6935,7 @@ msgid "Select Property Taxonomy:"
 msgstr ""
 
 #: includes/widgets/class-ere-widget-listing-property-taxonomy.php:36
-#: public/templates/property/property-print.php:430
+#: public/templates/property/property-print.php:453
 #: public/templates/property/property-submit.php:88
 #: public/templates/single-property/features.php:83
 msgid "Features"
@@ -7061,73 +7061,69 @@ msgstr ""
 msgid "Number of top agents"
 msgstr ""
 
-#: public/assets/packages/jquery-ui/jquery-ui.min.js:8
-msgid "'"
-msgstr ""
-
-#: public/class-ere-public.php:149 public/class-ere-public.php:256
+#: public/class-ere-public.php:136 public/class-ere-public.php:243
 msgid "Processing, Please wait..."
 msgstr ""
 
-#: public/class-ere-public.php:150
+#: public/class-ere-public.php:137
 msgid "Sending email, Please wait..."
 msgstr ""
 
-#: public/class-ere-public.php:160 public/class-ere-public.php:168
+#: public/class-ere-public.php:147 public/class-ere-public.php:155
 msgid "Sending user info, please wait..."
 msgstr ""
 
-#: public/class-ere-public.php:176
+#: public/class-ere-public.php:163
 msgid "Information!"
 msgstr ""
 
-#: public/class-ere-public.php:177
+#: public/class-ere-public.php:164
 msgid "Only allowed to compare up to 4 properties!"
 msgstr ""
 
-#: public/class-ere-public.php:178
+#: public/class-ere-public.php:165
 msgid "Compare Page Not Found!"
 msgstr ""
 
-#: public/class-ere-public.php:186 public/class-ere-public.php:212
+#: public/class-ere-public.php:173 public/class-ere-public.php:199
 msgid "Valid file formats"
 msgstr ""
 
-#: public/class-ere-public.php:188
+#: public/class-ere-public.php:175
 msgid "Are you sure you want to become an agent."
 msgstr ""
 
-#: public/class-ere-public.php:189
+#: public/class-ere-public.php:176
 msgid "Are you sure you want to leave agent account and comeback normal account."
 msgstr ""
 
-#: public/class-ere-public.php:220
+#: public/class-ere-public.php:207
 msgid "Floor Size Postfix"
 msgstr ""
 
-#: public/class-ere-public.php:221
+#: public/class-ere-public.php:208
 msgid "Floor Bedrooms"
 msgstr ""
 
-#: public/class-ere-public.php:222
+#: public/class-ere-public.php:209
 msgid "Floor Bathrooms"
 msgstr ""
 
-#: public/class-ere-public.php:224
+#: public/class-ere-public.php:211
 msgid "Floor Price Postfix"
 msgstr ""
 
-#: public/class-ere-public.php:225
+#: public/class-ere-public.php:212
 #: public/templates/property/edit-property/floors.php:128
 #: public/templates/property/submit-property/floors.php:110
 msgid "Floor Image"
 msgstr ""
 
-#: public/class-ere-public.php:226
+#: public/class-ere-public.php:213
 msgid "Floor Description"
 msgstr ""
 
-#: public/class-ere-public.php:227
+#: public/class-ere-public.php:214
 #: public/templates/property/edit-property/floors.php:141
 #: public/templates/property/edit-property/media.php:150
 #: public/templates/property/submit-property/floors.php:121
@@ -7135,117 +7131,117 @@ msgstr ""
 msgid "Choose image"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:27
-#: public/partials/account/class-ere-login-register.php:92
+#: public/partials/account/class-ere-login-register.php:26
+#: public/partials/account/class-ere-login-register.php:88
 msgid "The username field is empty."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:31
+#: public/partials/account/class-ere-login-register.php:30
 msgid "The password field is empty."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:35
-#: public/partials/account/class-ere-login-register.php:210
+#: public/partials/account/class-ere-login-register.php:34
+#: public/partials/account/class-ere-login-register.php:205
 msgid "Invalid username"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:53
+#: public/partials/account/class-ere-login-register.php:52
 msgid "Incorrect password."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:63
+#: public/partials/account/class-ere-login-register.php:62
 msgid "Login successful, redirecting..."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:86
+#: public/partials/account/class-ere-login-register.php:83
 msgid "You need to agree with terms & conditions."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:96
+#: public/partials/account/class-ere-login-register.php:92
 msgid "Minimum 3 characters required"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:100
+#: public/partials/account/class-ere-login-register.php:96
 msgid "Please enter a valid account username."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:104
+#: public/partials/account/class-ere-login-register.php:100
 msgid "This username is already registered."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:108
+#: public/partials/account/class-ere-login-register.php:104
 msgid "The email field is empty."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:112
+#: public/partials/account/class-ere-login-register.php:108
 msgid "Invalid email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:116
+#: public/partials/account/class-ere-login-register.php:112
 msgid "This email address is already registered."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:126
+#: public/partials/account/class-ere-login-register.php:122
 msgid "The password field is empty!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:131
+#: public/partials/account/class-ere-login-register.php:127
 msgid "Passwords don't match"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:148
+#: public/partials/account/class-ere-login-register.php:144
 msgid "Your account was created, you can login now!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:150
+#: public/partials/account/class-ere-login-register.php:146
 msgid "A generated password was sent to your email, please check email!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:194
+#: public/partials/account/class-ere-login-register.php:189
 msgid "Enter a username or email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:202
+#: public/partials/account/class-ere-login-register.php:197
 msgid "There is no user registered with that email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:223
+#: public/partials/account/class-ere-login-register.php:218
 msgid "Someone has requested a password reset for the following account:"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:225
+#: public/partials/account/class-ere-login-register.php:220
 #, php-format
 msgid "Username: %s"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:226
+#: public/partials/account/class-ere-login-register.php:221
 msgid "If this was a mistake, just ignore this email and nothing will happen."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:227
+#: public/partials/account/class-ere-login-register.php:222
 msgid "To reset your password, visit the following address:"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:235
+#: public/partials/account/class-ere-login-register.php:230
 #, php-format
 msgid "[%s] Password Reset"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:239
+#: public/partials/account/class-ere-login-register.php:234
 msgid "The email could not be sent."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:239
+#: public/partials/account/class-ere-login-register.php:234
 msgid "Possible reason: your host may have disabled the mail() function."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:242
+#: public/partials/account/class-ere-login-register.php:237
 msgid "Please, Check your email"
 msgstr ""
 
 #: public/partials/account/class-ere-profile.php:19
-#: public/partials/property/class-ere-property.php:88
-#: public/partials/property/class-ere-property.php:133
+#: public/partials/property/class-ere-property.php:86
+#: public/partials/property/class-ere-property.php:131
 msgid "Security check failed!"
 msgstr ""
 
@@ -7522,62 +7518,63 @@ msgid "Never Expires"
 msgstr ""
 
 #: public/partials/payment/class-ere-payment.php:63
-#: public/templates/payment/per-listing-upgrade.php:52
-#: public/templates/payment/per-listing.php:75
+#: public/templates/payment/per-listing-upgrade.php:45
+#: public/templates/payment/per-listing.php:67
 #: public/templates/payment/per-package.php:121
 msgid "Pay with Credit Card"
 msgstr ""
 
 #: public/partials/payment/class-ere-payment.php:64
-msgid "Package Payment"
+#, php-format
+msgid "%s Package Payment"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:145
-#: public/partials/payment/class-ere-payment.php:146
+#: public/partials/payment/class-ere-payment.php:163
+#: public/partials/payment/class-ere-payment.php:164
 msgid "Submission Property"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:260
+#: public/partials/payment/class-ere-payment.php:258
 msgid "Listing payment on "
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:269
+#: public/partials/payment/class-ere-payment.php:267
 msgid "Upgrade to featured listing on "
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:307
+#: public/partials/payment/class-ere-payment.php:301
 msgid "Upgrade to Featured Listing"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:315
+#: public/partials/payment/class-ere-payment.php:309
 msgid "Listing with Featured Payment"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:323
+#: public/partials/payment/class-ere-payment.php:317
 msgid "Listing Payment"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:369
+#: public/partials/payment/class-ere-payment.php:362
 msgid "Membership payment on "
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:408
-#: public/partials/payment/class-ere-payment.php:411
+#: public/partials/payment/class-ere-payment.php:399
+#: public/partials/payment/class-ere-payment.php:402
 msgid "Payment Package"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:705
-#: public/partials/payment/class-ere-payment.php:828
+#: public/partials/payment/class-ere-payment.php:683
+#: public/partials/payment/class-ere-payment.php:803
 msgid "Transaction failed"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:727
-#: public/partials/payment/class-ere-payment.php:845
+#: public/partials/payment/class-ere-payment.php:703
+#: public/partials/payment/class-ere-payment.php:820
 msgid "<strong>Error!</strong> Transaction failed"
 msgstr ""
 
-#: public/partials/payment/class-ere-payment.php:731
-#: public/partials/payment/class-ere-payment.php:850
+#: public/partials/payment/class-ere-payment.php:707
+#: public/partials/payment/class-ere-payment.php:825
 msgid "Error!"
 msgstr ""
 
@@ -7585,76 +7582,76 @@ msgstr ""
 msgid "Security check fails"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:123
+#: public/partials/property/class-ere-property.php:121
 msgid "Image upload failed!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:172
+#: public/partials/property/class-ere-property.php:170
 msgid "Document upload failed!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:616
+#: public/partials/property/class-ere-property.php:612
 msgid "Target Email address is not properly configured!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:628
+#: public/partials/property/class-ere-property.php:624
 #, php-format
 msgid "New message sent by %s using contact form at %s"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:630
+#: public/partials/property/class-ere-property.php:626
 msgid "You have received a message from: "
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:632
+#: public/partials/property/class-ere-property.php:628
 msgid "Phone Number : "
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:635
+#: public/partials/property/class-ere-property.php:631
 msgid "Property Url: "
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:637
+#: public/partials/property/class-ere-property.php:633
 msgid "Additional message is as follows."
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:639
+#: public/partials/property/class-ere-property.php:635
 #, php-format
 msgid "You can contact %s via email %s"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:646
+#: public/partials/property/class-ere-property.php:642
 msgid "Message Sent Successfully!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:648
+#: public/partials/property/class-ere-property.php:644
 msgid "Server Error: WordPress mail function failed!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:687
+#: public/partials/property/class-ere-property.php:682
 msgid "Added"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:690
+#: public/partials/property/class-ere-property.php:685
 msgid "Removed"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:695
+#: public/partials/property/class-ere-property.php:690
 msgid "You are not login"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:873
+#: public/partials/property/class-ere-property.php:867
 #: public/templates/property/search-fields/property_state.php:18
 msgid "All States"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:939
+#: public/partials/property/class-ere-property.php:933
 #: public/templates/property/search-fields/property_city.php:19
 #: public/templates/property/search-fields/property_city.php:24
 msgid "All Cities"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:1006
+#: public/partials/property/class-ere-property.php:1000
 #: public/templates/property/search-fields/property_neighborhood.php:18
 msgid "All Neighborhoods"
 msgstr ""
@@ -7667,13 +7664,13 @@ msgstr ""
 msgid "Save successfully"
 msgstr ""
 
-#: public/partials/property/class-ere-search.php:866
+#: public/partials/property/class-ere-search.php:861
 #: public/templates/property/search-fields/property_price.php:84
 #: public/templates/property/search-fields/property_price.php:87
 msgid "Min Price"
 msgstr ""
 
-#: public/partials/property/class-ere-search.php:874
+#: public/partials/property/class-ere-search.php:869
 #: public/templates/property/search-fields/property_price.php:105
 #: public/templates/property/search-fields/property_price.php:108
 msgid "Max Price"
@@ -7710,78 +7707,78 @@ msgid ""
 "\"_blank\" href=\"%s\">Terms & Conditions</a> first"
 msgstr ""
 
-#: public/templates/account/my-profile.php:95
+#: public/templates/account/my-profile.php:89
 msgid ""
 "Your current account type is set to agent, if you want to remove your agent "
 "account, and return to normal account, you must click the button below"
 msgstr ""
 
-#: public/templates/account/my-profile.php:97
+#: public/templates/account/my-profile.php:91
 msgid ""
 "Your account need to be approved by admin to become an agent, if you want to "
 "return to normal account, you must click the button below"
 msgstr ""
 
-#: public/templates/account/my-profile.php:103
+#: public/templates/account/my-profile.php:97
 msgid "Agent Account"
 msgstr ""
 
-#: public/templates/account/my-profile.php:109
+#: public/templates/account/my-profile.php:103
 msgid "Become an Agent"
 msgstr ""
 
-#: public/templates/account/my-profile.php:114
+#: public/templates/account/my-profile.php:108
 msgid "Remove Agent Account"
 msgstr ""
 
-#: public/templates/account/my-profile.php:133
-#: public/templates/account/my-profile.php:145
+#: public/templates/account/my-profile.php:127
+#: public/templates/account/my-profile.php:139
 #: public/templates/global/dashboard-menu.php:48
 #: public/templates/global/dashboard-menu.php:55
 msgid "User Avatar"
 msgstr ""
 
-#: public/templates/account/my-profile.php:157
+#: public/templates/account/my-profile.php:151
 msgid "Update Profile Picture"
 msgstr ""
 
-#: public/templates/account/my-profile.php:165
+#: public/templates/account/my-profile.php:159
 msgid "First Name"
 msgstr ""
 
-#: public/templates/account/my-profile.php:174
+#: public/templates/account/my-profile.php:168
 msgid "Last Name"
 msgstr ""
 
-#: public/templates/account/my-profile.php:201
+#: public/templates/account/my-profile.php:195
 msgid "About me"
 msgstr ""
 
-#: public/templates/account/my-profile.php:211
+#: public/templates/account/my-profile.php:205
 msgid "Company"
 msgstr ""
 
-#: public/templates/account/my-profile.php:384
+#: public/templates/account/my-profile.php:378
 msgid "Update Profile"
 msgstr ""
 
-#: public/templates/account/my-profile.php:389
+#: public/templates/account/my-profile.php:383
 msgid "Change password"
 msgstr ""
 
-#: public/templates/account/my-profile.php:397
+#: public/templates/account/my-profile.php:391
 msgid "Old Password"
 msgstr ""
 
-#: public/templates/account/my-profile.php:404
+#: public/templates/account/my-profile.php:398
 msgid "New Password "
 msgstr ""
 
-#: public/templates/account/my-profile.php:411
+#: public/templates/account/my-profile.php:405
 msgid "Confirm Password"
 msgstr ""
 
-#: public/templates/account/my-profile.php:420
+#: public/templates/account/my-profile.php:414
 msgid "Update Password"
 msgstr ""
 
@@ -7812,10 +7809,10 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:279
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:243
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:250
-#: public/templates/shortcodes/property-gallery/property-gallery.php:421
+#: public/templates/shortcodes/property-gallery/property-gallery.php:424
 #: public/templates/shortcodes/property-search/property-search.php:458
-#: public/templates/shortcodes/property-slider/property-slider.php:324
-#: public/templates/shortcodes/property-slider/property-slider.php:485
+#: public/templates/shortcodes/property-slider/property-slider.php:323
+#: public/templates/shortcodes/property-slider/property-slider.php:484
 #: public/templates/shortcodes/property/property.php:587
 #: public/templates/widgets/featured-properties/featured-properties.php:187
 #: public/templates/widgets/recent-properties/recent-properties.php:179
@@ -8047,61 +8044,61 @@ msgid "Save"
 msgstr ""
 
 #: public/templates/invoice/invoice-print.php:11
-#: public/templates/property/property-print.php:12
+#: public/templates/property/property-print.php:11
 msgid "Posts ineligible to print!"
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:97
+#: public/templates/invoice/invoice-print.php:127
 #: public/templates/single-invoice/invoice.php:92
 msgid "Invoice ID: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:101
+#: public/templates/invoice/invoice-print.php:131
 #: public/templates/single-invoice/invoice.php:96
 msgid "Date: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:109
+#: public/templates/invoice/invoice-print.php:139
 #: public/templates/single-invoice/invoice.php:104
 msgid "To:"
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:112
+#: public/templates/invoice/invoice-print.php:142
 #: public/templates/single-invoice/invoice.php:107
 msgid "Full name: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:118
+#: public/templates/invoice/invoice-print.php:148
 #: public/templates/single-invoice/invoice.php:113
 msgid "Email: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:124
+#: public/templates/invoice/invoice-print.php:154
 #: public/templates/single-invoice/invoice.php:119
 msgid "From:"
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:127
+#: public/templates/invoice/invoice-print.php:157
 #: public/templates/single-invoice/invoice.php:122
 msgid "Company Name: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:133
+#: public/templates/invoice/invoice-print.php:163
 #: public/templates/single-invoice/invoice.php:128
 msgid "Company Address: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:139
+#: public/templates/invoice/invoice-print.php:169
 #: public/templates/single-invoice/invoice.php:134
 msgid "Phone: "
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:151
+#: public/templates/invoice/invoice-print.php:181
 #: public/templates/single-invoice/invoice.php:146
 msgid "Item Name:"
 msgstr ""
 
-#: public/templates/invoice/invoice-print.php:163
+#: public/templates/invoice/invoice-print.php:193
 #: public/templates/payment/per-package.php:87
 #: public/templates/single-invoice/invoice.php:158
 msgid "Total Price:"
@@ -8216,52 +8213,52 @@ msgstr ""
 msgid "My Order"
 msgstr ""
 
-#: public/templates/payment/per-listing-upgrade.php:23
-#: public/templates/payment/per-listing.php:25
+#: public/templates/payment/per-listing-upgrade.php:16
+#: public/templates/payment/per-listing.php:17
 msgid "Choose Option"
 msgstr ""
 
-#: public/templates/payment/per-listing-upgrade.php:43
-#: public/templates/payment/per-listing.php:66
+#: public/templates/payment/per-listing-upgrade.php:36
+#: public/templates/payment/per-listing.php:58
 #: public/templates/payment/per-package.php:112
 msgid "Pay With Paypal"
 msgstr ""
 
-#: public/templates/payment/per-listing-upgrade.php:65
-#: public/templates/payment/per-listing.php:88
+#: public/templates/payment/per-listing-upgrade.php:58
+#: public/templates/payment/per-listing.php:80
 msgid "Wire transfer"
 msgstr ""
 
-#: public/templates/payment/per-listing-upgrade.php:77
+#: public/templates/payment/per-listing-upgrade.php:70
 #, php-format
 msgid ""
 "Please read <a target=\"_blank\" href=\"%s\"><strong>Terms & Conditions</"
 "strong></a> before click \"Pay Now\""
 msgstr ""
 
-#: public/templates/payment/per-listing-upgrade.php:79
-#: public/templates/payment/per-listing.php:102
+#: public/templates/payment/per-listing-upgrade.php:72
+#: public/templates/payment/per-listing.php:94
 #: public/templates/payment/per-package.php:149
 #: public/templates/property/my-properties.php:303
 msgid "Pay Now"
 msgstr ""
 
-#: public/templates/payment/per-listing.php:32
+#: public/templates/payment/per-listing.php:24
 msgid "Submission standard"
 msgstr ""
 
-#: public/templates/payment/per-listing.php:40
+#: public/templates/payment/per-listing.php:32
 msgid "Submission with featured"
 msgstr ""
 
-#: public/templates/payment/per-listing.php:49
+#: public/templates/payment/per-listing.php:41
 #, php-format
 msgid "Note: Number expire days: <strong>%s day</strong>"
 msgid_plural "Note: Number expire days: <strong>%s days</strong>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/templates/payment/per-listing.php:100
+#: public/templates/payment/per-listing.php:92
 #: public/templates/payment/per-package.php:146
 #, php-format
 msgid ""
@@ -8789,113 +8786,113 @@ msgstr ""
 msgid "Delete this saved search"
 msgstr ""
 
-#: public/templates/property/property-print.php:207
+#: public/templates/property/property-print.php:230
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:250
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:216
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:206
-#: public/templates/shortcodes/property-slider/property-slider.php:301
-#: public/templates/shortcodes/property-slider/property-slider.php:443
+#: public/templates/shortcodes/property-slider/property-slider.php:300
+#: public/templates/shortcodes/property-slider/property-slider.php:442
 #: public/templates/single-property/header.php:110
 msgid "Bedroom"
 msgstr ""
 
-#: public/templates/property/property-print.php:220
+#: public/templates/property/property-print.php:243
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:265
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:229
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:221
-#: public/templates/shortcodes/property-slider/property-slider.php:312
-#: public/templates/shortcodes/property-slider/property-slider.php:454
+#: public/templates/shortcodes/property-slider/property-slider.php:311
+#: public/templates/shortcodes/property-slider/property-slider.php:453
 #: public/templates/single-property/header.php:121
 msgid "Bathroom"
 msgstr ""
 
-#: public/templates/property/property-print.php:250
+#: public/templates/property/property-print.php:273
 #: public/templates/single-agent/agent-info.php:161
 #: public/templates/single-property/location.php:50
 msgid "Address:"
 msgstr ""
 
-#: public/templates/property/property-print.php:258
+#: public/templates/property/property-print.php:281
 #: public/templates/single-property/location.php:58
 msgid "Country:"
 msgstr ""
 
-#: public/templates/property/property-print.php:264
+#: public/templates/property/property-print.php:287
 #: public/templates/single-property/location.php:64
 msgid "Province / State:"
 msgstr ""
 
-#: public/templates/property/property-print.php:270
+#: public/templates/property/property-print.php:293
 msgid "City:"
 msgstr ""
 
-#: public/templates/property/property-print.php:276
+#: public/templates/property/property-print.php:299
 #: public/templates/single-property/location.php:76
 msgid "Neighborhood:"
 msgstr ""
 
-#: public/templates/property/property-print.php:282
+#: public/templates/property/property-print.php:305
 #: public/templates/single-property/location.php:82
 msgid "Postal code / ZIP:"
 msgstr ""
 
-#: public/templates/property/property-print.php:289
+#: public/templates/property/property-print.php:312
 #: public/templates/single-property/features.php:79
 #: public/templates/taxonomy/agency-detail.php:253
 msgid "Overview"
 msgstr ""
 
-#: public/templates/property/property-print.php:328
+#: public/templates/property/property-print.php:351
 #: public/templates/single-property/features.php:136
 msgid "Property status"
 msgstr ""
 
-#: public/templates/property/property-print.php:365
+#: public/templates/property/property-print.php:388
 #: public/templates/single-property/features.php:173
 msgid "Land area"
 msgstr ""
 
-#: public/templates/property/property-print.php:467
+#: public/templates/property/property-print.php:490
 msgid "Size:"
 msgstr ""
 
-#: public/templates/property/property-print.php:476
+#: public/templates/property/property-print.php:499
 msgid "Bedrooms:"
 msgstr ""
 
-#: public/templates/property/property-print.php:484
+#: public/templates/property/property-print.php:507
 msgid "Bathrooms:"
 msgstr ""
 
-#: public/templates/property/property-print.php:492
+#: public/templates/property/property-print.php:515
 msgid "Price:"
 msgstr ""
 
-#: public/templates/property/property-print.php:521
+#: public/templates/property/property-print.php:544
 #: public/templates/property/property-submit.php:100
 #: public/templates/single-agent/agent-info.php:231
 #: public/templates/single-property/contact-agent.php:13
 msgid "Contact"
 msgstr ""
 
-#: public/templates/property/property-print.php:574
+#: public/templates/property/property-print.php:597
 #: public/templates/single-property/contact-agent.php:74
 msgid "Property Seller"
 msgstr ""
 
-#: public/templates/property/property-print.php:575
+#: public/templates/property/property-print.php:598
 #: public/templates/single-property/contact-agent.php:75
 msgid "Seller"
 msgstr ""
 
-#: public/templates/property/property-print.php:578
-#: public/templates/property/property-print.php:603
+#: public/templates/property/property-print.php:601
+#: public/templates/property/property-print.php:626
 #: public/templates/single-property/contact-agent.php:80
 #: public/templates/single-property/contact-agent.php:105
 msgid "Property Agent"
 msgstr ""
 
-#: public/templates/property/property-print.php:710
+#: public/templates/property/property-print.php:733
 #: public/templates/single-property/contact-agent.php:231
 msgid "Name: "
 msgstr ""

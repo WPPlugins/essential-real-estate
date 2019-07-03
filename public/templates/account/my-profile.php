@@ -80,13 +80,7 @@ if (!is_array($hide_user_info_fields)) {
                                 if (!$is_agent) {
                                     if ($user_as_agent == 1) {
                                         $become_agent_terms_condition = ere_get_option('become_agent_terms_condition');
-                                        $message = sprintf(wp_kses(__('If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), array(
-                                            'a' => array(
-                                                'target' => array(),
-                                                'class' => array(),
-                                                'href' => array()
-                                            )
-                                        )), get_permalink($become_agent_terms_condition));
+                                        $message = sprintf(__('If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate'), get_permalink($become_agent_terms_condition));
                                     }
                                 } else {
                                     $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
@@ -102,7 +96,7 @@ if (!is_array($hide_user_info_fields)) {
                                         <div class="jumbotron ere-account-agent">
                                             <h4><?php esc_html_e('Agent Account', 'essential-real-estate'); ?></h4>
 
-                                            <p><?php echo esc_html($message); ?></p>
+                                            <p><?php echo wp_kses_post($message); ?></p>
                                             <?php if (!$is_agent): ?>
                                                 <?php wp_nonce_field('ere_become_agent_ajax_nonce', 'ere_security_become_agent'); ?>
                                                 <button type="button" class="btn btn-primary"

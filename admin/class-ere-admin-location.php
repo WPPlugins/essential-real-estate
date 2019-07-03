@@ -86,11 +86,11 @@ if (!class_exists('ERE_Admin_Location')) {
 
         public function save_property_city_meta( $term_id, $tt_id ){
             if( isset( $_POST['property_city_country'] ) && !empty($_POST['property_city_country']) ){
-                $property_city_country = sanitize_title( $_POST['property_city_country'] );
+                $property_city_country = sanitize_title(wp_unslash($_POST['property_city_country'] ) );
                 add_term_meta( $term_id, 'property_city_country', strtoupper($property_city_country), true );
             }
             if( isset( $_POST['property_city_state'] ) && !empty($_POST['property_city_state']) ){
-                $property_city_state = sanitize_title( $_POST['property_city_state'] );
+                $property_city_state = sanitize_title(wp_unslash($_POST['property_city_state'])  );
                 add_term_meta( $term_id, 'property_city_state', $property_city_state, true );
             }
         }
@@ -134,11 +134,11 @@ if (!class_exists('ERE_Admin_Location')) {
 
         public function update_property_city_meta( $term_id, $tt_id ){
             if( isset( $_POST['property_city_country'] ) && !empty($_POST['property_city_country']) ){
-                $property_city_country = sanitize_title( $_POST['property_city_country'] );
+                $property_city_country = sanitize_title(wp_unslash($_POST['property_city_country'])  );
                 update_term_meta( $term_id, 'property_city_country', strtoupper($property_city_country));
             }
             if( isset( $_POST['property_city_state'] ) && !empty($_POST['property_city_state'])){
-                $property_city_state = sanitize_title( $_POST['property_city_state'] );
+                $property_city_state = sanitize_title( wp_unslash($_POST['property_city_state']) );
                 update_term_meta( $term_id, 'property_city_state', $property_city_state);
             }
         }
@@ -240,15 +240,15 @@ if (!class_exists('ERE_Admin_Location')) {
 
         public function save_property_neighborhood_meta( $term_id, $tt_id ){
             if( isset( $_POST['property_neighborhood_country'] ) && !empty($_POST['property_neighborhood_country']) ){
-                $property_neighborhood_country = sanitize_title( $_POST['property_neighborhood_country'] );
+                $property_neighborhood_country = sanitize_title( wp_unslash($_POST['property_neighborhood_country'] ) );
                 add_term_meta( $term_id, 'property_neighborhood_country', strtoupper($property_neighborhood_country), true );
             }
             if( isset( $_POST['property_neighborhood_state'] ) && !empty($_POST['property_neighborhood_state']) ){
-                $property_neighborhood_state = sanitize_title( $_POST['property_neighborhood_state'] );
+                $property_neighborhood_state = sanitize_title( wp_unslash($_POST['property_neighborhood_state']) );
                 add_term_meta( $term_id, 'property_neighborhood_state', $property_neighborhood_state, true );
             }
             if( isset( $_POST['property_neighborhood_city'] ) && !empty($_POST['property_neighborhood_city']) ){
-                $property_neighborhood_city = sanitize_title( $_POST['property_neighborhood_city'] );
+                $property_neighborhood_city = sanitize_title(wp_unslash($_POST['property_neighborhood_city'])  );
                 add_term_meta( $term_id, 'property_neighborhood_city', $property_neighborhood_city, true );
             }
         }
@@ -312,15 +312,15 @@ if (!class_exists('ERE_Admin_Location')) {
 
         public function update_property_neighborhood_meta( $term_id, $tt_id ){
             if( isset( $_POST['property_neighborhood_country'] ) && !empty($_POST['property_neighborhood_country']) ){
-                $property_neighborhood_country = sanitize_title( $_POST['property_neighborhood_country'] );
+                $property_neighborhood_country = sanitize_title(wp_unslash($_POST['property_neighborhood_country']));
                 update_term_meta( $term_id, 'property_neighborhood_country', strtoupper($property_neighborhood_country));
             }
             if( isset( $_POST['property_neighborhood_state'] ) && !empty($_POST['property_neighborhood_state'])){
-                $property_neighborhood_state = sanitize_title( $_POST['property_neighborhood_state'] );
+                $property_neighborhood_state = sanitize_title(wp_unslash($_POST['property_neighborhood_state'])  );
                 update_term_meta( $term_id, 'property_neighborhood_state', $property_neighborhood_state);
             }
             if( isset( $_POST['property_neighborhood_city'] ) && !empty($_POST['property_neighborhood_city'])){
-                $property_neighborhood_city = sanitize_title( $_POST['property_neighborhood_city'] );
+                $property_neighborhood_city = sanitize_title(wp_unslash($_POST['property_neighborhood_city'])  );
                 update_term_meta( $term_id, 'property_neighborhood_city', $property_neighborhood_city);
             }
         }

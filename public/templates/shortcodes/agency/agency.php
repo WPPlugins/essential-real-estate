@@ -33,7 +33,7 @@ $args = array(
 );
 
 if (isset ($_GET['keyword'])) {
-	$keyword = trim($_GET['keyword']);
+	$keyword = ere_clean(wp_unslash($_GET['keyword']));
 	$q1 = get_categories(array(
 		'fields' => 'ids',
 		'taxonomy'      => 'agency',

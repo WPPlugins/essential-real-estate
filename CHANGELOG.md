@@ -1,5 +1,11 @@
 Changelog
 =========
+#### 1.7.2 - July 03, 2019
+** Fix: Reflected XSS
+** Fix: Payment Stripe
+** Fix: Remove CURL code
+** Fix: Remove javascript jquery-ui
+** Update: javascript isotope to version 3.0.6
 #### 1.7.1 - June 29, 2019
 ** Fix: Reflected XSS
 #### 1.7.0 - April 1, 2019

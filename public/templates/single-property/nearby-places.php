@@ -72,7 +72,7 @@ wp_enqueue_script('google-map');
             settingMap: function () {
                 var map, lat = "<?php echo esc_html($lat) ?>", lng = "<?php echo esc_html($lng) ?>", infowindow, i;
                 var bounds = new google.maps.LatLngBounds();
-                var map_icons_path_marker = '<?php echo esc_url($map_icons_path_marker) ?>';
+                var map_icons_path_marker = '<?php echo esc_url_raw($map_icons_path_marker) ?>';
                 var PlaceArray = [<?php echo wp_kses_post($PlaceArray); ?>];
                 var PlacePlaceArray = '<?php echo esc_js($nearby_places_field_type); ?>'.split(',');
                 var PlaceLabelArray = '<?php echo esc_js($nearby_places_field_label); ?>'.split(',');

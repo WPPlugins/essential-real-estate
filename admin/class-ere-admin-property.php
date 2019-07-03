@@ -386,12 +386,12 @@ if (!class_exists('ERE_Admin_Property')) {
                 }
                 if(isset($_GET['property_author']) && $_GET['property_author'] != '')
                 {
-                    $q_vars['author_name'] = $_GET['property_author'];
+                    $q_vars['author_name'] = ere_clean(wp_unslash($_GET['property_author']));
                 }
                 if(isset($_GET['property_identity']) && $_GET['property_identity'] != '')
                 {
                     $q_vars['meta_key'] = ERE_METABOX_PREFIX.'property_identity';
-                    $q_vars['meta_value'] =  $_GET['property_identity'];
+                    $q_vars['meta_value'] = ere_clean(wp_unslash($_GET['property_identity']));
                     $q_vars['meta_compare'] = '=';
                 }
             }

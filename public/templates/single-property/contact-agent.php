@@ -209,7 +209,7 @@ if ( $agent_display_option != 'no'):
 					<?php if ( ! empty( $agent_website_url ) ): ?>
 						<div class="agent-website">
 							<i class="fa fa-link"></i>
-							<a href="<?php echo esc_url( $agent_website_url ); ?>"><?php echo esc_url( $agent_website_url ); ?></a>
+							<a href="<?php echo esc_url( $agent_website_url ); ?>"><?php echo esc_html( $agent_website_url ); ?></a>
 						</div>
 					<?php endif; ?>
 				</div>

@@ -185,7 +185,7 @@ if (!class_exists('ERE_Invoice_Admin')) {
                 ?>
                 <select name="invoice_status">
                     <option value=""><?php _e('All Status', 'essential-real-estate'); ?></option>
-                    <?php $current_v = isset($_GET['invoice_status'])? $_GET['invoice_status']:'';
+                    <?php $current_v = isset($_GET['invoice_status'])? ere_clean(wp_unslash($_GET['invoice_status'])) :'';
                     foreach ($values as $value => $label) {
                         printf
                         (
@@ -208,7 +208,7 @@ if (!class_exists('ERE_Invoice_Admin')) {
                 ?>
                 <select name="invoice_payment_method">
                     <option value=""><?php _e('All Payment Methods', 'essential-real-estate'); ?></option>
-                    <?php $current_v = isset($_GET['invoice_payment_method'])? $_GET['invoice_payment_method']:'';
+                    <?php $current_v = isset($_GET['invoice_payment_method'])? ere_clean(wp_unslash($_GET['invoice_payment_method'])) : '';
                     foreach ($values as $value => $label) {
                         printf
                         (
@@ -228,11 +228,11 @@ if (!class_exists('ERE_Invoice_Admin')) {
                     'Upgrade_To_Featured'=>esc_html__('Upgrade to Featured','essential-real-estate'),
                     'Listing_With_Featured'=>esc_html__('Listing with Featured','essential-real-estate'),
                 );
-                $invoice_user = isset($_GET['invoice_user'])? $_GET['invoice_user']:'';
+                $invoice_user = isset($_GET['invoice_user'])? ere_clean(wp_unslash($_GET['invoice_user'])) :'';
                 ?>
                 <select name="invoice_payment_type">
                     <option value=""><?php _e('All Payment Types', 'essential-real-estate'); ?></option>
-                    <?php $current_v = isset($_GET['invoice_payment_type'])? $_GET['invoice_payment_type']:'';
+                    <?php $current_v = isset($_GET['invoice_payment_type'])? ere_clean(wp_unslash($_GET['invoice_payment_type'])) :'';
                     foreach ($values as $value => $label) {
                         printf
                         (
@@ -258,9 +258,11 @@ if (!class_exists('ERE_Invoice_Admin')) {
             $q_vars    = &$query->query_vars;$filter_arr=array();
             if ($pagenow == 'edit.php' && isset($q_vars['post_type']) && $q_vars['post_type'] == $post_type)
             {
-                if(isset($_GET['invoice_user']) && $_GET['invoice_user'] != '')
+                $invoice_user = isset($_GET['invoice_user']) ? ere_clean(wp_unslash($_GET['invoice_user'])) : '';
+
+                if($invoice_user !== '')
                 {
-                    $user = get_user_by('login',$_GET['invoice_user']);
+                    $user = get_user_by('login',$invoice_user);
                     $user_id=-1;
                     if($user)
                     {
@@ -272,10 +274,13 @@ if (!class_exists('ERE_Invoice_Admin')) {
                         'compare' => 'IN',
                     );
                 }
-                if(isset($_GET['invoice_status']) && $_GET['invoice_status'] != '')
+
+                $_invoice_status = isset($_GET['invoice_status']) ? ere_clean(wp_unslash($_GET['invoice_status'])) : '';
+
+                if($_invoice_status !== '')
                 {
                     $invoice_status=0;
-                    if($_GET['invoice_status']=='paid')
+                    if($_invoice_status == 'paid')
                     {
                         $invoice_status=1;
                     }
@@ -285,17 +290,21 @@ if (!class_exists('ERE_Invoice_Admin')) {
                         'compare' => '=',
                     );
                 }
-                if(isset($_GET['invoice_payment_method']) && $_GET['invoice_payment_method'] != '') {
+
+                $invoice_payment_method = isset($_GET['invoice_payment_method']) ? ere_clean(wp_unslash($_GET['invoice_payment_method'])) : '';
+
+                if($invoice_payment_method !== '') {
                     $filter_arr[] = array(
                         'key' => ERE_METABOX_PREFIX . 'invoice_payment_method',
-                        'value' => $_GET['invoice_payment_method'],
+                        'value' => $invoice_payment_method,
                         'compare' => '=',
                     );
                 }
-                if(isset($_GET['invoice_payment_type']) && $_GET['invoice_payment_type'] != '') {
+                $invoice_payment_type = isset($_GET['invoice_payment_type']) ? ere_clean(wp_unslash($_GET['invoice_payment_type'])) : '';
+                if($invoice_payment_type !== '') {
                     $filter_arr[] = array(
                         'key' => ERE_METABOX_PREFIX . 'invoice_payment_type',
-                        'value' => $_GET['invoice_payment_type'],
+                        'value' => $invoice_payment_type,
                         'compare' => '=',
                     );
                 }

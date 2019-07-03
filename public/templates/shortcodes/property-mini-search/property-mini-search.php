@@ -16,8 +16,8 @@ extract(shortcode_atts(array(
     'status_enable' => 'true',
     'el_class' => '',
 ), $atts));
-$request_address = isset($_GET['address']) ? $_GET['address'] : '';
-$request_status = isset($_GET['status']) ? $_GET['status'] : '';
+$request_address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address']))  : '';
+$request_status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : '';
 
 $wrapper_class='ere-mini-search-properties clearfix';
 $wrapper_classes = array(

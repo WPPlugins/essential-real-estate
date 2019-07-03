@@ -149,10 +149,10 @@ if (!class_exists('ERE_Setup_Admin')) {
          */
         public function setup_page()
         {
-            $step = !empty($_GET['step']) ? absint($_GET['step']) : 1;
+            $step = !empty($_GET['step']) ? absint(wp_unslash($_GET['step'])) : 1;
             if (3 === $step && !empty($_POST)) {
-                $create_pages = isset($_POST['ere-create-page']) ? $_POST['ere-create-page'] : array();
-                $page_titles = isset($_POST['ere-page-title']) ? $_POST['ere-page-title'] : array();
+                $create_pages = isset($_POST['ere-create-page']) ? ere_clean(wp_unslash($_POST['ere-create-page']))  : array();
+                $page_titles = isset($_POST['ere-page-title']) ? ere_clean(wp_unslash($_POST['ere-page-title']))  : array();
                 $pages_to_create = array(
                     'submit_property' => '[ere_submit_property]',
                     'my_properties' => '[ere_my_properties]',

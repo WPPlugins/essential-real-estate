@@ -25,11 +25,11 @@ if (!$allow_submit) {
     echo ere_get_template_html('global/access-denied.php', array('type' => 'not_permission'));
     return;
 }
-$request_new_id = isset($_GET['new_id']) ? $_GET['new_id'] : '';
+$request_new_id = isset($_GET['new_id']) ? ere_clean(wp_unslash($_GET['new_id'])) : '';
 if (!empty($request_new_id)) {
     ere_get_template('property/property-submitted.php', array('property' => get_post($request_new_id), 'action' => 'new'));
 }
-$request_edit_id = isset($_GET['edit_id']) ? $_GET['edit_id'] : '';
+$request_edit_id = isset($_GET['edit_id']) ? ere_clean(wp_unslash($_GET['edit_id']))  : '';
 if (!empty($request_edit_id)) {
     ere_get_template('property/property-submitted.php', array('property' => get_post($request_edit_id), 'action' => 'edit'));
 }
@@ -111,7 +111,7 @@ $user_id = $current_user->ID;
                             <div class="form-group">
                                 <?php
                                 if (!empty($_REQUEST['post_status'])):
-                                    $post_status = sanitize_title($_REQUEST['post_status']); ?>
+                                    $post_status = sanitize_title(wp_unslash($_REQUEST['post_status'])); ?>
                                     <input type="hidden" name="post_status"
                                            value="<?php echo esc_attr($post_status); ?>"/>
                                 <?php endif; ?>

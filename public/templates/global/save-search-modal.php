@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         <input type="hidden" name="action" value='ere_save_search_ajax'>
                         <input type="hidden" name="ere_save_search_ajax"
                                value="<?php echo wp_create_nonce('ere_save_search_nonce_field') ?>">
-                        <small id="parameters" class="form-text text-muted"><?php echo sprintf(esc_html__('Parameters: %s','essential-real-estate'),esc_html($parameters)); ?></small>
+                        <small id="parameters" class="form-text text-muted"><?php echo wp_kses_post(sprintf(esc_html__('Parameters: %s','essential-real-estate'),$parameters)) ; ?></small>
                     </div>
                 </form>
             </div>

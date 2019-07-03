@@ -64,8 +64,8 @@ if (!class_exists('ERE_Shortcode_Property')) {
 		{
 			if (!empty($_REQUEST['action']) && !empty($_REQUEST['_wpnonce']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'ere_my_properties_actions')) {
 				$ere_profile=new ERE_Profile();
-				$action = sanitize_title($_REQUEST['action']);
-				$property_id = absint($_REQUEST['property_id']);
+				$action = sanitize_title(wp_unslash($_REQUEST['action']));
+				$property_id = absint(wp_unslash($_REQUEST['property_id']));
 				global $current_user;
 				wp_get_current_user();
 				$user_id = $current_user->ID;
@@ -256,7 +256,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 
 			// If doing an action, show conditional content if needed....
 			if (!empty($_REQUEST['action'])) {
-				$action = sanitize_title($_REQUEST['action']);
+				$action = sanitize_title(wp_unslash($_REQUEST['action']));
 				if (has_action('ere_my_properties_content_' . $action)) {
 					do_action('ere_my_properties_content_' . $action, $atts);
 					return ob_get_clean();
@@ -266,10 +266,10 @@ if (!class_exists('ERE_Shortcode_Property')) {
 				$post_status = array('publish', 'expired', 'pending', 'hidden');
 			}
 			if (!empty($_REQUEST['post_status'])) {
-				$post_status = sanitize_title($_REQUEST['post_status']);
+				$post_status = sanitize_title(wp_unslash($_REQUEST['post_status']));
 			}
 			if (!empty($_REQUEST['property_status'])) {
-				$property_status = sanitize_title($_REQUEST['property_status']);
+				$property_status = sanitize_title(wp_unslash($_REQUEST['property_status']));
 				$tax_query[] = array(
 					'taxonomy' => 'property-status',
 					'field' => 'slug',
@@ -277,7 +277,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 				);
 			}
 			if (!empty($_REQUEST['property_identity'])) {
-				$property_identity = sanitize_text_field($_REQUEST['property_identity']);
+				$property_identity = sanitize_text_field(wp_unslash($_REQUEST['property_identity']));
 				$meta_query[] = array(
 					'key' => ERE_METABOX_PREFIX. 'property_identity',
 					'value' => $property_identity,
@@ -287,7 +287,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 			}
 
 			if (!empty($_REQUEST['title'])) {
-				$title = sanitize_text_field($_REQUEST['title']);
+				$title = sanitize_text_field(wp_unslash($_REQUEST['title']));
 			}
 			$query_args=array(
 				'post_type' => 'property',
@@ -390,9 +390,9 @@ if (!class_exists('ERE_Shortcode_Property')) {
 		 */
 		public function my_save_search_handler()
 		{
-			if (!empty($_REQUEST['action']) && !empty($_REQUEST['_wpnonce']) && wp_verify_nonce($_REQUEST['_wpnonce'], 'ere_my_save_search_actions')) {
-				$action = sanitize_title($_REQUEST['action']);
-				$save_id = absint($_REQUEST['save_id']);
+			if (!empty($_REQUEST['action']) && !empty($_REQUEST['_wpnonce']) && wp_verify_nonce(ere_clean(wp_unslash($_REQUEST['_wpnonce'])), 'ere_my_save_search_actions')) {
+				$action = sanitize_title(wp_unslash($_REQUEST['action']));
+				$save_id = absint(wp_unslash($_REQUEST['save_id']));
 				global $current_user;
 				wp_get_current_user();
 				$user_id = $current_user->ID;
