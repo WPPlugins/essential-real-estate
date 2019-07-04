@@ -267,18 +267,19 @@ if (!class_exists('ERE_Public')) {
             wp_register_script('stripe-checkout','https://checkout.stripe.com/checkout.js',array(),null,true);
 
             $cdn_bootstrap_css = ere_get_option('cdn_bootstrap_css', '');
-            $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/css/bootstrap.min.css';
             if (!empty($cdn_bootstrap_css)) {
-                $url_bootstrap = $cdn_bootstrap_css;
+                wp_register_style('bootstrap', $cdn_bootstrap_css);
+            } else {
+                wp_register_style('bootstrap', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/css/bootstrap.min.css',array(),'3.4.1');
             }
-            wp_register_style('bootstrap', $url_bootstrap);
 
             $cdn_bootstrap_js = ere_get_option('cdn_bootstrap_js', '');
-            $url_bootstrap = ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js';
             if (!empty($cdn_bootstrap_css)) {
-                $url_bootstrap = $cdn_bootstrap_js;
+                wp_register_script('bootstrap', $cdn_bootstrap_js, array('jquery'),null,true);
+            } else {
+                wp_register_script('bootstrap', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js', array('jquery'),'3.4.1',true);
             }
-            wp_register_script('bootstrap', $url_bootstrap, array('jquery'),null,true);
+
 
 
             $url_font_awesome = ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css';

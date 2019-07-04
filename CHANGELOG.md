@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 1.7.3 - July 04, 2019
+** Update bootstrap to version 3.4.1
 #### 1.7.2 - July 03, 2019
 ** Fix: Reflected XSS
 ** Fix: Payment Stripe
