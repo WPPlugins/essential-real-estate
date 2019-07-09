@@ -18,7 +18,7 @@ global $property_data, $property_meta_data, $hide_property_fields;
         <div class="property-fields property-title">
             <div class="form-group">
                 <input type="text" id="property_title" class="form-control" name="property_title"
-                       value="<?php echo esc_attr($property_data->post_title); ?>"/>
+                       value="<?php print sanitize_text_field($property_data->post_title); ?>"/>
             </div>
         </div>
     </div>

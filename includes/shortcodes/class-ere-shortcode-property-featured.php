@@ -14,8 +14,6 @@ if (!class_exists('ERE_Shortcode_Property_Featured')) {
 		 */
 		public static function output( $atts )
 		{
-			wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_featured');
-
 			return ere_get_template_html('shortcodes/property-featured/property-featured.php', array('atts' => $atts));
 		}
 	}

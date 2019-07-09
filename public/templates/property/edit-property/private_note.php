@@ -21,7 +21,7 @@ global $property_meta_data;
                 name="private_note"
                 rows="4"
                 id="private_note"
-                class="form-control"><?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'private_note'] ) ) { echo esc_textarea( $property_meta_data[ERE_METABOX_PREFIX. 'private_note'][0] ); } ?></textarea>
+                class="form-control"><?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'private_note'] ) ) { echo sanitize_text_field( $property_meta_data[ERE_METABOX_PREFIX. 'private_note'][0] ); } ?></textarea>
         </div>
     </div>
 </div>

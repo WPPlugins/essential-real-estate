@@ -8,21 +8,7 @@ if (!class_exists('ERE_Invoice')) {
      */
     class ERE_Invoice
     {
-	    /*
-		 * loader instances
-		 */
-	    private static $_instance;
-
-	    public static function getInstance()
-	    {
-		    if (self::$_instance == null) {
-			    self::$_instance = new self();
-		    }
-
-		    return self::$_instance;
-	    }
-
-	    /**
+        /**
          * Get total my invoice
          * @return int
          */
@@ -55,13 +41,12 @@ if (!class_exists('ERE_Invoice')) {
          * @param string $payer_id
          * @return int|WP_Error
          */
-        public function insert_invoice( $payment_type, $item_id, $user_id,$payment_for, $payment_method,$paid=0,$payment_id='',$payer_id='', $package_id = 0 ) {
+        public function insert_invoice( $payment_type, $item_id, $user_id,$payment_for, $payment_method,$paid=0,$payment_id='',$payer_id='' ) {
             $price_per_submission = ere_get_option('price_per_listing','0');
             $price_per_submission      = floatval( $price_per_submission );
 
-            $price_featured_submission = apply_filters('ere_insert_invoice_price_featured_submission',ere_get_option('price_featured_listing','0'),$package_id) ;
-            $price_featured_submission =  floatval( $price_featured_submission );
-
+            $price_featured_submission = ere_get_option('price_featured_listing','0');
+            $price_featured_submission = floatval( $price_featured_submission );
             $total_money=0;
             if( $payment_type != 'Package' ) {
                 if( $payment_for ==3 ) {
@@ -84,11 +69,8 @@ if (!class_exists('ERE_Invoice')) {
                     $total_money = get_post_meta( $item_id,ERE_METABOX_PREFIX. 'package_price', true);
                 }
             }
-
-	        $total_money = apply_filters('ere_invoice_total_money', $total_money, $payment_type, $item_id, $payment_for, $payment_method);
-
             $time = time();
-            $invoice_date = gmdate('Y-m-d H:i:s', $time);
+            $invoice_date = date('Y-m-d H:i:s', $time);
 
             $ere_meta = array();
             $ere_meta['invoice_item_id'] = $item_id;
@@ -99,7 +81,6 @@ if (!class_exists('ERE_Invoice')) {
             $ere_meta['invoice_payment_method'] = $payment_method;
             $ere_meta['trans_payment_id'] = $payment_id;
             $ere_meta['trans_payer_id'] = $payer_id;
-	        $ere_meta = apply_filters('ere_invoice_meta',$ere_meta,$package_id);
             $args = array(
                 'post_title'	=> 'Invoice',
                 'post_status'	=> 'publish',
@@ -180,7 +161,7 @@ if (!class_exists('ERE_Invoice')) {
                     return esc_html__('Listing with Featured','essential-real-estate');
                     break;
                 default:
-                    return apply_filters('ere_get_invoice_payment_type', $payment_type);
+                    return '';
             }
         }
 
@@ -188,26 +169,24 @@ if (!class_exists('ERE_Invoice')) {
          * @param $payment_method
          * @return string
          */
-	    public static function get_invoice_payment_method($payment_method){
-		    $payment_text = '';
-		    switch ($payment_method) {
-			    case 'Paypal':
-				    $payment_text = esc_html__('Paypal','essential-real-estate');
-				    break;
-			    case 'Stripe':
-				    $payment_text = esc_html__('Stripe','essential-real-estate');
-				    break;
-			    case 'Wire_Transfer':
-				    $payment_text = esc_html__('Wire Transfer','essential-real-estate');
-				    break;
-			    case 'Free_Package':
-				    $payment_text = esc_html__('Free Package','essential-real-estate');
-				    break;
-		    }
-		    return apply_filters('ere_get_invoice_payment_method', $payment_text, $payment_method);
-	    }
-
-
+        public static function get_invoice_payment_method($payment_method){
+            switch ($payment_method) {
+                case 'Paypal':
+                    return esc_html__('Paypal','essential-real-estate');
+                    break;
+                case 'Stripe':
+                    return esc_html__('Stripe','essential-real-estate');
+                    break;
+                case 'Wire_Transfer':
+                    return esc_html__('Wire Transfer','essential-real-estate');
+                    break;
+                case 'Free_Package':
+                    return esc_html__('Free Package','essential-real-estate');
+                    break;
+                default:
+                    return '';
+            }
+        }
         /**
          * Print Invoice
          */
@@ -215,25 +194,11 @@ if (!class_exists('ERE_Invoice')) {
             if ( ! isset( $_POST['invoice_id'] ) || ! is_numeric( $_POST['invoice_id'] ) ) {
                 return;
             }
-            $nonce = isset($_POST['nonce']) ? ere_clean(wp_unslash($_POST['nonce'])) : '';
-            if (!wp_verify_nonce($nonce,'ere_print_invoice')) {
-                return;
-            }
-
-            $invoice_id = absint(ere_clean(wp_unslash($_POST['invoice_id'])) ) ;
-            // Only owner of invoice or user can edit invoice
-            if (get_post_type($invoice_id) !== 'invoice') {
-                return;
-            }
-            $invoice_user_id = $this->get_invoice_meta($invoice_id, 'invoice_user_id');
-            if ((absint($invoice_user_id) !== get_current_user_id() || !is_user_logged_in()) && !current_user_can('edit_post', $invoice_id)) {
-                return;
-            }
-
+            $invoice_id = absint(wp_unslash($_POST['invoice_id'])) ;
             $isRTL = 'false';
             if(isset( $_POST['isRTL'] ))
             {
-                $isRTL = ere_clean(wp_unslash($_POST['isRTL'])) ;
+                $isRTL = $_POST['isRTL'];
             }
             ere_get_template( 'invoice/invoice-print.php', array('invoice_id'=>intval($invoice_id), 'isRTL'=>$isRTL));
             wp_die();

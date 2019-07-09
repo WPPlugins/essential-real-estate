@@ -47,53 +47,40 @@ class ERE_Background_Emailer extends WP_Background_Process {
 
 	protected function task( $callback ) {
 		if ( isset($callback['email'] ) ) {
+			//error_log(json_encode($callback));
 			try {
 				$email=$callback['email'];
 				$email_type=$callback['email_type'];
-				$args = isset($callback['args']) ? $callback['args'] : array();
-				if (!is_array($args)) {
-					$args = array();
-				}
-
-				if (isset($args['user_lang']) && $args['user_lang']) {
+				$args = $callback['args'];
+				if ($args['user_lang']) {
 					do_action( 'wpml_switch_language', $args['user_lang'] );
 				}
 
-				$email_enable = ere_get_option("{$email_type}_enable",'1');
-				if ($email_enable == '1') {
-					$message = ere_get_option($email_type, '');
-					$message =wpautop($message);
-					$subject = ere_get_option('subject_' . $email_type, '');
+				$message = ere_get_option($email_type, '');
+				$message =wpautop($message);
+				$subject = ere_get_option('subject_' . $email_type, '');
 
-					if (function_exists('icl_translate')) {
-						$message = icl_translate('essential-real-estate', 'ere_email_' . $message, $message);
-						$subject = icl_translate('essential-real-estate', 'ere_email_subject_' . $subject, $subject);
-					}
-					$args ['website_url'] = get_option('siteurl');
-					$args ['website_name'] = get_option('blogname');
-					$args ['user_email'] = $email;
-
-					$user = get_user_by('email', $email);
-					if (is_a($user, 'WP_User')) {
-						$args ['username'] = $user->user_login;
-					}
-
-					foreach ($args as $key => $val) {
-						if ($val === null) {
-							continue;
-						}
-						$subject = str_replace('%' . $key, $val, $subject);
-						$message = str_replace('%' . $key, $val, $message);
-					}
-					$headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
-					@wp_mail(
-						$email,
-						$subject,
-						$message,
-						$headers
-					);
+				if (function_exists('icl_translate')) {
+					$message = icl_translate('essential-real-estate', 'ere_email_' . $message, $message);
+					$subject = icl_translate('essential-real-estate', 'ere_email_subject_' . $subject, $subject);
 				}
+				$args ['website_url'] = get_option('siteurl');
+				$args ['website_name'] = get_option('blogname');
+				$args ['user_email'] = $email;
+				$user = get_user_by('email', $email);
+				$args ['username'] = $user->user_login;
 
+				foreach ($args as $key => $val) {
+					$subject = str_replace('%' . $key, $val, $subject);
+					$message = str_replace('%' . $key, $val, $message);
+				}
+				$headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
+				@wp_mail(
+					$email,
+					$subject,
+					$message,
+					$headers
+				);
 			} catch ( Exception $e ) {
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					trigger_error( 'Transactional email triggered fatal error', E_USER_WARNING );

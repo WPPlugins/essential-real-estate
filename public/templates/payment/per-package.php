@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $current_user;
 $current_user = wp_get_current_user();
 $user_id = $current_user->ID;
-$package_id = isset($_GET['package_id']) ? sanitize_text_field(wp_unslash($_GET['package_id']))  : '';
+$package_id = isset($_GET['package_id']) ? $_GET['package_id'] : '';
 $user_package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user_id);
 $ere_profile=new ERE_Profile();
 $check_package=$ere_profile->user_package_available($user_id);
@@ -47,15 +47,15 @@ $select_packages_link = ere_get_permalink('packages');
 ?>
 <div class="row">
     <div class="col-md-4 col-sm-6">
-        <div class="ere-payment-for card ere-card ere-package-item">
-            <div class="card-header"><h5 class="card-title m-0"><?php esc_html_e('Selected Package', 'essential-real-estate'); ?></h5></div>
-            <ul class="list-group p-0">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <?php esc_html_e('Package', 'essential-real-estate'); ?>
-                    <span class="badge"><?php echo esc_html(get_the_title($package_id)) ; ?></span>
+        <div class="ere-payment-for panel panel-default">
+            <div
+                class="ere-package-title panel-heading"><?php esc_html_e('Selected Package', 'essential-real-estate'); ?></div>
+            <ul class="list-group">
+                <li class="list-group-item">
+                    <span
+                        class="badge"><?php echo get_the_title($package_id); ?></span><?php esc_html_e('Package', 'essential-real-estate'); ?>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <?php esc_html_e('Package Time:', 'essential-real-estate'); ?>
+                <li class="list-group-item">
             <span
                 class="badge"><?php if($package_unlimited_time==1)
                 {
@@ -65,29 +65,29 @@ $select_packages_link = ere_get_permalink('packages');
                 {
                     echo esc_html($package_billing_frquency) . ' ' . ERE_Package::get_time_unit($package_time_unit);
                 }
-                ?></span>
-
+                ?></span><?php esc_html_e('Package Time:', 'essential-real-estate'); ?>
 
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <?php esc_html_e('Listing Included:', 'essential-real-estate'); ?>
+                <li class="list-group-item">
         <span class="badge"><?php if ($package_unlimited_listing == 1) {
                 esc_html_e('Unlimited', 'essential-real-estate');
             } else {
                 echo esc_html($package_listings);
-            } ?></span>
+            } ?></span><?php esc_html_e('Listing Included:', 'essential-real-estate'); ?>
 
 
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <?php esc_html_e('Featured Listing Included:', 'essential-real-estate'); ?>
-            <span class="badge"> <?php echo esc_html($package_featured_listings); ?></span>
+                <li class="list-group-item">
+            <span
+                class="badge"> <?php echo esc_html($package_featured_listings); ?></span><?php esc_html_e('Featured Listing Included:', 'essential-real-estate'); ?>
+
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <?php esc_html_e('Total Price:', 'essential-real-estate'); ?>
-            <span class="badge"><?php echo wp_kses_post(ere_get_format_money($package_price)) ; ?></span>
+                <li class="list-group-item">
+            <span
+                class="badge"><?php echo ere_get_format_money($package_price); ?></span><?php esc_html_e('Total Price:', 'essential-real-estate'); ?>
+
                 </li>
-                <li class="list-group-item d-flex justify-content-center align-items-center text-center">
+                <li class="list-group-item text-center">
                     <a class="btn btn-default"
                        href="<?php echo esc_url($select_packages_link); ?>"><?php esc_html_e('Change Package', 'essential-real-estate'); ?></a>
                 </li>
@@ -96,7 +96,7 @@ $select_packages_link = ere_get_permalink('packages');
     </div>
     <div class="col-md-8 col-sm-6">
         <?php if(($package_id==$user_package_id) && $check_package==1):?>
-            <div class="alert alert-warning" role="alert"><?php /* translators: %s: package title. */ echo esc_html(sprintf( __( 'You currently have "%s" package. The package hasn\'t expired yet, so you cannot buy it at this time. If you would like, you can buy another package.', 'essential-real-estate' ), $package_title)) ; ?></div>
+            <div class="alert alert-warning" role="alert"><?php echo sprintf( __( 'You currently have "%s" package. The package hasn\'t expired yet, so you cannot buy it at this time. If you would like, you can buy another package.', 'essential-real-estate' ), $package_title); ?></div>
         <?php else:?>
         <?php if ($package_price > 0): ?>
             <div class="ere-payment-method-wrap">
@@ -139,12 +139,11 @@ $select_packages_link = ere_get_permalink('packages');
                         echo wpautop($html_info); ?>
                     </div>
                 <?php endif; ?>
-	            <?php do_action('ere_select_payment_method', 0) ?>
             </div>
         <?php endif; ?>
         <input type="hidden" name="ere_package_id" value="<?php echo esc_attr($package_id); ?>">
 
-        <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php /* translators: %s: link terms & conditions of page . */ echo wp_kses(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'),get_permalink($terms_conditions)), $allowed_html); ?></p>
+        <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php echo sprintf(wp_kses(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'), $allowed_html), get_permalink($terms_conditions)); ?></p>
         <?php if ($package_price > 0): ?>
             <button id="ere_payment_package" type="submit"
                     class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>

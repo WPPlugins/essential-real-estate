@@ -1,4 +1,15 @@
 <?php
+/**
+ * WooCommerce Widget Functions
+ *
+ * Widget related functions and widget registration.
+ *
+ * @author 		WooThemes
+ * @category 	Core
+ * @package 	WooCommerce/Functions
+ * @version     2.3.0
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
