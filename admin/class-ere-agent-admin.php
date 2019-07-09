@@ -165,7 +165,6 @@ if (!class_exists('ERE_Agent_Admin')) {
                 $agent_office_address = isset($_POST[ERE_METABOX_PREFIX . 'agent_office_address']) ? sanitize_text_field($_POST[ERE_METABOX_PREFIX . 'agent_office_address']) : '';
                 $agent_facebook_url = isset($_POST[ERE_METABOX_PREFIX . 'agent_facebook_url']) ? esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_facebook_url']) : '';
                 $agent_twitter_url = isset($_POST[ERE_METABOX_PREFIX . 'agent_twitter_url']) ? esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_twitter_url']) : '';
-                $agent_googleplus_url = isset($_POST[ERE_METABOX_PREFIX . 'agent_googleplus_url']) ? esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_googleplus_url']) : '';
                 $agent_linkedin_url = isset($_POST[ERE_METABOX_PREFIX . 'agent_linkedin_url']) ?  esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_linkedin_url']) : '';
                 $agent_pinterest_url = isset($_POST[ERE_METABOX_PREFIX . 'agent_pinterest_url']) ? esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_pinterest_url']) : '';
                 $agent_instagram_url = isset($_POST[ERE_METABOX_PREFIX . 'agent_instagram_url']) ? esc_url_raw($_POST[ERE_METABOX_PREFIX . 'agent_instagram_url']) : '';
@@ -191,7 +190,6 @@ if (!class_exists('ERE_Agent_Admin')) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_twitter_url', $agent_twitter_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_linkedin_url', $agent_linkedin_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_vimeo_url', $agent_vimeo_url);
-                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_googleplus_url', $agent_googleplus_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_youtube_url', $agent_youtube_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_pinterest_url', $agent_pinterest_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_instagram_url', $agent_instagram_url);

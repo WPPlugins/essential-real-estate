@@ -902,24 +902,7 @@ if (!class_exists('ERE_Admin')) {
                                             ),
                                         )
                                     ),
-                                    array(
-                                        'type' => 'row',
-                                        'col' => '6',
-                                        'fields' => array(
-                                            array(
-                                                'title' => __('Google Plus URL', 'essential-real-estate'),
-                                                'id' => "{$meta_prefix}agent_googleplus_url",
-                                                'type' => 'text',
-                                                'input_type' => 'url',
-                                            ),
-                                            array(
-                                                'title' => __('LinkedIn URL', 'essential-real-estate'),
-                                                'id' => "{$meta_prefix}agent_linkedin_url",
-                                                'type' => 'text',
-                                                'input_type' => 'url',
-                                            ),
-                                        )
-                                    ),
+
                                     array(
                                         'type' => 'row',
                                         'col' => '6',
@@ -955,7 +938,19 @@ if (!class_exists('ERE_Admin')) {
                                                 'input_type' => 'url',
                                             )
                                         )
-                                    )
+                                    ),
+                                    array(
+                                        'type' => 'row',
+                                        'col' => '6',
+                                        'fields' => array(
+                                            array(
+                                                'title' => __('LinkedIn URL', 'essential-real-estate'),
+                                                'id' => "{$meta_prefix}agent_linkedin_url",
+                                                'type' => 'text',
+                                                'input_type' => 'url',
+                                            ),
+                                        )
+                                    ),
                                 )
                             )
                         )
@@ -1494,24 +1489,7 @@ if (!class_exists('ERE_Admin')) {
                             ),
                         )
                     ),
-                    array(
-                        'type' => 'row',
-                        'col' => '6',
-                        'fields' => array(
-                            array(
-                                'title' => __('Google Plus URL', 'essential-real-estate'),
-                                'id' => "agency_googleplus_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                            array(
-                                'title' => __('LinkedIn URL', 'essential-real-estate'),
-                                'id' => "agency_linkedin_url",
-                                'type' => 'text',
-                                'input_type' => 'url',
-                            ),
-                        )
-                    ),
+
                     array(
                         'type' => 'row',
                         'col' => '6',
@@ -1545,6 +1523,18 @@ if (!class_exists('ERE_Admin')) {
                                 'type' => 'text',
                                 'input_type' => 'url',
                             )
+                        )
+                    ),
+                    array(
+                        'type' => 'row',
+                        'col' => '6',
+                        'fields' => array(
+                            array(
+                                'title' => __('LinkedIn URL', 'essential-real-estate'),
+                                'id' => "agency_linkedin_url",
+                                'type' => 'text',
+                                'input_type' => 'url',
+                            ),
                         )
                     ),
                 )
@@ -2320,7 +2310,6 @@ if (!class_exists('ERE_Admin')) {
                                         'user_linkedin_url' => esc_html__('Linkedin URL', 'essential-real-estate'),
                                         'user_instagram_url' => esc_html__('Instagram URL', 'essential-real-estate'),
                                         'user_pinterest_url' => esc_html__('Pinterest URL', 'essential-real-estate'),
-                                        'user_googleplus_url' => esc_html__('Google Plus URL', 'essential-real-estate'),
                                         'user_youtube_url' => esc_html__('Youtube URL', 'essential-real-estate'),
                                         'user_vimeo_url' => esc_html__('Vimeo URL', 'essential-real-estate'),
                                     ),
@@ -5748,5 +5737,12 @@ Thank you!', 'essential-real-estate'),
                 )
             ));
         }
+
+        public function add_meta_property_status_order_number($term_id, $tt_id ) {
+            if (!isset($_POST['property_status_order_number'])) {
+                add_term_meta($term_id,'property_status_order_number',1);
+            }
+        }
+
     }
 }

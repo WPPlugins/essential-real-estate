@@ -67,7 +67,7 @@ if (!class_exists('ERE_Profile')) {
             $user_id = $current_user->ID;
             check_ajax_referer('ere_update_profile_ajax_nonce', 'ere_security_update_profile');
 
-            $user_firstname = $user_lastname = $user_des = $user_position = $user_email = $user_mobile_number = $user_fax_number = $user_company = $user_office_number = $user_office_address = $user_licenses=$user_facebook_url = $user_twitter_url = $user_googleplus_url = $user_linkedin_url = $user_pinterest_url = $user_instagram_url = $user_skype = $user_youtube_url = $user_vimeo_url = $user_website_url = '';
+            $user_firstname = $user_lastname = $user_des = $user_position = $user_email = $user_mobile_number = $user_fax_number = $user_company = $user_office_number = $user_office_address = $user_licenses=$user_facebook_url = $user_twitter_url =  $user_linkedin_url = $user_pinterest_url = $user_instagram_url = $user_skype = $user_youtube_url = $user_vimeo_url = $user_website_url = '';
             $profile_pic_id = '';
 
             // Update first name
@@ -205,13 +205,6 @@ if (!class_exists('ERE_Profile')) {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_vimeo_url');
             }
 
-            // Update Googleplus
-            if (!empty($_POST['user_googleplus_url'])) {
-                $user_googleplus_url = esc_url_raw(wp_unslash($_POST['user_googleplus_url']));
-                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_googleplus_url', $user_googleplus_url);
-            } else {
-                delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_googleplus_url');
-            }
 
             // Update Profile Picture
             if (!empty($_POST['profile_pic'])) {
@@ -284,7 +277,6 @@ if (!class_exists('ERE_Profile')) {
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_licenses', $user_licenses);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $user_facebook_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $user_twitter_url);
-                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_googleplus_url', $user_googleplus_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $user_linkedin_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $user_pinterest_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $user_instagram_url);
@@ -370,7 +362,6 @@ if (!class_exists('ERE_Profile')) {
                     $agent_linkedin_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user_id);
                     $agent_pinterest_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_pinterest_url', $user_id);
                     $agent_instagram_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_instagram_url', $user_id);
-                    $agent_googleplus_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_googleplus_url', $user_id);
                     $agent_youtube_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_youtube_url', $user_id);
                     $agent_vimeo_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_vimeo_url', $user_id);
                     $agent_skype = get_the_author_meta(ERE_METABOX_PREFIX . 'author_skype', $user_id);
@@ -389,7 +380,6 @@ if (!class_exists('ERE_Profile')) {
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_address', $agent_office_address);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $agent_facebook_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $agent_twitter_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_googleplus_url', $agent_googleplus_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $agent_linkedin_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $agent_pinterest_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $agent_instagram_url);
@@ -716,15 +706,6 @@ if (!class_exists('ERE_Profile')) {
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_vimeo_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
-                <tr class="author-googleplus-url-wrap">
-                    <th><label
-                            for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_googleplus_url') ; ?>"><?php echo esc_html__('Google Plus', 'essential-real-estate'); ?></label>
-                    </th>
-                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_googleplus_url') ; ?>"
-                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_googleplus_url') ; ?>"
-                               value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_googleplus_url', $user->ID)); ?>"
-                               class="regular-text"></td>
-                </tr>
                 </tbody>
             </table>
             <?php
@@ -744,7 +725,6 @@ if (!class_exists('ERE_Profile')) {
                 $author_instagram_url = isset($_POST[ERE_METABOX_PREFIX . 'author_instagram_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_instagram_url'])) : '';
                 $author_youtube_url = isset($_POST[ERE_METABOX_PREFIX . 'author_youtube_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_youtube_url'])) : '';
                 $author_vimeo_url = isset($_POST[ERE_METABOX_PREFIX . 'author_vimeo_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_vimeo_url'])) : '';
-                $author_googleplus_url = isset($_POST[ERE_METABOX_PREFIX . 'author_googleplus_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_googleplus_url'])) : '';
 
 
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_mobile_number', $author_mobile_number);
@@ -757,7 +737,6 @@ if (!class_exists('ERE_Profile')) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_instagram_url', $author_instagram_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_youtube_url', $author_youtube_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_vimeo_url', $author_vimeo_url);
-                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_googleplus_url', $author_googleplus_url);
                 $agent_id = isset($_POST[ERE_METABOX_PREFIX . 'author_agent_id']) ? absint(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_agent_id'])) : 0;
                 if ($agent_id > 0 && get_post_type($agent_id) == 'agent') {
 
@@ -790,7 +769,6 @@ if (!class_exists('ERE_Profile')) {
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_skype', $author_skype);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $author_facebook_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $author_twitter_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_googleplus_url', $author_googleplus_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $author_linkedin_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $author_pinterest_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $author_instagram_url);

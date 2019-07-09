@@ -31,7 +31,6 @@ $user_twitter_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_twitter_url
 $user_linkedin_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user_id);
 $user_pinterest_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_pinterest_url', $user_id);
 $user_instagram_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_instagram_url', $user_id);
-$user_googleplus_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_googleplus_url', $user_id);
 $user_youtube_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_youtube_url', $user_id);
 $user_vimeo_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_vimeo_url', $user_id);
 $user_skype = get_the_author_meta(ERE_METABOX_PREFIX . 'author_skype', $user_id);
@@ -336,17 +335,6 @@ if (!is_array($hide_user_info_fields)) {
                                         <input type="text" id="user_pinterest_url" name="user_pinterest_url"
                                                class="form-control"
                                                value="<?php echo esc_attr($user_pinterest_url); ?>">
-                                    </div>
-                                </div>
-                            <?php endif; ?>
-                            <?php if (!in_array("user_googleplus_url", $hide_user_info_fields)): ?>
-                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                                    <div class="form-group">
-                                        <label
-                                            for="user_googleplus_url"><?php esc_html_e('Google Plus URL', 'essential-real-estate'); ?></label>
-                                        <input type="text" id="user_googleplus_url" name="user_googleplus_url"
-                                               class="form-control"
-                                               value="<?php echo esc_attr($user_googleplus_url); ?>">
                                     </div>
                                 </div>
                             <?php endif; ?>

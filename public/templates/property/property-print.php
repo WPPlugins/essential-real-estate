@@ -551,7 +551,6 @@ $measurement_units = ere_get_measurement_units();
                         <div class="agent-info">
                             <?php
                             $email = $avatar_src = $agent_link = $agent_name = $agent_position = $agent_facebook_url = $agent_twitter_url =
-                            $agent_googleplus_url = $agent_linkedin_url = $agent_pinterest_url = $agent_skype =
                             $agent_youtube_url = $agent_vimeo_url = $agent_mobile_number = $agent_office_address = $agent_website_url = $agent_description = '';
                             if ($agent_display_option != 'other_info') {
                                 $width = 270;
@@ -581,7 +580,6 @@ $measurement_units = ere_get_measurement_units();
                                     }
                                     $agent_facebook_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_facebook_url', $user_id);
                                     $agent_twitter_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_twitter_url', $user_id);
-                                    $agent_googleplus_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_googleplus_url', $user_id);
                                     $agent_linkedin_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user_id);
                                     $agent_pinterest_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_pinterest_url', $user_id);
                                     $agent_instagram_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_instagram_url', $user_id);
@@ -611,7 +609,6 @@ $measurement_units = ere_get_measurement_units();
 
                                     $agent_facebook_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_facebook_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_facebook_url'][0] : '';
                                     $agent_twitter_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_twitter_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_twitter_url'][0] : '';
-                                    $agent_googleplus_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_googleplus_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_googleplus_url'][0] : '';
                                     $agent_linkedin_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_linkedin_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_linkedin_url'][0] : '';
                                     $agent_pinterest_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_pinterest_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_pinterest_url'][0] : '';
                                     $agent_instagram_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_instagram_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_instagram_url'][0] : '';
@@ -661,11 +658,6 @@ $measurement_units = ere_get_measurement_units();
                                             <?php if (!empty($agent_twitter_url)): ?>
                                                 <p>
                                                     <i class="fa fa-twitter"></i><?php echo esc_url($agent_twitter_url); ?>
-                                                </p>
-                                            <?php endif; ?>
-                                            <?php if (!empty($agent_googleplus_url)): ?>
-                                                <p>
-                                                    <i class="fa fa-google-plus"></i><?php echo esc_url($agent_googleplus_url); ?>
                                                 </p>
                                             <?php endif; ?>
                                             <?php if (!empty($agent_skype)): ?>

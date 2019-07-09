@@ -1476,7 +1476,7 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 			</div>
 			<div class="clearfix"></div>
 		</div>';
-			echo wp_kses_post($shortcode_html . $html_options) ;
+			echo $shortcode_html . $html_options ;
 			echo '<a class="btn" id="insert-shortcode">'. esc_html__("Insert Shortcode", "essential-real-estate").'</a>
 		</div>
 	</div>';

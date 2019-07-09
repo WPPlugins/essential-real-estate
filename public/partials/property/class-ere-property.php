@@ -866,7 +866,11 @@ if (!class_exists('ERE_Property')) {
             if ($type == 1) {
                 $html .= '<option value="" selected="selected">' . esc_html__('All States', 'essential-real-estate') . '</option>';
             }
-            echo wp_kses_post($html);
+            echo wp_kses($html,array(
+                'option' => array(
+                 'value' => true,
+                 'selected' => true
+            )));
             wp_die();
         }
 
@@ -932,7 +936,11 @@ if (!class_exists('ERE_Property')) {
             if ($type == 1) {
                 $html .= '<option value="" selected="selected">' . esc_html__('All Cities', 'essential-real-estate') . '</option>';
             }
-            echo wp_kses_post($html);
+            echo wp_kses($html,array(
+                'option' => array(
+                    'value' => true,
+                    'selected' => true
+                )));
             wp_die();
         }
 
@@ -999,7 +1007,11 @@ if (!class_exists('ERE_Property')) {
             if ($type == 1) {
                 $html .= '<option value="" selected="selected">' . esc_html__('All Neighborhoods', 'essential-real-estate') . '</option>';
             }
-            echo wp_kses_post($html);
+            echo wp_kses($html,array(
+                'option' => array(
+                    'value' => true,
+                    'selected' => true
+                )));
             wp_die();
         }
 

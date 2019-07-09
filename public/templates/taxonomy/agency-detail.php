@@ -19,7 +19,6 @@ $agency_website_url = get_term_meta( $agency_term->term_id, 'agency_website_url'
 $agency_vimeo_url = get_term_meta( $agency_term->term_id, 'agency_vimeo_url', true );
 $agency_facebook_url = get_term_meta( $agency_term->term_id, 'agency_facebook_url', true );
 $agency_twitter_url = get_term_meta( $agency_term->term_id, 'agency_twitter_url', true );
-$agency_googleplus_url = get_term_meta( $agency_term->term_id, 'agency_googleplus_url', true );
 $agency_linkedin_url = get_term_meta( $agency_term->term_id, 'agency_linkedin_url', true );
 $agency_pinterest_url = get_term_meta( $agency_term->term_id, 'agency_pinterest_url', true );
 $agency_instagram_url = get_term_meta( $agency_term->term_id, 'agency_instagram_url', true );
@@ -161,11 +160,6 @@ if (!empty($logo_src)) :
         <?php if (!empty($agency_twitter_url)): ?>
             <a title="Twitter" href="<?php echo esc_url($agency_twitter_url); ?>">
                 <i class="fa fa-twitter"></i>
-            </a>
-        <?php endif; ?>
-        <?php if (!empty($agency_googleplus_url)): ?>
-            <a title="Google Plus" href="<?php echo esc_url($agency_googleplus_url); ?>">
-                <i class="fa fa-google-plus"></i>
             </a>
         <?php endif; ?>
         <?php if (!empty($agency_skype)): ?>
