@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.7.6 - July 09, 2019
+** Fix: payment with paypal method
+
 #### 1.7.5 - July 09, 2019
 ** Fix: error edit property
 

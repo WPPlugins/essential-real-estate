@@ -416,8 +416,7 @@ if (!class_exists('ERE_Payment')) {
             $output['access_token'] = $access_token;
             $output['package_id'] = $package_id;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
-
-            echo esc_url_raw($payment_approval_url,array()) ;
+            echo esc_url_raw($payment_approval_url) ;
             wp_die();
         }
 
