@@ -21,7 +21,8 @@ if (!class_exists('ERE_Profile')) {
                 wp_die();
             }
 
-            $submitted_file = isset($_FILES['ere_upload_file']) ? ere_clean(wp_unslash($_FILES['ere_upload_file'])) : '';
+            $submitted_file = $_FILES['ere_upload_file']; // WPCS: sanitization ok, input var ok.
+
             $uploaded_image = wp_handle_upload($submitted_file, array('test_form' => false));
 
             if (isset($uploaded_image['file'])) {

@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.7.7 - July 11, 2019
+** Fix: error upload file
+
 #### 1.7.6 - July 09, 2019
 ** Fix: payment with paypal method
 
