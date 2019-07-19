@@ -253,7 +253,7 @@ if (!class_exists('GSF_Theme_Options')) {
 				foreach ($config_keys as $meta_id => $field_value) {
 					$is_clone = $field_value['clone'];
 
-					$meta_value = isset($_POST[$meta_id]) ? gsf_clean(wp_unslash($_POST[$meta_id]))  : ($is_clone ? array() : '');
+					$meta_value = isset($_POST[$meta_id]) ? wp_unslash($_POST[$meta_id])  : ($is_clone ? array() : '');
 					if ($is_clone && is_array($meta_value)) {
 						$max = false;
 						foreach ($meta_value as $index_key => &$value) {

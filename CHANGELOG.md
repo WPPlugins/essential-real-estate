@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.7.8 - July 19, 2019
+** Fix: error save "Additional Fields" in options
+
 #### 1.7.7 - July 11, 2019
 ** Fix: error upload file
 
