@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.7.9 - July 26, 2019
+** Fix: warning when empty avatar in page agency detail
+
 #### 1.7.8 - July 19, 2019
 ** Fix: error save "Additional Fields" in options
 

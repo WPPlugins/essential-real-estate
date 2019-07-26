@@ -72,9 +72,10 @@ wp_enqueue_style(ERE_PLUGIN_PREFIX . 'taxonomy-agency', ERE_PLUGIN_URL . 'public
 ?>
     <div class="agency-single-info row">
 <?php
-$logo_src = get_term_meta($agency_term->term_id, 'agency_logo', true);
-if ($logo_src && !empty($logo_src['url'])) {
-    $logo_src = $logo_src['url'];
+$logo_src = '';
+$logo = get_term_meta($agency_term->term_id, 'agency_logo', true);
+if ($logo && !empty($logo['url'])) {
+    $logo_src = $logo['url'];
 }
 if (!empty($logo_src)) :
     list($width, $height) = getimagesize($logo_src); ?>

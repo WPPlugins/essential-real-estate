@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.2
-Stable tag: 1.7.8
+Stable tag: 1.7.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,10 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+
+= 1.7.9 =
+* Fix: warning when empty avatar in page agency detail
 
 = 1.7.8 =
 * Fix: error save "Additional Fields" in options
