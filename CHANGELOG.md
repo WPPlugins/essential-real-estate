@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.8.0 - August 01, 2019
+** Fix: Additional Fields duplicate meta box property
+
 #### 1.7.9 - July 26, 2019
 ** Fix: warning when empty avatar in page agency detail
 
