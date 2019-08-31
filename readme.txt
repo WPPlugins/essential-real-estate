@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.2
-Stable tag: 1.8.0
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,11 @@ Yes! it's always will be free.
 
 == Changelog ==
 
+= 1.8.2 =
+* Fix: Display content on infoBox google map
+
+= 1.8.1 =
+* Fix: Schedule send email save search
 
 = 1.8.0 =
 * Fix: Additional Fields duplicate meta box property

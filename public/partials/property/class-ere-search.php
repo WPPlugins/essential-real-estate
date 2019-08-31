@@ -330,82 +330,79 @@ if (!class_exists('ERE_Search')) {
                 );
             }
 
-            $query_args = new WP_Query($query_args);
+            $the_query = new WP_Query($query_args);
             $properties = array();
-            $total_post = $query_args->found_posts;
             $property_html = '';
-            if($total_post > 0){
-                $custom_property_image_size = ere_get_option( 'search_property_image_size', '330x180' );
-                $property_item_class = array('property-item');
-                if($search_type == 'map_and_content') {
-                    $property_html = '<div class="list-property-result-ajax">';
+            $custom_property_image_size = ere_get_option( 'search_property_image_size', '330x180' );
+            $property_item_class = array('property-item');
+            if($search_type == 'map_and_content') {
+                $property_html = '<div class="list-property-result-ajax">';
+            }
+            while ($the_query->have_posts()): $the_query->the_post();
+                $property_id = get_the_ID();
+                $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
+                if (!empty($property_location['location'])) {
+                    $lat_lng = explode(',', $property_location['location']);
+                } else {
+                    $lat_lng = array();
                 }
-                while ($query_args->have_posts()): $query_args->the_post();
-                    $property_id = get_the_ID();
-                    $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
-                    if (!empty($property_location['location'])) {
-                        $lat_lng = explode(',', $property_location['location']);
-                    } else {
-                        $lat_lng = array();
+                $attach_id = get_post_thumbnail_id();
+                $width = 100;
+                $height = 100;
+                if (!empty($attach_id)) {
+                    $image_src = ere_image_resize_id($attach_id, $height, $width, true);
+                } else {
+                    $image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
+                    $default_image=ere_get_option('default_property_image','');
+                    if($default_image!='')
+                    {
+                        $image_src=$default_image['url'];
                     }
-                    $attach_id = get_post_thumbnail_id();
-                    $width = 100;
-                    $height = 100;
-                    if (!empty($attach_id)) {
-                        $image_src = ere_image_resize_id($attach_id, $height, $width, true);
-                    } else {
-                        $image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
-                        $default_image=ere_get_option('default_property_image','');
-                        if($default_image!='')
-                        {
-                            $image_src=$default_image['url'];
-                        }
-                    }
-                    $property_type = get_the_terms($property_id, 'property-type');
-                    $property_url = '';
-                    if ($property_type) {
-                        $property_type_id = $property_type[0]->term_id;
-                        $property_type_icon = get_term_meta($property_type_id, 'property_type_icon', true);
-                        if (is_array($property_type_icon) && count($property_type_icon) > 0) {
-                            $property_url = $property_type_icon['url'];
-                        }
-                    }
-
-                    $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
-                    $properties_price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
-                    $properties_price = ere_get_format_money($properties_price);
-                    $prop = new stdClass();
-                    $prop->image_url = $image_src;
-                    $prop->title = get_the_title();
-                    $prop->lat = $lat_lng[0];
-                    $prop->lng = $lat_lng[1];
-                    $prop->url = get_permalink();
-                    $prop->price = $properties_price;
-                    $prop->address = $property_address;
-                    if ($property_url == '') {
-                        $property_url = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
-                        $default_marker=ere_get_option('marker_icon','');
-                        if($default_marker!='')
-                        {
-                            if(is_array($default_marker)&& $default_marker['url']!='')
-                            {
-                                $property_url=$default_marker['url'];
-                            }
-                        }
-                    }
-                    $prop->marker_icon = $property_url;
-                    array_push($properties, $prop);
-
-                    if($search_type == 'map_and_content') {
-                        $property_html .= ere_get_template_html('content-property.php', array(
-                            'custom_property_image_size' => $custom_property_image_size,
-                            'property_item_class' => $property_item_class,
-                        ));
-                    }
-                endwhile;
-                if($search_type == 'map_and_content') {
-                    $property_html .= '</div>';
                 }
+                $property_type = get_the_terms($property_id, 'property-type');
+                $property_url = '';
+                if ($property_type) {
+                    $property_type_id = $property_type[0]->term_id;
+                    $property_type_icon = get_term_meta($property_type_id, 'property_type_icon', true);
+                    if (is_array($property_type_icon) && count($property_type_icon) > 0) {
+                        $property_url = $property_type_icon['url'];
+                    }
+                }
+
+                $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
+                $properties_price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
+                $properties_price = ere_get_format_money($properties_price);
+                $prop = new stdClass();
+                $prop->image_url = $image_src;
+                $prop->title = get_the_title();
+                $prop->lat = $lat_lng[0];
+                $prop->lng = $lat_lng[1];
+                $prop->url = get_permalink();
+                $prop->price = $properties_price;
+                $prop->address = $property_address;
+                if ($property_url == '') {
+                    $property_url = ERE_PLUGIN_URL . 'public/assets/images/map-marker-icon.png';
+                    $default_marker=ere_get_option('marker_icon','');
+                    if($default_marker!='')
+                    {
+                        if(is_array($default_marker)&& $default_marker['url']!='')
+                        {
+                            $property_url=$default_marker['url'];
+                        }
+                    }
+                }
+                $prop->marker_icon = $property_url;
+                array_push($properties, $prop);
+
+                if($search_type == 'map_and_content') {
+                    $property_html .= ere_get_template_html('content-property.php', array(
+                        'custom_property_image_size' => $custom_property_image_size,
+                        'property_item_class' => $property_item_class,
+                    ));
+                }
+            endwhile;
+            if($search_type == 'map_and_content') {
+                $property_html .= '</div>';
             }
             if (count($properties) > 0) {
                 echo json_encode(array('success' => true, 'properties' => $properties, 'property_html' => $property_html));

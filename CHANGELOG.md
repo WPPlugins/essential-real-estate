@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 1.8.2 - August 31, 2019
+** Fix: Display content on infoBox google map
+
+#### 1.8.1 - August 27, 2019
+** Fix: Schedule send email save search
 
 #### 1.8.0 - August 01, 2019
 ** Fix: Additional Fields duplicate meta box property

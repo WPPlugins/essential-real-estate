@@ -67,7 +67,7 @@ if (!class_exists('ERE_Schedule')) {
 		}
 
 		public function saved_search_check_result() {
-			$today = getdate();
+            $today = getdate(strtotime("-1 days"));
 			$date_query = array(
 				array(
 					'year' => $today['year'],
