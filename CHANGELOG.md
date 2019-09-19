@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.8.3 - September 19, 2019
+** Fix: Find location on add new property page 
+
 #### 1.8.2 - August 31, 2019
 ** Fix: Display content on infoBox google map
 

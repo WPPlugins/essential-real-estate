@@ -53,7 +53,8 @@
                     markerOptions: {
                         draggable: true,
                         icon: googlemap_marker_icon
-                    }
+                    },
+                    location : [42.949569, -76.120783]
                 }).one("geocode:result", function (event, result) {
                     map = geocomplete.geocomplete("map");
                     google.maps.event.addListenerOnce(map, 'idle', function() {
@@ -70,14 +71,19 @@
                 geocomplete.on('focus',function(){
                     google.maps.event.trigger(map, 'resize');
                 });
-                $("#reset").on('click', function () {
+                $("#reset").on('click', function (e) {
+                    e.preventDefault();
                     geocomplete.geocomplete("resetMarker");
                     $("#reset").hide();
                     return false;
                 });
                 $("#find").on('click', function (e) {
                     e.preventDefault();
-                    geocomplete.trigger("geocode");
+                    map = geocomplete.geocomplete("map");
+                    var marker = geocomplete.geocomplete("marker");
+                    location = new google.maps.LatLng($('#latitude').val(), $('#longitude').val());
+                    map.setCenter(location);
+                    marker.setPosition(location);
                 });
                 $(window).load(function () {
                     geocomplete.trigger("geocode");
@@ -708,6 +714,10 @@
                 var $this = $(".ere-property-country-ajax", css_class_wrap);
                 if ($this.length) {
                     var selected_country = $this.val();
+                    var autocomplete = $('#geocomplete').geocomplete("autocomplete");
+                    autocomplete.setComponentRestrictions({ country: selected_country });
+
+
                     $.ajax({
                         type: "POST",
                         url: ajax_url,
