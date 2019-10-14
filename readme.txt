@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.2
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ FREE plugins but already all PREMIUM FEATURES.
 * Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
 
 == Add-ons ==
+* [ERE Download - Addons Free](https://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_download#ere_download)
 * [ERE Colors - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors)
 * [ERE Recently Viewed - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_recently_viewed#ere_recently_viewed)
 * [ERE Similar Properties - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_similar_properties#ere_similar_properties)
@@ -97,6 +98,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+= 1.8.4 =
+** Fix: Change status comment of agent and property
 
 = 1.8.3 =
 * Fix: Find location on add new property page

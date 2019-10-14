@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.8.4 - October 14, 2019
+** Fix: Change status comment of agent and property 
+
 #### 1.8.3 - September 19, 2019
 ** Fix: Find location on add new property page 
 

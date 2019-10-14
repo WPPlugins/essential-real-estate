@@ -97,12 +97,14 @@ if (!class_exists('ERE_Agent')) {
         {
             global $wpdb;
             $rating_value = get_comment_meta($comment_id, 'agent_rating', true);
-            if (!empty($rating_value)) {
+            if ($rating_value !== '') {
                 $comments = $wpdb->get_row("SELECT comment_post_ID as agent_ID FROM $wpdb->comments WHERE comment_ID = $comment_id");
                 $agent_id = $comments->agent_ID;
                 $agent_rating = get_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_rating', true);
-                $agent_rating[$rating_value]--;
-                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_rating', $agent_rating);
+                if (is_array($agent_rating) && isset($agent_rating[$rating_value])) {
+	                $agent_rating[$rating_value]--;
+	                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_rating', $agent_rating);
+                }
             }
         }
 
@@ -117,13 +119,15 @@ if (!class_exists('ERE_Agent')) {
             if ($old_status != $new_status) {
                 $rating_value = get_comment_meta($comment->comment_ID, 'agent_rating', true);
                 $agent_rating = get_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'agent_rating', true);
-                if ($new_status == 'approved') {
-                    $agent_rating[$rating_value]++;
+                if (($rating_value !== '') && is_array($agent_rating) && isset($agent_rating[$rating_value])) {
+	                if ($new_status == 'approved') {
+		                $agent_rating[$rating_value]++;
 
-                } else {
-                    $agent_rating[$rating_value]--;
+	                } else {
+		                $agent_rating[$rating_value]--;
+	                }
+	                update_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'agent_rating', $agent_rating);
                 }
-                update_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'agent_rating', $agent_rating);
             }
         }
     }
