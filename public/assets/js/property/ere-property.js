@@ -40,6 +40,8 @@
                 if (google_map_style !== '') {
                     styles = JSON.parse(google_map_style);
                 }
+
+
                 geocomplete.geocomplete({
                     map: ".map_canvas",
                     details: "form",
@@ -54,7 +56,7 @@
                         draggable: true,
                         icon: googlemap_marker_icon
                     },
-                    location : [42.949569, -76.120783]
+                    location: googlemap_default_country
                 }).one("geocode:result", function (event, result) {
                     map = geocomplete.geocomplete("map");
                     google.maps.event.addListenerOnce(map, 'idle', function() {

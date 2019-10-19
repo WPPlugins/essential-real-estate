@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.8.5 - October 19, 2019
+** Fix: default location on add new property page
+
 #### 1.8.4 - October 14, 2019
 ** Fix: Change status comment of agent and property 
 

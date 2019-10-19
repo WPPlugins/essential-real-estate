@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.2
-Stable tag: 1.8.4
+Stable tag: 1.8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,8 +99,11 @@ Yes! it's always will be free.
 
 == Changelog ==
 
+= 1.8.5 =
+* Fix: default location on add new property page
+
 = 1.8.4 =
-** Fix: Change status comment of agent and property
+* Fix: Change status comment of agent and property
 
 = 1.8.3 =
 * Fix: Find location on add new property page

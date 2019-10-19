@@ -465,26 +465,35 @@ if (!function_exists('ere_image_resize_url')) {
             // Now let's save the image
             $saved = $editor->save($dest_file_name);
 
-            // Get resized image information
-            $resized_url = str_replace(wp_basename($url), wp_basename($saved['path']), $url);
-            $resized_width = $saved['width'];
-            $resized_height = $saved['height'];
-            $resized_type = $saved['mime-type'];
+            if (is_a($saved, 'WP_Error')) {
+	            $image_array = array(
+		            'url' => str_replace(wp_basename($url), wp_basename($dest_file_name), $url),
+		            'width' => $dest_width,
+		            'height' => $dest_height,
+		            'type' => $ext
+	            );
+            } else {
+	            // Get resized image information
+	            $resized_url = str_replace(wp_basename($url), wp_basename($saved['path']), $url);
+	            $resized_width = $saved['width'];
+	            $resized_height = $saved['height'];
+	            $resized_type = $saved['mime-type'];
 
-            // Add the resized dimensions to original image metadata (so we can delete our resized images when the original image is delete from the Media Library)
-            $metadata = wp_get_attachment_metadata($get_attachment[0]->ID);
-            if (isset($metadata['image_meta'])) {
-                $metadata['image_meta']['resized_images'][] = $resized_width . 'x' . $resized_height;
-                wp_update_attachment_metadata($get_attachment[0]->ID, $metadata);
+	            // Add the resized dimensions to original image metadata (so we can delete our resized images when the original image is delete from the Media Library)
+	            $metadata = wp_get_attachment_metadata($get_attachment[0]->ID);
+	            if (isset($metadata['image_meta'])) {
+		            $metadata['image_meta']['resized_images'][] = $resized_width . 'x' . $resized_height;
+		            wp_update_attachment_metadata($get_attachment[0]->ID, $metadata);
+	            }
+
+	            // Create the image array
+	            $image_array = array(
+		            'url' => $resized_url,
+		            'width' => $resized_width,
+		            'height' => $resized_height,
+		            'type' => $resized_type
+	            );
             }
-
-            // Create the image array
-            $image_array = array(
-                'url' => $resized_url,
-                'width' => $resized_width,
-                'height' => $resized_height,
-                'type' => $resized_type
-            );
 
         } else {
             $image_array = array(
