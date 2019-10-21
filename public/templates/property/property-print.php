@@ -591,14 +591,15 @@ $measurement_units = ere_get_measurement_units();
                                     $agent_office_address = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user_id);
                                     $agent_website_url = get_the_author_meta('user_url', $user_id);
                                     $author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-                                    if (empty($author_agent_id)) {
-                                        $agent_position = esc_html__('Property Seller', 'essential-real-estate');
-                                        $agent_type = esc_html__('Seller', 'essential-real-estate');
-                                        $agent_link = get_author_posts_url($user_id);
+	                                $agent_status = get_post_status($author_agent_id);
+	                                if ($agent_status == 'publish') {
+		                                $agent_position = esc_html__('Property Agent', 'essential-real-estate');
+		                                $agent_type = esc_html__('Agent', 'essential-real-estate');
+		                                $agent_link = get_the_permalink($author_agent_id);
                                     } else {
-                                        $agent_position = esc_html__('Property Agent', 'essential-real-estate');
-                                        $agent_type = esc_html__('Agent', 'essential-real-estate');
-                                        $agent_link = get_the_permalink($author_agent_id);
+		                                $agent_position = esc_html__('Property Seller', 'essential-real-estate');
+		                                $agent_type = esc_html__('Seller', 'essential-real-estate');
+		                                $agent_link = get_author_posts_url($user_id);
                                     }
                                 } else {
                                     $agent_post_meta_data = get_post_custom($property_agent);

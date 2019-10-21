@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.8.6 - October 21, 2019
+** Fix: display information agent when change status
+
 #### 1.8.5 - October 19, 2019
 ** Fix: default location on add new property page
 

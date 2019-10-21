@@ -76,14 +76,13 @@ if ($agent_display_option == 'author_info') {
     }
 
     $author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-    if(empty($author_agent_id))
-    {
-        $agent_link = get_author_posts_url($user_id);
-    }
-    else
-    {
-        $agent_link = get_the_permalink($author_agent_id);
-    }
+	$agent_status = get_post_status($author_agent_id);
+	if ($agent_status == 'publish') {
+		$agent_link = get_the_permalink($author_agent_id);
+	} else {
+		$agent_link = get_author_posts_url($user_id);
+	}
+
 } elseif ($agent_display_option == 'other_info') {
     $agent_name = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_other_contact_name']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_other_contact_name'][0] : '';
 } elseif ($agent_display_option == 'agent_info' && !empty($property_agent)) {

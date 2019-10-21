@@ -362,13 +362,14 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                 $agent_name     = $user_info->first_name . ' ' . $user_info->last_name;
                             }
                             $author_agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-                            if(empty($author_agent_id))
+	                        $agent_status = get_post_status($author_agent_id);
+                            if ($agent_status == 'publish')
                             {
-                                $agent_link = get_author_posts_url($user_id);
+	                            $agent_link = get_the_permalink($author_agent_id);
                             }
                             else
                             {
-                                $agent_link = get_the_permalink($author_agent_id);
+	                            $agent_link = get_author_posts_url($user_id);
                             }
 
                         } elseif ($agent_display_option == 'other_info') {

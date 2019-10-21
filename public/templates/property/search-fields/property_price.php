@@ -35,13 +35,10 @@ if ($property_price_slider_search_field != '') {
 }
 ?>
 <div class="ere-sliderbar-price-wrap <?php echo esc_attr($css_class_field); ?> form-group">
-    <?php if (!empty($request_min_price) && !empty($request_max_price)) {
-        $min_price_change = $request_min_price;
-        $max_price_change = $request_max_price;
-    } else {
-        $min_price_change = $min_price;
-        $max_price_change = $max_price;
-    } ?>
+	<?php
+		$min_price_change = ($request_min_price === '') ? $min_price : $request_min_price;
+		$max_price_change = ($request_max_price === '') ? $max_price : $request_max_price;
+	?>
     <div class="ere-sliderbar-price ere-sliderbar-filter"
          data-min-default="<?php echo esc_attr($min_price) ?>"
          data-max-default="<?php echo esc_attr($max_price); ?>"

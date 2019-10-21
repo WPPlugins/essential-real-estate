@@ -81,7 +81,8 @@ $invoice_meta = $ere_invoice->get_invoice_meta($invoice_id);
 $invoice_date = $invoice_meta['invoice_purchase_date'];
 $user_id=$invoice_meta['invoice_user_id'];
 $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-if (!empty($agent_id) && (get_post_type($agent_id) == 'agent')) {
+$agent_status = get_post_status($agent_id);
+if ($agent_status == 'publish') {
     $agent_email = get_post_meta( $agent_id, ERE_METABOX_PREFIX . 'agent_email', true );
     $agent_name = get_the_title($agent_id);
 }

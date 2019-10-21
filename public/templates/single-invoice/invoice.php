@@ -25,7 +25,8 @@ if($user_id!=$current_user->ID){
 	return;
 }
 $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-if (!empty($agent_id) && (get_post_type($agent_id) == 'agent')) {
+$agent_status = get_post_status($agent_id);
+if ($agent_status == 'publish') {
 	$agent_email = get_post_meta( $agent_id, ERE_METABOX_PREFIX . 'agent_email', true );
 	$agent_name = get_the_title($agent_id);
 }
