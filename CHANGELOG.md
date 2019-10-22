@@ -1,5 +1,9 @@
 Changelog
 =========
+
+#### 1.8.7 - October 22, 2019
+** Fix: default location on edit property page
+
 #### 1.8.6 - October 21, 2019
 ** Fix: display information agent when change status
 
