@@ -35,7 +35,7 @@ if ($area_is_slider=='true'):
                 <span><?php esc_html_e('Size', 'essential-real-estate') ?> [</span><span
                     class="min-value"><?php echo ere_get_format_number($min_area_change) ?></span> - <span
                     class="max-value"><?php echo ere_get_format_number($max_area_change) ?></span><span>]
-                    <?php echo esc_html($measurement_units) . '</span>'; ?>
+                    <?php echo wp_kses_post($measurement_units) . '</span>'; ?>
                     <input type="hidden" name="min-area" class="min-input-request"
                            value="<?php echo esc_attr($min_area_change) ?>">
                                         <input type="hidden" name="max-area" class="max-input-request"

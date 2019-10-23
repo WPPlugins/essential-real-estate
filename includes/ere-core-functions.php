@@ -1307,6 +1307,9 @@ if (!function_exists('ere_get_measurement_units')) {
         }
         else
         {
+	        if ($measurement_units === 'm2') {
+		        $measurement_units = 'm<sup>2</sup>';
+	        }
             return $measurement_units;
         }
     }
@@ -1324,6 +1327,9 @@ if (!function_exists('ere_get_measurement_units_land_area')) {
         }
         else
         {
+	        if ($measurement_units === 'm2') {
+		        $measurement_units = 'm<sup>2</sup>';
+	        }
             return $measurement_units;
         }
     }

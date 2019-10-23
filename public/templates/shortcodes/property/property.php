@@ -546,7 +546,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
                                                         <span class="fa fa-arrows"></span>
 	                                            <span class="property-info-value"><?php
                                                     $measurement_units = ere_get_measurement_units();
-                                                    echo (ere_get_format_number($property_size) . ' ' . $measurement_units); ?>
+		                                            echo wp_kses_post(sprintf('%s %s',ere_get_format_number($property_size), $measurement_units));
+		                                            ?>
 												</span>
                                                     </div>
                                                 </div>

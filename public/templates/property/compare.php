@@ -157,7 +157,7 @@ if (!empty($property_ids)) {
 		}
 		if (!in_array("property_size", $hide_compare_fields)) {
 			if (!empty($property_size)) {
-				$size .= '<td>' . sprintf( '%s %s',ere_get_format_number($property_size), $measurement_units) . '</td>';
+				$size .= '<td>' . wp_kses_post(sprintf( '%s %s',ere_get_format_number($property_size), $measurement_units)) . '</td>';
 			} else {
 				$size .= $empty_field;
 			}
@@ -200,7 +200,7 @@ if (!empty($property_ids)) {
 		if (!in_array("property_land", $hide_compare_fields)) {
 			if (!empty($property_land)) {
 				$measurement_units_land_area = ere_get_measurement_units_land_area();
-				$land .= '<td>' . sprintf( '%s %s',ere_get_format_number($property_land), $measurement_units_land_area) . '</td>';
+				$land .= '<td>' . wp_kses_post(sprintf( '%s %s',ere_get_format_number($property_land), $measurement_units_land_area)) . '</td>';
 			} else {
 				$land .= $empty_field;
 			}

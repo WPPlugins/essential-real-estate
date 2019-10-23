@@ -165,14 +165,14 @@ wp_enqueue_script('bootstrap-tabcollapse');
                         <li>
                             <strong><?php esc_html_e('Size', 'essential-real-estate'); ?></strong>
 
-                            <span><?php echo sprintf('%s %s', ere_get_format_number($property_size), $measurement_units); ?></span>
+                            <span><?php echo wp_kses_post(sprintf('%s %s', ere_get_format_number($property_size), $measurement_units)); ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_land)): ?>
                         <li>
                             <strong><?php esc_html_e('Land area', 'essential-real-estate'); ?></strong>
                        <span><?php $measurement_units = ere_get_measurement_units();
-                           echo sprintf('%s %s', ere_get_format_number($property_land), $measurement_units_land_area); ?></span>
+                           echo wp_kses_post(sprintf('%s %s', ere_get_format_number($property_land), $measurement_units_land_area)); ?></span>
                         </li>
                     <?php endif; ?>
 
@@ -193,7 +193,7 @@ wp_enqueue_script('bootstrap-tabcollapse');
                     <?php if (!empty($property_garage_size)): ?>
                         <li>
                             <strong><?php esc_html_e('Garage Size', 'essential-real-estate'); ?></strong>
-                            <span><?php echo sprintf('%s %s', $property_garage_size, $measurement_units); ?></span>
+                            <span><?php echo wp_kses_post(sprintf('%s %s', $property_garage_size, $measurement_units)); ?></span>
                         </li>
                     <?php endif; ?>
                     <?php

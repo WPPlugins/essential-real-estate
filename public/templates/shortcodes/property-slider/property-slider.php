@@ -285,7 +285,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 														echo ere_get_format_number( $property_size ) ?>
 														<span><?php
 															$measurement_units = ere_get_measurement_units();
-															echo esc_html($measurement_units); ?></span>
+															echo wp_kses_post($measurement_units); ?></span>
 													</p>
 													<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 												</div>
@@ -427,7 +427,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/
 															echo ere_get_format_number( $property_size ) ?>
 															<span><?php
 																$measurement_units = ere_get_measurement_units();
-																echo esc_html($measurement_units); ?></span>
+																echo wp_kses_post($measurement_units); ?></span>
 														</p>
 														<p class="property-info-title"><?php esc_html_e( 'Size', 'essential-real-estate' ); ?></p>
 													</div>

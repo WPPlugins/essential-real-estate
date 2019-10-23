@@ -185,7 +185,7 @@ $property_item_class = array('property-item');
                                                                 <?php if (isset($property_size) && !empty($property_size)): ?>
                                                                     <span><?php
                                                                         $measurement_units = ere_get_measurement_units();
-                                                                        echo esc_html($measurement_units); ?></span>
+                                                                        echo wp_kses_post($measurement_units); ?></span>
                                                                 <?php endif; ?>
                                                             </p>
 

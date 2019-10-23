@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.8.8 - October 23, 2019
+** Update: Allow display html for measurement units
+
 #### 1.8.7 - October 22, 2019
 ** Fix: default location on edit property page
 
