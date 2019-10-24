@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.8.9 - October 24, 2019
+** Update: Allow display html for measurement units for land area
+
 #### 1.8.8 - October 23, 2019
 ** Update: Allow display html for measurement units
 

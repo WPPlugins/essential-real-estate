@@ -36,7 +36,7 @@ if ($land_area_is_slider=='true'):
                 class="min-value"><?php echo ere_get_format_number($min_land_area_change) ?></span>
             - <span
                 class="max-value"><?php echo ere_get_format_number($max_land_area_change) ?></span><span>]
-                <?php echo esc_html($measurement_units_land_area).'</span>'; ?>
+                <?php echo wp_kses_post($measurement_units_land_area).'</span>'; ?>
                 <input type="hidden" name="min-land-area" class="min-input-request"
                        value="<?php echo esc_attr($min_land_area_change) ?>">
                                                 <input type="hidden" name="max-land-area" class="max-input-request"
