@@ -1,6 +1,10 @@
 Changelog
 =========
 
+#### 1.9.0 - November 05, 2019
+** Fix: Error Session start in compare
+** Fix: shortcode compare when empty property
+
 #### 1.8.9 - October 24, 2019
 ** Update: Allow display html for measurement units for land area
 

@@ -11,8 +11,8 @@ if (!is_array($hide_compare_fields)) {
 }
 
 $property_ids = $_SESSION['ere_compare_properties'];
-$property_ids = array_diff($property_ids, ["0"]);
 if (!empty($property_ids)) {
+	$property_ids = array_diff($property_ids, ["0"]);
 	$args = array(
 		'post_type' => 'property',
 		'post__in' => $property_ids,
