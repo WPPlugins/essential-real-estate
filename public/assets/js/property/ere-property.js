@@ -15,6 +15,7 @@
                 google_map_style = ere_property_vars.google_map_style,
                 googlemap_marker_icon = ere_property_vars.googlemap_marker_icon,
                 googlemap_default_country = ere_property_vars.googlemap_default_country,
+                googlemap_coordinate_default = ere_property_vars.googlemap_coordinate_default,
                 upload_nonce = ere_property_vars.upload_nonce,
                 file_type_title = ere_property_vars.file_type_title,
                 max_property_images = ere_property_vars.max_property_images,
@@ -55,7 +56,7 @@
                         draggable: true,
                         icon: googlemap_marker_icon
                     },
-                    location: geocomplete.val() !== ''  ? geocomplete.val() : googlemap_default_country
+                    location: geocomplete.val() !== ''  ? geocomplete.val() : googlemap_coordinate_default
                 }).one("geocode:result", function (event, result) {
                     map = geocomplete.geocomplete("map");
                     google.maps.event.addListenerOnce(map, 'idle', function() {

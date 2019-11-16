@@ -505,6 +505,7 @@ if (!class_exists('ERE_Admin')) {
                                             'title' => esc_html__('Property Location at Google Map', 'essential-real-estate'),
                                             'desc' => esc_html__('Drag the google map marker to point your property location. You can also use the address field above to search for your property', 'essential-real-estate'),
                                             'type' => 'map',
+	                                        'default' => ere_get_option('googlemap_coordinate_default', '-33.868419, 151.193245'),
                                             'address_field' => "{$meta_prefix}property_address",
                                         ),
                                     )
@@ -3998,6 +3999,14 @@ if (!class_exists('ERE_Admin')) {
                             'title' => esc_html__('Map Cluster Icon', 'essential-real-estate'),
                             'default' => ERE_PLUGIN_URL . 'public/assets/images/map-cluster-icon.png'
                         ),
+	                    array(
+		                    'id' => 'googlemap_coordinate_default',
+		                    'type' => 'text',
+		                    'title' => esc_html__('Default Coordinate', 'essential-real-estate'),
+							'desc' => esc_html__('Example: 40.735601,-74.165918', 'essential-real-estate'),
+		                    'subtitle' => esc_html__('Enter your default coordinate when add new property', 'essential-real-estate'),
+		                    'default' => ''
+	                    ),
                     )),
                     apply_filters('ere_register_option_google_map_bottom', array())
                 )
@@ -5138,11 +5147,22 @@ if (!class_exists('ERE_Admin')) {
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_register_user_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_register_user',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your username and password on %website_url', 'essential-real-estate'),
+	                                'required' => array('mail_register_user_enable','=','1')
                                 ),
                                 array(
                                     'id' => 'mail_register_user',
@@ -5151,6 +5171,7 @@ if (!class_exists('ERE_Admin')) {
                                         'media_buttons' => true,
                                         'quicktags' => true,
                                     ),
+                                    'required' => array('mail_register_user_enable','=','1'),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('Hi there,
 Welcome to %website_url! You can login now using the below credentials:
@@ -5165,11 +5186,22 @@ Thank you!', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_register_user_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_register_user',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('New User Registration', 'essential-real-estate'),
+                                    'required' => array('admin_mail_register_user_enable','=','1')
                                 ),
                                 array(
                                     'id' => 'admin_mail_register_user',
@@ -5178,6 +5210,7 @@ Thank you!', 'essential-real-estate'),
                                         'media_buttons' => true,
                                         'quicktags' => true,
                                     ),
+                                    'required' => array('admin_mail_register_user_enable','=','1'),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__('New user registration on %website_url.
 Username: %user_login_register,
@@ -5197,11 +5230,22 @@ E-mail: %user_email_register', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_approved_agent_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_approved_agent',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your agent account approved', 'essential-real-estate'),
+                                    'required' => array('mail_approved_agent_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_approved_agent',
@@ -5211,6 +5255,7 @@ E-mail: %user_email_register', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_approved_agent_enable','=','1'),
                                     'default' => esc_html__("Hi there,
 Your agent account on %website_url has been approved.
 Agent Name:%agent_name
@@ -5222,11 +5267,22 @@ Agent Url: %agent_url", 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_approved_agent_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_approved_agent',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Somebody register as agent', 'essential-real-estate'),
+                                    'required' => array('admin_mail_approved_agent_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_approved_agent',
@@ -5236,6 +5292,7 @@ Agent Url: %agent_url", 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_approved_agent_enable','=','1'),
                                     'default' => esc_html__('We received a request register as agent on  %website_url !
 Please follow the instructions below to approve agent as soon as possible.
 Agent Name:%agent_name
@@ -5255,11 +5312,22 @@ Agent Url: %agent_url', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_activated_package_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_activated_package',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your purchase was activated', 'essential-real-estate'),
+                                    'required' => array('mail_activated_package_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_activated_package',
@@ -5269,6 +5337,7 @@ Agent Url: %agent_url', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_activated_package_enable','=','1'),
                                     'default' => esc_html__("Hi there,
 Welcome to %website_url and thank you for purchasing a plan with us. We are excited you have chosen %website_name . %website_name is a great place to advertise and search properties.
 You plan on  %website_url activated! You can now list your properties according to you plan.", 'essential-real-estate'),
@@ -5288,11 +5357,22 @@ You plan on  %website_url activated! You can now list your properties according 
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_activated_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_activated_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your purchase was activated', 'essential-real-estate'),
+                                    'required' => array('mail_activated_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_activated_listing',
@@ -5302,6 +5382,7 @@ You plan on  %website_url activated! You can now list your properties according 
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_activated_listing_enable','=','1'),
                                     'default' => esc_html__('Hi there,Your purchase on %website_url is activated! You should go and check it out.', 'essential-real-estate'),
                                 )
                             )
@@ -5318,11 +5399,22 @@ You plan on  %website_url activated! You can now list your properties according 
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_approved_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_approved_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your listing approved', 'essential-real-estate'),
+                                    'required' => array('mail_approved_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_approved_listing',
@@ -5332,6 +5424,7 @@ You plan on  %website_url activated! You can now list your properties according 
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_approved_listing_enable','=','1'),
                                     'default' => esc_html__("Hi there,
 Your listing on %website_url has been approved.
 
@@ -5352,11 +5445,22 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_expired_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_expired_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your listing expired', 'essential-real-estate'),
+	                                'required' => array('mail_expired_listing_enable','=','1')
                                 ),
                                 array(
                                     'id' => 'mail_expired_listing',
@@ -5365,6 +5469,7 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                         'media_buttons' => true,
                                         'quicktags' => true,
                                     ),
+                                    'required' => array('mail_expired_listing_enable','=','1'),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
                                     'default' => esc_html__("Hi,
 Your listing on %website_url has been expired.
@@ -5386,11 +5491,22 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_new_wire_transfer_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_new_wire_transfer',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('You ordered a new Wire Transfer', 'essential-real-estate'),
+                                    'required' => array('mail_new_wire_transfer_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_new_wire_transfer',
@@ -5400,6 +5516,7 @@ Listing Url: %listing_url", 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_new_wire_transfer_enable','=','1'),
                                     'default' => esc_html__('We received your Wire Transfer payment request on  %website_url !
 Please follow the instructions below in order to start submitting properties as soon as possible.
 The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-estate'),
@@ -5410,11 +5527,22 @@ The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-esta
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_new_wire_transfer_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_new_wire_transfer',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Somebody ordered a new Wire Transfer', 'essential-real-estate'),
+                                    'required' => array('admin_mail_new_wire_transfer_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_new_wire_transfer',
@@ -5424,6 +5552,7 @@ The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-esta
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_new_wire_transfer_enable','=','1'),
                                     'default' => esc_html__('We received your Wire Transfer payment request on  %website_url !
 Please follow the instructions below in order to start submitting properties as soon as possible.
 The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-estate'),
@@ -5442,11 +5571,22 @@ The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-esta
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_paid_submission_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_paid_submission_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your new listing on %website_url', 'essential-real-estate'),
+                                    'required' => array('mail_paid_submission_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_paid_submission_listing',
@@ -5456,6 +5596,7 @@ The invoice number is: %invoice_no, Amount: %total_price.', 'essential-real-esta
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_paid_submission_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have submitted new listing on  %website_url!
 Listing Title: %listing_title
@@ -5468,11 +5609,22 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_paid_submission_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_paid_submission_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('New paid submission on %website_url', 'essential-real-estate'),
+                                    'required' => array('admin_mail_paid_submission_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_paid_submission_listing',
@@ -5482,6 +5634,7 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_paid_submission_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have a new paid submission on  %website_url!
 Listing Title: %listing_title
@@ -5502,11 +5655,22 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_featured_submission_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_featured_submission_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('New featured upgrade on %website_url', 'essential-real-estate'),
+                                    'required' => array('mail_featured_submission_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_featured_submission_listing',
@@ -5516,6 +5680,7 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_featured_submission_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have a new featured submission on  %website_url!
 Listing Title: %listing_title
@@ -5528,11 +5693,22 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_featured_submission_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_featured_submission_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('New featured submission on %website_url', 'essential-real-estate'),
+                                    'required' => array('admin_mail_featured_submission_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_featured_submission_listing',
@@ -5542,6 +5718,7 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_featured_submission_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have a new featured submission on  %website_url!
 Listing Title: %listing_title
@@ -5562,11 +5739,22 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_new_submission_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_new_submission_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your new listing on %website_url', 'essential-real-estate'),
+                                    'required' => array('mail_new_submission_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_new_submission_listing',
@@ -5576,6 +5764,7 @@ The invoice number is: %invoice_no', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_new_submission_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have submitted new listing on  %website_url!
 Listing Title: %listing_title
@@ -5587,11 +5776,22 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_new_submission_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_new_submission_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('New submission on %website_url', 'essential-real-estate'),
+                                    'required' => array('admin_mail_new_submission_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_new_submission_listing',
@@ -5601,6 +5801,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_new_submission_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have a new submission on  %website_url!
 Listing Title: %listing_title
@@ -5620,11 +5821,22 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_new_modification_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_new_modification_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your new modification listing on %website_url', 'essential-real-estate'),
+                                    'required' => array('mail_new_modification_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_new_modification_listing',
@@ -5634,6 +5846,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_new_modification_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have edited listing on  %website_url!
 Listing Title: %listing_title
@@ -5645,11 +5858,22 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_new_modification_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_new_modification_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('New modification on %website_url', 'essential-real-estate'),
+                                    'required' => array('admin_mail_new_modification_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_new_modification_listing',
@@ -5659,6 +5883,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_new_modification_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have a new modification on %website_url!
 Listing Title: %listing_title
@@ -5678,11 +5903,22 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('Admin Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'admin_mail_relist_listing_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_admin_mail_relist_listing',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Expired Listing sent for approval on %website_url', 'essential-real-estate'),
+                                    'required' => array('admin_mail_relist_listing_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'admin_mail_relist_listing',
@@ -5692,6 +5928,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('admin_mail_relist_listing_enable','=','1'),
                                     'default' => esc_html__('Hi,
         A user has relist a new property on %submission_url! You should go and check it out.
         This is the property title: %submission_title.', 'essential-real-estate'),
@@ -5710,11 +5947,22 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                     'style' => 'info',
                                     'title' => esc_html__('User Email', 'essential-real-estate'),
                                 ),
+	                            array(
+		                            'id' => 'mail_matching_saved_search_enable',
+		                            'title' => esc_html__('Enable Send Mail?', 'essential-real-estate'),
+		                            'type' => 'button_set',
+		                            'options' => array(
+			                            '1' => esc_html__('Yes', 'essential-real-estate'),
+			                            '0' => esc_html__('No', 'essential-real-estate'),
+		                            ),
+		                            'default' => '1',
+	                            ),
                                 array(
                                     'id' => 'subject_mail_matching_saved_search',
                                     'type' => 'text',
                                     'title' => esc_html__('Subject', 'essential-real-estate'),
                                     'default' => esc_html__('Your new listing matching with your saved searches on %website_url', 'essential-real-estate'),
+                                    'required' => array('mail_matching_saved_search_enable','=','1'),
                                 ),
                                 array(
                                     'id' => 'mail_matching_saved_search',
@@ -5724,6 +5972,7 @@ Listing ID:  %listing_id', 'essential-real-estate'),
                                         'quicktags' => true,
                                     ),
                                     'title' => esc_html__('Content', 'essential-real-estate'),
+                                    'required' => array('mail_matching_saved_search_enable','=','1'),
                                     'default' => esc_html__('Hi,
 You have new listings on %website_url matching with your saved searches:
 %listings

@@ -56,31 +56,35 @@ class ERE_Background_Emailer extends WP_Background_Process {
 					do_action( 'wpml_switch_language', $args['user_lang'] );
 				}
 
-				$message = ere_get_option($email_type, '');
-				$message =wpautop($message);
-				$subject = ere_get_option('subject_' . $email_type, '');
+				$email_enable = ere_get_option("{$email_type}_enable",'1');
+				if ($email_enable == '1') {
+					$message = ere_get_option($email_type, '');
+					$message =wpautop($message);
+					$subject = ere_get_option('subject_' . $email_type, '');
 
-				if (function_exists('icl_translate')) {
-					$message = icl_translate('essential-real-estate', 'ere_email_' . $message, $message);
-					$subject = icl_translate('essential-real-estate', 'ere_email_subject_' . $subject, $subject);
-				}
-				$args ['website_url'] = get_option('siteurl');
-				$args ['website_name'] = get_option('blogname');
-				$args ['user_email'] = $email;
-				$user = get_user_by('email', $email);
-				$args ['username'] = $user->user_login;
+					if (function_exists('icl_translate')) {
+						$message = icl_translate('essential-real-estate', 'ere_email_' . $message, $message);
+						$subject = icl_translate('essential-real-estate', 'ere_email_subject_' . $subject, $subject);
+					}
+					$args ['website_url'] = get_option('siteurl');
+					$args ['website_name'] = get_option('blogname');
+					$args ['user_email'] = $email;
+					$user = get_user_by('email', $email);
+					$args ['username'] = $user->user_login;
 
-				foreach ($args as $key => $val) {
-					$subject = str_replace('%' . $key, $val, $subject);
-					$message = str_replace('%' . $key, $val, $message);
+					foreach ($args as $key => $val) {
+						$subject = str_replace('%' . $key, $val, $subject);
+						$message = str_replace('%' . $key, $val, $message);
+					}
+					$headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
+					@wp_mail(
+						$email,
+						$subject,
+						$message,
+						$headers
+					);
 				}
-				$headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
-				@wp_mail(
-					$email,
-					$subject,
-					$message,
-					$headers
-				);
+
 			} catch ( Exception $e ) {
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					trigger_error( 'Transactional email triggered fatal error', E_USER_WARNING );

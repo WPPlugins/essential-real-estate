@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.9.1 - November 16, 2019
+** Update: add setting set default location when add new property
+** Update: add setting on/off send mail
 
 #### 1.9.0 - November 05, 2019
 ** Fix: Error Session start in compare
