@@ -44,8 +44,7 @@ if (!class_exists('ERE_Search')) {
             $address = isset($_REQUEST['address']) ? ere_clean(wp_unslash($_REQUEST['address']))  : '';
             $type = isset($_REQUEST['type']) ?  ere_clean(wp_unslash($_REQUEST['type'])) : '';
             $city = isset($_REQUEST['city']) ? ere_clean(wp_unslash($_REQUEST['city']))  : '';
-            $status_default=ere_get_property_status_default_value();
-            $status = isset($_REQUEST['status']) ? ere_clean(wp_unslash($_REQUEST['status']))  : $status_default;
+            $status = isset($_REQUEST['status']) ? ere_clean(wp_unslash($_REQUEST['status']))  : '';
             $bathrooms = isset($_REQUEST['bathrooms']) ? ere_clean(wp_unslash($_REQUEST['bathrooms']))  : '';
             $bedrooms = isset($_REQUEST['bedrooms']) ? ere_clean(wp_unslash($_REQUEST['bedrooms']))  : '';
             $min_area = isset($_REQUEST['min_area']) ? ere_clean(wp_unslash($_REQUEST['min_area']))  : '';
@@ -423,8 +422,7 @@ if (!class_exists('ERE_Search')) {
             $address = isset($_REQUEST['address']) ? ere_clean(wp_unslash($_REQUEST['address']))  : '';
             $type = isset($_REQUEST['type']) ? ere_clean(wp_unslash($_REQUEST['type']))  : '';
             $city = isset($_REQUEST['city']) ? ere_clean(wp_unslash($_REQUEST['city']))  : '';
-            $status_default=ere_get_property_status_default_value();
-            $status = isset($_REQUEST['status']) ? ere_clean(wp_unslash($_REQUEST['status']))  : $status_default;
+            $status = isset($_REQUEST['status']) ? ere_clean(wp_unslash($_REQUEST['status']))  : '';
             $bathrooms = isset($_REQUEST['bathrooms']) ? ere_clean(wp_unslash($_REQUEST['bathrooms']))  : '';
             $bedrooms = isset($_REQUEST['bedrooms']) ? ere_clean(wp_unslash($_REQUEST['bedrooms']))  : '';
             $min_area = isset($_REQUEST['min_area']) ? ere_clean(wp_unslash($_REQUEST['min_area']))  : '';

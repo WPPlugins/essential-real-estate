@@ -42,7 +42,7 @@ extract(shortcode_atts(array(
 ), $atts));
 
 
-$status_default=ere_get_property_status_default_value();
+$status_default= $layout == 'tab' ? ere_get_property_status_default_value() : '';
 $request_city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
 $request_title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title']))  : '';
 $request_address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address'] )) : '';

@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 1.9.2 - November 23, 2019
+** Update: add option all status with status field in search form
+
 #### 1.9.1 - November 16, 2019
 ** Update: add setting set default location when add new property
 ** Update: add setting on/off send mail

@@ -43,7 +43,7 @@ extract(shortcode_atts(array(
     'el_class' => '',
 ), $atts));
 
-$status_default = ere_get_property_status_default_value();
+$status_default = $show_status_tab == 'true' ? ere_get_property_status_default_value() : '';
 $request_status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : $status_default;
 $request_city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city'])) : '';
 $request_title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title'])) : '';
