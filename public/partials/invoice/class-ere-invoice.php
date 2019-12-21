@@ -169,24 +169,26 @@ if (!class_exists('ERE_Invoice')) {
          * @param $payment_method
          * @return string
          */
-        public static function get_invoice_payment_method($payment_method){
-            switch ($payment_method) {
-                case 'Paypal':
-                    return esc_html__('Paypal','essential-real-estate');
-                    break;
-                case 'Stripe':
-                    return esc_html__('Stripe','essential-real-estate');
-                    break;
-                case 'Wire_Transfer':
-                    return esc_html__('Wire Transfer','essential-real-estate');
-                    break;
-                case 'Free_Package':
-                    return esc_html__('Free Package','essential-real-estate');
-                    break;
-                default:
-                    return '';
-            }
-        }
+	    public static function get_invoice_payment_method($payment_method){
+		    $payment_text = '';
+		    switch ($payment_method) {
+			    case 'Paypal':
+				    $payment_text = esc_html__('Paypal','essential-real-estate');
+				    break;
+			    case 'Stripe':
+				    $payment_text = esc_html__('Stripe','essential-real-estate');
+				    break;
+			    case 'Wire_Transfer':
+				    $payment_text = esc_html__('Wire Transfer','essential-real-estate');
+				    break;
+			    case 'Free_Package':
+				    $payment_text = esc_html__('Free Package','essential-real-estate');
+				    break;
+		    }
+		    return apply_filters('ere_get_invoice_payment_method', $payment_text, $payment_method);
+	    }
+
+
         /**
          * Print Invoice
          */

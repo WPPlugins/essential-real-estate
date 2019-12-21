@@ -1,5 +1,9 @@
 Changelog
 =========
+
+#### 1.9.3 - December 12, 2019
+** Update: add hook ere_select_payment_method for update payment method
+
 #### 1.9.2 - November 23, 2019
 ** Update: add option all status with status field in search form
 

@@ -64,6 +64,7 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
                     echo wpautop($html_info); ?>
                 </div>
             <?php endif; ?>
+	        <?php do_action('ere_select_payment_method', 3) ?>
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo esc_attr($property_id); ?>">
         <p class="terms-conditions"

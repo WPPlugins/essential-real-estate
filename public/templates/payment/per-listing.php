@@ -86,6 +86,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                     echo wpautop($html_info); ?>
                 </div>
             <?php endif; ?>
+	        <?php do_action('ere_select_payment_method', 1) ?>
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo esc_attr($property_id); ?>">
 

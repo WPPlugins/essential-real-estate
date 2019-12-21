@@ -139,6 +139,7 @@ $select_packages_link = ere_get_permalink('packages');
                         echo wpautop($html_info); ?>
                     </div>
                 <?php endif; ?>
+	            <?php do_action('ere_select_payment_method', 0) ?>
             </div>
         <?php endif; ?>
         <input type="hidden" name="ere_package_id" value="<?php echo esc_attr($package_id); ?>">
