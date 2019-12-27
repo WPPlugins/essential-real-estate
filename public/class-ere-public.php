@@ -104,6 +104,8 @@ if (!class_exists('ERE_Public')) {
             wp_register_script('jquery-geocomplete', ERE_PLUGIN_URL . 'public/assets/js/jquery.geocomplete.min.js', array('jquery'), '1.7.0', true);
             wp_enqueue_script('imagesloaded', ERE_PLUGIN_URL . 'public/assets/js/imagesloaded.pkgd.min.js', array('jquery'), '4.1.3', true);
 
+	        wp_register_script('jquery-ui-touch-punch', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery.ui.touch-punch.min.js', array('jquery'), '0.2.3', true);
+
             $enable_filter_location = ere_get_option('enable_filter_location', 0);
             if($enable_filter_location==1)
             {
@@ -128,7 +130,7 @@ if (!class_exists('ERE_Public')) {
             $dec_point = ere_get_option('decimal_separator', '.');
             $thousands_sep = ere_get_option('thousand_separator', ',');
 
-            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery', 'wp-util', 'bootstrap', 'jquery-validate','jquery-ui-core','jquery-ui-slider','jquery-ui-dialog','jquery-ui-sortable'), ERE_PLUGIN_VER, true);
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery', 'wp-util', 'bootstrap', 'jquery-validate','jquery-ui-core','jquery-ui-slider','jquery-ui-dialog','jquery-ui-sortable','jquery-ui-touch-punch'), ERE_PLUGIN_VER, true);
             wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_main_vars', array(
                 'ajax_url' => ERE_AJAX_URL,
                 'confirm_yes_text' => esc_html__('Yes', 'essential-real-estate'),

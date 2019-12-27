@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.9.4 - December 27, 2019
+** Fix: Drag slider of the price search on mobile
+
 #### 1.9.3 - December 12, 2019
 ** Update: add hook ere_select_payment_method for update payment method
 

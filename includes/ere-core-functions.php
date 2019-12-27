@@ -271,7 +271,7 @@ if (!function_exists('ere_get_format_money')) {
         } else {
             $currency = 0;
         }
-        return $currency;
+        return apply_filters('ere_format_money',$currency,$money, $price_unit,$decimals,$small_sign) ;
     }
 }
 /**
