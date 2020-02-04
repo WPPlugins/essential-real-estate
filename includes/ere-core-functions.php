@@ -214,6 +214,10 @@ if (!function_exists('ere_get_format_money')) {
         if ($money) {
             $dec_point = ere_get_option('decimal_separator', '.');
             $thousands_sep = ere_get_option('thousand_separator', ',');
+            if ($decimals == 0) {
+	            $decimals = ere_get_option('number_of_decimals', 0);
+            }
+
             if($price_unit=='')
             {
                 $formatted_price = number_format($money, $decimals, $dec_point, $thousands_sep);

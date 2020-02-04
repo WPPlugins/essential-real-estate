@@ -1416,7 +1416,7 @@ if (!class_exists('ERE_Admin')) {
                         'fields' => array(
                             array(
                                 'id' => 'agency_map_address',
-                                'title' => esc_html__('Google Map Address', 'smart-framework'),
+                                'title' => esc_html__('Google Map Address', 'essential-real-estate'),
                                 'type' => 'map',
                             ),
                         )
@@ -2145,15 +2145,25 @@ if (!class_exists('ERE_Admin')) {
                         array(
                             'id' => 'thousand_separator',
                             'title' => esc_html__('Thousand Separator', 'essential-real-estate'),
+                            'subtitle' => esc_html__('This sets the thousand separator of displayed prices.','essential-real-estate'),
                             'type' => 'text',
                             'default' => ',',
                         ),
                         array(
                             'id' => 'decimal_separator',
                             'title' => esc_html__('Decimal Separator', 'essential-real-estate'),
+                            'subtitle' => esc_html__('This sets the decimal separator of displayed prices.','essential-real-estate'),
                             'type' => 'text',
                             'default' => '.',
                         ),
+	                    array(
+		                    'id' => 'number_of_decimals',
+		                    'title' => esc_html__('Number of decimals', 'essential-real-estate'),
+		                    'subtitle' => esc_html__('This sets the number of decimal points shown in displayed prices.','essential-real-estate'),
+		                    'type' => 'text',
+		                    'input_type' => 'number',
+		                    'default' => '0',
+	                    ),
                         array(
                             'id' => 'empty_price_text',
                             'title' => esc_html__('Price on Call Text', 'essential-real-estate'),
