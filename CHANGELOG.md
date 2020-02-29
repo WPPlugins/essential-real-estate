@@ -1,6 +1,10 @@
 Changelog
 =========
 
+#### 1.9.6 - February 29, 2020
+** Update allow html for agent description
+** Update allow multi choices for property type, property status and property label.
+
 #### 1.9.5 - February 04, 2020
 ** Update: add options sets the number of decimal points shown in displayed prices.
 

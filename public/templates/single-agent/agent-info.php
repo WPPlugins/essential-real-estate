@@ -269,7 +269,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
     </div>
     <?php if (!empty($agent_description)): ?>
         <div class="agent-description">
-            <?php echo esc_html($agent_description) ?>
+            <?php echo wp_kses_post($agent_description) ?>
         </div>
     <?php endif; ?>
 </div>

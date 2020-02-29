@@ -791,7 +791,7 @@ if (!class_exists('ERE_Admin')) {
                                             array(
                                                 'id' => "{$meta_prefix}agent_description",
                                                 'title' => esc_html__('Description', 'essential-real-estate'),
-                                                'type' => 'textarea',
+                                                'type' => 'editor',
                                             ),
                                         )
                                     ),

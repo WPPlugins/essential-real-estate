@@ -393,33 +393,15 @@ if (!class_exists('ERE_Property')) {
                     }
                 }
 
-                if (isset($_POST['property_type'])) {
-                    if($_POST['property_type'] != '-1')
-                    {
-                        $object_id = absint(wp_unslash($_POST['property_type'])) ;
-                        wp_set_object_terms($property_id, $object_id, 'property-type');
-                    }
-                    else{
-                        wp_set_object_terms($property_id, null, 'property-type');
-                    }
-                }
+                $property_type = isset($_POST['property_type']) ? array_map('intval',wp_unslash($_POST['property_type'])) : null;
+	            wp_set_object_terms($property_id, $property_type, 'property-type');
 
-                if (isset($_POST['property_status'])) {
-                    $object_id = absint(wp_unslash($_POST['property_status'])) ;
-                    wp_set_object_terms($property_id, $object_id, 'property-status');
-                }
+	            $property_status = isset($_POST['property_status']) ? array_map('intval',wp_unslash($_POST['property_status'])) : null;
+	            wp_set_object_terms($property_id, $property_status, 'property-status');
 
-                if (isset($_POST['property_label'])) {
-                    if($_POST['property_label'] != '-1')
-                    {
-                        $object_id = absint(wp_unslash($_POST['property_label']));
-                        wp_set_object_terms($property_id, $object_id, 'property-label');
-                    }
-                    else
-                    {
-                        wp_set_object_terms($property_id, null, 'property-label');
-                    }
-                }
+	            $property_label = isset($_POST['property_label']) ? array_map('intval',wp_unslash($_POST['property_label'])) : null;
+	            wp_set_object_terms($property_id, $property_label, 'property-label');
+
 
                 if (isset($_POST['locality'])) {
                     $property_city = sanitize_text_field(wp_unslash($_POST['locality']));

@@ -209,6 +209,7 @@ if (!function_exists('ere_get_permalink')) {
 if (!function_exists('ere_get_format_money')) {
     function ere_get_format_money($money, $price_unit='',$decimals = 0,$small_sign=false)
     {
+
         $formatted_price=$money;
         $money = doubleval($money);
         if ($money) {
@@ -751,7 +752,7 @@ if (!function_exists('ere_get_taxonomy_target_by_id')) {
     {
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
-                if ($target_term_id == $term->term_id) {
+                if ((is_array($target_term_id) && in_array($term->term_id,$target_term_id)) || ($target_term_id == $term->term_id)) {
                     echo '<option value="' . $term->term_id . '" selected>' . $prefix . $term->name . '</option>';
                 } else {
                     echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
@@ -768,7 +769,7 @@ if (!function_exists('ere_get_taxonomy_target_by_name')) {
     {
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
-                if ($target_term_name == $term->name) {
+                if ((is_array($target_term_name) && in_array($term->name,$target_term_name)) || ($target_term_name == $term->name)) {
                     echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
                 } else {
                     echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
@@ -781,7 +782,7 @@ if (!function_exists('ere_get_taxonomy_target_by_name')) {
  * get_taxonomy_by_post_id
  */
 if (!function_exists('ere_get_taxonomy_by_post_id')) {
-    function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false, $show_default_none = true)
+    function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false, $show_default_none = true, $multiple = false)
     {
         $taxonomy_terms = get_categories(
             array(
@@ -792,14 +793,19 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                 'parent' => 0
             )
         );
-        $target_by_name = '';
-        $target_by_id = 0;
+        $target_by_name = $multiple ? array() : '';
+        $target_by_id = $multiple ? array() : 0;
         $tax_terms = get_the_terms($post_id, $taxonomy_name);
         if ($is_target_by_name) {
             if (!empty($tax_terms)) {
                 foreach ($tax_terms as $tax_term) {
-                    $target_by_name = $tax_term->name;
-                    break;
+                	if ($multiple) {
+		                $target_by_name[] = $tax_term->name;
+	                } else {
+		                $target_by_name = $tax_term->name;
+		                break;
+	                }
+
                 }
             }
             if($show_default_none) {
@@ -813,13 +819,18 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
         } else {
             if (!empty($tax_terms)) {
                 foreach ($tax_terms as $tax_term) {
-                    $target_by_id = $tax_term->term_id;
-                    break;
+                	if ($multiple) {
+		                $target_by_id[] = $tax_term->term_id;
+	                } else {
+		                $target_by_id = $tax_term->term_id;
+		                break;
+	                }
+
                 }
             }
             if($show_default_none)
             {
-                if ($target_by_id == 0 || empty($target_by_id)) {
+                if (empty($target_by_id)) {
                     echo '<option value="-1" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
                 } else {
                     echo '<option value="-1">' . esc_html__('None', 'essential-real-estate') . '</option>';

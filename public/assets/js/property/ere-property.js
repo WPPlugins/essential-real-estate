@@ -870,6 +870,9 @@
                 $('.ere-property-city-ajax', css_class_wrap).select2();
                 $('.ere-property-neighborhood-ajax', css_class_wrap).select2();
             }
+
+            $('#property_type,#property_status,#property_label',css_class_wrap).select2();
+
         }
     });
 })(jQuery);

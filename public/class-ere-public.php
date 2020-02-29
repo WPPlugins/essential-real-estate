@@ -33,11 +33,8 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_style('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/assets/owl.carousel.min.css', array(), '2.1.0', 'all');
             wp_register_style('lightgallery-all', ERE_PLUGIN_URL . 'public/assets/packages/light-gallery/css/lightgallery.min.css', array(), '1.2.18', 'all');
 
-            $enable_filter_location = ere_get_option('enable_filter_location', 0);
-            if($enable_filter_location==1)
-            {
-                wp_register_style('select2_css', ERE_PLUGIN_URL . 'public/assets/packages/select2/css/select2.min.css', array(), '4.0.6-rc.1', 'all');
-            }
+
+	        wp_register_style('select2_css', ERE_PLUGIN_URL . 'public/assets/packages/select2/css/select2.min.css', array(), '4.0.6-rc.1', 'all');
 
             wp_enqueue_style('font-awesome');
 
@@ -107,10 +104,8 @@ if (!class_exists('ERE_Public')) {
 	        wp_register_script('jquery-ui-touch-punch', ERE_PLUGIN_URL . 'public/assets/packages/jquery-ui/jquery.ui.touch-punch.min.js', array('jquery'), '0.2.3', true);
 
             $enable_filter_location = ere_get_option('enable_filter_location', 0);
-            if($enable_filter_location==1)
-            {
-                wp_register_script('select2_js', ERE_PLUGIN_URL . 'public/assets/packages/select2/js/select2.full.min.js', array('jquery'), '4.0.6-rc.1', true);
-            }
+
+	        wp_register_script('select2_js', ERE_PLUGIN_URL . 'public/assets/packages/select2/js/select2.full.min.js', array('jquery'), '4.0.6-rc.1', true);
 
             $googlemap_ssl = ere_get_option('googlemap_ssl', 0);
             $googlemap_api_key = ere_get_option('googlemap_api_key', 'AIzaSyBqmFdSPp4-iY_BG14j_eUeLwOn9Oj4a4Q');

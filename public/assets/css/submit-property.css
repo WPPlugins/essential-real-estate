@@ -297,3 +297,16 @@ fieldset:focus,fieldset:active{
 	display: block !important;
 	width: 100% !important;
 }
+
+.property-type > div:nth-child(2n+1) {
+	clear: both;
+}
+
+
+.property-manager-form .select2-container--default .select2-search--inline .select2-search__field {
+	height: 30px;
+}
+
+.property-manager-form  .select2-container--default .select2-selection--multiple {
+	border-color: #eeeeee;
+}

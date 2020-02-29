@@ -138,7 +138,7 @@ $author_vimeo_url = isset($current_author_meta[ERE_METABOX_PREFIX . 'author_vime
 			</div>
 			<?php if (!empty($author_description)): ?>
 				<div class="agent-description">
-					<?php echo esc_html($author_description); ?>
+					<?php echo wp_kses_post($author_description); ?>
 				</div>
 			<?php endif; ?>
 		</div>
