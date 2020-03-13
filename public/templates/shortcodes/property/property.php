@@ -250,7 +250,6 @@ if ($property_featured == 'true') {
 }
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
-
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
 
@@ -602,7 +601,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
             </div>
         <?php endif; ?>
         <?php
-        if ($show_paging) { ?>
+        if ($show_paging == 'true') { ?>
             <div class="property-paging-wrap"
                  data-admin-url="<?php echo ERE_AJAX_URL; ?>"
                  data-layout="<?php echo esc_attr($layout_style); ?>"

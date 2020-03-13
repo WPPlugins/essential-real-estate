@@ -267,7 +267,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 				<?php
 				endwhile;
 
-				if ($show_paging != 'false') {
+				if ($show_paging == 'true') {
 					?>
 					<div class="agent-paging-wrap" data-admin-url="<?php echo ERE_AJAX_URL; ?>"
 						 data-layout="<?php echo esc_attr($layout_style); ?>"

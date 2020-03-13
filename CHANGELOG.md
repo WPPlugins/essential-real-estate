@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.9.7 - March 11, 2020
+** Fix settings show paging in shortcode property, agent and agency
+
 #### 1.9.6 - February 29, 2020
 ** Update allow html for agent description
 ** Update allow multi choices for property type, property status and property label.
