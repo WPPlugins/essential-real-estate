@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.9.8 - March 18, 2020
+** Fix advanced search with other features
+
 #### 1.9.7 - March 11, 2020
 ** Fix settings show paging in shortcode property, agent and agency
 

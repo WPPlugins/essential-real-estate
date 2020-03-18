@@ -28,12 +28,9 @@ $label = isset($_GET['label']) ? ere_clean(wp_unslash($_GET['label']))  : '';
 $min_land_area = isset($_GET['min-land-area']) ? ere_clean(wp_unslash($_GET['min-land-area']))  : '';
 $max_land_area = isset($_GET['max-land-area']) ? ere_clean(wp_unslash($_GET['max-land-area']))  : '';
 $property_identity = isset($_GET['property_identity']) ? ere_clean(wp_unslash($_GET['property_identity']))  : '';
-$featured_search = isset($_GET['features-search']) ? ere_clean(wp_unslash($_GET['features-search']))  : '';
-if($featured_search == '1'){
-    $features = isset($_GET['other_features']) ? ere_clean(wp_unslash($_GET['other_features'] )) : '';
-    if(!empty($features)) {
-        $features = explode( ';',$features );
-    }
+$features = isset($_GET['other_features']) ? ere_clean(wp_unslash($_GET['other_features'] )) : '';
+if(!empty($features)) {
+	$features = explode( ';',$features );
 }
 
 

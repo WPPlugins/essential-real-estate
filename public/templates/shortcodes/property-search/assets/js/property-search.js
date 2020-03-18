@@ -165,19 +165,17 @@ var ERE_Property_Search = ERE_Property_Search || {};
                         search_field[field_name_max] = current_value_max;
                     }
                 });
-                if (typeof(search_field['features-search']) != 'undefined') {
-                    var other_features = '';
-                    $('[name="other_features"]', search_form).each(function () {
-                        var $this = $(this),
-                            value = $this.attr('value');
-                        if ($this.is(':checked')) {
-                            other_features += value + ";";
-                        }
-                    });
-                    if (other_features !== '') {
-                        other_features = other_features.substring('0', other_features.length - 1);
-                        search_field['other_features'] = other_features;
+                var other_features = '';
+                $('[name="other_features"]', search_form).each(function () {
+                    var $this = $(this),
+                        value = $this.attr('value');
+                    if ($this.is(':checked')) {
+                        other_features += value + ";";
                     }
+                });
+                if (other_features !== '') {
+                    other_features = other_features.substring('0', other_features.length - 1);
+                    search_field['other_features'] = other_features;
                 }
                 if (search_field !== []) {
                     for (var k in search_field) {
