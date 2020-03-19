@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 1.9.9 - March 19, 2020
+** Fix submit property with Woocommerce Membership plugin 
+
 #### 1.9.8 - March 18, 2020
 ** Fix advanced search with other features
 
