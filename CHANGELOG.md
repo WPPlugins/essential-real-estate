@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 2.0.0 - March 23, 2020
+** Fix display property size format decimals
+
 #### 1.9.9 - March 19, 2020
 ** Fix submit property with Woocommerce Membership plugin 
 

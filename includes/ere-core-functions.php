@@ -212,70 +212,65 @@ if (!function_exists('ere_get_format_money')) {
 
         $formatted_price=$money;
         $money = doubleval($money);
-        if ($money) {
-            $dec_point = ere_get_option('decimal_separator', '.');
-            $thousands_sep = ere_get_option('thousand_separator', ',');
-            if ($decimals == 0) {
-	            $decimals = ere_get_option('number_of_decimals', 0);
-            }
+	    $dec_point = ere_get_option('decimal_separator', '.');
+	    $thousands_sep = ere_get_option('thousand_separator', ',');
+	    if ($decimals == 0) {
+		    $decimals = ere_get_option('number_of_decimals', 0);
+	    }
 
-            if($price_unit=='')
-            {
-                $formatted_price = number_format($money, $decimals, $dec_point, $thousands_sep);
-            }
-            else
-            {
-                $price_unit = intval($price_unit);
-                $thousand_text_default=esc_html__('thousand', 'essential-real-estate');
-                $thousand_text = ere_get_option('thousand_text', $thousand_text_default);
+	    if($price_unit=='')
+	    {
+		    $formatted_price = number_format($money, $decimals, $dec_point, $thousands_sep);
+	    }
+	    else
+	    {
+		    $price_unit = intval($price_unit);
+		    $thousand_text_default=esc_html__('thousand', 'essential-real-estate');
+		    $thousand_text = ere_get_option('thousand_text', $thousand_text_default);
 
-                $million_text_default=esc_html__('million', 'essential-real-estate');
-                $million_text= ere_get_option('million_text', $million_text_default);
+		    $million_text_default=esc_html__('million', 'essential-real-estate');
+		    $million_text= ere_get_option('million_text', $million_text_default);
 
-                $billion_text_default=esc_html__('billion', 'essential-real-estate');
-                $billion_text = ere_get_option('billion_text', $billion_text_default);
-                $unit_text='';
-                switch ($price_unit) {
-                    case 1000:
-                        $unit_text= $thousand_text;
-                        break;
-                    case 1000000:
-                        $unit_text= $million_text;
-                        break;
-                    case 1000000000:
-                        $unit_text= $billion_text;
-                        break;
-                }
-                if($unit_text!='')
-                {
-                    $enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
-                    if (is_rtl() || ($enable_rtl_mode==1) || isset($_GET['RTL'])) {
-                        $formatted_price=' '.$unit_text. ' '. $formatted_price;
-                    }
-                    else{
-                        $formatted_price=$formatted_price.' '.$unit_text .' ';
-                    }
-                }
-                else
-                {
-                    $formatted_price = number_format($money, $decimals, $dec_point, $thousands_sep);
-                }
-            }
-            $currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));
-            if($small_sign==true)
-            {
-                $currency='<sup>'.$currency.'</sup>';
-            }
-            $currency_position = ere_get_option('currency_position', 'before');
-            if ($currency_position == 'before') {
-                return $currency . $formatted_price;
-            } else {
-                return $formatted_price . $currency;
-            }
-
-        } else {
-            $currency = 0;
-        }
+		    $billion_text_default=esc_html__('billion', 'essential-real-estate');
+		    $billion_text = ere_get_option('billion_text', $billion_text_default);
+		    $unit_text='';
+		    switch ($price_unit) {
+			    case 1000:
+				    $unit_text= $thousand_text;
+				    break;
+			    case 1000000:
+				    $unit_text= $million_text;
+				    break;
+			    case 1000000000:
+				    $unit_text= $billion_text;
+				    break;
+		    }
+		    if($unit_text!='')
+		    {
+			    $enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
+			    if (is_rtl() || ($enable_rtl_mode==1) || isset($_GET['RTL'])) {
+				    $formatted_price=' '.$unit_text. ' '. $formatted_price;
+			    }
+			    else{
+				    $formatted_price=$formatted_price.' '.$unit_text .' ';
+			    }
+		    }
+		    else
+		    {
+			    $formatted_price = number_format($money, $decimals, $dec_point, $thousands_sep);
+		    }
+	    }
+	    $currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));
+	    if($small_sign==true)
+	    {
+		    $currency='<sup>'.$currency.'</sup>';
+	    }
+	    $currency_position = ere_get_option('currency_position', 'before');
+	    if ($currency_position == 'before') {
+		    $currency =  $currency . $formatted_price;
+	    } else {
+		    $currency =  $formatted_price . $currency;
+	    }
         return apply_filters('ere_format_money',$currency,$money, $price_unit,$decimals,$small_sign) ;
     }
 }
@@ -338,16 +333,9 @@ if (!function_exists('ere_get_format_money_search_field')) {
  * Get format number
  */
 if (!function_exists('ere_get_format_number')) {
-    function ere_get_format_number($number,$decimals=0)
+    function ere_get_format_number($number,$decimals = 0)
     {
-        $number = doubleval($number);
-        if ($number) {
-            $dec_point = ere_get_option('decimal_separator', '.');
-            $thousands_sep = ere_get_option('thousand_separator', ',');
-            return number_format($number, $decimals, $dec_point, $thousands_sep);
-        } else {
-            return 0;
-        }
+    	return $number;
     }
 }
 /**

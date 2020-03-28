@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.3
-Stable tag: 1.9.9
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,13 @@ Completely plugins Real Estate. Management system which allows you to own and ma
 There are full features needed for a real estate website, easy to customize and overwrite templates. Allow to manage property listings and submit property via back-end and front-end. Supported global payment, build market, agent management,...etc.
 FREE plugins but already all PREMIUM FEATURES.
 
+= Demo with premium theme =
+* Click [Create Demo](http://sandbox.g5plus.net/beyot/) to create temporary website.
+
+> You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot).
+> You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693).
+> You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_benaa).
+
 = Sample Data Demo =
 * Download xml file: [sample-data.xml](http://document.g5plus.net/essential-real-estate/sample-data.xml)
 * Download zip file: [sample-data.zip](http://document.g5plus.net/essential-real-estate/sample-data.zip)
@@ -27,13 +34,6 @@ FREE plugins but already all PREMIUM FEATURES.
 * [ERE Recently Viewed - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_recently_viewed#ere_recently_viewed)
 * [ERE Similar Properties - Addons Free](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_similar_properties#ere_similar_properties)
 
-= Demo with premium theme =
-* [FrontEnd](http://demo.g5plus.net/?theme=beyot) (acount: demo/demo)
-* [BackEnd](http://demo.g5plus.net/beyot/wp-admin) (acount: agency/agency)
-
-> You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot).
-> You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693?ref=themevin).
-> You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_benaa).
 
 #### Video how to
 [youtube https://www.youtube.com/playlist?list=PL_DzVbdOfv7EJSkMOf84gpYGzZqvrwv4H&utm_source=wp&utm_medium=ere_description&utm_content=video_howto]
@@ -98,6 +98,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+= 2.0.0 =
+** Fix display property size format decimals
 
 = 1.9.9 =
 ** Fix submit property with Woocommerce Membership plugin

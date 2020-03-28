@@ -46,8 +46,8 @@ if ($property_price_slider_search_field != '') {
          data-max="<?php echo esc_attr($max_price_change); ?>">
         <div class="title-slider-filter">
             <?php esc_html_e('Price', 'essential-real-estate') ?> [<span
-                class="min-value"><?php echo ere_get_format_number($min_price_change) ?></span> - <span
-                class="max-value"><?php echo ere_get_format_number($max_price_change) ?></span>]<?php echo ere_get_option('currency_sign'); ?>
+                class="min-value"><?php echo ere_get_format_money($min_price_change) ?></span> - <span
+                class="max-value"><?php echo ere_get_format_money($max_price_change) ?></span>]
             <input type="hidden" name="min-price" class="min-input-request"
                    value="<?php echo esc_attr($min_price_change) ?>">
             <input type="hidden" name="max-price" class="max-input-request"

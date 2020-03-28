@@ -827,7 +827,7 @@ if (!class_exists('ERE_Search')) {
                 $min_price_change = $min_price;
                 $max_price_change = $max_price;
                 $slide_html='<div class="ere-sliderbar-price ere-sliderbar-filter" data-min-default="'. $min_price.'" data-max-default="'.$max_price.'" data-min="'.$min_price_change.'" data-max="'.$max_price_change.'">
-                    <div class="title-slider-filter">'. esc_html__('Price', 'essential-real-estate').'[<span class="min-value">'. ere_get_format_number($min_price_change).'</span> - <span class="max-value">'. ere_get_format_number($max_price_change).'</span>]'. ere_get_option('currency_sign').'
+                    <div class="title-slider-filter">'. esc_html__('Price', 'essential-real-estate').'[<span class="min-value">'. ere_get_format_money($min_price_change).'</span> - <span class="max-value">'. ere_get_format_money($max_price_change).'</span>]
                         <input type="hidden" name="min-price" class="min-input-request"
                                value="'. esc_attr($min_price_change) .'">
                         <input type="hidden" name="max-price" class="max-input-request"
