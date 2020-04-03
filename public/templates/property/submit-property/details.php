@@ -16,12 +16,11 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Property Details', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="property-fields property-detail">
-        <div class="row">
+    <div class="property-fields property-detail row">
         <?php if (!in_array("property_size", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_size"><?php /* translators: %1$s: measurement units; %2$s: string required field (*). */ echo wp_kses_post(sprintf(__('Size (%1$s) %2$s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size'))); ?></label>
+                    <label for="property_size"><?php echo wp_kses_post(sprintf(__('Size (%s) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size'))); ?></label>
                     <input type="number" id="property_size" class="form-control" name="property_size" value="">
                 </div>
             </div>
@@ -31,7 +30,7 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_land"><?php /* translators: %1$s: measurement units; %2$s: string required field (*). */  echo wp_kses_post(sprintf(__('Land Area (%1$s) %2$s', 'essential-real-estate'), $measurement_units_land_area, ere_required_field('property_land'))); ?></label>
+                        for="property_land"><?php echo wp_kses_post(sprintf(__('Land Area (%s) %s', 'essential-real-estate'), $measurement_units_land_area, ere_required_field('property_land'))); ?></label>
                     <input type="number" id="property_land" class="form-control" name="property_land" value="">
                 </div>
             </div>
@@ -79,7 +78,7 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_garage_size"><?php /* translators: %s: measurement units. */ echo wp_kses_post(sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units)); ?></label>
+                        for="property_garage_size"><?php echo wp_kses_post(sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units)); ?></label>
                     <input type="number" id="property_garage_size" class="form-control" name="property_garage_size"
                            value="">
                 </div>
@@ -105,20 +104,15 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
         <?php
         $additional_fields = ere_render_additional_fields();
         if(count($additional_fields)>0) {
-	        $required_fields = ere_get_option('required_fields', array('property_title', 'property_type', 'property_price', 'property_map_address'));
             foreach ($additional_fields as $key => $field) {
-            	$field_attributes = array();
-	            if (is_array($required_fields) && in_array($field['id'], $required_fields)) {
-		            $field_attributes['data-toggle'] = 'ere-property-additional-field-required';
-	            }
-	            switch ($field['type']) {
+                switch ($field['type']) {
                     case 'text':
                         ?>
                         <div class="col-sm-4">
                             <div class="form-group">
-	                            <label
-                                    for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
-                                <input <?php ere_render_html_attr($field_attributes); ?> type="text" id="<?php echo esc_attr($field['id']); ?>" class="form-control"
+                                <label
+                                    for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
+                                <input type="text" id="<?php echo esc_attr($field['id']); ?>" class="form-control"
                                        name="<?php echo esc_attr($field['id']); ?>"
                                        value="">
                             </div>
@@ -129,8 +123,8 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
-                                <textarea <?php ere_render_html_attr($field_attributes); ?>
+                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
+                                <textarea
                                     name="<?php echo esc_attr($field['id']); ?>"
                                     rows="3"
                                     id="<?php echo esc_attr($field['id']); ?>"
@@ -143,8 +137,8 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         ?>
                         <div class="col-sm-4">
                             <div class="form-group">
-                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
-                                <select <?php ere_render_html_attr($field_attributes); ?> name="<?php echo esc_attr($field['id']); ?>" id="<?php echo esc_attr($field['id']); ?>"
+                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
+                                <select name="<?php echo esc_attr($field['id']); ?>" id="<?php echo esc_attr($field['id']); ?>"
                                         class="form-control">
                                     <?php
                                     foreach ($field['options'] as $opt_value):?>
@@ -156,17 +150,16 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         <?php
                         break;
                     case 'checkbox_list':
-	                    $field_attributes['data-name'] = $field['id'] . '[]';
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
-                                <div <?php ere_render_html_attr($field_attributes); ?>  class="ere-field-<?php echo esc_attr($field['id']); ?>">
+                                <label><?php echo esc_html($field['title']); ?></label>
+                                <div class="ere-field-<?php echo esc_attr($field['id']); ?>">
                                 <?php
                                 foreach ($field['options'] as $opt_value):?>
                                     <label class="checkbox-inline"><input type="checkbox"
                                                                           name="<?php echo esc_attr($field['id']); ?>[]"
-                                                                          value="<?php echo esc_attr($opt_value); ?>"><span><?php echo esc_html($opt_value); ?></span>
+                                                                          value="<?php echo esc_attr($opt_value); ?>"><?php echo esc_html($opt_value); ?>
                                     </label>
                                 <?php endforeach; ?>
                                 </div>
@@ -175,16 +168,15 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         <?php
                         break;
                     case 'radio':
-	                    $field_attributes['data-name'] = $field['id'];
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
-                                <div <?php ere_render_html_attr($field_attributes); ?> class="ere-field-<?php echo esc_attr($field['id']); ?>">
+                                <label><?php echo esc_html($field['title']); ?></label>
+                                <div class="ere-field-<?php echo esc_attr($field['id']); ?>">
                                 <?php
                                 foreach ($field['options'] as $opt_value):?>
-                                    <label class="radio-inline"><input  type="radio" name="<?php echo esc_attr($field['id']); ?>"
-                                                                       value="<?php echo esc_attr($opt_value); ?>"><span><?php echo esc_html($opt_value); ?></span>
+                                    <label class="radio-inline"><input type="radio" name="<?php echo esc_attr($field['id']); ?>"
+                                                                       value="<?php echo esc_attr($opt_value); ?>"><?php echo esc_html($opt_value); ?>
                                     </label>
                                 <?php endforeach; ?>
                                 </div>
@@ -196,34 +188,32 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
             }
         }
         ?>
-        </div>
-        <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
-            <div class="add-tab-row">
-                <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
-                <table class="additional-block">
-                    <thead>
-                    <tr>
-                        <td class="ere-column-action"></td>
-                        <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
-                        <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
-                        <td class="ere-column-action"></td>
-                    </tr>
-                    </thead>
-                    <tbody id="ere_additional_details">
-                    </tbody>
-                    <tfoot>
-                    <tr>
-                        <td></td>
-                        <td colspan="3">
-                            <button type="button" data-increment="-1" class="add-additional-feature"><i
-                                        class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
-                        </td>
-                    </tr>
-                    </tfoot>
-                </table>
-
-            </div>
-        <?php } ?>
     </div>
+    <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
+        <div class="add-tab-row">
+            <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
+            <table class="additional-block">
+                <thead>
+                <tr>
+                    <td class="ere-column-action"></td>
+                    <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
+                    <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
+                    <td class="ere-column-action"></td>
+                </tr>
+                </thead>
+                <tbody id="ere_additional_details">
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td></td>
+                    <td colspan="3">
+                        <button type="button" data-increment="-1" class="add-additional-feature"><i
+                                class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
 
+        </div>
+    <?php } ?>
 </div>

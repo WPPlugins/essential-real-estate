@@ -14,8 +14,7 @@ global $hide_property_fields;
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Type', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-type">
-        <div class="row">
+    <div class="property-fields property-type row">
         <?php if (!in_array("property_type", $hide_property_fields)) {?>
             <div class="col-sm-6">
                 <div class="form-group">
@@ -30,7 +29,7 @@ global $hide_property_fields;
         <?php if (!in_array("property_status", $hide_property_fields)) {?>
             <div class="col-sm-6">
                 <div class="form-group">
-                    <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');?><?php echo ere_required_field('property_status'); ?></label>
+                    <label for="property_status"><?php esc_html_e('Status', 'essential-real-estate');?></label>
                     <select name="property_status[]" id="property_status" class="form-control" multiple>
                         <?php ere_get_taxonomy('property-status',false,false); ?>
                     </select>
@@ -49,6 +48,5 @@ global $hide_property_fields;
                 </div>
             </div>
         <?php } ?>
-        </div>
     </div>
 </div>

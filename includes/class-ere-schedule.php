@@ -8,29 +8,11 @@ if (!class_exists('ERE_Schedule')) {
 	 */
 	class ERE_Schedule
 	{
-
-		/*
-		* loader instances
-		*/
-		private static $_instance;
-
-		public static function getInstance()
-		{
-			if (self::$_instance == null) {
-				self::$_instance = new self();
-			}
-
-			return self::$_instance;
-		}
-
 		/**
 		 * Check expire listing
 		 */
 		public function per_listing_check_expire()
 		{
-
-			$paid_submission_type = ere_get_option('paid_submission_type', 'no');
-			if ($paid_submission_type !== 'per_listing') return;
 			$per_listing_expire_days = ere_get_option('per_listing_expire_days',0);
 			$number_expire_days = intval(ere_get_option('number_expire_days',30));
 			if ($number_expire_days > 0 && $per_listing_expire_days == 1) {
@@ -104,13 +86,10 @@ if (!class_exists('ERE_Schedule')) {
 			if ($new_properties->have_posts()) {
 				global $wpdb;
 				$table_name         = $wpdb->prefix . 'ere_save_search';
-				$results        = $wpdb->get_results( "SELECT * FROM {$table_name}", OBJECT );
+				$results        = $wpdb->get_results( 'SELECT * FROM ' . $table_name, OBJECT );
 				if ( sizeof ( $results ) !== 0 ){
 					foreach ( $results as $result ){
-						$search_query = ERE_Save_Search::decode_query( $result->query );
-						if ( ! is_array( $search_query ) ) {
-							continue;
-						}
+						$search_query = unserialize( base64_decode( $result->query ) );
 						$search_query['date_query'] =$date_query;
 
 						$user_email = $result->email;
@@ -154,7 +133,6 @@ if (!class_exists('ERE_Schedule')) {
 		{
 			wp_clear_scheduled_hook('ere_per_listing_check_expire');
 			wp_clear_scheduled_hook('ere_saved_search_check_result');
-			do_action('ere_clear_scheduled_hook');
 		}
 	}
 }

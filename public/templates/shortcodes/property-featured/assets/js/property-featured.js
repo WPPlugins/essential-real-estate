@@ -1,9 +1,8 @@
-var ERE_property_featured = ERE_property_featured || {};
 (function ($) {
 	"use strict";
 	var checkFilter = true,
 		isRTL = $('body').hasClass('rtl');
-	ERE_property_featured = {
+	var ERE_property_featured = {
 		vars: {
 			filter_id: '',
 			property_items: []
@@ -15,15 +14,14 @@ var ERE_property_featured = ERE_property_featured || {};
 			this.cityFilterScrollBar();
 			var $propertySyncWrap = $('.property-sync-content-wrap');
 			$propertySyncWrap.each(function () {
-				var $this = $(this);
-				ERE_property_featured.syncPropertyCarousel($this);
+				ERE_property_featured.syncPropertyCarousel($(this));
 			});
 			this.calcPaddingTopBottom();
 			setTimeout( this.calcPaddingTopBottom,300 );
 			setTimeout( this.calcPaddingTopBottom,1000 );
 		},
 		filterCarousel: function () {
-			var property_owl_filter = $('.ere-property-featured [data-filter-type="carousel"]');
+			var property_owl_filter = $('[data-filter-type="carousel"]');
 			property_owl_filter.each(function () {
 				var objectClick = $('a', $(this));
 				ERE_property_featured.executeFilter(objectClick);
@@ -162,9 +160,8 @@ var ERE_property_featured = ERE_property_featured || {};
 				if ($this.outerHeight() > 530 ) {
 					$this.css('height', '530px');
 					$this.css('overflow-y', 'auto');
-
-					if (typeof(PerfectScrollbar) !== 'undefined') {
-						new PerfectScrollbar(this, {
+					if ($.isFunction($.fn.perfectScrollbar)) {
+						$this.perfectScrollbar({
 							wheelSpeed: 0.5,
 							suppressScrollX: true
 						});
@@ -180,7 +177,6 @@ var ERE_property_featured = ERE_property_featured || {};
 			$sliderMain.owlCarousel({
 				items: 1,
 				nav: false,
-				navElement : 'div',
 				dots:false,
 				loop: false,
 				smartSpeed: 500,
@@ -192,7 +188,6 @@ var ERE_property_featured = ERE_property_featured || {};
 			}).owlCarousel({
 				items : 1,
 				nav:true,
-				navElement : 'div',
 				navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
 				dots: false,
 				rtl: isRTL,
@@ -225,13 +220,14 @@ var ERE_property_featured = ERE_property_featured || {};
 				$sliderMain.data('owl.carousel').to(number, 500, true);
 			}
 
-
-			setTimeout(function (){
-				window.dispatchEvent(new Event('resize'));
-			},500);
+			$sliderThumb.on("click", ".owl-item", function(e){
+				e.preventDefault();
+				if ($(this).hasClass('current')) return;
+				var number = $(this).index();
+				$sliderMain.data('owl.carousel').to(number, 500, true);
+			});
 		},
 		calcPaddingTopBottom: function () {
-			return;
 			$('.main-content-inner', '.property-sync-carousel').each(function () {
 				var $this = $(this),
 					$thisHeight = $this.height(),
@@ -252,8 +248,6 @@ var ERE_property_featured = ERE_property_featured || {};
 		}
 	};
 	$(document).ready(function () {
-		if (!$('body').hasClass('elementor-editor-active')) {
-			ERE_property_featured.init();
-		}
+		ERE_property_featured.init();
 	});
 })(jQuery);

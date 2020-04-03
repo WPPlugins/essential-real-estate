@@ -1,7 +1,7 @@
-var ERE_Widget_Acf = ERE_Widget_Acf || {};
+var G5Plus_Widget_Acf = G5Plus_Widget_Acf || {};
 (function($){
 	"use strict";
-	ERE_Widget_Acf = {
+	G5Plus_Widget_Acf = {
 		templates : [],
 		init : function() {
 			this.collapse();
@@ -9,28 +9,25 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 			this.uploadImage();
 			this.addSection();
 			this.deleteSection();
-			this.initControls();
-			$(document).on('widget_acf_make_template_done',ERE_Widget_Acf.initControls);
-			$(document).on('widget-added', ERE_Widget_Acf.makeTemplate);
-			$(document).on('widget-updated', ERE_Widget_Acf.makeTemplate);
+			$(document).on('widget_acf_make_template_done',function(){
+				G5Plus_Widget_Acf.initControls();
+			});
+			$(document).on('widget-added', G5Plus_Widget_Acf.makeTemplate);
+			$(document).on('widget-updated', G5Plus_Widget_Acf.makeTemplate);
+			this.makeTemplate();
 		},
-		makeTemplate: function(event, widget){
-			var $wrapper = widget;
-			if (typeof (widget) == "undefined") {
-				$wrapper = 	$('#widgets-right .widget_acf_wrap');
-			}
-
+		makeTemplate: function(){
 			var index = 0;
-			ERE_Widget_Acf.templates = [];
-			$('.accordion-wrap',$wrapper).each(function(){
+			G5Plus_Widget_Acf.templates = [];
+			$('.accordion-wrap').each(function(){
 				var clone = $('.widget_acf_accordion',this).last();
 				if (clone.length) {
-					ERE_Widget_Acf.templates[index] = clone[0].outerHTML;
+					G5Plus_Widget_Acf.templates[index] = clone[0].outerHTML;
 					$(this).attr('data-template',index);
 					index++;
 				}
 			});
-			$(document).trigger('widget_acf_make_template_done',[$wrapper]);
+			$(document).trigger('widget_acf_make_template_done');
 		},
 		sortable : function($wrap) {
 			if ($.isFunction($.fn.sortable)){
@@ -38,7 +35,7 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 					var $this = $(this);
 					$this.sortable({
 						update: function(){
-							ERE_Widget_Acf.reIndexSection($this);
+							G5Plus_Widget_Acf.reIndexSection($this);
 						}
 					});
 				});
@@ -52,13 +49,13 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 				if ((typeof $collapse) == 'undefined' || $collapse == '1') {
 					$fieldset.slideDown();
 					$fieldset.attr('data-collapse', '0');
-					$('span', $(this)).removeClass('collapse-in');
-					$('span', $(this)).addClass('collapse-out');
+					$('span', jQuery(this)).removeClass('collapse-in');
+					$('span', jQuery(this)).addClass('collapse-out');
 				} else {
 					$fieldset.slideUp();
 					$fieldset.attr('data-collapse', '1');
-					$('span', $(this)).removeClass('collapse-out');
-					$('span', $(this)).addClass('collapse-in');
+					$('span', jQuery(this)).removeClass('collapse-out');
+					$('span', jQuery(this)).addClass('collapse-in');
 				}
 			});
 		},
@@ -76,10 +73,10 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 			$(document).on('click','.widget_acf_wrap .button.add',function(){
 				var $section_wrap = $(this).parent().prev();
 				var templateIndex = $section_wrap.data('template');
-				var $element = $(ERE_Widget_Acf.templates[templateIndex]);
+				var $element = $(G5Plus_Widget_Acf.templates[templateIndex]);
 				$section_wrap.append($element);
-				ERE_Widget_Acf.reIndexSection($section_wrap);
-				ERE_Widget_Acf.initControls(null,$element);
+				G5Plus_Widget_Acf.reIndexSection($section_wrap);
+				G5Plus_Widget_Acf.initControls(null,$element);
 			});
 		},
 		deleteSection : function(){
@@ -89,15 +86,13 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 				var $data_section_id = $(this).parent().parent().parent();
 				if ($items > 1) {
 					$data_section_id.remove();
-					ERE_Widget_Acf.reIndexSection($wrap);
+					G5Plus_Widget_Acf.reIndexSection($wrap);
 				} else {
 					$('input', $($wrap)).each(function () {
 						$(this).val('');
 					});
 					$('h3.title span', $($wrap)).last().html('New Section');
 				}
-
-				$($wrap).find('input').trigger('change');
 			});
 		},
 		reIndexSection : function($wrap) {
@@ -121,7 +116,6 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 					$(this).attr(
 						"data-section-id", ($prefix_id + $index)
 					);
-					$(this).trigger('change');
 				});
 
 				$('div[data-require-element-id]', $(this)).each(function () {
@@ -134,7 +128,7 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 				$('select', $(this)).each(function () {
 					if (typeof $(this).attr('name') != 'undefined') {
 						$(this).attr(
-							"name", $(this).attr("name").replace(/\[(\d+)\](?!.*\[\d+\])/, '[' + $index + ']')
+							"name", jQuery(this).attr("name").replace(/\[(\d+)\](?!.*\[\d+\])/, '[' + $index + ']')
 						);
 					}
 					$(this).attr(
@@ -145,7 +139,7 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 				$('label', $(this)).each(function () {
 					if (typeof $(this).attr('for') != 'undefined') {
 						$(this).attr(
-							"for", $(this).attr("for").replace(/\[(\d+)\](?!.*\[\d+\])/, '[' + $index + ']')
+							"for", jQuery(this).attr("for").replace(/\[(\d+)\](?!.*\[\d+\])/, '[' + $index + ']')
 						);
 					}
 				});
@@ -188,9 +182,9 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 		},
 		registerRequireElement : function($wrap) {
 			$('input, select', $wrap).each(function() {
-				ERE_Widget_Acf.initRequireElement($(this));
+				G5Plus_Widget_Acf.initRequireElement($(this));
 				$(this).on('change', function () {
-					ERE_Widget_Acf.initRequireElement($(this));
+					G5Plus_Widget_Acf.initRequireElement($(this));
 				});
 			});
 		},
@@ -278,17 +272,14 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 							img.attr('src', url);
 							inputUrl.val(url);
 							inputId.val(attachment.attributes.id);
-							inputUrl.trigger('change');
-							inputId.trigger('change');
 							parent.prepend(img);
-
 
 
 							if (buttonRemove.length <= 0) {
 								buttonRemove = $('<a href="javascript:void(0);" class="button remove-media">Remove</a>');
 								buttonRemove.insertAfter(wp.media.frames.gk_frame.clicked_button);
 							}
-							ERE_Widget_Acf.removeImage(parent);
+							G5Plus_Widget_Acf.removeImage(parent);
 						});
 					};
 
@@ -300,7 +291,7 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 					wp.media.frames.gk_frame.open();
 				});
 
-				ERE_Widget_Acf.removeImage($(this).parent());
+				G5Plus_Widget_Acf.removeImage($(this).parent());
 			});
 		},
 		removeImage: function (parent) {
@@ -311,8 +302,6 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 				img.remove();
 				inputUrl.val('');
 				inputId.val('');
-				inputUrl.trigger('change');
-				inputId.trigger('change');
 				$(this).remove();
 			});
 		},
@@ -321,14 +310,14 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 			if (typeof (widget) !== 'undefined') {
 				$wrapper = widget;
 			}
-			ERE_Widget_Acf.sortable($wrapper);
-			ERE_Widget_Acf.initCheckbox($wrapper);
-			ERE_Widget_Acf.initSelectize($wrapper);
-			ERE_Widget_Acf.registerRequireElement($wrapper);
+			G5Plus_Widget_Acf.sortable($wrapper);
+			G5Plus_Widget_Acf.initCheckbox($wrapper);
+			G5Plus_Widget_Acf.registerRequireElement($wrapper);
+			G5Plus_Widget_Acf.initSelectize($wrapper);
 		}
 	};
 
 	$(document).ready(function(){
-		ERE_Widget_Acf.init();
+		G5Plus_Widget_Acf.init();
 	});
 })(jQuery);
