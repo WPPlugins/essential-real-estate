@@ -211,7 +211,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/template
 									printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
 									?></span>
 								<?php if (!empty($agent_description) && ($layout_style == 'agent-list')): ?>
-									<p><?php echo esc_html($agent_description) ?></p>
+									<p><?php echo wp_kses_post($agent_description) ?></p>
 								<?php endif; ?>
 							</div>
 							<div class="agent-social">

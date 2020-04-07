@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 2.0.2 - April 07, 2020
+** Update display agent description in shortcode allow html
+
 #### 2.0.1 - April 03, 2020
 ** Update display agent description allow html
 
