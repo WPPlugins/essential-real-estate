@@ -11,7 +11,8 @@ if (!is_user_logged_in()) {
     return;
 }
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property', array('dashicons'));
+wp_enqueue_style('dashicons');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property');
 wp_enqueue_style(ERE_PLUGIN_PREFIX . 'archive-property');
 
 $wrapper_classes = array(

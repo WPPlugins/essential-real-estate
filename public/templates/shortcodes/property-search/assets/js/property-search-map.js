@@ -6,10 +6,8 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
     var css_class_wrap = '.ere-search-properties-map';
     var ere_map, markers = [];
     var is_mobile = false;
-    var drgflag = true;
     var infobox;
     if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-        drgflag = false;
         is_mobile = true;
     }
     ERE_Property_Map_Search = {
@@ -420,16 +418,17 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 zoomControlOptions: {
                     position: google.maps.ControlPosition.RIGHT_CENTER
                 },
-                scrollwheel: false,
                 scroll: {x: $(window).scrollLeft(), y: $(window).scrollTop()},
                 zoom: parseInt(googlemap_default_zoom),
                 mapTypeId: google.maps.MapTypeId.ROADMAP,
-                draggable: drgflag,
+                gestureHandling: 'cooperative',
                 fullscreenControl: true,
                 fullscreenControlOptions: {
                     position: google.maps.ControlPosition.RIGHT_CENTER
                 }
             };
+
+
 
             infobox = new InfoBox({
                 disableAutoPan: true, //false
@@ -568,7 +567,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         ERE_Compare.register_event_compare();
                     }
                     ere_map = new google.maps.Map(document.getElementById(map_id), ere_search_map_option);
-                    ere_map.set('scrollwheel', false);
                     google.maps.event.trigger(ere_map, 'resize');
                     if (data.success === true) {
                         if (data.properties) {

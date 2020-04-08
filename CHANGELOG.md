@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 2.0.3 - April 09, 2020
+** Fix upload gallery in frontend submit
+** Fix allow zoom map on mobile 
+
 #### 2.0.2 - April 07, 2020
 ** Update display agent description in shortcode allow html
 

@@ -33,7 +33,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                             foreach ($property_images as $attach_id) {
                                 $is_featured_image = ($featured_image_id == $attach_id);
                                 $featured_icon = ($is_featured_image) ? 'fa-star' : 'fa-star-o';
-                                echo '<div class="col-sm-2 media-thumb-wrap">';
+                                echo '<div class="col-sm-2 media-thumb-wrap __thumb">';
                                 echo '<figure class="media-thumb">';
                                 echo wp_get_attachment_image($attach_id, 'thumbnail');
                                 echo '<div class="media-item-actions">';
@@ -87,7 +87,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                                 $file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
                                 $thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
                                 $file_name          = basename($attach_url);
-                                echo '<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap">';
+                                echo '<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap __thumb">';
                                 echo '<figure class="media-thumb">';
                                 echo '<img src="'. esc_url($thumb_url)  .'">';
                                 echo '<a href="'. esc_url($attach_url) .'">'.  $file_name .'</a>';

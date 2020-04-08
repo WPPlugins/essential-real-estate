@@ -34,6 +34,11 @@
                 floor_image_text = ere_property_vars.floor_image_text,
                 floor_description_text = ere_property_vars.floor_description_text,
                 floor_upload_text = ere_property_vars.floor_upload_text;
+
+            var uploader_gallery = null,
+	            uploader_attachments = null;
+
+
             var map; var location; var geocomplete = $("#geocomplete");
             var ere_geocomplete_map = function () {
                 var property_form = $('input[name="property_form"]').val();
@@ -288,12 +293,14 @@
                 vars_plupload['id' + index].bind('FilesAdded', function (up, files) {
                     var maxfiles = max_property_images;
                     if (up.files.length > maxfiles) {
-                        up.splice(maxfiles);
+	                    $.each(files, function(i, file) {
+		                    up.removeFile(file);
+	                    });
                         alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
                     up.refresh();
-                    vars_plupload['id' + index].start();
+	                up.start();
                 });
                 vars_plupload['id' + index].bind('Error', function (up, err) {
                     document.getElementById('ere-floor-errors-log-'+index).innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
@@ -440,7 +447,7 @@
             var ere_property_gallery_event = function () {
 
                 // Set Featured Image
-                $('.icon-featured', '.ere-property-gallery').on('click', function () {
+                $('.icon-featured', '.ere-property-gallery').off('click').on('click', function () {
 
                     var $this = $(this);
                     var thumb_id = $this.data('attachment-id');
@@ -453,15 +460,19 @@
                     icon.removeClass('fa-star-o').addClass('fa-star');
                 });
 
-                $('.icon-delete', '.ere-property-gallery').on('click', function () {
+                $('.icon-delete', '.ere-property-gallery').off('click').on('click', function () {
                     var $this = $(this),
+	                    $wrap = $this.closest('.media-thumb-wrap'),
+	                    file_id = $wrap.attr('id'),
                         icon_delete = $this.children('i'),
                         thumbnail = $this.closest('.media-thumb-wrap'),
                         property_id = $this.data('property-id'),
                         attachment_id = $this.data('attachment-id');
+	                if (typeof file_id !== typeof undefined && file_id !== false) {
+		                file_id = file_id.replace('holder-','');
+	                }
 
                     icon_delete.addClass('fa-spinner fa-spin');
-
                     $.ajax({
                         type: 'post',
                         url: ajax_url,
@@ -477,6 +488,15 @@
                             if (response.success) {
                                 thumbnail.remove();
                                 thumbnail.hide();
+                                if ((uploader_gallery)
+                                && (typeof file_id !== typeof undefined && file_id !== false)) {
+                                	for (var i = 0; i < uploader_gallery.files.length ; i ++) {
+                                		if (uploader_gallery.files[i].id == file_id) {
+			                                uploader_gallery.removeFile(uploader_gallery.files[i]);
+                                			break;
+		                                }
+	                                }
+                                }
                             }
                             icon_delete.removeClass('fa-spinner fa-spin');
                         },
@@ -491,12 +511,18 @@
 
             // Property Thumbnails
             var ere_property_attachments_event = function () {
-                $('.icon-delete', '.ere-property-attachments').on('click', function () {
+                $('.icon-delete', '.ere-property-attachments').off('click').on('click', function () {
                     var $this = $(this),
+	                    $wrap = $this.closest('.media-thumb-wrap'),
+	                    file_id = $wrap.attr('id'),
                         icon_delete = $this.children('i'),
                         thumbnail = $this.closest('.media-thumb-wrap'),
                         property_id = $this.data('property-id'),
                         attachment_id = $this.data('attachment-id');
+
+	                if (typeof file_id !== typeof undefined && file_id !== false) {
+		                file_id = file_id.replace('holder-','');
+	                }
 
                     icon_delete.addClass('fa-spinner fa-spin');
 
@@ -515,6 +541,15 @@
                             if (response.success) {
                                 thumbnail.remove();
                                 thumbnail.hide();
+	                            if ((uploader_attachments)
+	                            && (typeof file_id !== typeof undefined && file_id !== false))  {
+		                            for (var i = 0; i < uploader_attachments.files.length ; i ++) {
+			                            if (uploader_attachments.files[i].id == file_id) {
+				                            uploader_attachments.removeFile(uploader_attachments.files[i]);
+				                            break;
+			                            }
+		                            }
+	                            }
                             }
                             icon_delete.removeClass('fa-spinner fa-spin');
                         },
@@ -533,7 +568,7 @@
                 $("#property_gallery_thumbs_container").sortable();
 
                 /* initialize uploader */
-                var uploader = new plupload.Uploader({
+                uploader_gallery = new plupload.Uploader({
                     browse_button: 'ere_select_gallery_images',          // this can be an id of a DOM element or the DOM element itself
                     file_data_name: 'property_upload_file',
                     container: 'ere_gallery_plupload_container',
@@ -548,13 +583,16 @@
                         prevent_duplicates: true
                     }
                 });
-                uploader.init();
+	            uploader_gallery.init();
 
-                uploader.bind('FilesAdded', function (up, files) {
+	            uploader_gallery.bind('FilesAdded', function (up, files) {
                     var propertyThumb = "";
                     var maxfiles = max_property_images;
-                    if (up.files.length > maxfiles) {
-                        up.splice(maxfiles);
+                    var totalFiles = $('#property_gallery_thumbs_container').find('.__thumb').length + up.files.length;
+                    if (totalFiles > maxfiles) {
+                        $.each(files, function(i, file) {
+                            up.removeFile(file);
+                        });
                         alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
@@ -563,22 +601,21 @@
                     });
                     document.getElementById('property_gallery_thumbs_container').innerHTML += propertyThumb;
                     up.refresh();
-                    uploader.start();
+		            up.start();
                 });
 
-                uploader.bind('UploadProgress', function (up, file) {
+	            uploader_gallery.bind('UploadProgress', function (up, file) {
                     document.getElementById("holder-" + file.id).innerHTML = '<span><i class="fa fa-spinner fa-spin"></i></span>';
                 });
 
-                uploader.bind('Error', function (up, err) {
+	            uploader_gallery.bind('Error', function (up, err) {
                     document.getElementById('ere_gallery_errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
                 });
 
-                uploader.bind('FileUploaded', function (up, file, ajax_response) {
+	            uploader_gallery.bind('FileUploaded', function (up, file, ajax_response) {
                     var response = $.parseJSON(ajax_response.response);
 
                     if (response.success) {
-
                         var $html =
                             '<figure class="media-thumb">' +
                             '<img src="' + response.url + '"/>' +
@@ -602,7 +639,7 @@
                 $("#property_attachments_thumbs_container").sortable();
 
                 /* initialize uploader */
-                var uploader = new plupload.Uploader({
+                uploader_attachments = new plupload.Uploader({
                     browse_button: 'ere_select_file_attachments',          // this can be an id of a DOM element or the DOM element itself
                     file_data_name: 'property_upload_file',
                     container: 'ere_attachments_plupload_container',
@@ -617,13 +654,16 @@
                         prevent_duplicates: true
                     }
                 });
-                uploader.init();
+	            uploader_attachments.init();
 
-                uploader.bind('FilesAdded', function (up, files) {
+	            uploader_attachments.bind('FilesAdded', function (up, files) {
                     var propertyThumb = "";
                     var maxfiles = max_property_attachments;
-                    if (up.files.length > maxfiles) {
-                        up.splice(maxfiles);
+		            var totalFiles = $('#property_attachments_thumbs_container').find('.__thumb').length + up.files.length;
+                    if (totalFiles > maxfiles) {
+	                    $.each(files, function(i, file) {
+		                    up.removeFile(file);
+	                    });
                         alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
@@ -632,18 +672,18 @@
                     });
                     document.getElementById('property_attachments_thumbs_container').innerHTML += propertyThumb;
                     up.refresh();
-                    uploader.start();
+                    up.start();
                 });
 
-                uploader.bind('UploadProgress', function (up, file) {
+	            uploader_attachments.bind('UploadProgress', function (up, file) {
                     document.getElementById("holder-" + file.id).innerHTML = '<span><i class="fa fa-spinner fa-spin"></i></span>';
                 });
 
-                uploader.bind('Error', function (up, err) {
+	            uploader_attachments.bind('Error', function (up, err) {
                     document.getElementById('ere_attachments_errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
                 });
 
-                uploader.bind('FileUploaded', function (up, file, ajax_response) {
+	            uploader_attachments.bind('FileUploaded', function (up, file, ajax_response) {
                     var response = $.parseJSON(ajax_response.response);
 
                     if (response.success) {
@@ -686,7 +726,9 @@
                 uploader_image_360.bind('FilesAdded', function (up, files) {
                     var maxfiles = max_property_images;
                     if (up.files.length > maxfiles) {
-                        up.splice(maxfiles);
+	                    $.each(files, function(i, file) {
+		                    up.removeFile(file);
+	                    });
                         alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
@@ -694,7 +736,7 @@
 
                     });
                     up.refresh();
-                    uploader_image_360.start();
+	                up.start();
                 });
                 uploader_image_360.bind('Error', function (up, err) {
                     document.getElementById('ere_image_360_errors_log').innerHTML += "<br/>" + "Error #" + err.code + ": " + err.message;
