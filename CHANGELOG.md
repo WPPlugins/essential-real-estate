@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 2.0.4 - April 09, 2020
+** Fix display more than one property on same place
+
 #### 2.0.3 - April 09, 2020
 ** Fix upload gallery in frontend submit
 ** Fix allow zoom map on mobile 

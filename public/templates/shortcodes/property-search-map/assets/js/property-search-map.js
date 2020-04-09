@@ -470,9 +470,21 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         origin: new google.maps.Point(0, 0),
                         anchor: new google.maps.Point(7, 27)
                     };
+                    var finalLatLng = latlng;
+
+                    for (var j = 0; j < markers.length; j++) {
+                        var existingMarker = markers[j];
+                        var pos = existingMarker.getPosition();
+                        if (latlng.equals(pos)) {
+                            //update the position of the coincident marker by applying a small multipler to its coordinates
+                            var newLat = latlng.lat() + (Math.random() -.5) / 1500;// * (Math.random() * (max - min) + min);
+                            var newLng = latlng.lng() + (Math.random() -.5) / 1500;// * (Math.random() * (max - min) + min);
+                            finalLatLng = new google.maps.LatLng(newLat,newLng);
+                        }
+                    }
 
                     var marker = new google.maps.Marker({
-                        position: latlng,
+                        position: finalLatLng,
                         map: map,
                         icon: marker_icon,
                         draggable: false,
@@ -636,6 +648,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                         if (pin_cluster_enable == '1') {
                             marker_cluster = new MarkerClusterer(ere_map, markers, {
                                 gridSize: 60,
+                                maxZoom: 18,
                                 styles: [
                                     {
                                         url: clusterIcon,
