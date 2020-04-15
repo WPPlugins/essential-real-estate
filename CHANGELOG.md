@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 2.0.5 - April 15, 2020
+** Update ajax change price on status change for all status
+
 #### 2.0.4 - April 09, 2020
 ** Fix display more than one property on same place
 
