@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 2.0.6 - April 16, 2020
+** Update load  price slider for all status
+
 #### 2.0.5 - April 15, 2020
 ** Update ajax change price on status change for all status
 
