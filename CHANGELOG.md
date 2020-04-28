@@ -1,5 +1,9 @@
 Changelog
 =========
+
+#### 2.0.7 - April 28, 2020
+** Fix schedule set listing expire  
+
 #### 2.0.6 - April 16, 2020
 ** Update load  price slider for all status
 

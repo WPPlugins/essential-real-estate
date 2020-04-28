@@ -13,6 +13,9 @@ if (!class_exists('ERE_Schedule')) {
 		 */
 		public function per_listing_check_expire()
 		{
+
+			$paid_submission_type = ere_get_option('paid_submission_type', 'no');
+			if ($paid_submission_type !== 'per_listing') return;
 			$per_listing_expire_days = ere_get_option('per_listing_expire_days',0);
 			$number_expire_days = intval(ere_get_option('number_expire_days',30));
 			if ($number_expire_days > 0 && $per_listing_expire_days == 1) {
