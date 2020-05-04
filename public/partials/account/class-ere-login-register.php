@@ -34,8 +34,7 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid username', 'essential-real-estate') ) );
                 wp_die();
             }
-            //recaptcha
-            if (ere_enable_captcha('login')) {do_action('ere_verify_recaptcha');}
+
             wp_clear_auth_cookie();
 
             $remember = ($remember == 'on') ? true : false;
@@ -45,11 +44,10 @@ if (!class_exists('ERE_Login_Register')) {
             $credentials['user_password'] = $user_password;
             $credentials['remember'] = $remember;
             $user = wp_signon( $credentials, false );
-
             if ( is_wp_error( $user ) ) {
                 echo json_encode( array(
                     'success' => false,
-                    'message' => esc_html__('Incorrect password.', 'essential-real-estate') )
+                    'message' => $user->get_error_messages() )
                 );
 
                 wp_die();

@@ -443,6 +443,29 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('ere_verify_recaptcha', $captcha, 'verify_recaptcha');
             $this->loader->add_action('ere_generate_form_recaptcha', $captcha, 'form_recaptcha');
 
+	        if (ere_enable_captcha('login')) {
+		        $this->loader->add_action( 'login_form', $captcha, 'form_recaptcha' );
+		        $this->loader->add_action( 'login_footer', $captcha, 'render_recaptcha_wp_login' );
+		        $this->loader->add_action('authenticate', $captcha, 'verify_recaptcha_wp_login', 999, 3 );
+
+	        }
+
+	        if (ere_enable_captcha('reset_password')) {
+		        $this->loader->add_action('lostpassword_form', $captcha, 'form_recaptcha');
+		        $this->loader->add_action( 'login_footer', $captcha, 'render_recaptcha_wp_login' );
+		        $this->loader->add_action( 'lostpassword_post', $captcha, 'verify_recaptcha_wp_lostpassword' );
+	        }
+
+	        if (ere_enable_captcha('register')) {
+		        $this->loader->add_action( 'register_form', $captcha, 'form_recaptcha' );
+		        $this->loader->add_action( 'login_footer', $captcha, 'render_recaptcha_wp_login' );
+		        $this->loader->add_filter( 'registration_errors', $captcha, 'verify_recaptcha_wp_registration',10,3 );
+	        }
+
+
+
+
+
             $agent=new ERE_Agent();
             $this->loader->add_action('wp_ajax_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');

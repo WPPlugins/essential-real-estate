@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 2.0.8 - May 04, 2020
+** Update google captcha for login form default
+
 #### 2.0.7 - April 28, 2020
 ** Fix schedule set listing expire  
 
