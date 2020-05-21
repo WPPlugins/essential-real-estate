@@ -1,6 +1,9 @@
 Changelog
 =========
 
+#### 2.0.9 - May 21, 2020
+** Fix conflict jquery-ui and bootstrap-button plugins.
+
 #### 2.0.8 - May 04, 2020
 ** Update google captcha for login form default
 
