@@ -1348,7 +1348,10 @@ if (!function_exists('ere_render_additional_fields')) {
                 if(!empty($field['label']))
                 {
                     $type = $field['field_type'];
-                    $id = sanitize_title($field['label']);
+                    $id = isset($field['id']) && !empty($field['id'])
+	                    ? $field['id']
+	                    : sanitize_title($field['label']);
+
                     if (in_array($id,array('property_price_short','property_price_prefix','property_price_postfix','property_price_on_call','property_size','property_land','property_rooms','property_bedrooms','property_bathrooms','property_garage','property_garage_size','property_year','property_identity','additional_features','property_featured','property_address','property_zip','property_location','floors_enable','floors','property_images','property_attachments','property_video_url','property_video_image','property_virtual_tour_type','property_virtual_tour','property_image_360','agent_display_option','property_agent','property_other_contact_name','property_other_contact_mail','property_other_contact_phone','property_other_contact_description','private_note'))) {
                         $id = 'additional_detail__' . $id;
                     }

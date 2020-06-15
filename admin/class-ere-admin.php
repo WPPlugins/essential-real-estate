@@ -22,6 +22,9 @@ if (!class_exists('ERE_Admin')) {
                         return true;
                     }
                 }
+	            if (($pagenow === 'admin.php') && isset($_GET['page']) && ($_GET['page'] === 'ere_options')) {
+					return true;
+	            }
             }
             return false;
         }
@@ -60,8 +63,8 @@ if (!class_exists('ERE_Admin')) {
                 {
                     wp_enqueue_script('select2', ERE_PLUGIN_URL . 'public/assets/packages/select2/js/select2.full.min.js', array('jquery'), '4.0.6-rc.1', true);
                 }
-                wp_enqueue_script(ERE_PLUGIN_PREFIX . 'admin_js', ERE_PLUGIN_URL . 'admin/assets/js/ere-admin' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
-                wp_localize_script(ERE_PLUGIN_PREFIX . 'admin_js', 'ere_admin_vars',
+                wp_enqueue_script(ERE_PLUGIN_PREFIX . 'admin-js', ERE_PLUGIN_URL . 'admin/assets/js/ere-admin' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+                wp_localize_script(ERE_PLUGIN_PREFIX . 'admin-js', 'ere_admin_vars',
                     array(
                         'ajax_url' => ERE_AJAX_URL,
                         'enable_filter_location'=>$enable_filter_location
@@ -262,7 +265,7 @@ if (!class_exists('ERE_Admin')) {
                     array(
                         'id' => "{$meta_prefix}additional_fields_tab",
                         'title' => esc_html__('Additional Fields', 'essential-real-estate'),
-                        'icon' => 'dashicons-welcome-add-page',
+                        'icon' => 'dashicons dashicons-welcome-add-page',
                         'fields' => $render_additional_fields
                     ),
                 );
@@ -270,6 +273,7 @@ if (!class_exists('ERE_Admin')) {
             $configs['property_meta_boxes'] = apply_filters('ere_register_meta_boxes_property', array(
                 'name' => esc_html__('Property Information', 'essential-real-estate'),
                 'post_type' => array('property'),
+                'layout'    => 'full',
                 'section' => array_merge(
                     apply_filters('ere_register_meta_boxes_property_top', array()),
                     apply_filters('ere_register_meta_boxes_property_main',
@@ -278,7 +282,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}details_tab",
                                     'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
-                                    'icon' => 'dashicons-admin-home',
+                                    'icon' => 'dashicons dashicons-admin-home',
                                     'fields' => array(
                                         array(
                                             'type' => 'row',
@@ -481,7 +485,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}location_tab",
                                     'title' => esc_html__('Location', 'essential-real-estate'),
-                                    'icon' => 'dashicons-location',
+                                    'icon' => 'dashicons dashicons-location',
                                     'fields' => array(
                                         array(
                                             'type' => 'row',
@@ -513,7 +517,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}floors_tab",
                                     'title' => esc_html__('Floor Plans', 'essential-real-estate'),
-                                    'icon' => 'dashicons-grid-view',
+                                    'icon' => 'dashicons dashicons-grid-view',
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}floors_enable",
@@ -625,7 +629,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}gallery_tab",
                                     'title' => esc_html__('Gallery Images', 'essential-real-estate'),
-                                    'icon' => 'dashicons-format-gallery',
+                                    'icon' => 'dashicons dashicons-format-gallery',
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}property_images",
@@ -637,7 +641,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}documents_tab",
                                     'title' => esc_html__('File Attachments', 'essential-real-estate'),
-                                    'icon' => 'dashicons-media-default',
+                                    'icon' => 'dashicons dashicons-media-default',
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}property_attachments",
@@ -649,7 +653,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}video_tab",
                                     'title' => esc_html__('Property Video', 'essential-real-estate'),
-                                    'icon' => 'dashicons-video-alt3',
+                                    'icon' => 'dashicons dashicons-video-alt3',
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}property_video_url",
@@ -699,7 +703,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}agent_tab",
                                     'title' => esc_html__('Agent', 'essential-real-estate'),
-                                    'icon' => 'dashicons-admin-users',
+                                    'icon' => 'dashicons dashicons-admin-users',
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}agent_display_option",
@@ -757,7 +761,7 @@ if (!class_exists('ERE_Admin')) {
                                 array(
                                     'id' => "{$meta_prefix}private_note_tab",
                                     'title' => esc_html__('Private Note', 'essential-real-estate'),
-                                    'icon' => 'dashicons-testimonial',
+                                    'icon' => 'dashicons dashicons-testimonial',
                                     'fields' => array(
                                         array(
                                             'id' => "{$meta_prefix}private_note",
@@ -782,7 +786,7 @@ if (!class_exists('ERE_Admin')) {
                             array(
                                 'id' => "{$meta_prefix}agent_general_tab",
                                 'title' => esc_html__('Basic Infomation', 'essential-real-estate'),
-                                'icon' => 'dashicons-businessman',
+                                'icon' => 'dashicons dashicons-businessman',
                                 'fields' => array(
                                     array(
                                         'type' => 'row',
@@ -883,7 +887,7 @@ if (!class_exists('ERE_Admin')) {
                             array(
                                 'id' => "{$meta_prefix}agent_social_profiles_tab",
                                 'title' => esc_html__('Social Profiles', 'essential-real-estate'),
-                                'icon' => 'dashicons-share',
+                                'icon' => 'dashicons dashicons-share',
                                 'fields' => array(
                                     array(
                                         'type' => 'row',
@@ -1567,31 +1571,31 @@ if (!class_exists('ERE_Admin')) {
                 'section' => array_merge(
                     apply_filters('ere_register_options_config_top', array()),
                     apply_filters('ere_register_options_config_main', array(
-                        $this->general_option($cities),
-                        $this->setup_page_option(),
-                        $this->url_slugs_option(),
-                        $this->price_format_option(),
-                        $this->login_register_option(),
-                        $this->property_option(),
-                        $this->additional_fields_option(),
-                        $this->search_option(),
-                        $this->payment_option(),
-                        $this->payment_complete_option(),
-                        $this->invoices_option(),
-                        $this->compare_option(),
-                        $this->favorite_option(),
-                        $this->social_share_option(),
-                        $this->print_option(),
-                        $this->nearby_places_option(),
-                        $this->walk_score_option(),
-                        $this->google_map_directions_option(),
-                        $this->comments_reviews_option(),
-                        $this->google_map_option(),
-                        $this->captcha_option(),
-                        $this->property_page_option(),
-                        $this->agent_page_option(),
-                        $this->agency_page_option(),
-                        $this->email_management_option(),
+                        'ere_general_option' => $this->general_option($cities),
+                        'ere_setup_page_option' => $this->setup_page_option(),
+                        'ere_url_slugs_option' => $this->url_slugs_option(),
+                        'ere_price_format_option' => $this->price_format_option(),
+                        'ere_login_register_option' => $this->login_register_option(),
+                        'ere_property_option' => $this->property_option(),
+                        'ere_additional_fields_option' => $this->additional_fields_option(),
+                        'ere_search_option' => $this->search_option(),
+                        'ere_payment_option' => $this->payment_option(),
+                        'ere_payment_complete_option' => $this->payment_complete_option(),
+                        'ere_invoices_option' => $this->invoices_option(),
+                        'ere_compare_option' => $this->compare_option(),
+                        'ere_favorite_option' => $this->favorite_option(),
+                        'ere_social_share_option' => $this->social_share_option(),
+                        'ere_print_option' => $this->print_option(),
+                        'ere_nearby_places_option' => $this->nearby_places_option(),
+                        'ere_walk_score_option' => $this->walk_score_option(),
+                        'ere_google_map_directions_option' => $this->google_map_directions_option(),
+                        'ere_comments_reviews_option' => $this->comments_reviews_option(),
+                        'ere_google_map_option' => $this->google_map_option(),
+                        'ere_captcha_option' => $this->captcha_option(),
+                        'ere_property_page_option' => $this->property_page_option(),
+                        'ere_archive_agent' => $this->agent_page_option(),
+                        'ere_agency_page_option' => $this->agency_page_option(),
+                        'ere_email_management_option' => $this->email_management_option(),
                     )),
                     apply_filters('ere_register_options_config_bottom', array())
                 )
@@ -1683,7 +1687,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_general', array(
                 'id' => 'ere_general_option',
                 'title' => esc_html__('General', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-multisite',
+                'icon' => 'dashicons dashicons-admin-multisite',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_general_top', array()),
                     apply_filters('ere_register_option_general_main', array(
@@ -1850,7 +1854,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_setup_page', array(
                 'id' => 'ere_setup_page_option',
                 'title' => esc_html__('Setup Page', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-page',
+                'icon' => 'dashicons dashicons-admin-page',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_setup_page_top', array()),
                     apply_filters('ere_register_option_setup_page_main', array(
@@ -1985,7 +1989,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_url_slugs', array(
                 'id' => 'ere_url_slugs_option',
                 'title' => esc_html__('URL Slug', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-links',
+                'icon' => 'dashicons dashicons-admin-links',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_url_slugs_top', array()),
                     apply_filters('ere_register_option_url_slugs_main', array(
@@ -2087,7 +2091,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_price_format', array(
                 'id' => 'ere_price_format_option',
                 'title' => esc_html__('Price Format', 'essential-real-estate'),
-                'icon' => 'dashicons-money',
+                'icon' => 'dashicons dashicons-money',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_price_format_top', array()),
                     apply_filters('ere_register_option_price_format_main', array(
@@ -2184,7 +2188,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_login_register', array(
                 'id' => 'ere_login_register_option',
                 'title' => esc_html__('User & Agent', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-network',
+                'icon' => 'dashicons dashicons-admin-network',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_login_register_top', array()),
                     apply_filters('ere_register_option_login_register_main', array(
@@ -2343,7 +2347,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_property', array(
                 'id' => 'ere_property_option',
                 'title' => esc_html__('Property', 'essential-real-estate'),
-                'icon' => 'dashicons-building',
+                'icon' => 'dashicons dashicons-building',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_property_top', array()),
                     apply_filters('ere_register_option_property_main', array(
@@ -2601,7 +2605,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_additional_fields', array(
                 'id' => 'ere_additional_fields_option',
                 'title' => esc_html__('Additional Fields', 'essential-real-estate'),
-                'icon' => 'dashicons-welcome-add-page',
+                'icon' => 'dashicons dashicons-welcome-add-page',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_additional_fields_top', array()),
                     apply_filters('ere_register_option_additional_fields_main', array(
@@ -2618,6 +2622,14 @@ if (!class_exists('ERE_Admin')) {
                                     'type' => 'text',
                                     'default' => '',
                                 ),
+	                            array(
+		                            'title' => esc_html__('ID', 'essential-real-estate'),
+		                            'id' => "id",
+		                            'type' => 'text',
+		                            'placeholder' => esc_html__('Enter field ID','essential-real-estate'),
+		                            'desc' => esc_html__('ID values cannot be changed after being set!','essential-real-estate'),
+		                            'default' => '',
+	                            ),
                                 array(
                                     'title' => esc_html__('Field Type', 'essential-real-estate'),
                                     'id' => "field_type",
@@ -2638,7 +2650,7 @@ if (!class_exists('ERE_Admin')) {
                                     'type' => 'textarea',
                                     'default' => '',
                                     'required' => array(
-                                        "field_type",
+                                        "additional_fields_field_type",
                                         'in',
                                         array('checkbox_list', 'radio', 'select')
                                     ),
@@ -2659,7 +2671,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_search', array(
                 'id' => 'ere_search_option',
                 'title' => esc_html__('Search', 'essential-real-estate'),
-                'icon' => 'dashicons-search',
+                'icon' => 'dashicons dashicons-search',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_search_top', array()),
                     apply_filters('ere_register_option_search_main', array(
@@ -3108,7 +3120,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_payment', array(
                 'id' => 'ere_payment_option',
                 'title' => esc_html__('Payment & Submission Type', 'essential-real-estate'),
-                'icon' => 'dashicons-cart',
+                'icon' => 'dashicons dashicons-cart',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_payment_top', array()),
                     apply_filters('ere_register_option_payment_main', array(
@@ -3316,7 +3328,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_payment_complete', array(
                 'id' => 'ere_payment_complete_option',
                 'title' => esc_html__('Payment Complete', 'essential-real-estate'),
-                'icon' => 'dashicons-feedback',
+                'icon' => 'dashicons dashicons-feedback',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_payment_complete_top', array()),
                     apply_filters('ere_register_option_payment_complete_main', array(
@@ -3370,7 +3382,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_invoices', array(
                 'id' => 'ere_invoices_option',
                 'title' => esc_html__('Invoices', 'essential-real-estate'),
-                'icon' => 'dashicons-clipboard',
+                'icon' => 'dashicons dashicons-clipboard',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_invoices_top', array()),
                     apply_filters('ere_register_option_invoices_main', array(
@@ -3406,7 +3418,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_favorite', array(
                 'id' => 'ere_favorite_option',
                 'title' => esc_html__('Favorite', 'essential-real-estate'),
-                'icon' => 'dashicons-heart',
+                'icon' => 'dashicons dashicons-heart',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_favorite_top', array()),
                     apply_filters('ere_register_option_favorite_main', array(
@@ -3434,7 +3446,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_social_share', array(
                 'id' => 'ere_social_share_option',
                 'title' => esc_html__('Social Share', 'essential-real-estate'),
-                'icon' => 'dashicons-share',
+                'icon' => 'dashicons dashicons-share',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_social_share_top', array()),
                     apply_filters('ere_register_option_social_share_main', array(
@@ -3489,7 +3501,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_print', array(
                 'id' => 'ere_print_option',
                 'title' => esc_html__('Print', 'essential-real-estate'),
-                'icon' => 'dashicons-media-document',
+                'icon' => 'dashicons dashicons-media-document',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_print_top', array()),
                     apply_filters('ere_register_option_print_main', array(
@@ -3543,7 +3555,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_nearby_places', array(
                 'id' => 'ere_nearby_places_option',
                 'title' => esc_html__('Nearby Places', 'essential-real-estate'),
-                'icon' => 'dashicons-location-alt',
+                'icon' => 'dashicons dashicons-location-alt',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_nearby_places_top', array()),
                     apply_filters('ere_register_option_nearby_places_main', array(
@@ -3727,7 +3739,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_walk_score', array(
                 'id' => 'ere_walk_score_option',
                 'title' => esc_html__('Walk Score', 'essential-real-estate'),
-                'icon' => 'dashicons-location',
+                'icon' => 'dashicons dashicons-location',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_walk_score_top', array()),
                     apply_filters('ere_register_option_walk_score_main', array(
@@ -3764,7 +3776,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_google_map_directions', array(
                 'id' => 'ere_google_map_directions_option',
                 'title' => esc_html__('Map Directions', 'essential-real-estate'),
-                'icon' => 'dashicons-redo',
+                'icon' => 'dashicons dashicons-redo',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_google_map_directions_top', array()),
                     apply_filters('ere_register_option_google_map_directions_main', array(
@@ -3801,7 +3813,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_comments_reviews', array(
                 'id' => 'ere_comments_reviews_option',
                 'title' => esc_html__('Comments & Reviews', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-comments',
+                'icon' => 'dashicons dashicons-admin-comments',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_comments_reviews_top', array()),
                     apply_filters('ere_register_option_comments_reviews_main', array(
@@ -3877,7 +3889,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_compare', array(
                 'id' => 'ere_compare_option',
                 'title' => esc_html__('Compare', 'essential-real-estate'),
-                'icon' => 'dashicons-controls-repeat',
+                'icon' => 'dashicons dashicons-controls-repeat',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_compare_top', array()),
                     apply_filters('ere_register_option_compare_main', array(
@@ -3940,7 +3952,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_google_map', array(
                 'id' => 'ere_google_map_option',
                 'title' => esc_html__('Google Map', 'essential-real-estate'),
-                'icon' => 'dashicons-admin-site',
+                'icon' => 'dashicons dashicons-admin-site',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_google_map_top', array()),
                     apply_filters('ere_register_option_google_map_main', array(
@@ -4032,7 +4044,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_captcha', array(
                 'id' => 'ere_captcha_option',
                 'title' => esc_html__('Google Captcha', 'essential-real-estate'),
-                'icon' => 'dashicons-lock',
+                'icon' => 'dashicons dashicons-lock',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_captcha_top', array()),
                     apply_filters('ere_register_option_captcha_main', array(
@@ -4082,7 +4094,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_property_page', array(
                 'id' => 'ere_property_page_option',
                 'title' => esc_html__('Property Page', 'essential-real-estate'),
-                'icon' => 'dashicons-welcome-widgets-menus',
+                'icon' => 'dashicons dashicons-welcome-widgets-menus',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_property_page_top', array()),
                     apply_filters('ere_register_option_property_page_main', array(
@@ -4350,7 +4362,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_agent_page', array(
                 'id' => 'ere_agent_page_option',
                 'title' => esc_html__('Agent Page', 'essential-real-estate'),
-                'icon' => 'dashicons-businessman',
+                'icon' => 'dashicons dashicons-businessman',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_agent_page_top', array()),
                     apply_filters('ere_register_option_agent_page_main', array(
@@ -4803,7 +4815,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_agency_page', array(
                 'id' => 'ere_agency_page_option',
                 'title' => esc_html__('Agency Page', 'essential-real-estate'),
-                'icon' => 'dashicons-groups',
+                'icon' => 'dashicons dashicons-groups',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_agency_page_top', array()),
                     apply_filters('ere_register_option_agency_page_main', array(
@@ -5141,7 +5153,7 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_option_email_management', array(
                 'id' => 'ere_email_management_option',
                 'title' => esc_html__('Email Management', 'essential-real-estate'),
-                'icon' => 'dashicons-email-alt',
+                'icon' => 'dashicons dashicons-email-alt',
                 'fields' => array_merge(
                     apply_filters('ere_register_option_email_management_top', array()),
                     apply_filters('ere_register_option_email_management_main', array(

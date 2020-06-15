@@ -431,7 +431,9 @@ $map_ID = 'ere_result_map-'.rand();
                     <div class="title-result">
                         <h2 class="uppercase">
                             <span class="number-result"><?php echo esc_html($total_post) ?></span>
-                            <span class="text-result"><?php esc_html_e(' Properties', 'essential-real-estate') ?></span>
+                            <span class="text-result">
+	                            <?php echo esc_html(_n('Property', 'Properties', $total_post, 'essential-real-estate')) ?>
+                            </span>
                             <span class="text-no-result"><?php esc_html_e(' No property found', 'essential-real-estate') ?></span>
                         </h2>
                     </div>

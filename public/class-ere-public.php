@@ -36,9 +36,6 @@ if (!class_exists('ERE_Public')) {
 
 	        wp_register_style('select2_css', ERE_PLUGIN_URL . 'public/assets/packages/select2/css/select2.min.css', array(), '4.0.6-rc.1', 'all');
 
-            wp_enqueue_style('font-awesome');
-
-
             wp_enqueue_style(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/css/main' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
 
             // shortcode
@@ -278,17 +275,6 @@ if (!class_exists('ERE_Public')) {
             } else {
                 wp_register_script('bootstrap', ERE_PLUGIN_URL . 'public/assets/packages/bootstrap/js/bootstrap.min.js', array('jquery'),'3.4.1',true);
             }
-
-
-
-            $url_font_awesome = ERE_PLUGIN_URL . 'public/assets/packages/fonts-awesome/css/font-awesome.min.css';
-            $cdn_font_awesome = ere_get_option('cdn_font_awesome', '');
-            if ($cdn_font_awesome) {
-                $url_font_awesome = $cdn_font_awesome;
-            }
-            wp_register_style('font-awesome', $url_font_awesome);
-
-
 
             wp_register_style(ERE_PLUGIN_PREFIX . 'property-print', ERE_PLUGIN_URL . '/public/assets/css/property-print.css',array(),ERE_PLUGIN_VER);
             wp_register_style(ERE_PLUGIN_PREFIX . 'property-print-rtl', ERE_PLUGIN_URL . '/public/assets/css/property-print-rtl.css',array(),ERE_PLUGIN_VER);

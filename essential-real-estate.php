@@ -3,7 +3,7 @@
  * Plugin Name: Essential Real Estate
  * Plugin URI: https://wordpress.org/plugins/essential-real-estate
  * Description: The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list property, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
- * Version: 2.0.9
+ * Version: 3.0.0
  * Author: G5Theme
  * Author URI: http://themeforest.net/user/g5theme
  * Text Domain: essential-real-estate
@@ -28,7 +28,7 @@ if (!defined('WPINC')) {
 }
 
 if (!defined('ERE_PLUGIN_VER')) {
-    define('ERE_PLUGIN_VER', '2.0.9');
+    define('ERE_PLUGIN_VER', '3.0.0');
 }
 if (!defined('ERE_PLUGIN_FILE')) {
     define('ERE_PLUGIN_FILE', __FILE__);
@@ -100,14 +100,6 @@ require ERE_PLUGIN_DIR . 'includes/class-essential-real-estate.php';
  */
 ERE()->run();
 
-if (!class_exists('GSF_SmartFramework')) {
-    add_filter('gsf_plugin_url', 'ere_plugin_url', 1);
-    function ere_plugin_url()
-    {
-        return ERE_PLUGIN_URL . 'includes/smart-framework/';
-    }
-    require_once ERE_PLUGIN_DIR . 'includes/smart-framework/smart-framework.php';
-}
 add_filter('gsf_google_map_api_url', 'ere_google_map_api_url', 1);
 function ere_google_map_api_url()
 {

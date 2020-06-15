@@ -462,10 +462,6 @@ if (!class_exists('Essential_Real_Estate')) {
 		        $this->loader->add_filter( 'registration_errors', $captcha, 'verify_recaptcha_wp_registration',10,3 );
 	        }
 
-
-
-
-
             $agent=new ERE_Agent();
             $this->loader->add_action('wp_ajax_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
@@ -480,7 +476,24 @@ if (!class_exists('Essential_Real_Estate')) {
          */
         public function run()
         {
-            $this->loader->run();
+	        add_filter( 'gsf_loader_framework', array( $this, 'loader_framework' ) );
+	        include_once ERE_PLUGIN_DIR . 'lib/smart-framework/init.php';
+	        add_action('gsf_after_setup_framework',array($this,'after_setup_framework'));
+
+        }
+
+	    public function loader_framework($frameworks) {
+		    $frameworks[] = array(
+			    'version' => '2.0',
+			    'path' => ERE_PLUGIN_DIR . 'lib/smart-framework/',
+			    'uri' => ERE_PLUGIN_URL . 'lib/smart-framework/',
+			    'plugin_file' => ERE_PLUGIN_FILE,
+		    );
+		    return $frameworks;
+	    }
+
+        public function after_setup_framework() {
+	        $this->loader->run();
         }
 
         /**
