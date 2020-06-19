@@ -1,5 +1,12 @@
 Changelog
 =========
+
+#### 3.0.2 - Jun 18, 2020
+* Update: languages for smart framework
+
+#### 3.0.1 - Jun 16, 2020
+* Remove missing file smart framework old version
+
 #### 3.0.0 - Jun 15, 2020
 * Update: smart framework new version
 * Update: Add ID field in Additional Fields
