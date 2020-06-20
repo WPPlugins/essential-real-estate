@@ -284,6 +284,8 @@ if (!class_exists('Essential_Real_Estate')) {
 	        add_filter( 'ere_description', 'shortcode_unautop' );
 	        add_filter( 'ere_description', 'prepend_attachment' );
 	        add_filter( 'ere_description', 'do_shortcode', 11 ); // After wpautop().
+
+	        add_filter('gsf_save_metabox_meta_field_keys', array($plugin_admin, 'gsf_save_metabox_meta_field_keys'), 10, 3);
         }
         /**
          * Register all of the hooks related to the public-facing functionality

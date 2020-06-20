@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 3.0.3 - Jun 20, 2020
+* Fix: missing additional features data
 
 #### 3.0.2 - Jun 18, 2020
 * Update: languages for smart framework

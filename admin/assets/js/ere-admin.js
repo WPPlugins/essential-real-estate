@@ -5,6 +5,7 @@
             this.toolTip();
             this.formSearchProcess();
             this.additionalFieldProcess();
+            this.additionalFeaturesProcess();
         },
         toolTip: function () {
             $('.tips, .help_tip').tipTip({
@@ -199,6 +200,53 @@
                 if ($id.attr('readonly') !== 'readonly') {
                     $id.val(ERE_ADMIN.toSlug($label.val()));
                 }
+            });
+        },
+
+        additionalFeaturesProcess: function() {
+            var $wrap = $('#real_estate_additional_features');
+
+            $wrap.find('button').on('click', function () {
+                var count = $wrap.find('tbody tr').length;
+                var html = '<tr>\n' +
+                    '    <td class="sort">\n' +
+                    '        <span><i class="dashicons dashicons-menu"></i></span>\n' +
+                    '    </td>\n' +
+                    '    <td class="title">\n' +
+                    '        <input type="text" name="real_estate_additional_feature_title[' + count +  ']" value="">\n' +
+                    '    </td>\n' +
+                    '    <td class="value">\n' +
+                    '        <input type="text" name="real_estate_additional_feature_value[' + count + ']" value="">\n' +
+                    '    </td>\n' +
+                    '    <td class="remove"><i class="dashicons dashicons-dismiss"></i></td>\n' +
+                    '</tr>';
+
+                $wrap.find('tbody').append(html);
+                $wrap.find('.total').val(count + 1);
+            });
+
+            $wrap.find('tbody').sortable({
+                'items': 'tr',
+                handle: '.sort > span',
+                update: function( event, ui ) {
+                    ERE_ADMIN.reindexAdditionalFeatures($wrap);
+                },
+                stop: function (event, ui) {}
+            });
+
+            $wrap.on('click', '.remove > i', function () {
+                $(this).closest('tr').remove();
+                $wrap.find('.total').val($wrap.find('tbody tr').length);
+                ERE_ADMIN.reindexAdditionalFeatures($wrap);
+            });
+        },
+        reindexAdditionalFeatures: function($wrap) {
+            $wrap.find(' tbody > tr').each(function (index) {
+                $(this).find('input').each(function () {
+                    var name = $(this).attr('name');
+                    name = name.replace( /^(\w+\[)(\d+)(\].*)$/g , function(m,p1,p2,p3){ return p1+index+p3; });
+                    $(this).attr('name', name);
+                });
             });
         },
 

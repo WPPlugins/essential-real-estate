@@ -226,6 +226,44 @@ if (!class_exists('ERE_Admin')) {
             return apply_filters('ere_register_post_type', $post_types);
         }
 
+        function additional_details_field($meta_prefix) {
+	        if (!class_exists('GSF_SmartFramework')) {
+        		return array(
+			        'id' => "{$meta_prefix}additional_features",
+			        'title' => esc_html__('Additional details:', 'essential-real-estate'),
+			        'type' => 'custom',
+			        'default' => array(),
+			        'template' => ERE_PLUGIN_DIR . '/admin/templates/additional-details-field.php',
+		        );
+	        }
+	        return array(
+		        'id' => "{$meta_prefix}additional_features",
+		        'type' => 'repeater',
+		        'title' => esc_html__('Additional details:', 'essential-real-estate'),
+		        'col' => '6',
+		        'sort' => true,
+		        'fields' => array(
+			        array(
+				        'id' => "{$meta_prefix}additional_feature_title",
+				        'title' => esc_html__('Title:', 'essential-real-estate'),
+				        'desc' => esc_html__('Enter additional title', 'essential-real-estate'),
+				        'type' => 'text',
+				        'default' => '',
+				        'col' => '5',
+			        ),
+			        array(
+				        'id' => "{$meta_prefix}additional_feature_value",
+				        'title' => esc_html__('Value', 'essential-real-estate'),
+				        'desc' => esc_html__('Enter additional value', 'essential-real-estate'),
+				        'type' => 'text',
+				        'default' => '',
+				        'col' => '7',
+			        ),
+		        )
+	        );
+
+        }
+
         /**
          * Register meta boxes
          * @param $configs
@@ -439,31 +477,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'type' => 'divide'
                                         ),
-                                        array(
-                                            'id' => "{$meta_prefix}additional_features",
-                                            'type' => 'repeater',
-                                            'title' => esc_html__('Additional details:', 'essential-real-estate'),
-                                            'col' => '6',
-                                            'sort' => true,
-                                            'fields' => array(
-                                                array(
-                                                    'id' => "{$meta_prefix}additional_feature_title",
-                                                    'title' => esc_html__('Title:', 'essential-real-estate'),
-                                                    'desc' => esc_html__('Enter additional title', 'essential-real-estate'),
-                                                    'type' => 'text',
-                                                    'default' => '',
-                                                    'col' => '5',
-                                                ),
-                                                array(
-                                                    'id' => "{$meta_prefix}additional_feature_value",
-                                                    'title' => esc_html__('Value', 'essential-real-estate'),
-                                                    'desc' => esc_html__('Enter additional value', 'essential-real-estate'),
-                                                    'type' => 'text',
-                                                    'default' => '',
-                                                    'col' => '7',
-                                                ),
-                                            )
-                                        ),
+                                        $this->additional_details_field($meta_prefix),
                                         array(
                                             'type' => 'divide'
                                         ),
@@ -6014,6 +6028,20 @@ Thank you!', 'essential-real-estate'),
                 add_term_meta($term_id,'property_status_order_number',1);
             }
         }
+
+	    public function gsf_save_metabox_meta_field_keys($meta_field_keys, $post_id, $current_post_type) {
+		    if ($current_post_type === 'property') {
+			    $meta_field_keys['real_estate_additional_feature_title'] = array(
+				    'type' => 'text',
+				    'empty_value' => ''
+			    );
+			    $meta_field_keys['real_estate_additional_feature_value'] = array(
+				    'type' => 'text',
+				    'empty_value' => ''
+			    );
+		    }
+		    return $meta_field_keys;
+	    }
 
     }
 }
