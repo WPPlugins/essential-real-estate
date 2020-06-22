@@ -62,7 +62,7 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date',
         $args['order'] = 'DESC';
     }
 }
-if ($agency != '') {
+if (!empty($agency)) {
     $args['tax_query'] = array(
         array(
             'taxonomy' => 'agency',
