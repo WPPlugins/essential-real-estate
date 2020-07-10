@@ -15,8 +15,8 @@ if (!is_numeric($field_count)) {
 	$field_count = 1;
 }
 
-$field_titles = array('');
-$field_values = array('');
+$field_titles = array();
+$field_values = array();
 if ($current_post > 0) {
 	$field_titles = get_post_meta($current_post, 'real_estate_additional_feature_title', true);
 	$field_values = get_post_meta($current_post, 'real_estate_additional_feature_value', true);
@@ -46,11 +46,11 @@ if ($current_post > 0) {
 				</td>
 				<td class="title">
 					<input type="text" name="real_estate_additional_feature_title[<?php echo esc_attr($i) ?>]"
-					       value="<?php echo esc_attr($field_titles[$i]) ?>">
+					       value="<?php echo esc_attr(isset($field_titles[$i]) ? $field_titles[$i] : '') ?>">
 				</td>
 				<td class="value">
 					<input type="text" name="real_estate_additional_feature_value[<?php echo esc_attr($i) ?>]"
-					       value="<?php echo esc_attr($field_values[$i]) ?>">
+					       value="<?php echo esc_attr(isset($field_values[$i]) ? $field_values[$i] : '') ?>">
 				</td>
 				<td class="remove">
 					<i class="dashicons dashicons-dismiss"></i>

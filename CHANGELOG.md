@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.0.5 - July 10, 2020
+* Fix: warning addition detail
+
 #### 3.0.4 - Jun 20, 2020
 * Fix: archive agent data missing
 

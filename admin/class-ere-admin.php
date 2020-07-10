@@ -386,7 +386,7 @@ if (!class_exists('ERE_Admin')) {
                                             'fields' => array(
                                                 array(
                                                     'id' => "{$meta_prefix}property_size",
-                                                    'title' => wp_kses_post(sprintf(esc_html__('Size (%s)', 'essential-real-estate'),$measurement_units)) ,
+                                                    'title' => wp_kses_post(sprintf(__('Size (%s)', 'essential-real-estate'),$measurement_units)) ,
                                                     'desc' => esc_html__('Example Value: 200', 'essential-real-estate'),
                                                     'type' => 'text',
                                                     'pattern' => "{$format_number}",
@@ -394,7 +394,7 @@ if (!class_exists('ERE_Admin')) {
                                                 ),
                                                 array(
                                                     'id' => "{$meta_prefix}property_land",
-                                                    'title' => wp_kses_post(sprintf(esc_html__('Land Area (%s)', 'essential-real-estate'), $measurement_units_land_area)),
+                                                    'title' => wp_kses_post(sprintf(__('Land Area (%s)', 'essential-real-estate'), $measurement_units_land_area)),
                                                     'desc' => esc_html__('Example Value: 2000', 'essential-real-estate'),
                                                     'type' => 'text',
                                                     'pattern' => "{$format_number}",

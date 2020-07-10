@@ -320,7 +320,7 @@ if (!class_exists('GSF_Field')) {
 			$subtitle = $this->getFieldSubTitle();
 			?>
 			<div class="gsf-label">
-				<div class="gsf-title"><?php echo esc_html($this->getFieldTitle()); ?></div>
+				<div class="gsf-title"><?php echo wp_kses_post($this->getFieldTitle()); ?></div>
 				<?php if (!empty($subtitle)): ?>
 					<div class="gsf-subtitle">
 						<?php echo wp_kses_post($subtitle); ?>
