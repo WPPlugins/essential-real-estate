@@ -8,8 +8,6 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'publi
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 wp_print_styles( ERE_PLUGIN_PREFIX . 'single-property');
-wp_enqueue_script('lightgallery-all');
-wp_enqueue_style('lightgallery-all');
 ?>
 <div id="property-<?php the_ID(); ?>" <?php post_class('ere-property-wrap single-property-area content-single-property'); ?>>
 	<?php

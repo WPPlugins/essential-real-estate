@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.0.6 - July 17, 2020
+* Fix: enqueue resource light gallery 
+
 #### 3.0.5 - July 10, 2020
 * Fix: warning addition detail
 
