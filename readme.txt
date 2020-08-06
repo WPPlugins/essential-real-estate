@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.4
-Stable tag: 3.0.6
+Stable tag: 3.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,13 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+
+= 3.0.7 =
+* Fix: remove package of user when delete user package in backend
+* Fix: api rest and loopback error when click site health
+* Fix: layout meta package and agency
+* Fix: field switch and checkbox in smart-framework
 
 = 3.0.6 =
 * Fix: enqueue resource light gallery

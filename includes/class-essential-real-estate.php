@@ -210,6 +210,8 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_filter('ere_user_package_slug', $admin_user_package, 'modify_user_package_slug');
             $this->loader->add_action('restrict_manage_posts', $admin_user_package, 'filter_restrict_manage_user_package');
             $this->loader->add_filter('parse_query', $admin_user_package, 'user_package_filter');
+	        $this->loader->add_action('before_delete_post',$admin_user_package,'delete_user_package');
+
             // Invoice Post Type
             $admin_invoice = new ERE_Admin_Invoice();
             $this->loader->add_filter('ere_invoice_slug', $admin_invoice, 'modify_invoice_slug');
@@ -272,6 +274,9 @@ if (!class_exists('Essential_Real_Estate')) {
                 $setup_metaboxes = new ERE_Admin_Setup_Metaboxes();
                 $this->loader->add_action('load-post.php', $setup_metaboxes, 'meta_boxes_setup');
                 $this->loader->add_action('load-post-new.php', $setup_metaboxes, 'meta_boxes_setup');
+
+
+
             }
             $vc_map = new ERE_Vc_map();
             $this->loader->add_action('vc_before_init', $vc_map, 'register_vc_map');
@@ -397,7 +402,6 @@ if (!class_exists('Essential_Real_Estate')) {
 
             //compare
             $compare = new ERE_Compare();
-            $this->loader->add_action('init', $compare, 'open_session', 1);
             $this->loader->add_action('wp_logout', $compare, 'close_session');
             $this->loader->add_action('ere_show_compare', $compare, 'show_compare_listings', 5);
 

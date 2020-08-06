@@ -496,7 +496,7 @@ if (!class_exists('ERE_Admin')) {
                             ),
                             $additional_fields,
                             array(
-                                array(
+	                            "{$meta_prefix}location_tab" => array(
                                     'id' => "{$meta_prefix}location_tab",
                                     'title' => esc_html__('Location', 'essential-real-estate'),
                                     'icon' => 'dashicons dashicons-location',
@@ -518,7 +518,7 @@ if (!class_exists('ERE_Admin')) {
                                                 ),
                                             )
                                         ),
-                                        array(
+	                                    "{$meta_prefix}property_location" => array(
                                             'id' => "{$meta_prefix}property_location",
                                             'title' => esc_html__('Property Location at Google Map', 'essential-real-estate'),
                                             'desc' => esc_html__('Drag the google map marker to point your property location. You can also use the address field above to search for your property', 'essential-real-estate'),
@@ -794,6 +794,7 @@ if (!class_exists('ERE_Admin')) {
             $configs['agent_meta_boxes'] = apply_filters('ere_register_meta_boxes_agent', array(
                 'name' => esc_html__('Agent Information', 'essential-real-estate'),
                 'post_type' => array('agent'),
+                'layout'    => 'full',
                 'section' => array_merge(
                     apply_filters('ere_register_meta_boxes_agent_top', array()),
                     apply_filters('ere_register_meta_boxes_agent_main', array(
@@ -980,6 +981,7 @@ if (!class_exists('ERE_Admin')) {
             $configs['package_meta_boxes'] = apply_filters('ere_register_meta_boxes_package', array(
                 'name' => esc_html__('Package Setting', 'essential-real-estate'),
                 'post_type' => array('package'),
+                'layout'    => 'full',
                 'fields' => array_merge(
                     apply_filters('ere_register_meta_boxes_package_top', array()),
                     apply_filters('ere_register_meta_boxes_package_main', array(

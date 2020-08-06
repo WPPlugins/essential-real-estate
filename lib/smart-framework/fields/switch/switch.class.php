@@ -29,5 +29,9 @@ if (!class_exists('GSF_Field_Switch')) {
 			</div>
 		<?php
 		}
+
+		function getEmptyValue() {
+			return '';
+		}
 	}
 }

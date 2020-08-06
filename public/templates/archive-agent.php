@@ -19,6 +19,7 @@ $column_sm = ere_get_option('archive_agent_column_sm', '2');
 $column_xs = ere_get_option('archive_agent_column_xs', '2');
 $column_mb = ere_get_option('archive_agent_column_mb', '1');
 
+ERE_Compare::open_session();
 if (isset($_SESSION["agent_view_as"]) && !empty($_SESSION["agent_view_as"]) && in_array($_SESSION["agent_view_as"], array('agent-list', 'agent-grid'))) {
     $agent_layout_style = ere_clean(wp_unslash($_SESSION["agent_view_as"]));
 }

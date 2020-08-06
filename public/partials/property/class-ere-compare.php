@@ -13,6 +13,7 @@ if ( ! class_exists( 'ERE_Compare' ) ) {
 		public function compare_add_remove_property_ajax() {
 			$property_id    = (int) $_POST['property_id'];
 			$max_items      = 4;
+			$this::open_session();
 			$current_number = ( isset( $_SESSION['ere_compare_properties'] ) && is_array( $_SESSION['ere_compare_properties'] ) ) ? count( $_SESSION['ere_compare_properties'] ) : 0;
 
 			if ( is_array( $_SESSION['ere_compare_properties'] ) && in_array( $property_id, $_SESSION['ere_compare_properties'] ) ) {
@@ -31,9 +32,7 @@ if ( ! class_exists( 'ERE_Compare' ) ) {
 		/*
 		 * Open new session
 		 */
-		public function open_session() {
-
-
+		public static function open_session() {
 			if ( ( function_exists( 'session_status' ) && session_status() !== PHP_SESSION_ACTIVE )
 			     || ! session_id() ) {
 				session_start();
@@ -55,6 +54,7 @@ if ( ! class_exists( 'ERE_Compare' ) ) {
 		 * output compare basket
 		 */
 		public function show_compare_listings() {
+			$this::open_session();
 			?>
 			<div id="compare-properties-listings">
 				<?php if ( isset( $_SESSION['ere_compare_properties'] ) && count( $_SESSION['ere_compare_properties'] ) ): ?>

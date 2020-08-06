@@ -289,6 +289,7 @@ if (!class_exists('ERE_Shortcode')) {
 		}
 
 		public function property_set_session_view_as_ajax() {
+			ERE_Compare::open_session();
 			$view_as = isset($_REQUEST['view_as']) ? ere_clean(wp_unslash($_REQUEST['view_as'])) : '';
 			if (!empty( $view_as ) && in_array($view_as, array('property-list', 'property-grid'))) {
 				$_SESSION['property_view_as'] = $view_as;

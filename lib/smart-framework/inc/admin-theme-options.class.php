@@ -292,7 +292,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$page = isset($_GET['page']) ? $_GET['page'] : '';
 
 			$current_section_id = isset($_GET['section']) ? $_GET['section'] : '';
-			if ($current_section_id === '') {
+			if (($current_section_id === '') && isset($configs['section'])) {
 				$section_keys = array_keys($configs['section']);
 				$current_section_id = isset($section_keys[0]) ? $section_keys[0] : '';
 			}
@@ -351,7 +351,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$enable_preset = isset($configs['preset']) ? $configs['preset'] : false;
 
 			$current_section_id = isset($_POST['_current_section']) ? $_POST['_current_section'] : '';
-			if ($current_section_id === '') {
+			if (($current_section_id === '') && isset($configs['section'])) {
 				$section_keys = array_keys($configs['section']);
 				$current_section_id = isset($section_keys[0]) ? $section_keys[0] : '';
 			}
@@ -420,7 +420,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 
 			$current_section_id = isset($_POST['_current_section']) ? $_POST['_current_section'] : '';
-			if ($current_section_id === '') {
+			if (($current_section_id === '') && isset($configs['section'])) {
 				$section_keys = array_keys($configs['section']);
 				$current_section_id = isset($section_keys[0]) ? $section_keys[0] : '';
 			}

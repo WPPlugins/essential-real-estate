@@ -26,5 +26,9 @@ if (!class_exists('GSF_Field_Checkbox')) {
 		<?php
 		}
 		function renderDescription() {}
+
+		function getEmptyValue() {
+			return '';
+		}
 	}
 }

@@ -153,5 +153,16 @@ if (!class_exists('ERE_Admin_User_Package')) {
             }
             return $actions;
         }
+
+	    public function delete_user_package($post_ID) {
+		    $user_id = get_post_meta($post_ID,ERE_METABOX_PREFIX . 'package_user_id',true);
+		    delete_post_meta($post_ID,ERE_METABOX_PREFIX . 'package_user_id');
+		    delete_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings');
+		    delete_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_featured');
+		    delete_user_meta($user_id, ERE_METABOX_PREFIX . 'package_activate_date');
+		    delete_user_meta($user_id, ERE_METABOX_PREFIX . 'package_id');
+		    delete_user_meta($user_id, ERE_METABOX_PREFIX . 'package_key');
+		    delete_user_meta($user_id, ERE_METABOX_PREFIX . 'free_package');
+	    }
     }
 }

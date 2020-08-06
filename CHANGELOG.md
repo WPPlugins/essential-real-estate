@@ -1,5 +1,12 @@
 Changelog
 =========
+
+#### 3.0.7 - August 06, 2020
+* Fix: remove package of user when delete user package in backend
+* Fix: api rest and loopback error when click site health
+* Fix: layout meta package and agency
+* Fix: field switch and checkbox in smart-framework 
+
 #### 3.0.6 - July 17, 2020
 * Fix: enqueue resource light gallery 
 

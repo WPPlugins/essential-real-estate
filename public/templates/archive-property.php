@@ -25,7 +25,7 @@ $custom_property_items_xs = ere_get_option('archive_property_items_xs', '1');
 $custom_property_items_mb = ere_get_option('archive_property_items_mb', '1');
 
 $property_item_class = array();
-
+ERE_Compare::open_session();
 if (isset($_SESSION["property_view_as"]) && !empty($_SESSION["property_view_as"]) && in_array($_SESSION["property_view_as"], array('property-list', 'property-grid'))) {
     $custom_property_layout_style = $_SESSION["property_view_as"];
 }

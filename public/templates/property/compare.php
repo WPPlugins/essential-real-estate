@@ -9,7 +9,7 @@ $additional_fields = ere_render_additional_fields();
 if (!is_array($hide_compare_fields)) {
 	$hide_compare_fields = array();
 }
-
+ERE_Compare::open_session();
 $property_ids = $_SESSION['ere_compare_properties'];
 if (!empty($property_ids)) {
 	$property_ids = array_diff($property_ids, ["0"]);

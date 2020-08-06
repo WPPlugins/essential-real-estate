@@ -26,8 +26,9 @@
 	padding-right: 5px;
 }
 .gsf-field-switch-button:before {
-	content: "\f00c";
-	font-family: "Font Awesome 5 Pro";
+	content: "\f147";
+	font-family: "dashicons";
+	font-size: 16px;
 	text-align: center;
 	background-color: #fff;
 	width: 18px;
