@@ -2752,6 +2752,22 @@ if (!class_exists('ERE_Admin')) {
                                             ),
                                             'default' => '0',
                                         ),
+
+	                                    array(
+		                                    'id' => 'property_price_dropdown_min',
+		                                    'type' => 'text',
+		                                    'title' => esc_html__('Minimum Prices List', 'essential-real-estate'),
+		                                    'subtitle' => esc_html__('Allow only comma separated numbers', 'essential-real-estate'),
+		                                    'default' => '0,100,300,500,700,900,1100,1300,1500,1700,1900',
+	                                    ),
+	                                    array(
+		                                    'id' => 'property_price_dropdown_max',
+		                                    'type' => 'text',
+		                                    'title' => esc_html__('Maximum Prices List', 'essential-real-estate'),
+		                                    'subtitle' => esc_html__('Allow only comma separated numbers', 'essential-real-estate'),
+		                                    'default' => '200,400,600,800,1000,1200,1400,1600,1800,2000',
+	                                    ),
+
                                         array(
                                             'id' => 'property_price_dropdown_search_field',
                                             'title' => esc_html__('Price Field', 'essential-real-estate'),
@@ -2791,6 +2807,18 @@ if (!class_exists('ERE_Admin')) {
                                             'style' => 'info',
                                             'title' => esc_html__('Property Price Slider Value', 'essential-real-estate'),
                                         ),
+	                                    array(
+		                                    'id' => 'property_price_slider_min',
+		                                    'type' => 'text',
+		                                    'title' => esc_html__('Minimum Price', 'essential-real-estate'),
+		                                    'default' => '200',
+	                                    ),
+	                                    array(
+		                                    'id' => 'property_price_slider_max',
+		                                    'type' => 'text',
+		                                    'title' => esc_html__('Maximum Price', 'essential-real-estate'),
+		                                    'default' => '2500000',
+	                                    ),
                                         array(
                                             'id' => 'property_price_slider_search_field',
                                             'title' => esc_html__('Price Field', 'essential-real-estate'),

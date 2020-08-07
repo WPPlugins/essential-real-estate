@@ -45,12 +45,11 @@ if ($current_post > 0) {
 					<span><i class="dashicons dashicons-menu"></i></span>
 				</td>
 				<td class="title">
-					<input type="text" name="real_estate_additional_feature_title[<?php echo esc_attr($i) ?>]"
-					       value="<?php echo esc_attr(isset($field_titles[$i]) ? $field_titles[$i] : '') ?>">
+					<input type="text" name="real_estate_additional_feature_title[<?php echo esc_attr($i) ?>]" value="<?php echo isset($field_titles[$i]) ? esc_attr($field_titles[$i]) : '' ?>">
 				</td>
 				<td class="value">
 					<input type="text" name="real_estate_additional_feature_value[<?php echo esc_attr($i) ?>]"
-					       value="<?php echo esc_attr(isset($field_values[$i]) ? $field_values[$i] : '') ?>">
+					       value="<?php echo isset($field_values[$i]) ? esc_attr($field_values[$i]) : '' ?>">
 				</td>
 				<td class="remove">
 					<i class="dashicons dashicons-dismiss"></i>

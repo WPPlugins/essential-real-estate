@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 3.0.8 - August 07, 2020
+* Update: config min, max price for search form
 
 #### 3.0.7 - August 06, 2020
 * Fix: remove package of user when delete user package in backend

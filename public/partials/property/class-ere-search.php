@@ -810,46 +810,22 @@ if (!class_exists('ERE_Search')) {
             $request_status = isset($_POST['status']) ? ere_clean(wp_unslash($_POST['status']))  : '';
             $price_is_slider = isset($_POST['price_is_slider']) ? ere_clean(wp_unslash($_POST['price_is_slider']))  : '';
             if (!empty($price_is_slider)&& $price_is_slider=='true') {
-                $min_price = apply_filters('ere_price_slider_min_default',0) ;
-                $max_price = apply_filters('ere_price_slider_max_default',1000);
-                $property_price_slider_search_field = ere_get_option('property_price_slider_search_field', '');
-                if ($property_price_slider_search_field != '') {
-	                if ($request_status == '') {
-		                $min_price_all = -1;
-		                $max_price_all = -1;
-		                foreach ($property_price_slider_search_field as $data) {
-		                	$price_slider_min = isset($data['property_price_slider_min']) ? $data['property_price_slider_min'] : -1;
-		                	$price_slider_max = isset($data['property_price_slider_max']) ? $data['property_price_slider_max'] : -1;
-
-		                	if (($min_price_all == -1) || (($price_slider_min !== -1) && ($price_slider_min < $min_price_all))) {
-				                $min_price_all = $price_slider_min;
-			                }
-
-		                	if (($max_price_all == -1) ||
-			                    (($price_slider_max !== -1) && ($price_slider_max > $max_price_all)) ) {
-				                $max_price_all = $price_slider_max;
-			                }
-		                }
-
-		                if ($min_price_all !== -1) {
-			                $min_price = $min_price_all;
-		                }
-
-		                if ($max_price_all !== -1) {
-			                $max_price = $max_price_all;
-		                }
-	                } else {
-		                foreach ($property_price_slider_search_field as $data) {
-			                $term_id = (isset($data['property_price_slider_property_status']) ? $data['property_price_slider_property_status'] : '');
-			                $term = get_term_by('id', $term_id, 'property-status');
-			                if ($term->slug == $request_status) {
-				                $min_price = (isset($data['property_price_slider_min']) ? $data['property_price_slider_min'] : $min_price);
-				                $max_price = (isset($data['property_price_slider_max']) ? $data['property_price_slider_max'] : $max_price);
-				                break;
-			                }
-		                }
-	                }
-                }
+	            $min_price = ere_get_option('property_price_slider_min',200);
+	            $max_price = ere_get_option('property_price_slider_max',2500000);
+	            if ($request_status !== '') {
+		            $property_price_slider_search_field = ere_get_option('property_price_slider_search_field', '');
+		            if ($property_price_slider_search_field != '') {
+			            foreach ($property_price_slider_search_field as $data) {
+				            $term_id = (isset($data['property_price_slider_property_status']) ? $data['property_price_slider_property_status'] : '');
+				            $term = get_term_by('id', $term_id, 'property-status');
+				            if ($term->slug == $request_status) {
+					            $min_price = (isset($data['property_price_slider_min']) ? $data['property_price_slider_min'] : $min_price);
+					            $max_price = (isset($data['property_price_slider_max']) ? $data['property_price_slider_max'] : $max_price);
+					            break;
+				            }
+			            }
+		            }
+	            }
 
                 $min_price_change = $min_price;
                 $max_price_change = $max_price;
@@ -865,8 +841,8 @@ if (!class_exists('ERE_Search')) {
             }
             else
             {
-                $property_price_dropdown_min= apply_filters('ere_price_dropdown_min_default','0,100,300,500,700,900,1100,1300,1500,1700,1900') ;
-                $property_price_dropdown_max= apply_filters('ere_price_dropdown_max_default','200,400,600,800,1000,1200,1400,1600,1800,2000') ;
+	            $property_price_dropdown_min= apply_filters('ere_price_dropdown_min_default', ere_get_option('property_price_dropdown_min','0,100,300,500,700,900,1100,1300,1500,1700,1900')) ;
+	            $property_price_dropdown_max= apply_filters('ere_price_dropdown_max_default', ere_get_option('property_price_dropdown_max','200,400,600,800,1000,1200,1400,1600,1800,2000')) ;
                 $property_price_dropdown_search_field = ere_get_option('property_price_dropdown_search_field','');
                 if ($property_price_dropdown_search_field != '') {
                     foreach ($property_price_dropdown_search_field as $data) {
