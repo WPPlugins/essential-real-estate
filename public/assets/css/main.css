@@ -1990,6 +1990,7 @@ ul.ere-property-list li:nth-child(odd) {
 .ere_payment_stripe button {
     display: none !important;
 }
+.select2-container--default.error .select2-selection,
 .form-control.error,.form-control.error:focus,.form-control.error:active {
     border: 1px solid red !important;
 }

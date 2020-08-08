@@ -180,6 +180,7 @@
             var property_title = ere_property_steps_vars.property_title,
                 property_price_short = ere_property_steps_vars.property_price,
                 property_type = ere_property_steps_vars.property_type,
+                property_status = ere_property_steps_vars.property_status,
                 property_label = ere_property_steps_vars.property_label,
                 property_price_prefix = ere_property_steps_vars.property_price_prefix,
                 property_price_postfix = ere_property_steps_vars.property_price_postfix,
@@ -193,7 +194,7 @@
                 property_address = ere_property_steps_vars.property_address;
             this.$form.validate({
                 ignore: ":hidden", // any children of hidden desc are ignored
-                errorElement: "span", // wrap error elements in span not label
+                errorElement: "div", // wrap error elements in span not label
                 invalidHandler: function(event, validator){ // add aria-invalid to el with error
                     $.each(validator.errorList, function(idx,item){
                         if(idx === 0){
@@ -201,6 +202,22 @@
                         }
                         $(item.element).attr("aria-invalid",true); // add invalid aria
                     })
+                },
+                highlight: function (element, errorClass, validClass) {
+                    var elem = $(element);
+                    if (elem.hasClass("select2-hidden-accessible")) {
+                        elem.parent().find('.select2-container').addClass(errorClass);
+                    } else {
+                        elem.addClass(errorClass);
+                    }
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    var elem = $(element);
+                    if (elem.hasClass("select2-hidden-accessible")) {
+                        elem.parent().find('.select2-container').removeClass(errorClass);
+                    } else {
+                        elem.removeClass(errorClass);
+                    }
                 },
                 rules: {
                     property_title: {
@@ -210,10 +227,13 @@
                         required: this.checkFieldRequired(property_price_short),
                         number: true
                     },
-                    property_type: {
+                    'property_type[]': {
                         required: this.checkFieldRequired(property_type)
                     },
-                    property_label: {
+                    'property_status[]': {
+                        required: this.checkFieldRequired(property_status)
+                    },
+                    'property_label[]': {
                         required: this.checkFieldRequired(property_label)
                     },
                     property_price_prefix: {
@@ -263,8 +283,9 @@
                     property_bathrooms: "",
                     property_size: "",
                     property_map_address: "",
-                    property_type: "",
-                    property_label: "",
+                    'property_type[]': "",
+                    'property_status[]': "",
+                    'property_label[]': "",
                     property_price_prefix: "",
                     property_price_postfix: "",
                     property_land: "",
@@ -273,6 +294,14 @@
                 },
                 submitHandler: function (form) {
                     form.submit();
+                }
+            });
+            $(document).on('select2:select select2:unselect','#property_type,#property_status,#property_label', function (arg) {
+                var elem = $(arg.target);
+                if (elem.val() === null) {
+                    elem.parent().find('.select2-container').addClass('error');
+                } else {
+                    elem.parent().find('.select2-container').removeClass('error');
                 }
             });
         },

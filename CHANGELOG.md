@@ -1,5 +1,10 @@
 Changelog
 =========
+
+#### 3.0.9 - August 08, 2020
+* Update: add required field property status when submit property
+
+
 #### 3.0.8 - August 07, 2020
 * Update: config min, max price for search form
 

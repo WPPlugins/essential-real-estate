@@ -2584,6 +2584,7 @@ if (!class_exists('ERE_Admin')) {
                                     'options' => array(
                                         'property_title' => esc_html__('Title', 'essential-real-estate'),
                                         'property_type' => esc_html__('Type', 'essential-real-estate'),
+                                        'property_status' => esc_html__('Status', 'essential-real-estate'),
                                         'property_label' => esc_html__('Label', 'essential-real-estate'),
                                         'property_price' => esc_html__('Price', 'essential-real-estate'),
                                         'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
