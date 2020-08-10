@@ -195,6 +195,8 @@ var ERE_Property_Search = ERE_Property_Search || {};
                 min_value = $container.attr('data-min'),
                 max_value = $container.attr('data-max'),
                 $sidebar_filter = $container.find('.sidebar-filter'),
+                min_text = '',
+                max_text = '',
                 x, y;
             $sidebar_filter.slider({
                 min: min,
@@ -209,13 +211,26 @@ var ERE_Property_Search = ERE_Property_Search || {};
                     $container.find('input.min-input-request').attr('value', x);
                     $container.find('input.max-input-request').attr('value', y);
                     if ($container.find('span').hasClass("not-format")) {
-                        $container.find('span.min-value').html(x);
-                        $container.find('span.max-value').html(y);
+                        if (ere_main_vars.currency_position === 'before') {
+                            min_text =  ere_main_vars.currency + x;
+                            max_text = ere_main_vars.currency + y;
+                        } else {
+                            min_text = x +  ere_main_vars.currency;
+                            max_text = y + ere_main_vars.currency;
+                        }
                     }
                     else {
-                        $container.find('span.min-value:not(.not-format)').html(ERE.number_format(x));
-                        $container.find('span.max-value:not(.not-format)').html(ERE.number_format(y));
+                        if (ere_main_vars.currency_position === 'before') {
+                            min_text =  ere_main_vars.currency + ERE.number_format(x);
+                            max_text = ere_main_vars.currency + y;
+                        } else {
+                            min_text = ERE.number_format(x) +  ere_main_vars.currency;
+                            max_text = ERE.number_format(y) + ere_main_vars.currency;
+                        }
                     }
+
+                    $container.find('span.min-value').html(min_text);
+                    $container.find('span.max-value').html(max_text);
                 },
                 stop: function (event, ui) {
 

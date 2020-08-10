@@ -120,6 +120,9 @@ if (!class_exists('ERE_Public')) {
 
             $dec_point = ere_get_option('decimal_separator', '.');
             $thousands_sep = ere_get_option('thousand_separator', ',');
+	        $decimals = ere_get_option('number_of_decimals', 0);
+            $currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));
+	        $currency_position = ere_get_option('currency_position', 'before');
 
             wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery', 'wp-util', 'jquery-validate','jquery-ui-core','jquery-ui-slider','jquery-ui-dialog','jquery-ui-sortable','jquery-ui-touch-punch','bootstrap'), ERE_PLUGIN_VER, true);
             wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_main_vars', array(
@@ -128,9 +131,11 @@ if (!class_exists('ERE_Public')) {
                 'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
                 'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
                 'sending_text' => esc_html__('Sending email, Please wait...', 'essential-real-estate'),
-                'decimals' => 0,
+                'decimals' => $decimals,
                 'dec_point' => $dec_point,
                 'thousands_sep' => $thousands_sep,
+	            'currency' => $currency,
+	            'currency_position' => $currency_position
             ));
             //Login
             wp_register_script(ERE_PLUGIN_PREFIX . 'login', ERE_PLUGIN_URL . 'public/assets/js/account/ere-login' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
