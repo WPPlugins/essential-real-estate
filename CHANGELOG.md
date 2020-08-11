@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 3.1.1 - August 11, 2020
+* Update: fix url close info-box with https 
 
 #### 3.1.0 - August 10, 2020
 * Update: fix display currency in search field price slider

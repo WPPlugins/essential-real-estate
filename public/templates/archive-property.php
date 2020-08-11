@@ -182,7 +182,6 @@ if (isset($_GET['user_id']) ||isset($_GET['agent_id']) ) {
 }
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
-
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
 wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-property');
