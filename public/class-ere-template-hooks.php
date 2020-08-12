@@ -108,6 +108,10 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_property_action', $this, 'property_view_gallery', 5);
             $this->loader->add_action('ere_property_action', $this, 'property_favorite', 10);
             $this->loader->add_action('ere_property_action', $this, 'property_compare', 15);
+
+            if (!is_admin()) {
+	            add_action( 'pre_get_posts', array( $this, 'order_by_featured_pre_get_posts' ) );
+            }
             $this->loader->run();
         }
 
@@ -487,6 +491,30 @@ if (!class_exists('ERE_Template_Hooks')) {
                 comments_template();
             endif;
         }
+
+
+        public function order_by_featured_pre_get_posts($q) {
+	        $ere_orderby_featured = $q->get('ere_orderby_featured',false);
+	        if ($ere_orderby_featured) {
+		        add_filter('posts_clauses', array($this , 'order_by_featured_post_clauses') , 10,2);
+		        add_filter('the_posts', array($this , 'remove_property_query_filters') );
+	        }
+        }
+
+	    public function order_by_featured_post_clauses($args, $wp_query) {
+		    global $wpdb;
+		    $ere_prefix = ERE_METABOX_PREFIX;
+		    $args['join'] .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt1 ON ( {$wpdb->prefix}posts.ID = ere_mt1.post_id AND ere_mt1.meta_key = '{$ere_prefix}property_featured')";
+		    $args['join'] .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt2 ON ( {$wpdb->prefix}posts.ID = ere_mt2.post_id AND ere_mt2.meta_key = '{$ere_prefix}property_featured_date')";
+		    $args['orderby'] = ' CAST(ere_mt1.meta_value AS CHAR) DESC, CAST(ere_mt2.meta_value AS CHAR) DESC, wp_posts.menu_order ASC, wp_posts.post_date DESC ';
+		    return $args;
+	    }
+
+	    public function remove_property_query_filters($posts) {
+		    remove_filter( 'posts_clauses', array( $this, 'order_by_featured_post_clauses' ) );
+        	return $posts;
+	    }
+
     }
 }
 if (!function_exists('ere_template_hooks')) {

@@ -134,12 +134,13 @@ $args = array(
 $featured_toplist = ere_get_option('featured_toplist', 1);
 if($featured_toplist!=0)
 {
-    $args['orderby'] = array(
+    /*$args['orderby'] = array(
         'menu_order'=>'ASC',
         'meta_value_num' => 'DESC',
         'date' => 'DESC',
     );
-    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	$args['ere_orderby_featured'] = true;
 }
 if (!empty($author)) {
     $args['author'] = $author;

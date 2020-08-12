@@ -609,6 +609,7 @@ if (!class_exists('ERE_Payment')) {
                                 return;
                             }
                             update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                             $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId);
                             $args = array(
                                 'listing_title' => get_the_title($property_id),
@@ -626,6 +627,7 @@ if (!class_exists('ERE_Payment')) {
                                     return;
                                 }
                                 update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+	                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                                 $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId);
                             } else {
                                 if ($payment_money != intval($price_per_listing) * 100) {
@@ -745,6 +747,7 @@ if (!class_exists('ERE_Payment')) {
                             if ($payment_for == 3) {
                                 $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId);
                                 update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+	                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                                 $args = array(
                                     'listing_title' => get_the_title($property_id),
                                     'listing_id' => $property_id,
@@ -757,6 +760,7 @@ if (!class_exists('ERE_Payment')) {
                             } else {
                                 if ($payment_for == 2) {
                                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+	                                update_post_meta($property_id, ERE_METABOX_PREFIX .'property_featured_date',current_time('mysql'));
                                     $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId);
                                 } else {
                                     $invoice_id = $this->ere_invoice->insert_invoice('Listing', $property_id, $user_id, 1, $payment_method, 1, $paymentId, $payerId);

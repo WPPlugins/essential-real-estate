@@ -499,9 +499,11 @@ if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
                             ere_send_email($user_email, 'mail_activated_listing');
                         } else if ($ere_meta['invoice_payment_type'] == 'Upgrade_To_Featured') {
                             update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+	                        update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                         } else if ($ere_meta['invoice_payment_type'] == 'Listing_With_Featured') {
                             update_post_meta($property_id, ERE_METABOX_PREFIX . 'payment_status', 'paid');
                             update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+	                        update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                             wp_update_post(array(
                                 'ID' => $property_id,
                                 'post_status' => 'publish',

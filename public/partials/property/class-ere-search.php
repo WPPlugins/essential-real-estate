@@ -24,12 +24,13 @@ if (!class_exists('ERE_Search')) {
             $featured_toplist = ere_get_option('featured_toplist', 1);
             if($featured_toplist!=0)
             {
-                $data['orderby'] = array(
+                /*$data['orderby'] = array(
                     'menu_order'=>'ASC',
                     'meta_value_num' => 'DESC',
                     'date' => 'DESC',
                 );
-                $data['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+                $data['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	            $data['ere_orderby_featured'] = true;
             }
             return new WP_Query($data);
         }
@@ -77,12 +78,14 @@ if (!class_exists('ERE_Search')) {
             $featured_toplist = ere_get_option('featured_toplist', 1);
             if($featured_toplist!=0)
             {
-                $query_args['orderby'] = array(
+                /*$query_args['orderby'] = array(
                     'menu_order'=>'ASC',
                     'meta_value_num' => 'DESC',
                     'date' => 'DESC',
                 );
-                $query_args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+                $query_args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	            $query_args['ere_orderby_featured'] = true;
+
             }
             if (!empty($address)) {
                 $address = sanitize_text_field($address);
@@ -458,12 +461,14 @@ if (!class_exists('ERE_Search')) {
             $featured_toplist = ere_get_option('featured_toplist', 1);
             if($featured_toplist!=0)
             {
-                $query_args['orderby'] = array(
+                /*$query_args['orderby'] = array(
                     'menu_order'=>'ASC',
                     'meta_value_num' => 'DESC',
                     'date' => 'DESC',
                 );
-                $query_args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+                $query_args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+
+	            $query_args['ere_orderby_featured'] = true;
             }
             if (!empty($address)) {
                 $meta_query[] = array(

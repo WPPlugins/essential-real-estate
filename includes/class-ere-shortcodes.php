@@ -279,6 +279,7 @@ class ERE_Shortcodes {
 									update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_featured', $package_num_featured_listings - 1);
 								}
 								update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+								update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
 								self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post(sprintf(__('<strong>Success!</strong> %s has been featured', 'essential-real-estate'), $property->post_title))  . '</div>';
 							} else {
 								self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post(sprintf(__('<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate'), $property->post_title))  . '</div>';
@@ -293,6 +294,7 @@ class ERE_Shortcodes {
 							}
 							else{
 								update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
+								update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
 							}
 						}
 						break;

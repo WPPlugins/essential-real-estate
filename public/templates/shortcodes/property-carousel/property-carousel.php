@@ -77,12 +77,13 @@ $args = array(
 $featured_toplist = ere_get_option('featured_toplist', 1);
 if($featured_toplist!=0)
 {
-    $args['orderby'] = array(
+    /*$args['orderby'] = array(
         'menu_order'=>'ASC',
         'meta_value_num' => 'DESC',
         'date' => 'DESC',
     );
-    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	$args['ere_orderby_featured'] = true;
 }
 if (!empty($property_type) || !empty($property_status) || !empty($property_feature) || !empty($property_city)
     || !empty($property_state) || !empty($property_neighborhood) || !empty($property_label)

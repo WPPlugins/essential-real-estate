@@ -108,11 +108,12 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
         $args['order'] = 'DESC';
     } else if ($_GET['sortby'] == 'featured') {
-        $args['orderby'] = array(
+        /*$args['orderby'] = array(
             'meta_value_num' => 'DESC',
             'date' => 'DESC',
         );
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	    $args['ere_orderby_featured'] = true;
     }
     else if ($_GET['sortby'] == 'most_viewed') {
         $args['orderby'] = 'meta_value_num';
@@ -131,12 +132,13 @@ else{
     $featured_toplist = ere_get_option('featured_toplist', 1);
     if($featured_toplist!=0)
     {
-        $args['orderby'] = array(
+        /*$args['orderby'] = array(
             'menu_order'=>'ASC',
             'meta_value_num' => 'DESC',
             'date' => 'DESC',
         );
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
+        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	    $args['ere_orderby_featured'] = true;
     }
 }
 //Query get properties with keyword location

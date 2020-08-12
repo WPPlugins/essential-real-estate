@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.1.2 - August 12, 2020
+* Update: update order by property featured
+
 #### 3.1.1 - August 11, 2020
 * Update: fix url close info-box with https 
 
