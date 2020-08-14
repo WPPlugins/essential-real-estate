@@ -8,9 +8,24 @@ if (!class_exists('ERE_Payment')) {
      */
     class ERE_Payment
     {
-        protected $ere_invoice;
-        protected $ere_package;
-        protected $ere_trans_log;
+        public $ere_invoice;
+        public $ere_package;
+        public $ere_trans_log;
+
+
+        /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
 
         /**
          * Construct
@@ -165,14 +180,13 @@ if (!class_exists('ERE_Payment')) {
                     )
                 )
             ));
-
-
             ?>
             <form class="ere-stripe-form" action="<?php echo esc_url($stripe_processor_link)?>" method="post" id="ere_stripe_per_listing">
                 <button class="ere-stripe-button" style="display: none !important;"></button>
                 <input type="hidden" id="property_id" name="property_id" value="<?php echo esc_attr($property_id) ?>">
                 <input type="hidden" id="payment_for" name="payment_for" value="1">
                 <input type="hidden" id="payment_money" name="payment_money" value="<?php echo esc_attr($price_submission)?>">
+	            <?php do_action('ere_stripe_per_listing_form') ?>
             </form>
             <?php
         }
@@ -744,8 +758,9 @@ if (!class_exists('ERE_Payment')) {
                         if ($paid_submission_type == 'per_listing') {
                             $payment_for = $transfered_data['payment_for'];
                             $property_id = $transfered_data['property_id'];
+	                        $featured_package_id = isset($transfered_data['featured_package_id']) ? $transfered_data['featured_package_id'] : 0 ;
                             if ($payment_for == 3) {
-                                $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId);
+                                $invoice_id = $this->ere_invoice->insert_invoice('Upgrade_To_Featured', $property_id, $user_id, 3, $payment_method, 1, $paymentId, $payerId,$featured_package_id);
                                 update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
 	                            update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured_date',current_time('mysql'));
                                 $args = array(
@@ -761,7 +776,7 @@ if (!class_exists('ERE_Payment')) {
                                 if ($payment_for == 2) {
                                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', 1);
 	                                update_post_meta($property_id, ERE_METABOX_PREFIX .'property_featured_date',current_time('mysql'));
-                                    $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId);
+                                    $invoice_id = $this->ere_invoice->insert_invoice('Listing_With_Featured', $property_id, $user_id, 2, $payment_method, 1, $paymentId, $payerId,$featured_package_id);
                                 } else {
                                     $invoice_id = $this->ere_invoice->insert_invoice('Listing', $property_id, $user_id, 1, $payment_method, 1, $paymentId, $payerId);
                                 }

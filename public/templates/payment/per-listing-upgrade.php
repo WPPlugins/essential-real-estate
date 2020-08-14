@@ -19,7 +19,7 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
             <span
                 class="badge"><?php echo ere_get_format_money($price_featured_listing); ?></span>
                     <label>
-                        <input type="radio" class="ere_payment_for" name="ere_payment_for" value="1" checked>
+                        <input type="radio" class="ere_payment_for" name="ere_payment_for" value="3" checked>
                         <?php esc_html_e('Upgrade to Featured', 'essential-real-estate'); ?>
                     </label>
                 </li>

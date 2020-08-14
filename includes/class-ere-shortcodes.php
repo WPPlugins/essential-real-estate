@@ -285,7 +285,7 @@ class ERE_Shortcodes {
 								self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post(sprintf(__('<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate'), $property->post_title))  . '</div>';
 							}
 						} elseif ($paid_submission_type == 'per_listing') {
-							$price_featured_listing = ere_get_option('price_featured_listing',0);
+							$price_featured_listing = apply_filters('ere_price_featured_listing_for_check_mark_featured',ere_get_option('price_featured_listing',0)) ;
 							if($price_featured_listing>0)
 							{
 								$payment_page_link = ere_get_permalink('payment');

@@ -8,6 +8,21 @@ if (!class_exists('ERE_Schedule')) {
 	 */
 	class ERE_Schedule
 	{
+
+		/*
+		* loader instances
+		*/
+		private static $_instance;
+
+		public static function getInstance()
+		{
+			if (self::$_instance == null) {
+				self::$_instance = new self();
+			}
+
+			return self::$_instance;
+		}
+
 		/**
 		 * Check expire listing
 		 */
@@ -136,6 +151,7 @@ if (!class_exists('ERE_Schedule')) {
 		{
 			wp_clear_scheduled_hook('ere_per_listing_check_expire');
 			wp_clear_scheduled_hook('ere_saved_search_check_result');
+			do_action('ere_clear_scheduled_hook');
 		}
 	}
 }

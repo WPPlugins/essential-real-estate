@@ -84,7 +84,7 @@ var ERE_STRIPE = ERE_STRIPE || {};
                 }
             });
             $('#ere_upgrade_listing').on('click', function () {
-                var payment_for=3;
+                var payment_for = $("input[name='ere_payment_for']:checked").val();
                 var payment_method = $("input[name='ere_payment_method']:checked").val();
                 var property_id = $('#ere_property_id').val();
                 if (payment_method == 'paypal') {

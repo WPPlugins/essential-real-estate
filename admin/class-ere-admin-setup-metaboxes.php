@@ -255,6 +255,7 @@ if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
                         </strong>
                     </td>
                 </tr>
+	             <?php do_action('ere_admin_invoice_meta',$ere_meta) ?>
                 </tbody>
             </table>
             <?php

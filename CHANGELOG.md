@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.1.3 - August 14, 2020
+* Fix: error query property 
+
 #### 3.1.2 - August 12, 2020
 * Update: update order by property featured
 

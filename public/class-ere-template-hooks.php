@@ -495,7 +495,7 @@ if (!class_exists('ERE_Template_Hooks')) {
 
         public function order_by_featured_pre_get_posts($q) {
 	        $ere_orderby_featured = $q->get('ere_orderby_featured',false);
-	        if ($ere_orderby_featured) {
+	        if ($ere_orderby_featured === true) {
 		        add_filter('posts_clauses', array($this , 'order_by_featured_post_clauses') , 10,2);
 		        add_filter('the_posts', array($this , 'remove_property_query_filters') );
 	        }
@@ -506,7 +506,7 @@ if (!class_exists('ERE_Template_Hooks')) {
 		    $ere_prefix = ERE_METABOX_PREFIX;
 		    $args['join'] .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt1 ON ( {$wpdb->prefix}posts.ID = ere_mt1.post_id AND ere_mt1.meta_key = '{$ere_prefix}property_featured')";
 		    $args['join'] .= " LEFT JOIN {$wpdb->prefix}postmeta as ere_mt2 ON ( {$wpdb->prefix}posts.ID = ere_mt2.post_id AND ere_mt2.meta_key = '{$ere_prefix}property_featured_date')";
-		    $args['orderby'] = ' CAST(ere_mt1.meta_value AS CHAR) DESC, CAST(ere_mt2.meta_value AS CHAR) DESC, wp_posts.menu_order ASC, wp_posts.post_date DESC ';
+		    $args['orderby'] = " CAST(ere_mt1.meta_value AS CHAR) DESC, CAST(ere_mt2.meta_value AS CHAR) DESC, {$wpdb->prefix}posts.menu_order ASC, {$wpdb->prefix}posts.post_date DESC ";
 		    return $args;
 	    }
 

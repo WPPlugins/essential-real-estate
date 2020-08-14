@@ -41,12 +41,12 @@ if (!class_exists('ERE_Invoice')) {
          * @param string $payer_id
          * @return int|WP_Error
          */
-        public function insert_invoice( $payment_type, $item_id, $user_id,$payment_for, $payment_method,$paid=0,$payment_id='',$payer_id='' ) {
+        public function insert_invoice( $payment_type, $item_id, $user_id,$payment_for, $payment_method,$paid=0,$payment_id='',$payer_id='', $package_id = 0 ) {
             $price_per_submission = ere_get_option('price_per_listing','0');
             $price_per_submission      = floatval( $price_per_submission );
 
-            $price_featured_submission = ere_get_option('price_featured_listing','0');
-            $price_featured_submission = floatval( $price_featured_submission );
+            $price_featured_submission = apply_filters('ere_insert_invoice_price_featured_submission',ere_get_option('price_featured_listing','0'),$package_id) ;
+            $price_featured_submission =  floatval( $price_featured_submission );
             $total_money=0;
             if( $payment_type != 'Package' ) {
                 if( $payment_for ==3 ) {
@@ -81,6 +81,7 @@ if (!class_exists('ERE_Invoice')) {
             $ere_meta['invoice_payment_method'] = $payment_method;
             $ere_meta['trans_payment_id'] = $payment_id;
             $ere_meta['trans_payer_id'] = $payer_id;
+	        $ere_meta = apply_filters('ere_invoice_meta',$ere_meta,$package_id);
             $args = array(
                 'post_title'	=> 'Invoice',
                 'post_status'	=> 'publish',

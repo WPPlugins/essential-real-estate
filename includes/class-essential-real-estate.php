@@ -412,7 +412,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
             $this->loader->add_action('init', $this->forms, 'load_posted_form');
 
-            $payment = new ERE_Payment();
+            $payment = ERE_Payment::getInstance();
             $this->loader->add_action('wp_ajax_ere_paypal_payment_per_listing_ajax', $payment, 'paypal_payment_per_listing_ajax');
             $this->loader->add_action('wp_ajax_ere_paypal_payment_per_package_ajax', $payment, 'paypal_payment_per_package_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_paypal_payment_per_package_ajax', $payment, 'paypal_payment_per_package_ajax');
@@ -439,7 +439,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $save_search=new ERE_Save_Search();
             $this->loader->add_action('wp_ajax_ere_save_search_ajax', $save_search, 'save_search_ajax');
 
-            $schedule = new ERE_Schedule();
+            $schedule = ERE_Schedule::getInstance();
             $this->loader->add_action('init', $schedule, 'scheduled_hook');
             $this->loader->add_action('ere_per_listing_check_expire', $schedule, 'per_listing_check_expire');
             $this->loader->add_action('ere_saved_search_check_result', $schedule, 'saved_search_check_result');
