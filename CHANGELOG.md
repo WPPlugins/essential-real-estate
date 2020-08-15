@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.1.4 - August 15, 2020
+* Update: Display multi level for property type
+
 #### 3.1.3 - August 14, 2020
 * Fix: error query property 
 

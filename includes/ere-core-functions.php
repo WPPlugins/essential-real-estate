@@ -770,7 +770,7 @@ if (!function_exists('ere_get_taxonomy_target_by_name')) {
  * get_taxonomy_by_post_id
  */
 if (!function_exists('ere_get_taxonomy_by_post_id')) {
-    function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false, $show_default_none = true, $multiple = false)
+    function ere_get_taxonomy_by_post_id($post_id, $taxonomy_name, $is_target_by_name = false, $show_default_none = true, $multiple = false,$parent = 0, $prefix = '', $target = null)
     {
         $taxonomy_terms = get_categories(
             array(
@@ -778,14 +778,15 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                 'orderby' => 'name',
                 'order' => 'ASC',
                 'hide_empty' => false,
-                'parent' => 0
+                'parent' => $parent
             )
         );
-        $target_by_name = $multiple ? array() : '';
-        $target_by_id = $multiple ? array() : 0;
-        $tax_terms = get_the_terms($post_id, $taxonomy_name);
+        $target_by_name = $target !== null ? $target : ($multiple ? array() : '');
+        $target_by_id = $target != null ? $target : ($multiple ? array() : 0);
+	    $tax_terms = $target != null ? '' : get_the_terms($post_id, $taxonomy_name);
+
         if ($is_target_by_name) {
-            if (!empty($tax_terms)) {
+        	if (!empty($tax_terms)) {
                 foreach ($tax_terms as $tax_term) {
                 	if ($multiple) {
 		                $target_by_name[] = $tax_term->name;
@@ -796,14 +797,35 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
 
                 }
             }
-            if($show_default_none) {
+            if($show_default_none && $parent === 0) {
                 if (empty($target_by_name)) {
                     echo '<option value="" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
                 } else {
                     echo '<option value="">' . esc_html__('None', 'essential-real-estate') . '</option>';
                 }
             }
-            ere_get_taxonomy_target_by_name($taxonomy_terms, $target_by_name);
+
+            //ere_get_taxonomy_target_by_name($taxonomy_terms, $target_by_name, $prefix . '&#8212;');
+
+	        if (!empty($taxonomy_terms)) {
+		        foreach ($taxonomy_terms as $term) {
+			        if (empty($term) || (!isset($term->parent))) {
+				        continue;
+			        }
+			        if (((int)$term->parent !== (int)$parent) || ($parent === null) || ($term->parent === null)) {
+				        continue;
+			        }
+
+			        if ((is_array($target_by_name) && in_array($term->name,$target_by_name)) || ($target_by_name == $term->name)) {
+				        echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+			        } else {
+				        echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+			        }
+
+			        ere_get_taxonomy_by_post_id($post_id,$taxonomy_name,$is_target_by_name,$show_default_none,$multiple,$term->term_id, $prefix . '&#8212;',$target_by_name);
+		        }
+	        }
+
         } else {
             if (!empty($tax_terms)) {
                 foreach ($tax_terms as $tax_term) {
@@ -816,7 +838,7 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
 
                 }
             }
-            if($show_default_none)
+            if($show_default_none && $parent === 0)
             {
                 if (empty($target_by_id)) {
                     echo '<option value="-1" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
@@ -824,7 +846,25 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
                     echo '<option value="-1">' . esc_html__('None', 'essential-real-estate') . '</option>';
                 }
             }
-            ere_get_taxonomy_target_by_id( $taxonomy_terms, $target_by_id);
+            //ere_get_taxonomy_target_by_id( $taxonomy_terms, $target_by_id);
+	        if (!empty($taxonomy_terms)) {
+		        foreach ($taxonomy_terms as $term) {
+			        if (empty($term) || (!isset($term->parent))) {
+				        continue;
+			        }
+			        if (((int)$term->parent !== (int)$parent) || ($parent === null) || ($term->parent === null)) {
+				        continue;
+			        }
+
+			        if ((is_array($target_by_id) && in_array($term->term_id,$target_by_id)) || ($target_by_id == $term->term_id)) {
+				        echo '<option value="' . $term->term_id . '" selected>' . $prefix . $term->name . '</option>';
+			        } else {
+				        echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
+			        }
+
+			        ere_get_taxonomy_by_post_id($post_id,$taxonomy_name,$is_target_by_name,$show_default_none,$multiple,$term->term_id, $prefix . '&#8212;',$target_by_id);
+		        }
+	        }
         }
     }
 }
@@ -844,7 +884,7 @@ if (!function_exists('ere_get_taxonomy_slug_by_post_id')) {
  * get_taxonomy
  */
 if (!function_exists('ere_get_taxonomy')) {
-    function ere_get_taxonomy($taxonomy_name, $value_as_slug = false, $show_default_none = true)
+    function ere_get_taxonomy($taxonomy_name, $value_as_slug = false, $show_default_none = true,$parent = 0, $prefix='')
     {
         $taxonomy_terms = get_categories(
             array(
@@ -852,22 +892,31 @@ if (!function_exists('ere_get_taxonomy')) {
                 'orderby' => 'name',
                 'order' => 'ASC',
                 'hide_empty' => false,
-                'parent' => 0
+                'parent' => $parent
             )
         );
-        if ($show_default_none) {
+        if ($show_default_none && $parent === 0) {
             echo '<option value="" selected>' . esc_html__('None', 'essential-real-estate') . '</option>';
         }
         if (!empty($taxonomy_terms)) {
-            if ($value_as_slug) {
-                foreach ($taxonomy_terms as $term) {
-                    echo '<option value="' . $term->slug . '">' . $term->name . '</option>';
-                }
-            } else {
-                foreach ($taxonomy_terms as $term) {
-                    echo '<option value="' . $term->term_id . '">' . $term->name . '</option>';
-                }
-            }
+	        foreach ($taxonomy_terms as $term) {
+		        if (empty($term) || (!isset($term->parent))) {
+			        continue;
+		        }
+		        if (((int)$term->parent !== (int)$parent) || ($parent === null) || ($term->parent === null)) {
+			        continue;
+		        }
+
+		        if ($value_as_slug) {
+			        echo '<option value="' . $term->slug . '">' .$prefix . $term->name . '</option>';
+		        } else {
+			        echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
+		        }
+
+		        ere_get_taxonomy($taxonomy_name,$value_as_slug,$show_default_none, $term->term_id,$prefix . '&#8212;');
+
+
+	        }
         }
     }
 }
@@ -894,7 +943,7 @@ if (!function_exists('ere_get_taxonomy_name_by_post_id')) {
  * ere_get_taxonomy_slug
  */
 if (!function_exists('ere_get_taxonomy_slug')) {
-    function ere_get_taxonomy_slug($taxonomy_name, $target_term_slug='',$prefix='')
+    function ere_get_taxonomy_slug($taxonomy_name, $target_term_slug='',$parent = 0, $prefix='')
     {
         $taxonomy_terms = get_categories(
             array(
@@ -902,17 +951,27 @@ if (!function_exists('ere_get_taxonomy_slug')) {
                 'orderby' => 'name',
                 'order' => 'ASC',
                 'hide_empty' => false,
-                'parent' => 0
+                'parent' => $parent
             )
         );
 
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
+	            if (empty($term) || (!isset($term->parent))) {
+		            continue;
+	            }
+	            if (((int)$term->parent !== (int)$parent) || ($parent === null) || ($term->parent === null)) {
+		            continue;
+	            }
+
                 if ($target_term_slug == $term->slug) {
                     echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
                 } else {
                     echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
                 }
+
+	            ere_get_taxonomy_slug($taxonomy_name,$target_term_slug, $term->term_id,$prefix . '&#8212;');
+
             }
         }
     }

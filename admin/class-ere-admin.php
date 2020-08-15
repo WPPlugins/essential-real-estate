@@ -1148,7 +1148,7 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['property-status'] = apply_filters('ere_register_taxonomy_property_status', array(
                 'post_type' => 'property',
-                'hierarchical' => true,
+                'hierarchical' => false,
                 'label' => esc_html__('Property Status', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Status', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1157,7 +1157,7 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['property-feature'] = apply_filters('ere_register_taxonomy_property_feature', array(
                 'post_type' => 'property',
-                'hierarchical' => true,
+                'hierarchical' => false,
                 'label' => esc_html__('Property Feature', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Feature', 'essential-real-estate'),
                 'rewrite' => array(
@@ -1166,7 +1166,7 @@ if (!class_exists('ERE_Admin')) {
             ));
             $taxonomies['property-label'] = apply_filters('ere_register_taxonomy_property_label', array(
                 'post_type' => 'property',
-                'hierarchical' => true,
+                'hierarchical' => false,
                 'label' => esc_html__('Property Label', 'essential-real-estate'),
                 'singular_name' => esc_html__('Property Label', 'essential-real-estate'),
                 'rewrite' => array(
