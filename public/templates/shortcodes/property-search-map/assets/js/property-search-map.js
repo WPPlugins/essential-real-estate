@@ -92,7 +92,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
 
             $('select[name="type"], select[name="bedrooms"],select[name="bathrooms"] , ' +
-                'select[name="garage"], select[name="label"],input[name="address"],input[name="title"],input[name="property_identity"], ' +
+                'select[name="garage"], select[name="label"],input[name="keyword"],input[name="address"],input[name="title"],input[name="property_identity"], ' +
                 'select[name="min-price"], select[name="max-price"],select[name="min-area"], select[name="max-area"],select[name="min-land-area"], select[name="min-land-area"], ' +
                 'select[name="city"], select[name="country"], select[name="state"], select[name="neighborhood"]', css_class_wrap).on('change', function () {
                 ERE_Property_Map_Search.search_map('map_and_content');
@@ -378,10 +378,11 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
         },
         search_map: function (search_type, element) {
-            var country, city, state, neighborhood, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
+            var country, city, state, neighborhood, keyword, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
                 min_area, max_area, address, garage, features, label, min_land_area, max_land_area, property_identity, features_enable;
             var search_form = $(css_class_wrap);
             var map_result = search_form.find('.ere-map-result').attr('id');
+            keyword = search_form.find('input[name="keyword"]').val();
             title = search_form.find('input[name="title"]').val();
             address = search_form.find('input[name="address"]').val();
             city = search_form.find('select[name="city"]').val();
@@ -555,6 +556,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 url: ajax_url,
                 data: {
                     'action': 'ere_property_search_map_ajax',
+                    'keyword' : keyword,
                     'title': title,
                     'address': address,
                     'country': country,

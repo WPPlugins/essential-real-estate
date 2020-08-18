@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 $features = '';
+$keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
 $title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title']))  : '';
 $address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address']))  : '';
 $city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
@@ -33,9 +34,8 @@ if(!empty($features)) {
 	$features = explode( ';',$features );
 }
 
-
-$meta_query = $tax_query=array();
-$parameters=$keyword_array='';
+$meta_query = $tax_query = array();
+$parameters = $keyword_array = '';
 $property_item_class = array('property-item');
 $property_content_class = array('property-content');
 $property_content_attributes = array();
@@ -141,6 +141,62 @@ else{
 	    $args['ere_orderby_featured'] = true;
     }
 }
+
+
+if ($keyword !== '') {
+	$keyword_field = ere_get_option('keyword_field','prop_address');
+	if ($keyword_field === 'prop_address') {
+		$keyword_array = array(
+			'relation' => 'OR',
+			array(
+				'key' => ERE_METABOX_PREFIX. 'property_address',
+				'value' => $keyword,
+				'type' => 'CHAR',
+				'compare' => 'LIKE',
+			),
+			array(
+				'key' => ERE_METABOX_PREFIX. 'property_zip',
+				'value' => $keyword,
+				'type' => 'CHAR',
+				'compare' => 'LIKE',
+			),
+			array(
+				'key' => ERE_METABOX_PREFIX. 'property_identity',
+				'value' => $keyword,
+				'type' => 'CHAR',
+				'compare' => '=',
+			)
+		);
+	} else if ($keyword_field === 'prop_city_state_county') {
+		$taxlocation[] = sanitize_title(wp_kses($_GET['keyword'], array()));
+		$_tax_query = array();
+		$_tax_query['relation'] = 'OR';
+
+		$_tax_query[] = array(
+			'taxonomy' => 'property-state',
+			'field' => 'slug',
+			'terms' => $taxlocation
+		);
+
+		$_tax_query[] = array(
+			'taxonomy' => 'property-city',
+			'field' => 'slug',
+			'terms' => $taxlocation
+		);
+
+		$_tax_query[] = array(
+			'taxonomy' => 'property-neighborhood',
+			'field' => 'slug',
+			'terms' => $taxlocation
+		);
+
+		$tax_query[] = $_tax_query;
+	} else {
+		$args['s'] = $keyword;
+	}
+}
+
+
 //Query get properties with keyword location
 if (isset($address) ? $address : '') {
     $meta_query[] = array(
@@ -400,10 +456,24 @@ if (!empty($features)) {
     }
 }
 
-$args['meta_query'] = array(
+
+$meta_count = count($meta_query);
+if ($meta_count > 0 || !empty($keyword_array)) {
+	$args['meta_query'] = array(
+		'relation' => 'AND',
+		$keyword_array,
+		array(
+			'relation' => 'AND',
+			$meta_query
+		),
+	);
+}
+
+
+/*$args['meta_query'] = array(
     'relation' => 'AND',
     $meta_query
-);
+);*/
 
 $tax_count = count($tax_query);
 if ($tax_count > 0) {

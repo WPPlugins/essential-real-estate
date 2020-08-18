@@ -240,6 +240,7 @@ $user_id = $current_user->ID;
                                         echo '<span class="ere-my-property-date-expire badge badge-expired">' . sprintf(__('Expired: %s', 'essential-real-estate'), $expired_date) . '</span>';
                                     }
                                 endif;?>
+	                            <?php do_action('ere_my_property_before_actions',$property->ID) ?>
                                 <ul class="ere-dashboard-actions">
                                     <?php
                                     $actions = array();

@@ -11,7 +11,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-$layout = $column = $address_enable = $title_enable = $city_enable = $type_enable = $status_enable = $bedrooms_enable =
+$layout = $column = $address_enable = $keyword_enable = $title_enable = $city_enable = $type_enable = $status_enable = $bedrooms_enable =
 $bathrooms_enable = $price_enable = $price_is_slider = $area_enable = $area_is_slider = $land_area_enable = $land_area_is_slider = $country_enable = $state_enable = $neighborhood_enable = $label_enable = $garage_enable =
 $property_identity_enable = $other_features_enable = $color_scheme = $el_class = $request_city = '';
 extract(shortcode_atts(array(
@@ -19,6 +19,7 @@ extract(shortcode_atts(array(
     'column' => '3',
     'status_enable' => 'true',
     'type_enable' => 'true',
+    'keyword_enable' => 'true',
     'title_enable' => 'true',
     'address_enable' => 'true',
     'country_enable' => '',
@@ -44,6 +45,7 @@ extract(shortcode_atts(array(
 
 $status_default= $layout == 'tab' ? ere_get_property_status_default_value() : '';
 $request_city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
+$request_keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
 $request_title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title']))  : '';
 $request_address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address'] )) : '';
 $request_type = isset($_GET['type']) ? ere_clean(wp_unslash($_GET['type']))  : '';
@@ -151,7 +153,15 @@ if ($column == '1') {
                                         ));
                                     }
                                     break;
-                                case 'property_title':
+                                case 'keyword':
+	                                if ($keyword_enable == 'true') {
+		                                ere_get_template('property/search-fields/' . $field . '.php', array(
+			                                'css_class_field' => $css_class_field,
+			                                'request_keyword' => $request_keyword
+		                                ));
+	                                }
+	                                break;
+	                            case 'property_title':
                                     if ($title_enable == 'true') {
                                         ere_get_template('property/search-fields/' . $field . '.php', array(
                                             'css_class_field' => $css_class_field,

@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.1.5 - August 18, 2020
+* Update: field keyword in search form
+
 #### 3.1.4 - August 15, 2020
 * Update: Display multi level for property type
 

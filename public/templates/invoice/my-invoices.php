@@ -155,6 +155,7 @@ $my_invoices_columns = apply_filters('ere_my_invoices_columns', array(
                                                 }
                                             elseif ('total' === $key):
                                                 echo ere_get_format_money($invoice_meta['invoice_item_price']);
+                                                do_action('ere_my_invoices_item_price',$invoice_meta);
                                             elseif ('view' === $key):?>
                                                 <a class="btn-action" data-toggle="tooltip"
                                                    data-placement="bottom"

@@ -960,6 +960,13 @@ if (!class_exists('ERE_Vc_map')) {
                         'edit_field_class' => 'vc_col-sm-6 vc_column',
                         'std' => 'true',
                     ),
+	                array(
+		                'type' => 'checkbox',
+		                'param_name' => 'keyword_enable',
+		                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
+		                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                'std' => 'true',
+	                ),
                     array(
                         'type' => 'checkbox',
                         'param_name' => 'title_enable',
@@ -1130,6 +1137,13 @@ if (!class_exists('ERE_Vc_map')) {
                         'edit_field_class' => 'vc_col-sm-6 vc_column',
                         'std' => 'true',
                     ),
+	                array(
+		                'type' => 'checkbox',
+		                'param_name' => 'keyword_enable',
+		                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
+		                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                'std' => 'true',
+	                ),
                     array(
                         'type' => 'checkbox',
                         'param_name' => 'title_enable',
@@ -1315,6 +1329,13 @@ if (!class_exists('ERE_Vc_map')) {
                         'edit_field_class' => 'vc_col-sm-6 vc_column',
                         'std' => 'true',
                     ),
+	                array(
+		                'type' => 'checkbox',
+		                'param_name' => 'keyword_enable',
+		                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
+		                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                'std' => 'true',
+	                ),
                     array(
                         'type' => 'checkbox',
                         'param_name' => 'title_enable',

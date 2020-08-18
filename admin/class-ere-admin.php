@@ -2703,7 +2703,8 @@ if (!class_exists('ERE_Admin')) {
                                     'title' => esc_html__('Search Fields', 'essential-real-estate'),
                                     'desc' => esc_html__('Drag and drop layout manager, to quickly organize your form search layout', 'essential-real-estate'),
                                     'options' => array(
-                                        'property_status' => esc_html__('Status', 'essential-real-estate'),
+	                                    'keyword' => esc_html__('Keyword', 'essential-real-estate'),
+                                    	'property_status' => esc_html__('Status', 'essential-real-estate'),
                                         'property_type' => esc_html__('Type', 'essential-real-estate'),
                                         'property_title' => esc_html__('Title', 'essential-real-estate'),
                                         'property_address' => esc_html__('Address', 'essential-real-estate'),
@@ -2732,6 +2733,18 @@ if (!class_exists('ERE_Admin')) {
                             'title' => esc_html__('Search Form Options', 'essential-real-estate'),
                             'type' => 'group',
                             'fields' => array(
+	                            array(
+		                            'id'       => 'keyword_field',
+		                            'type'     => 'select',
+		                            'title'    => esc_html__('Keyword Field', 'essential-real-estate'),
+		                            'desc' =>   esc_html__('Select the search criteria for the keyword field', 'essential-real-estate'),
+		                            'options'  => array(
+			                            'prop_title' => esc_html__('Property Title or Content', 'essential-real-estate'),
+			                            'prop_address' => esc_html__('Property address, street, zip or property ID', 'essential-real-estate'),
+			                            'prop_city_state_county' => esc_html__('Search State, City or Area', 'essential-real-estate'),
+		                            ),
+		                            'default' => 'prop_address'
+	                            ),
                                 array(
                                     'id' => 'section_search_form_price_field_option',
                                     'title' => esc_html__('Price Field', 'essential-real-estate'),
@@ -4166,6 +4179,7 @@ if (!class_exists('ERE_Admin')) {
                                     'options' => array(
                                         'property_status' => esc_html__('Status', 'essential-real-estate'),
                                         'property_type' => esc_html__('Type', 'essential-real-estate'),
+                                        'keyword' => esc_html__('Keyword', 'essential-real-estate'),
                                         'property_title' => esc_html__('Title', 'essential-real-estate'),
                                         'property_address' => esc_html__('Address', 'essential-real-estate'),
                                         'property_country' => esc_html__('Country', 'essential-real-estate'),
