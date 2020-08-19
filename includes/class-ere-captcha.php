@@ -9,20 +9,6 @@ if (!defined('ABSPATH')) {
 if (!class_exists('ERE_Captcha')) {
 	class ERE_Captcha
 	{
-		/*
-		 * loader instances
-		 */
-		private static $_instance;
-
-		public static function getInstance()
-		{
-			if (self::$_instance == null) {
-				self::$_instance = new self();
-			}
-
-			return self::$_instance;
-		}
-
 		public function render_recaptcha() {
 			$enable_captcha = ere_get_option('enable_captcha', array());
 			if (is_array($enable_captcha) && count($enable_captcha)>0) {
@@ -106,17 +92,8 @@ if (!class_exists('ERE_Captcha')) {
 		}
 
 		public function verify_recaptcha() {
-            $nonce = isset($_POST['ere_recaptcha_nonce']) ? ere_clean(wp_unslash($_POST['ere_recaptcha_nonce'])) : '';
-            if (!wp_verify_nonce($nonce,'ere_recaptcha')) {
-                echo wp_json_encode( array(
-                    'success' => false,
-                    'message' => esc_attr__( 'Captcha Invalid Security', 'essential-real-estate' )
-                ) );
-                wp_die();
-            }
-
 			if (!$this->verify()) {
-				echo wp_json_encode( array(
+				echo json_encode( array(
 					'success' => false,
 					'message' => esc_attr__( 'Captcha Invalid', 'essential-real-estate' )
 				) );
@@ -139,7 +116,6 @@ if (!class_exists('ERE_Captcha')) {
 			if (is_array($enable_captcha) && count($enable_captcha)>0) {
 				?>
 				<div class="ere-recaptcha-wrap clearfix">
-                    <?php wp_nonce_field('ere_recaptcha','ere_recaptcha_nonce') ?>
 					<div class="ere-google-recaptcha"></div>
 				</div>
 				<?php
@@ -151,11 +127,6 @@ if (!class_exists('ERE_Captcha')) {
 				return $user;
 			}
 
-            $nonce = isset($_POST['ere_recaptcha_nonce']) ? ere_clean(wp_unslash($_POST['ere_recaptcha_nonce'])) : '';
-            if (!wp_verify_nonce($nonce,'ere_recaptcha')) {
-                return new WP_Error( 'captcha_error',__( '<strong>Error</strong>: Captcha Invalid Security', 'essential-real-estate' ) );
-            }
-
 			if (!$this->verify()) {
 				return new WP_Error( 'captcha_error',__( '<strong>Error</strong>: Captcha Invalid', 'essential-real-estate' ) );
 			}
@@ -163,11 +134,6 @@ if (!class_exists('ERE_Captcha')) {
 		}
 
 		public function verify_recaptcha_wp_lostpassword($errors) {
-            $nonce = isset($_POST['ere_recaptcha_nonce']) ? ere_clean(wp_unslash($_POST['ere_recaptcha_nonce'])) : '';
-            if (!wp_verify_nonce($nonce,'ere_recaptcha')) {
-                $errors->add( 'captcha_error', __( '<strong>Error</strong>: Captcha Invalid Security', 'essential-real-estate' ) );
-            }
-
 			if (!$this->verify()) {
 				$errors->add( 'captcha_error', __( '<strong>Error</strong>: Captcha Invalid', 'essential-real-estate' ) );
 			}
@@ -175,11 +141,6 @@ if (!class_exists('ERE_Captcha')) {
 		}
 
 		function verify_recaptcha_wp_registration( $errors, $sanitized_user_login, $user_email ) {
-            $nonce = isset($_POST['ere_recaptcha_nonce']) ? ere_clean(wp_unslash($_POST['ere_recaptcha_nonce'])) : '';
-            if (!wp_verify_nonce($nonce,'ere_recaptcha')) {
-                $errors->add( 'captcha_error', __( '<strong>Error</strong>: Captcha Invalid Security', 'essential-real-estate' ) );
-            }
-
 			if ( ! $this->verify() ) {
 				$errors->add( 'captcha_error', __( '<strong>Error</strong>: Captcha Invalid', 'essential-real-estate' ) );
 			}

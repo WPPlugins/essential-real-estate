@@ -6,7 +6,6 @@
             <key name="additional_fields">
                 <key name="*">
                     <key name="label" />
-                    <key name="select_choices" />
                 </key>
             </key>
             <key name="thankyou_title"/>

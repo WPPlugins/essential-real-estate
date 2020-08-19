@@ -43,16 +43,13 @@ if (!class_exists('GSF_Field_Select')) {
 			$multiple = isset($this->_setting['multiple']) ? $this->_setting['multiple'] : false;
 			$attr = array();
 			if (isset($this->_setting['width'])) {
-			    $attr['style'] = "width:{$this->_setting['width']}";
+				$attr[] = sprintf('style="width:%s"', $this->_setting['width']);
 			}
-
-			if ($multiple) {
-				$attr['multiple'] = 'multiple';
-            }
 			?>
 			<div class="gsf-field-select-inner">
-				<select data-field-control="" name="<?php $this->theInputName(); ?><?php echo esc_attr($multiple ? '[]' : ''); ?>"
-					<?php GSF()->helper()->render_html_attr($attr); ?>>
+				<select data-field-control=""
+					<?php echo join(' ', $attr); ?>
+				        name="<?php $this->theInputName(); ?><?php echo $multiple ? '[]' : ''; ?>" <?php echo ($multiple ? ' multiple="multiple"' : '' ); ?>>
 					<?php foreach ($this->_setting['options'] as $key => $value): ?>
 						<?php if (is_array($value)): ?>
 							<optgroup label="<?php echo esc_attr($key); ?>">

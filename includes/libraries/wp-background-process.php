@@ -146,7 +146,7 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 		 * @return string
 		 */
 		protected function generate_key( $length = 64 ) {
-			$unique  = md5( microtime() . wp_rand() );
+			$unique  = md5( microtime() . rand() );
 			$prepend = $this->identifier . '_batch_';
 
 			return substr( $prepend . $unique, 0, $length );
@@ -186,20 +186,23 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 		 */
 		protected function is_queue_empty() {
 			global $wpdb;
-            $key = $wpdb->esc_like( $this->identifier . '_batch_' ) . '%';
+
+			$table  = $wpdb->options;
+			$column = 'option_name';
+
 			if ( is_multisite() ) {
-                $count = $wpdb->get_var( $wpdb->prepare( "
-                    SELECT COUNT(*)
-                    FROM {$wpdb->sitemeta}
-                    WHERE meta_key LIKE %s
-                ", $key ) );
-			} else {
-                $count = $wpdb->get_var( $wpdb->prepare( "
-                    SELECT COUNT(*)
-                    FROM {$wpdb->options}
-                    WHERE option_name LIKE %s
-                ", $key ) );
-            }
+				$table  = $wpdb->sitemeta;
+				$column = 'meta_key';
+			}
+
+			$key = $wpdb->esc_like( $this->identifier . '_batch_' ) . '%';
+
+			$count = $wpdb->get_var( $wpdb->prepare( "
+			SELECT COUNT(*)
+			FROM {$table}
+			WHERE {$column} LIKE %s
+		", $key ) );
+
 			return ( $count > 0 ) ? false : true;
 		}
 
@@ -419,7 +422,6 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 			// Adds every 5 minutes to the existing schedules.
 			$schedules[ $this->identifier . '_cron_interval' ] = array(
 				'interval' => MINUTE_IN_SECONDS * $interval,
-                /* translators: %d is replaced with "number" */
 				'display'  => sprintf( esc_html__( 'Every %d Minutes','essential-real-estate' ), esc_html($interval) ),
 			);
 

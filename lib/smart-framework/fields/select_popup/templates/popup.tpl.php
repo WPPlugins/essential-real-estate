@@ -1,16 +1,16 @@
 <script type="text/html" id="tmpl-gsf-select-popup">
-	<div id="gsf-popup-select-target">
-		<div class="gsf-popup-select-wrapper g5u-popup-container">
-			<div class="g5u-popup gsf-popup-select-content"
-			<# if (data.popup_width) { #>
-			style="width: {{data.popup_width}}"
-			<# } #>>
-				<h4 class="g5u-popup-header">
-					<strong>{{data.title}}</strong>
-				</h4>
-				<div class="g5u-popup-body gsf-popup-select-listing">
-					<div class="gsf-row">
-						<# for (var item_key in data.options) { #>
+	<div id="gsf-popup-select-wrapper"
+	     <# if (data.popup_width) { #>
+	     style="max-width: {{data.popup_width}}"
+		<# } #>
+	     class="gsf-popup-select-wrapper mfp-with-anim mfp-hide">
+		<div class="gsf-popup-select-content">
+			<h2 class="gsf-popup-select-header">
+				<span>{{data.title}}</span>
+			</h2>
+			<div class="gsf-popup-select-listing">
+				<div class="gsf-row">
+					<# for (var item_key in data.options) { #>
 						<div class="gsf-col gsf-col-{{12/(data.items)}}">
 							<div class="gsf-popup-select-item" data-value="{{item_key}}">
 								<img src="{{ data.options[item_key].img}}"
@@ -22,8 +22,7 @@
 								</div>
 							</div>
 						</div>
-						<# }; #>
-					</div>
+					<# }; #>
 				</div>
 			</div>
 		</div>

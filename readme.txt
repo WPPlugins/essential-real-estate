@@ -1,10 +1,10 @@
-=== Essential Real Estate ===
+=== Plugin Name ===
 Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 7.1
-Stable tag: 5.3.9
+Tested up to: 5.5
+Stable tag: 3.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Completely plugins Real Estate. Management system which allows you to own and ma
 
 == Description ==
 
-[Main Site](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction) | [Docs](http://document.g5plus.net/essential-real-estate/) | [Add-ons](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors) | [Premium Theme](https://themeforest.net/item/homeid-real-estate-wordpress-theme/30203159&utm_source=wp&utm_medium=ere_description_premium_theme_menu&utm_content=view_demo_homeid)
+[Main Site](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction) | [Docs](http://document.g5plus.net/essential-real-estate/) | [Add-ons](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors) | [Premium Theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot)
 
 There are full features needed for a real estate website, easy to customize and overwrite templates. Allow to manage property listings and submit property via back-end and front-end. Supported global payment, build market, agent management,...etc.
 FREE plugins but already all PREMIUM FEATURES.
@@ -20,8 +20,8 @@ FREE plugins but already all PREMIUM FEATURES.
 = Demo with premium theme =
 * Click [Create Demo](http://sandbox.g5plus.net/beyot/) to create temporary website.
 
-> You can [View demo or buy Homeid WP theme](https://themeforest.net/item/homeid-real-estate-wordpress-theme/30203159?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_homeid).
 > You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot).
+> You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693).
 > You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_benaa).
 
 = Sample Data Demo =
@@ -87,9 +87,9 @@ Yes! it's always will be free.
 == Screenshots ==
 
 1. Essential Real Esate Options: all features of plugin, where user can use to setting.
-2. Add New Property screenshot on backend
+2. Add New Property screen shot on backend
 3. Manage Agents: display how to manage Agents on backend
-4. Approve Property: screenshot show how to approved a Property(when setting need Approved mode) on backend
+4. Approve Property: screen shot show how to approved a Property(when setting need Approved mode) on backend
 5. Invoice for print when user payment
 6. Add new Property on frontend
 7. User management features on frontend
@@ -97,353 +97,499 @@ Yes! it's always will be free.
 9. My profile of user on frontend management
 10. Listing properties with features on frontend
 
-== Upgrade Notice ==
-
-= 5.3.8 =
-Security release (stored XSS via carousel options in front-end property submissions). Existing content is not changed: check existing properties and admin accounts. Custom carousel navText/dotsData options may be ignored. Clear page/CDN cache after updating.
-
 == Changelog ==
-= 5.3.9 =
-* Security: Fix reflected DOM-based Cross-Site Scripting in the bundled VR View viewer (public/assets/packages/vr-view) via the url and image query parameters, reported via Patchstack. Error messages are now written as plain text and no longer include the requested URL
-* Security: VR View only loads url, image, video, object, preview and audio parameters that are http(s) URLs. Scene label and button text is written as plain text
-* Security: VR View page now sends a Content Security Policy (script-src 'self') and the unused inline script was removed
-* Security: The 360 image preview in the front-end property form builds its iframe with an encoded image URL instead of concatenated HTML
-* Note: Please clear your page cache / CDN cache after updating so visitors load the new vrview.js and ere-property.js
-
-= 5.3.8 =
-* Security: Fix stored DOM-based Cross-Site Scripting via Owl Carousel options (data-plugin-options, e.g. navElement) injected into the front-end property description by users with the ere_customer role, reported via Wordfence
-* Security: HTML submitted from the front-end (property description, custom textarea fields, floor plans, other contact description, property reviews) no longer keeps data-* attributes or the class names used by plugin/theme scripts (ere__*, ere-*, g5plus__*, owl-*). Other HTML (text formatting, links, images, style, other classes) is kept as before. Editing from wp-admin is not affected
-* Security: Carousels (.ere__owl-carousel) ignore unsafe options read from data-plugin-options: navElement, itemElement, stageElement, responsiveBaseElement, dotsData. navContainer/dotsContainer only accept a simple selector (.class or #id), navText only accepts plain text or an empty <i class="..."></i> / <span class="..."></span> icon, other text options only accept letters, numbers and basic punctuation
-* Security: Review star rating ignores HTML options (filledStar, emptyStar, clearButton, captions, theme) read from data-options
-* Note: Existing properties are not modified. Administrators should check existing properties for injected markup (search property content and custom fields for "plugin-options", "ere__owl-carousel" or "onerror") and check the Users list for unknown administrator accounts
-* Note: If you customized carousel options through the ere_*_owl_options filters or template overrides, check that they still apply. Custom navText HTML (other than an icon tag), dotsData and the *Element options are now ignored
-* Note: Please clear your page cache / CDN cache after updating so visitors load the new ere-carousel.js and ere-main.js
-* Developer: New functions ere_kses_user_content(), ere_filter_user_content_kses(), ere_sanitize_filter_user_content_kses(), filters ere_user_content_allowed_html, ere_user_content_reserved_class_pattern and JS method ERE_Carousel.sanitizeOptions()
 
-= 5.3.7 =
-* Security: Fix stored Cross-Site Scripting via property title in property listing images and single property gallery (alt/title attributes), reported via Wordfence
-* Security: Escape property title in map popups, search map results and Google Maps directions
-* Note: Themes overriding loop/property-image.php or single-property/gallery.php should replace the_title() with the_title_attribute() in alt/title attributes
+= 3.1.6 =
+* Fix: order by listing by most viewed
 
-= 5.3.6 =
-* Security: Fix incomplete patch for arbitrary email sending in contact agent form - the recipient is now resolved server-side from the property, agent or agency (CVE-2026-90964 bypass, reported by Aabideen Bangash via WPScan)
-* Security: Contact messages for properties using "Other contact" by non-privileged authors are sent to the author's account email. To keep sending to the "Other contact" email, use the filter ere_trust_property_other_contact_mail
-* Security: Changing the account email from the front-end profile now requires confirmation from the new address
-* Security: When "Enable password" is on, new accounts must be activated from the link sent to their email before they can log in. Administrators can activate accounts manually from Users list. Accounts never activated within 48 hours are removed when someone registers the same username or email
-* Security: Fix non-admin users overwriting any agent's details from the wp-admin profile page
-* Security: Rate limit contact form submissions (10 per 10 minutes per visitor IP and recipient, filter: ere_contact_agent_rate_limit)
-* Note: Themes overriding global/contact-form.php or single-property/contact-agent.php must replace the target_email hidden field with contact_type and contact_id
-* Note: Please clear your page cache after updating so contact forms use the new fields
+= 3.1.5 =
+* Update: field keyword in search form
 
-= 5.3.5 =
-* Security: Fix unauthenticated disclosure of unpublished properties in print property
-* Security: Fix unauthenticated disclosure of unpublished property images in gallery and compare
-* Security: Fix arbitrary email sending in contact agent form
-* Security: Fix free package activation for paid packages
-* Security: Fix missing authorization in print invoice
-* Security: Fix arbitrary attachment deletion in property form
-* Security: Fix missing authorization when editing property from front-end form
+= 3.1.4 =
+* Update: Display multi level for property type
 
-= 5.3.4 =
-* Security: Fix authenticated PHP Object Injection in saved search (reported by Wordfence)
-* Security: Escape saved search parameters output
+= 3.1.3 =
+* Fix: error query property
 
-= 5.3.3=
-* Fix Missing Authorization in function property feature
+= 3.1.2 =
+* Update: update order by property featured
 
-= 5.3.2=
-* Fix agent position in single property
+= 3.1.1 =
+* Update: fix url close info-box with https
 
-= 5.3.1=
-* Fix get_posts when using wpml in smart-framework
+= 3.1.0 =
+* Update: fix display currency in search field price slider
 
-= 5.3.0 =
-* Fix shortcode in gutenberg editor
+= 3.0.9 =
+* Update:  add required field property status when submit property
 
-= 5.2.9 =
-* Fix missing fontawesome
+= 3.0.8 =
+* Update: config min, max price for search form
 
-= 5.2.8 =
-* Add social profile tiktok for agent and angency
-* Update fontawesome version 6.6.0
-
-= 5.2.7 =
-* Fix function ere_get_format_number
-
-= 5.2.6 =
-* Fix shortcode compare
-
-= 5.2.5 =
-* Fix missing icon wishlist
-
-= 5.2.4 =
-* Fix authorization to authenticated in plugin option
-
-= 5.2.3 =
-* Fix font management
-
-= 5.2.2 =
-* Fix widget ERE Listing Property Taxonomy
-* Fix vulnerable to Local File Inclusion
-
-
-= 5.2.1 =
-* Fix vulnerable to Local File Inclusion
-
-= 5.2.0 =
-* Fix widget mortgage calculator
-
-= 5.1.9 =
-* Fix error CSRF in setup pages
-
-= 5.1.8 =
-* Fix query property by features
-
-= 5.1.7 =
-* Fix capabilities for post_types: "trans_log", "invoice" and "user_package"
-= 5.1.6 =
-
-* Fix error verify captcha register user
-
-= 5.1.5 =
-* Fix save meta-box in smart-framework
-
-= 5.1.4 =
-* Fix Quick edit in custom post type
-
-= 5.1.3 =
-* Fix function Additional details in property page
-
-= 5.1.2 =
-* Fix issue send mail
-
-= 5.1.1 =
-* Fix function Additional details in property page
-
-= 5.1.0 =
-* Fix function 'ere_image_resize_url'
-
-= 5.0.9 =
-* Fix qr code in property print page
-
-= 5.0.8 =
-* Fix enqueue js select2 in shortcode property search map
-
-= 5.0.7 =
-* Add option enable/disable status tab in advanced search form
-
-= 5.0.6 =
-* Update shortcode search map
-
-= 5.0.5 =
-* Remove link author property
-
-= 5.0.4 =
-* Fix: issue don't display action hidden in page my-property
-
-= 5.0.3 =
-* Fix: issue template single property feature
-
-= 5.0.2 =
-* Fix error template single property feature
-
-= 5.0.1 =
-* Fix: Update ere customer role
-
-= 5.0.0 =
-* Improved property search form in shortcode property-search, property-advanced-search, property-search-map
-* Improved css shortcode property-search, property-advanced-search, property-search-map
-* Improved query property in archive property and shortcode property-search, property-advanced-search, property-search-map
-* Improved property search field
-* Improved archive property
-* Fix title popup save-search-modal
-* Improved css dashboard pages
-* Improved css package item
-* Add filters in my favorites pages
-* Add hook 'ere_update_profile_ajax_success'
-* Improved shortcode property
-* Add template heading
-* Add hook 'ere_loop_property_heading', 'ere_after_loop_property_heading' in template loop/property.php
-* Add filter 'ere_loop_property_image_size_default'
-* Improved shortcode property-carousel
-* Improved css page archive property
-* Fix shortcode agency error when logo is empty
-* Improved shortcode property-mini-search
-* Change action 'ere_advanced_search_before_main_content' to action 'ere_before_advanced_search'
-* Improved shortcode property gallery
-* Improved shortcode property slider
-* Improved shortcode property type
-* Improved css shortcode agent
-* Improved shortcode property featured
-* Improved css single agent page
-* Improved review in single agent page and single agent page
-* Improved css widget agent
-* Improved single property page
-* Update widget mortgage-calculator
-* Update widget listing-property-taxonomy
-* Update shortcode agency
-* Update single agency page
-* Update my property page
-* Update css submit property page
-* Update login, register page
-* Update rtl css
-* Add shortcode nearby place
-* Update shortcode property map
-* Add filter 'ere_get_measurement_units_land_area', 'ere_get_measurement_units'
-
-= 4.4.5 =
-* Fix: Security issue remove attachment in submit property shortcode
-* Fix: Adding capability checks
-* Update: Ere Customer Role
-* Add: function ere_is_cap_customer
-
-= 4.4.4 =
-* Fix: Security issue remove attachment in submit property shortcode
-* Add filter: ere_get_measurement_units
-* Add filer: ere_get_measurement_units_land_area
-
-= 4.4.3 =
-* Add action: ere_update_profile_ajax_success
-* Add action: ere_relist_per_package_done
-* Add filter: ere_check_edit_property_for_per_package
-* Update: issue send mail in mailer background process
-* Fix: Security issue remove attachment in submit property shortcode
-* Fix: XSS security issue in property map shortcode
-
-= 4.4.2 =
-* Fix don't display additional fields in single property
-
-= 4.4.1 =
-* improve template single property features tab
-
-= 4.4.0 =
-* Fixed: Prevent users with limited privileges on the site, like subscribers, from momentarily uploading malicious PHP files disguised as ZIP archives, which may lead to remote code execution.
-* Fixed: Apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Stored XSS attacks.
-* Fixed: apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Denial of Service attacks.
-
-= 4.3.5 =
-* Fix template property title
-
-= 4.3.4 =
-* Add template ere_template_loop_property_price, ere_template_loop_property_title, ere_template_loop_property_location
-* Fix style property tabs
-
-= 4.3.3 =
-* Fix function user_package_available
-
-= 4.3.2 =
-* Fix page payment redirect to homepage
-
-= 4.3.1 =
-* Check package is visible
-
-= 4.3.0 =
-* Fix display property feature in single property page
-
-= 4.2.9 =
-* Fix error javascript in compare page
-
-= 4.2.8 =
-* Fix display duplicate Captcha at login form
-
-= 4.2.7 =
-* Remove option "enable_social_login"
-* Remove option "enable_social_login"
-
-= 4.2.6 =
-* Fix error of registering as agent multiple times
-
-= 4.2.5 =
-* Fix auto height gallery property
-
-= 4.2.4 =
-* Fix error action view gallery of property
-* Fix style property label
-
-= 4.2.3 =
-* Update template socialshare
-
-= 4.2.2 =
-* Add method set_messsage for class ERE_Shortcodes
-
-= 4.2.1 =
-* Add filter: ere_user_package_available
-* Add action: ere_submit_property_done
-* Add payment type in payment completed page
-
-= 4.2.0 =
-* Fix edit link in field selectize smart framework
-
-= 4.1.9 =
-* Add action hook: ere_register_user_success
-* Change class: ERE_Profile
-
-= 4.1.8 =
-* Fix translation text in file ere-property.js
-
-= 4.1.7 =
-* Fix save post meta when preview change
-
-= 4.1.6 =
-* Fix error remove property price when preview change
-
-= 4.1.5 =
-* Add: function remove featured of property in my property page
-
-= 4.1.4 =
-* Add: Action ere_include_library
-* Add: Filter ere_invoice_total_money
-* Add: Filter ere_get_invoice_payment_type
-* Add: Filter ere_trans_log_total_money
-
-= 4.1.3 =
-* Fix: issue background field
-
-= 4.1.2 =
-* Update typography field
-
-= 4.1.1 =
-* Fix issue sanitizes text data
-
-= 4.1.0 =
-* Update google font
-
-= 4.0.9 =
-* Fix display single property floor
-
-= 4.0.8 =
-* Fix issue sanitize panel value and repeater value
-
-= 4.0.7 =
-* Fix sanitize_url payment return link
-
-= 4.0.6 =
-* Fix: issue single property tab (overview, featured, ect...)
-
-= 4.0.5 =
-* Fix: issue sanitize_text_field for html content
-
-= 4.0.4 =
-* Fix: render html attr boolean type
-
-= 4.0.3 =
-* Fix: issue taxonomy metabox in property page
-
-= 4.0.2 =
-* Fix: owl responsive issue
-
-= 4.0.1 =
-* Add filter wp_kses_allowed_html: allow svg tag
-* Fix: condition issue in theSelected and theChecked
-* Add new action: ere_insert_user_package
-
-= 4.0.0 =
-* Fix Reflected Cross-Site Scripting issue.
-* Update: out of date libraries
-* Remove: Libraries that are no longer maintained are not permitted
-* Remove: Calling files remotely
-* Fix: Variables and options must be escaped when echo'd
-* Don't use calls like // phpcs:ignore and // WPCS: XSS ok."
-
-= Older versions =
-* See the full changelog: https://plugins.svn.wordpress.org/essential-real-estate/trunk/changelog.txt
+= 3.0.7 =
+* Fix: remove package of user when delete user package in backend
+* Fix: api rest and loopback error when click site health
+* Fix: layout meta package and agency
+* Fix: field switch and checkbox in smart-framework
+
+= 3.0.6 =
+* Fix: enqueue resource light gallery
+
+= 3.0.5 =
+* Fix: warning addition detail
+
+= 3.0.4 =
+* Fix: archive agent data missing
+
+= 3.0.3 =
+* Missing additional features data
+
+= 3.0.2 =
+* Update languages for smart framework
+
+
+= 3.0.1 =
+* Remove missing file smart framework old version
+
+= 3.0.0 =
+* Update: smart framework new version
+* Update: Add ID field in Additional Fields
+* Fix: Change translates and retrieves the singular or plural form based on the supplied number.
+
+= 2.0.9 =
+** Fix conflict jquery-ui and bootstrap-button plugins.
+
+= 2.0.8 =
+** Update google captcha for login form default
+
+= 2.0.7 =
+** Fix schedule set listing expire
+
+= 2.0.6 =
+** Update load  price slider for all status
+
+= 2.0.5 =
+** Update ajax change price on status change for all status
+
+= 2.0.4 =
+** Fix display more than one property on same place
+
+= 2.0.3 =
+** Fix upload gallery in frontend submit
+** Fix allow zoom map on mobile
+
+= 2.0.2 =
+** Update display agent description in shortcode allow html
+
+= 2.0.1 =
+** Update display agent description allow html
+
+= 2.0.0 =
+** Fix display property size format decimals
+
+= 1.9.9 =
+** Fix submit property with Woocommerce Membership plugin
+
+= 1.9.8 =
+** Fix advanced search with other features
+
+= 1.9.7 =
+** Fix settings show paging in shortcode property, agent and agency
+
+= 1.9.6 =
+** Update allow html for agent description
+** Update allow multi choices for property type, property status and property label.
+
+= 1.9.5 =
+** Update: add options sets the number of decimal points shown in displayed prices.
+
+= 1.9.4 =
+** Fix: Drag slider of the price search on mobile
+
+= 1.9.3 =
+** Update: add hook ere_select_payment_method for update payment method
+
+= 1.9.2 =
+** Update: add option all status with status field in search form
+
+= 1.9.1 =
+** Update: add setting set default location when add new property
+** Update: add setting on/off send mail
+
+= 1.9.0 =
+* Fix: Error Session start in compare
+* Fix: shortcode compare when empty property
+
+= 1.8.9 =
+* Update: Allow display html for measurement units for land area
+
+= 1.8.8 =
+* Update: Allow display html for measurement units
+
+= 1.8.7 =
+* Fix: default location on edit property page
+
+= 1.8.6 =
+* Fix: display information agent when change status
+
+= 1.8.5 =
+* Fix: default location on add new property page
+
+= 1.8.4 =
+* Fix: Change status comment of agent and property
+
+= 1.8.3 =
+* Fix: Find location on add new property page
+
+= 1.8.2 =
+* Fix: Display content on infoBox google map
+
+= 1.8.1 =
+* Fix: Schedule send email save search
+
+= 1.8.0 =
+* Fix: Additional Fields duplicate meta box property
+
+= 1.7.9 =
+* Fix: warning when empty avatar in page agency detail
+
+= 1.7.8 =
+* Fix: error save "Additional Fields" in options
+
+= 1.7.7 =
+* Fix: error upload file
+
+= 1.7.6 =
+* Fix: payment with paypal method
+
+= 1.7.5 =
+* Fix: error edit property
+
+= 1.7.4 =
+* Fix: error get ajax Province / State, City / Town, Neighborhood
+* Update: Remove google plus social
+
+= 1.7.3 =
+* Update: bootstrap to version 3.4.1
+
+= 1.7.2 =
+* Fix: Reflected XSS
+* Fix: Payment Stripe
+* Fix: Remove CURL code
+* Fix: Remove javascript jquery-ui
+* Update: javascript isotope to version 3.0.6
+
+= 1.7.1 =
+* Fix: Reflected XSS
+
+= 1.7.0 =
+* Fix: Email content, agency description, thankyou page content... not respecting line break
+* New: Allow to Input and Display Wire Transfer payment Information
+* New: Allow to change the currency text: Ex: Thousand -> K, Million -> M, Billion -> B
+* New: Shortcode Property Search Map -> Allow to change the Image Size of Marker Property
+
+= 1.6.9 =
+* Fix: Compare properties with Property Feature field
+* Fix: Filter Country, States, City, Neighborhood on Submit property page
+
+= 1.6.8 =
+* New: Display the total number of views of property via Backend
+* New: Widget: ERE Recent Properties, ERE Featured Properties: Allow to Filter by agent if current page is Single Agent page
+* Fix: Total number properties of agency
+
+= 1.6.7 =
+* Fix: Filter provinces, cities to only show the provinces, cities linked to a selected country, selected state when create city, neighborhood
+
+= 1.6.6 =
+* New: Allow to change the image size for all property layout styles (grid, list, carousel, ziczac)
+* New: When not logged in, to perform the Saved Search feature, the Login window must appear first
+* Fix: Remove PHP notices
+
+= 1.6.5 =
+* New: Allow to Show/Hide the empty features on single property page
+
+= 1.6.4 =
+* Fix: Support WPML for send email
+* Fix: Allow to enter the Arabic characters for first name, last name on the Update profile form
+* New: Allow to validate phone number on the Update profile form
+
+= 1.6.3 =
+* New: Allow to override templates: All templates on single property, single agent, archive property, archive agent page
+
+= 1.6.2 =
+* New: Allow to show/hide Create Date, View Count on single property page
+* Fix: Multiple select agency doesn't work on Real Estate Options page (backend)
+
+= 1.6.1 =
+* Fix: Broke Widgets page
+
+= 1.6.0 =
+* New: Allow to filter country, filter city, filter neighborhood on submit property page (backend, frontend) and on search forms
+* Fix: Category Filter by Isotope on Property Shortcode
+* Fix: Allow back to set "none" value for Property Label, Property Type on submit property page (frontend)
+* Fix: Remove unused function: Choose parent Property Status, Type, Label, Feature
+
+= 1.5.9 =
+* New: Allow to choose a list of countries (submit property, search form, input province/state, input city, input neighborhood)
+* New: Allow to filter by country, by province/state, by city on input city and neighborhood (backend)
+
+= 1.5.8 =
+* New: Change the html structure for easy customization and optimize SEO
+
+= 1.5.7 =
+* New: Optimize code, Update print layout, target blank on download file attachments
+* New: New Add-on: ERE Recently Viewed, ERE Similar Properties
+
+= 1.5.6 =
+* Fix: "For development purposes only" problem of property map on admin dashboard
+* New: Allow to update all user information via admin dashboard
+
+= 1.5.5 =
+* Fix: Duplicate email sent to admin when registering new user
+
+= 1.5.4 =
+* New: Allow to change the measurement units for Land Area
+
+= 1.5.3 =
+* New: Allow to change the order display of agent, property by set the order attribute on admin dashboard
+* New: On/Off: Show featured properties at the top of the list
+* New: Improve: Filter and sort properties on archive page
+* Fix: Problems: Only display the featured listing on the archive page (If submit property via frontend)
+
+= 1.5.2 =
+* Fix: Ajax paging, contact agent, contact agency
+* New: Allow to compare with Additional Fields
+* New: Improve Home Map
+
+= 1.5.1 =
+* New: Improve system performance: add autoloader, push sending mail process to queue and send by background
+* New: Allow to enqueue resources by CDN: Bootstrap Script, Bootstrap Stylesheet, Font Awesome
+* New: Make Featured Properties always on the top list
+
+= 1.5.0 =
+* New: Responsive: tabs to accordion on mobile
+* Fix: Shortcode Property Featured: Wrong Property Identity
+
+= 1.4.9 =
+* New: Add the Agency link on single agent page
+* Fix: Search with Land Area field problem
+* Fix: RTL style
+
+= 1.4.8 =
+* Fix: Some words can not translate
+* Fix: Remove html tag on Compare page
+* New: Format number for Property Land, Property Size
+
+= 1.4.7 =
+* Fix: Google Map Zoom
+
+= 1.4.6 =
+* Fix: Nearby Place problems
+
+= 1.4.5 =
+* New: Add button allows to view Photo gallery in the list of properties
+* New: Remove the Social Share button in the list of properties, only show in each single property
+* New: Allow to change the Image Size for ShortCode Property Featured
+
+= 1.4.4 =
+* New: Allow to Show/Hide User Information Fields in My Profile page
+
+= 1.4.3 =
+* New Feature: Ratings & Reviews for Property and Agent
+
+= 1.4.2 =
+* New: Allow to upload file documents (Config file size, file type, maximum number of files in Real Estate Option)
+* Fix: Google Map partially grey on load Edit Property page via frontend
+
+= 1.4.1 =
+* New: Validation input data by jquery in Login, Register and Update Profile form
+* Fix: Upload image from iphone safari & Geocoding and Places Autocomplete problems
+
+= 1.4.0 =
+* New: Submit Property by Steps
+* New: Change the layout of User Dashboard
+* New: Allow to delete unwanted Invoices, Transaction Logs, User Packages
+
+= 1.3.9 =
+* Fix: Hide The Color Picker on Wordpress 4.9
+
+= 1.3.8 =
+* Fix: Fix paging problem on property shortcode when filter with the Label field
+* New: Allow to required fields with Property Type, Property Label
+
+= 1.3.7 =
+* Fix: Allow to show all categories that don't have any posts attached to them for all dropdown list
+* Fix: Problem of Search Agency
+
+= 1.3.6 =
+* New: Allow display sidebar for Archive, Single page
+
+= 1.3.5 =
+* New: Allow add custom field for property: Text, Textarea, Dropdown, CheckboxList, RadioList
+
+= 1.3.4 =
+* Fix: Prevent form resubmission when page is refreshed after submit or edit property via frontend
+* New: Allow search agents by ajax on submit property form in backend
+* New: Add number of Property, Invoice, Favorite, Saved Search for Login menu widget
+
+= 1.3.3 =
+* New: Allow to view the property author detail
+* New: Allow display Property Features as category (Submit Property page, Single Property page, Search form)
+* New: Add Widget: Featured Properties
+* Fix: Sort column in backend
+
+= 1.3.2 =
+* New: Allow to search for Agency
+* Fix: Reset paging after filter Property, Agent, My Properties, My Invoices
+
+= 1.3.1 =
+* New: Make link between country, state, city, neighborhood via backend
+* Fix: Fixed problems with submit Property via frontend on version 1.3
+
+= 1.3 =
+* New: Enable/Disable features: "Price Number in Short Scale"
+* New: Add field "Price On Call" on Property submit form
+
+= 1.2.9 =
+* New: Allow to input, search, display property price with Price Number in Short Scale (ex: $5 million)
+* New: Allow to config Enable/Disable Comments Property, Comments Agent
+
+= 1.2.8 =
+* New: Add new Property Field: Before Price Label,  Number Of Rooms, Private Note
+* New: Allow to Submit Property as free with the option "Pay Per listing" at "Price Per Listing Submission" = 0
+* New: Allow to Make Listing Featured as free with the option "Pay Per listing" at "Price To Make Listing Featured" = 0
+* New: Change Print layout
+* New: Remove the garage icon and number from the most important place of properties list layout
+
+= 1.2.7 =
+* New: Change input layout in backend: Type, status, features, labels, City, State, Neighborhood
+* New: Allow to config Enable/Disable Agent Rating, Property Rating
+* New: Allow to config Enable/Disable Social Login
+
+= 1.2.6 =
+* New: Allow to config all users can submit property or only agent
+* New: Allow to config submit property via frontend or only via backend
+* New: Enable/Disable: Automatically publish the edited property
+* New: Enable/Disable: Automatically approve Reactivating property request
+
+= 1.2.5 =
+* New: Allow to sending mail as html form created by the editor tool
+* New: Moved the description tab and address tab out of the tabs in property detail page
+* New: Add new Shortcode Property Search Map to allow create home map
+* New: Allow to set "No Image" for property in My Properties Page
+* Fix: Remove auto search by ID after delete a property
+* Fix: Update RTL css, responsive search box, ...
+
+= 1.2.4 =
+* New: Allow to Arrange value of Property Status field
+* New: Allow to choose "No Image" for property image and for User/Agent avatar
+* New: After Register goto Login page / Tab Login (Popup)
+* New: Optimization layout style of Property listing, Contact agent/author
+* New: Allow to config Image size on Archive Property Page and shortcode Property Gallery
+* New: Allow to hide "My Invoices" menu if paid submission type as free submit
+* Fix: Problems with paging ajax
+
+= 1.2.3 =
+* New: Enable/Disable Google Captcha
+* New: Allow to config Marker icon, MapStyle with google map on New Property page
+
+= 1.2.2 =
+* New: Allow to custom Measurement units
+* Fix: Problem with WPML plugin
+* New: Change style
+
+= 1.2.1 =
+* New: Show/Hide/Arrange Search Fields
+* New: Support Slider/Dropdown layout for Price, Size, Land Area Search Field
+* New: Add new Shortcode Property Advanced Search
+* New: Allow to config Bedrooms List, Bathrooms List, Garage List on Search Field
+* New: Allow to Show/Hide Search Form in Advanced Search page and Archive Property page
+
+= 1.2 =
+* Fix: Problems with upload image via backend and Optimize crop image function
+* New: Add-ons ERE Colors
+* New: Allow to disable/enable Add Shortcode tool for editor
+
+= 1.1.9 =
+* New: Allow to search by Property Status, Property ID via "My Properties" (user dashboard)
+* New: Allow to click image to view detail; Show Property Status, Price, ID,  via "My Properties" (user dashboard)
+* New: Move Video URL field from Property Details group to Property Images and Video group via "Add New Property"
+* Fix: Missing some text domain for translate language
+
+= 1.1.8 =
+* New: Allow to Enable/Disable Favorite Property
+* New: Allow to Enable/Disable Social Share
+* New: Allow to Enable/Disable Print Property, Print Invoice
+
+= 1.1.7 =
+* New: Make link between country, state, neighborhood
+* New: Add neighborhood search field
+* New: Move country search field, state search field, neighborhood search field to main search (not advanced search)
+* New: Make the same style and zoom for all google map
+* New: Allow to show the hidden property
+
+= 1.1.6 =
+* Fix: Allow to edit property when current package has only 1 listing remain
+
+= 1.1.5 =
+* New: Allow to config add/remove search field (Advanced Search Page and Archive Property Page)
+* New: Allow to change default icon marker (Google Map Directions and Nearby Places)
+* New: Validations when user buy the same package with curently package
+* New: Allow to search property id via backend, allow config decimal separator for "Get Directions","Nearby Places"
+* Fix: Contact with Skype problems
+
+= 1.1.4 =
+* Fix: Allow to upload image with Safari on mobile and ipad
+* Add notification email to admin and user when user post a new property
+* Fix: nearby places with calculator mile
+
+= 1.1.3 =
+* Fix: Missing Year Built via Backend; Problem Search country; Widget Listing Property Taxonomy not show with Neighborhood Taxonomy
+* Allow to edit property if it belongs to an expired package
+* Allow to click the image to view single property page not only title
+
+= 1.1.2 =
+* New feature: Allow to input Property ID,
+* New: Add property url via mail from contact information, Add New Field: Agent Licenses
+* Fix: Correct some typos
+
+= 1.1.1 =
+* Allow to enter virtual tour embeded code
+* New feature: Allow to hidden listing property
+* Fix: Search Map, Submit property with location dropdowns, Package information on payment free package
+= 1.1 =
+* Improved filtering function in backend: Property, Agent, Invoice, Transaction Log, User Packages
+* Allow to filter feature property for all property shortcode
+* New feature: Total Views count
+= 1.0.9 =
+* New feature: Property Image 360
+* Allow to zoom image gallery, image floor on single property page
+* Allow to config show/hide register tab on Login & Register popup
+= 1.0.8 =
+* New search layot: Mini Search layout
+* Add option: Show/Hide Contact information if user not login (single property page)
+= 1.0.7 =
+* Fix: upload image and allow sort image via frontend
+= 1.0.6 =
+* Allow to input float number of property area, size,... via backend
+* Fix: mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
+
+= 1.0.5 =
+* Change search layout
+* Change default location with Google Maps on New Property page
+* Format number slider bar
+
+= 1.0.4 =
+* New Feature: Walk Score
+
+= 1.0.3 =
+* Support RTL
+
+= 1.0.2 =
+* Optimize performance
+
+= 1.0.1 =
+* Support add shortcode from editor without page builder
+
+= 1.0.0 =
+* Initial Release!

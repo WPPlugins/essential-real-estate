@@ -1,7 +1,6 @@
 (function ($) {
     'use strict';
     $(document).ready(function () {
-        return;
         if (typeof ere_register_vars !== "undefined") {
             var ajax_url = ere_register_vars.ajax_url;
             var loading = ere_register_vars.loading;
@@ -14,7 +13,7 @@
                     },
                     user_email:{
                         required: true,
-                        pattern: /^[\w\-\.\+]+\@[a-zA-Z0-9\.\-]+\.[a-zA-z0-9]{2,10}$/
+                        pattern: /^[\w\-\.\+]+\@[a-zA-Z0-9\.\-]+\.[a-zA-z0-9]{2,4}$/
                     },
                     user_password: {
                         required: true

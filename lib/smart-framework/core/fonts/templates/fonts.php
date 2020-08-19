@@ -1,7 +1,7 @@
 <?php
 $index = 0;
 ?>
-<div class="gsf-fonts-wrapper wrap" data-nonce="<?php echo esc_attr( wp_create_nonce('gsf_font_management')) ?>">
+<div class="gsf-fonts-wrapper wrap">
     <div class="gsf-font-header">
         <h1><?php esc_html_e('Fonts Management', 'smart-framework'); ?></h1>
     </div>
@@ -9,7 +9,7 @@ $index = 0;
         <div class="gsf-font-listing">
             <h4 class="gsf-title">
                 <span><?php esc_html_e('Available Fonts', 'smart-framework'); ?></span>
-                <input id="search_fonts" type="text" placeholder="<?php esc_attr_e('Search fonts...', 'smart-framework'); ?>"/>
+                <input id="search_fonts" type="text" placeholder="<?php esc_html_e('Search fonts...', 'smart-framework'); ?>"/>
             </h4>
             <div class="gsf-font-listing-inner">
                 <ul class="gsf-font-type gsf-clearfix">

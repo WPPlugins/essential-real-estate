@@ -4,7 +4,6 @@ if (!defined('ABSPATH')) {
 }
 if (!class_exists('GSF_Field_Panel')) {
 	class GSF_Field_Panel extends  GSF_Field {
-		private $is_null_value = false;
 		public function render() {
 			$this->renderStart();
 			$this->renderContentWrapper();
@@ -22,7 +21,7 @@ if (!class_exists('GSF_Field_Panel')) {
 				$title_class[] = 'gsf-field-panel-title-sortable';
 			}
 			?>
-			<h4 class="<?php echo esc_attr(join(' ', $title_class)); ?>">
+			<h4 class="<?php echo join(' ', $title_class); ?>">
 				<span class="gsf-field-panel-title-text"><?php echo esc_html($this->_setting['title']); ?></span>
 				<?php if ($this->isClone()): ?>
 					<?php $this->renderCloneRemoveButton(); ?>
@@ -37,12 +36,9 @@ if (!class_exists('GSF_Field_Panel')) {
 			if (!empty($panel_title)) {
 				$panel_title = $this->getID() . '_' . $panel_title;
 			}
-			if (($this->_value === null)) {
+			if ($this->_value === null) {
 				$this->_value = $this->getFieldDefault();
-				$this->is_null_value = true;
 			}
-
-
 			?>
 			<div class="gsf-field-content">
 				<?php if ($this->isClone()): ?>
@@ -50,9 +46,9 @@ if (!class_exists('GSF_Field_Panel')) {
 					$count_clone = !is_array($this->_value) ? 1 : count($this->_value);
 					$count_clone = $count_clone > 0 ? $count_clone : 1;
 					?>
-					<div class="gsf-field-clone-wrapper gsf-field-panel-clone <?php echo esc_attr($this->isSort() ? 'gsf-field-clone-sortable' : ''); ?>">
+					<div class="gsf-field-clone-wrapper gsf-field-panel-clone <?php echo $this->isSort() ? 'gsf-field-clone-sortable' : '' ; ?>">
 						<?php for ($index = 0; $index < $count_clone; $index++): ?>
-							<div class="gsf-field-clone-item gsf-field-panel-clone-item" data-clone-index="<?php echo esc_attr($index); ?>">
+							<div class="gsf-field-clone-item gsf-field-panel-clone-item" data-clone-index="<?php echo $index; ?>">
 								<div class="gsf-field-content-inner gsf-field-panel-inner" data-panel-title="<?php echo esc_attr($panel_title); ?>">
 									<?php $this->renderPanelTitle(); ?>
 									<?php $this->renderPanelContent($index); ?>
@@ -105,13 +101,12 @@ if (!class_exists('GSF_Field_Panel')) {
 					$id = isset($setting['id']) ? $setting['id'] : '';
 
 					if (in_array($type, array('group', 'row'))) {
-						if ($panel_index !== '' && isset($this->_value[$panel_index])) {
+						if ($panel_index !== '') {
 							$field->_value = &$this->_value[$panel_index];
 						}
 						else {
 							$field->_value = &$this->_value;
 						}
-
 					}
 					else {
 						if ($panel_index !== '') {
@@ -119,22 +114,19 @@ if (!class_exists('GSF_Field_Panel')) {
 								$field->_value = &$this->_value[$panel_index][$id];
 							}
 							else {
-								$field->_value = $this->is_null_value ? null : $field->getEmptyValue();
+								$field->_value = null;
 							}
 						}
 						else {
 							if (!empty($id) && isset($this->_value[$id])) {
-
 								$field->_value = &$this->_value[$id];
-
 							}
 							else {
-
-								$field->_value = $this->is_null_value ? null : $field->getEmptyValue();
+								$field->_value = null;
 							}
 						}
-
 					}
+
 					$field->render();
 				}
 				?>

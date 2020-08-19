@@ -191,13 +191,7 @@
                 property_land = ere_property_steps_vars.property_land,
                 property_garage = ere_property_steps_vars.property_garage,
                 property_year = ere_property_steps_vars.property_year,
-                property_address = ere_property_steps_vars.property_address,
-                property_country = ere_property_steps_vars.property_country,
-                state = ere_property_steps_vars.state,
-                city = ere_property_steps_vars.city,
-                neighborhood = ere_property_steps_vars.neighborhood,
-                postal_code = ere_property_steps_vars.postal_code;
-
+                property_address = ere_property_steps_vars.property_address;
             this.$form.validate({
                 ignore: ":hidden", // any children of hidden desc are ignored
                 errorElement: "div", // wrap error elements in span not label
@@ -212,19 +206,17 @@
                 highlight: function (element, errorClass, validClass) {
                     var elem = $(element);
                     if (elem.hasClass("select2-hidden-accessible")) {
-                        elem.parent().find('.select2-container').addClass(errorClass).removeClass(validClass);
+                        elem.parent().find('.select2-container').addClass(errorClass);
                     } else {
-                        elem.addClass(errorClass).removeClass(validClass);
-                        //elem.closest('.form-group').addClass(errorClass);
+                        elem.addClass(errorClass);
                     }
                 },
                 unhighlight: function (element, errorClass, validClass) {
                     var elem = $(element);
                     if (elem.hasClass("select2-hidden-accessible")) {
-                        elem.parent().find('.select2-container').removeClass(errorClass).addClass(validClass);
+                        elem.parent().find('.select2-container').removeClass(errorClass);
                     } else {
-                        elem.removeClass(errorClass).addClass(validClass);
-                        //elem.closest('.form-group').removeClass(errorClass).addClass(validClass);
+                        elem.removeClass(errorClass);
                     }
                 },
                 rules: {
@@ -233,7 +225,7 @@
                     },
                     property_price_short: {
                         required: this.checkFieldRequired(property_price_short),
-                       // number: true
+                        number: true
                     },
                     'property_type[]': {
                         required: this.checkFieldRequired(property_type)
@@ -280,21 +272,6 @@
                     },
                     property_map_address: {
                         required: this.checkFieldRequired(property_address)
-                    },
-                    property_country : {
-                        required: this.checkFieldRequired(property_country)
-                    },
-                    administrative_area_level_1: {
-                        required: this.checkFieldRequired(state)
-                    },
-                    locality: {
-                        required: this.checkFieldRequired(city)
-                    },
-                    neighborhood: {
-                        required: this.checkFieldRequired(neighborhood)
-                    },
-                    postal_code: {
-                        required: this.checkFieldRequired(postal_code)
                     }
                 },
                 messages: {
@@ -313,12 +290,7 @@
                     property_price_postfix: "",
                     property_land: "",
                     property_garage: "",
-                    property_year: "",
-                    property_country: '',
-                    administrative_area_level_1: '',
-                    locality : '',
-                    neighborhood: '',
-                    postal_code : ''
+                    property_year: ""
                 },
                 submitHandler: function (form) {
                     form.submit();
@@ -330,22 +302,6 @@
                     elem.parent().find('.select2-container').addClass('error');
                 } else {
                     elem.parent().find('.select2-container').removeClass('error');
-                }
-            });
-
-            $('[data-toggle="ere-property-additional-field-required"]').each(function () {
-                var name = $(this).attr('data-name');
-                if (name === undefined) {
-                    name = $(this).attr('name');
-                }
-                var $element = $('[name="'+ name +'"]');
-                if ($element.length > 0) {
-                    $element.rules('add',{
-                        required: true,
-                        messages: {
-                            required: '',
-                        }
-                    });
                 }
             });
         },
@@ -427,7 +383,7 @@
             });
         }
     };
-    if ($(".ere-property-multi-step").length > 0) {
+    if ($(".ere-property-multi-step").size() != 0) {
         app.init();
     }
 })(jQuery);

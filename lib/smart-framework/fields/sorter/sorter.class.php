@@ -31,7 +31,6 @@ if (!class_exists('GSF_Field_Sorter')) {
 				}
 			}
 
-			$field_value = apply_filters('gsf_sorter_value',$field_value,$this);
 			?>
 			<div class="gsf-field-sorter-inner gsf-clearfix">
 				<?php foreach ($field_value as $group_key => $group): ?>

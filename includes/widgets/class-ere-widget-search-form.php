@@ -71,11 +71,6 @@ if (!class_exists('ERE_Widget_Search_Form')) {
                     'std' => true,
                     'label' => esc_html__('Neighborhood', 'essential-real-estate')
                 ),
-                'rooms_enable' => array(
-	                'type' => 'checkbox',
-	                'std' => false,
-	                'label' => esc_html__('Rooms', 'essential-real-estate')
-                ),
 
                 'bedrooms_enable' => array(
                     'type' => 'checkbox',

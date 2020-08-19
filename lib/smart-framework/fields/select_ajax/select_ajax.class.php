@@ -7,6 +7,7 @@ if (!class_exists('GSF_Field_Select_Ajax')) {
     {
         function enqueue() {
             wp_enqueue_style('selectize');
+            wp_enqueue_style('selectize-default');
             wp_enqueue_script('selectize');
 
             wp_enqueue_script(GSF()->assetsHandle('field_select_ajax'), GSF()->helper()->getAssetUrl('fields/select_ajax/assets/select-ajax.min.js'), array(), GSF()->pluginVer(), true);
@@ -35,11 +36,11 @@ if (!class_exists('GSF_Field_Select_Ajax')) {
                         data-field-set-value="true"
                         data-drag="true"
                         class="gsf-select-ajax repositories"
-                        name="<?php $this->theInputName(); ?><?php echo esc_attr($multiple ? '[]' : ''); ?>"
-                        data-value="<?php echo esc_attr(is_array($field_value) ? wp_json_encode($field_value) : $field_value) ?>"
+                        name="<?php $this->theInputName(); ?><?php echo $multiple ? '[]' : ''; ?>"
+                        data-value="<?php echo esc_attr(is_array($field_value) ? json_encode($field_value) : $field_value) ?>"
                         placeholder="<?php echo esc_attr($place_holder); ?>"
                         data-source="<?php echo esc_attr($post_type); ?>"
-                        <?php GSF()->helper()->render_attr_iff($multiple, 'multiple', 'multiple'); ?>>
+                    <?php echo esc_attr($multiple ? 'multiple' : '' ); ?>>
                     <option class="empty-select" value="" <?php GSF()->helper()->theSelected('', $field_value); ?>></option>
                     <?php foreach ($options as $opt_key => $opt_val): ?>
                         <option value="<?php echo esc_attr($opt_key); ?>" <?php GSF()->helper()->theSelected($opt_key, $field_value); ?>><?php echo esc_html($opt_val); ?></option>
