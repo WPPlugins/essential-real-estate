@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.1.7 - August 25, 2020
+* Fix: error display format number in search field size and land area
+
 #### 3.1.6 - August 19, 2020
 * Fix: order by listing by most viewed
 

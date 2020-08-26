@@ -248,22 +248,23 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     $container.attr('data-max', y);
                     $container.find('input.min-input-request').attr('value', x);
                     $container.find('input.max-input-request').attr('value', y);
+
+
                     if ($container.find('span').hasClass("not-format")) {
-                        if (ere_main_vars.currency_position === 'before') {
-                            min_text =  ere_main_vars.currency + x;
-                            max_text = ere_main_vars.currency + y;
-                        } else {
-                            min_text = x +  ere_main_vars.currency;
-                            max_text = y + ere_main_vars.currency;
-                        }
+                        min_text =  x;
+                        max_text =  y;
+                    } else {
+                        min_text =  ERE.number_format(x);
+                        max_text = ERE.number_format(y);
                     }
-                    else {
+
+                    if ($container.hasClass('ere-sliderbar-price')) {
                         if (ere_main_vars.currency_position === 'before') {
-                            min_text =  ere_main_vars.currency + ERE.number_format(x);
-                            max_text = ere_main_vars.currency + y;
+                            min_text =  ere_main_vars.currency + min_text;
+                            max_text = ere_main_vars.currency + max_text;
                         } else {
-                            min_text = ERE.number_format(x) +  ere_main_vars.currency;
-                            max_text = ERE.number_format(y) + ere_main_vars.currency;
+                            min_text = min_text +  ere_main_vars.currency;
+                            max_text = max_text + ere_main_vars.currency;
                         }
                     }
 
