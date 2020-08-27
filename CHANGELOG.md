@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.1.8 - August 27, 2020
+* Fix error script color picker alpha in WordPress 5.5
+
 #### 3.1.7 - August 25, 2020
 * Fix: error display format number in search field size and land area
 

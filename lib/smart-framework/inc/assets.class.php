@@ -48,6 +48,20 @@ if (!class_exists('GSF_Inc_Assets')) {
 			wp_register_script(GSF()->assetsHandle('field_image'), GSF()->helper()->getAssetUrl('fields/image/assets/image.min.js'), array(GSF()->assetsHandle('media')), GSF()->pluginVer(), true);
 			wp_register_script(GSF()->assetsHandle('field-select-popup'), GSF()->helper()->getAssetUrl('fields/select_popup/assets/select-popup.min.js'), array('magnific-popup','perfect-scrollbar'), GSF()->pluginVer(), true);
 
+			global $wp_version;
+			if ( version_compare($wp_version,'5.5') >= 0) {
+				wp_localize_script('wp-color-picker-alpha',
+					'wpColorPickerL10n',
+					array(
+						'clear'            => esc_html__( 'Clear','smart-framework' ),
+						'clearAriaLabel'   => esc_html__( 'Clear color','smart-framework'  ),
+						'defaultString'    => esc_html__( 'Default','smart-framework'  ),
+						'defaultAriaLabel' => esc_html__( 'Select default color','smart-framework'  ),
+						'pick'             => esc_html__( 'Select Color','smart-framework'  ),
+						'defaultLabel'     => esc_html__( 'Color value','smart-framework'  ),
+					));
+			}
+
 
 
 		}
