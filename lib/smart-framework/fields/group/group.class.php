@@ -51,7 +51,9 @@ if (!class_exists('GSF_Field_Group')) {
 							}
 							else {
 								if (!empty($id)) {
-									$field->_value = isset($this->_value[$id]) ? $this->_value[$id] : null;
+									$field->_value = isset($this->_value[$id])
+										? $this->_value[$id]
+										: ($this->_value === null ? null : $field->getEmptyValue());
 								}
 								else {
 									$field->_value = null;

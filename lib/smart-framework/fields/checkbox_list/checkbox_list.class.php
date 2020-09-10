@@ -69,5 +69,10 @@ if (!class_exists('GSF_Field_Checkbox_List')) {
 			$field_default = isset($this->_setting['default']) ? $this->_setting['default'] : array();
 			return $field_default;
 		}
+
+		function getEmptyValue() {
+			return array();
+		}
+
 	}
 }

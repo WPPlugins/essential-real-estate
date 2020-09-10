@@ -1,5 +1,9 @@
 Changelog
 =========
+
+#### 3.1.9 - September 10, 2020
+* Fix save empty value in smart-framework
+
 #### 3.1.8 - August 27, 2020
 * Fix error script color picker alpha in WordPress 5.5
 

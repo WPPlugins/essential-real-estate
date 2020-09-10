@@ -178,12 +178,15 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
             }
 	        $meta_field_keys = apply_filters('gsf_save_metabox_meta_field_keys', $meta_field_keys, $post_id, $current_post_type);
 
-            foreach ($meta_field_keys as $meta_id => $field_meta) {
-                if (isset($_POST[$meta_id])) {
-                    $meta_value = $_POST[$meta_id];
-	                update_post_meta($post_id, $meta_id, $meta_value);
-                }
-            }
+	        foreach ($meta_field_keys as $meta_id => $field_meta) {
+		        if (isset($_POST[$meta_id])) {
+			        $meta_value = $_POST[$meta_id];
+		        }
+		        else {
+			        $meta_value = $field_meta['empty_value'];
+		        }
+		        update_post_meta($post_id, $meta_id, $meta_value);
+	        }
         }
 
         public function getMetaValue(&$configs) {

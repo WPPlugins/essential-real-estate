@@ -4,6 +4,7 @@ if (!defined('ABSPATH')) {
 }
 if (!class_exists('GSF_Field_Panel')) {
 	class GSF_Field_Panel extends  GSF_Field {
+		private $is_null_value = false;
 		public function render() {
 			$this->renderStart();
 			$this->renderContentWrapper();
@@ -36,9 +37,12 @@ if (!class_exists('GSF_Field_Panel')) {
 			if (!empty($panel_title)) {
 				$panel_title = $this->getID() . '_' . $panel_title;
 			}
-			if ($this->_value === null) {
+			if (($this->_value === null)) {
 				$this->_value = $this->getFieldDefault();
+				$this->is_null_value = true;
 			}
+
+
 			?>
 			<div class="gsf-field-content">
 				<?php if ($this->isClone()): ?>
@@ -107,6 +111,7 @@ if (!class_exists('GSF_Field_Panel')) {
 						else {
 							$field->_value = &$this->_value;
 						}
+
 					}
 					else {
 						if ($panel_index !== '') {
@@ -114,19 +119,22 @@ if (!class_exists('GSF_Field_Panel')) {
 								$field->_value = &$this->_value[$panel_index][$id];
 							}
 							else {
-								$field->_value = null;
+								$field->_value = $this->is_null_value ? null : $field->getEmptyValue();
 							}
 						}
 						else {
 							if (!empty($id) && isset($this->_value[$id])) {
+
 								$field->_value = &$this->_value[$id];
+
 							}
 							else {
-								$field->_value = null;
+
+								$field->_value = $this->is_null_value ? null : $field->getEmptyValue();
 							}
 						}
-					}
 
+					}
 					$field->render();
 				}
 				?>
