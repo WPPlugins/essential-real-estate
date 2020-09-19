@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 3.2.0 - September 19, 2020
+* Remove Taxonomy Parent for property status, property label, property feature  
 
 #### 3.1.9 - September 10, 2020
 * Fix save empty value in smart-framework
