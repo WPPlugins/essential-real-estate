@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.2.1 - September 19, 2020
+* Fix display country, state and neighborhood in admin property  
+
 #### 3.2.0 - September 19, 2020
 * Remove Taxonomy Parent for property status, property label, property feature  
 
