@@ -72,6 +72,9 @@ if(!is_user_logged_in()):?>
                     </li>
             <?php endif;
             endif; ?>
+
+            <?php do_action('ere_dashboard_navbar', $cur_menu, 'login_menu'); ?>
+
             <li class="list-group-item">
                 <?php $permalink=get_permalink(); ?>
                 <a href="<?php echo wp_logout_url( $permalink ); ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>

@@ -154,6 +154,7 @@ wp_print_styles(ERE_PLUGIN_PREFIX . 'dashboard');
                             </a>
                         </li>
                     <?php endif; endif; ?>
+                <?php do_action('ere_dashboard_navbar', $cur_menu, 'navbar_dashboard'); ?>
             </ul>
         </div>
     </nav>

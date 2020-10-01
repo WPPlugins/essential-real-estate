@@ -146,6 +146,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 			   data-original-title="<?php esc_attr_e( 'Print', 'essential-real-estate' ); ?>"
 			   data-property-id="<?php echo esc_attr( $property_id ); ?>"><i class="fa fa-print"></i></a>
 			<?php endif;?>
+            <?php do_action('ere_single_property_action', $property_id, $post); ?>
 		</div>
 	</div>
 </div>

@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 3.2.2 - October 01, 2020
+* Add action hook: ere_single_property_action
+* Add action hook: ere_dashboard_navbar
+
 #### 3.2.1 - September 19, 2020
 * Fix display country, state and neighborhood in admin property  
 
