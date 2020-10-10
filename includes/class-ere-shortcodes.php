@@ -679,8 +679,8 @@ class ERE_Shortcodes {
 		$property_label= isset($_REQUEST['property_label']) ? ere_clean(wp_unslash($_REQUEST['property_label'])) : '';
 		$property_featured= isset($_REQUEST['property_featured']) ? ere_clean(wp_unslash($_REQUEST['property_featured'])) : '';
 
-		$author_id = isset($_REQUEST['author_id']) ? absint(wp_unslash($_REQUEST['author_id'])) : -1;
-		$agent_id = isset($_REQUEST['agent_id'])? absint(wp_unslash($_REQUEST['agent_id'])) : -1;
+		$author_id = isset($_REQUEST['author_id']) ? ere_clean(wp_unslash($_REQUEST['author_id'])) : '';
+		$agent_id = isset($_REQUEST['agent_id'])? ere_clean(wp_unslash($_REQUEST['agent_id'])) : '';
 		$short_code = '[ere_property item_amount="' . $items_amount . '" layout_style="' . $layout . '"
 					view_all_link="' . $view_all_link . '" show_paging="true" columns="' . $columns . '"
 					image_size="' . $image_size . '" columns_gap="' . $columns_gap . '" paged="' . $paged . '"

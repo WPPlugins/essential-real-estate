@@ -877,7 +877,6 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => __('Website', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_website_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             )
                                         )
                                     ),
@@ -912,13 +911,11 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => __('Facebook URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_facebook_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             ),
                                             array(
                                                 'title' => __('Twitter URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_twitter_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             ),
                                         )
                                     ),
@@ -931,13 +928,11 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => __('Pinterest URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_pinterest_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             ),
                                             array(
                                                 'title' => __('Instagram URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_instagram_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             )
                                         )
                                     ),
@@ -949,13 +944,11 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => __('Vimeo URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_vimeo_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             ),
                                             array(
                                                 'title' => __('Youtube URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_youtube_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             )
                                         )
                                     ),
@@ -967,7 +960,6 @@ if (!class_exists('ERE_Admin')) {
                                                 'title' => __('LinkedIn URL', 'essential-real-estate'),
                                                 'id' => "{$meta_prefix}agent_linkedin_url",
                                                 'type' => 'text',
-                                                'input_type' => 'url',
                                             ),
                                         )
                                     ),
@@ -1481,13 +1473,11 @@ if (!class_exists('ERE_Admin')) {
                                 'title' => __('Website', 'essential-real-estate'),
                                 'id' => "agency_website_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                             array(
                                 'title' => __('Vimeo URL', 'essential-real-estate'),
                                 'id' => "agency_vimeo_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                         )
                     ),
@@ -1499,13 +1489,11 @@ if (!class_exists('ERE_Admin')) {
                                 'title' => __('Facebook URL', 'essential-real-estate'),
                                 'id' => "agency_facebook_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                             array(
                                 'title' => __('Twitter URL', 'essential-real-estate'),
                                 'id' => "agency_twitter_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                         )
                     ),
@@ -1518,13 +1506,11 @@ if (!class_exists('ERE_Admin')) {
                                 'title' => __('Pinterest URL', 'essential-real-estate'),
                                 'id' => "agency_pinterest_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                             array(
                                 'title' => __('Instagram URL', 'essential-real-estate'),
                                 'id' => "agency_instagram_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             )
                         )
                     ),
@@ -1541,7 +1527,6 @@ if (!class_exists('ERE_Admin')) {
                                 'title' => __('Youtube URL', 'essential-real-estate'),
                                 'id' => "agency_youtube_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             )
                         )
                     ),
@@ -1553,7 +1538,6 @@ if (!class_exists('ERE_Admin')) {
                                 'title' => __('LinkedIn URL', 'essential-real-estate'),
                                 'id' => "agency_linkedin_url",
                                 'type' => 'text',
-                                'input_type' => 'url',
                             ),
                         )
                     ),

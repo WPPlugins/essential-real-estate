@@ -478,7 +478,7 @@ if (!class_exists('ERE_Property')) {
                     $lat = sanitize_text_field(wp_unslash($_POST['lat']));
                     $lng = sanitize_text_field(wp_unslash($_POST['lng']));
                     $lat_lng = $lat . ',' . $lng;
-                    $address = sanitize_text_field(wp_unslash($_POST['property_map_address']));
+                    $address = apply_filters('ere_submit_property_map_address',sanitize_text_field(wp_unslash($_POST['property_map_address']))) ;
                     $arr_location = array(
                         'location' => $lat_lng,
                         'address' => $address

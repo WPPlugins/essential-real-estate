@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.2.3 - October 10, 2020
+* Fix ajax property in agent page
+
 #### 3.2.2 - October 01, 2020
 * Add action hook: ere_single_property_action
 * Add action hook: ere_dashboard_navbar

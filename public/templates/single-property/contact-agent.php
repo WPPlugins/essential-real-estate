@@ -274,7 +274,7 @@ if ( $agent_display_option != 'no'):
 					<div class="col-sm-4">
 						<div class="form-group">
 							<input class="form-control" name="sender_email" type="email"
-								   placeholder="<?php esc_attr_e( 'Email Adress', 'essential-real-estate' ); ?> *">
+								   placeholder="<?php esc_attr_e( 'Email Address', 'essential-real-estate' ); ?> *">
 							<div class="hidden email-error form-error"
 								 data-not-valid="<?php esc_attr_e( 'Your Email address is not Valid!', 'essential-real-estate' ) ?>"
 								 data-error="<?php esc_attr_e( 'Please enter your Email!', 'essential-real-estate' ) ?>"><?php esc_html_e( 'Please enter your Email!', 'essential-real-estate' ); ?></div>

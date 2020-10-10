@@ -41,6 +41,7 @@
 
             var map; var location; var geocomplete = $("#geocomplete");
             var ere_geocomplete_map = function () {
+                if (geocomplete.length === 0) return;
                 var property_form = $('input[name="property_form"]').val();
                 var styles = [];
                 if (google_map_style !== '') {
@@ -758,9 +759,10 @@
                 var $this = $(".ere-property-country-ajax", css_class_wrap);
                 if ($this.length) {
                     var selected_country = $this.val();
-                    var autocomplete = $('#geocomplete').geocomplete("autocomplete");
-                    autocomplete.setComponentRestrictions({ country: selected_country });
-
+                    if ($('#geocomplete').length > 0) {
+                        var autocomplete = $('#geocomplete').geocomplete("autocomplete");
+                        autocomplete.setComponentRestrictions({ country: selected_country });
+                    }
 
                     $.ajax({
                         type: "POST",

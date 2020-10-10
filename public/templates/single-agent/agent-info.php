@@ -243,7 +243,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
                 </div>
                 <div class="form-group">
                     <input class="form-control" name="sender_email" type="email"
-                           placeholder="<?php esc_attr_e('Email Adress', 'essential-real-estate'); ?> *">
+                           placeholder="<?php esc_attr_e('Email Address', 'essential-real-estate'); ?> *">
 
                     <div class="hidden email-error form-error"
                          data-not-valid="<?php esc_attr_e('Your Email address is not Valid!', 'essential-real-estate') ?>"
