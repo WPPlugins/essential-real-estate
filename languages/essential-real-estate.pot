@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2020-10-08 08:28+0700\n"
+"POT-Creation-Date: 2020-10-13 16:33+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -6678,15 +6678,19 @@ msgstr ""
 msgid "Show Count Item?"
 msgstr ""
 
-#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:115
+#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:117
+msgid "Hide Empty Item?"
+msgstr ""
+
+#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:122
 msgid "Color Scheme:"
 msgstr ""
 
-#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:117
+#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:124
 msgid "Color Light"
 msgstr ""
 
-#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:118
+#: includes/widgets/class-ere-widget-listing-property-taxonomy.php:125
 msgid "Color Dark"
 msgstr ""
 

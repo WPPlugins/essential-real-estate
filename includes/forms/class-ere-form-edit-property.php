@@ -82,6 +82,7 @@ if (!class_exists('ERE_Form_Edit_Property')) {
 						return;
 					}
 					$this->property_id = $property_id;
+					do_action('ere_property_edited', $this->property_id);
 				}
 				$post_status=get_post_status($this->property_id);
 				if($post_status=='pending')

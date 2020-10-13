@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 3.2.4 - October 13, 2020
+* Update widget ERE Listing Property Taxonomy
+* Add action hook: ere_property_edited
+
 #### 3.2.3 - October 10, 2020
 * Fix ajax property in agent page
 

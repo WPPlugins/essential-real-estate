@@ -109,6 +109,13 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'std' => '0',
                         'title' => esc_html__('Show Count Item?', 'essential-real-estate')
                     ),
+	                array(
+		                'name' => 'hide_empty',
+		                'type' => 'checkbox',
+		                'value-inline' => true,
+		                'std' => '0',
+		                'title' => esc_html__('Hide Empty Item?', 'essential-real-estate')
+	                ),
                     array(
                         'name' => 'color_scheme',
                         'type' => 'select',
