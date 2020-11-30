@@ -1,5 +1,10 @@
 Changelog
 =========
+#### 3.2.5 - November 30, 2020
+* Update share property on whatsapp
+* Fix compare, add to wishlist on ajax
+* Fix check email when register account
+
 #### 3.2.4 - October 13, 2020
 * Update widget ERE Listing Property Taxonomy
 * Add action hook: ere_property_edited

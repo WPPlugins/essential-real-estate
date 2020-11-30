@@ -126,7 +126,7 @@ var ERE = ERE || {};
             });
         },
         favorite: function () {
-            $(".property-favorite").on('click', function (e) {
+            $(document).on('click','.property-favorite', function (e) {
                 e.preventDefault();
                 if (!$(this).hasClass('on-handle')) {
                     var $this = $(this).addClass('on-handle'),
