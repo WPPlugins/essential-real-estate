@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.2.6 - December 02, 2020
+* Update script contact agent form
+
 #### 3.2.5 - November 30, 2020
 * Update share property on whatsapp
 * Fix compare, add to wishlist on ajax
