@@ -1031,7 +1031,7 @@ if (!class_exists('ERE_Property')) {
 
                 add_comment_meta($comment_id, 'property_rating', $rating_value);
                 if ($comment_approved == 1) {
-                    add_action('ere_property_rating_meta',$property_id, $rating_value);
+	                do_action('ere_property_rating_meta',$property_id, $rating_value);
                 }
             } else {
                 $data = Array();
@@ -1043,8 +1043,9 @@ if (!class_exists('ERE_Property')) {
 
                 wp_update_comment($data);
                 update_comment_meta($my_review->comment_ID, 'property_rating', $rating_value, $my_review->meta_value);
+
                 if ($comment_approved == 1) {
-                    add_action('ere_property_rating_meta',$property_id, $rating_value, false, $my_review->meta_value);
+                    do_action('ere_property_rating_meta',$property_id, $rating_value, false, $my_review->meta_value);
                 }
             }
             wp_send_json_success();
@@ -1111,12 +1112,22 @@ if (!class_exists('ERE_Property')) {
             if ($old_status != $new_status) {
                 $rating_value = get_comment_meta($comment->comment_ID, 'property_rating', true);
                 $property_rating = get_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'property_rating', true);
+				if (!is_array($property_rating)) {
+					$property_rating = Array();
+					$property_rating[1] = 0;
+					$property_rating[2] = 0;
+					$property_rating[3] = 0;
+					$property_rating[4] = 0;
+					$property_rating[5] = 0;
+				}
                 if (($rating_value !== '') && is_array($property_rating) && isset($property_rating[$rating_value])) {
 	                if ($new_status == 'approved') {
 		                $property_rating[$rating_value]++;
-
 	                } else {
 		                $property_rating[$rating_value]--;
+	                }
+	                if ($property_rating[$rating_value] < 0) {
+		                $property_rating[$rating_value] = 0;
 	                }
 	                update_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'property_rating', $property_rating);
                 }

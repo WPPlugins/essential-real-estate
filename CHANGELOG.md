@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.2.7 - December 04, 2020
+* Fix property rating
+
 #### 3.2.6 - December 02, 2020
 * Update script contact agent form
 

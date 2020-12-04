@@ -121,12 +121,23 @@ if (!class_exists('ERE_Agent')) {
             if ($old_status != $new_status) {
                 $rating_value = get_comment_meta($comment->comment_ID, 'agent_rating', true);
                 $agent_rating = get_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'agent_rating', true);
+	            if (!is_array($agent_rating)) {
+		            $agent_rating = Array();
+		            $agent_rating[1] = 0;
+		            $agent_rating[2] = 0;
+		            $agent_rating[3] = 0;
+		            $agent_rating[4] = 0;
+		            $agent_rating[5] = 0;
+	            }
                 if (($rating_value !== '') && is_array($agent_rating) && isset($agent_rating[$rating_value])) {
 	                if ($new_status == 'approved') {
 		                $agent_rating[$rating_value]++;
 
 	                } else {
 		                $agent_rating[$rating_value]--;
+	                }
+	                if ($agent_rating[$rating_value] < 0) {
+		                $agent_rating[$rating_value] = 0;
 	                }
 	                update_post_meta($comment->comment_post_ID, ERE_METABOX_PREFIX . 'agent_rating', $agent_rating);
                 }
