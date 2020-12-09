@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.2.8 - December 09, 2020
+* Update variable the_query in template "public/templates/property/my-properties.php"
+
 #### 3.2.7 - December 04, 2020
 * Fix property rating
 

@@ -576,7 +576,6 @@ if (!class_exists('ERE_Property')) {
                 )
             );
             $properties = new WP_Query($args);
-            wp_reset_postdata();
             return $properties->found_posts;
         }
 
