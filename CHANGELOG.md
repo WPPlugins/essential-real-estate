@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.2.9 - December 11, 2020
+* Update Invoice_ID and Invoice Price when send mail activated package
+
 #### 3.2.8 - December 09, 2020
 * Update variable the_query in template "public/templates/property/my-properties.php"
 
