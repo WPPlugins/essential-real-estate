@@ -1,5 +1,9 @@
 Changelog
 =========
+#### 3.3.0 - December 18, 2020
+* Update owl-carousel version 2.3.4
+* Fix error javascript with jquery 3.0
+
 #### 3.2.9 - December 11, 2020
 * Update Invoice_ID and Invoice Price when send mail activated package
 
