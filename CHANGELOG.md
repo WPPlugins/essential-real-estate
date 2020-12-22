@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.1 - December 22, 2020
+* Fix error javascript with jquery 3.0 in file ere-property-steps.js
+
 #### 3.3.0 - December 18, 2020
 * Update owl-carousel version 2.3.4
 * Fix error javascript with jquery 3.0
