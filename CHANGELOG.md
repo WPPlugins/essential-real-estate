@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.2 - December 25, 2020
+* Fix filter shortcode property gallery
+
 #### 3.3.1 - December 22, 2020
 * Fix error javascript with jquery 3.0 in file ere-property-steps.js
 
