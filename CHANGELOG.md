@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.3 - December 29, 2020
+* Fix output shortcode submit property
+
 #### 3.3.2 - December 25, 2020
 * Fix filter shortcode property gallery
 
