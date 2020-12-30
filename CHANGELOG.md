@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.4 - December 30, 2020
+* Fix style button next and prev owl-carousel 2.3.4
+
 #### 3.3.3 - December 29, 2020
 * Fix output shortcode submit property
 
