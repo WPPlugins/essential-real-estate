@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.5 - January 04, 2021
+* Fix order by most viewed property 
+
 #### 3.3.4 - December 30, 2020
 * Fix style button next and prev owl-carousel 2.3.4
 
