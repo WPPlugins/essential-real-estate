@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.6 - January 04, 2021
+* Update setup admin page 
+
 #### 3.3.5 - January 04, 2021
 * Fix order by most viewed property 
 
