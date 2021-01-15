@@ -1,5 +1,9 @@
 Changelog
 =========
+
+#### 3.3.8 - January 15, 2021
+* Change config register post type trans_log, invoice, user_package, package 
+
 #### 3.3.7 - January 15, 2021
 * Fix get my listing in page agent detail 
 

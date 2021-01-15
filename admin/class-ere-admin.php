@@ -186,7 +186,9 @@ if (!class_exists('ERE_Admin')) {
                 'supports' => array('title'),
                 'menu_icon' => 'dashicons-editor-table',
                 'capability_type' => 'package',
-                'map_meta_cap' => true
+                'map_meta_cap' => true,
+                'exclude_from_search' => true,
+                'public'              => false,
             ));
             $post_types ['user_package'] = apply_filters('ere_register_post_type_user_package', array(
                 'label' => esc_html__('User Packages', 'essential-real-estate'),
@@ -198,7 +200,9 @@ if (!class_exists('ERE_Admin')) {
                 'menu_icon' => 'dashicons-money',
                 'can_export' => true,
                 'capabilities' => $this->get_user_package_capabilities(),
-                'map_meta_cap' => true
+                'map_meta_cap' => true,
+                'exclude_from_search' => true,
+                'public'              => false,
             ));
             $post_types ['invoice'] = apply_filters('ere_register_post_type_invoice', array(
                 'label' => esc_html__('Invoices', 'essential-real-estate'),
@@ -209,7 +213,9 @@ if (!class_exists('ERE_Admin')) {
                 'supports' => array('title', 'excerpt'),
                 'menu_icon' => 'dashicons-list-view',
                 'capabilities' => $this->get_invoice_capabilities(),
-                'map_meta_cap' => true
+                'map_meta_cap' => true,
+                'exclude_from_search' => true,
+                'public'              => false,
             ));
             $post_types ['trans_log'] = apply_filters('ere_register_post_type_trans_log', array(
                 'label' => esc_html__('Transaction logs', 'essential-real-estate'),
@@ -221,7 +227,9 @@ if (!class_exists('ERE_Admin')) {
                 'menu_icon' => 'dashicons-media-text',
                 'can_export' => true,
                 'capabilities' => $this->get_trans_log_capabilities(),
-                'map_meta_cap' => true
+                'map_meta_cap' => true,
+                'exclude_from_search' => true,
+                'public'              => false,
             ));
             return apply_filters('ere_register_post_type', $post_types);
         }
