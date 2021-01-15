@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.3.7 - January 15, 2021
+* Fix get my listing in page agent detail 
+
 #### 3.3.6 - January 04, 2021
 * Update setup admin page 
 

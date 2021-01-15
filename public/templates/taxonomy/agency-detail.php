@@ -42,22 +42,32 @@ $args = array(
 );
 $agent_data = new WP_Query($args);
 $agent_id_arr = $author_id_arr = '';
+
+$agent_id_arr = array();
+$author_id_arr = array();
+
 if($agent_data->have_posts()){
     while ($agent_data->have_posts()): $agent_data->the_post();
-        $agent_id=get_the_ID();
-        $agent_id_arr .= $agent_id . ',';
-        $author_id_arr .= get_post_meta( $agent_id, ERE_METABOX_PREFIX . 'agent_user_id', true ) . ',';
+        $agent_id = get_the_ID();
+        if (!empty($agent_id)) {
+	        $agent_id_arr[] = $agent_id;
+
+	        $agent_user_id = get_post_meta( $agent_id, ERE_METABOX_PREFIX . 'agent_user_id', true );
+	        if (!empty($agent_user_id)) {
+		        $author_id_arr[] = $agent_user_id;
+	        }
+        }
     endwhile;
     wp_reset_postdata();
-    $agent_id_arr = rtrim($agent_id_arr,',');
-    $author_id_arr = rtrim($author_id_arr,',');
+	$agent_id_arr = join(',',$agent_id_arr);
+	$author_id_arr = join(',', $author_id_arr);
 }
-if($agent_id_arr =='')
-{
+
+if(empty($agent_id_arr)) {
     $agent_id_arr = '-1';
 }
-if($author_id_arr =='')
-{
+
+if(empty($author_id_arr)) {
     $author_id_arr = '-1';
 }
 $ere_property = new ERE_Property();
