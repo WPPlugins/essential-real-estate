@@ -150,10 +150,17 @@ if (!class_exists('ERE_Template_Hooks')) {
         {
             $enable_advanced_search_form = ere_get_option('enable_advanced_search_form', '1');
             if ($enable_advanced_search_form == '1') {
+	            $additional_fields = ere_get_search_additional_fields();
+	            $additional_fields_attr = array();
+	            foreach ($additional_fields as $k => $v) {
+		            $additional_fields_attr[] = sprintf('%s_enable="true"',$k);
+	            }
+	            $additional_fields_attr = implode(' ', $additional_fields_attr);
+
                 $property_price_field_layout = ere_get_option('advanced_search_price_field_layout', '0');
                 $property_size_field_layout = ere_get_option('advanced_search_size_field_layout', '0');
                 $property_land_field_layout = ere_get_option('advanced_search_land_field_layout', '0');
-                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="true" type_enable="true" keyword_enable="true" title_enable="true" address_enable="true" country_enable="true" state_enable="true"  city_enable="true"  neighborhood_enable="true" bedrooms_enable="true" bathrooms_enable="true" price_enable="true" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="true" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="true" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" label_enable="true" garage_enable="true" property_identity_enable="true" other_features_enable="true"]');
+                echo do_shortcode('[ere_property_advanced_search layout="tab" column="3" color_scheme="color-dark" status_enable="true" type_enable="true" keyword_enable="true" title_enable="true" address_enable="true" country_enable="true" state_enable="true"  city_enable="true"  neighborhood_enable="true" bedrooms_enable="true" bathrooms_enable="true" price_enable="true" price_is_slider="' . (($property_price_field_layout == '1') ? 'true' : 'false') . '" area_enable="true" area_is_slider="' . (($property_size_field_layout == '1') ? 'true' : 'false') . '" land_area_enable="true" land_area_is_slider="' . (($property_land_field_layout == '1') ? 'true' : 'false') . '" label_enable="true" garage_enable="true" property_identity_enable="true" other_features_enable="true" '. $additional_fields_attr .']');
             }
         }
 

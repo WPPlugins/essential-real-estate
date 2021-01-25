@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 3.3.9 - January 25, 2021
+* Update search custom fields 
 
 #### 3.3.8 - January 15, 2021
 * Change config register post type trans_log, invoice, user_package, package 

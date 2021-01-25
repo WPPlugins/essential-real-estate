@@ -319,6 +319,36 @@ if (!class_exists('ERE_Search')) {
                 }
             }
 
+
+	        $additional_fields = ere_get_search_additional_fields();
+	        foreach ($additional_fields as $id => $title) {
+		        $field = ere_get_search_additional_field($id);
+		        if ($field === false) {
+			        continue;
+		        }
+		        $field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
+		        $field_value = isset($_GET[$id]) ? ere_clean( wp_unslash( $_GET[$id] ) ) : '';
+		        if (!empty($field_value)) {
+			        if ($field_type === 'checkbox_list') {
+				        $meta_query[]      = array(
+					        'key'     => ERE_METABOX_PREFIX . $id,
+					        'value'   => $field_value,
+					        'type'    => 'CHAR',
+					        'compare' => 'LIKE',
+				        );
+			        } else {
+				        $meta_query[]      = array(
+					        'key'     => ERE_METABOX_PREFIX . $id,
+					        'value'   => $field_value,
+					        'type'    => 'CHAR',
+					        'compare' => '=',
+				        );
+			        }
+		        }
+	        }
+
+
+
             $query_args['meta_query'] = array(
                 'relation' => 'AND',
                 $meta_query
@@ -750,6 +780,34 @@ if (!class_exists('ERE_Search')) {
 			        $tax_query[] = $_tax_query;
 		        } else {
 			        $query_args['s'] = $keyword;
+		        }
+	        }
+
+
+	        $additional_fields = ere_get_search_additional_fields();
+	        foreach ($additional_fields as $id => $title) {
+		        $field = ere_get_search_additional_field($id);
+		        if ($field === false) {
+			        continue;
+		        }
+		        $field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
+		        $field_value = isset($_GET[$id]) ? ere_clean( wp_unslash( $_GET[$id] ) ) : '';
+		        if (!empty($field_value)) {
+			        if ($field_type === 'checkbox_list') {
+				        $meta_query[]      = array(
+					        'key'     => ERE_METABOX_PREFIX . $id,
+					        'value'   => $field_value,
+					        'type'    => 'CHAR',
+					        'compare' => 'LIKE',
+				        );
+			        } else {
+				        $meta_query[]      = array(
+					        'key'     => ERE_METABOX_PREFIX . $id,
+					        'value'   => $field_value,
+					        'type'    => 'CHAR',
+					        'compare' => '=',
+				        );
+			        }
 		        }
 	        }
 

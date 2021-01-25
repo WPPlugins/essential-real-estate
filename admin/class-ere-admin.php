@@ -2559,6 +2559,16 @@ if (!class_exists('ERE_Admin')) {
                                         array('checkbox_list', 'radio', 'select')
                                     ),
                                 ),
+	                            array(
+		                            'id' => 'is_search',
+		                            'type' => 'button_set',
+		                            'title' => esc_html__('Make available for searches?', 'essential-real-estate'),
+		                            'options' => array(
+			                            'on' => esc_html__('On', 'essential-real-estate'),
+			                            'off' => esc_html__('Off', 'essential-real-estate'),
+		                            ),
+		                            'default' => 'off'
+	                            ),
                             )
                         )
                     )),
@@ -2589,26 +2599,7 @@ if (!class_exists('ERE_Admin')) {
                                     'type' => 'sortable',
                                     'title' => esc_html__('Search Fields', 'essential-real-estate'),
                                     'desc' => esc_html__('Drag and drop layout manager, to quickly organize your form search layout', 'essential-real-estate'),
-                                    'options' => array(
-	                                    'keyword' => esc_html__('Keyword', 'essential-real-estate'),
-                                    	'property_status' => esc_html__('Status', 'essential-real-estate'),
-                                        'property_type' => esc_html__('Type', 'essential-real-estate'),
-                                        'property_title' => esc_html__('Title', 'essential-real-estate'),
-                                        'property_address' => esc_html__('Address', 'essential-real-estate'),
-                                        'property_country' => esc_html__('Country', 'essential-real-estate'),
-                                        'property_state' => esc_html__('Province / State', 'essential-real-estate'),
-                                        'property_city' => esc_html__('City / Town', 'essential-real-estate'),
-                                        'property_neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
-                                        'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
-                                        'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                        'property_price' => esc_html__('Price', 'essential-real-estate'),
-                                        'property_size' => esc_html__('Size', 'essential-real-estate'),
-                                        'property_land' => esc_html__('Land Area', 'essential-real-estate'),
-                                        'property_label' => esc_html__('Label', 'essential-real-estate'),
-                                        'property_garage' => esc_html__('Garage', 'essential-real-estate'),
-                                        'property_identity' => esc_html__('Property ID', 'essential-real-estate'),
-                                        'property_feature' => esc_html__('Other Features', 'essential-real-estate'),
-                                    ),
+                                    'options' => ere_get_search_form_fields_config(),
                                     'default' => array(
                                         'property_status', 'property_type', 'property_title', 'property_address', 'property_country', 'property_state', 'property_city', 'property_neighborhood', 'property_bedrooms', 'property_bathrooms', 'property_price', 'property_size', 'property_land', 'property_label', 'property_garage', 'property_identity', 'property_feature'
                                     )

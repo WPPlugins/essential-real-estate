@@ -170,6 +170,7 @@ $map_ID = 'ere_result_map-' . rand();
                             <?php endif; ?>
                             <div class="row">
                                 <?php
+                                $additional_fields = ere_get_search_additional_fields();
                                 $search_fields = ere_get_option('search_fields', array('property_status', 'property_type', 'property_title', 'property_address', 'property_country', 'property_state', 'property_city', 'property_neighborhood', 'property_bedrooms', 'property_bathrooms', 'property_price', 'property_size', 'property_land', 'property_label', 'property_garage', 'property_identity', 'property_feature'));
                                 if ($search_fields): foreach ($search_fields as $field) {
                                     switch ($field) {
@@ -328,6 +329,29 @@ $map_ID = 'ere_result_map-' . rand();
                                                 ));
                                             }
                                             break;
+	                                    default:
+		                                    if (array_key_exists($field,$additional_fields)) {
+			                                    if (isset($atts["{$field}_enable"]) && ($atts["{$field}_enable"] === 'true') ) {
+				                                    $additional_field = ere_get_search_additional_field($field);
+				                                    if ($additional_field !== false) {
+					                                    $type = isset($additional_field['field_type']) ? $additional_field['field_type'] : 'text';
+					                                    $file_type = $type;
+					                                    if ($type === 'textarea') {
+						                                    $file_type = 'text';
+					                                    }
+
+					                                    if ($type === 'checkbox_list' || $type === 'radio') {
+						                                    $file_type = 'select';
+					                                    }
+
+					                                    ere_get_template('property/search-fields/custom-fields/' . $file_type . '.php', array(
+						                                    'css_class_field' => $css_class_field,
+						                                    'field' => $additional_field
+					                                    ));
+				                                    }
+			                                    }
+		                                    }
+		                                    break;
                                     }
                                 }
                                 endif;

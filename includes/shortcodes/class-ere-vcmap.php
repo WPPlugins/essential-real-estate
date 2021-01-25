@@ -919,194 +919,200 @@ if (!class_exists('ERE_Vc_map')) {
                     )
                 )
             ));
+
             vc_map(array(
                 'name' => esc_html__('Property Search', 'essential-real-estate'),
                 'base' => 'ere_property_search',
                 'icon' => 'fa fa-search',
                 'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
-                'params' => array(
-                    array(
-                        'type' => 'dropdown',
-                        'heading' => esc_html__('Search Form Style', 'essential-real-estate'),
-                        'param_name' => 'search_styles',
-                        'value' => array(
-                            esc_html__('Form Default ', 'essential-real-estate') => 'style-default',
-                            esc_html__('Form Default Small ', 'essential-real-estate') => 'style-default-small',
-                            esc_html__('Mini Inline', 'essential-real-estate') => 'style-mini-line',
-                            esc_html__('Form Absolute Map ', 'essential-real-estate') => 'style-absolute',
-                            esc_html__('Map Vertical', 'essential-real-estate') => 'style-vertical',
-                        ),
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'heading' => esc_html__('Show status tab', 'essential-real-estate'),
-                        'description' => __('Select property status field like tab.', 'essential-real-estate'),
-                        'param_name' => 'show_status_tab',
-                        'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
-                        'std' => 'true',
-                        'dependency' => array('element' => 'search_styles', 'value' => array('style-default', 'style-default-small', 'style-absolute', 'style-vertical'))
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'status_enable',
-                        'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'type_enable',
-                        'value' => array(esc_html__('Type', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-	                array(
-		                'type' => 'checkbox',
-		                'param_name' => 'keyword_enable',
-		                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
-		                'edit_field_class' => 'vc_col-sm-6 vc_column',
-		                'std' => 'true',
+                'params' => array_merge(
+                	array(
+		                array(
+			                'type' => 'dropdown',
+			                'heading' => esc_html__('Search Form Style', 'essential-real-estate'),
+			                'param_name' => 'search_styles',
+			                'value' => array(
+				                esc_html__('Form Default ', 'essential-real-estate') => 'style-default',
+				                esc_html__('Form Default Small ', 'essential-real-estate') => 'style-default-small',
+				                esc_html__('Mini Inline', 'essential-real-estate') => 'style-mini-line',
+				                esc_html__('Form Absolute Map ', 'essential-real-estate') => 'style-absolute',
+				                esc_html__('Map Vertical', 'essential-real-estate') => 'style-vertical',
+			                ),
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'heading' => esc_html__('Show status tab', 'essential-real-estate'),
+			                'description' => __('Select property status field like tab.', 'essential-real-estate'),
+			                'param_name' => 'show_status_tab',
+			                'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
+			                'std' => 'true',
+			                'dependency' => array('element' => 'search_styles', 'value' => array('style-default', 'style-default-small', 'style-absolute', 'style-vertical'))
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'status_enable',
+			                'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'type_enable',
+			                'value' => array(esc_html__('Type', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'keyword_enable',
+			                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'title_enable',
+			                'value' => array(esc_html__('Title', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'address_enable',
+			                'value' => array(esc_html__('Address', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'country_enable',
+			                'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'state_enable',
+			                'value' => array(esc_html__('Province / State', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'city_enable',
+			                'value' => array(esc_html__('City / Town', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'neighborhood_enable',
+			                'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'bedrooms_enable',
+			                'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'bathrooms_enable',
+			                'value' => array(esc_html__('Bathrooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'price_enable',
+			                'value' => array(esc_html__('Price', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'price_is_slider',
+			                'value' => array(esc_html__('Show Slider for Price?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'price_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'area_enable',
+			                'value' => array(esc_html__('Size', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'area_is_slider',
+			                'value' => array(esc_html__('Show Slider for Size?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'area_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'land_area_enable',
+			                'value' => array(esc_html__('Land Area', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'land_area_is_slider',
+			                'value' => array(esc_html__('Show Slider for Land Area?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'land_area_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'label_enable',
+			                'value' => array(esc_html__('Label', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'garage_enable',
+			                'value' => array(esc_html__('Number Garage', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'property_identity_enable',
+			                'value' => array(esc_html__('Property ID', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
 	                ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'title_enable',
-                        'value' => array(esc_html__('Title', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'address_enable',
-                        'value' => array(esc_html__('Address', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'country_enable',
-                        'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'state_enable',
-                        'value' => array(esc_html__('Province / State', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'city_enable',
-                        'value' => array(esc_html__('City / Town', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'neighborhood_enable',
-                        'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'bedrooms_enable',
-                        'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'bathrooms_enable',
-                        'value' => array(esc_html__('Bathrooms', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'price_enable',
-                        'value' => array(esc_html__('Price', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'price_is_slider',
-                        'value' => array(esc_html__('Show Slider for Price?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'price_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'area_enable',
-                        'value' => array(esc_html__('Size', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'area_is_slider',
-                        'value' => array(esc_html__('Show Slider for Size?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'area_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'land_area_enable',
-                        'value' => array(esc_html__('Land Area', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'land_area_is_slider',
-                        'value' => array(esc_html__('Show Slider for Land Area?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'land_area_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'label_enable',
-                        'value' => array(esc_html__('Label', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'garage_enable',
-                        'value' => array(esc_html__('Number Garage', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'property_identity_enable',
-                        'value' => array(esc_html__('Property ID', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'other_features_enable',
-                        'value' => array(esc_html__('Other Features', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'heading' => esc_html__('Map Search  Enable', 'essential-real-estate'),
-                        'param_name' => 'map_search_enable',
-                        'description' => __('Show map and search properties with form and show result by map', 'essential-real-estate'),
-                        'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'search_styles', 'value' => array('style-mini-line', 'style-default', 'style-default-small'))
-                    ),
-                    array(
-                        'type' => 'dropdown',
-                        'heading' => esc_html__('Color Scheme', 'essential-real-estate'),
-                        'param_name' => 'color_scheme',
-                        'value' => array(
-                            esc_html__('Dark', 'essential-real-estate') => 'color-dark',
-                            esc_html__('Light', 'essential-real-estate') => 'color-light'
-                        ),
-                        'std' => 'color-light',
-                        'edit_field_class' => 'vc_col-sm-6 vc_column'
-                    ),
-                    array(
-                        'type' => 'textfield',
-                        'heading' => __('Extra class name', 'essential-real-estate'),
-                        'param_name' => 'el_class',
-                        'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
-                    ),
+	                $this->vc_map_add_additions_search_form_fields(),
+	                array(
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'other_features_enable',
+			                'value' => array(esc_html__('Other Features', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'heading' => esc_html__('Map Search  Enable', 'essential-real-estate'),
+			                'param_name' => 'map_search_enable',
+			                'description' => __('Show map and search properties with form and show result by map', 'essential-real-estate'),
+			                'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'search_styles', 'value' => array('style-mini-line', 'style-default', 'style-default-small'))
+		                ),
+		                array(
+			                'type' => 'dropdown',
+			                'heading' => esc_html__('Color Scheme', 'essential-real-estate'),
+			                'param_name' => 'color_scheme',
+			                'value' => array(
+				                esc_html__('Dark', 'essential-real-estate') => 'color-dark',
+				                esc_html__('Light', 'essential-real-estate') => 'color-light'
+			                ),
+			                'std' => 'color-light',
+			                'edit_field_class' => 'vc_col-sm-6 vc_column'
+		                ),
+		                array(
+			                'type' => 'textfield',
+			                'heading' => __('Extra class name', 'essential-real-estate'),
+			                'param_name' => 'el_class',
+			                'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+		                ),
+	                )
                 )
             ));
             vc_map(array(
@@ -1114,178 +1120,183 @@ if (!class_exists('ERE_Vc_map')) {
                 'base' => 'ere_property_search_map',
                 'icon' => 'fa fa-search',
                 'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
-                'params' => array(
-                    array(
-                        'type' => 'checkbox',
-                        'heading' => esc_html__('Show status tab', 'essential-real-estate'),
-                        'description' => __('Select property status field like tab.', 'essential-real-estate'),
-                        'param_name' => 'show_status_tab',
-                        'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'status_enable',
-                        'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'type_enable',
-                        'value' => array(esc_html__('Type', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
+                'params' => array_merge(
 	                array(
-		                'type' => 'checkbox',
-		                'param_name' => 'keyword_enable',
-		                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
-		                'edit_field_class' => 'vc_col-sm-6 vc_column',
-		                'std' => 'true',
+		                array(
+			                'type' => 'checkbox',
+			                'heading' => esc_html__('Show status tab', 'essential-real-estate'),
+			                'description' => __('Select property status field like tab.', 'essential-real-estate'),
+			                'param_name' => 'show_status_tab',
+			                'value' => array(esc_html__('Yes', 'essential-real-estate') => 'true'),
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'status_enable',
+			                'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'type_enable',
+			                'value' => array(esc_html__('Type', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'keyword_enable',
+			                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'title_enable',
+			                'value' => array(esc_html__('Title', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'address_enable',
+			                'value' => array(esc_html__('Address', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'country_enable',
+			                'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'state_enable',
+			                'value' => array(esc_html__('Province / State', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'city_enable',
+			                'value' => array(esc_html__('City / Town', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'neighborhood_enable',
+			                'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'bedrooms_enable',
+			                'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'bathrooms_enable',
+			                'value' => array(esc_html__('Bathrooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'price_enable',
+			                'value' => array(esc_html__('Price', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'price_is_slider',
+			                'value' => array(esc_html__('Show Slider for Price?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'price_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'area_enable',
+			                'value' => array(esc_html__('Size', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'area_is_slider',
+			                'value' => array(esc_html__('Show Slider for Size?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'area_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'land_area_enable',
+			                'value' => array(esc_html__('Land Area', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'land_area_is_slider',
+			                'value' => array(esc_html__('Show Slider for Land Area?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'land_area_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'label_enable',
+			                'value' => array(esc_html__('Label', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'garage_enable',
+			                'value' => array(esc_html__('Number Garage', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'property_identity_enable',
+			                'value' => array(esc_html__('Property ID', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
 	                ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'title_enable',
-                        'value' => array(esc_html__('Title', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'address_enable',
-                        'value' => array(esc_html__('Address', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'country_enable',
-                        'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'state_enable',
-                        'value' => array(esc_html__('Province / State', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'city_enable',
-                        'value' => array(esc_html__('City / Town', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'neighborhood_enable',
-                        'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'bedrooms_enable',
-                        'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'bathrooms_enable',
-                        'value' => array(esc_html__('Bathrooms', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'price_enable',
-                        'value' => array(esc_html__('Price', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'price_is_slider',
-                        'value' => array(esc_html__('Show Slider for Price?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'price_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'area_enable',
-                        'value' => array(esc_html__('Size', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'area_is_slider',
-                        'value' => array(esc_html__('Show Slider for Size?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'area_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'land_area_enable',
-                        'value' => array(esc_html__('Land Area', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'land_area_is_slider',
-                        'value' => array(esc_html__('Show Slider for Land Area?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'land_area_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'label_enable',
-                        'value' => array(esc_html__('Label', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'garage_enable',
-                        'value' => array(esc_html__('Number Garage', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'property_identity_enable',
-                        'value' => array(esc_html__('Property ID', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'other_features_enable',
-                        'value' => array(esc_html__('Other Features', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'show_advanced_search_btn',
-                        'value' => array(esc_html__('Show Advanced Search Button', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'textfield',
-                        'heading' => esc_html__('Items Amount', 'essential-real-estate'),
-                        'param_name' => 'item_amount',
-                        'std' => '18',
-                        'edit_field_class' => 'vc_col-sm-6 vc_column'
-                    ),
-                    array(
-                        'type' => 'textfield',
-                        'heading' => esc_html__('Marker Property Image Size', 'essential-real-estate'),
-                        'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 100x100 (Not Include Unit, Space)).', 'essential-real-estate'),
-                        'param_name' => 'marker_image_size',
-                        'std' => '100x100',
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'textfield',
-                        'heading' => __('Extra class name', 'essential-real-estate'),
-                        'param_name' => 'el_class',
-                        'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
-                    ),
+	                $this->vc_map_add_additions_search_form_fields(),
+	                array(
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'other_features_enable',
+			                'value' => array(esc_html__('Other Features', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'show_advanced_search_btn',
+			                'value' => array(esc_html__('Show Advanced Search Button', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'textfield',
+			                'heading' => esc_html__('Items Amount', 'essential-real-estate'),
+			                'param_name' => 'item_amount',
+			                'std' => '18',
+			                'edit_field_class' => 'vc_col-sm-6 vc_column'
+		                ),
+		                array(
+			                'type' => 'textfield',
+			                'heading' => esc_html__('Marker Property Image Size', 'essential-real-estate'),
+			                'description' => esc_html__('Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 100x100 (Not Include Unit, Space)).', 'essential-real-estate'),
+			                'param_name' => 'marker_image_size',
+			                'std' => '100x100',
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'textfield',
+			                'heading' => __('Extra class name', 'essential-real-estate'),
+			                'param_name' => 'el_class',
+			                'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+		                ),
+	                )
                 )
             ));
             vc_map(array(
@@ -1293,180 +1304,187 @@ if (!class_exists('ERE_Vc_map')) {
                 'base' => 'ere_property_advanced_search',
                 'icon' => 'fa fa-search',
                 'category' => esc_html__('ERE Shortcode', 'essential-real-estate'),
-                'params' => array(
-                    array(
-                        'type' => 'dropdown',
-                        'heading' => esc_html__('Layout Style', 'essential-real-estate'),
-                        'param_name' => 'layout',
-                        'value' => array(
-                            esc_html__('Status As Tab', 'essential-real-estate') => 'tab',
-                            esc_html__('Status As Dropdown', 'essential-real-estate') => 'dropdown',
-                        ),
-                    ),
-                    array(
-                        'type' => 'dropdown',
-                        'heading' => esc_html__('Column', 'essential-real-estate'),
-                        'param_name' => 'column',
-                        'value' => array(
-                            esc_html__('1', 'essential-real-estate') => '1',
-                            esc_html__('2', 'essential-real-estate') => '2',
-                            esc_html__('3', 'essential-real-estate') => '3',
-                            esc_html__('4', 'essential-real-estate') => '4'
-                        ),
-                        'std' => '3',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'status_enable',
-                        'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'type_enable',
-                        'value' => array(esc_html__('Type', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
+                'params' => array_merge(
 	                array(
-		                'type' => 'checkbox',
-		                'param_name' => 'keyword_enable',
-		                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
-		                'edit_field_class' => 'vc_col-sm-6 vc_column',
-		                'std' => 'true',
+		                array(
+			                'type' => 'dropdown',
+			                'heading' => esc_html__('Layout Style', 'essential-real-estate'),
+			                'param_name' => 'layout',
+			                'value' => array(
+				                esc_html__('Status As Tab', 'essential-real-estate') => 'tab',
+				                esc_html__('Status As Dropdown', 'essential-real-estate') => 'dropdown',
+			                ),
+		                ),
+		                array(
+			                'type' => 'dropdown',
+			                'heading' => esc_html__('Column', 'essential-real-estate'),
+			                'param_name' => 'column',
+			                'value' => array(
+				                esc_html__('1', 'essential-real-estate') => '1',
+				                esc_html__('2', 'essential-real-estate') => '2',
+				                esc_html__('3', 'essential-real-estate') => '3',
+				                esc_html__('4', 'essential-real-estate') => '4'
+			                ),
+			                'std' => '3',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'status_enable',
+			                'value' => array(esc_html__('Status', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'type_enable',
+			                'value' => array(esc_html__('Type', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'keyword_enable',
+			                'value' => array(esc_html__('Keyword', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'title_enable',
+			                'value' => array(esc_html__('Title', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'address_enable',
+			                'value' => array(esc_html__('Address', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'country_enable',
+			                'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'state_enable',
+			                'value' => array(esc_html__('Province / State', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'city_enable',
+			                'value' => array(esc_html__('City / Town', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'neighborhood_enable',
+			                'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'bedrooms_enable',
+			                'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'bathrooms_enable',
+			                'value' => array(esc_html__('Bathrooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'price_enable',
+			                'value' => array(esc_html__('Price', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'std' => 'true',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'price_is_slider',
+			                'value' => array(esc_html__('Show Slider for Price?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'price_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'area_enable',
+			                'value' => array(esc_html__('Size', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'area_is_slider',
+			                'value' => array(esc_html__('Show Slider for Size?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'area_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'land_area_enable',
+			                'value' => array(esc_html__('Land Area', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'land_area_is_slider',
+			                'value' => array(esc_html__('Show Slider for Land Area?', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+			                'dependency' => array('element' => 'land_area_enable', 'value' => 'true')
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'label_enable',
+			                'value' => array(esc_html__('Label', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'garage_enable',
+			                'value' => array(esc_html__('Number Garage', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'property_identity_enable',
+			                'value' => array(esc_html__('Property ID', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+
 	                ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'title_enable',
-                        'value' => array(esc_html__('Title', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'address_enable',
-                        'value' => array(esc_html__('Address', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'country_enable',
-                        'value' => array(esc_html__('Country', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'state_enable',
-                        'value' => array(esc_html__('Province / State', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'city_enable',
-                        'value' => array(esc_html__('City / Town', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'neighborhood_enable',
-                        'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'bedrooms_enable',
-                        'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'bathrooms_enable',
-                        'value' => array(esc_html__('Bathrooms', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'price_enable',
-                        'value' => array(esc_html__('Price', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'std' => 'true',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'price_is_slider',
-                        'value' => array(esc_html__('Show Slider for Price?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'price_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'area_enable',
-                        'value' => array(esc_html__('Size', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'area_is_slider',
-                        'value' => array(esc_html__('Show Slider for Size?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'area_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'land_area_enable',
-                        'value' => array(esc_html__('Land Area', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'land_area_is_slider',
-                        'value' => array(esc_html__('Show Slider for Land Area?', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                        'dependency' => array('element' => 'land_area_enable', 'value' => 'true')
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'label_enable',
-                        'value' => array(esc_html__('Label', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'garage_enable',
-                        'value' => array(esc_html__('Number Garage', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'property_identity_enable',
-                        'value' => array(esc_html__('Property ID', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'checkbox',
-                        'param_name' => 'other_features_enable',
-                        'value' => array(esc_html__('Other Features', 'essential-real-estate') => 'true'),
-                        'edit_field_class' => 'vc_col-sm-6 vc_column',
-                    ),
-                    array(
-                        'type' => 'dropdown',
-                        'heading' => esc_html__('Color Scheme', 'essential-real-estate'),
-                        'param_name' => 'color_scheme',
-                        'value' => array(
-                            esc_html__('Dark', 'essential-real-estate') => 'color-dark',
-                            esc_html__('Light', 'essential-real-estate') => 'color-light'
-                        ),
-                        'std' => 'color-light',
-                    ),
-                    array(
-                        'type' => 'textfield',
-                        'heading' => __('Extra class name', 'essential-real-estate'),
-                        'param_name' => 'el_class',
-                        'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
-                    ),
+	                $this->vc_map_add_additions_search_form_fields(),
+	                array(
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'other_features_enable',
+			                'value' => array(esc_html__('Other Features', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'dropdown',
+			                'heading' => esc_html__('Color Scheme', 'essential-real-estate'),
+			                'param_name' => 'color_scheme',
+			                'value' => array(
+				                esc_html__('Dark', 'essential-real-estate') => 'color-dark',
+				                esc_html__('Light', 'essential-real-estate') => 'color-light'
+			                ),
+			                'std' => 'color-light',
+		                ),
+		                array(
+			                'type' => 'textfield',
+			                'heading' => __('Extra class name', 'essential-real-estate'),
+			                'param_name' => 'el_class',
+			                'description' => esc_html__('Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate'),
+		                ),
+	                )
                 )
+
             ));
 
             vc_map(array(
@@ -1898,6 +1916,22 @@ if (!class_exists('ERE_Vc_map')) {
                 'std' => '',
                 'description' => sprintf(esc_html__('Enter %s by names to narrow output.', 'essential-real-estate'), esc_html($heading))
             );
+        }
+
+        private function vc_map_add_additions_search_form_fields(){
+	        $config = array();
+	        $additional_fields = ere_get_search_additional_fields();
+	        foreach ($additional_fields as $k => $v) {
+		        $config[] = array(
+			        'type' => 'checkbox',
+			        'param_name' => "{$k}_enable",
+			        'value' => array($v => 'true'),
+			        'edit_field_class' => 'vc_col-sm-6 vc_column',
+			        'std' => '',
+		        );
+	        }
+	        return $config;
+
         }
     }
 }

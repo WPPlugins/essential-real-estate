@@ -1426,10 +1426,11 @@ if (!function_exists('ere_render_additional_fields')) {
                     if (in_array($id,array('property_price_short','property_price_prefix','property_price_postfix','property_price_on_call','property_size','property_land','property_rooms','property_bedrooms','property_bathrooms','property_garage','property_garage_size','property_year','property_identity','additional_features','property_featured','property_address','property_zip','property_location','floors_enable','floors','property_images','property_attachments','property_video_url','property_video_image','property_virtual_tour_type','property_virtual_tour','property_image_360','agent_display_option','property_agent','property_other_contact_name','property_other_contact_mail','property_other_contact_phone','property_other_contact_description','private_note'))) {
                         $id = 'additional_detail__' . $id;
                     }
+
                     $config = array(
                         'title' => $field['label'],
                         'id' => $meta_prefix . $id,
-                        'type' => $type,
+                        'type' => $type
                     );
                     $first_opt = '';
                     switch ($type) {
@@ -1460,6 +1461,107 @@ if (!function_exists('ere_render_additional_fields')) {
         return $configs;
     }
 }
+
+if (!function_exists('ere_get_search_additional_fields')) {
+	function ere_get_search_additional_fields() {
+		$additional_fields = ere_get_option('additional_fields');
+		$search_builtIn_fields =  ere_get_search_builtIn_fields();
+		$configs = array();
+		if ($additional_fields && is_array($additional_fields)) {
+			foreach ($additional_fields as $key => $field) {
+				if ((isset($field['label']) && !empty($field['label'])) && (isset($field['is_search']) && $field['is_search'] === 'on')) {
+					$id = isset($field['id']) && !empty($field['id'])
+						? $field['id']
+						: sanitize_title($field['label']);
+					if (in_array($id,$search_builtIn_fields)) {
+						$id = 'additional_detail__' . $id;
+					}
+
+					$configs[$id] = $field['label'];
+				}
+			}
+		}
+		return $configs;
+	}
+}
+
+if (!function_exists('ere_get_search_additional_field')) {
+	function ere_get_search_additional_field($key) {
+		$additional_fields = ere_get_option('additional_fields');
+		$search_builtIn_fields =  ere_get_search_builtIn_fields();
+		if ($additional_fields && is_array($additional_fields)) {
+			foreach ($additional_fields as $k => $field) {
+				$id = isset($field['id']) && !empty($field['id'])
+					? $field['id']
+					: sanitize_title($field['label']);
+
+				if (in_array($id,$search_builtIn_fields)) {
+					$id = 'additional_detail__' . $id;
+				}
+
+				if (($id === $key) && (isset($field['is_search']) && $field['is_search'] === 'on')) {
+					$field['id'] = $id;
+					return $field;
+				}
+			}
+		}
+		return false;
+	}
+}
+
+if(!function_exists('ere_get_search_builtIn_fields')) {
+	function ere_get_search_builtIn_fields() {
+		return apply_filters('ere_search_builtIn_fields',array(
+			'keyword',
+			'property_status',
+			'property_type',
+			'property_title',
+			'property_address',
+			'property_country',
+			'property_state',
+			'property_city',
+			'property_neighborhood',
+			'property_bedrooms',
+			'property_bathrooms',
+			'property_price',
+			'property_size',
+			'property_land',
+			'property_label',
+			'property_garage',
+			'property_identity',
+			'property_feature',
+		));
+	}
+}
+
+if (!function_exists('ere_get_search_form_fields_config')) {
+	function ere_get_search_form_fields_config() {
+		$config =  array(
+			'keyword' => esc_html__('Keyword', 'essential-real-estate'),
+			'property_status' => esc_html__('Status', 'essential-real-estate'),
+			'property_type' => esc_html__('Type', 'essential-real-estate'),
+			'property_title' => esc_html__('Title', 'essential-real-estate'),
+			'property_address' => esc_html__('Address', 'essential-real-estate'),
+			'property_country' => esc_html__('Country', 'essential-real-estate'),
+			'property_state' => esc_html__('Province / State', 'essential-real-estate'),
+			'property_city' => esc_html__('City / Town', 'essential-real-estate'),
+			'property_neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
+			'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
+			'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
+			'property_price' => esc_html__('Price', 'essential-real-estate'),
+			'property_size' => esc_html__('Size', 'essential-real-estate'),
+			'property_land' => esc_html__('Land Area', 'essential-real-estate'),
+			'property_label' => esc_html__('Label', 'essential-real-estate'),
+			'property_garage' => esc_html__('Garage', 'essential-real-estate'),
+			'property_identity' => esc_html__('Property ID', 'essential-real-estate'),
+			'property_feature' => esc_html__('Other Features', 'essential-real-estate'),
+		);
+		$additional_fields = ere_get_search_additional_fields();
+		$config = wp_parse_args($additional_fields,$config);
+		return apply_filters('get_search_form_fields_config',$config);
+	}
+}
+
 if ( ! function_exists('ere_server_protocol') ) {
 
     function ere_server_protocol() {

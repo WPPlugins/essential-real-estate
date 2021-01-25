@@ -457,6 +457,35 @@ if (!empty($features)) {
     }
 }
 
+$additional_fields = ere_get_search_additional_fields();
+foreach ($additional_fields as $id => $title) {
+	$field = ere_get_search_additional_field($id);
+	if ($field === false) {
+		continue;
+	}
+	$field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
+	$field_value = isset($_GET[$id]) ? ere_clean( wp_unslash( $_GET[$id] ) ) : '';
+	if (!empty($field_value)) {
+		if ($field_type === 'checkbox_list') {
+			$meta_query[]      = array(
+				'key'     => ERE_METABOX_PREFIX . $id,
+				'value'   => $field_value,
+				'type'    => 'CHAR',
+				'compare' => 'LIKE',
+			);
+		} else {
+			$meta_query[]      = array(
+				'key'     => ERE_METABOX_PREFIX . $id,
+				'value'   => $field_value,
+				'type'    => 'CHAR',
+				'compare' => '=',
+			);
+		}
+		$parameters .= sprintf( sprintf( '%s: <strong>%s</strong>; ',$title , $field_value ));
+	}
+}
+
+
 
 $meta_count = count($meta_query);
 if ($meta_count > 0 || !empty($keyword_array)) {
@@ -483,6 +512,9 @@ if ($tax_count > 0) {
         $tax_query
     );
 }
+
+
+
 $data       = new WP_Query( $args );
 $search_query=$args;
 $total_post = $data->found_posts;

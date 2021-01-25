@@ -83,11 +83,10 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 $(this).parent().find('button').removeClass('active');
                 $(this).addClass('active');
             });
-
             $('select[name="type"], select[name="bedrooms"],select[name="bathrooms"] , ' +
                 'select[name="garage"], select[name="label"],input[name="address"],input[name="title"],input[name="property_identity"], ' +
                 'select[name="min-price"], select[name="max-price"],select[name="min-area"], select[name="max-area"],select[name="min-land-area"], select[name="min-land-area"], ' +
-                'select[name="city"], select[name="country"], select[name="state"], select[name="neighborhood"]', css_class_wrap).on('change', function () {
+                'select[name="city"], select[name="country"], select[name="state"], select[name="neighborhood"], .ere-custom-search-field-select', css_class_wrap).on('change', function () {
                 ERE_Property_Map_Search.search_on_change();
             });
             $('input[name="other_features"]', css_class_wrap).on('change', function () {
@@ -532,34 +531,42 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     markers.push(marker);
                 });
             };
+
+            var _data =  {
+                'action': 'ere_property_search_ajax',
+                'title': title,
+                'address': address,
+                'country': country,
+                'state': state,
+                'city': city,
+                'neighborhood': neighborhood,
+                'type': type,
+                'status': status,
+                'bedrooms': bedrooms,
+                'bathrooms': bathrooms,
+                'min_price': min_price,
+                'max_price': max_price,
+                'min_area': min_area,
+                'max_area': max_area,
+                'label': label,
+                'garage': garage,
+                'min_land_area': min_land_area,
+                'max_land_area': max_land_area,
+                'property_identity': property_identity,
+                'features': features,
+                'search_type': search_type,
+                'ere_security_search_map': ere_security_search_map
+            };
+
+            $('.ere-custom-search-field',search_form).each(function () {
+                _data[$(this).attr('name')] = $(this).val();
+
+            });
+
             $.ajax({
                 dataType: 'json',
                 url: ajax_url,
-                data: {
-                    'action': 'ere_property_search_ajax',
-                    'title': title,
-                    'address': address,
-                    'country': country,
-                    'state': state,
-                    'city': city,
-                    'neighborhood': neighborhood,
-                    'type': type,
-                    'status': status,
-                    'bedrooms': bedrooms,
-                    'bathrooms': bathrooms,
-                    'min_price': min_price,
-                    'max_price': max_price,
-                    'min_area': min_area,
-                    'max_area': max_area,
-                    'label': label,
-                    'garage': garage,
-                    'min_land_area': min_land_area,
-                    'max_land_area': max_land_area,
-                    'property_identity': property_identity,
-                    'features': features,
-                    'search_type': search_type,
-                    'ere_security_search_map': ere_security_search_map
-                },
+                data: _data,
                 beforeSend: function () {
                     map_result_content.parents('div.ere-search-properties-map').find('#ere-map-loading').fadeIn();
                 },
