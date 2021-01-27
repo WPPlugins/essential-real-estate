@@ -191,7 +191,13 @@
                 property_land = ere_property_steps_vars.property_land,
                 property_garage = ere_property_steps_vars.property_garage,
                 property_year = ere_property_steps_vars.property_year,
-                property_address = ere_property_steps_vars.property_address;
+                property_address = ere_property_steps_vars.property_address,
+                property_country = ere_property_steps_vars.property_country,
+                state = ere_property_steps_vars.state,
+                city = ere_property_steps_vars.city,
+                neighborhood = ere_property_steps_vars.neighborhood,
+                postal_code = ere_property_steps_vars.postal_code;
+
             this.$form.validate({
                 ignore: ":hidden", // any children of hidden desc are ignored
                 errorElement: "div", // wrap error elements in span not label
@@ -272,6 +278,21 @@
                     },
                     property_map_address: {
                         required: this.checkFieldRequired(property_address)
+                    },
+                    property_country : {
+                        required: this.checkFieldRequired(property_country)
+                    },
+                    administrative_area_level_1: {
+                        required: this.checkFieldRequired(state)
+                    },
+                    locality: {
+                        required: this.checkFieldRequired(city)
+                    },
+                    neighborhood: {
+                        required: this.checkFieldRequired(neighborhood)
+                    },
+                    postal_code: {
+                        required: this.checkFieldRequired(postal_code)
                     }
                 },
                 messages: {
@@ -290,7 +311,12 @@
                     property_price_postfix: "",
                     property_land: "",
                     property_garage: "",
-                    property_year: ""
+                    property_year: "",
+                    property_country: '',
+                    administrative_area_level_1: '',
+                    locality : '',
+                    neighborhood: '',
+                    postal_code : ''
                 },
                 submitHandler: function (form) {
                     form.submit();

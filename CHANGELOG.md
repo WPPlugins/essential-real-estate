@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.4.0 - January 27, 2021
+* Update required fields in page submit property 
+
 #### 3.3.9 - January 25, 2021
 * Update search custom fields 
 

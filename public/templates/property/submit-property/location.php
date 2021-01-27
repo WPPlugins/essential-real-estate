@@ -34,7 +34,7 @@ wp_enqueue_script('select2_js');
         <?php if (!in_array("country", $hide_property_fields)) { ?>
             <div class="col-sm-4 submit_country_field">
                 <div class="form-group ere-loading-ajax-wrap">
-                    <label for="country"><?php esc_html_e('Country', 'essential-real-estate'); ?></label>
+                    <label for="country"><?php echo esc_html__('Country', 'essential-real-estate') . ere_required_field('country'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="property_country" id="country" class="ere-property-country-ajax form-control">
                             <?php
@@ -54,7 +54,7 @@ wp_enqueue_script('select2_js');
         <?php if (!in_array("state", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group ere-loading-ajax-wrap">
-                    <label for="administrative_area_level_1"><?php esc_html_e('Province / State', 'essential-real-estate'); ?></label>
+                    <label for="administrative_area_level_1"><?php echo  esc_html__('Province / State', 'essential-real-estate') . ere_required_field('state'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="administrative_area_level_1" id="administrative_area_level_1" class="ere-property-state-ajax form-control">
                             <?php ere_get_taxonomy('property-state', true); ?>
@@ -68,7 +68,7 @@ wp_enqueue_script('select2_js');
         <?php if (!in_array("city", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group ere-loading-ajax-wrap">
-                    <label for="city"><?php esc_html_e('City / Town', 'essential-real-estate'); ?></label>
+                    <label for="city"><?php echo esc_html__('City / Town', 'essential-real-estate') . ere_required_field('city'); ?></label>
                     <?php if ($location_dropdowns == 1) {?>
                         <select name="locality" id="city" class="ere-property-city-ajax form-control">
                             <?php ere_get_taxonomy_slug('property-city',$default_city); ?>
@@ -82,7 +82,7 @@ wp_enqueue_script('select2_js');
         <?php if (!in_array("neighborhood", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group ere-loading-ajax-wrap">
-                    <label for="neighborhood"><?php esc_html_e('Neighborhood', 'essential-real-estate'); ?></label>
+                    <label for="neighborhood"><?php echo esc_html__('Neighborhood', 'essential-real-estate') . ere_required_field('neighborhood'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
                         <select name="neighborhood" id="neighborhood" class="ere-property-neighborhood-ajax form-control">
                             <?php ere_get_taxonomy('property-neighborhood', true); ?>
@@ -96,7 +96,7 @@ wp_enqueue_script('select2_js');
         <?php if (!in_array("postal_code", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="zip"><?php esc_html_e('Postal Code / Zip', 'essential-real-estate'); ?></label>
+                    <label for="zip"><?php echo  esc_html__('Postal Code / Zip', 'essential-real-estate') . ere_required_field('postal_code') ; ?></label>
                     <input type="text" class="form-control" name="postal_code" id="zip">
                 </div>
             </div>

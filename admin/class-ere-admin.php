@@ -2484,6 +2484,11 @@ if (!class_exists('ERE_Admin')) {
                                         'property_garage' => esc_html__('Garages', 'essential-real-estate'),
                                         'property_year' => esc_html__('Year Built', 'essential-real-estate'),
                                         'property_map_address' => esc_html__('Address', 'essential-real-estate'),
+	                                    'country' => esc_html__('Country', 'essential-real-estate'),
+	                                    'state' => esc_html__('Province / State', 'essential-real-estate'),
+	                                    'city' => esc_html__('City / Town', 'essential-real-estate'),
+	                                    'neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
+	                                    'postal_code' => esc_html__('Postal code', 'essential-real-estate'),
                                     ),
                                     'value_inline' => false,
                                     'default' => array(

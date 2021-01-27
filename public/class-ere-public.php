@@ -236,6 +236,13 @@ if (!class_exists('ERE_Public')) {
                 'property_garage' => in_array("property_garage", $property_req_fields),
                 'property_year' => in_array("property_year", $property_req_fields),
                 'property_address' => in_array("property_map_address", $property_req_fields),
+                'property_country' => in_array("country", $property_req_fields),
+                'state' => in_array("state", $property_req_fields),
+                'city' => in_array("city", $property_req_fields),
+	            'neighborhood' => in_array("neighborhood", $property_req_fields),
+                'postal_code' => in_array("postal_code", $property_req_fields),
+
+
             ));
             //Payment
             wp_register_script(ERE_PLUGIN_PREFIX . 'payment', ERE_PLUGIN_URL . 'public/assets/js/payment/ere-payment' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);

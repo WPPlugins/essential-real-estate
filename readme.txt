@@ -3,8 +3,8 @@ Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 5.5
-Stable tag: 3.3.9
+Tested up to: 5.6
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ FREE plugins but already all PREMIUM FEATURES.
 = Demo with premium theme =
 * Click [Create Demo](http://sandbox.g5plus.net/beyot/) to create temporary website.
 
+> You can [View demo or buy Homeid WP theme](https://themeforest.net/item/homeid-real-estate-wordpress-theme/30203159?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_homeid).
 > You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot).
 > You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693).
 > You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_benaa).
@@ -98,6 +99,8 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 3.4.0 =
+* Update required fields in page submit property
 = 3.3.9 =
 * Update search custom fields
 
