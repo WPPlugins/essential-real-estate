@@ -210,8 +210,6 @@
 		}
 	};
 	$(document).ready(function () {
-		if (!$('body').hasClass('elementor-editor-active')) {
-			ERE_property_gallery.init();
-		}
+		ERE_property_gallery.init();
 	});
 })(jQuery);

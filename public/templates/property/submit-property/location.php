@@ -12,15 +12,14 @@ global $hide_property_fields;
 $location_dropdowns = ere_get_option('location_dropdowns', 1);
 $default_country = ere_get_option('default_country', 'US');
 $default_city = ere_get_option('default_city', '');
-$googlemap_coordinate_default = ere_get_option('googlemap_coordinate_default', '-33.868419,151.193245');
-list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlemap_coordinate_default,',')) ? explode( ',', $googlemap_coordinate_default ) : array('', '');
+wp_enqueue_style( 'select2_css');
+wp_enqueue_script('select2_js');
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Property Location', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="property-fields property-location">
-        <div class="row">
+    <div class="property-fields property-location row">
         <?php if (!in_array("property_map_address", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
@@ -41,7 +40,7 @@ list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlem
                             <?php
                             $countries = ere_get_selected_countries();
                             foreach ($countries as $key => $country):
-                                echo '<option ' . selected($default_country, $key, false) . ' value="' . esc_attr($key)  . '">' . esc_html($country)  . '</option>';
+                                echo '<option ' . selected($default_country, $key, false) . ' value="' . $key . '">' . $country . '</option>';
                             endforeach;
                             ?>
                         </select>
@@ -103,14 +102,13 @@ list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlem
             </div>
         <?php } ?>
     </div>
-    </div>
+
 </div>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Google Map Location', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="property-fields property-location">
-        <div class="row">
+    <div class="property-fields property-location row">
         <div class="col-sm-9">
             <div class="map_canvas" id="map" style="height: 300px">
             </div>
@@ -119,11 +117,11 @@ list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlem
         <div class="col-sm-3 xs-mg-top-30">
             <div class="form-group">
                 <label for="latitude"><?php esc_html_e('Google Maps latitude', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="lat" id="latitude" value="<?php echo esc_attr($lat); ?>">
+                <input type="text" class="form-control" name="lat" id="latitude">
             </div>
             <div class="form-group">
                 <label for="longitude"><?php esc_html_e('Google Maps longitude', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="lng" id="longitude" value="<?php echo esc_attr($long); ?>">
+                <input type="text" class="form-control" name="lng" id="longitude">
             </div>
             <div class="form-group">
                 <input id="find" type="button" class="btn btn-primary btn-block" title="<?php esc_attr_e('Place the pin the address above', 'essential-real-estate'); ?>"
@@ -131,7 +129,6 @@ list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlem
                 <a id="reset" href="#"
                    style="display:none;"><?php esc_html_e('Reset Marker', 'essential-real-estate'); ?></a>
             </div>
-        </div>
         </div>
     </div>
 </div>

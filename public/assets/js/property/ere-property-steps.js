@@ -212,19 +212,17 @@
                 highlight: function (element, errorClass, validClass) {
                     var elem = $(element);
                     if (elem.hasClass("select2-hidden-accessible")) {
-                        elem.parent().find('.select2-container').addClass(errorClass).removeClass(validClass);
+                        elem.parent().find('.select2-container').addClass(errorClass);
                     } else {
-                        elem.addClass(errorClass).removeClass(validClass);
-                        //elem.closest('.form-group').addClass(errorClass);
+                        elem.addClass(errorClass);
                     }
                 },
                 unhighlight: function (element, errorClass, validClass) {
                     var elem = $(element);
                     if (elem.hasClass("select2-hidden-accessible")) {
-                        elem.parent().find('.select2-container').removeClass(errorClass).addClass(validClass);
+                        elem.parent().find('.select2-container').removeClass(errorClass);
                     } else {
-                        elem.removeClass(errorClass).addClass(validClass);
-                        //elem.closest('.form-group').removeClass(errorClass).addClass(validClass);
+                        elem.removeClass(errorClass);
                     }
                 },
                 rules: {
@@ -233,7 +231,7 @@
                     },
                     property_price_short: {
                         required: this.checkFieldRequired(property_price_short),
-                       // number: true
+                        number: true
                     },
                     'property_type[]': {
                         required: this.checkFieldRequired(property_type)
@@ -330,22 +328,6 @@
                     elem.parent().find('.select2-container').addClass('error');
                 } else {
                     elem.parent().find('.select2-container').removeClass('error');
-                }
-            });
-
-            $('[data-toggle="ere-property-additional-field-required"]').each(function () {
-                var name = $(this).attr('data-name');
-                if (name === undefined) {
-                    name = $(this).attr('name');
-                }
-                var $element = $('[name="'+ name +'"]');
-                if ($element.length > 0) {
-                    $element.rules('add',{
-                        required: true,
-                        messages: {
-                            required: '',
-                        }
-                    });
                 }
             });
         },

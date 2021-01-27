@@ -7,7 +7,6 @@
 				var $this = $(this),
 					invoice_id = $this.data('invoice-id'),
 					ajax_url = $this.data('ajax-url'),
-					nonce = $this.data('nonce'),
 					invoice_print_window = window.open('', 'Invoice Print Window', 'scrollbars=0,menubar=0,resizable=1,width=991 ,height=800');
 				$.ajax({
 					type: 'POST',
@@ -15,7 +14,6 @@
 					data: {
 						'action': 'ere_invoice_print_ajax',
 						'invoice_id': invoice_id,
-						'nonce' : nonce,
 						'isRTL': $('body').hasClass('rtl') ? 'true' : 'false'
 					},
 					success: function (html) {

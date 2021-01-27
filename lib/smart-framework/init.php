@@ -24,7 +24,7 @@ if (!class_exists('GSF_Framework_Init')) {
         }
 
         public function init() {
-            add_action('after_setup_theme',array($this,'setup_framework'));
+            add_action('plugins_loaded', array($this,'setup_framework'), 0);
         }
 
         public function setup_framework() {

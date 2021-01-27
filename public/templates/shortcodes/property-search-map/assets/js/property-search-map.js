@@ -1,10 +1,10 @@
-var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
+var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
 (function ($) {
     'use strict';
-    var ajax_url = ''; // ere_search_map_vars.ajax_url;
-    var price_is_slider = ''; // ere_search_map_vars.price_is_slider;
-    var item_amount = ''; // ere_search_map_vars.item_amount;
-    var marker_image_size = '';// ere_search_map_vars.marker_image_size;
+    var ajax_url = ere_search_map_vars.ajax_url;
+    var price_is_slider = ere_search_map_vars.price_is_slider;
+    var item_amount = ere_search_map_vars.item_amount;
+    var marker_image_size = ere_search_map_vars.marker_image_size;
     var css_class_wrap = '.ere-search-map-properties';
     var handle = true;
     var ere_map;
@@ -14,27 +14,8 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
     if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
         is_mobile = true;
     }
-    ERE_Property_Search_Map = {
+    ERE_Property_Map_Search = {
         init: function () {
-            if ($(css_class_wrap).length === 0) {
-                return;
-            }
-
-	        if (typeof ($(css_class_wrap).data('options')) !== "undefined") {
-		        window['ere_search_map_vars'] = $(css_class_wrap).data('options');
-	        }
-
-	        if (typeof (ere_search_map_vars) === "undefined") {
-		        return;
-	        }
-
-
-            ajax_url = ere_search_map_vars.ajax_url;
-            price_is_slider = ere_search_map_vars.price_is_slider;
-            item_amount = ere_search_map_vars.item_amount;
-            marker_image_size = ere_search_map_vars.marker_image_size;
-
-
             var enable_filter_location=ere_search_map_vars.enable_filter_location;
             if(enable_filter_location=='1')
             {
@@ -47,15 +28,15 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
             this.full_screen();
             this.get_states_by_country();
             $(".ere-property-country-ajax", css_class_wrap).on('change', function () {
-                ERE_Property_Search_Map.get_states_by_country();
+                ERE_Property_Map_Search.get_states_by_country();
             });
             this.get_cities_by_state();
             $(".ere-property-state-ajax", css_class_wrap).on('change', function () {
-                ERE_Property_Search_Map.get_cities_by_state();
+                ERE_Property_Map_Search.get_cities_by_state();
             });
             this.get_neighborhoods_by_city();
             $(".ere-property-city-ajax", css_class_wrap).on('change', function () {
-                ERE_Property_Search_Map.get_neighborhoods_by_city();
+                ERE_Property_Map_Search.get_neighborhoods_by_city();
             });
             $('.btn-status-filter', css_class_wrap).on('click', function (e) {
                 e.preventDefault();
@@ -63,28 +44,44 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                 $(this).parent().find('input').val(status);
                 $(this).parent().find('button').removeClass('active');
                 $(this).addClass('active');
-                ERE_Property_Search_Map.change_price_on_status_change(status);
+                ERE_Property_Map_Search.change_price_on_status_change(status);
             });
             $('select[name="status"]', css_class_wrap).on('change', function (e) {
                 e.preventDefault();
                 var status = $(this).val();
-                ERE_Property_Search_Map.change_price_on_status_change(status);
+                ERE_Property_Map_Search.change_price_on_status_change(status);
             });
             this.execute_url_search();
             $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).on('register.again', function () {
                 $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).each(function () {
                     var slider_filter = $(this);
-                    ERE_Property_Search_Map.set_slider_filter(slider_filter);
+                    ERE_Property_Map_Search.set_slider_filter(slider_filter);
                 });
             });
             this.register_slider_filter();
             this.set_slider_value();
             this.property_map_paging();
             this.search_map('map_only');
+            $('.other-features-wrap .btn-other-features', css_class_wrap).on('click', function (event) {
+                event.preventDefault();
+                $('.other-features-list', css_class_wrap).slideToggle();
+                $(this).toggleClass('show');
+                if ($(this).hasClass('show') == true) {
+                    $('input[name="features-search"]', css_class_wrap).attr('value', '1');
+                    $(this).find('i').removeClass('fa-chevron-down');
+                    $(this).find('i').addClass('fa-chevron-up');
+                }
+                else {
+                    $('input[name="features-search"]', css_class_wrap).attr('value', '0');
+                    $(this).find('i').removeClass('fa-chevron-up');
+                    $(this).find('i').addClass('fa-chevron-down');
+                }
+                ERE_Property_Map_Search.search_map('map_and_content');
+            });
             $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).on('register.again', function () {
                 $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).each(function () {
                     var slider_filter = $(this);
-                    ERE_Property_Search_Map.set_slider_filter(slider_filter);
+                    ERE_Property_Map_Search.set_slider_filter(slider_filter);
                 });
             });
 
@@ -94,15 +91,15 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                 $(this).addClass('active');
             });
 
-            $('select[name="type"],select[name="rooms"], select[name="bedrooms"],select[name="bathrooms"] , ' +
+            $('select[name="type"], select[name="bedrooms"],select[name="bathrooms"] , ' +
                 'select[name="garage"], select[name="label"],input[name="keyword"],input[name="address"],input[name="title"],input[name="property_identity"], ' +
                 'select[name="min-price"], select[name="max-price"],select[name="min-area"], select[name="max-area"],select[name="min-land-area"], select[name="min-land-area"], ' +
                 'select[name="city"], select[name="country"], select[name="state"], select[name="neighborhood"], .ere-custom-search-field-select', css_class_wrap).on('change', function () {
-                ERE_Property_Search_Map.search_map('map_and_content');
+                ERE_Property_Map_Search.search_map('map_and_content');
             });
 
             $('input[name="other_features"]', css_class_wrap).on('change', function () {
-                ERE_Property_Search_Map.search_map('map_and_content');
+                ERE_Property_Map_Search.search_map('map_and_content');
             });
         },
         get_states_by_country: function () {
@@ -215,17 +212,16 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                     }
                 });
                 if (other_features !== '') {
-                    other_features = other_features.substring(0, other_features.length - 1);
+                    other_features = other_features.substring('0', other_features.length - 1);
                     search_field['other_features'] = other_features;
                 }
                 if (search_field !== []) {
                     for (var k in search_field) {
                         if (search_field.hasOwnProperty(k)) {
-                            query_string += k + "=" + encodeURIComponent(search_field[k]) + "&";
+                            query_string += k + "=" + search_field[k] + "&";
                         }
                     }
                 }
-
                 query_string = query_string.substring('0', query_string.length - 1);
                 window.location.href = search_url + query_string;
             });
@@ -276,14 +272,14 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                     $container.find('span.max-value').html(max_text);
                 },
                 stop: function (event, ui) {
-                    ERE_Property_Search_Map.search_map('map_and_content');
+                    ERE_Property_Map_Search.search_map('map_and_content');
                 }
             });
         },
         register_slider_filter: function () {
             $(".ere-sliderbar-filter", css_class_wrap).each(function () {
                 var slider_filter = $(this);
-                ERE_Property_Search_Map.set_slider_filter(slider_filter);
+                ERE_Property_Map_Search.set_slider_filter(slider_filter);
             });
         },
         set_slider_value: function () {
@@ -317,8 +313,8 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                 success: function (response) {
                     if (response.slide_html) {
                         $('.ere-sliderbar-price-wrap', css_class_wrap).html(response.slide_html);
-                        ERE_Property_Search_Map.register_slider_filter();
-                        ERE_Property_Search_Map.set_slider_value();
+                        ERE_Property_Map_Search.register_slider_filter();
+                        ERE_Property_Map_Search.set_slider_value();
                     }
                     else {
                         if (response.min_price_html) {
@@ -328,7 +324,7 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                             $('select[name="max-price"]', css_class_wrap).html(response.max_price_html);
                         }
                     }
-                    ERE_Property_Search_Map.search_map('map_and_content');
+                    ERE_Property_Map_Search.search_map('map_and_content');
                 }
             });
         },
@@ -371,7 +367,7 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                 $('a', $(this)).off('click').on('click', function (event) {
                     event.preventDefault();
                     var $this = $(this);
-                    ERE_Property_Search_Map.search_map('map_and_content', $this);
+                    ERE_Property_Map_Search.search_map('map_and_content', $this);
                 });
             });
         },
@@ -386,8 +382,8 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
             });
         },
         search_map: function (search_type, element) {
-            var country, city, state, neighborhood, keyword, title, area, status, type,rooms, bedrooms, bathrooms, min_price, max_price,
-                min_area, max_area, address, garage, features, label, min_land_area, max_land_area, property_identity;
+            var country, city, state, neighborhood, keyword, title, area, status, type, bedrooms, bathrooms, min_price, max_price,
+                min_area, max_area, address, garage, features, label, min_land_area, max_land_area, property_identity, features_enable;
             var search_form = $(css_class_wrap);
             var map_result = search_form.find('.ere-map-result').attr('id');
             keyword = search_form.find('input[name="keyword"]').val();
@@ -399,7 +395,6 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
             if (status == undefined) {
                 status = search_form.find('input[name="status"]').val();
             }
-            rooms = search_form.find('select[name="rooms"]').val();
             bedrooms = search_form.find('select[name="bedrooms"]').val();
             bathrooms = search_form.find('select[name="bathrooms"]').val();
             if ($('.ere-sliderbar-price', search_form).length) {
@@ -436,19 +431,16 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
             label = search_form.find('select[name="label"]').val();
             garage = search_form.find('select[name="garage"]').val();
             property_identity = search_form.find('input[name="property_identity"]').val();
-
-            features = '';
-            $('[name="other_features"]', search_form).each(function () {
-                var $this = $(this),
-                    value = $this.attr('value');
-                if ($this.is(':checked')) {
-                    features += value + ";";
+            features_enable = search_form.find('input[name="features-search"]').val();
+            if (features_enable == '1') {
+                features = '';
+                search_form.find('.other-features-list input[type=checkbox]:checked').each(function () {
+                    features += $(this).val() + ';';
+                });
+                if (features != '') {
+                    features = features.substring(0, features.length - 1);
                 }
-            });
-            if (features !== '') {
-                features = features.substring(0, features.length - 1);
             }
-
             var ere_security_search_map = $('#ere_security_search_map').val(),
                 map_result_content = $('#' + map_result);
             var marker_cluster = null,
@@ -565,6 +557,7 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
             }
 
 
+
             var _data =  {
                 'action': 'ere_property_search_map_ajax',
                 'keyword' : keyword,
@@ -576,7 +569,6 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                 'neighborhood': neighborhood,
                 'type': type,
                 'status': status,
-                'rooms': rooms,
                 'bedrooms': bedrooms,
                 'bathrooms': bathrooms,
                 'min_price': min_price,
@@ -619,10 +611,6 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                             $wrap.find('.title-result h2 .text-result').hide();
                             $wrap.find('.property-vertical-map-listing').hide();
                             $wrap.find('.property-search-map-paging-wrap').hide();
-                            if (window.matchMedia('(max-width: 991px)').matches) {
-                                var contentTop1 = $('.property-result-wrap').offset().top - 50;
-                                $('html,body').animate({scrollTop: +contentTop1 + 'px'}, 500);
-                            }
 
                         } else {
                             var $newElems = $('.property-item', data.property_html),
@@ -630,17 +618,15 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                             $property_content.css('opacity', 0);
                             $property_content.html($newElems);
                             ERE.set_item_effect($newElems, 'hide');
-                            if (window.matchMedia('(max-width: 991px)').matches) {
-                                var contentTop = $('.property-result-wrap').offset().top - 50;
-                                $('html,body').animate({scrollTop: +contentTop + 'px'}, 500);
-                            }
+                            var contentTop = $property_content.offset().top - 30;
+                            $('html,body').animate({scrollTop: +contentTop + 'px'}, 500);
                             $property_content.css('opacity', 1);
                             $property_content.imagesLoaded(function () {
                                 $newElems = $('.property-item', $property_content);
                                 ERE.set_item_effect($newElems, 'show');
                                 $property_content.closest('div.list-property-result-ajax').find('.property-search-map-paging-wrap').html($paging.html());
-                                ERE_Property_Search_Map.property_map_paging();
-                                ERE_Property_Search_Map.property_map_paging_control();
+                                ERE_Property_Map_Search.property_map_paging();
+                                ERE_Property_Map_Search.property_map_paging_control();
                                 ERE.favorite();
                                 ERE.tooltip();
                                 ERE_Compare.register_event_compare();
@@ -669,7 +655,6 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
                             google.maps.event.removeListener(boundsListener);
                         });
                     }
-
                     if (google_map_style !== '') {
                         var styles = JSON.parse(google_map_style);
                         ere_map.setOptions({styles: styles});
@@ -734,21 +719,14 @@ var ERE_Property_Search_Map = ERE_Property_Search_Map || {};
         });
         return false;
     };
-
-
-
     $(document).ready(function () {
-        if (!$('body').hasClass('elementor-editor-active')) {
-            ERE_Property_Search_Map.init();
-        }
+        ERE_Property_Map_Search.init();
     });
-
-
     $(window).resize(function () {
-        ERE_Property_Search_Map.full_screen();
+        ERE_Property_Map_Search.full_screen();
     });
     $(window).on('orientationchange', function () {
-        ERE_Property_Search_Map.full_screen();
+        ERE_Property_Map_Search.full_screen();
     });
     $("body").keydown(function (e) {
         if (e.which == 35 || e.which == 34) {

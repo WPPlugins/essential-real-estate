@@ -2,7 +2,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
-
 /**
  * Abstract ERE_Form class.
  * Class ERE_Form
@@ -44,14 +43,12 @@ abstract class ERE_Form {
 	public function __clone() {
 		_doing_it_wrong( __FUNCTION__ );
 	}
-
 	/**
 	 * Unserializing instances of this class is forbidden.
 	 */
 	public function __wakeup() {
 		_doing_it_wrong( __FUNCTION__ );
 	}
-
 	/**
 	 * Process function. all processing code if needed - can also change view if step is complete
 	 */
@@ -81,13 +78,11 @@ abstract class ERE_Form {
 		if ( $step_key && is_callable( $this->steps[ $step_key ]['view'] ) ) {
 			call_user_func( $this->steps[ $step_key ]['view'], $atts );
 		}
-
 		return ob_get_clean();
 	}
 
 	/**
 	 * Add an error
-	 *
 	 * @param $error
 	 */
 	public function add_error( $error ) {
@@ -99,18 +94,16 @@ abstract class ERE_Form {
 	 */
 	public function show_errors() {
 		foreach ( $this->errors as $error ) {
-			echo '<div class="ere-manager-error">' . wp_kses_post($error)  . '</div>';
+			echo '<div class="ere-manager-error">' . $error . '</div>';
 		}
 	}
-
 	/**
 	 * Get action (URL for forms to post to).
 	 * @return string
 	 */
 	public function get_action() {
-		return sanitize_url( $this->action ? $this->action : wp_unslash( $_SERVER['REQUEST_URI'] ) );
+		return esc_url_raw( $this->action ? $this->action : wp_unslash( $_SERVER['REQUEST_URI'] ) );
 	}
-
 	/**
 	 * Get formn name
 	 * @return string
@@ -118,7 +111,6 @@ abstract class ERE_Form {
 	public function get_form_name() {
 		return $this->form_name;
 	}
-
 	/**
 	 * Get steps from outside of the class
 	 * @return array
@@ -136,9 +128,7 @@ abstract class ERE_Form {
 
 	/**
 	 * Get step key from outside of the class
-	 *
 	 * @param string $step
-	 *
 	 * @return string
 	 */
 	public function get_step_key( $step = '' ) {
@@ -146,19 +136,15 @@ abstract class ERE_Form {
 			$step = $this->step;
 		}
 		$keys = array_keys( $this->steps );
-
 		return isset( $keys[ $step ] ) ? $keys[ $step ] : '';
 	}
-
 	/**
 	 * Get step from outside of the class
-	 *
 	 * @param $step
 	 */
 	public function set_step( $step ) {
 		$this->step = absint( $step );
 	}
-
 	/**
 	 * Increase step from outside of the class
 	 */
@@ -172,12 +158,9 @@ abstract class ERE_Form {
 	public function previous_step() {
 		$this->step --;
 	}
-
 	/**
 	 * get_fields function
-	 *
 	 * @param $key
-	 *
 	 * @return array
 	 */
 	public function get_fields( $key ) {
@@ -191,20 +174,16 @@ abstract class ERE_Form {
 
 		return $fields;
 	}
-
 	/**
 	 * Sort array by priority value
-	 *
 	 * @param $a
 	 * @param $b
-	 *
 	 * @return int
 	 */
 	protected function sort_by_priority( $a, $b ) {
 		if ( $a['priority'] == $b['priority'] ) {
 			return 0;
 		}
-
-		return ( $a['priority'] < $b['priority'] ) ? - 1 : 1;
+		return ( $a['priority'] < $b['priority'] ) ? -1 : 1;
 	}
 }

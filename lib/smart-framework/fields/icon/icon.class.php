@@ -19,13 +19,13 @@ if (!class_exists('GSF_Field_Icon')) {
 				       name="<?php $this->theInputName(); ?>"
 				       value="<?php echo esc_attr($field_value); ?>"/>
 				<div class="gsf-field-icon-item"
-				     data-icon-title="<?php esc_attr_e('Select icon', 'smart-framework'); ?>"
-				     data-icon-remove="<?php esc_attr_e('Remove icon', 'smart-framework'); ?>"
-				     data-icon-search="<?php esc_attr_e('Search icon...', 'smart-framework'); ?>">
+				     data-icon-title="<?php esc_html_e('Select icon', 'smart-framework'); ?>"
+				     data-icon-remove="<?php esc_html_e('Remove icon', 'smart-framework'); ?>"
+				     data-icon-search="<?php esc_html_e('Search icon...', 'smart-framework'); ?>">
 					<div class="gsf-field-icon-item-info">
 						<span class="<?php echo esc_attr($field_value); ?>"></span>
 						<div class="gsf-field-icon-item-label"><?php esc_html_e('Set Icon', 'smart-framework'); ?></div>
-                        <a href="javascript:;" title="<?php esc_attr_e('Remove icon', 'smart-framework'); ?>" class="gsf-field-icon-remove"><i class="dashicons dashicons-no-alt"></i></a>
+                        <a href="javascript:;" title="<?php esc_html_e('Remove icon', 'smart-framework'); ?>" class="gsf-field-icon-remove"><i class="dashicons dashicons-no-alt"></i></a>
 					</div>
 				</div>
 			</div>

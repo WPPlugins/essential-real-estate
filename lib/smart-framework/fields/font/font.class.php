@@ -8,6 +8,7 @@ if (!class_exists('GSF_Field_Font')) {
 		function enqueue()
 		{
 			wp_enqueue_style('selectize');
+			wp_enqueue_style('selectize-default');
 			wp_enqueue_script('selectize');
 
 			wp_enqueue_script(GSF()->assetsHandle('field_font'), GSF()->helper()->getAssetUrl('fields/font/assets/font.min.js'), array(), GSF()->pluginVer(), true);

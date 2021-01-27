@@ -9,8 +9,6 @@
             dtGlobals.isiPhone	= (/(iPhone|iPod)/.test(navigator.userAgent));
             dtGlobals.isiPad	= (/(iPad|iPod)/.test(navigator.userAgent));
             var ajax_url = ere_property_vars.ajax_url,
-                ajax_upload_url = ere_property_vars.ajax_upload_url,
-                ajax_upload_attachment_url = ere_property_vars.ajax_upload_attachment_url,
                 css_class_wrap = '.property-manager-form',
                 ere_metabox_prefix = ere_property_vars.ere_metabox_prefix,
                 googlemap_zoom_level = ere_property_vars.googlemap_zoom_level,
@@ -19,23 +17,23 @@
                 googlemap_default_country = ere_property_vars.googlemap_default_country,
                 googlemap_coordinate_default = ere_property_vars.googlemap_coordinate_default,
                 upload_nonce = ere_property_vars.upload_nonce,
-                file_type_title = ere_property_vars.localization.file_type_title,
+                file_type_title = ere_property_vars.file_type_title,
                 max_property_images = ere_property_vars.max_property_images,
                 image_max_file_size = ere_property_vars.image_max_file_size,
                 max_property_attachments = ere_property_vars.max_property_attachments,
                 attachment_max_file_size = ere_property_vars.attachment_max_file_size,
                 attachment_file_type = ere_property_vars.attachment_file_type;
 
-            var floor_name_text = ere_property_vars.localization.floor_name_text,
-                floor_size_text = ere_property_vars.localization.floor_size_text,
-                floor_size_postfix_text = ere_property_vars.localization.floor_size_postfix_text,
-                floor_bedrooms_text = ere_property_vars.localization.floor_bedrooms_text,
-                floor_bathrooms_text = ere_property_vars.localization.floor_bathrooms_text,
-                floor_price_text = ere_property_vars.localization.floor_price_text,
-                floor_price_postfix_text = ere_property_vars.localization.floor_price_postfix_text,
-                floor_image_text = ere_property_vars.localization.floor_image_text,
-                floor_description_text = ere_property_vars.localization.floor_description_text,
-                floor_upload_text = ere_property_vars.localization.floor_upload_text;
+            var floor_name_text = ere_property_vars.floor_name_text,
+                floor_size_text = ere_property_vars.floor_size_text,
+                floor_size_postfix_text = ere_property_vars.floor_size_postfix_text,
+                floor_bedrooms_text = ere_property_vars.floor_bedrooms_text,
+                floor_bathrooms_text = ere_property_vars.floor_bathrooms_text,
+                floor_price_text = ere_property_vars.floor_price_text,
+                floor_price_postfix_text = ere_property_vars.floor_price_postfix_text,
+                floor_image_text = ere_property_vars.floor_image_text,
+                floor_description_text = ere_property_vars.floor_description_text,
+                floor_upload_text = ere_property_vars.floor_upload_text;
 
             var uploader_gallery = null,
 	            uploader_attachments = null;
@@ -282,7 +280,7 @@
                     browse_button:  'ere-floor-'+index,
                     file_data_name: 'property_upload_file',
                     container: 'ere-floor-plupload-container-'+index,
-                    url: ajax_upload_url,
+                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
@@ -299,7 +297,7 @@
 	                    $.each(files, function(i, file) {
 		                    up.removeFile(file);
 	                    });
-                        alert(ere_property_vars.localization.no_more_than + ' ' + maxfiles + ' ' + ere_property_vars.localization.files);
+                        alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
                     up.refresh();
@@ -485,7 +483,7 @@
                             'property_id': property_id,
                             'attachment_id': attachment_id,
                             'type': 'gallery',
-                            'removeNonce': $this.data('nonce')
+                            'removeNonce': upload_nonce
                         },
                         success: function (response) {
                             if (response.success) {
@@ -552,7 +550,7 @@
                             'property_id': property_id,
                             'attachment_id': attachment_id,
                             'type': 'attachments',
-                            'removeNonce': $this.data('nonce')
+                            'removeNonce': upload_nonce
                         },
                         success: function (response) {
                             if (response.success) {
@@ -591,7 +589,7 @@
                     container: 'ere_gallery_plupload_container',
                     drop_element: 'ere_gallery_plupload_container',
                     multi_selection: true,
-                    url: ajax_upload_url,
+                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
@@ -610,7 +608,7 @@
                         $.each(files, function(i, file) {
                             up.removeFile(file);
                         });
-                        alert(ere_property_vars.localization.no_more_than + ' ' + maxfiles + ' ' + ere_property_vars.localization.files);
+                        alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
                     plupload.each(files, function (file) {
@@ -637,8 +635,8 @@
                             '<figure class="media-thumb">' +
                             '<img src="' + response.url + '"/>' +
                             '<div class="media-item-actions">' +
-                            '<a class="icon icon-delete" data-property-id="0" data-nonce="' + response.delete_nonce + '" data-attachment-id="' + response.attachment_id + '" href="javascript:;"><i class="fa fa-trash-o"></i></a>' +
-                            '<a class="icon icon-featured" data-property-id="0" data-attachment-id="' + response.attachment_id + '" href="javascript:;"><i class="fa fa-star-o"></i></a>' +
+                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-featured" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-star-o"></i></a>' +
                             '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
@@ -668,7 +666,7 @@
                     container: 'ere_attachments_plupload_container',
                     drop_element: 'ere_attachments_plupload_container',
                     multi_selection: true,
-                    url: ajax_upload_attachment_url,
+                    url: ajax_url + "?action=ere_property_attachment_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: attachment_file_type}
@@ -687,7 +685,7 @@
 	                    $.each(files, function(i, file) {
 		                    up.removeFile(file);
 	                    });
-                        alert(ere_property_vars.localization.no_more_than + ' ' + maxfiles + ' ' + ere_property_vars.localization.files);
+                        alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
                     plupload.each(files, function (file) {
@@ -716,7 +714,7 @@
                             '<img src="' + response.thumb_url + '"/>' +
                             '<a href="'+ response.url +'">' + response.file_name + '</a>'+
                             '<div class="media-item-actions">' +
-                            '<a class="icon icon-delete" data-nonce="' + response.delete_nonce + '" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
                             '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
@@ -735,7 +733,7 @@
                     browse_button: 'ere_select_images_360',
                     file_data_name: 'property_upload_file',
                     container: 'ere_image_360_plupload_container',
-                    url: ajax_upload_url,
+                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
@@ -752,7 +750,7 @@
 	                    $.each(files, function(i, file) {
 		                    up.removeFile(file);
 	                    });
-                        alert(ere_property_vars.localization.no_more_than + ' ' + maxfiles + ' ' + ere_property_vars.localization.files);
+                        alert('no more than ' + maxfiles + ' file(s)');
                         return;
                     }
                     plupload.each(files, function (file) {
@@ -770,9 +768,8 @@
                         $('.ere_image_360_url').val(response.full_image);
                         $('.ere_image_360_id').val(response.attachment_id);
                         var plugin_url = $('#ere_property_image_360_view').attr('data-plugin-url');
-                        var _iframe = $('<iframe width="100%" height="200" scrolling="no" allowfullscreen></iframe>')
-                            .attr('src', plugin_url + 'public/assets/packages/vr-view/index.html?image=' + encodeURIComponent(response.full_image));
-                        $('#ere_property_image_360_view').empty().append(_iframe);
+                        var _iframe = '<iframe width="100%" height="200" scrolling="no" allowfullscreen src="' + plugin_url + 'public/assets/packages/vr-view/index.html?image=' + response.full_image + '"></iframe>';
+                        $('#ere_property_image_360_view').html(_iframe);
                     }
                 });
             };

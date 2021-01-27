@@ -189,6 +189,7 @@
 }
 
 .taxonomy-property-label .form-field.term-parent-wrap,
+.taxonomy-property-feature .form-field.term-parent-wrap,
 .taxonomy-property-status .form-field.term-parent-wrap {
     display: none;
 }
