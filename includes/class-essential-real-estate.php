@@ -335,6 +335,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
             $this->loader->add_action('wp_ajax_ere_reset_password_ajax', $login_register, 'reset_password_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_reset_password_ajax', $login_register, 'reset_password_ajax');
+	        $this->loader->add_action('template_redirect', $login_register, 'redirect_is_login');
 
             $shortcodes=new ERE_Shortcodes();
             $this->loader->add_action('wp', $shortcodes, 'shortcode_property_action_handler');

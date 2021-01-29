@@ -1,5 +1,7 @@
 Changelog
 =========
+#### 3.4.2 - January 29, 2021
+* Redirect when the user is logged go to the login page
 
 #### 3.4.1 - January 27, 2021
 * Improve upload property image gallery
