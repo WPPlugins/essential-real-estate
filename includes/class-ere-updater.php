@@ -13,7 +13,32 @@ if (!class_exists('ERE_Updater')) {
 	{
 		public static function updater()
 		{
-			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.2.9', '<' ) ) {
+			$ere_fix_option = get_option('ere_fix_option', false);
+			$ere_pre_version = get_option( 'ere_version', ERE_PLUGIN_VER );
+
+			if (($ere_fix_option === false) || (version_compare( ERE_PLUGIN_VER, $ere_pre_version, '>' ))) {
+				$configs = GSF_Inc_Admin_Theme_Options::getInstance()->getOptionConfig();
+
+				foreach ($configs as $page => $config) {
+					$options_default = GSF()->helper()->getConfigDefault($config);
+
+					$current_option = get_option($config['option_name'], array());
+					$is_update = false;
+					foreach ($options_default as $k => $v) {
+						if (!isset($current_option[$k])) {
+							$current_option[$k] = $v;
+							$is_update = true;
+						}
+					}
+					if ($is_update) {
+						update_option($config['option_name'], $current_option);
+					}
+				}
+				update_option('ere_fix_option', true);
+				update_option('ere_version', ERE_PLUGIN_VER);
+			}
+
+			if ( version_compare( $ere_pre_version, '1.2.9', '<' ) ) {
 				$args = array(
 					'post_type' => 'property',
 					'posts_per_page' => -1
@@ -35,7 +60,7 @@ if (!class_exists('ERE_Updater')) {
 			}
 			global $wpdb;
 			// Update taxonomy and meta_key
-			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.3.2', '<' ) ) {
+			if ( version_compare( $ere_pre_version, '1.3.2', '<' ) ) {
 				$wpdb->query( "UPDATE {$wpdb->term_taxonomy} t SET t.taxonomy ='agency' WHERE t.taxonomy ='agencies';" );
 				$wpdb->query( "UPDATE {$wpdb->termmeta} tm SET tm.meta_key ='agency_des' WHERE tm.meta_key ='agencies_des';" );
 				$wpdb->query( "UPDATE {$wpdb->termmeta} tm SET tm.meta_key ='agency_logo' WHERE tm.meta_key ='agencies_logo';" );
@@ -60,7 +85,7 @@ if (!class_exists('ERE_Updater')) {
 				$wpdb->query( "UPDATE {$wpdb->termmeta} tm SET tm.meta_key ='property_label_color' WHERE tm.meta_key ='property_labels_color';" );
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
-			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.4.0', '<' ) ) {
+			if ( version_compare( $ere_pre_version, '1.4.0', '<' ) ) {
 				$args = array(
 					'post_type' => 'property',
 					'posts_per_page' => -1
@@ -78,7 +103,7 @@ if (!class_exists('ERE_Updater')) {
 				wp_reset_postdata();
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
-			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.5.3', '<' ) ) {
+			if ( version_compare( $ere_pre_version, '1.5.3', '<' ) ) {
 				$args = array(
 					'post_type' => 'property',
 					'posts_per_page' => -1
@@ -97,7 +122,7 @@ if (!class_exists('ERE_Updater')) {
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
 
-			if ( version_compare( get_option( 'ere_version', ERE_PLUGIN_VER ), '1.5.9', '<' ) ) {
+			if ( version_compare( $ere_pre_version, '1.5.9', '<' ) ) {
 				$terms_city = get_categories(
 					array(
 						'taxonomy' => 'property-city',
@@ -136,7 +161,7 @@ if (!class_exists('ERE_Updater')) {
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}
 
-			if (version_compare( get_option( 'ere_version' ), '3.2.7', '<' )) {
+			if (version_compare( $ere_pre_version, '3.2.7', '<' )) {
 				$args = array(
 					'post_type' => 'property',
 					'posts_per_page' => -1

@@ -296,6 +296,7 @@ if (!class_exists('ERE_Login_Register')) {
         			if ($redirect_url === false) {
 				        $redirect_url = home_url('/');
 			        }
+			        $redirect_url = apply_filters('ere_redirect_url_is_login',$redirect_url);
         			wp_safe_redirect($redirect_url);
 		        }
 	        }

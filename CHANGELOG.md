@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.4.3 - February 03, 2021
+* Fix missing options
+
 #### 3.4.2 - January 29, 2021
 * Redirect when the user is logged go to the login page
 
