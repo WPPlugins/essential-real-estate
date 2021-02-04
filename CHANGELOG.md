@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.4.4 - February 04, 2021
+* Fix error when active plugin
+
 #### 3.4.3 - February 03, 2021
 * Fix missing options
 

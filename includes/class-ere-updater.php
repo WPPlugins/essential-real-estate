@@ -15,27 +15,27 @@ if (!class_exists('ERE_Updater')) {
 		{
 			$ere_fix_option = get_option('ere_fix_option', false);
 			$ere_pre_version = get_option( 'ere_version', ERE_PLUGIN_VER );
-
 			if (($ere_fix_option === false) || (version_compare( ERE_PLUGIN_VER, $ere_pre_version, '>' ))) {
-				$configs = GSF_Inc_Admin_Theme_Options::getInstance()->getOptionConfig();
+				if (function_exists('GSF')) {
+					$configs = GSF()->adminThemeOption()->getOptionConfig();
+					foreach ($configs as $page => $config) {
+						$options_default = GSF()->helper()->getConfigDefault($config);
 
-				foreach ($configs as $page => $config) {
-					$options_default = GSF()->helper()->getConfigDefault($config);
-
-					$current_option = get_option($config['option_name'], array());
-					$is_update = false;
-					foreach ($options_default as $k => $v) {
-						if (!isset($current_option[$k])) {
-							$current_option[$k] = $v;
-							$is_update = true;
+						$current_option = get_option($config['option_name'], array());
+						$is_update = false;
+						foreach ($options_default as $k => $v) {
+							if (!isset($current_option[$k])) {
+								$current_option[$k] = $v;
+								$is_update = true;
+							}
+						}
+						if ($is_update) {
+							update_option($config['option_name'], $current_option);
 						}
 					}
-					if ($is_update) {
-						update_option($config['option_name'], $current_option);
-					}
+					update_option('ere_fix_option', true);
+					update_option('ere_version', ERE_PLUGIN_VER);
 				}
-				update_option('ere_fix_option', true);
-				update_option('ere_version', ERE_PLUGIN_VER);
 			}
 
 			if ( version_compare( $ere_pre_version, '1.2.9', '<' ) ) {

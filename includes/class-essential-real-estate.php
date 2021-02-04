@@ -124,7 +124,7 @@ if (!class_exists('Essential_Real_Estate')) {
         private function admin_hooks()
         {
             add_action( 'init', array( 'ERE_Shortcodes', 'init' ) );
-            $plugin_updater= new ERE_Updater();
+            $plugin_updater = new ERE_Updater();
             $this->loader->add_action('admin_init', $plugin_updater, 'updater');
 
             $plugin_texts= new ERE_Admin_Texts();
