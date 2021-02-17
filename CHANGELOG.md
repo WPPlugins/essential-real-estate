@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.4.5 - February 17, 2021
+* Fix OwlCarousel auto play on mobile
+
 #### 3.4.4 - February 04, 2021
 * Fix error when active plugin
 

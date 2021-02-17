@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2021-01-27 08:48+0700\n"
+"POT-Creation-Date: 2021-02-17 15:21+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -46,11 +46,11 @@ msgid "Mobile"
 msgstr ""
 
 #: admin/class-ere-admin-agent.php:24 admin/class-ere-admin.php:1209
-#: admin/class-ere-admin.php:1210 admin/class-ere-admin.php:4318
+#: admin/class-ere-admin.php:1210 admin/class-ere-admin.php:4317
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1191
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1335
 #: includes/shortcodes/class-ere-vcmap.php:1518
-#: includes/shortcodes/class-ere-vcmap.php:1722
+#: includes/shortcodes/class-ere-vcmap.php:1731
 msgid "Agency"
 msgstr ""
 
@@ -69,8 +69,8 @@ msgstr ""
 
 #: admin/class-ere-admin-invoice.php:20 admin/class-ere-admin-property.php:23
 #: admin/class-ere-admin-trans-log.php:24 admin/class-ere-admin.php:2425
-#: admin/class-ere-admin.php:2475 admin/class-ere-admin.php:3854
-#: admin/class-ere-admin.php:4063 includes/ere-core-functions.php:1541
+#: admin/class-ere-admin.php:2474 admin/class-ere-admin.php:3853
+#: admin/class-ere-admin.php:4062 includes/ere-core-functions.php:1541
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:371
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:441
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:484
@@ -181,7 +181,7 @@ msgstr ""
 #: admin/class-ere-admin-invoice.php:226 admin/class-ere-admin-trans-log.php:185
 #: admin/class-ere-admin-user-package.php:21 admin/class-ere-admin.php:182
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1412
-#: includes/shortcodes/class-ere-vcmap.php:1826
+#: includes/shortcodes/class-ere-vcmap.php:1835
 #: public/partials/invoice/class-ere-invoice.php:153
 #: public/templates/invoice/my-invoices.php:85
 #: public/templates/payment/per-package.php:56
@@ -218,7 +218,7 @@ msgstr ""
 #: admin/class-ere-admin-location.php:188 admin/class-ere-admin-location.php:262
 #: admin/class-ere-admin-setup-metaboxes.php:596 admin/class-ere-admin.php:1340
 #: admin/class-ere-admin.php:1704 admin/class-ere-admin.php:2447
-#: admin/class-ere-admin.php:2488 admin/class-ere-admin.php:4068
+#: admin/class-ere-admin.php:2487 admin/class-ere-admin.php:4067
 #: includes/ere-core-functions.php:1545
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:839
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:966
@@ -245,7 +245,7 @@ msgstr ""
 #: admin/class-ere-admin-location.php:151 admin/class-ere-admin-location.php:199
 #: admin/class-ere-admin-location.php:273 admin/class-ere-admin.php:1180
 #: admin/class-ere-admin.php:1181 admin/class-ere-admin.php:2448
-#: admin/class-ere-admin.php:2489 admin/class-ere-admin.php:4069
+#: admin/class-ere-admin.php:2488 admin/class-ere-admin.php:4068
 #: includes/ere-core-functions.php:1546
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:374
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:444
@@ -288,8 +288,7 @@ msgstr ""
 
 #: admin/class-ere-admin-location.php:149 admin/class-ere-admin-location.php:331
 #: admin/class-ere-admin.php:637 admin/class-ere-admin.php:820
-#: admin/class-ere-admin.php:2422 admin/class-ere-admin.php:2472
-#: public/templates/property/property-print.php:265
+#: admin/class-ere-admin.php:2422 public/templates/property/property-print.php:265
 #: public/templates/single-property/description.php:15
 msgid "Description"
 msgstr ""
@@ -309,8 +308,8 @@ msgstr ""
 
 #: admin/class-ere-admin-package.php:34 admin/class-ere-admin-property.php:24
 #: admin/class-ere-admin.php:339 admin/class-ere-admin.php:2428
-#: admin/class-ere-admin.php:2477 admin/class-ere-admin.php:3856
-#: admin/class-ere-admin.php:4074 includes/ere-core-functions.php:1551
+#: admin/class-ere-admin.php:2476 admin/class-ere-admin.php:3855
+#: admin/class-ere-admin.php:4073 includes/ere-core-functions.php:1551
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:863
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:990
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1112
@@ -370,8 +369,8 @@ msgid "Property Title"
 msgstr ""
 
 #: admin/class-ere-admin-property.php:22 admin/class-ere-admin.php:2424
-#: admin/class-ere-admin.php:2474 admin/class-ere-admin.php:3853
-#: admin/class-ere-admin.php:4064 includes/ere-core-functions.php:1542
+#: admin/class-ere-admin.php:2473 admin/class-ere-admin.php:3852
+#: admin/class-ere-admin.php:4063 includes/ere-core-functions.php:1542
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:370
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:440
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:483
@@ -410,8 +409,8 @@ msgstr ""
 msgid "Expire"
 msgstr ""
 
-#: admin/class-ere-admin-property.php:99 admin/class-ere-admin.php:3771
-#: admin/class-ere-admin.php:3800 public/templates/property/my-properties.php:298
+#: admin/class-ere-admin-property.php:99 admin/class-ere-admin.php:3770
+#: admin/class-ere-admin.php:3799 public/templates/property/my-properties.php:298
 msgid "Hide"
 msgstr ""
 
@@ -421,7 +420,7 @@ msgid "Show"
 msgstr ""
 
 #: admin/class-ere-admin-property.php:365 admin/class-ere-admin.php:478
-#: admin/class-ere-admin.php:2421 admin/class-ere-admin.php:4079
+#: admin/class-ere-admin.php:2421 admin/class-ere-admin.php:4078
 #: includes/ere-core-functions.php:1556
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:778
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:899
@@ -881,9 +880,9 @@ msgstr ""
 msgid "Log"
 msgstr ""
 
-#: admin/class-ere-admin-user-package.php:19 admin/class-ere-admin.php:2473
-#: admin/class-ere-admin.php:3286 admin/class-ere-admin.php:3304
-#: admin/class-ere-admin.php:4066 admin/templates/additional-details-field.php:36
+#: admin/class-ere-admin-user-package.php:19 admin/class-ere-admin.php:2472
+#: admin/class-ere-admin.php:3285 admin/class-ere-admin.php:3303
+#: admin/class-ere-admin.php:4065 admin/templates/additional-details-field.php:36
 #: includes/ere-core-functions.php:1543
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:320
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:430
@@ -900,7 +899,7 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:975
 #: includes/shortcodes/class-ere-vcmap.php:1157
 #: includes/shortcodes/class-ere-vcmap.php:1354
-#: includes/shortcodes/class-ere-vcmap.php:1747
+#: includes/shortcodes/class-ere-vcmap.php:1756
 #: includes/widgets/acf/templates/edit.php:66
 #: includes/widgets/acf/templates/new.php:67
 #: includes/widgets/class-ere-widget-featured-properties.php:23
@@ -974,7 +973,7 @@ msgid "Properties"
 msgstr ""
 
 #: admin/class-ere-admin.php:158 admin/class-ere-admin.php:2252
-#: admin/class-ere-admin.php:3763
+#: admin/class-ere-admin.php:3762
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:197
 #: includes/shortcodes/class-ere-vcmap.php:19
 #: public/templates/shortcodes/property-search-map/property-search-map.php:422
@@ -991,7 +990,7 @@ msgid "Agents"
 msgstr ""
 
 #: admin/class-ere-admin.php:170 admin/class-ere-admin.php:727
-#: admin/class-ere-admin.php:3792
+#: admin/class-ere-admin.php:3791
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1189
 #: includes/shortcodes/class-ere-vcmap.php:1513
 #: public/templates/property/property-print.php:597
@@ -1009,7 +1008,7 @@ msgstr ""
 msgid "User Packages"
 msgstr ""
 
-#: admin/class-ere-admin.php:208 admin/class-ere-admin.php:3326
+#: admin/class-ere-admin.php:208 admin/class-ere-admin.php:3325
 msgid "Invoices"
 msgstr ""
 
@@ -1063,7 +1062,7 @@ msgstr ""
 msgid "Billion"
 msgstr ""
 
-#: admin/class-ere-admin.php:313 admin/class-ere-admin.php:2517
+#: admin/class-ere-admin.php:313 admin/class-ere-admin.php:2516
 msgid "Additional Fields"
 msgstr ""
 
@@ -1080,7 +1079,7 @@ msgid "Example Value: 50"
 msgstr ""
 
 #: admin/class-ere-admin.php:356 admin/class-ere-admin.php:2429
-#: admin/class-ere-admin.php:2478
+#: admin/class-ere-admin.php:2477
 msgid "Before Price Label"
 msgstr ""
 
@@ -1089,7 +1088,7 @@ msgid "Example Value: Start From"
 msgstr ""
 
 #: admin/class-ere-admin.php:364 admin/class-ere-admin.php:2430
-#: admin/class-ere-admin.php:2479
+#: admin/class-ere-admin.php:2478
 msgid "After Price Label"
 msgstr ""
 
@@ -1111,30 +1110,30 @@ msgstr ""
 #: admin/class-ere-admin.php:2184 admin/class-ere-admin.php:2194
 #: admin/class-ere-admin.php:2267 admin/class-ere-admin.php:2277
 #: admin/class-ere-admin.php:2287 admin/class-ere-admin.php:2318
-#: admin/class-ere-admin.php:2403 admin/class-ere-admin.php:2648
-#: admin/class-ere-admin.php:3104 admin/class-ere-admin.php:3372
-#: admin/class-ere-admin.php:3400 admin/class-ere-admin.php:3454
-#: admin/class-ere-admin.php:3464 admin/class-ere-admin.php:3509
-#: admin/class-ere-admin.php:3693 admin/class-ere-admin.php:3729
-#: admin/class-ere-admin.php:3782 admin/class-ere-admin.php:3811
-#: admin/class-ere-admin.php:3842 admin/class-ere-admin.php:3906
-#: admin/class-ere-admin.php:3936 admin/class-ere-admin.php:4255
-#: admin/class-ere-admin.php:4265 admin/class-ere-admin.php:4275
-#: admin/class-ere-admin.php:4285 admin/class-ere-admin.php:4450
-#: admin/class-ere-admin.php:4501 admin/class-ere-admin.php:4606
-#: admin/class-ere-admin.php:4645 admin/class-ere-admin.php:4779
-#: admin/class-ere-admin.php:4800 admin/class-ere-admin.php:4942
-#: admin/class-ere-admin.php:4964 admin/class-ere-admin.php:5119
-#: admin/class-ere-admin.php:5158 admin/class-ere-admin.php:5202
-#: admin/class-ere-admin.php:5239 admin/class-ere-admin.php:5284
-#: admin/class-ere-admin.php:5329 admin/class-ere-admin.php:5371
-#: admin/class-ere-admin.php:5417 admin/class-ere-admin.php:5463
-#: admin/class-ere-admin.php:5499 admin/class-ere-admin.php:5543
-#: admin/class-ere-admin.php:5581 admin/class-ere-admin.php:5627
-#: admin/class-ere-admin.php:5665 admin/class-ere-admin.php:5711
-#: admin/class-ere-admin.php:5748 admin/class-ere-admin.php:5793
-#: admin/class-ere-admin.php:5830 admin/class-ere-admin.php:5875
-#: admin/class-ere-admin.php:5919 includes/shortcodes/class-ere-vcmap.php:947
+#: admin/class-ere-admin.php:2403 admin/class-ere-admin.php:2647
+#: admin/class-ere-admin.php:3103 admin/class-ere-admin.php:3371
+#: admin/class-ere-admin.php:3399 admin/class-ere-admin.php:3453
+#: admin/class-ere-admin.php:3463 admin/class-ere-admin.php:3508
+#: admin/class-ere-admin.php:3692 admin/class-ere-admin.php:3728
+#: admin/class-ere-admin.php:3781 admin/class-ere-admin.php:3810
+#: admin/class-ere-admin.php:3841 admin/class-ere-admin.php:3905
+#: admin/class-ere-admin.php:3935 admin/class-ere-admin.php:4254
+#: admin/class-ere-admin.php:4264 admin/class-ere-admin.php:4274
+#: admin/class-ere-admin.php:4284 admin/class-ere-admin.php:4449
+#: admin/class-ere-admin.php:4500 admin/class-ere-admin.php:4605
+#: admin/class-ere-admin.php:4644 admin/class-ere-admin.php:4778
+#: admin/class-ere-admin.php:4799 admin/class-ere-admin.php:4941
+#: admin/class-ere-admin.php:4963 admin/class-ere-admin.php:5118
+#: admin/class-ere-admin.php:5157 admin/class-ere-admin.php:5201
+#: admin/class-ere-admin.php:5238 admin/class-ere-admin.php:5283
+#: admin/class-ere-admin.php:5328 admin/class-ere-admin.php:5370
+#: admin/class-ere-admin.php:5416 admin/class-ere-admin.php:5462
+#: admin/class-ere-admin.php:5498 admin/class-ere-admin.php:5542
+#: admin/class-ere-admin.php:5580 admin/class-ere-admin.php:5626
+#: admin/class-ere-admin.php:5664 admin/class-ere-admin.php:5710
+#: admin/class-ere-admin.php:5747 admin/class-ere-admin.php:5792
+#: admin/class-ere-admin.php:5829 admin/class-ere-admin.php:5874
+#: admin/class-ere-admin.php:5918 includes/shortcodes/class-ere-vcmap.php:947
 #: includes/shortcodes/class-ere-vcmap.php:1094
 #: includes/shortcodes/class-ere-vcmap.php:1130 public/class-ere-public.php:130
 msgid "Yes"
@@ -1150,28 +1149,28 @@ msgstr ""
 #: admin/class-ere-admin.php:2185 admin/class-ere-admin.php:2195
 #: admin/class-ere-admin.php:2268 admin/class-ere-admin.php:2278
 #: admin/class-ere-admin.php:2288 admin/class-ere-admin.php:2319
-#: admin/class-ere-admin.php:2404 admin/class-ere-admin.php:2649
-#: admin/class-ere-admin.php:3105 admin/class-ere-admin.php:3373
-#: admin/class-ere-admin.php:3401 admin/class-ere-admin.php:3455
-#: admin/class-ere-admin.php:3465 admin/class-ere-admin.php:3510
-#: admin/class-ere-admin.php:3694 admin/class-ere-admin.php:3730
-#: admin/class-ere-admin.php:3783 admin/class-ere-admin.php:3812
-#: admin/class-ere-admin.php:3843 admin/class-ere-admin.php:3907
-#: admin/class-ere-admin.php:3937 admin/class-ere-admin.php:4256
-#: admin/class-ere-admin.php:4266 admin/class-ere-admin.php:4276
-#: admin/class-ere-admin.php:4286 admin/class-ere-admin.php:4451
-#: admin/class-ere-admin.php:4607 admin/class-ere-admin.php:4780
-#: admin/class-ere-admin.php:4943 admin/class-ere-admin.php:5120
-#: admin/class-ere-admin.php:5159 admin/class-ere-admin.php:5203
-#: admin/class-ere-admin.php:5240 admin/class-ere-admin.php:5285
-#: admin/class-ere-admin.php:5330 admin/class-ere-admin.php:5372
-#: admin/class-ere-admin.php:5418 admin/class-ere-admin.php:5464
-#: admin/class-ere-admin.php:5500 admin/class-ere-admin.php:5544
-#: admin/class-ere-admin.php:5582 admin/class-ere-admin.php:5628
-#: admin/class-ere-admin.php:5666 admin/class-ere-admin.php:5712
-#: admin/class-ere-admin.php:5749 admin/class-ere-admin.php:5794
-#: admin/class-ere-admin.php:5831 admin/class-ere-admin.php:5876
-#: admin/class-ere-admin.php:5920 public/class-ere-public.php:131
+#: admin/class-ere-admin.php:2404 admin/class-ere-admin.php:2648
+#: admin/class-ere-admin.php:3104 admin/class-ere-admin.php:3372
+#: admin/class-ere-admin.php:3400 admin/class-ere-admin.php:3454
+#: admin/class-ere-admin.php:3464 admin/class-ere-admin.php:3509
+#: admin/class-ere-admin.php:3693 admin/class-ere-admin.php:3729
+#: admin/class-ere-admin.php:3782 admin/class-ere-admin.php:3811
+#: admin/class-ere-admin.php:3842 admin/class-ere-admin.php:3906
+#: admin/class-ere-admin.php:3936 admin/class-ere-admin.php:4255
+#: admin/class-ere-admin.php:4265 admin/class-ere-admin.php:4275
+#: admin/class-ere-admin.php:4285 admin/class-ere-admin.php:4450
+#: admin/class-ere-admin.php:4606 admin/class-ere-admin.php:4779
+#: admin/class-ere-admin.php:4942 admin/class-ere-admin.php:5119
+#: admin/class-ere-admin.php:5158 admin/class-ere-admin.php:5202
+#: admin/class-ere-admin.php:5239 admin/class-ere-admin.php:5284
+#: admin/class-ere-admin.php:5329 admin/class-ere-admin.php:5371
+#: admin/class-ere-admin.php:5417 admin/class-ere-admin.php:5463
+#: admin/class-ere-admin.php:5499 admin/class-ere-admin.php:5543
+#: admin/class-ere-admin.php:5581 admin/class-ere-admin.php:5627
+#: admin/class-ere-admin.php:5665 admin/class-ere-admin.php:5711
+#: admin/class-ere-admin.php:5748 admin/class-ere-admin.php:5793
+#: admin/class-ere-admin.php:5830 admin/class-ere-admin.php:5875
+#: admin/class-ere-admin.php:5919 public/class-ere-public.php:131
 msgid "No"
 msgstr ""
 
@@ -1194,7 +1193,7 @@ msgid "Example Value: 2000"
 msgstr ""
 
 #: admin/class-ere-admin.php:420 admin/class-ere-admin.php:2435
-#: admin/class-ere-admin.php:2480 admin/class-ere-admin.php:3857
+#: admin/class-ere-admin.php:2479 admin/class-ere-admin.php:3856
 #: public/templates/property/compare.php:247
 #: public/templates/property/edit-property/details.php:54
 #: public/templates/property/property-print.php:357
@@ -1208,8 +1207,8 @@ msgid "Example Value: 6"
 msgstr ""
 
 #: admin/class-ere-admin.php:428 admin/class-ere-admin.php:618
-#: admin/class-ere-admin.php:2436 admin/class-ere-admin.php:2481
-#: admin/class-ere-admin.php:3858 admin/class-ere-admin.php:4072
+#: admin/class-ere-admin.php:2436 admin/class-ere-admin.php:2480
+#: admin/class-ere-admin.php:3857 admin/class-ere-admin.php:4071
 #: includes/ere-core-functions.php:1549
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:855
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:982
@@ -1241,8 +1240,8 @@ msgid "Example Value: 4"
 msgstr ""
 
 #: admin/class-ere-admin.php:436 admin/class-ere-admin.php:626
-#: admin/class-ere-admin.php:2437 admin/class-ere-admin.php:2482
-#: admin/class-ere-admin.php:3859 admin/class-ere-admin.php:4073
+#: admin/class-ere-admin.php:2437 admin/class-ere-admin.php:2481
+#: admin/class-ere-admin.php:3858 admin/class-ere-admin.php:4072
 #: includes/ere-core-functions.php:1550
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:859
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:986
@@ -1273,8 +1272,8 @@ msgstr ""
 msgid "Example Value: 2"
 msgstr ""
 
-#: admin/class-ere-admin.php:451 admin/class-ere-admin.php:2485
-#: admin/class-ere-admin.php:3862 public/templates/property/compare.php:267
+#: admin/class-ere-admin.php:451 admin/class-ere-admin.php:2484
+#: admin/class-ere-admin.php:3861 public/templates/property/compare.php:267
 #: public/templates/property/edit-property/details.php:93
 #: public/templates/property/property-print.php:404
 #: public/templates/property/submit-property/details.php:71
@@ -1294,7 +1293,7 @@ msgid "Garages Size (%s)"
 msgstr ""
 
 #: admin/class-ere-admin.php:472 admin/class-ere-admin.php:2440
-#: admin/class-ere-admin.php:2486 admin/class-ere-admin.php:3864
+#: admin/class-ere-admin.php:2485 admin/class-ere-admin.php:3863
 #: public/templates/property/compare.php:280
 #: public/templates/property/edit-property/details.php:117
 #: public/templates/property/property-print.php:375
@@ -1532,7 +1531,7 @@ msgstr ""
 msgid "Fax Number"
 msgstr ""
 
-#: admin/class-ere-admin.php:864 admin/class-ere-admin.php:3334
+#: admin/class-ere-admin.php:864 admin/class-ere-admin.php:3333
 #: public/partials/account/class-ere-profile.php:528
 msgid "Company Name"
 msgstr ""
@@ -1680,7 +1679,7 @@ msgid "Property Type"
 msgstr ""
 
 #: admin/class-ere-admin.php:1152 admin/class-ere-admin.php:1153
-#: admin/class-ere-admin.php:2681 admin/class-ere-admin.php:2732
+#: admin/class-ere-admin.php:2680 admin/class-ere-admin.php:2731
 #: public/templates/property/my-properties.php:79
 #: public/templates/property/my-properties.php:81
 #: public/templates/property/search-fields/property_status.php:15
@@ -1699,7 +1698,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:1190 admin/class-ere-admin.php:1191
 #: admin/class-ere-admin.php:1712 admin/class-ere-admin.php:2449
-#: admin/class-ere-admin.php:2490 admin/class-ere-admin.php:4070
+#: admin/class-ere-admin.php:2489 admin/class-ere-admin.php:4069
 #: includes/ere-core-functions.php:1547
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:373
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:443
@@ -1725,8 +1724,8 @@ msgid "City / Town"
 msgstr ""
 
 #: admin/class-ere-admin.php:1200 admin/class-ere-admin.php:1201
-#: admin/class-ere-admin.php:2450 admin/class-ere-admin.php:2491
-#: admin/class-ere-admin.php:4071 includes/ere-core-functions.php:1548
+#: admin/class-ere-admin.php:2450 admin/class-ere-admin.php:2490
+#: admin/class-ere-admin.php:4070 includes/ere-core-functions.php:1548
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:375
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:445
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:488
@@ -1782,22 +1781,22 @@ msgstr ""
 msgid "The number to set orderby"
 msgstr ""
 
-#: admin/class-ere-admin.php:1394 admin/class-ere-admin.php:5139
-#: admin/class-ere-admin.php:5178 admin/class-ere-admin.php:5221
-#: admin/class-ere-admin.php:5258 admin/class-ere-admin.php:5303
-#: admin/class-ere-admin.php:5348 admin/class-ere-admin.php:5390
-#: admin/class-ere-admin.php:5437 admin/class-ere-admin.php:5482
-#: admin/class-ere-admin.php:5518 admin/class-ere-admin.php:5562
-#: admin/class-ere-admin.php:5600 admin/class-ere-admin.php:5646
-#: admin/class-ere-admin.php:5684 admin/class-ere-admin.php:5730
-#: admin/class-ere-admin.php:5767 admin/class-ere-admin.php:5812
-#: admin/class-ere-admin.php:5849 admin/class-ere-admin.php:5894
-#: admin/class-ere-admin.php:5938
+#: admin/class-ere-admin.php:1394 admin/class-ere-admin.php:5138
+#: admin/class-ere-admin.php:5177 admin/class-ere-admin.php:5220
+#: admin/class-ere-admin.php:5257 admin/class-ere-admin.php:5302
+#: admin/class-ere-admin.php:5347 admin/class-ere-admin.php:5389
+#: admin/class-ere-admin.php:5436 admin/class-ere-admin.php:5481
+#: admin/class-ere-admin.php:5517 admin/class-ere-admin.php:5561
+#: admin/class-ere-admin.php:5599 admin/class-ere-admin.php:5645
+#: admin/class-ere-admin.php:5683 admin/class-ere-admin.php:5729
+#: admin/class-ere-admin.php:5766 admin/class-ere-admin.php:5811
+#: admin/class-ere-admin.php:5848 admin/class-ere-admin.php:5893
+#: admin/class-ere-admin.php:5937
 msgid "Content"
 msgstr ""
 
-#: admin/class-ere-admin.php:1415 admin/class-ere-admin.php:2487
-#: admin/class-ere-admin.php:4067 includes/ere-core-functions.php:1544
+#: admin/class-ere-admin.php:1415 admin/class-ere-admin.php:2486
+#: admin/class-ere-admin.php:4066 includes/ere-core-functions.php:1544
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:834
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:961
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1083
@@ -1840,13 +1839,13 @@ msgstr ""
 
 #: admin/class-ere-admin.php:1724 admin/class-ere-admin.php:1786
 #: admin/class-ere-admin.php:1797 admin/class-ere-admin.php:1808
-#: admin/class-ere-admin.php:1843 admin/class-ere-admin.php:2573
+#: admin/class-ere-admin.php:1843 admin/class-ere-admin.php:2572
 msgid "On"
 msgstr ""
 
 #: admin/class-ere-admin.php:1725 admin/class-ere-admin.php:1787
 #: admin/class-ere-admin.php:1798 admin/class-ere-admin.php:1809
-#: admin/class-ere-admin.php:1844 admin/class-ere-admin.php:2574
+#: admin/class-ere-admin.php:1844 admin/class-ere-admin.php:2573
 msgid "Off"
 msgstr ""
 
@@ -2133,7 +2132,7 @@ msgid "Register Terms & Conditions"
 msgstr ""
 
 #: admin/class-ere-admin.php:2157 admin/class-ere-admin.php:2167
-#: admin/class-ere-admin.php:3123
+#: admin/class-ere-admin.php:3122
 msgid "Select terms & conditions page"
 msgstr ""
 
@@ -2341,9 +2340,9 @@ msgstr ""
 msgid "Choose which fields you want to hide on New Property page?"
 msgstr ""
 
-#: admin/class-ere-admin.php:2426 admin/class-ere-admin.php:2476
-#: admin/class-ere-admin.php:2530 admin/class-ere-admin.php:3855
-#: admin/class-ere-admin.php:4077 includes/ere-core-functions.php:1554
+#: admin/class-ere-admin.php:2426 admin/class-ere-admin.php:2475
+#: admin/class-ere-admin.php:2529 admin/class-ere-admin.php:3854
+#: admin/class-ere-admin.php:4076 includes/ere-core-functions.php:1554
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:376
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:446
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:489
@@ -2375,8 +2374,8 @@ msgstr ""
 msgid "Price on Call"
 msgstr ""
 
-#: admin/class-ere-admin.php:2433 admin/class-ere-admin.php:2483
-#: admin/class-ere-admin.php:3860 admin/class-ere-admin.php:4075
+#: admin/class-ere-admin.php:2433 admin/class-ere-admin.php:2482
+#: admin/class-ere-admin.php:3859 admin/class-ere-admin.php:4074
 #: includes/ere-core-functions.php:1552
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:873
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1000
@@ -2402,8 +2401,8 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:2434 admin/class-ere-admin.php:2484
-#: admin/class-ere-admin.php:3861 admin/class-ere-admin.php:4076
+#: admin/class-ere-admin.php:2434 admin/class-ere-admin.php:2483
+#: admin/class-ere-admin.php:3860 admin/class-ere-admin.php:4075
 #: includes/ere-core-functions.php:1553
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:882
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1009
@@ -2417,7 +2416,7 @@ msgstr ""
 msgid "Land Area"
 msgstr ""
 
-#: admin/class-ere-admin.php:2438 admin/class-ere-admin.php:4078
+#: admin/class-ere-admin.php:2438 admin/class-ere-admin.php:4077
 #: includes/ere-core-functions.php:1555
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:895
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1022
@@ -2425,7 +2424,7 @@ msgstr ""
 msgid "Garage"
 msgstr ""
 
-#: admin/class-ere-admin.php:2439 admin/class-ere-admin.php:3863
+#: admin/class-ere-admin.php:2439 admin/class-ere-admin.php:3862
 #: public/templates/property/property-print.php:410
 #: public/templates/single-property/features.php:195
 msgid "Garage Size"
@@ -2453,7 +2452,7 @@ msgstr ""
 msgid "Map Address"
 msgstr ""
 
-#: admin/class-ere-admin.php:2451 admin/class-ere-admin.php:2492
+#: admin/class-ere-admin.php:2451 admin/class-ere-admin.php:2491
 msgid "Postal code"
 msgstr ""
 
@@ -2467,59 +2466,59 @@ msgstr ""
 msgid "Required Fields"
 msgstr ""
 
-#: admin/class-ere-admin.php:2525
+#: admin/class-ere-admin.php:2524
 msgid "Property Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2536
+#: admin/class-ere-admin.php:2535
 msgid "ID"
 msgstr ""
 
-#: admin/class-ere-admin.php:2539
+#: admin/class-ere-admin.php:2538
 msgid "Enter field ID"
 msgstr ""
 
-#: admin/class-ere-admin.php:2540
+#: admin/class-ere-admin.php:2539
 msgid "ID values cannot be changed after being set!"
 msgstr ""
 
-#: admin/class-ere-admin.php:2544
+#: admin/class-ere-admin.php:2543
 msgid "Field Type"
 msgstr ""
 
-#: admin/class-ere-admin.php:2549
+#: admin/class-ere-admin.php:2548
 msgid "Text"
 msgstr ""
 
-#: admin/class-ere-admin.php:2550
+#: admin/class-ere-admin.php:2549
 msgid "Text Multiple Line"
 msgstr ""
 
-#: admin/class-ere-admin.php:2551
+#: admin/class-ere-admin.php:2550
 msgid "Select"
 msgstr ""
 
-#: admin/class-ere-admin.php:2552
+#: admin/class-ere-admin.php:2551
 msgid "Checkbox List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2553
+#: admin/class-ere-admin.php:2552
 msgid "Radio"
 msgstr ""
 
-#: admin/class-ere-admin.php:2557
+#: admin/class-ere-admin.php:2556
 msgid "Options Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2558
+#: admin/class-ere-admin.php:2557
 msgid "Input each per line"
 msgstr ""
 
-#: admin/class-ere-admin.php:2571
+#: admin/class-ere-admin.php:2570
 msgid "Make available for searches?"
 msgstr ""
 
-#: admin/class-ere-admin.php:2593 public/templates/invoice/my-invoices.php:112
+#: admin/class-ere-admin.php:2592 public/templates/invoice/my-invoices.php:112
 #: public/templates/property/my-properties.php:119
 #: public/templates/property/my-save-search.php:51
 #: public/templates/property/my-save-search.php:52
@@ -2528,229 +2527,229 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: admin/class-ere-admin.php:2600
+#: admin/class-ere-admin.php:2599
 msgid "Show / Hide / Arrange Search Fields"
 msgstr ""
 
-#: admin/class-ere-admin.php:2606
+#: admin/class-ere-admin.php:2605
 msgid "Search Fields"
 msgstr ""
 
-#: admin/class-ere-admin.php:2607
+#: admin/class-ere-admin.php:2606
 msgid "Drag and drop layout manager, to quickly organize your form search layout"
 msgstr ""
 
-#: admin/class-ere-admin.php:2617
+#: admin/class-ere-admin.php:2616
 msgid "Search Form Options"
 msgstr ""
 
-#: admin/class-ere-admin.php:2623
+#: admin/class-ere-admin.php:2622
 msgid "Keyword Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2624
+#: admin/class-ere-admin.php:2623
 msgid "Select the search criteria for the keyword field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2626
+#: admin/class-ere-admin.php:2625
 msgid "Property Title or Content"
 msgstr ""
 
-#: admin/class-ere-admin.php:2627
+#: admin/class-ere-admin.php:2626
 msgid "Property address, street, zip or property ID"
 msgstr ""
 
-#: admin/class-ere-admin.php:2628
+#: admin/class-ere-admin.php:2627
 msgid "Search State, City or Area"
 msgstr ""
 
-#: admin/class-ere-admin.php:2634 admin/class-ere-admin.php:2671
-#: admin/class-ere-admin.php:2722
+#: admin/class-ere-admin.php:2633 admin/class-ere-admin.php:2670
+#: admin/class-ere-admin.php:2721
 msgid "Price Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2641
+#: admin/class-ere-admin.php:2640
 msgid "Property Price Dropdown Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2645
+#: admin/class-ere-admin.php:2644
 msgid "Enable Price Number in Short Scale on Search Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2657
+#: admin/class-ere-admin.php:2656
 msgid "Minimum Prices List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2658 admin/class-ere-admin.php:2665
-#: admin/class-ere-admin.php:2770 admin/class-ere-admin.php:2777
-#: admin/class-ere-admin.php:2815 admin/class-ere-admin.php:2822
-#: admin/class-ere-admin.php:2854 admin/class-ere-admin.php:2861
-#: admin/class-ere-admin.php:2868
+#: admin/class-ere-admin.php:2657 admin/class-ere-admin.php:2664
+#: admin/class-ere-admin.php:2769 admin/class-ere-admin.php:2776
+#: admin/class-ere-admin.php:2814 admin/class-ere-admin.php:2821
+#: admin/class-ere-admin.php:2853 admin/class-ere-admin.php:2860
+#: admin/class-ere-admin.php:2867
 msgid "Allow only comma separated numbers"
 msgstr ""
 
-#: admin/class-ere-admin.php:2664
+#: admin/class-ere-admin.php:2663
 msgid "Maximum Prices List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2688 admin/class-ere-admin.php:2711
-#: admin/class-ere-admin.php:2739
+#: admin/class-ere-admin.php:2687 admin/class-ere-admin.php:2710
+#: admin/class-ere-admin.php:2738
 msgid "Minimum Price"
 msgstr ""
 
-#: admin/class-ere-admin.php:2689
+#: admin/class-ere-admin.php:2688
 msgid "Allow only comma separated numbers. Ex: 0,100,300,500,700,900"
 msgstr ""
 
-#: admin/class-ere-admin.php:2694 admin/class-ere-admin.php:2717
-#: admin/class-ere-admin.php:2745
+#: admin/class-ere-admin.php:2693 admin/class-ere-admin.php:2716
+#: admin/class-ere-admin.php:2744
 msgid "Maximum Price"
 msgstr ""
 
-#: admin/class-ere-admin.php:2695
+#: admin/class-ere-admin.php:2694
 msgid "Allow only comma separated numbers. Ex: 200,400,600,800,1000,1200"
 msgstr ""
 
-#: admin/class-ere-admin.php:2706
+#: admin/class-ere-admin.php:2705
 msgid "Property Price Slider Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2740
+#: admin/class-ere-admin.php:2739
 msgid "Enter Minimum Price. Ex: 200"
 msgstr ""
 
-#: admin/class-ere-admin.php:2746
+#: admin/class-ere-admin.php:2745
 msgid "Enter Maximum Price. Ex: 200000"
 msgstr ""
 
-#: admin/class-ere-admin.php:2757
+#: admin/class-ere-admin.php:2756
 msgid "Size Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2764
+#: admin/class-ere-admin.php:2763
 msgid "Property Size Dropdown Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2769
+#: admin/class-ere-admin.php:2768
 msgid "Minimum Size List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2776
+#: admin/class-ere-admin.php:2775
 msgid "Maximum Size List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2784
+#: admin/class-ere-admin.php:2783
 msgid "Property Size Slider Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2789
+#: admin/class-ere-admin.php:2788
 msgid "Minimum Property Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:2795
+#: admin/class-ere-admin.php:2794
 msgid "Maximum Property Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:2802
+#: admin/class-ere-admin.php:2801
 msgid "Land Area Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:2809
+#: admin/class-ere-admin.php:2808
 msgid "Property Land Area Dropdown Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2814
+#: admin/class-ere-admin.php:2813
 msgid "Minimum Land Area Size List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2821
+#: admin/class-ere-admin.php:2820
 msgid "Maximum Land Area Size List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2829
+#: admin/class-ere-admin.php:2828
 msgid "Property Land Area Slider Value"
 msgstr ""
 
-#: admin/class-ere-admin.php:2834
+#: admin/class-ere-admin.php:2833
 msgid "Minimum Land Area Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:2840
+#: admin/class-ere-admin.php:2839
 msgid "Maximum Land Area Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:2847
+#: admin/class-ere-admin.php:2846
 msgid "Other Fields"
 msgstr ""
 
-#: admin/class-ere-admin.php:2853
+#: admin/class-ere-admin.php:2852
 msgid "Bedrooms List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2860
+#: admin/class-ere-admin.php:2859
 msgid "Bathrooms List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2867
+#: admin/class-ere-admin.php:2866
 msgid "Garage List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2879
+#: admin/class-ere-admin.php:2878
 msgid "Advanced Search Page Options"
 msgstr ""
 
-#: admin/class-ere-admin.php:2884 admin/class-ere-admin.php:4049
+#: admin/class-ere-admin.php:2883 admin/class-ere-admin.php:4048
 msgid "Enable Search Form"
+msgstr ""
+
+#: admin/class-ere-admin.php:2886 admin/class-ere-admin.php:2929
+#: admin/class-ere-admin.php:3149 admin/class-ere-admin.php:3206
+#: admin/class-ere-admin.php:3246 admin/class-ere-admin.php:4051
+msgid "Enabled"
 msgstr ""
 
 #: admin/class-ere-admin.php:2887 admin/class-ere-admin.php:2930
 #: admin/class-ere-admin.php:3150 admin/class-ere-admin.php:3207
 #: admin/class-ere-admin.php:3247 admin/class-ere-admin.php:4052
-msgid "Enabled"
-msgstr ""
-
-#: admin/class-ere-admin.php:2888 admin/class-ere-admin.php:2931
-#: admin/class-ere-admin.php:3151 admin/class-ere-admin.php:3208
-#: admin/class-ere-admin.php:3248 admin/class-ere-admin.php:4053
 msgid "Disabled"
 msgstr ""
 
-#: admin/class-ere-admin.php:2894 admin/class-ere-admin.php:4090
+#: admin/class-ere-admin.php:2893 admin/class-ere-admin.php:4089
 msgid "Property Price Field Layout"
+msgstr ""
+
+#: admin/class-ere-admin.php:2896 admin/class-ere-admin.php:2907
+#: admin/class-ere-admin.php:2918 admin/class-ere-admin.php:4092
+#: admin/class-ere-admin.php:4103 admin/class-ere-admin.php:4114
+msgid "Dropdown"
 msgstr ""
 
 #: admin/class-ere-admin.php:2897 admin/class-ere-admin.php:2908
 #: admin/class-ere-admin.php:2919 admin/class-ere-admin.php:4093
 #: admin/class-ere-admin.php:4104 admin/class-ere-admin.php:4115
-msgid "Dropdown"
-msgstr ""
-
-#: admin/class-ere-admin.php:2898 admin/class-ere-admin.php:2909
-#: admin/class-ere-admin.php:2920 admin/class-ere-admin.php:4094
-#: admin/class-ere-admin.php:4105 admin/class-ere-admin.php:4116
 msgid "Slider"
 msgstr ""
 
-#: admin/class-ere-admin.php:2905 admin/class-ere-admin.php:4101
+#: admin/class-ere-admin.php:2904 admin/class-ere-admin.php:4100
 msgid "Property Size Field Layout"
 msgstr ""
 
-#: admin/class-ere-admin.php:2916 admin/class-ere-admin.php:4112
+#: admin/class-ere-admin.php:2915 admin/class-ere-admin.php:4111
 msgid "Property Land Area Field Layout"
 msgstr ""
 
-#: admin/class-ere-admin.php:2927
+#: admin/class-ere-admin.php:2926
 msgid "Enable Saved Search"
 msgstr ""
 
-#: admin/class-ere-admin.php:2939
+#: admin/class-ere-admin.php:2938
 msgid "Layout Search Result"
 msgstr ""
 
-#: admin/class-ere-admin.php:2944 admin/class-ere-admin.php:4129
-#: admin/class-ere-admin.php:4328 admin/class-ere-admin.php:4458
-#: admin/class-ere-admin.php:4614 admin/class-ere-admin.php:4787
-#: admin/class-ere-admin.php:4950
+#: admin/class-ere-admin.php:2943 admin/class-ere-admin.php:4128
+#: admin/class-ere-admin.php:4327 admin/class-ere-admin.php:4457
+#: admin/class-ere-admin.php:4613 admin/class-ere-admin.php:4786
+#: admin/class-ere-admin.php:4949
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:201
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:465
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:629
@@ -2764,10 +2763,10 @@ msgstr ""
 msgid "Layout Style"
 msgstr ""
 
-#: admin/class-ere-admin.php:2946 admin/class-ere-admin.php:4132
-#: admin/class-ere-admin.php:4331 admin/class-ere-admin.php:4461
-#: admin/class-ere-admin.php:4618 admin/class-ere-admin.php:4790
-#: admin/class-ere-admin.php:4954
+#: admin/class-ere-admin.php:2945 admin/class-ere-admin.php:4131
+#: admin/class-ere-admin.php:4330 admin/class-ere-admin.php:4460
+#: admin/class-ere-admin.php:4617 admin/class-ere-admin.php:4789
+#: admin/class-ere-admin.php:4953
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:203
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1197
 #: includes/shortcodes/class-ere-vcmap.php:30
@@ -2775,10 +2774,10 @@ msgstr ""
 msgid "Grid"
 msgstr ""
 
-#: admin/class-ere-admin.php:2947 admin/class-ere-admin.php:4133
-#: admin/class-ere-admin.php:4332 admin/class-ere-admin.php:4462
-#: admin/class-ere-admin.php:4619 admin/class-ere-admin.php:4791
-#: admin/class-ere-admin.php:4955
+#: admin/class-ere-admin.php:2946 admin/class-ere-admin.php:4132
+#: admin/class-ere-admin.php:4331 admin/class-ere-admin.php:4461
+#: admin/class-ere-admin.php:4618 admin/class-ere-admin.php:4790
+#: admin/class-ere-admin.php:4954
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:204
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1198
 #: includes/shortcodes/class-ere-vcmap.php:31
@@ -2786,10 +2785,10 @@ msgstr ""
 msgid "List"
 msgstr ""
 
-#: admin/class-ere-admin.php:2954 admin/class-ere-admin.php:4139
-#: admin/class-ere-admin.php:4338 admin/class-ere-admin.php:4469
-#: admin/class-ere-admin.php:4626 admin/class-ere-admin.php:4809
-#: admin/class-ere-admin.php:4976
+#: admin/class-ere-admin.php:2953 admin/class-ere-admin.php:4138
+#: admin/class-ere-admin.php:4337 admin/class-ere-admin.php:4468
+#: admin/class-ere-admin.php:4625 admin/class-ere-admin.php:4808
+#: admin/class-ere-admin.php:4975
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:212
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:395
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:474
@@ -2805,18 +2804,18 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:741
 #: includes/shortcodes/class-ere-vcmap.php:1280
 #: includes/shortcodes/class-ere-vcmap.php:1533
-#: includes/shortcodes/class-ere-vcmap.php:1729
+#: includes/shortcodes/class-ere-vcmap.php:1738
 msgid "Items Amount"
 msgstr ""
 
-#: admin/class-ere-admin.php:2955
+#: admin/class-ere-admin.php:2954
 msgid "Enter number for items amount property show in search page"
 msgstr ""
 
-#: admin/class-ere-admin.php:2960 admin/class-ere-admin.php:4145
-#: admin/class-ere-admin.php:4344 admin/class-ere-admin.php:4477
-#: admin/class-ere-admin.php:4632 admin/class-ere-admin.php:4820
-#: admin/class-ere-admin.php:4985
+#: admin/class-ere-admin.php:2959 admin/class-ere-admin.php:4144
+#: admin/class-ere-admin.php:4343 admin/class-ere-admin.php:4476
+#: admin/class-ere-admin.php:4631 admin/class-ere-admin.php:4819
+#: admin/class-ere-admin.php:4984
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:288
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:400
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:479
@@ -2840,16 +2839,16 @@ msgstr ""
 msgid "Image Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:2961 admin/class-ere-admin.php:4146
+#: admin/class-ere-admin.php:2960 admin/class-ere-admin.php:4145
 msgid ""
 "Enter image size (\"thumbnail\" or \"full\"). Alternatively enter size in pixels "
 "(Example : 330x180 (Not Include Unit, Space))"
 msgstr ""
 
-#: admin/class-ere-admin.php:2968 admin/class-ere-admin.php:4152
-#: admin/class-ere-admin.php:4351 admin/class-ere-admin.php:4509
-#: admin/class-ere-admin.php:4657 admin/class-ere-admin.php:4845
-#: admin/class-ere-admin.php:4996
+#: admin/class-ere-admin.php:2967 admin/class-ere-admin.php:4151
+#: admin/class-ere-admin.php:4350 admin/class-ere-admin.php:4508
+#: admin/class-ere-admin.php:4656 admin/class-ere-admin.php:4844
+#: admin/class-ere-admin.php:4995
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:217
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:563
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1209
@@ -2857,6 +2856,26 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:608
 #: includes/shortcodes/class-ere-vcmap.php:1540
 msgid "Columns"
+msgstr ""
+
+#: admin/class-ere-admin.php:2969 admin/class-ere-admin.php:3000
+#: admin/class-ere-admin.php:3013 admin/class-ere-admin.php:3027
+#: admin/class-ere-admin.php:3041 admin/class-ere-admin.php:4362
+#: admin/class-ere-admin.php:4377 admin/class-ere-admin.php:4392
+#: admin/class-ere-admin.php:4407 admin/class-ere-admin.php:4422
+#: admin/class-ere-admin.php:4523 admin/class-ere-admin.php:4538
+#: admin/class-ere-admin.php:4553 admin/class-ere-admin.php:4568
+#: admin/class-ere-admin.php:4583 admin/class-ere-admin.php:4670
+#: admin/class-ere-admin.php:4685 admin/class-ere-admin.php:4700
+#: admin/class-ere-admin.php:4715 admin/class-ere-admin.php:4730
+#: admin/class-ere-admin.php:4859 admin/class-ere-admin.php:4874
+#: admin/class-ere-admin.php:4889 admin/class-ere-admin.php:4904
+#: admin/class-ere-admin.php:4919 admin/class-ere-admin.php:5009
+#: admin/class-ere-admin.php:5024 admin/class-ere-admin.php:5039
+#: admin/class-ere-admin.php:5054 admin/class-ere-admin.php:5069
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:812
+#: includes/shortcodes/class-ere-vcmap.php:1324
+msgid "2"
 msgstr ""
 
 #: admin/class-ere-admin.php:2970 admin/class-ere-admin.php:3001
@@ -2874,9 +2893,9 @@ msgstr ""
 #: admin/class-ere-admin.php:4920 admin/class-ere-admin.php:5010
 #: admin/class-ere-admin.php:5025 admin/class-ere-admin.php:5040
 #: admin/class-ere-admin.php:5055 admin/class-ere-admin.php:5070
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:812
-#: includes/shortcodes/class-ere-vcmap.php:1324
-msgid "2"
+#: includes/insert-shortcode/class-ere-insert-shortcode.php:813
+#: includes/shortcodes/class-ere-vcmap.php:1325
+msgid "3"
 msgstr ""
 
 #: admin/class-ere-admin.php:2971 admin/class-ere-admin.php:3002
@@ -2894,33 +2913,13 @@ msgstr ""
 #: admin/class-ere-admin.php:4921 admin/class-ere-admin.php:5011
 #: admin/class-ere-admin.php:5026 admin/class-ere-admin.php:5041
 #: admin/class-ere-admin.php:5056 admin/class-ere-admin.php:5071
-#: includes/insert-shortcode/class-ere-insert-shortcode.php:813
-#: includes/shortcodes/class-ere-vcmap.php:1325
-msgid "3"
-msgstr ""
-
-#: admin/class-ere-admin.php:2972 admin/class-ere-admin.php:3003
-#: admin/class-ere-admin.php:3016 admin/class-ere-admin.php:3030
-#: admin/class-ere-admin.php:3044 admin/class-ere-admin.php:4365
-#: admin/class-ere-admin.php:4380 admin/class-ere-admin.php:4395
-#: admin/class-ere-admin.php:4410 admin/class-ere-admin.php:4425
-#: admin/class-ere-admin.php:4526 admin/class-ere-admin.php:4541
-#: admin/class-ere-admin.php:4556 admin/class-ere-admin.php:4571
-#: admin/class-ere-admin.php:4586 admin/class-ere-admin.php:4673
-#: admin/class-ere-admin.php:4688 admin/class-ere-admin.php:4703
-#: admin/class-ere-admin.php:4718 admin/class-ere-admin.php:4733
-#: admin/class-ere-admin.php:4862 admin/class-ere-admin.php:4877
-#: admin/class-ere-admin.php:4892 admin/class-ere-admin.php:4907
-#: admin/class-ere-admin.php:4922 admin/class-ere-admin.php:5012
-#: admin/class-ere-admin.php:5027 admin/class-ere-admin.php:5042
-#: admin/class-ere-admin.php:5057 admin/class-ere-admin.php:5072
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:814
 #: includes/shortcodes/class-ere-vcmap.php:1326
 msgid "4"
 msgstr ""
 
-#: admin/class-ere-admin.php:2981 admin/class-ere-admin.php:4166
-#: admin/class-ere-admin.php:4486 admin/class-ere-admin.php:4829
+#: admin/class-ere-admin.php:2980 admin/class-ere-admin.php:4165
+#: admin/class-ere-admin.php:4485 admin/class-ere-admin.php:4828
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:294
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:406
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:573
@@ -2930,783 +2929,783 @@ msgstr ""
 msgid "Columns Gap"
 msgstr ""
 
-#: admin/class-ere-admin.php:2982
+#: admin/class-ere-admin.php:2981
 msgid "Select columns gap between properties for page search"
 msgstr ""
 
-#: admin/class-ere-admin.php:2984
+#: admin/class-ere-admin.php:2983
 msgid "0px"
 msgstr ""
 
-#: admin/class-ere-admin.php:2985
+#: admin/class-ere-admin.php:2984
 msgid "10px"
 msgstr ""
 
-#: admin/class-ere-admin.php:2986
+#: admin/class-ere-admin.php:2985
 msgid "20px"
 msgstr ""
 
-#: admin/class-ere-admin.php:2987
+#: admin/class-ere-admin.php:2986
 msgid "30px"
 msgstr ""
 
-#: admin/class-ere-admin.php:2998 admin/class-ere-admin.php:4181
+#: admin/class-ere-admin.php:2997 admin/class-ere-admin.php:4180
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:230
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1268
 #: includes/shortcodes/class-ere-vcmap.php:98
-#: includes/shortcodes/class-ere-vcmap.php:1621
+#: includes/shortcodes/class-ere-vcmap.php:1630
 msgid "Items Desktop Small"
 msgstr ""
 
-#: admin/class-ere-admin.php:2999 admin/class-ere-admin.php:4375
-#: admin/class-ere-admin.php:4536 admin/class-ere-admin.php:4683
-#: admin/class-ere-admin.php:4872 admin/class-ere-admin.php:5022
+#: admin/class-ere-admin.php:2998 admin/class-ere-admin.php:4374
+#: admin/class-ere-admin.php:4535 admin/class-ere-admin.php:4682
+#: admin/class-ere-admin.php:4871 admin/class-ere-admin.php:5021
 msgid "Browser Width < 1199px"
 msgstr ""
 
-#: admin/class-ere-admin.php:3011 admin/class-ere-admin.php:4196
+#: admin/class-ere-admin.php:3010 admin/class-ere-admin.php:4195
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:244
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1283
 #: includes/shortcodes/class-ere-vcmap.php:115
-#: includes/shortcodes/class-ere-vcmap.php:1642
+#: includes/shortcodes/class-ere-vcmap.php:1651
 msgid "Items Tablet"
 msgstr ""
 
-#: admin/class-ere-admin.php:3012 admin/class-ere-admin.php:4390
-#: admin/class-ere-admin.php:4551 admin/class-ere-admin.php:4698
-#: admin/class-ere-admin.php:4887 admin/class-ere-admin.php:5037
+#: admin/class-ere-admin.php:3011 admin/class-ere-admin.php:4389
+#: admin/class-ere-admin.php:4550 admin/class-ere-admin.php:4697
+#: admin/class-ere-admin.php:4886 admin/class-ere-admin.php:5036
 msgid "Browser Width < 992px"
 msgstr ""
 
-#: admin/class-ere-admin.php:3024 admin/class-ere-admin.php:4211
+#: admin/class-ere-admin.php:3023 admin/class-ere-admin.php:4210
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:258
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1298
 #: includes/shortcodes/class-ere-vcmap.php:132
-#: includes/shortcodes/class-ere-vcmap.php:1663
+#: includes/shortcodes/class-ere-vcmap.php:1672
 msgid "Items Tablet Small"
 msgstr ""
 
-#: admin/class-ere-admin.php:3025 admin/class-ere-admin.php:4405
-#: admin/class-ere-admin.php:4566 admin/class-ere-admin.php:4713
-#: admin/class-ere-admin.php:4902 admin/class-ere-admin.php:5052
+#: admin/class-ere-admin.php:3024 admin/class-ere-admin.php:4404
+#: admin/class-ere-admin.php:4565 admin/class-ere-admin.php:4712
+#: admin/class-ere-admin.php:4901 admin/class-ere-admin.php:5051
 msgid "Browser Width < 768px"
 msgstr ""
 
-#: admin/class-ere-admin.php:3027 admin/class-ere-admin.php:3041
-#: admin/class-ere-admin.php:4362 admin/class-ere-admin.php:4377
-#: admin/class-ere-admin.php:4392 admin/class-ere-admin.php:4407
-#: admin/class-ere-admin.php:4422 admin/class-ere-admin.php:4523
-#: admin/class-ere-admin.php:4538 admin/class-ere-admin.php:4553
-#: admin/class-ere-admin.php:4568 admin/class-ere-admin.php:4583
-#: admin/class-ere-admin.php:4670 admin/class-ere-admin.php:4685
-#: admin/class-ere-admin.php:4700 admin/class-ere-admin.php:4715
-#: admin/class-ere-admin.php:4730 admin/class-ere-admin.php:4859
-#: admin/class-ere-admin.php:4874 admin/class-ere-admin.php:4889
-#: admin/class-ere-admin.php:4904 admin/class-ere-admin.php:4919
-#: admin/class-ere-admin.php:5009 admin/class-ere-admin.php:5024
-#: admin/class-ere-admin.php:5039 admin/class-ere-admin.php:5054
-#: admin/class-ere-admin.php:5069
+#: admin/class-ere-admin.php:3026 admin/class-ere-admin.php:3040
+#: admin/class-ere-admin.php:4361 admin/class-ere-admin.php:4376
+#: admin/class-ere-admin.php:4391 admin/class-ere-admin.php:4406
+#: admin/class-ere-admin.php:4421 admin/class-ere-admin.php:4522
+#: admin/class-ere-admin.php:4537 admin/class-ere-admin.php:4552
+#: admin/class-ere-admin.php:4567 admin/class-ere-admin.php:4582
+#: admin/class-ere-admin.php:4669 admin/class-ere-admin.php:4684
+#: admin/class-ere-admin.php:4699 admin/class-ere-admin.php:4714
+#: admin/class-ere-admin.php:4729 admin/class-ere-admin.php:4858
+#: admin/class-ere-admin.php:4873 admin/class-ere-admin.php:4888
+#: admin/class-ere-admin.php:4903 admin/class-ere-admin.php:4918
+#: admin/class-ere-admin.php:5008 admin/class-ere-admin.php:5023
+#: admin/class-ere-admin.php:5038 admin/class-ere-admin.php:5053
+#: admin/class-ere-admin.php:5068
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:811
 #: includes/shortcodes/class-ere-vcmap.php:1323
 #: public/templates/property/search-fields/property_feature.php:27
 msgid "1"
 msgstr ""
 
-#: admin/class-ere-admin.php:3038 admin/class-ere-admin.php:4227
+#: admin/class-ere-admin.php:3037 admin/class-ere-admin.php:4226
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:273
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1313
 #: includes/shortcodes/class-ere-vcmap.php:150
-#: includes/shortcodes/class-ere-vcmap.php:1684
+#: includes/shortcodes/class-ere-vcmap.php:1693
 msgid "Items Mobile"
 msgstr ""
 
-#: admin/class-ere-admin.php:3039 admin/class-ere-admin.php:4420
-#: admin/class-ere-admin.php:4581 admin/class-ere-admin.php:4728
-#: admin/class-ere-admin.php:4917 admin/class-ere-admin.php:5067
+#: admin/class-ere-admin.php:3038 admin/class-ere-admin.php:4419
+#: admin/class-ere-admin.php:4580 admin/class-ere-admin.php:4727
+#: admin/class-ere-admin.php:4916 admin/class-ere-admin.php:5066
 msgid "Browser Width < 480px"
 msgstr ""
 
-#: admin/class-ere-admin.php:3064
+#: admin/class-ere-admin.php:3063
 msgid "Payment & Submission Type"
 msgstr ""
 
-#: admin/class-ere-admin.php:3072
+#: admin/class-ere-admin.php:3071
 msgid "Paid Submission Type"
 msgstr ""
 
-#: admin/class-ere-admin.php:3075
+#: admin/class-ere-admin.php:3074
 msgid "Free Submit"
 msgstr ""
 
-#: admin/class-ere-admin.php:3076
+#: admin/class-ere-admin.php:3075
 msgid "Pay Per Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:3077
+#: admin/class-ere-admin.php:3076
 msgid "Pay Per Package"
 msgstr ""
 
-#: admin/class-ere-admin.php:3085
+#: admin/class-ere-admin.php:3084
 msgid "Price Per Listing Submission"
 msgstr ""
 
-#: admin/class-ere-admin.php:3086
+#: admin/class-ere-admin.php:3085
 msgid "0 as Free Submit"
 msgstr ""
 
-#: admin/class-ere-admin.php:3093
+#: admin/class-ere-admin.php:3092
 msgid "Price To Make Listing Featured"
 msgstr ""
 
-#: admin/class-ere-admin.php:3094
+#: admin/class-ere-admin.php:3093
 msgid "0 as Free"
 msgstr ""
 
-#: admin/class-ere-admin.php:3100
+#: admin/class-ere-admin.php:3099
 msgid "Expire Days"
 msgstr ""
 
-#: admin/class-ere-admin.php:3101
+#: admin/class-ere-admin.php:3100
 msgid "Enable set single listing expire days"
 msgstr ""
 
-#: admin/class-ere-admin.php:3113
+#: admin/class-ere-admin.php:3112
 msgid "Number of Expire Days"
 msgstr ""
 
-#: admin/class-ere-admin.php:3122
+#: admin/class-ere-admin.php:3121
 msgid "Terms & Conditions"
 msgstr ""
 
-#: admin/class-ere-admin.php:3134
+#: admin/class-ere-admin.php:3133
 msgid "Currency Code"
 msgstr ""
 
-#: admin/class-ere-admin.php:3135
+#: admin/class-ere-admin.php:3134
 msgid "Provide the currency code that you want to use. Ex. USD"
 msgstr ""
 
-#: admin/class-ere-admin.php:3142
+#: admin/class-ere-admin.php:3141
 msgid "Paypal Setting"
 msgstr ""
 
-#: admin/class-ere-admin.php:3147
+#: admin/class-ere-admin.php:3146
 msgid "Enable Paypal"
 msgstr ""
 
-#: admin/class-ere-admin.php:3163
+#: admin/class-ere-admin.php:3162
 msgid "Paypal Api"
 msgstr ""
 
-#: admin/class-ere-admin.php:3164
+#: admin/class-ere-admin.php:3163
 msgid "Sandbox = test API. LIVE = real payments API"
 msgstr ""
 
-#: admin/class-ere-admin.php:3165
+#: admin/class-ere-admin.php:3164
 msgid "Update PayPal settings according to API type selection"
 msgstr ""
 
-#: admin/class-ere-admin.php:3167
+#: admin/class-ere-admin.php:3166
 msgid "Sandbox"
 msgstr ""
 
-#: admin/class-ere-admin.php:3168
+#: admin/class-ere-admin.php:3167
 msgid "Live"
 msgstr ""
 
-#: admin/class-ere-admin.php:3179
+#: admin/class-ere-admin.php:3178
 msgid "Paypal Client ID"
 msgstr ""
 
-#: admin/class-ere-admin.php:3190
+#: admin/class-ere-admin.php:3189
 msgid "Paypal Client Secret Key"
 msgstr ""
 
-#: admin/class-ere-admin.php:3199
+#: admin/class-ere-admin.php:3198
 msgid "Stripe Setting"
 msgstr ""
 
-#: admin/class-ere-admin.php:3204
+#: admin/class-ere-admin.php:3203
 msgid "Enable Stripe"
 msgstr ""
 
-#: admin/class-ere-admin.php:3220
+#: admin/class-ere-admin.php:3219
 msgid "Stripe Secret Key"
 msgstr ""
 
-#: admin/class-ere-admin.php:3221 admin/class-ere-admin.php:3232
+#: admin/class-ere-admin.php:3220 admin/class-ere-admin.php:3231
 msgid "Info is taken from your account at https://dashboard.stripe.com/login"
 msgstr ""
 
-#: admin/class-ere-admin.php:3231
+#: admin/class-ere-admin.php:3230
 msgid "Stripe Publishable Key"
 msgstr ""
 
-#: admin/class-ere-admin.php:3239
+#: admin/class-ere-admin.php:3238
 msgid "Wire Transfer Setting"
 msgstr ""
 
-#: admin/class-ere-admin.php:3244
+#: admin/class-ere-admin.php:3243
 msgid "Enable Wire Transfer"
 msgstr ""
 
-#: admin/class-ere-admin.php:3256
+#: admin/class-ere-admin.php:3255
 msgid "Wire Transfer Information"
 msgstr ""
 
-#: admin/class-ere-admin.php:3272
+#: admin/class-ere-admin.php:3271
 msgid "Payment Complete"
 msgstr ""
 
-#: admin/class-ere-admin.php:3281
+#: admin/class-ere-admin.php:3280
 msgid "Thank-you note after payment via Paypal or Stripe"
 msgstr ""
 
-#: admin/class-ere-admin.php:3287 admin/class-ere-admin.php:3305
+#: admin/class-ere-admin.php:3286 admin/class-ere-admin.php:3304
 msgid "Thank you for your purchase"
 msgstr ""
 
-#: admin/class-ere-admin.php:3291 admin/class-ere-admin.php:3309
+#: admin/class-ere-admin.php:3290 admin/class-ere-admin.php:3308
 msgid "Thank-you Content"
 msgstr ""
 
-#: admin/class-ere-admin.php:3299
+#: admin/class-ere-admin.php:3298
 msgid "Thank-you note after payment via Wire Transfer"
 msgstr ""
 
-#: admin/class-ere-admin.php:3311
+#: admin/class-ere-admin.php:3310
 msgid ""
 "Make your payment directly into our bank account. Please use your Order ID as "
 "payment reference"
 msgstr ""
 
-#: admin/class-ere-admin.php:3340
+#: admin/class-ere-admin.php:3339
 msgid "Company Address"
 msgstr ""
 
-#: admin/class-ere-admin.php:3346
+#: admin/class-ere-admin.php:3345
 msgid "Company Phone"
 msgstr ""
 
-#: admin/class-ere-admin.php:3362
+#: admin/class-ere-admin.php:3361
 msgid "Favorite"
 msgstr ""
 
-#: admin/class-ere-admin.php:3369
+#: admin/class-ere-admin.php:3368
 msgid "Enable Favorite Properties"
 msgstr ""
 
-#: admin/class-ere-admin.php:3390 admin/class-ere-admin.php:3406
+#: admin/class-ere-admin.php:3389 admin/class-ere-admin.php:3405
 msgid "Social Share"
 msgstr ""
 
-#: admin/class-ere-admin.php:3397
+#: admin/class-ere-admin.php:3396
 msgid "Enable Social Share"
 msgstr ""
 
-#: admin/class-ere-admin.php:3410
+#: admin/class-ere-admin.php:3409
 msgid "Show Social Share in single property"
 msgstr ""
 
-#: admin/class-ere-admin.php:3414 public/partials/account/class-ere-profile.php:649
+#: admin/class-ere-admin.php:3413 public/partials/account/class-ere-profile.php:649
 msgid "Facebook"
 msgstr ""
 
-#: admin/class-ere-admin.php:3415 public/partials/account/class-ere-profile.php:658
+#: admin/class-ere-admin.php:3414 public/partials/account/class-ere-profile.php:658
 msgid "Twitter"
 msgstr ""
 
-#: admin/class-ere-admin.php:3416
+#: admin/class-ere-admin.php:3415
 msgid "Linkedin"
 msgstr ""
 
-#: admin/class-ere-admin.php:3417
+#: admin/class-ere-admin.php:3416
 msgid "Tumblr"
 msgstr ""
 
-#: admin/class-ere-admin.php:3418 public/partials/account/class-ere-profile.php:676
+#: admin/class-ere-admin.php:3417 public/partials/account/class-ere-profile.php:676
 msgid "Pinterest"
 msgstr ""
 
-#: admin/class-ere-admin.php:3419
+#: admin/class-ere-admin.php:3418
 msgid "WhatsUp"
 msgstr ""
 
-#: admin/class-ere-admin.php:3444 public/templates/single-invoice/invoice.php:168
+#: admin/class-ere-admin.php:3443 public/templates/single-invoice/invoice.php:168
 #: public/templates/single-property/header.php:146
 msgid "Print"
 msgstr ""
 
-#: admin/class-ere-admin.php:3451
+#: admin/class-ere-admin.php:3450
 msgid "Enable Print Property"
 msgstr ""
 
-#: admin/class-ere-admin.php:3461
+#: admin/class-ere-admin.php:3460
 msgid "Enable Print Invoice"
 msgstr ""
 
-#: admin/class-ere-admin.php:3473
+#: admin/class-ere-admin.php:3472
 msgid "Print Logo"
 msgstr ""
 
-#: admin/class-ere-admin.php:3474
+#: admin/class-ere-admin.php:3473
 msgid "Upload logo for Print pages"
 msgstr ""
 
-#: admin/class-ere-admin.php:3479
+#: admin/class-ere-admin.php:3478
 msgid "Print Logo Size"
 msgstr ""
 
-#: admin/class-ere-admin.php:3480
+#: admin/class-ere-admin.php:3479
 msgid ""
 "Enter print logo size (\"thumbnail\" or \"full\"). Alternatively enter size in "
 "pixels (Example: 100x100, 200x100, 200x200 (Not Include Unit, Space))"
 msgstr ""
 
-#: admin/class-ere-admin.php:3498
+#: admin/class-ere-admin.php:3497
 #: public/templates/single-property/nearby-places.php:52
 msgid "Nearby Places"
 msgstr ""
 
-#: admin/class-ere-admin.php:3505
+#: admin/class-ere-admin.php:3504
 msgid "Enable Nearby Places"
 msgstr ""
 
-#: admin/class-ere-admin.php:3506
+#: admin/class-ere-admin.php:3505
 msgid "Enable Nearby Places on single property page?"
 msgstr ""
 
-#: admin/class-ere-admin.php:3516
+#: admin/class-ere-admin.php:3515
 msgid "Rank by"
 msgstr ""
 
-#: admin/class-ere-admin.php:3517 admin/class-ere-admin.php:3547
-#: admin/class-ere-admin.php:3569
+#: admin/class-ere-admin.php:3516 admin/class-ere-admin.php:3546
+#: admin/class-ere-admin.php:3568
 msgid "Select options"
 msgstr ""
 
-#: admin/class-ere-admin.php:3520
+#: admin/class-ere-admin.php:3519
 msgid "Prominence"
 msgstr ""
 
-#: admin/class-ere-admin.php:3521
+#: admin/class-ere-admin.php:3520
 msgid "Distance"
 msgstr ""
 
-#: admin/class-ere-admin.php:3527 admin/class-ere-admin.php:3528
+#: admin/class-ere-admin.php:3526 admin/class-ere-admin.php:3527
 msgid "Radius"
 msgstr ""
 
-#: admin/class-ere-admin.php:3529
+#: admin/class-ere-admin.php:3528
 msgid "Enter radius (meter)"
 msgstr ""
 
-#: admin/class-ere-admin.php:3540
+#: admin/class-ere-admin.php:3539
 msgid "Set Map Height"
 msgstr ""
 
-#: admin/class-ere-admin.php:3546
+#: admin/class-ere-admin.php:3545
 msgid "Nearby places distance in"
 msgstr ""
 
-#: admin/class-ere-admin.php:3550
+#: admin/class-ere-admin.php:3549
 msgid "Meter"
 msgstr ""
 
-#: admin/class-ere-admin.php:3551
+#: admin/class-ere-admin.php:3550
 msgid "Km"
 msgstr ""
 
-#: admin/class-ere-admin.php:3552 admin/class-ere-admin.php:3742
+#: admin/class-ere-admin.php:3551 admin/class-ere-admin.php:3741
 msgid "Mile"
 msgstr ""
 
-#: admin/class-ere-admin.php:3558
+#: admin/class-ere-admin.php:3557
 msgid "Nearby Places Field"
 msgstr ""
 
-#: admin/class-ere-admin.php:3568
+#: admin/class-ere-admin.php:3567
 msgid "Type Place"
 msgstr ""
 
-#: admin/class-ere-admin.php:3572
+#: admin/class-ere-admin.php:3571
 msgid "Accounting"
 msgstr ""
 
-#: admin/class-ere-admin.php:3573
+#: admin/class-ere-admin.php:3572
 msgid "Airport"
 msgstr ""
 
-#: admin/class-ere-admin.php:3574
+#: admin/class-ere-admin.php:3573
 msgid "Amusement Park"
 msgstr ""
 
-#: admin/class-ere-admin.php:3575
+#: admin/class-ere-admin.php:3574
 msgid "Aquarium"
 msgstr ""
 
-#: admin/class-ere-admin.php:3576
+#: admin/class-ere-admin.php:3575
 msgid "Atm"
 msgstr ""
 
-#: admin/class-ere-admin.php:3577
+#: admin/class-ere-admin.php:3576
 msgid "Bakery"
 msgstr ""
 
-#: admin/class-ere-admin.php:3578
+#: admin/class-ere-admin.php:3577
 msgid "Bank"
 msgstr ""
 
-#: admin/class-ere-admin.php:3579
+#: admin/class-ere-admin.php:3578
 msgid "Bar"
 msgstr ""
 
-#: admin/class-ere-admin.php:3580
+#: admin/class-ere-admin.php:3579
 msgid "Beauty Salon"
 msgstr ""
 
-#: admin/class-ere-admin.php:3581
+#: admin/class-ere-admin.php:3580
 msgid "Bicycle Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3582
+#: admin/class-ere-admin.php:3581
 msgid "Book Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3583
+#: admin/class-ere-admin.php:3582
 msgid "Bowling Alley"
 msgstr ""
 
-#: admin/class-ere-admin.php:3584
+#: admin/class-ere-admin.php:3583
 msgid "Bus Station"
 msgstr ""
 
-#: admin/class-ere-admin.php:3585
+#: admin/class-ere-admin.php:3584
 msgid "Cafe"
 msgstr ""
 
-#: admin/class-ere-admin.php:3586
+#: admin/class-ere-admin.php:3585
 msgid "Campground"
 msgstr ""
 
-#: admin/class-ere-admin.php:3587
+#: admin/class-ere-admin.php:3586
 msgid "Car Rental"
 msgstr ""
 
-#: admin/class-ere-admin.php:3588
+#: admin/class-ere-admin.php:3587
 msgid "Car Repair"
 msgstr ""
 
-#: admin/class-ere-admin.php:3589
+#: admin/class-ere-admin.php:3588
 msgid "Car Wash"
 msgstr ""
 
-#: admin/class-ere-admin.php:3590
+#: admin/class-ere-admin.php:3589
 msgid "Casino"
 msgstr ""
 
-#: admin/class-ere-admin.php:3591
+#: admin/class-ere-admin.php:3590
 msgid "Cemetery"
 msgstr ""
 
-#: admin/class-ere-admin.php:3592
+#: admin/class-ere-admin.php:3591
 msgid "Church"
 msgstr ""
 
-#: admin/class-ere-admin.php:3593
+#: admin/class-ere-admin.php:3592
 msgid "City Center"
 msgstr ""
 
-#: admin/class-ere-admin.php:3594
+#: admin/class-ere-admin.php:3593
 msgid "Clothing Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3595
+#: admin/class-ere-admin.php:3594
 msgid "Convenience Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3596
+#: admin/class-ere-admin.php:3595
 msgid "Courthouse"
 msgstr ""
 
-#: admin/class-ere-admin.php:3597
+#: admin/class-ere-admin.php:3596
 msgid "Dentist"
 msgstr ""
 
-#: admin/class-ere-admin.php:3598
+#: admin/class-ere-admin.php:3597
 msgid "Department Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3599
+#: admin/class-ere-admin.php:3598
 msgid "Doctor"
 msgstr ""
 
-#: admin/class-ere-admin.php:3600
+#: admin/class-ere-admin.php:3599
 msgid "Electrician"
 msgstr ""
 
-#: admin/class-ere-admin.php:3601
+#: admin/class-ere-admin.php:3600
 msgid "Electronics Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3602
+#: admin/class-ere-admin.php:3601
 msgid "Embassy"
 msgstr ""
 
-#: admin/class-ere-admin.php:3603
+#: admin/class-ere-admin.php:3602
 msgid "Establishment"
 msgstr ""
 
-#: admin/class-ere-admin.php:3604
+#: admin/class-ere-admin.php:3603
 msgid "Finance"
 msgstr ""
 
-#: admin/class-ere-admin.php:3605
+#: admin/class-ere-admin.php:3604
 msgid "Fire Station"
 msgstr ""
 
-#: admin/class-ere-admin.php:3606
+#: admin/class-ere-admin.php:3605
 msgid "Florist"
 msgstr ""
 
-#: admin/class-ere-admin.php:3607
+#: admin/class-ere-admin.php:3606
 msgid "Food"
 msgstr ""
 
-#: admin/class-ere-admin.php:3608
+#: admin/class-ere-admin.php:3607
 msgid "Gas Station"
 msgstr ""
 
-#: admin/class-ere-admin.php:3609
+#: admin/class-ere-admin.php:3608
 msgid "Grocery"
 msgstr ""
 
-#: admin/class-ere-admin.php:3610
+#: admin/class-ere-admin.php:3609
 msgid "Gym"
 msgstr ""
 
-#: admin/class-ere-admin.php:3611
+#: admin/class-ere-admin.php:3610
 msgid "Hair Care"
 msgstr ""
 
-#: admin/class-ere-admin.php:3612
+#: admin/class-ere-admin.php:3611
 msgid "Hardware Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3613
+#: admin/class-ere-admin.php:3612
 msgid "Health"
 msgstr ""
 
-#: admin/class-ere-admin.php:3614
+#: admin/class-ere-admin.php:3613
 msgid "Home Goods Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3615
+#: admin/class-ere-admin.php:3614
 msgid "Hospital"
 msgstr ""
 
-#: admin/class-ere-admin.php:3616
+#: admin/class-ere-admin.php:3615
 msgid "Jewelry Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3617
+#: admin/class-ere-admin.php:3616
 msgid "Laundry"
 msgstr ""
 
-#: admin/class-ere-admin.php:3618
+#: admin/class-ere-admin.php:3617
 msgid "Lawyer"
 msgstr ""
 
-#: admin/class-ere-admin.php:3619
+#: admin/class-ere-admin.php:3618
 msgid "Library"
 msgstr ""
 
-#: admin/class-ere-admin.php:3620
+#: admin/class-ere-admin.php:3619
 msgid "Lodging"
 msgstr ""
 
-#: admin/class-ere-admin.php:3621
+#: admin/class-ere-admin.php:3620
 msgid "Movie Theater"
 msgstr ""
 
-#: admin/class-ere-admin.php:3622
+#: admin/class-ere-admin.php:3621
 msgid "Moving Company"
 msgstr ""
 
-#: admin/class-ere-admin.php:3623
+#: admin/class-ere-admin.php:3622
 msgid "Night Club"
 msgstr ""
 
-#: admin/class-ere-admin.php:3624
+#: admin/class-ere-admin.php:3623
 msgid "Park"
 msgstr ""
 
-#: admin/class-ere-admin.php:3625
+#: admin/class-ere-admin.php:3624
 msgid "Pharmacy"
 msgstr ""
 
-#: admin/class-ere-admin.php:3626
+#: admin/class-ere-admin.php:3625
 msgid "Place Of Worship"
 msgstr ""
 
-#: admin/class-ere-admin.php:3627
+#: admin/class-ere-admin.php:3626
 msgid "Plumber"
 msgstr ""
 
-#: admin/class-ere-admin.php:3628
+#: admin/class-ere-admin.php:3627
 msgid "Police"
 msgstr ""
 
-#: admin/class-ere-admin.php:3629
+#: admin/class-ere-admin.php:3628
 msgid "Post Office"
 msgstr ""
 
-#: admin/class-ere-admin.php:3630
+#: admin/class-ere-admin.php:3629
 msgid "Restaurant"
 msgstr ""
 
-#: admin/class-ere-admin.php:3631
+#: admin/class-ere-admin.php:3630
 msgid "School"
 msgstr ""
 
-#: admin/class-ere-admin.php:3632
+#: admin/class-ere-admin.php:3631
 msgid "Shopping Mall"
 msgstr ""
 
-#: admin/class-ere-admin.php:3633
+#: admin/class-ere-admin.php:3632
 msgid "Spa"
 msgstr ""
 
-#: admin/class-ere-admin.php:3634
+#: admin/class-ere-admin.php:3633
 msgid "Stadium"
 msgstr ""
 
-#: admin/class-ere-admin.php:3635
+#: admin/class-ere-admin.php:3634
 msgid "Storage"
 msgstr ""
 
-#: admin/class-ere-admin.php:3636
+#: admin/class-ere-admin.php:3635
 msgid "Store"
 msgstr ""
 
-#: admin/class-ere-admin.php:3637
+#: admin/class-ere-admin.php:3636
 msgid "Subway Station"
 msgstr ""
 
-#: admin/class-ere-admin.php:3638
+#: admin/class-ere-admin.php:3637
 msgid "Synagogue"
 msgstr ""
 
-#: admin/class-ere-admin.php:3639
+#: admin/class-ere-admin.php:3638
 msgid "Taxi Stand"
 msgstr ""
 
-#: admin/class-ere-admin.php:3640
+#: admin/class-ere-admin.php:3639
 msgid "Train Station"
 msgstr ""
 
-#: admin/class-ere-admin.php:3641
+#: admin/class-ere-admin.php:3640
 msgid "Travel Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:3642
+#: admin/class-ere-admin.php:3641
 msgid "University"
 msgstr ""
 
-#: admin/class-ere-admin.php:3643
+#: admin/class-ere-admin.php:3642
 msgid "Veterinary Care"
 msgstr ""
 
-#: admin/class-ere-admin.php:3644
+#: admin/class-ere-admin.php:3643
 msgid "Zoo"
 msgstr ""
 
-#: admin/class-ere-admin.php:3650
+#: admin/class-ere-admin.php:3649
 msgid "Label Place"
 msgstr ""
 
-#: admin/class-ere-admin.php:3651
+#: admin/class-ere-admin.php:3650
 msgid "Enter label place"
 msgstr ""
 
-#: admin/class-ere-admin.php:3658
+#: admin/class-ere-admin.php:3657
 msgid "Image Icon Place"
 msgstr ""
 
-#: admin/class-ere-admin.php:3659
+#: admin/class-ere-admin.php:3658
 msgid "Image field default options"
 msgstr ""
 
-#: admin/class-ere-admin.php:3661
+#: admin/class-ere-admin.php:3660
 msgid "Select Nearbey places Images"
 msgstr ""
 
-#: admin/class-ere-admin.php:3682
+#: admin/class-ere-admin.php:3681
 #: public/templates/single-property/walk-score.php:26
 msgid "Walk Score"
 msgstr ""
 
-#: admin/class-ere-admin.php:3689
+#: admin/class-ere-admin.php:3688
 msgid "Enable Walk Score"
 msgstr ""
 
-#: admin/class-ere-admin.php:3690
+#: admin/class-ere-admin.php:3689
 msgid "Enable Walk Score on single property page?"
 msgstr ""
 
-#: admin/class-ere-admin.php:3702
+#: admin/class-ere-admin.php:3701
 msgid "Walk Score API Key"
 msgstr ""
 
-#: admin/class-ere-admin.php:3719
+#: admin/class-ere-admin.php:3718
 msgid "Map Directions"
 msgstr ""
 
-#: admin/class-ere-admin.php:3726
+#: admin/class-ere-admin.php:3725
 msgid "Enable Google Map Directions"
 msgstr ""
 
-#: admin/class-ere-admin.php:3737
+#: admin/class-ere-admin.php:3736
 msgid "Distance Units"
 msgstr ""
 
-#: admin/class-ere-admin.php:3740
+#: admin/class-ere-admin.php:3739
 msgid "Metre"
 msgstr ""
 
-#: admin/class-ere-admin.php:3741
+#: admin/class-ere-admin.php:3740
 msgid "Kilometre"
 msgstr ""
 
-#: admin/class-ere-admin.php:3756
+#: admin/class-ere-admin.php:3755
 msgid "Comments & Reviews"
 msgstr ""
 
-#: admin/class-ere-admin.php:3768
+#: admin/class-ere-admin.php:3767
 msgid "Enable Comments & Reviews For Property"
 msgstr ""
 
-#: admin/class-ere-admin.php:3772 admin/class-ere-admin.php:3801
+#: admin/class-ere-admin.php:3771 admin/class-ere-admin.php:3800
 msgid "Comments Only"
 msgstr ""
 
-#: admin/class-ere-admin.php:3773 admin/class-ere-admin.php:3802
+#: admin/class-ere-admin.php:3772 admin/class-ere-admin.php:3801
 #: public/templates/single-agent/review.php:28
 #: public/templates/single-property/review.php:28
 msgid "Ratings & Reviews"
 msgstr ""
 
-#: admin/class-ere-admin.php:3779 admin/class-ere-admin.php:3808
+#: admin/class-ere-admin.php:3778 admin/class-ere-admin.php:3807
 msgid "Ratings & Reviews Approved by Admin?"
 msgstr ""
 
-#: admin/class-ere-admin.php:3797
+#: admin/class-ere-admin.php:3796
 msgid "Enable Comments & Reviews For Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:3832
+#: admin/class-ere-admin.php:3831
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1432
-#: includes/shortcodes/class-ere-vcmap.php:1856
+#: includes/shortcodes/class-ere-vcmap.php:1865
 #: public/partials/property/class-ere-compare.php:93
 #: public/templates/property/compare-button.php:8
 #: public/templates/property/compare-listing.php:8
@@ -3714,163 +3713,163 @@ msgstr ""
 msgid "Compare"
 msgstr ""
 
-#: admin/class-ere-admin.php:3839
+#: admin/class-ere-admin.php:3838
 msgid "Enable Compare Properties"
 msgstr ""
 
-#: admin/class-ere-admin.php:3849
+#: admin/class-ere-admin.php:3848
 msgid "Hide Compare Fields"
 msgstr ""
 
-#: admin/class-ere-admin.php:3850
+#: admin/class-ere-admin.php:3849
 msgid "Choose which fields you want to hide when compare properties?"
 msgstr ""
 
-#: admin/class-ere-admin.php:3895
+#: admin/class-ere-admin.php:3894
 msgid "Google Map"
 msgstr ""
 
-#: admin/class-ere-admin.php:3902
+#: admin/class-ere-admin.php:3901
 msgid "Google Maps SSL"
 msgstr ""
 
-#: admin/class-ere-admin.php:3903
+#: admin/class-ere-admin.php:3902
 msgid "Use google maps with ssl"
 msgstr ""
 
-#: admin/class-ere-admin.php:3914
+#: admin/class-ere-admin.php:3913
 msgid "Google Maps API KEY"
 msgstr ""
 
-#: admin/class-ere-admin.php:3915
+#: admin/class-ere-admin.php:3914
 msgid ""
 "We strongly encourage you to get an APIs Console key and post the code in Theme "
 "Options. You can get it from <a target=\"_blank\" href=\"https://developers."
 "google.com/maps/documentation/javascript/tutorial#api_key\">here</a>"
 msgstr ""
 
-#: admin/class-ere-admin.php:3916
+#: admin/class-ere-admin.php:3915
 msgid "Enter your google maps api key"
 msgstr ""
 
-#: admin/class-ere-admin.php:3922
+#: admin/class-ere-admin.php:3921
 msgid "Default Map Zoom"
 msgstr ""
 
-#: admin/class-ere-admin.php:3932
+#: admin/class-ere-admin.php:3931
 msgid "Pin Cluster"
 msgstr ""
 
-#: admin/class-ere-admin.php:3933
+#: admin/class-ere-admin.php:3932
 msgid "Use pin cluster on google map"
 msgstr ""
 
-#: admin/class-ere-admin.php:3944
+#: admin/class-ere-admin.php:3943
 msgid "Style for Google Map"
 msgstr ""
 
-#: admin/class-ere-admin.php:3945
+#: admin/class-ere-admin.php:3944
 #, php-format
 msgid "Use %s https://snazzymaps.com/ %s to create styles"
 msgstr ""
 
-#: admin/class-ere-admin.php:3955
+#: admin/class-ere-admin.php:3954
 msgid "Map Marker Icon"
 msgstr ""
 
-#: admin/class-ere-admin.php:3962
+#: admin/class-ere-admin.php:3961
 msgid "Map Cluster Icon"
 msgstr ""
 
-#: admin/class-ere-admin.php:3968
+#: admin/class-ere-admin.php:3967
 msgid "Default Coordinate"
 msgstr ""
 
-#: admin/class-ere-admin.php:3969
+#: admin/class-ere-admin.php:3968
 msgid "Example: 40.735601,-74.165918"
 msgstr ""
 
-#: admin/class-ere-admin.php:3970
+#: admin/class-ere-admin.php:3969
 msgid "Enter your default coordinate when add new property"
 msgstr ""
 
-#: admin/class-ere-admin.php:3987
+#: admin/class-ere-admin.php:3986
 msgid "Google Captcha"
 msgstr ""
 
-#: admin/class-ere-admin.php:3994
+#: admin/class-ere-admin.php:3993
 msgid "Enable Google Captcha"
 msgstr ""
 
-#: admin/class-ere-admin.php:3995
+#: admin/class-ere-admin.php:3994
 #, php-format
 msgid ""
 "Enable Google Captcha to submit forms. To get reCAPTCHA site key and secret key "
 "for your website by %s signing up here %s"
 msgstr ""
 
-#: admin/class-ere-admin.php:4000
+#: admin/class-ere-admin.php:3999
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1381
-#: includes/shortcodes/class-ere-vcmap.php:1784
+#: includes/shortcodes/class-ere-vcmap.php:1793
 #: public/templates/account/login.php:46
 #: public/templates/single-property/contact-agent-not-login.php:9
 msgid "Login"
 msgstr ""
 
-#: admin/class-ere-admin.php:4001
+#: admin/class-ere-admin.php:4000
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1396
-#: includes/shortcodes/class-ere-vcmap.php:1802
+#: includes/shortcodes/class-ere-vcmap.php:1811
 #: public/templates/account/register.php:65
 #: public/templates/global/dashboard-login-modal.php:20
 msgid "Register"
 msgstr ""
 
-#: admin/class-ere-admin.php:4002
+#: admin/class-ere-admin.php:4001
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1404
-#: includes/shortcodes/class-ere-vcmap.php:1814
+#: includes/shortcodes/class-ere-vcmap.php:1823
 msgid "Reset Password"
 msgstr ""
 
-#: admin/class-ere-admin.php:4003
+#: admin/class-ere-admin.php:4002
 msgid "Contact Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:4004 public/templates/taxonomy/agency-detail.php:210
+#: admin/class-ere-admin.php:4003 public/templates/taxonomy/agency-detail.php:210
 msgid "Contact Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:4012
+#: admin/class-ere-admin.php:4011
 msgid "Site Key"
 msgstr ""
 
-#: admin/class-ere-admin.php:4019
+#: admin/class-ere-admin.php:4018
 msgid "Secret Key"
 msgstr ""
 
-#: admin/class-ere-admin.php:4037
+#: admin/class-ere-admin.php:4036
 msgid "Property Page"
 msgstr ""
 
-#: admin/class-ere-admin.php:4044
+#: admin/class-ere-admin.php:4043
 msgid "Archive Property"
 msgstr ""
 
-#: admin/class-ere-admin.php:4060
+#: admin/class-ere-admin.php:4059
 msgid "Hide Advanced Search Fields"
 msgstr ""
 
-#: admin/class-ere-admin.php:4061
+#: admin/class-ere-admin.php:4060
 msgid "Choose which fields you want to hide on advanced search page?"
 msgstr ""
 
-#: admin/class-ere-admin.php:4065 includes/ere-core-functions.php:1540
+#: admin/class-ere-admin.php:4064 includes/ere-core-functions.php:1540
 #: includes/shortcodes/class-ere-vcmap.php:968
 #: includes/shortcodes/class-ere-vcmap.php:1150
 #: includes/shortcodes/class-ere-vcmap.php:1347
 msgid "Keyword"
 msgstr ""
 
-#: admin/class-ere-admin.php:4080 includes/ere-core-functions.php:1557
+#: admin/class-ere-admin.php:4079 includes/ere-core-functions.php:1557
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:903
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1030
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1152
@@ -3881,93 +3880,109 @@ msgstr ""
 msgid "Other Features"
 msgstr ""
 
-#: admin/class-ere-admin.php:4123
+#: admin/class-ere-admin.php:4122
 msgid "Page Options"
 msgstr ""
 
-#: admin/class-ere-admin.php:4183
+#: admin/class-ere-admin.php:4182
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:231
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1269
 #: includes/shortcodes/class-ere-vcmap.php:100
-#: includes/shortcodes/class-ere-vcmap.php:1623
+#: includes/shortcodes/class-ere-vcmap.php:1632
 msgid "Browser Width < 1199"
 msgstr ""
 
-#: admin/class-ere-admin.php:4198
+#: admin/class-ere-admin.php:4197
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:245
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1284
 #: includes/shortcodes/class-ere-vcmap.php:117
-#: includes/shortcodes/class-ere-vcmap.php:1644
+#: includes/shortcodes/class-ere-vcmap.php:1653
 msgid "Browser Width < 992"
 msgstr ""
 
-#: admin/class-ere-admin.php:4213
+#: admin/class-ere-admin.php:4212
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:259
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1299
 #: includes/shortcodes/class-ere-vcmap.php:134
-#: includes/shortcodes/class-ere-vcmap.php:1665
+#: includes/shortcodes/class-ere-vcmap.php:1674
 msgid "Browser Width < 768"
 msgstr ""
 
-#: admin/class-ere-admin.php:4229
+#: admin/class-ere-admin.php:4228
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:274
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1314
 #: includes/shortcodes/class-ere-vcmap.php:152
-#: includes/shortcodes/class-ere-vcmap.php:1686
+#: includes/shortcodes/class-ere-vcmap.php:1695
 msgid "Browser Width < 480"
 msgstr ""
 
-#: admin/class-ere-admin.php:4247
+#: admin/class-ere-admin.php:4246
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:755
 #: includes/shortcodes/class-ere-vcmap.php:874
 msgid "Single Property"
 msgstr ""
 
-#: admin/class-ere-admin.php:4252
+#: admin/class-ere-admin.php:4251
 msgid "Hide Contact Information if user not login"
 msgstr ""
 
-#: admin/class-ere-admin.php:4262
+#: admin/class-ere-admin.php:4261
 msgid "Hide the empty features on the single property page"
 msgstr ""
 
-#: admin/class-ere-admin.php:4272
+#: admin/class-ere-admin.php:4271
 msgid "Show Create Date"
 msgstr ""
 
-#: admin/class-ere-admin.php:4282
+#: admin/class-ere-admin.php:4281
 msgid "Show Views Count"
 msgstr ""
 
-#: admin/class-ere-admin.php:4306
+#: admin/class-ere-admin.php:4305
 msgid "Agent Page"
 msgstr ""
 
-#: admin/class-ere-admin.php:4313
+#: admin/class-ere-admin.php:4312
 msgid "Archive Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:4323
+#: admin/class-ere-admin.php:4322
 msgid "Enter agency by names to narrow output"
 msgstr ""
 
-#: admin/class-ere-admin.php:4345 admin/class-ere-admin.php:4633
-#: admin/class-ere-admin.php:4986
+#: admin/class-ere-admin.php:4344 admin/class-ere-admin.php:4632
+#: admin/class-ere-admin.php:4985
 msgid ""
 "Enter image size (\"thumbnail\" or \"full\"). Alternatively enter size in pixels "
 "(Example : 270x340 (Not Include Unit, Space))"
 msgstr ""
 
-#: admin/class-ere-admin.php:4359 admin/class-ere-admin.php:4520
-#: admin/class-ere-admin.php:4667 admin/class-ere-admin.php:4856
-#: admin/class-ere-admin.php:5006
+#: admin/class-ere-admin.php:4358 admin/class-ere-admin.php:4519
+#: admin/class-ere-admin.php:4666 admin/class-ere-admin.php:4855
+#: admin/class-ere-admin.php:5005
 msgid "Column Desktop"
 msgstr ""
 
-#: admin/class-ere-admin.php:4360 admin/class-ere-admin.php:4521
-#: admin/class-ere-admin.php:4668 admin/class-ere-admin.php:4857
-#: admin/class-ere-admin.php:5007
+#: admin/class-ere-admin.php:4359 admin/class-ere-admin.php:4520
+#: admin/class-ere-admin.php:4667 admin/class-ere-admin.php:4856
+#: admin/class-ere-admin.php:5006
 msgid "Browser Width >= 1199px"
+msgstr ""
+
+#: admin/class-ere-admin.php:4365 admin/class-ere-admin.php:4380
+#: admin/class-ere-admin.php:4395 admin/class-ere-admin.php:4410
+#: admin/class-ere-admin.php:4425 admin/class-ere-admin.php:4526
+#: admin/class-ere-admin.php:4541 admin/class-ere-admin.php:4556
+#: admin/class-ere-admin.php:4571 admin/class-ere-admin.php:4586
+#: admin/class-ere-admin.php:4673 admin/class-ere-admin.php:4688
+#: admin/class-ere-admin.php:4703 admin/class-ere-admin.php:4718
+#: admin/class-ere-admin.php:4733 admin/class-ere-admin.php:4862
+#: admin/class-ere-admin.php:4877 admin/class-ere-admin.php:4892
+#: admin/class-ere-admin.php:4907 admin/class-ere-admin.php:4922
+#: admin/class-ere-admin.php:5012 admin/class-ere-admin.php:5027
+#: admin/class-ere-admin.php:5042 admin/class-ere-admin.php:5057
+#: admin/class-ere-admin.php:5072
+msgid "5"
 msgstr ""
 
 #: admin/class-ere-admin.php:4366 admin/class-ere-admin.php:4381
@@ -3983,87 +3998,71 @@ msgstr ""
 #: admin/class-ere-admin.php:5013 admin/class-ere-admin.php:5028
 #: admin/class-ere-admin.php:5043 admin/class-ere-admin.php:5058
 #: admin/class-ere-admin.php:5073
-msgid "5"
-msgstr ""
-
-#: admin/class-ere-admin.php:4367 admin/class-ere-admin.php:4382
-#: admin/class-ere-admin.php:4397 admin/class-ere-admin.php:4412
-#: admin/class-ere-admin.php:4427 admin/class-ere-admin.php:4528
-#: admin/class-ere-admin.php:4543 admin/class-ere-admin.php:4558
-#: admin/class-ere-admin.php:4573 admin/class-ere-admin.php:4588
-#: admin/class-ere-admin.php:4675 admin/class-ere-admin.php:4690
-#: admin/class-ere-admin.php:4705 admin/class-ere-admin.php:4720
-#: admin/class-ere-admin.php:4735 admin/class-ere-admin.php:4864
-#: admin/class-ere-admin.php:4879 admin/class-ere-admin.php:4894
-#: admin/class-ere-admin.php:4909 admin/class-ere-admin.php:4924
-#: admin/class-ere-admin.php:5014 admin/class-ere-admin.php:5029
-#: admin/class-ere-admin.php:5044 admin/class-ere-admin.php:5059
-#: admin/class-ere-admin.php:5074
 msgid "6"
 msgstr ""
 
-#: admin/class-ere-admin.php:4374 admin/class-ere-admin.php:4535
-#: admin/class-ere-admin.php:4682 admin/class-ere-admin.php:4871
-#: admin/class-ere-admin.php:5021
+#: admin/class-ere-admin.php:4373 admin/class-ere-admin.php:4534
+#: admin/class-ere-admin.php:4681 admin/class-ere-admin.php:4870
+#: admin/class-ere-admin.php:5020
 msgid "Column Desktop Small"
 msgstr ""
 
-#: admin/class-ere-admin.php:4389 admin/class-ere-admin.php:4550
-#: admin/class-ere-admin.php:4697 admin/class-ere-admin.php:4886
-#: admin/class-ere-admin.php:5036
+#: admin/class-ere-admin.php:4388 admin/class-ere-admin.php:4549
+#: admin/class-ere-admin.php:4696 admin/class-ere-admin.php:4885
+#: admin/class-ere-admin.php:5035
 msgid "Column Tablet"
 msgstr ""
 
-#: admin/class-ere-admin.php:4404 admin/class-ere-admin.php:4565
-#: admin/class-ere-admin.php:4712 admin/class-ere-admin.php:4901
-#: admin/class-ere-admin.php:5051
+#: admin/class-ere-admin.php:4403 admin/class-ere-admin.php:4564
+#: admin/class-ere-admin.php:4711 admin/class-ere-admin.php:4900
+#: admin/class-ere-admin.php:5050
 msgid "Column Tablet Small"
 msgstr ""
 
-#: admin/class-ere-admin.php:4419 admin/class-ere-admin.php:4580
-#: admin/class-ere-admin.php:4727 admin/class-ere-admin.php:4916
-#: admin/class-ere-admin.php:5066
+#: admin/class-ere-admin.php:4418 admin/class-ere-admin.php:4579
+#: admin/class-ere-admin.php:4726 admin/class-ere-admin.php:4915
+#: admin/class-ere-admin.php:5065
 msgid "Column Mobile"
 msgstr ""
 
-#: admin/class-ere-admin.php:4437
+#: admin/class-ere-admin.php:4436
 msgid "Single Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:4442
+#: admin/class-ere-admin.php:4441
 msgid "Properties of Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:4447
+#: admin/class-ere-admin.php:4446
 msgid "Show Properties of Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:4478 admin/class-ere-admin.php:4821
+#: admin/class-ere-admin.php:4477 admin/class-ere-admin.php:4820
 msgid ""
 "Enter image size (\"thumbnail\" or \"full\"). Alternatively enter size in pixels "
 "(Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))"
 msgstr ""
 
-#: admin/class-ere-admin.php:4498 admin/class-ere-admin.php:4642
-#: admin/class-ere-admin.php:4797 admin/class-ere-admin.php:4961
+#: admin/class-ere-admin.php:4497 admin/class-ere-admin.php:4641
+#: admin/class-ere-admin.php:4796 admin/class-ere-admin.php:4960
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:311
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1229
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1344
 #: includes/shortcodes/class-ere-vcmap.php:196
 #: includes/shortcodes/class-ere-vcmap.php:1564
-#: includes/shortcodes/class-ere-vcmap.php:1735
+#: includes/shortcodes/class-ere-vcmap.php:1744
 msgid "Show Paging"
 msgstr ""
 
-#: admin/class-ere-admin.php:4598 public/templates/single-agent/other-agent.php:43
+#: admin/class-ere-admin.php:4597 public/templates/single-agent/other-agent.php:43
 msgid "Other Agents"
 msgstr ""
 
-#: admin/class-ere-admin.php:4603
+#: admin/class-ere-admin.php:4602
 msgid "Show Other Agents"
 msgstr ""
 
-#: admin/class-ere-admin.php:4617 admin/class-ere-admin.php:4953
+#: admin/class-ere-admin.php:4616 admin/class-ere-admin.php:4952
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:206
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1196
 #: includes/shortcodes/class-ere-vcmap.php:33
@@ -4071,78 +4070,78 @@ msgstr ""
 msgid "Carousel"
 msgstr ""
 
-#: admin/class-ere-admin.php:4759
+#: admin/class-ere-admin.php:4758
 msgid "Agency Page"
 msgstr ""
 
-#: admin/class-ere-admin.php:4766
+#: admin/class-ere-admin.php:4765
 msgid "Single Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:4771
+#: admin/class-ere-admin.php:4770
 msgid "Properties of Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:4776
+#: admin/class-ere-admin.php:4775
 msgid "Show Properties of Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:4934
+#: admin/class-ere-admin.php:4933
 msgid "Agents of Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:4939
+#: admin/class-ere-admin.php:4938
 msgid "Show Agents of Agency"
 msgstr ""
 
-#: admin/class-ere-admin.php:5097
+#: admin/class-ere-admin.php:5096
 msgid "Email Management"
 msgstr ""
 
-#: admin/class-ere-admin.php:5104
+#: admin/class-ere-admin.php:5103
 msgid "New Registered User"
 msgstr ""
 
-#: admin/class-ere-admin.php:5112 admin/class-ere-admin.php:5195
-#: admin/class-ere-admin.php:5277 admin/class-ere-admin.php:5322
-#: admin/class-ere-admin.php:5364 admin/class-ere-admin.php:5410
-#: admin/class-ere-admin.php:5456 admin/class-ere-admin.php:5536
-#: admin/class-ere-admin.php:5620 admin/class-ere-admin.php:5704
-#: admin/class-ere-admin.php:5786 admin/class-ere-admin.php:5912
+#: admin/class-ere-admin.php:5111 admin/class-ere-admin.php:5194
+#: admin/class-ere-admin.php:5276 admin/class-ere-admin.php:5321
+#: admin/class-ere-admin.php:5363 admin/class-ere-admin.php:5409
+#: admin/class-ere-admin.php:5455 admin/class-ere-admin.php:5535
+#: admin/class-ere-admin.php:5619 admin/class-ere-admin.php:5703
+#: admin/class-ere-admin.php:5785 admin/class-ere-admin.php:5911
 msgid "User Email"
 msgstr ""
 
-#: admin/class-ere-admin.php:5116 admin/class-ere-admin.php:5155
-#: admin/class-ere-admin.php:5199 admin/class-ere-admin.php:5236
-#: admin/class-ere-admin.php:5281 admin/class-ere-admin.php:5326
-#: admin/class-ere-admin.php:5368 admin/class-ere-admin.php:5414
-#: admin/class-ere-admin.php:5460 admin/class-ere-admin.php:5496
-#: admin/class-ere-admin.php:5540 admin/class-ere-admin.php:5578
-#: admin/class-ere-admin.php:5624 admin/class-ere-admin.php:5662
-#: admin/class-ere-admin.php:5708 admin/class-ere-admin.php:5745
-#: admin/class-ere-admin.php:5790 admin/class-ere-admin.php:5827
-#: admin/class-ere-admin.php:5872 admin/class-ere-admin.php:5916
+#: admin/class-ere-admin.php:5115 admin/class-ere-admin.php:5154
+#: admin/class-ere-admin.php:5198 admin/class-ere-admin.php:5235
+#: admin/class-ere-admin.php:5280 admin/class-ere-admin.php:5325
+#: admin/class-ere-admin.php:5367 admin/class-ere-admin.php:5413
+#: admin/class-ere-admin.php:5459 admin/class-ere-admin.php:5495
+#: admin/class-ere-admin.php:5539 admin/class-ere-admin.php:5577
+#: admin/class-ere-admin.php:5623 admin/class-ere-admin.php:5661
+#: admin/class-ere-admin.php:5707 admin/class-ere-admin.php:5744
+#: admin/class-ere-admin.php:5789 admin/class-ere-admin.php:5826
+#: admin/class-ere-admin.php:5871 admin/class-ere-admin.php:5915
 msgid "Enable Send Mail?"
 msgstr ""
 
-#: admin/class-ere-admin.php:5127 admin/class-ere-admin.php:5166
-#: admin/class-ere-admin.php:5210 admin/class-ere-admin.php:5247
-#: admin/class-ere-admin.php:5292 admin/class-ere-admin.php:5337
-#: admin/class-ere-admin.php:5379 admin/class-ere-admin.php:5425
-#: admin/class-ere-admin.php:5471 admin/class-ere-admin.php:5507
-#: admin/class-ere-admin.php:5551 admin/class-ere-admin.php:5589
-#: admin/class-ere-admin.php:5635 admin/class-ere-admin.php:5673
-#: admin/class-ere-admin.php:5719 admin/class-ere-admin.php:5756
-#: admin/class-ere-admin.php:5801 admin/class-ere-admin.php:5838
-#: admin/class-ere-admin.php:5883 admin/class-ere-admin.php:5927
+#: admin/class-ere-admin.php:5126 admin/class-ere-admin.php:5165
+#: admin/class-ere-admin.php:5209 admin/class-ere-admin.php:5246
+#: admin/class-ere-admin.php:5291 admin/class-ere-admin.php:5336
+#: admin/class-ere-admin.php:5378 admin/class-ere-admin.php:5424
+#: admin/class-ere-admin.php:5470 admin/class-ere-admin.php:5506
+#: admin/class-ere-admin.php:5550 admin/class-ere-admin.php:5588
+#: admin/class-ere-admin.php:5634 admin/class-ere-admin.php:5672
+#: admin/class-ere-admin.php:5718 admin/class-ere-admin.php:5755
+#: admin/class-ere-admin.php:5800 admin/class-ere-admin.php:5837
+#: admin/class-ere-admin.php:5882 admin/class-ere-admin.php:5926
 msgid "Subject"
 msgstr ""
 
-#: admin/class-ere-admin.php:5128
+#: admin/class-ere-admin.php:5127
 msgid "Your username and password on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5140
+#: admin/class-ere-admin.php:5139
 msgid ""
 "Hi there,\n"
 "Welcome to %website_url! You can login now using the below credentials:\n"
@@ -4152,33 +4151,33 @@ msgid ""
 "Thank you!"
 msgstr ""
 
-#: admin/class-ere-admin.php:5151 admin/class-ere-admin.php:5232
-#: admin/class-ere-admin.php:5492 admin/class-ere-admin.php:5574
-#: admin/class-ere-admin.php:5658 admin/class-ere-admin.php:5741
-#: admin/class-ere-admin.php:5823 admin/class-ere-admin.php:5868
+#: admin/class-ere-admin.php:5150 admin/class-ere-admin.php:5231
+#: admin/class-ere-admin.php:5491 admin/class-ere-admin.php:5573
+#: admin/class-ere-admin.php:5657 admin/class-ere-admin.php:5740
+#: admin/class-ere-admin.php:5822 admin/class-ere-admin.php:5867
 msgid "Admin Email"
 msgstr ""
 
-#: admin/class-ere-admin.php:5167
+#: admin/class-ere-admin.php:5166
 msgid "New User Registration"
 msgstr ""
 
-#: admin/class-ere-admin.php:5179
+#: admin/class-ere-admin.php:5178
 msgid ""
 "New user registration on %website_url.\n"
 "Username: %user_login_register,\n"
 "E-mail: %user_email_register"
 msgstr ""
 
-#: admin/class-ere-admin.php:5187
+#: admin/class-ere-admin.php:5186
 msgid "Approved Agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:5211
+#: admin/class-ere-admin.php:5210
 msgid "Your agent account approved"
 msgstr ""
 
-#: admin/class-ere-admin.php:5223
+#: admin/class-ere-admin.php:5222
 msgid ""
 "Hi there,\n"
 "Your agent account on %website_url has been approved.\n"
@@ -4186,11 +4185,11 @@ msgid ""
 "Agent Url: %agent_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5248
+#: admin/class-ere-admin.php:5247
 msgid "Somebody register as agent"
 msgstr ""
 
-#: admin/class-ere-admin.php:5260
+#: admin/class-ere-admin.php:5259
 msgid ""
 "We received a request register as agent on  %website_url !\n"
 "Please follow the instructions below to approve agent as soon as possible.\n"
@@ -4198,15 +4197,15 @@ msgid ""
 "Agent Url: %agent_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5269
+#: admin/class-ere-admin.php:5268
 msgid "Activated Package"
 msgstr ""
 
-#: admin/class-ere-admin.php:5293 admin/class-ere-admin.php:5338
+#: admin/class-ere-admin.php:5292 admin/class-ere-admin.php:5337
 msgid "Your purchase was activated"
 msgstr ""
 
-#: admin/class-ere-admin.php:5305
+#: admin/class-ere-admin.php:5304
 msgid ""
 "Hi there,\n"
 "Welcome to %website_url and thank you for purchasing a plan with us. We are "
@@ -4216,25 +4215,25 @@ msgid ""
 "to you plan."
 msgstr ""
 
-#: admin/class-ere-admin.php:5314
+#: admin/class-ere-admin.php:5313
 msgid "Activated Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5350
+#: admin/class-ere-admin.php:5349
 msgid ""
 "Hi there,Your purchase on %website_url is activated! You should go and check it "
 "out."
 msgstr ""
 
-#: admin/class-ere-admin.php:5356
+#: admin/class-ere-admin.php:5355
 msgid "Approved Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5380
+#: admin/class-ere-admin.php:5379
 msgid "Your listing approved"
 msgstr ""
 
-#: admin/class-ere-admin.php:5392
+#: admin/class-ere-admin.php:5391
 msgid ""
 "Hi there,\n"
 "Your listing on %website_url has been approved.\n"
@@ -4243,15 +4242,15 @@ msgid ""
 "Listing Url: %listing_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5402
+#: admin/class-ere-admin.php:5401
 msgid "Expired Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5426
+#: admin/class-ere-admin.php:5425
 msgid "Your listing expired"
 msgstr ""
 
-#: admin/class-ere-admin.php:5438
+#: admin/class-ere-admin.php:5437
 msgid ""
 "Hi,\n"
 "Your listing on %website_url has been expired.\n"
@@ -4260,15 +4259,15 @@ msgid ""
 "Listing Url: %listing_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5448
+#: admin/class-ere-admin.php:5447
 msgid "New Wire Transfer"
 msgstr ""
 
-#: admin/class-ere-admin.php:5472
+#: admin/class-ere-admin.php:5471
 msgid "You ordered a new Wire Transfer"
 msgstr ""
 
-#: admin/class-ere-admin.php:5484 admin/class-ere-admin.php:5520
+#: admin/class-ere-admin.php:5483 admin/class-ere-admin.php:5519
 msgid ""
 "We received your Wire Transfer payment request on  %website_url !\n"
 "Please follow the instructions below in order to start submitting properties as "
@@ -4276,19 +4275,19 @@ msgid ""
 "The invoice number is: %invoice_no, Amount: %total_price."
 msgstr ""
 
-#: admin/class-ere-admin.php:5508
+#: admin/class-ere-admin.php:5507
 msgid "Somebody ordered a new Wire Transfer"
 msgstr ""
 
-#: admin/class-ere-admin.php:5528
+#: admin/class-ere-admin.php:5527
 msgid "Paid Submission Per Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5552 admin/class-ere-admin.php:5720
+#: admin/class-ere-admin.php:5551 admin/class-ere-admin.php:5719
 msgid "Your new listing on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5564
+#: admin/class-ere-admin.php:5563
 msgid ""
 "Hi,\n"
 "You have submitted new listing on  %website_url!\n"
@@ -4297,11 +4296,11 @@ msgid ""
 "The invoice number is: %invoice_no"
 msgstr ""
 
-#: admin/class-ere-admin.php:5590
+#: admin/class-ere-admin.php:5589
 msgid "New paid submission on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5602
+#: admin/class-ere-admin.php:5601
 msgid ""
 "Hi,\n"
 "You have a new paid submission on  %website_url!\n"
@@ -4310,15 +4309,15 @@ msgid ""
 "The invoice number is: %invoice_no"
 msgstr ""
 
-#: admin/class-ere-admin.php:5612
+#: admin/class-ere-admin.php:5611
 msgid "Featured Submission Per Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5636
+#: admin/class-ere-admin.php:5635
 msgid "New featured upgrade on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5648 admin/class-ere-admin.php:5686
+#: admin/class-ere-admin.php:5647 admin/class-ere-admin.php:5685
 msgid ""
 "Hi,\n"
 "You have a new featured submission on  %website_url!\n"
@@ -4327,15 +4326,15 @@ msgid ""
 "The invoice number is: %invoice_no"
 msgstr ""
 
-#: admin/class-ere-admin.php:5674
+#: admin/class-ere-admin.php:5673
 msgid "New featured submission on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5696
+#: admin/class-ere-admin.php:5695
 msgid "New Submission Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5732
+#: admin/class-ere-admin.php:5731
 msgid ""
 "Hi,\n"
 "You have submitted new listing on  %website_url!\n"
@@ -4343,11 +4342,11 @@ msgid ""
 "Listing ID:  %listing_id"
 msgstr ""
 
-#: admin/class-ere-admin.php:5757
+#: admin/class-ere-admin.php:5756
 msgid "New submission on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5769
+#: admin/class-ere-admin.php:5768
 msgid ""
 "Hi,\n"
 "You have a new submission on  %website_url!\n"
@@ -4355,15 +4354,15 @@ msgid ""
 "Listing ID:  %listing_id"
 msgstr ""
 
-#: admin/class-ere-admin.php:5778
+#: admin/class-ere-admin.php:5777
 msgid "New Modification Listing"
 msgstr ""
 
-#: admin/class-ere-admin.php:5802
+#: admin/class-ere-admin.php:5801
 msgid "Your new modification listing on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5814
+#: admin/class-ere-admin.php:5813
 msgid ""
 "Hi,\n"
 "You have edited listing on  %website_url!\n"
@@ -4371,11 +4370,11 @@ msgid ""
 "Listing ID:  %listing_id"
 msgstr ""
 
-#: admin/class-ere-admin.php:5839
+#: admin/class-ere-admin.php:5838
 msgid "New modification on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5851
+#: admin/class-ere-admin.php:5850
 msgid ""
 "Hi,\n"
 "You have a new modification on %website_url!\n"
@@ -4383,15 +4382,15 @@ msgid ""
 "Listing ID:  %listing_id"
 msgstr ""
 
-#: admin/class-ere-admin.php:5860
+#: admin/class-ere-admin.php:5859
 msgid "Resend For Approval"
 msgstr ""
 
-#: admin/class-ere-admin.php:5884
+#: admin/class-ere-admin.php:5883
 msgid "Expired Listing sent for approval on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5896
+#: admin/class-ere-admin.php:5895
 #, php-format
 msgid ""
 "Hi,\n"
@@ -4400,15 +4399,15 @@ msgid ""
 "        This is the property title: %submission_title."
 msgstr ""
 
-#: admin/class-ere-admin.php:5904
+#: admin/class-ere-admin.php:5903
 msgid "Matching Submission With Saved Searches"
 msgstr ""
 
-#: admin/class-ere-admin.php:5928
+#: admin/class-ere-admin.php:5927
 msgid "Your new listing matching with your saved searches on %website_url"
 msgstr ""
 
-#: admin/class-ere-admin.php:5940
+#: admin/class-ere-admin.php:5939
 msgid ""
 "Hi,\n"
 "You have new listings on %website_url matching with your saved searches:\n"
@@ -5546,7 +5545,7 @@ msgstr ""
 
 #: includes/forms/class-ere-form-submit-property.php:79
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1420
-#: includes/shortcodes/class-ere-vcmap.php:1838
+#: includes/shortcodes/class-ere-vcmap.php:1847
 msgid "Submit Property"
 msgstr ""
 
@@ -5563,24 +5562,24 @@ msgid "Remove Upload"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:163
-#: includes/shortcodes/class-ere-vcmap.php:1912
+#: includes/shortcodes/class-ere-vcmap.php:1921
 #, php-format
 msgid "Narrow %s"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:164
-#: includes/shortcodes/class-ere-vcmap.php:1917
+#: includes/shortcodes/class-ere-vcmap.php:1926
 #, php-format
 msgid "Enter %s by names to narrow output."
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:184
-#: includes/shortcodes/class-ere-vcmap.php:1884
+#: includes/shortcodes/class-ere-vcmap.php:1893
 msgid "Narrow Type"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:186
-#: includes/shortcodes/class-ere-vcmap.php:1889
+#: includes/shortcodes/class-ere-vcmap.php:1898
 msgid "Enter type by names to narrow output."
 msgstr ""
 
@@ -5618,7 +5617,7 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:401
 #: includes/shortcodes/class-ere-vcmap.php:586
 #: includes/shortcodes/class-ere-vcmap.php:798
-#: includes/shortcodes/class-ere-vcmap.php:1755
+#: includes/shortcodes/class-ere-vcmap.php:1764
 msgid "Sub Title"
 msgstr ""
 
@@ -5740,8 +5739,8 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1295
 #: includes/shortcodes/class-ere-vcmap.php:1481
 #: includes/shortcodes/class-ere-vcmap.php:1506
-#: includes/shortcodes/class-ere-vcmap.php:1715
-#: includes/shortcodes/class-ere-vcmap.php:1777
+#: includes/shortcodes/class-ere-vcmap.php:1724
+#: includes/shortcodes/class-ere-vcmap.php:1786
 msgid "Extra class name"
 msgstr ""
 
@@ -5769,8 +5768,8 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1297
 #: includes/shortcodes/class-ere-vcmap.php:1483
 #: includes/shortcodes/class-ere-vcmap.php:1508
-#: includes/shortcodes/class-ere-vcmap.php:1717
-#: includes/shortcodes/class-ere-vcmap.php:1779
+#: includes/shortcodes/class-ere-vcmap.php:1726
+#: includes/shortcodes/class-ere-vcmap.php:1788
 msgid ""
 "Style particular content element differently - add a class name and refer to it "
 "in custom CSS."
@@ -5947,7 +5946,7 @@ msgstr ""
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:699
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1362
 #: includes/shortcodes/class-ere-vcmap.php:806
-#: includes/shortcodes/class-ere-vcmap.php:1763
+#: includes/shortcodes/class-ere-vcmap.php:1772
 msgid "Text Align"
 msgstr ""
 
@@ -5959,7 +5958,7 @@ msgstr ""
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:702
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1365
 #: includes/shortcodes/class-ere-vcmap.php:810
-#: includes/shortcodes/class-ere-vcmap.php:1767
+#: includes/shortcodes/class-ere-vcmap.php:1776
 msgid "Left"
 msgstr ""
 
@@ -5968,14 +5967,14 @@ msgstr ""
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1366
 #: includes/shortcodes/class-ere-vcmap.php:811
 #: includes/shortcodes/class-ere-vcmap.php:1591
-#: includes/shortcodes/class-ere-vcmap.php:1768
+#: includes/shortcodes/class-ere-vcmap.php:1777
 msgid "Center"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:704
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1367
 #: includes/shortcodes/class-ere-vcmap.php:812
-#: includes/shortcodes/class-ere-vcmap.php:1769
+#: includes/shortcodes/class-ere-vcmap.php:1778
 msgid "Right"
 msgstr ""
 
@@ -6194,17 +6193,17 @@ msgid "Show navigation control"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1385
-#: includes/shortcodes/class-ere-vcmap.php:1791
+#: includes/shortcodes/class-ere-vcmap.php:1800
 msgid "Redirect Page"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1386
-#: includes/shortcodes/class-ere-vcmap.php:1793
+#: includes/shortcodes/class-ere-vcmap.php:1802
 msgid "After Login Redirect Page."
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1388
-#: includes/shortcodes/class-ere-vcmap.php:1795
+#: includes/shortcodes/class-ere-vcmap.php:1804
 #: public/templates/global/access-denied.php:52
 #: public/templates/global/dashboard-menu.php:81
 #: public/templates/global/dashboard-menu.php:105
@@ -6213,40 +6212,40 @@ msgid "My Profile"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1389
-#: includes/shortcodes/class-ere-vcmap.php:1796
+#: includes/shortcodes/class-ere-vcmap.php:1805
 msgid "Current Page"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1400
-#: includes/shortcodes/class-ere-vcmap.php:1808
+#: includes/shortcodes/class-ere-vcmap.php:1817
 msgid "Profile"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1408
-#: includes/shortcodes/class-ere-vcmap.php:1820
+#: includes/shortcodes/class-ere-vcmap.php:1829
 msgid "My Invoice"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1416
-#: includes/shortcodes/class-ere-vcmap.php:1832
+#: includes/shortcodes/class-ere-vcmap.php:1841
 #: public/templates/global/dashboard-menu.php:84
 #: public/templates/property/my-properties.php:72
 msgid "My Properties"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1424
-#: includes/shortcodes/class-ere-vcmap.php:1844
+#: includes/shortcodes/class-ere-vcmap.php:1853
 #: public/templates/global/dashboard-menu.php:90
 msgid "My Favorites"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1428
-#: includes/shortcodes/class-ere-vcmap.php:1850
+#: includes/shortcodes/class-ere-vcmap.php:1859
 msgid "Advanced Search Page"
 msgstr ""
 
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1436
-#: includes/shortcodes/class-ere-vcmap.php:1862
+#: includes/shortcodes/class-ere-vcmap.php:1871
 #: public/templates/global/dashboard-menu.php:93
 #: public/templates/widgets/login-menu/login-menu.php:71
 msgid "My Saved Searches"
@@ -6281,19 +6280,19 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1306
 #: includes/shortcodes/class-ere-vcmap.php:1494
 #: includes/shortcodes/class-ere-vcmap.php:1516
-#: includes/shortcodes/class-ere-vcmap.php:1725
-#: includes/shortcodes/class-ere-vcmap.php:1787
-#: includes/shortcodes/class-ere-vcmap.php:1805
-#: includes/shortcodes/class-ere-vcmap.php:1811
-#: includes/shortcodes/class-ere-vcmap.php:1817
-#: includes/shortcodes/class-ere-vcmap.php:1823
-#: includes/shortcodes/class-ere-vcmap.php:1829
-#: includes/shortcodes/class-ere-vcmap.php:1835
-#: includes/shortcodes/class-ere-vcmap.php:1841
-#: includes/shortcodes/class-ere-vcmap.php:1847
-#: includes/shortcodes/class-ere-vcmap.php:1853
-#: includes/shortcodes/class-ere-vcmap.php:1859
-#: includes/shortcodes/class-ere-vcmap.php:1865
+#: includes/shortcodes/class-ere-vcmap.php:1734
+#: includes/shortcodes/class-ere-vcmap.php:1796
+#: includes/shortcodes/class-ere-vcmap.php:1814
+#: includes/shortcodes/class-ere-vcmap.php:1820
+#: includes/shortcodes/class-ere-vcmap.php:1826
+#: includes/shortcodes/class-ere-vcmap.php:1832
+#: includes/shortcodes/class-ere-vcmap.php:1838
+#: includes/shortcodes/class-ere-vcmap.php:1844
+#: includes/shortcodes/class-ere-vcmap.php:1850
+#: includes/shortcodes/class-ere-vcmap.php:1856
+#: includes/shortcodes/class-ere-vcmap.php:1862
+#: includes/shortcodes/class-ere-vcmap.php:1868
+#: includes/shortcodes/class-ere-vcmap.php:1874
 msgid "ERE Shortcode"
 msgstr ""
 
@@ -6347,10 +6346,10 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:126
 #: includes/shortcodes/class-ere-vcmap.php:144
 #: includes/shortcodes/class-ere-vcmap.php:162
-#: includes/shortcodes/class-ere-vcmap.php:1634
-#: includes/shortcodes/class-ere-vcmap.php:1655
-#: includes/shortcodes/class-ere-vcmap.php:1676
-#: includes/shortcodes/class-ere-vcmap.php:1697
+#: includes/shortcodes/class-ere-vcmap.php:1643
+#: includes/shortcodes/class-ere-vcmap.php:1664
+#: includes/shortcodes/class-ere-vcmap.php:1685
+#: includes/shortcodes/class-ere-vcmap.php:1706
 msgid "Responsive"
 msgstr ""
 
@@ -6358,7 +6357,7 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:388
 #: includes/shortcodes/class-ere-vcmap.php:537
 #: includes/shortcodes/class-ere-vcmap.php:785
-#: includes/shortcodes/class-ere-vcmap.php:1742
+#: includes/shortcodes/class-ere-vcmap.php:1751
 msgid "Include Heading"
 msgstr ""
 
@@ -6371,9 +6370,9 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:794
 #: includes/shortcodes/class-ere-vcmap.php:802
 #: includes/shortcodes/class-ere-vcmap.php:816
-#: includes/shortcodes/class-ere-vcmap.php:1751
-#: includes/shortcodes/class-ere-vcmap.php:1759
-#: includes/shortcodes/class-ere-vcmap.php:1773
+#: includes/shortcodes/class-ere-vcmap.php:1760
+#: includes/shortcodes/class-ere-vcmap.php:1768
+#: includes/shortcodes/class-ere-vcmap.php:1782
 msgid "Heading Options"
 msgstr ""
 
@@ -6392,6 +6391,7 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1597
 #: includes/shortcodes/class-ere-vcmap.php:1606
 #: includes/shortcodes/class-ere-vcmap.php:1617
+#: includes/shortcodes/class-ere-vcmap.php:1626
 msgid "Carousel Options"
 msgstr ""
 
@@ -6404,7 +6404,7 @@ msgid "Property Carousel with Left Navigation"
 msgstr ""
 
 #: includes/shortcodes/class-ere-vcmap.php:808
-#: includes/shortcodes/class-ere-vcmap.php:1765
+#: includes/shortcodes/class-ere-vcmap.php:1774
 msgid "Select heading alignment."
 msgstr ""
 
@@ -6438,6 +6438,10 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1315
 #: includes/widgets/class-ere-widget-search-form.php:31
 msgid "Status As Dropdown"
+msgstr ""
+
+#: includes/shortcodes/class-ere-vcmap.php:1621
+msgid "Loop"
 msgstr ""
 
 #: includes/widgets/acf/templates/icon.php:12
@@ -6623,7 +6627,7 @@ msgstr ""
 msgid "Number of top agents"
 msgstr ""
 
-#: public/class-ere-public.php:132 public/class-ere-public.php:244
+#: public/class-ere-public.php:132 public/class-ere-public.php:251
 msgid "Processing, Please wait..."
 msgstr ""
 
@@ -7351,7 +7355,7 @@ msgstr ""
 #: public/templates/property/advanced-search.php:610
 #: public/templates/property/my-favorites.php:53
 #: public/templates/shortcodes/agency/agency.php:295
-#: public/templates/shortcodes/agent/agent.php:287
+#: public/templates/shortcodes/agent/agent.php:286
 #: public/templates/shortcodes/property-carousel/property-carousel.php:406
 #: public/templates/shortcodes/property-featured/property-featured.php:390
 #: public/templates/shortcodes/property-featured/templates/property-cities-filter.php:279
@@ -7706,7 +7710,7 @@ msgid "Print Invoice"
 msgstr ""
 
 #: public/templates/loop/agent.php:93
-#: public/templates/shortcodes/agent/agent.php:211
+#: public/templates/shortcodes/agent/agent.php:210
 #: public/templates/single-agent/agent-info.php:150
 #, php-format
 msgid "%s property"

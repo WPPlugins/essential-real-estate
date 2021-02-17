@@ -31,7 +31,7 @@ var ERE_Carousel = ERE_Carousel || {};
 					smartSpeed: 250,
 					fluidSpeed: false,
 					dragEndSpeed: false,
-					autoplayHoverPause: true,
+					autoplayHoverPause: false,
 					onInitialized:function(event){
 						var element   = event.target;
 						$(element).trigger('owlInitialized');

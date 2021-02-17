@@ -1616,6 +1616,15 @@ if (!class_exists('ERE_Vc_map')) {
                         'edit_field_class' => 'vc_col-sm-4 vc_column',
                         'group' => esc_html__('Carousel Options', 'essential-real-estate')
                     ),
+	                array(
+		                'type' => 'checkbox',
+		                'heading' => esc_html__('Loop', 'essential-real-estate'),
+		                'param_name' => 'loop',
+		                'dependency' => array('element' => 'layout_style', 'value' => 'agent-slider'),
+		                'std' => '',
+		                'edit_field_class' => 'vc_col-sm-4 vc_column',
+		                'group' => esc_html__('Carousel Options', 'essential-real-estate')
+	                ),
                     array(
                         'type' => 'dropdown',
                         'heading' => esc_html__('Items Desktop Small', 'essential-real-estate'),
