@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.4.6 - February 22, 2021
+* Turn on property feature parent
+
 #### 3.4.5 - February 17, 2021
 * Fix OwlCarousel auto play on mobile
 
