@@ -1,5 +1,8 @@
 Changelog
 =========
+#### 3.4.7 - March 04, 2021
+* Fix function format number
+
 #### 3.4.6 - February 22, 2021
 * Turn on property feature parent
 
