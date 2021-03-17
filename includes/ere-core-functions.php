@@ -1321,6 +1321,7 @@ if (!function_exists('ere_get_countries')) {
             'YE' => esc_html__('Yemen', 'essential-real-estate'),
             'ZM' => esc_html__('Zambia', 'essential-real-estate'),
             'ZW' => esc_html__('Zimbabwe', 'essential-real-estate'),
+	        'SS' => esc_html__('South Sudan','essential-real-estate')
         );
         return $countries;
     }

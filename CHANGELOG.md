@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.4.8 - March 17, 2021
+* Add country South Sudan
+
 #### 3.4.7 - March 04, 2021
 * Fix function format number
 
