@@ -422,7 +422,7 @@ $map_ID = 'ere_result_map-'.rand();
             <div class="property-result-wrap">
                 <div class="list-property-result-ajax ">
                     <?php
-                    $args_prop = $tax_query = array();
+                    $args_prop = $tax_query = $meta_query  = array();
                     $args_prop = array(
                         'post_type' => 'property',
                         'posts_per_page' => -1,
@@ -444,20 +444,170 @@ $map_ID = 'ere_result_map-'.rand();
 	                    $args_prop['ere_orderby_featured'] = true;
 
                     }
-                    if ($city_enable=='true' && !empty($initial_city)) {
-                        $args_prop['tax_query'][] = array(
-                            'taxonomy' => 'property-city',
-                            'field' => 'slug',
-                            'terms' => $initial_city
-                        );
-                    }
                     if ($status_enable=='true' && !empty($request_status)) {
-                        $args_prop['tax_query'][] = array(
+	                    $tax_query[] = array(
                             'taxonomy' => 'property-status',
                             'field' => 'slug',
                             'terms' => $request_status
                         );
                     }
+
+
+                    if (($price_is_slider == 'true') && ($price_enable == 'true')) {
+
+	                    $min_price = ere_get_option('property_price_slider_min',200);
+	                    $max_price = ere_get_option('property_price_slider_max',2500000);
+	                    if ($request_status !== '') {
+		                    $property_price_slider_search_field = ere_get_option('property_price_slider_search_field','');
+		                    if ($property_price_slider_search_field != '') {
+			                    foreach ($property_price_slider_search_field as $data) {
+				                    $term_id =(isset($data['property_price_slider_property_status']) ? $data['property_price_slider_property_status'] : '');
+				                    $term = get_term_by('id', $term_id, 'property-status');
+				                    if($term)
+				                    {
+					                    if($term->slug==$request_status)
+					                    {
+						                    $min_price = (isset($data['property_price_slider_min']) ? $data['property_price_slider_min'] : $min_price);
+						                    $max_price = (isset($data['property_price_slider_max']) ? $data['property_price_slider_max'] : $max_price);
+						                    break;
+					                    }
+				                    }
+			                    }
+		                    }
+	                    }
+
+
+
+	                    if (!empty($min_price) && !empty($max_price)) {
+		                    $min_price = doubleval(ere_clean_double_val($min_price));
+		                    $max_price = doubleval(ere_clean_double_val($max_price));
+
+		                    if ($min_price >= 0 && $max_price >= $min_price) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_price',
+				                    'value' => array($min_price, $max_price),
+				                    'type' => 'NUMERIC',
+				                    'compare' => 'BETWEEN',
+			                    );
+		                    }
+	                    } else if (!empty($min_price)) {
+		                    $min_price = doubleval(ere_clean_double_val($min_price));
+		                    if ($min_price >= 0) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_price',
+				                    'value' => $min_price,
+				                    'type' => 'NUMERIC',
+				                    'compare' => '>=',
+			                    );
+		                    }
+	                    } else if (!empty($max_price)) {
+		                    $max_price = doubleval(ere_clean_double_val($max_price));
+		                    if ($max_price >= 0) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX . 'property_price',
+				                    'value' => $max_price,
+				                    'type' => 'NUMERIC',
+				                    'compare' => '<=',
+			                    );
+		                    }
+	                    }
+                    }
+
+
+                    if (($area_is_slider == 'true') && ($area_enable == 'true')) {
+	                    $min_area = ere_get_option('property_size_slider_min', 0);
+	                    $max_area = ere_get_option('property_size_slider_max', 1000);
+	                    if (!empty($min_area) && !empty($max_area)) {
+		                    $min_area = intval($min_area);
+		                    $max_area = intval($max_area);
+
+		                    if ($min_area >= 0 && $max_area >= $min_area) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_size',
+				                    'value' => array($min_area, $max_area),
+				                    'type' => 'NUMERIC',
+				                    'compare' => 'BETWEEN',
+			                    );
+		                    }
+
+	                    } else if (!empty($max_area)) {
+		                    $max_area = intval($max_area);
+		                    if ($max_area >= 0) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_size',
+				                    'value' => $max_area,
+				                    'type' => 'NUMERIC',
+				                    'compare' => '<=',
+			                    );
+		                    }
+	                    } else if (!empty($min_area)) {
+		                    $min_area = intval($min_area);
+		                    if ($min_area >= 0) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_size',
+				                    'value' => $min_area,
+				                    'type' => 'NUMERIC',
+				                    'compare' => '>=',
+			                    );
+		                    }
+	                    }
+                    }
+
+                    // min and max land area logic
+                    if (($land_area_is_slider == 'true') && ($land_area_enable == 'true')) {
+	                    $min_land_area = ere_get_option('property_land_slider_min',0);
+	                    $max_land_area = ere_get_option('property_land_slider_max',1000);
+	                    if (!empty($min_land_area) && !empty($max_land_area)) {
+		                    $min_land_area = intval($min_land_area);
+		                    $max_land_area = intval($max_land_area);
+
+		                    if ($min_land_area >= 0 && $max_land_area >= $min_land_area) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_land',
+				                    'value' => array($min_land_area, $max_land_area),
+				                    'type' => 'NUMERIC',
+				                    'compare' => 'BETWEEN',
+			                    );
+		                    }
+
+	                    } else if (!empty($max_land_area)) {
+		                    $max_land_area = intval($max_land_area);
+		                    if ($max_land_area >= 0) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_land',
+				                    'value' => $max_land_area,
+				                    'type' => 'NUMERIC',
+				                    'compare' => '<=',
+			                    );
+		                    }
+	                    } else if (!empty($min_land_area)) {
+		                    $min_land_area = intval($min_land_area);
+		                    if ($min_land_area >= 0) {
+			                    $meta_query[] = array(
+				                    'key' => ERE_METABOX_PREFIX. 'property_land',
+				                    'value' => $min_land_area,
+				                    'type' => 'NUMERIC',
+				                    'compare' => '>=',
+			                    );
+		                    }
+	                    }
+                    }
+
+                    if (count($tax_query) > 0) {
+	                    $args_prop['tax_query'] = array(
+		                    'relation' => 'AND',
+		                    $tax_query
+	                    );
+                    }
+
+                    if (count($meta_query) > 0) {
+	                    $args_prop['meta_query'] = array(
+		                    'relation' => 'AND',
+		                    $meta_query
+	                    );
+                    }
+
+
                     $data_vertical = new WP_Query($args_prop);
                     $total_post = $data_vertical->found_posts;
                     $custom_property_image_size = '330x180';

@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.4.9 - March 25, 2021
+* Fix shortcode property search map
+
 ### 3.4.8 - March 17, 2021
 * Add country South Sudan
 
