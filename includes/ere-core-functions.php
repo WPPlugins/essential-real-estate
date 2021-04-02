@@ -347,6 +347,9 @@ if (!function_exists('ere_get_format_money_search_field')) {
 if (!function_exists('ere_get_format_number')) {
     function ere_get_format_number($number,$decimals = 0)
     {
+	    if ($number === '') {
+		    return 0;
+	    }
 	    $number_digit = 10000;
 	    $number = intval($number * $number_digit);
 	    if ($number) {

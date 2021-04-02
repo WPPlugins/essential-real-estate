@@ -21,8 +21,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                 <div class="row">
                     <div id="property_gallery_thumbs_container">
                         <?php
-                        $property_img_arg =  get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', false );
-                        $property_images=(isset($property_img_arg) && is_array($property_img_arg) && count( $property_img_arg ) > 0)? $property_img_arg[0]: '';
+                        $property_images = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', true );
                         $property_images = explode('|', $property_images);
                         $featured_image_id = get_post_thumbnail_id( $property_data->ID );
                         if($featured_image_id) {

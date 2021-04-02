@@ -60,7 +60,7 @@ if (!class_exists('ERE_Property')) {
                         wp_delete_attachment($file->ID);
                     }
                 }
-                $gallery_ids = get_post_meta($postid, ERE_METABOX_PREFIX . 'property_images', false);
+                $gallery_ids = get_post_meta($postid, ERE_METABOX_PREFIX . 'property_images', true);
                 $gallery_ids = explode('|', $gallery_ids);
                 if (!empty($gallery_ids)) {
                     foreach ($gallery_ids as $id) {
@@ -68,7 +68,7 @@ if (!class_exists('ERE_Property')) {
                     }
                 }
 
-                $attachment_ids = get_post_meta($postid, ERE_METABOX_PREFIX . 'property_attachments', false);
+                $attachment_ids = get_post_meta($postid, ERE_METABOX_PREFIX . 'property_attachments', true);
                 $attachment_ids = explode('|', $attachment_ids);
                 if (!empty($attachment_ids)) {
                     foreach ($attachment_ids as $id) {

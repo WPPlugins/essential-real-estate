@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.0 - April 02, 2021
+* Fix delete property gallery when delete property
+
 ### 3.4.9 - March 25, 2021
 * Fix shortcode property search map
 
