@@ -284,7 +284,10 @@ if (!class_exists('ERE_Login_Register')) {
          * Modal login/register
          */
         public function login_register_modal() {
-            echo ere_get_template_html('global/dashboard-login-modal.php');
+	        if ( !is_user_logged_in() ) {
+		        echo ere_get_template_html('global/dashboard-login-modal.php');
+	        }
+
         }
 
         public function redirect_is_login() {

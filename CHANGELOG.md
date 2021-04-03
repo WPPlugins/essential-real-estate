@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.1 - April 03, 2021
+* Hide modal login when user logged
+
 ### 3.5.0 - April 02, 2021
 * Fix delete property gallery when delete property
 
