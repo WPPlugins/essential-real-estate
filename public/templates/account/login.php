@@ -25,7 +25,7 @@ if($redirect!='my_profile')
     <form class="ere-login" method="post" enctype="multipart/form-data">
         <div class="form-group control-username">
             <input name="user_login" class="form-control control-icon login_user_login"
-                   placeholder="<?php esc_attr_e('Username', 'essential-real-estate'); ?>" type="text"/>
+                   placeholder="<?php esc_attr_e('Username or email address', 'essential-real-estate'); ?>" type="text"/>
         </div>
         <div class="form-group control-password">
             <input name="user_password" class="form-control control-icon"

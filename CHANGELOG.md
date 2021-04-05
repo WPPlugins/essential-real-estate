@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.2 - April 05, 2021
+* Fix login use email
+
 ### 3.5.1 - April 03, 2021
 * Hide modal login when user logged
 

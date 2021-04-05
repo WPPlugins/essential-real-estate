@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2021-03-17 08:24+0700\n"
+"POT-Creation-Date: 2021-04-05 08:51+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -70,7 +70,7 @@ msgstr ""
 #: admin/class-ere-admin-invoice.php:20 admin/class-ere-admin-property.php:23
 #: admin/class-ere-admin-trans-log.php:24 admin/class-ere-admin.php:2425
 #: admin/class-ere-admin.php:2474 admin/class-ere-admin.php:3853
-#: admin/class-ere-admin.php:4062 includes/ere-core-functions.php:1557
+#: admin/class-ere-admin.php:4062 includes/ere-core-functions.php:1560
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:371
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:441
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:484
@@ -219,7 +219,7 @@ msgstr ""
 #: admin/class-ere-admin-setup-metaboxes.php:596 admin/class-ere-admin.php:1340
 #: admin/class-ere-admin.php:1704 admin/class-ere-admin.php:2447
 #: admin/class-ere-admin.php:2487 admin/class-ere-admin.php:4067
-#: includes/ere-core-functions.php:1561
+#: includes/ere-core-functions.php:1564
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:839
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:966
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1088
@@ -246,7 +246,7 @@ msgstr ""
 #: admin/class-ere-admin-location.php:273 admin/class-ere-admin.php:1180
 #: admin/class-ere-admin.php:1181 admin/class-ere-admin.php:2448
 #: admin/class-ere-admin.php:2488 admin/class-ere-admin.php:4068
-#: includes/ere-core-functions.php:1562
+#: includes/ere-core-functions.php:1565
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:374
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:444
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:487
@@ -275,9 +275,9 @@ msgstr ""
 #: admin/class-ere-admin-location.php:275 admin/class-ere-admin-location.php:294
 #: admin/class-ere-admin.php:297 admin/class-ere-admin.php:1279
 #: admin/class-ere-admin.php:1285 admin/class-ere-admin.php:1567
-#: includes/ere-core-functions.php:829 includes/ere-core-functions.php:831
-#: includes/ere-core-functions.php:871 includes/ere-core-functions.php:873
-#: includes/ere-core-functions.php:926
+#: includes/ere-core-functions.php:832 includes/ere-core-functions.php:834
+#: includes/ere-core-functions.php:874 includes/ere-core-functions.php:876
+#: includes/ere-core-functions.php:929
 #: public/partials/property/class-ere-property.php:833
 #: public/partials/property/class-ere-property.php:903
 #: public/partials/property/class-ere-property.php:974
@@ -309,7 +309,7 @@ msgstr ""
 #: admin/class-ere-admin-package.php:34 admin/class-ere-admin-property.php:24
 #: admin/class-ere-admin.php:339 admin/class-ere-admin.php:2428
 #: admin/class-ere-admin.php:2476 admin/class-ere-admin.php:3855
-#: admin/class-ere-admin.php:4073 includes/ere-core-functions.php:1567
+#: admin/class-ere-admin.php:4073 includes/ere-core-functions.php:1570
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:863
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:990
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1112
@@ -317,7 +317,7 @@ msgstr ""
 #: includes/shortcodes/class-ere-vcmap.php:1207
 #: includes/shortcodes/class-ere-vcmap.php:1404
 #: includes/widgets/class-ere-widget-search-form.php:88
-#: public/partials/property/class-ere-search.php:965
+#: public/partials/property/class-ere-search.php:1022
 #: public/templates/property/edit-property/price.php:29
 #: public/templates/property/property-print.php:326
 #: public/templates/property/property-print.php:339
@@ -370,7 +370,7 @@ msgstr ""
 
 #: admin/class-ere-admin-property.php:22 admin/class-ere-admin.php:2424
 #: admin/class-ere-admin.php:2473 admin/class-ere-admin.php:3852
-#: admin/class-ere-admin.php:4063 includes/ere-core-functions.php:1558
+#: admin/class-ere-admin.php:4063 includes/ere-core-functions.php:1561
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:370
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:440
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:483
@@ -421,7 +421,7 @@ msgstr ""
 
 #: admin/class-ere-admin-property.php:365 admin/class-ere-admin.php:478
 #: admin/class-ere-admin.php:2421 admin/class-ere-admin.php:4078
-#: includes/ere-core-functions.php:1572
+#: includes/ere-core-functions.php:1575
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:778
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:899
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1026
@@ -883,7 +883,7 @@ msgstr ""
 #: admin/class-ere-admin-user-package.php:19 admin/class-ere-admin.php:2472
 #: admin/class-ere-admin.php:3285 admin/class-ere-admin.php:3303
 #: admin/class-ere-admin.php:4065 admin/templates/additional-details-field.php:36
-#: includes/ere-core-functions.php:1559
+#: includes/ere-core-functions.php:1562
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:320
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:430
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:540
@@ -976,8 +976,8 @@ msgstr ""
 #: admin/class-ere-admin.php:3762
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:197
 #: includes/shortcodes/class-ere-vcmap.php:19
-#: public/templates/shortcodes/property-search-map/property-search-map.php:422
-#: public/templates/shortcodes/property-search/property-search.php:472
+#: public/templates/shortcodes/property-search-map/property-search-map.php:570
+#: public/templates/shortcodes/property-search/property-search.php:622
 #: public/templates/shortcodes/property-type/property-type.php:71
 msgid "Property"
 msgid_plural "Properties"
@@ -1209,7 +1209,7 @@ msgstr ""
 #: admin/class-ere-admin.php:428 admin/class-ere-admin.php:618
 #: admin/class-ere-admin.php:2436 admin/class-ere-admin.php:2480
 #: admin/class-ere-admin.php:3857 admin/class-ere-admin.php:4071
-#: includes/ere-core-functions.php:1565
+#: includes/ere-core-functions.php:1568
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:855
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:982
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1104
@@ -1242,7 +1242,7 @@ msgstr ""
 #: admin/class-ere-admin.php:436 admin/class-ere-admin.php:626
 #: admin/class-ere-admin.php:2437 admin/class-ere-admin.php:2481
 #: admin/class-ere-admin.php:3858 admin/class-ere-admin.php:4072
-#: includes/ere-core-functions.php:1566
+#: includes/ere-core-functions.php:1569
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:859
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:986
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1108
@@ -1405,7 +1405,7 @@ msgid "Property Gallery Images"
 msgstr ""
 
 #: admin/class-ere-admin.php:665 admin/class-ere-admin.php:670
-#: public/templates/property/edit-property/media.php:73
+#: public/templates/property/edit-property/media.php:72
 #: public/templates/property/submit-property/media.php:37
 #: public/templates/single-property/attachments.php:12
 msgid "File Attachments"
@@ -1416,7 +1416,7 @@ msgid "Property Video"
 msgstr ""
 
 #: admin/class-ere-admin.php:682
-#: public/templates/property/edit-property/media.php:129
+#: public/templates/property/edit-property/media.php:128
 #: public/templates/property/submit-property/media.php:63
 msgid "Video URL"
 msgstr ""
@@ -1699,7 +1699,7 @@ msgstr ""
 #: admin/class-ere-admin.php:1190 admin/class-ere-admin.php:1191
 #: admin/class-ere-admin.php:1712 admin/class-ere-admin.php:2449
 #: admin/class-ere-admin.php:2489 admin/class-ere-admin.php:4069
-#: includes/ere-core-functions.php:1563
+#: includes/ere-core-functions.php:1566
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:373
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:443
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:486
@@ -1725,7 +1725,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:1200 admin/class-ere-admin.php:1201
 #: admin/class-ere-admin.php:2450 admin/class-ere-admin.php:2490
-#: admin/class-ere-admin.php:4070 includes/ere-core-functions.php:1564
+#: admin/class-ere-admin.php:4070 includes/ere-core-functions.php:1567
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:375
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:445
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:488
@@ -1796,7 +1796,7 @@ msgid "Content"
 msgstr ""
 
 #: admin/class-ere-admin.php:1415 admin/class-ere-admin.php:2486
-#: admin/class-ere-admin.php:4066 includes/ere-core-functions.php:1560
+#: admin/class-ere-admin.php:4066 includes/ere-core-functions.php:1563
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:834
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:961
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1083
@@ -2342,7 +2342,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:2426 admin/class-ere-admin.php:2475
 #: admin/class-ere-admin.php:2529 admin/class-ere-admin.php:3854
-#: admin/class-ere-admin.php:4076 includes/ere-core-functions.php:1570
+#: admin/class-ere-admin.php:4076 includes/ere-core-functions.php:1573
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:376
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:446
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:489
@@ -2376,7 +2376,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:2433 admin/class-ere-admin.php:2482
 #: admin/class-ere-admin.php:3859 admin/class-ere-admin.php:4074
-#: includes/ere-core-functions.php:1568
+#: includes/ere-core-functions.php:1571
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:873
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1000
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1122
@@ -2403,7 +2403,7 @@ msgstr ""
 
 #: admin/class-ere-admin.php:2434 admin/class-ere-admin.php:2483
 #: admin/class-ere-admin.php:3860 admin/class-ere-admin.php:4075
-#: includes/ere-core-functions.php:1569
+#: includes/ere-core-functions.php:1572
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:882
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1009
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1131
@@ -2417,7 +2417,7 @@ msgid "Land Area"
 msgstr ""
 
 #: admin/class-ere-admin.php:2438 admin/class-ere-admin.php:4077
-#: includes/ere-core-functions.php:1571
+#: includes/ere-core-functions.php:1574
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:895
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1022
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1144
@@ -2439,7 +2439,7 @@ msgid "Video Url"
 msgstr ""
 
 #: admin/class-ere-admin.php:2443
-#: public/templates/property/edit-property/media.php:143
+#: public/templates/property/edit-property/media.php:142
 #: public/templates/property/submit-property/media.php:70
 msgid "Image 360"
 msgstr ""
@@ -3862,14 +3862,14 @@ msgstr ""
 msgid "Choose which fields you want to hide on advanced search page?"
 msgstr ""
 
-#: admin/class-ere-admin.php:4064 includes/ere-core-functions.php:1556
+#: admin/class-ere-admin.php:4064 includes/ere-core-functions.php:1559
 #: includes/shortcodes/class-ere-vcmap.php:968
 #: includes/shortcodes/class-ere-vcmap.php:1150
 #: includes/shortcodes/class-ere-vcmap.php:1347
 msgid "Keyword"
 msgstr ""
 
-#: admin/class-ere-admin.php:4079 includes/ere-core-functions.php:1573
+#: admin/class-ere-admin.php:4079 includes/ere-core-functions.php:1576
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:903
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1030
 #: includes/insert-shortcode/class-ere-insert-shortcode.php:1152
@@ -4529,999 +4529,999 @@ msgstr ""
 msgid "$"
 msgstr ""
 
-#: includes/ere-core-functions.php:378
+#: includes/ere-core-functions.php:381
 msgid "No image URL has been entered."
 msgstr ""
 
-#: includes/ere-core-functions.php:432
+#: includes/ere-core-functions.php:435
 msgid "Image is BMP. Please use either JPG or PNG."
 msgstr ""
 
-#: includes/ere-core-functions.php:1078
+#: includes/ere-core-functions.php:1081
 msgid "Afghanistan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1079
+#: includes/ere-core-functions.php:1082
 msgid "Aland Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1080
+#: includes/ere-core-functions.php:1083
 msgid "Albania"
 msgstr ""
 
-#: includes/ere-core-functions.php:1081
+#: includes/ere-core-functions.php:1084
 msgid "Algeria"
 msgstr ""
 
-#: includes/ere-core-functions.php:1082
+#: includes/ere-core-functions.php:1085
 msgid "American Samoa"
 msgstr ""
 
-#: includes/ere-core-functions.php:1083
+#: includes/ere-core-functions.php:1086
 msgid "Andorra"
 msgstr ""
 
-#: includes/ere-core-functions.php:1084
+#: includes/ere-core-functions.php:1087
 msgid "Angola"
 msgstr ""
 
-#: includes/ere-core-functions.php:1085
+#: includes/ere-core-functions.php:1088
 msgid "Anguilla"
 msgstr ""
 
-#: includes/ere-core-functions.php:1086
+#: includes/ere-core-functions.php:1089
 msgid "Antarctica"
 msgstr ""
 
-#: includes/ere-core-functions.php:1087
+#: includes/ere-core-functions.php:1090
 msgid "Antigua and Barbuda"
 msgstr ""
 
-#: includes/ere-core-functions.php:1088
+#: includes/ere-core-functions.php:1091
 msgid "Argentina"
 msgstr ""
 
-#: includes/ere-core-functions.php:1089
+#: includes/ere-core-functions.php:1092
 msgid "Armenia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1090
+#: includes/ere-core-functions.php:1093
 msgid "Aruba"
 msgstr ""
 
-#: includes/ere-core-functions.php:1091
+#: includes/ere-core-functions.php:1094
 msgid "Australia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1092
+#: includes/ere-core-functions.php:1095
 msgid "Austria"
 msgstr ""
 
-#: includes/ere-core-functions.php:1093
+#: includes/ere-core-functions.php:1096
 msgid "Azerbaijan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1094
+#: includes/ere-core-functions.php:1097
 msgid "Bahamas the"
 msgstr ""
 
-#: includes/ere-core-functions.php:1095
+#: includes/ere-core-functions.php:1098
 msgid "Bahrain"
 msgstr ""
 
-#: includes/ere-core-functions.php:1096
+#: includes/ere-core-functions.php:1099
 msgid "Bangladesh"
 msgstr ""
 
-#: includes/ere-core-functions.php:1097
+#: includes/ere-core-functions.php:1100
 msgid "Barbados"
 msgstr ""
 
-#: includes/ere-core-functions.php:1098
+#: includes/ere-core-functions.php:1101
 msgid "Belarus"
 msgstr ""
 
-#: includes/ere-core-functions.php:1099
+#: includes/ere-core-functions.php:1102
 msgid "Belgium"
 msgstr ""
 
-#: includes/ere-core-functions.php:1100
+#: includes/ere-core-functions.php:1103
 msgid "Belize"
 msgstr ""
 
-#: includes/ere-core-functions.php:1101
+#: includes/ere-core-functions.php:1104
 msgid "Benin"
 msgstr ""
 
-#: includes/ere-core-functions.php:1102
+#: includes/ere-core-functions.php:1105
 msgid "Bermuda"
 msgstr ""
 
-#: includes/ere-core-functions.php:1103
+#: includes/ere-core-functions.php:1106
 msgid "Bhutan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1104
+#: includes/ere-core-functions.php:1107
 msgid "Bolivia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1105
+#: includes/ere-core-functions.php:1108
 msgid "Bosnia and Herzegovina"
 msgstr ""
 
-#: includes/ere-core-functions.php:1106
+#: includes/ere-core-functions.php:1109
 msgid "Botswana"
 msgstr ""
 
-#: includes/ere-core-functions.php:1107
+#: includes/ere-core-functions.php:1110
 msgid "Bouvet Island (Bouvetoya)"
 msgstr ""
 
-#: includes/ere-core-functions.php:1108
+#: includes/ere-core-functions.php:1111
 msgid "Brazil"
 msgstr ""
 
-#: includes/ere-core-functions.php:1109
+#: includes/ere-core-functions.php:1112
 msgid "British Indian Ocean Territory (Chagos Archipelago)"
 msgstr ""
 
-#: includes/ere-core-functions.php:1110
+#: includes/ere-core-functions.php:1113
 msgid "British Virgin Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1111
+#: includes/ere-core-functions.php:1114
 msgid "Brunei Darussalam"
 msgstr ""
 
-#: includes/ere-core-functions.php:1112
+#: includes/ere-core-functions.php:1115
 msgid "Bulgaria"
 msgstr ""
 
-#: includes/ere-core-functions.php:1113
+#: includes/ere-core-functions.php:1116
 msgid "Burkina Faso"
 msgstr ""
 
-#: includes/ere-core-functions.php:1114
+#: includes/ere-core-functions.php:1117
 msgid "Burundi"
 msgstr ""
 
-#: includes/ere-core-functions.php:1115
+#: includes/ere-core-functions.php:1118
 msgid "Cambodia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1116
+#: includes/ere-core-functions.php:1119
 msgid "Cameroon"
 msgstr ""
 
-#: includes/ere-core-functions.php:1117
+#: includes/ere-core-functions.php:1120
 msgid "Canada"
 msgstr ""
 
-#: includes/ere-core-functions.php:1118
+#: includes/ere-core-functions.php:1121
 msgid "Cape Verde"
 msgstr ""
 
-#: includes/ere-core-functions.php:1119
+#: includes/ere-core-functions.php:1122
 msgid "Cayman Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1120
+#: includes/ere-core-functions.php:1123
 msgid "Central African Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1121
+#: includes/ere-core-functions.php:1124
 msgid "Chad"
 msgstr ""
 
-#: includes/ere-core-functions.php:1122
+#: includes/ere-core-functions.php:1125
 msgid "Chile"
 msgstr ""
 
-#: includes/ere-core-functions.php:1123
+#: includes/ere-core-functions.php:1126
 msgid "China"
 msgstr ""
 
-#: includes/ere-core-functions.php:1124
+#: includes/ere-core-functions.php:1127
 msgid "Christmas Island"
 msgstr ""
 
-#: includes/ere-core-functions.php:1125
+#: includes/ere-core-functions.php:1128
 msgid "Cocos (Keeling) Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1126
+#: includes/ere-core-functions.php:1129
 msgid "Colombia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1127
+#: includes/ere-core-functions.php:1130
 msgid "Comoros the"
 msgstr ""
 
-#: includes/ere-core-functions.php:1128
+#: includes/ere-core-functions.php:1131
 msgid "Congo"
 msgstr ""
 
-#: includes/ere-core-functions.php:1129
+#: includes/ere-core-functions.php:1132
 msgid "Congo the"
 msgstr ""
 
-#: includes/ere-core-functions.php:1130
+#: includes/ere-core-functions.php:1133
 msgid "Cook Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1131
+#: includes/ere-core-functions.php:1134
 msgid "Costa Rica"
 msgstr ""
 
-#: includes/ere-core-functions.php:1132
+#: includes/ere-core-functions.php:1135
 msgid "Cote d'Ivoire"
 msgstr ""
 
-#: includes/ere-core-functions.php:1133
+#: includes/ere-core-functions.php:1136
 msgid "Croatia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1134
+#: includes/ere-core-functions.php:1137
 msgid "Cuba"
 msgstr ""
 
-#: includes/ere-core-functions.php:1135
+#: includes/ere-core-functions.php:1138
 msgid "Cyprus"
 msgstr ""
 
-#: includes/ere-core-functions.php:1136
+#: includes/ere-core-functions.php:1139
 msgid "Czech Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1137
+#: includes/ere-core-functions.php:1140
 msgid "Denmark"
 msgstr ""
 
-#: includes/ere-core-functions.php:1138
+#: includes/ere-core-functions.php:1141
 msgid "Djibouti"
 msgstr ""
 
-#: includes/ere-core-functions.php:1139
+#: includes/ere-core-functions.php:1142
 msgid "Dominica"
 msgstr ""
 
-#: includes/ere-core-functions.php:1140
+#: includes/ere-core-functions.php:1143
 msgid "Dominican Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1141
+#: includes/ere-core-functions.php:1144
 msgid "Ecuador"
 msgstr ""
 
-#: includes/ere-core-functions.php:1142
+#: includes/ere-core-functions.php:1145
 msgid "Egypt"
 msgstr ""
 
-#: includes/ere-core-functions.php:1143
+#: includes/ere-core-functions.php:1146
 msgid "El Salvador"
 msgstr ""
 
-#: includes/ere-core-functions.php:1144
+#: includes/ere-core-functions.php:1147
 msgid "Equatorial Guinea"
 msgstr ""
 
-#: includes/ere-core-functions.php:1145
+#: includes/ere-core-functions.php:1148
 msgid "Eritrea"
 msgstr ""
 
-#: includes/ere-core-functions.php:1146
+#: includes/ere-core-functions.php:1149
 msgid "Estonia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1147
+#: includes/ere-core-functions.php:1150
 msgid "Ethiopia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1148
+#: includes/ere-core-functions.php:1151
 msgid "Faroe Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1149
+#: includes/ere-core-functions.php:1152
 msgid "Falkland Islands (Malvinas)"
 msgstr ""
 
-#: includes/ere-core-functions.php:1150
+#: includes/ere-core-functions.php:1153
 msgid "Fiji the Fiji Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1151
+#: includes/ere-core-functions.php:1154
 msgid "Finland"
 msgstr ""
 
-#: includes/ere-core-functions.php:1152
+#: includes/ere-core-functions.php:1155
 msgid "France"
 msgstr ""
 
-#: includes/ere-core-functions.php:1153
+#: includes/ere-core-functions.php:1156
 msgid "French Guiana"
 msgstr ""
 
-#: includes/ere-core-functions.php:1154
+#: includes/ere-core-functions.php:1157
 msgid "French Polynesia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1155
+#: includes/ere-core-functions.php:1158
 msgid "French Southern Territories"
 msgstr ""
 
-#: includes/ere-core-functions.php:1156
+#: includes/ere-core-functions.php:1159
 msgid "Gabon"
 msgstr ""
 
-#: includes/ere-core-functions.php:1157
+#: includes/ere-core-functions.php:1160
 msgid "Gambia the"
 msgstr ""
 
-#: includes/ere-core-functions.php:1158
+#: includes/ere-core-functions.php:1161
 msgid "Georgia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1159
+#: includes/ere-core-functions.php:1162
 msgid "Germany"
 msgstr ""
 
-#: includes/ere-core-functions.php:1160
+#: includes/ere-core-functions.php:1163
 msgid "Ghana"
 msgstr ""
 
-#: includes/ere-core-functions.php:1161
+#: includes/ere-core-functions.php:1164
 msgid "Gibraltar"
 msgstr ""
 
-#: includes/ere-core-functions.php:1162
+#: includes/ere-core-functions.php:1165
 msgid "Greece"
 msgstr ""
 
-#: includes/ere-core-functions.php:1163
+#: includes/ere-core-functions.php:1166
 msgid "Greenland"
 msgstr ""
 
-#: includes/ere-core-functions.php:1164
+#: includes/ere-core-functions.php:1167
 msgid "Grenada"
 msgstr ""
 
-#: includes/ere-core-functions.php:1165
+#: includes/ere-core-functions.php:1168
 msgid "Guadeloupe"
 msgstr ""
 
-#: includes/ere-core-functions.php:1166
+#: includes/ere-core-functions.php:1169
 msgid "Guam"
 msgstr ""
 
-#: includes/ere-core-functions.php:1167
+#: includes/ere-core-functions.php:1170
 msgid "Guatemala"
 msgstr ""
 
-#: includes/ere-core-functions.php:1168
+#: includes/ere-core-functions.php:1171
 msgid "Guernsey"
 msgstr ""
 
-#: includes/ere-core-functions.php:1169
+#: includes/ere-core-functions.php:1172
 msgid "Guinea"
 msgstr ""
 
-#: includes/ere-core-functions.php:1170
+#: includes/ere-core-functions.php:1173
 msgid "Guinea-Bissau"
 msgstr ""
 
-#: includes/ere-core-functions.php:1171
+#: includes/ere-core-functions.php:1174
 msgid "Guyana"
 msgstr ""
 
-#: includes/ere-core-functions.php:1172
+#: includes/ere-core-functions.php:1175
 msgid "Haiti"
 msgstr ""
 
-#: includes/ere-core-functions.php:1173
+#: includes/ere-core-functions.php:1176
 msgid "Heard Island and McDonald Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1174
+#: includes/ere-core-functions.php:1177
 msgid "Holy See (Vatican City State)"
 msgstr ""
 
-#: includes/ere-core-functions.php:1175
+#: includes/ere-core-functions.php:1178
 msgid "Honduras"
 msgstr ""
 
-#: includes/ere-core-functions.php:1176
+#: includes/ere-core-functions.php:1179
 msgid "Hong Kong"
 msgstr ""
 
-#: includes/ere-core-functions.php:1177
+#: includes/ere-core-functions.php:1180
 msgid "Hungary"
 msgstr ""
 
-#: includes/ere-core-functions.php:1178
+#: includes/ere-core-functions.php:1181
 msgid "Iceland"
 msgstr ""
 
-#: includes/ere-core-functions.php:1179
+#: includes/ere-core-functions.php:1182
 msgid "India"
 msgstr ""
 
-#: includes/ere-core-functions.php:1180
+#: includes/ere-core-functions.php:1183
 msgid "Indonesia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1181
+#: includes/ere-core-functions.php:1184
 msgid "Iran"
 msgstr ""
 
-#: includes/ere-core-functions.php:1182
+#: includes/ere-core-functions.php:1185
 msgid "Iraq"
 msgstr ""
 
-#: includes/ere-core-functions.php:1183
+#: includes/ere-core-functions.php:1186
 msgid "Ireland"
 msgstr ""
 
-#: includes/ere-core-functions.php:1184
+#: includes/ere-core-functions.php:1187
 msgid "Isle of Man"
 msgstr ""
 
-#: includes/ere-core-functions.php:1185
+#: includes/ere-core-functions.php:1188
 msgid "Israel"
 msgstr ""
 
-#: includes/ere-core-functions.php:1186
+#: includes/ere-core-functions.php:1189
 msgid "Italy"
 msgstr ""
 
-#: includes/ere-core-functions.php:1187
+#: includes/ere-core-functions.php:1190
 msgid "Jamaica"
 msgstr ""
 
-#: includes/ere-core-functions.php:1188
+#: includes/ere-core-functions.php:1191
 msgid "Japan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1189
+#: includes/ere-core-functions.php:1192
 msgid "Jersey"
 msgstr ""
 
-#: includes/ere-core-functions.php:1190
+#: includes/ere-core-functions.php:1193
 msgid "Jordan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1191
+#: includes/ere-core-functions.php:1194
 msgid "Kazakhstan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1192
+#: includes/ere-core-functions.php:1195
 msgid "Kenya"
 msgstr ""
 
-#: includes/ere-core-functions.php:1193
+#: includes/ere-core-functions.php:1196
 msgid "Kiribati"
 msgstr ""
 
-#: includes/ere-core-functions.php:1194 includes/ere-core-functions.php:1195
+#: includes/ere-core-functions.php:1197 includes/ere-core-functions.php:1198
 msgid "Korea"
 msgstr ""
 
-#: includes/ere-core-functions.php:1196
+#: includes/ere-core-functions.php:1199
 msgid "Kuwait"
 msgstr ""
 
-#: includes/ere-core-functions.php:1197
+#: includes/ere-core-functions.php:1200
 msgid "Kyrgyz Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1198
+#: includes/ere-core-functions.php:1201
 msgid "Lao"
 msgstr ""
 
-#: includes/ere-core-functions.php:1199
+#: includes/ere-core-functions.php:1202
 msgid "Latvia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1200
+#: includes/ere-core-functions.php:1203
 msgid "Lebanon"
 msgstr ""
 
-#: includes/ere-core-functions.php:1201
+#: includes/ere-core-functions.php:1204
 msgid "Lesotho"
 msgstr ""
 
-#: includes/ere-core-functions.php:1202
+#: includes/ere-core-functions.php:1205
 msgid "Liberia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1203
+#: includes/ere-core-functions.php:1206
 msgid "Libyan Arab Jamahiriya"
 msgstr ""
 
-#: includes/ere-core-functions.php:1204
+#: includes/ere-core-functions.php:1207
 msgid "Liechtenstein"
 msgstr ""
 
-#: includes/ere-core-functions.php:1205
+#: includes/ere-core-functions.php:1208
 msgid "Lithuania"
 msgstr ""
 
-#: includes/ere-core-functions.php:1206
+#: includes/ere-core-functions.php:1209
 msgid "Luxembourg"
 msgstr ""
 
-#: includes/ere-core-functions.php:1207
+#: includes/ere-core-functions.php:1210
 msgid "Macao"
 msgstr ""
 
-#: includes/ere-core-functions.php:1208
+#: includes/ere-core-functions.php:1211
 msgid "Macedonia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1209
+#: includes/ere-core-functions.php:1212
 msgid "Madagascar"
 msgstr ""
 
-#: includes/ere-core-functions.php:1210
+#: includes/ere-core-functions.php:1213
 msgid "Malawi"
 msgstr ""
 
-#: includes/ere-core-functions.php:1211
+#: includes/ere-core-functions.php:1214
 msgid "Malaysia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1212
+#: includes/ere-core-functions.php:1215
 msgid "Maldives"
 msgstr ""
 
-#: includes/ere-core-functions.php:1213
+#: includes/ere-core-functions.php:1216
 msgid "Mali"
 msgstr ""
 
-#: includes/ere-core-functions.php:1214
+#: includes/ere-core-functions.php:1217
 msgid "Malta"
 msgstr ""
 
-#: includes/ere-core-functions.php:1215
+#: includes/ere-core-functions.php:1218
 msgid "Marshall Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1216
+#: includes/ere-core-functions.php:1219
 msgid "Martinique"
 msgstr ""
 
-#: includes/ere-core-functions.php:1217
+#: includes/ere-core-functions.php:1220
 msgid "Mauritania"
 msgstr ""
 
-#: includes/ere-core-functions.php:1218
+#: includes/ere-core-functions.php:1221
 msgid "Mauritius"
 msgstr ""
 
-#: includes/ere-core-functions.php:1219
+#: includes/ere-core-functions.php:1222
 msgid "Mayotte"
 msgstr ""
 
-#: includes/ere-core-functions.php:1220
+#: includes/ere-core-functions.php:1223
 msgid "Mexico"
 msgstr ""
 
-#: includes/ere-core-functions.php:1221
+#: includes/ere-core-functions.php:1224
 msgid "Micronesia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1222
+#: includes/ere-core-functions.php:1225
 msgid "Moldova"
 msgstr ""
 
-#: includes/ere-core-functions.php:1223
+#: includes/ere-core-functions.php:1226
 msgid "Monaco"
 msgstr ""
 
-#: includes/ere-core-functions.php:1224
+#: includes/ere-core-functions.php:1227
 msgid "Mongolia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1225
+#: includes/ere-core-functions.php:1228
 msgid "Montenegro"
 msgstr ""
 
-#: includes/ere-core-functions.php:1226
+#: includes/ere-core-functions.php:1229
 msgid "Montserrat"
 msgstr ""
 
-#: includes/ere-core-functions.php:1227
+#: includes/ere-core-functions.php:1230
 msgid "Morocco"
 msgstr ""
 
-#: includes/ere-core-functions.php:1228
+#: includes/ere-core-functions.php:1231
 msgid "Mozambique"
 msgstr ""
 
-#: includes/ere-core-functions.php:1229
+#: includes/ere-core-functions.php:1232
 msgid "Myanmar"
 msgstr ""
 
-#: includes/ere-core-functions.php:1230
+#: includes/ere-core-functions.php:1233
 msgid "Namibia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1231
+#: includes/ere-core-functions.php:1234
 msgid "Nauru"
 msgstr ""
 
-#: includes/ere-core-functions.php:1232
+#: includes/ere-core-functions.php:1235
 msgid "Nepal"
 msgstr ""
 
-#: includes/ere-core-functions.php:1233
+#: includes/ere-core-functions.php:1236
 msgid "Netherlands Antilles"
 msgstr ""
 
-#: includes/ere-core-functions.php:1234
+#: includes/ere-core-functions.php:1237
 msgid "Netherlands the"
 msgstr ""
 
-#: includes/ere-core-functions.php:1235
+#: includes/ere-core-functions.php:1238
 msgid "New Caledonia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1236
+#: includes/ere-core-functions.php:1239
 msgid "New Zealand"
 msgstr ""
 
-#: includes/ere-core-functions.php:1237
+#: includes/ere-core-functions.php:1240
 msgid "Nicaragua"
 msgstr ""
 
-#: includes/ere-core-functions.php:1238
+#: includes/ere-core-functions.php:1241
 msgid "Niger"
 msgstr ""
 
-#: includes/ere-core-functions.php:1239
+#: includes/ere-core-functions.php:1242
 msgid "Nigeria"
 msgstr ""
 
-#: includes/ere-core-functions.php:1240
+#: includes/ere-core-functions.php:1243
 msgid "Niue"
 msgstr ""
 
-#: includes/ere-core-functions.php:1241
+#: includes/ere-core-functions.php:1244
 msgid "Norfolk Island"
 msgstr ""
 
-#: includes/ere-core-functions.php:1242
+#: includes/ere-core-functions.php:1245
 msgid "Northern Mariana Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1243
+#: includes/ere-core-functions.php:1246
 msgid "Norway"
 msgstr ""
 
-#: includes/ere-core-functions.php:1244
+#: includes/ere-core-functions.php:1247
 msgid "Oman"
 msgstr ""
 
-#: includes/ere-core-functions.php:1245
+#: includes/ere-core-functions.php:1248
 msgid "Pakistan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1246
+#: includes/ere-core-functions.php:1249
 msgid "Palau"
 msgstr ""
 
-#: includes/ere-core-functions.php:1247
+#: includes/ere-core-functions.php:1250
 msgid "Palestinian Territory"
 msgstr ""
 
-#: includes/ere-core-functions.php:1248
+#: includes/ere-core-functions.php:1251
 msgid "Panama"
 msgstr ""
 
-#: includes/ere-core-functions.php:1249
+#: includes/ere-core-functions.php:1252
 msgid "Papua New Guinea"
 msgstr ""
 
-#: includes/ere-core-functions.php:1250
+#: includes/ere-core-functions.php:1253
 msgid "Paraguay"
 msgstr ""
 
-#: includes/ere-core-functions.php:1251
+#: includes/ere-core-functions.php:1254
 msgid "Peru"
 msgstr ""
 
-#: includes/ere-core-functions.php:1252
+#: includes/ere-core-functions.php:1255
 msgid "Philippines"
 msgstr ""
 
-#: includes/ere-core-functions.php:1253
+#: includes/ere-core-functions.php:1256
 msgid "Pitcairn Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1254
+#: includes/ere-core-functions.php:1257
 msgid "Poland"
 msgstr ""
 
-#: includes/ere-core-functions.php:1255
+#: includes/ere-core-functions.php:1258
 msgid "Portugal, Portuguese Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1256
+#: includes/ere-core-functions.php:1259
 msgid "Puerto Rico"
 msgstr ""
 
-#: includes/ere-core-functions.php:1257
+#: includes/ere-core-functions.php:1260
 msgid "Qatar"
 msgstr ""
 
-#: includes/ere-core-functions.php:1258
+#: includes/ere-core-functions.php:1261
 msgid "Reunion"
 msgstr ""
 
-#: includes/ere-core-functions.php:1259
+#: includes/ere-core-functions.php:1262
 msgid "Romania"
 msgstr ""
 
-#: includes/ere-core-functions.php:1260
+#: includes/ere-core-functions.php:1263
 msgid "Russian Federation"
 msgstr ""
 
-#: includes/ere-core-functions.php:1261
+#: includes/ere-core-functions.php:1264
 msgid "Rwanda"
 msgstr ""
 
-#: includes/ere-core-functions.php:1262
+#: includes/ere-core-functions.php:1265
 msgid "Saint Barthelemy"
 msgstr ""
 
-#: includes/ere-core-functions.php:1263
+#: includes/ere-core-functions.php:1266
 msgid "Saint Helena"
 msgstr ""
 
-#: includes/ere-core-functions.php:1264
+#: includes/ere-core-functions.php:1267
 msgid "Saint Kitts and Nevis"
 msgstr ""
 
-#: includes/ere-core-functions.php:1265
+#: includes/ere-core-functions.php:1268
 msgid "Saint Lucia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1266
+#: includes/ere-core-functions.php:1269
 msgid "Saint Martin"
 msgstr ""
 
-#: includes/ere-core-functions.php:1267
+#: includes/ere-core-functions.php:1270
 msgid "Saint Pierre and Miquelon"
 msgstr ""
 
-#: includes/ere-core-functions.php:1268
+#: includes/ere-core-functions.php:1271
 msgid "Saint Vincent and the Grenadines"
 msgstr ""
 
-#: includes/ere-core-functions.php:1269
+#: includes/ere-core-functions.php:1272
 msgid "Samoa"
 msgstr ""
 
-#: includes/ere-core-functions.php:1270
+#: includes/ere-core-functions.php:1273
 msgid "San Marino"
 msgstr ""
 
-#: includes/ere-core-functions.php:1271
+#: includes/ere-core-functions.php:1274
 msgid "Sao Tome and Principe"
 msgstr ""
 
-#: includes/ere-core-functions.php:1272
+#: includes/ere-core-functions.php:1275
 msgid "Saudi Arabia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1273
+#: includes/ere-core-functions.php:1276
 msgid "Senegal"
 msgstr ""
 
-#: includes/ere-core-functions.php:1274
+#: includes/ere-core-functions.php:1277
 msgid "Serbia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1275
+#: includes/ere-core-functions.php:1278
 msgid "Seychelles"
 msgstr ""
 
-#: includes/ere-core-functions.php:1276
+#: includes/ere-core-functions.php:1279
 msgid "Sierra Leone"
 msgstr ""
 
-#: includes/ere-core-functions.php:1277
+#: includes/ere-core-functions.php:1280
 msgid "Singapore"
 msgstr ""
 
-#: includes/ere-core-functions.php:1278
+#: includes/ere-core-functions.php:1281
 msgid "Slovakia (Slovak Republic)"
 msgstr ""
 
-#: includes/ere-core-functions.php:1279
+#: includes/ere-core-functions.php:1282
 msgid "Slovenia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1280
+#: includes/ere-core-functions.php:1283
 msgid "Solomon Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1281
+#: includes/ere-core-functions.php:1284
 msgid "Somalia, Somali Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1282
+#: includes/ere-core-functions.php:1285
 msgid "South Africa"
 msgstr ""
 
-#: includes/ere-core-functions.php:1283
+#: includes/ere-core-functions.php:1286
 msgid "South Georgia and the South Sandwich Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1284
+#: includes/ere-core-functions.php:1287
 msgid "Spain"
 msgstr ""
 
-#: includes/ere-core-functions.php:1285
+#: includes/ere-core-functions.php:1288
 msgid "Sri Lanka"
 msgstr ""
 
-#: includes/ere-core-functions.php:1286
+#: includes/ere-core-functions.php:1289
 msgid "Sudan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1287
+#: includes/ere-core-functions.php:1290
 msgid "Suriname"
 msgstr ""
 
-#: includes/ere-core-functions.php:1288
+#: includes/ere-core-functions.php:1291
 msgid "Svalbard & Jan Mayen Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1289
+#: includes/ere-core-functions.php:1292
 msgid "Swaziland"
 msgstr ""
 
-#: includes/ere-core-functions.php:1290
+#: includes/ere-core-functions.php:1293
 msgid "Sweden"
 msgstr ""
 
-#: includes/ere-core-functions.php:1291
+#: includes/ere-core-functions.php:1294
 msgid "Switzerland, Swiss Confederation"
 msgstr ""
 
-#: includes/ere-core-functions.php:1292
+#: includes/ere-core-functions.php:1295
 msgid "Syrian Arab Republic"
 msgstr ""
 
-#: includes/ere-core-functions.php:1293
+#: includes/ere-core-functions.php:1296
 msgid "Taiwan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1294
+#: includes/ere-core-functions.php:1297
 msgid "Tajikistan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1295
+#: includes/ere-core-functions.php:1298
 msgid "Tanzania"
 msgstr ""
 
-#: includes/ere-core-functions.php:1296
+#: includes/ere-core-functions.php:1299
 msgid "Thailand"
 msgstr ""
 
-#: includes/ere-core-functions.php:1297
+#: includes/ere-core-functions.php:1300
 msgid "Timor-Leste"
 msgstr ""
 
-#: includes/ere-core-functions.php:1298
+#: includes/ere-core-functions.php:1301
 msgid "Togo"
 msgstr ""
 
-#: includes/ere-core-functions.php:1299
+#: includes/ere-core-functions.php:1302
 msgid "Tokelau"
 msgstr ""
 
-#: includes/ere-core-functions.php:1300
+#: includes/ere-core-functions.php:1303
 msgid "Tonga"
 msgstr ""
 
-#: includes/ere-core-functions.php:1301
+#: includes/ere-core-functions.php:1304
 msgid "Trinidad and Tobago"
 msgstr ""
 
-#: includes/ere-core-functions.php:1302
+#: includes/ere-core-functions.php:1305
 msgid "Tunisia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1303
+#: includes/ere-core-functions.php:1306
 msgid "Turkey"
 msgstr ""
 
-#: includes/ere-core-functions.php:1304
+#: includes/ere-core-functions.php:1307
 msgid "Turkmenistan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1305
+#: includes/ere-core-functions.php:1308
 msgid "Turks and Caicos Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1306
+#: includes/ere-core-functions.php:1309
 msgid "Tuvalu"
 msgstr ""
 
-#: includes/ere-core-functions.php:1307
+#: includes/ere-core-functions.php:1310
 msgid "Uganda"
 msgstr ""
 
-#: includes/ere-core-functions.php:1308
+#: includes/ere-core-functions.php:1311
 msgid "Ukraine"
 msgstr ""
 
-#: includes/ere-core-functions.php:1309
+#: includes/ere-core-functions.php:1312
 msgid "United Arab Emirates"
 msgstr ""
 
-#: includes/ere-core-functions.php:1310
+#: includes/ere-core-functions.php:1313
 msgid "United Kingdom"
 msgstr ""
 
-#: includes/ere-core-functions.php:1311
+#: includes/ere-core-functions.php:1314
 msgid "United States"
 msgstr ""
 
-#: includes/ere-core-functions.php:1312
+#: includes/ere-core-functions.php:1315
 msgid "United States Minor Outlying Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1313
+#: includes/ere-core-functions.php:1316
 msgid "United States Virgin Islands"
 msgstr ""
 
-#: includes/ere-core-functions.php:1314
+#: includes/ere-core-functions.php:1317
 msgid "Uruguay, Eastern Republic of"
 msgstr ""
 
-#: includes/ere-core-functions.php:1315
+#: includes/ere-core-functions.php:1318
 msgid "Uzbekistan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1316
+#: includes/ere-core-functions.php:1319
 msgid "Vanuatu"
 msgstr ""
 
-#: includes/ere-core-functions.php:1317
+#: includes/ere-core-functions.php:1320
 msgid "Venezuela"
 msgstr ""
 
-#: includes/ere-core-functions.php:1318
+#: includes/ere-core-functions.php:1321
 msgid "Vietnam"
 msgstr ""
 
-#: includes/ere-core-functions.php:1319
+#: includes/ere-core-functions.php:1322
 msgid "Wallis and Futuna"
 msgstr ""
 
-#: includes/ere-core-functions.php:1320
+#: includes/ere-core-functions.php:1323
 msgid "Western Sahara"
 msgstr ""
 
-#: includes/ere-core-functions.php:1321
+#: includes/ere-core-functions.php:1324
 msgid "Yemen"
 msgstr ""
 
-#: includes/ere-core-functions.php:1322
+#: includes/ere-core-functions.php:1325
 msgid "Zambia"
 msgstr ""
 
-#: includes/ere-core-functions.php:1323
+#: includes/ere-core-functions.php:1326
 msgid "Zimbabwe"
 msgstr ""
 
-#: includes/ere-core-functions.php:1324
+#: includes/ere-core-functions.php:1327
 msgid "South Sudan"
 msgstr ""
 
-#: includes/ere-core-functions.php:1595
+#: includes/ere-core-functions.php:1598
 #, php-format
 msgctxt "Human-readable time"
 msgid "%s ago"
@@ -6695,113 +6695,112 @@ msgstr ""
 
 #: public/class-ere-public.php:214
 #: public/templates/property/edit-property/floors.php:141
-#: public/templates/property/edit-property/media.php:150
+#: public/templates/property/edit-property/media.php:149
 #: public/templates/property/submit-property/floors.php:121
 #: public/templates/property/submit-property/media.php:77
 msgid "Choose image"
 msgstr ""
 
 #: public/partials/account/class-ere-login-register.php:26
-#: public/partials/account/class-ere-login-register.php:86
+#: public/partials/account/class-ere-login-register.php:95
 msgid "The username field is empty."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:30
+#: public/partials/account/class-ere-login-register.php:31
 msgid "The password field is empty."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:34
-#: public/partials/account/class-ere-login-register.php:203
-msgid "Invalid username"
-msgstr ""
-
-#: public/partials/account/class-ere-login-register.php:60
+#: public/partials/account/class-ere-login-register.php:69
 msgid "Login successful, redirecting..."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:81
+#: public/partials/account/class-ere-login-register.php:90
 msgid "You need to agree with terms & conditions."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:90
+#: public/partials/account/class-ere-login-register.php:99
 msgid "Minimum 3 characters required"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:94
+#: public/partials/account/class-ere-login-register.php:103
 msgid "Please enter a valid account username."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:98
+#: public/partials/account/class-ere-login-register.php:107
 msgid "This username is already registered."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:102
+#: public/partials/account/class-ere-login-register.php:111
 msgid "The email field is empty."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:106
+#: public/partials/account/class-ere-login-register.php:115
 msgid "Invalid email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:110
+#: public/partials/account/class-ere-login-register.php:119
 msgid "This email address is already registered."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:120
+#: public/partials/account/class-ere-login-register.php:129
 msgid "The password field is empty!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:125
+#: public/partials/account/class-ere-login-register.php:134
 msgid "Passwords don't match"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:142
+#: public/partials/account/class-ere-login-register.php:151
 msgid "Your account was created, you can login now!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:144
+#: public/partials/account/class-ere-login-register.php:153
 msgid "A generated password was sent to your email, please check email!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:187
+#: public/partials/account/class-ere-login-register.php:196
 msgid "Enter a username or email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:195
+#: public/partials/account/class-ere-login-register.php:204
 msgid "There is no user registered with that email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:216
+#: public/partials/account/class-ere-login-register.php:212
+msgid "Invalid username"
+msgstr ""
+
+#: public/partials/account/class-ere-login-register.php:225
 msgid "Someone has requested a password reset for the following account:"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:218
+#: public/partials/account/class-ere-login-register.php:227
 #, php-format
 msgid "Username: %s"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:219
+#: public/partials/account/class-ere-login-register.php:228
 msgid "If this was a mistake, just ignore this email and nothing will happen."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:220
+#: public/partials/account/class-ere-login-register.php:229
 msgid "To reset your password, visit the following address:"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:228
+#: public/partials/account/class-ere-login-register.php:237
 #, php-format
 msgid "[%s] Password Reset"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:232
+#: public/partials/account/class-ere-login-register.php:241
 msgid "The email could not be sent."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:232
+#: public/partials/account/class-ere-login-register.php:241
 msgid "Possible reason: your host may have disabled the mail() function."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:235
+#: public/partials/account/class-ere-login-register.php:244
 msgid "Please, Check your email"
 msgstr ""
 
@@ -7220,20 +7219,20 @@ msgstr ""
 msgid "Save successfully"
 msgstr ""
 
-#: public/partials/property/class-ere-search.php:991
+#: public/partials/property/class-ere-search.php:1048
 #: public/templates/property/search-fields/property_price.php:84
 #: public/templates/property/search-fields/property_price.php:87
 msgid "Min Price"
 msgstr ""
 
-#: public/partials/property/class-ere-search.php:999
+#: public/partials/property/class-ere-search.php:1056
 #: public/templates/property/search-fields/property_price.php:105
 #: public/templates/property/search-fields/property_price.php:108
 msgid "Max Price"
 msgstr ""
 
-#: public/templates/account/login.php:28 public/templates/account/register.php:30
-msgid "Username"
+#: public/templates/account/login.php:28
+msgid "Username or email address"
 msgstr ""
 
 #: public/templates/account/login.php:32 public/templates/account/register.php:40
@@ -7338,6 +7337,10 @@ msgstr ""
 msgid "Update Password"
 msgstr ""
 
+#: public/templates/account/register.php:30
+msgid "Username"
+msgstr ""
+
 #: public/templates/account/register.php:44
 msgid "Retype Password"
 msgstr ""
@@ -7366,7 +7369,7 @@ msgstr ""
 #: public/templates/shortcodes/property-featured/templates/property-single-carousel.php:243
 #: public/templates/shortcodes/property-featured/templates/property-sync-carousel.php:253
 #: public/templates/shortcodes/property-gallery/property-gallery.php:425
-#: public/templates/shortcodes/property-search/property-search.php:502
+#: public/templates/shortcodes/property-search/property-search.php:652
 #: public/templates/shortcodes/property-slider/property-slider.php:324
 #: public/templates/shortcodes/property-slider/property-slider.php:485
 #: public/templates/shortcodes/property/property.php:588
@@ -8093,37 +8096,37 @@ msgstr ""
 msgid "Photo Gallery"
 msgstr ""
 
-#: public/templates/property/edit-property/media.php:64
-#: public/templates/property/edit-property/media.php:113
+#: public/templates/property/edit-property/media.php:63
+#: public/templates/property/edit-property/media.php:112
 #: public/templates/property/submit-property/media.php:28
 #: public/templates/property/submit-property/media.php:47
 msgid "Drag and drop file here"
 msgstr ""
 
-#: public/templates/property/edit-property/media.php:66
-#: public/templates/property/edit-property/media.php:115
+#: public/templates/property/edit-property/media.php:65
+#: public/templates/property/edit-property/media.php:114
 #: public/templates/property/submit-property/media.php:30
 #: public/templates/property/submit-property/media.php:49
 msgid "or"
 msgstr ""
 
-#: public/templates/property/edit-property/media.php:68
+#: public/templates/property/edit-property/media.php:67
 #: public/templates/property/submit-property/media.php:32
 msgid "Select Images"
 msgstr ""
 
-#: public/templates/property/edit-property/media.php:117
+#: public/templates/property/edit-property/media.php:116
 #: public/templates/property/submit-property/media.php:51
 msgid "Select Files"
 msgstr ""
 
-#: public/templates/property/edit-property/media.php:120
+#: public/templates/property/edit-property/media.php:119
 #: public/templates/property/submit-property/media.php:54
 #, php-format
 msgid "Allowed Extensions: <span class=\"attachment-file-type\">%s</span>"
 msgstr ""
 
-#: public/templates/property/edit-property/media.php:131
+#: public/templates/property/edit-property/media.php:130
 #: public/templates/property/submit-property/media.php:65
 msgid "YouTube, Vimeo, SWF File, MOV File"
 msgstr ""
@@ -8673,8 +8676,8 @@ msgstr ""
 msgid "Advanced Search"
 msgstr ""
 
-#: public/templates/shortcodes/property-search-map/property-search-map.php:425
-#: public/templates/shortcodes/property-search/property-search.php:474
+#: public/templates/shortcodes/property-search-map/property-search-map.php:573
+#: public/templates/shortcodes/property-search/property-search.php:624
 msgid " No property found"
 msgstr ""
 

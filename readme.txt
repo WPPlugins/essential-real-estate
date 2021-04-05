@@ -99,6 +99,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 3.5.2 =
+* Fix login use email
+
 = 3.5.1 =
 * Hide modal login when user logged
 

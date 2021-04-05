@@ -26,12 +26,9 @@ if (!class_exists('ERE_Login_Register')) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('The username field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
+
             if( empty( $user_password ) ) {
                 echo json_encode( array( 'success' => false, 'message' => esc_html__('The password field is empty.', 'essential-real-estate') ) );
-                wp_die();
-            }
-            if( !username_exists( $user_login ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid username', 'essential-real-estate') ) );
                 wp_die();
             }
 
@@ -43,7 +40,20 @@ if (!class_exists('ERE_Login_Register')) {
             $credentials['user_login'] = $user_login;
             $credentials['user_password'] = $user_password;
             $credentials['remember'] = $remember;
-            $user = wp_signon( $credentials, false );
+
+
+	        // On multisite, ensure user exists on current site, if not add them before allowing login.
+	        if ( is_multisite() ) {
+		        $user_data = get_user_by( is_email( $credentials['user_login'] ) ? 'email' : 'login', $credentials['user_login'] );
+
+		        if ( $user_data && ! is_user_member_of_blog( $user_data->ID, get_current_blog_id() ) ) {
+			        add_user_to_blog( get_current_blog_id(), $user_data->ID, 'customer' );
+		        }
+	        }
+
+
+
+	        $user = wp_signon( $credentials, false );
             if ( is_wp_error( $user ) ) {
                 echo json_encode( array(
                     'success' => false,
@@ -56,7 +66,6 @@ if (!class_exists('ERE_Login_Register')) {
                 do_action('set_current_user');
                 global $current_user;
                 $current_user = wp_get_current_user();
-
                 echo json_encode( array( 'success' => true, 'message' => esc_html__('Login successful, redirecting...', 'essential-real-estate') ) );
 
             }
