@@ -419,5 +419,9 @@ if (!class_exists('ERE_Public')) {
             }
             return $query;
         }
+
+        public function print_tmpl_template() {
+	        ere_get_template('global/tmpl-template.php');
+        }
     }
 }

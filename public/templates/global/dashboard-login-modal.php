@@ -32,4 +32,3 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
     </div>
 </div>
-<?php ere_get_template('global/tmpl-template.php'); ?>

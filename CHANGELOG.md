@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.3 - April 08, 2021
+* Fix missing template loading, alert
+
 ### 3.5.2 - April 05, 2021
 * Fix login use email
 
