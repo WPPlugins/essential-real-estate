@@ -1991,9 +1991,21 @@ ul.ere-property-list li:nth-child(odd) {
     display: none !important;
 }
 .select2-container--default.error .select2-selection,
-.form-control.error,.form-control.error:focus,.form-control.error:active {
+.form-control.error,.form-control.error:focus,.form-control.error:active
+{
     border: 1px solid red !important;
 }
+
+.form-group.error .checkbox-inline, .form-group.error .radio-inline,.form-group.error .custom-control {
+    color: red !important;
+}
+
+.form-group.error .custom-control div.error {
+    display: none !important;
+}
+
+
+
 /*update*/
 .agent-info h2.agent-name{
     font-size: 18px;

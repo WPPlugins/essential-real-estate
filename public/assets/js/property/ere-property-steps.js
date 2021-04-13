@@ -212,17 +212,19 @@
                 highlight: function (element, errorClass, validClass) {
                     var elem = $(element);
                     if (elem.hasClass("select2-hidden-accessible")) {
-                        elem.parent().find('.select2-container').addClass(errorClass);
+                        elem.parent().find('.select2-container').addClass(errorClass).removeClass(validClass);
                     } else {
-                        elem.addClass(errorClass);
+                        elem.addClass(errorClass).removeClass(validClass);
+                        elem.closest('.form-group').addClass(errorClass);
                     }
                 },
                 unhighlight: function (element, errorClass, validClass) {
                     var elem = $(element);
                     if (elem.hasClass("select2-hidden-accessible")) {
-                        elem.parent().find('.select2-container').removeClass(errorClass);
+                        elem.parent().find('.select2-container').removeClass(errorClass).addClass(validClass);
                     } else {
-                        elem.removeClass(errorClass);
+                        elem.removeClass(errorClass).addClass(validClass);
+                        elem.closest('.form-group').removeClass(errorClass).addClass(validClass);
                     }
                 },
                 rules: {
@@ -328,6 +330,22 @@
                     elem.parent().find('.select2-container').addClass('error');
                 } else {
                     elem.parent().find('.select2-container').removeClass('error');
+                }
+            });
+
+            $('[data-toggle="ere-property-additional-field-required"]').each(function () {
+                var name = $(this).attr('data-name');
+                if (name === undefined) {
+                    name = $(this).attr('name');
+                }
+                var $element = $('[name="'+ name +'"]');
+                if ($element.length > 0) {
+                    $element.rules('add',{
+                        required: true,
+                        messages: {
+                            required: '',
+                        }
+                    });
                 }
             });
         },

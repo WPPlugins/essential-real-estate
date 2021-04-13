@@ -351,7 +351,7 @@ if (!function_exists('ere_get_format_number')) {
 		    return 0;
 	    }
 	    $number_digit = 10000;
-	    $number = intval($number * $number_digit);
+	    $number =  intval($number * $number_digit);
 	    if ($number) {
 		    $number_floor = $number/$number_digit;
 		    $number_decimal = $number % $number_digit;
@@ -588,7 +588,7 @@ if (!function_exists('ere_delete_resized_images')) {
  * Get image resize
  */
 if (!function_exists('ere_image_resize ')) {
-    function ere_image_resize($attach_id = null, $img_url = null, $width, $height, $crop = false)
+    function ere_image_resize($attach_id = null, $img_url = null, $width = '', $height = '', $crop = false)
     {
         // this is an attachment, so we have the ID
         $image_src = array();

@@ -2468,28 +2468,7 @@ if (!class_exists('ERE_Admin')) {
                                     'id' => 'required_fields',
                                     'title' => esc_html__('Required Fields', 'essential-real-estate'),
                                     'type' => 'checkbox_list',
-                                    'options' => array(
-                                        'property_title' => esc_html__('Title', 'essential-real-estate'),
-                                        'property_type' => esc_html__('Type', 'essential-real-estate'),
-                                        'property_status' => esc_html__('Status', 'essential-real-estate'),
-                                        'property_label' => esc_html__('Label', 'essential-real-estate'),
-                                        'property_price' => esc_html__('Price', 'essential-real-estate'),
-                                        'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
-                                        'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
-                                        'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
-                                        'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
-                                        'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
-                                        'property_size' => esc_html__('Size', 'essential-real-estate'),
-                                        'property_land' => esc_html__('Land Area', 'essential-real-estate'),
-                                        'property_garage' => esc_html__('Garages', 'essential-real-estate'),
-                                        'property_year' => esc_html__('Year Built', 'essential-real-estate'),
-                                        'property_map_address' => esc_html__('Address', 'essential-real-estate'),
-	                                    'country' => esc_html__('Country', 'essential-real-estate'),
-	                                    'state' => esc_html__('Province / State', 'essential-real-estate'),
-	                                    'city' => esc_html__('City / Town', 'essential-real-estate'),
-	                                    'neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
-	                                    'postal_code' => esc_html__('Postal code', 'essential-real-estate'),
-                                    ),
+                                    'options' => $this->get_property_required_fields(),
                                     'value_inline' => false,
                                     'default' => array(
                                         'property_title',
@@ -5968,6 +5947,51 @@ Thank you!', 'essential-real-estate'),
 			    );
 		    }
 		    return $meta_field_keys;
+	    }
+
+	    public function get_property_required_fields() {
+        	$required_fields = array(
+		        'property_title' => esc_html__('Title', 'essential-real-estate'),
+		        'property_type' => esc_html__('Type', 'essential-real-estate'),
+		        'property_status' => esc_html__('Status', 'essential-real-estate'),
+		        'property_label' => esc_html__('Label', 'essential-real-estate'),
+		        'property_price' => esc_html__('Price', 'essential-real-estate'),
+		        'property_price_prefix' => esc_html__('Before Price Label', 'essential-real-estate'),
+		        'property_price_postfix' => esc_html__('After Price Label', 'essential-real-estate'),
+		        'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
+		        'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
+		        'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
+		        'property_size' => esc_html__('Size', 'essential-real-estate'),
+		        'property_land' => esc_html__('Land Area', 'essential-real-estate'),
+		        'property_garage' => esc_html__('Garages', 'essential-real-estate'),
+		        'property_year' => esc_html__('Year Built', 'essential-real-estate'),
+		        'property_map_address' => esc_html__('Address', 'essential-real-estate'),
+		        'country' => esc_html__('Country', 'essential-real-estate'),
+		        'state' => esc_html__('Province / State', 'essential-real-estate'),
+		        'city' => esc_html__('City / Town', 'essential-real-estate'),
+		        'neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
+		        'postal_code' => esc_html__('Postal code', 'essential-real-estate'),
+	        );
+		    $meta_prefix = ERE_METABOX_PREFIX;
+		    $additional_fields = ere_get_option('additional_fields');
+		    if ($additional_fields && is_array($additional_fields)) {
+			    foreach ($additional_fields as $k => $field) {
+				    $id = isset($field['id']) && !empty($field['id'])
+					    ? $field['id']
+					    : sanitize_title($field['label']);
+
+				    if (in_array($id,array('property_price_short','property_price_prefix','property_price_postfix','property_price_on_call','property_size','property_land','property_rooms','property_bedrooms','property_bathrooms','property_garage','property_garage_size','property_year','property_identity','additional_features','property_featured','property_address','property_zip','property_location','floors_enable','floors','property_images','property_attachments','property_video_url','property_video_image','property_virtual_tour_type','property_virtual_tour','property_image_360','agent_display_option','property_agent','property_other_contact_name','property_other_contact_mail','property_other_contact_phone','property_other_contact_description','private_note'))) {
+					    $id = 'additional_detail__' . $id;
+				    }
+				    $id = $meta_prefix .$id;
+
+				    $required_fields[$id] = $field['label'];
+
+			    }
+		    }
+
+        	return apply_filters('ere_get_property_required_fields',$required_fields);
+
 	    }
 
     }

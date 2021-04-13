@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.4 - April 13, 2021
+* Add additional fields to required filed in submit property page
+
 ### 3.5.3 - April 08, 2021
 * Fix missing template loading, alert
 

@@ -104,15 +104,20 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
         <?php
         $additional_fields = ere_render_additional_fields();
         if(count($additional_fields)>0) {
+	        $required_fields = ere_get_option('required_fields', array('property_title', 'property_type', 'property_price', 'property_map_address'));
             foreach ($additional_fields as $key => $field) {
-                switch ($field['type']) {
+            	$field_attributes = array();
+	            if (is_array($required_fields) && in_array($field['id'], $required_fields)) {
+		            $field_attributes[] = 'data-toggle="ere-property-additional-field-required"';
+	            }
+	            switch ($field['type']) {
                     case 'text':
                         ?>
                         <div class="col-sm-4">
                             <div class="form-group">
-                                <label
-                                    for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
-                                <input type="text" id="<?php echo esc_attr($field['id']); ?>" class="form-control"
+	                            <label
+                                    for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
+                                <input <?php echo implode(' ', $field_attributes)?> type="text" id="<?php echo esc_attr($field['id']); ?>" class="form-control"
                                        name="<?php echo esc_attr($field['id']); ?>"
                                        value="">
                             </div>
@@ -123,8 +128,8 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
-                                <textarea
+                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
+                                <textarea <?php echo implode(' ', $field_attributes)?>
                                     name="<?php echo esc_attr($field['id']); ?>"
                                     rows="3"
                                     id="<?php echo esc_attr($field['id']); ?>"
@@ -137,8 +142,8 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         ?>
                         <div class="col-sm-4">
                             <div class="form-group">
-                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']); ?></label>
-                                <select name="<?php echo esc_attr($field['id']); ?>" id="<?php echo esc_attr($field['id']); ?>"
+                                <label for="<?php echo esc_attr($field['id']); ?>"><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
+                                <select <?php echo implode(' ', $field_attributes)?> name="<?php echo esc_attr($field['id']); ?>" id="<?php echo esc_attr($field['id']); ?>"
                                         class="form-control">
                                     <?php
                                     foreach ($field['options'] as $opt_value):?>
@@ -150,16 +155,17 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         <?php
                         break;
                     case 'checkbox_list':
+	                    $field_attributes[] = sprintf('data-name="%s"', $field['id'].'[]');
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label><?php echo esc_html($field['title']); ?></label>
-                                <div class="ere-field-<?php echo esc_attr($field['id']); ?>">
+                                <label><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
+                                <div <?php echo implode(' ', $field_attributes)?>  class="ere-field-<?php echo esc_attr($field['id']); ?>">
                                 <?php
                                 foreach ($field['options'] as $opt_value):?>
                                     <label class="checkbox-inline"><input type="checkbox"
                                                                           name="<?php echo esc_attr($field['id']); ?>[]"
-                                                                          value="<?php echo esc_attr($opt_value); ?>"><?php echo esc_html($opt_value); ?>
+                                                                          value="<?php echo esc_attr($opt_value); ?>"><span><?php echo esc_html($opt_value); ?></span>
                                     </label>
                                 <?php endforeach; ?>
                                 </div>
@@ -168,15 +174,16 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
                         <?php
                         break;
                     case 'radio':
+	                    $field_attributes[] = sprintf('data-name="%s"', $field['id']);
                         ?>
                         <div class="col-sm-12">
                             <div class="form-group">
-                                <label><?php echo esc_html($field['title']); ?></label>
-                                <div class="ere-field-<?php echo esc_attr($field['id']); ?>">
+                                <label><?php echo esc_html($field['title']) . ere_required_field($field['id']); ?></label>
+                                <div <?php echo implode(' ', $field_attributes)?> class="ere-field-<?php echo esc_attr($field['id']); ?>">
                                 <?php
                                 foreach ($field['options'] as $opt_value):?>
-                                    <label class="radio-inline"><input type="radio" name="<?php echo esc_attr($field['id']); ?>"
-                                                                       value="<?php echo esc_attr($opt_value); ?>"><?php echo esc_html($opt_value); ?>
+                                    <label class="radio-inline"><input  type="radio" name="<?php echo esc_attr($field['id']); ?>"
+                                                                       value="<?php echo esc_attr($opt_value); ?>"><span><?php echo esc_html($opt_value); ?></span>
                                     </label>
                                 <?php endforeach; ?>
                                 </div>

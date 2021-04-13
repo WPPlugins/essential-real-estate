@@ -500,6 +500,10 @@ if (!class_exists('ERE_Property')) {
                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_features', count($additional_feature_title));
                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_feature_title', $additional_feature_title);
                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_feature_value', $additional_feature_value);
+                } else {
+	                delete_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_features');
+	                delete_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_feature_title');
+	                delete_post_meta($property_id, ERE_METABOX_PREFIX . 'additional_feature_value');
                 }
 
                 if (isset($_POST['private_note'])) {

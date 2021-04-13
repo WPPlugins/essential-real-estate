@@ -241,9 +241,11 @@ if (!class_exists('ERE_Public')) {
                 'city' => in_array("city", $property_req_fields),
 	            'neighborhood' => in_array("neighborhood", $property_req_fields),
                 'postal_code' => in_array("postal_code", $property_req_fields),
-
-
             ));
+
+
+
+
             //Payment
             wp_register_script(ERE_PLUGIN_PREFIX . 'payment', ERE_PLUGIN_URL . 'public/assets/js/payment/ere-payment' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
             $payment_data = array(
