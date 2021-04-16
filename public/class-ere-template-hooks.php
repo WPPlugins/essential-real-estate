@@ -501,7 +501,7 @@ if (!class_exists('ERE_Template_Hooks')) {
 
         public function order_by_featured_pre_get_posts($q) {
 	        $ere_orderby_featured = $q->get('ere_orderby_featured',false);
-	        if ($ere_orderby_featured === true) {
+	        if ($ere_orderby_featured == true) {
 		        add_filter('posts_clauses', array($this , 'order_by_featured_post_clauses') , 10,2);
 		        add_filter('the_posts', array($this , 'remove_property_query_featured_filters') );
 	        }
@@ -523,7 +523,7 @@ if (!class_exists('ERE_Template_Hooks')) {
 
 	    public function order_by_viewed_pre_get_posts($q) {
 		    $ere_orderby_viewed = $q->get('ere_orderby_viewed',false);
-		    if ($ere_orderby_viewed === true) {
+		    if ($ere_orderby_viewed == true) {
 			    add_filter('posts_clauses', array($this , 'order_by_viewed_post_clauses') , 10,2);
 			    add_filter('the_posts', array($this , 'remove_property_query_viewed_filters') );
 		    }

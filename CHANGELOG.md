@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.5 - April 16, 2021
+* Fix order by property featured
+
 ### 3.5.4 - April 13, 2021
 * Add additional fields to required filed in submit property page
 
