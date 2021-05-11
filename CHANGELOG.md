@@ -1,5 +1,9 @@
 Changelog
 =========
+### 3.5.6 - May 11, 2021
+* Update function ere_get_format_money
+* Update key in file wpml-config
+
 ### 3.5.5 - April 16, 2021
 * Fix order by property featured
 
