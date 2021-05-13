@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.7 - May 13, 2021
+* Fix warning in template pagination.php with query_var is array
+
 ### 3.5.6 - May 11, 2021
 * Update function ere_get_format_money
 * Update key in file wpml-config

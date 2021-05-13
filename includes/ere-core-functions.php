@@ -1666,3 +1666,13 @@ if (!function_exists('ere_sort_by_order_callback')) {
 		return $a['priority'] === $b['priority'] ? 0 : ( $a['priority'] > $b['priority'] ? 1 : - 1 );
 	}
 }
+
+if (!function_exists('ere_urlencode')) {
+	function ere_urlencode( $var ) {
+		if ( is_array( $var ) ) {
+			return array_map( 'urlencode', $var );
+		} else {
+			return urlencode($var);
+		}
+	}
+}
