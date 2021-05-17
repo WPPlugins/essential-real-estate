@@ -29,7 +29,7 @@ $ere_search = new ERE_Search();
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'mini_search_js', ERE_PLUGIN_URL.'public/templates/shortcodes/property-mini-search/assets/js/property-mini-search' . $min_suffix_js . '.js', array(), ERE_PLUGIN_VER, true);
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property-mini-search');
+wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-mini-search');
 $advanced_search = ere_get_permalink('advanced_search');
 ?>
 <div class="<?php echo join(' ', $wrapper_classes) ?>">

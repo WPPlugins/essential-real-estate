@@ -94,7 +94,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'advanced_search_js', 'ere_property_advan
         'enable_filter_location'=>$enable_filter_location
     )
 );
-wp_print_styles(ERE_PLUGIN_PREFIX . 'property-advanced-search');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-advanced-search');
 $css_class_field = 'col-md-4 col-sm-6 col-xs-12';
 $css_class_half_field = 'col-md-2 col-sm-3 col-xs-12';
 if ($column == '1') {

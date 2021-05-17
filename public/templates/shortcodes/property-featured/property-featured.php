@@ -180,8 +180,8 @@ $total_post = $data->found_posts;
 
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles(ERE_PLUGIN_PREFIX . 'property-featured');
-wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-featured');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property');
 
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 

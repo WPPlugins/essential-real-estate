@@ -229,7 +229,7 @@ $data = new WP_Query($args);
 $total_post = $data->found_posts;
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles(ERE_PLUGIN_PREFIX . 'property-gallery');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-gallery');
 
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 

@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.8 - May 17, 2021
+* Replace function wp_print_styles to wp_enqueue_style in shortcodes
+
 ### 3.5.7 - May 13, 2021
 * Fix warning in template pagination.php with query_var is array
 

@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.7
-Stable tag: 3.5.7
+Stable tag: 3.5.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Completely plugins Real Estate. Management system which allows you to own and ma
 
 == Description ==
 
-[Main Site](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction) | [Docs](http://document.g5plus.net/essential-real-estate/) | [Add-ons](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors) | [Premium Theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme&utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot)
+[Main Site](http://plugins.g5plus.net/ere/?utm_source=wp&utm_medium=ere_description&utm_content=website_introduction) | [Docs](http://document.g5plus.net/essential-real-estate/) | [Add-ons](http://plugins.g5plus.net/ere/add-ons/?utm_source=wp&utm_medium=ere_description&utm_content=ere_colors#ere_colors) | [Premium Theme](https://themeforest.net/item/homeid-real-estate-wordpress-theme/30203159&utm_source=wp&utm_medium=ere_description_premium_theme_menu&utm_content=view_demo_homeid)
 
 There are full features needed for a real estate website, easy to customize and overwrite templates. Allow to manage property listings and submit property via back-end and front-end. Supported global payment, build market, agent management,...etc.
 FREE plugins but already all PREMIUM FEATURES.
@@ -99,6 +99,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 3.5.8 =
+* Replace function wp_print_styles to wp_enqueue_style in shortcodes
+
 = 3.5.7 =
 * Fix warning in template pagination.php with query_var is array
 

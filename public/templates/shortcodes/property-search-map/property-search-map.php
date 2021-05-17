@@ -123,7 +123,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'search_map', 'ere_search_map_vars',
         'enable_filter_location'=>$enable_filter_location
     )
 );
-wp_print_styles(ERE_PLUGIN_PREFIX . 'property-search-map');
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-search-map');
 $geo_location = ere_get_option('geo_location');
 /* Class col style for form*/
 $css_class_field = 'col-md-4 col-sm-6 col-xs-12';
@@ -561,7 +561,7 @@ $map_ID = 'ere_result_map-' . rand();
                     $total_post = $data_vertical->found_posts;
                     $custom_property_image_size = '370x220';
                     $property_item_class = array('property-item ere-item-wrap');
-                    wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
+                    wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property');
                     ?>
                     <div class="title-result">
                         <h2 class="uppercase">

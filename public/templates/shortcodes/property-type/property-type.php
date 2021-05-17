@@ -46,7 +46,7 @@ if(!empty( $type_image )) {
 }
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property-type');
+wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-type');
 ?>
 <div class="<?php echo join(' ', $wrapper_classes) ?>">
 	<div class="property-type-inner">

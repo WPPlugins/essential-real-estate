@@ -150,7 +150,7 @@ if ($map_search_enable=='true'){
         )
     );
 }
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property-search');
+wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-search');
 $geo_location = ere_get_option('geo_location');
 /* Class col style for form*/
 switch ($search_styles) {
@@ -613,7 +613,7 @@ $map_ID = 'ere_result_map-'.rand();
                     $custom_property_image_size = '330x180';
                     $property_item_class = array('property-item');
                     $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-                    wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
+                    wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property');
                     ?>
                     <div class="title-result">
                         <h2 class="uppercase">

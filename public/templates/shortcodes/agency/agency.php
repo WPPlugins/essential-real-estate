@@ -77,7 +77,7 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date',
 $agencies = get_categories($args);
 
 $min_suffix = ere_get_option( 'enable_min_css', 0 ) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'agency');
+wp_enqueue_style( ERE_PLUGIN_PREFIX . 'agency');
 
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/js/agency' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);

@@ -24,7 +24,7 @@ if ($map_height != '') {
 }
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'google-map-property');
+wp_enqueue_style( ERE_PLUGIN_PREFIX . 'google-map-property');
 
 $google_map_style = ere_get_option('googlemap_style', '');
 $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
