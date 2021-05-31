@@ -290,7 +290,7 @@ if (!class_exists('ERE_Admin_Agent')) {
          */
         public function post_types_admin_order( $query ) {
             if (is_admin()) {
-                $post_type = $query->query['post_type'];
+                $post_type = isset($query->query['post_type']) ? $query->query['post_type'] : '';
                 if ( $post_type == 'agent') {
                     if($query->get('orderby') == ''){
                         $query->set('orderby', array('menu_order' => 'ASC', 'date' => 'DESC'));

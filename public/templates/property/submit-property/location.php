@@ -12,6 +12,8 @@ global $hide_property_fields;
 $location_dropdowns = ere_get_option('location_dropdowns', 1);
 $default_country = ere_get_option('default_country', 'US');
 $default_city = ere_get_option('default_city', '');
+$googlemap_coordinate_default = ere_get_option('googlemap_coordinate_default', '-33.868419,151.193245');
+list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlemap_coordinate_default,',')) ? explode( ',', $googlemap_coordinate_default ) : array('', '');
 wp_enqueue_style( 'select2_css');
 wp_enqueue_script('select2_js');
 ?>
@@ -117,11 +119,11 @@ wp_enqueue_script('select2_js');
         <div class="col-sm-3 xs-mg-top-30">
             <div class="form-group">
                 <label for="latitude"><?php esc_html_e('Google Maps latitude', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="lat" id="latitude">
+                <input type="text" class="form-control" name="lat" id="latitude" value="<?php echo esc_attr($lat); ?>">
             </div>
             <div class="form-group">
                 <label for="longitude"><?php esc_html_e('Google Maps longitude', 'essential-real-estate'); ?></label>
-                <input type="text" class="form-control" name="lng" id="longitude">
+                <input type="text" class="form-control" name="lng" id="longitude" value="<?php echo esc_attr($long); ?>">
             </div>
             <div class="form-group">
                 <input id="find" type="button" class="btn btn-primary btn-block" title="<?php esc_attr_e('Place the pin the address above', 'essential-real-estate'); ?>"

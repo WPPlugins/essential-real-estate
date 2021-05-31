@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.5.9 - May 31, 2021
+* Fix display googlemap coordinate default in frontend submit
+
 ### 3.5.8 - May 17, 2021
 * Replace function wp_print_styles to wp_enqueue_style in shortcodes
 
