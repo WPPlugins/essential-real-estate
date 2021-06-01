@@ -7,6 +7,20 @@ if ( ! class_exists( 'ERE_Compare' ) ) {
 	 * Class ERE_Compare
 	 */
 	class ERE_Compare {
+		/*
+		 * loader instances
+		 */
+		private static $_instance;
+
+		public static function getInstance()
+		{
+			if (self::$_instance == null) {
+				self::$_instance = new self();
+			}
+
+			return self::$_instance;
+		}
+
 		/**
 		 * Add property to comapre
 		 */

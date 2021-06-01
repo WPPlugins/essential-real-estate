@@ -8,6 +8,20 @@ if (!class_exists('ERE_Agent')) {
      */
     class ERE_Agent
     {
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
         /**
          * submit review
          */

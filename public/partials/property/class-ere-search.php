@@ -9,6 +9,20 @@ if (!class_exists('ERE_Search')) {
 
     class ERE_Search
     {
+    	/*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
 
         public function query_all_properties()
         {
@@ -511,6 +525,8 @@ if (!class_exists('ERE_Search')) {
         public function ere_property_search_map_ajax()
         {
             check_ajax_referer('ere_search_map_ajax_nonce', 'ere_security_search_map');
+
+
             $meta_query = array();
             $tax_query = array();
 	        $keyword_array = '';
@@ -897,10 +913,11 @@ if (!class_exists('ERE_Search')) {
             $data = new WP_Query($query_args);
             $properties = array();
             $total_post = $data->found_posts;
+	        ob_start();
             if($total_post > 0){
                 $custom_property_image_size = '370x220';
                 $property_item_class = array('property-item ere-item-wrap');
-                ob_start();
+
                 if ($search_type == 'map_and_content') {
                     ?>
                     <div class="list-property-result-ajax">

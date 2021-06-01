@@ -8,7 +8,22 @@ if (!class_exists('ERE_Login_Register')) {
      */
     class ERE_Login_Register
     {
-        /**
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
+
+	    /**
          * Login
          */
         public function login_ajax() {

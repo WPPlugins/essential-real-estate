@@ -6,6 +6,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ERE_Shortcodes class.
  */
 class ERE_Shortcodes {
+
+	/*
+		 * loader instances
+		 */
+	private static $_instance;
+
+	public static function getInstance()
+	{
+		if (self::$_instance == null) {
+			self::$_instance = new self();
+		}
+
+		return self::$_instance;
+	}
+
+
 	private static $ere_message;
 	/**
 	 * Init shortcodes.

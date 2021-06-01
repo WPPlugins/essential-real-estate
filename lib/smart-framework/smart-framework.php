@@ -30,7 +30,6 @@ if (!class_exists('GSF_Framework')) {
 
 		public function init() {
 			do_action('gsf_before_init');
-
 			spl_autoload_register(array($this, 'incAutoload'));
 			spl_autoload_register(array($this, 'fieldsAutoload'));
 			$this->includes();

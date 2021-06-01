@@ -9,6 +9,20 @@ if (!defined('ABSPATH')) {
 if (!class_exists('ERE_Captcha')) {
 	class ERE_Captcha
 	{
+		/*
+		 * loader instances
+		 */
+		private static $_instance;
+
+		public static function getInstance()
+		{
+			if (self::$_instance == null) {
+				self::$_instance = new self();
+			}
+
+			return self::$_instance;
+		}
+
 		public function render_recaptcha() {
 			$enable_captcha = ere_get_option('enable_captcha', array());
 			if (is_array($enable_captcha) && count($enable_captcha)>0) {

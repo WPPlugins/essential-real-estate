@@ -8,6 +8,20 @@ if (!class_exists('ERE_Save_Search')) {
      */
     class ERE_Save_Search
     {
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
         public static function create_table_save_search()
         {
             global $wpdb;

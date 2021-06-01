@@ -13,7 +13,24 @@ if (!class_exists('ERE_Public')) {
      */
     class ERE_Public
     {
-        /**
+
+
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
+
+	    /**
          * Initialize the class and set its properties.
          */
         public function __construct()

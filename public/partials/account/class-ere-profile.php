@@ -8,7 +8,22 @@ if (!class_exists('ERE_Profile')) {
      */
     class ERE_Profile
     {
-        /**
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
+
+	    /**
          * Upload profile avatar
          */
         public function profile_image_upload_ajax()

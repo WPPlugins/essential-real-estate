@@ -8,7 +8,21 @@ if (!class_exists('ERE_Property')) {
      */
     class ERE_Property
     {
-        /**
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
+	    /**
          * Remove property thumbnail
          */
         public function remove_property_attachment_ajax()

@@ -589,6 +589,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             };
 
             $('.ere-custom-search-field',search_form).each(function () {
+                console.log($(this),$(this).val());
                 _data[$(this).attr('name')] = $(this).val();
 
             });

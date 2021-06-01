@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.6.0 - June 01, 2021
+* Fix get current language when ajax wpml
+
 ### 3.5.9 - May 31, 2021
 * Fix display googlemap coordinate default in frontend submit
 

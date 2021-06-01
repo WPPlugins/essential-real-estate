@@ -298,7 +298,7 @@ if (!class_exists('Essential_Real_Estate')) {
         private function public_hooks()
         {
             $this->loader->add_action('init', $this, 'do_output_buffer');
-            $plugin_public = new ERE_Public();
+            $plugin_public = ERE_Public::getInstance();
 
             $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
             $this->loader->add_action('wp_footer', $plugin_public, 'enqueue_styles_rtl');
@@ -308,7 +308,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_filter('template_include', $plugin_public, 'template_loader');
             $this->loader->add_action('pre_get_posts', $plugin_public, 'set_posts_per_page');
 
-            $profile = new ERE_Profile();
+            $profile = ERE_Profile::getInstance();
             $this->loader->add_filter('show_user_profile', $profile, 'custom_user_profile_fields');
             $this->loader->add_filter('edit_user_profile', $profile, 'custom_user_profile_fields');
             $this->loader->add_action('profile_update', $profile, 'profile_update');
@@ -325,7 +325,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
             $this->loader->add_action('wp_ajax_ere_leave_agent_ajax', $profile, 'leave_agent_ajax');
 
-            $login_register = new ERE_Login_Register();
+            $login_register = ERE_Login_Register::getInstance();
             $this->loader->add_action('init', $login_register, 'hide_admin_bar', 9);
             $this->loader->add_action('admin_init', $login_register, 'restrict_admin_access');
             $this->loader->add_action('wp_footer', $login_register, 'login_register_modal');
@@ -339,7 +339,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_nopriv_ere_reset_password_ajax', $login_register, 'reset_password_ajax');
 	        $this->loader->add_action('template_redirect', $login_register, 'redirect_is_login');
 
-            $shortcodes=new ERE_Shortcodes();
+            $shortcodes= ERE_Shortcodes::getInstance();
             $this->loader->add_action('wp', $shortcodes, 'shortcode_property_action_handler');
             $this->loader->add_action('ere_my_properties_content_edit', $shortcodes, 'edit_property');
             $this->loader->add_action('wp_ajax_ere_property_gallery_fillter_ajax', $shortcodes, 'property_gallery_fillter_ajax');
@@ -360,7 +360,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_ere_agent_set_session_view_as_ajax', $shortcodes, 'agent_set_session_view_as_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_agent_set_session_view_as_ajax', $shortcodes, 'agent_set_session_view_as_ajax');
 
-            $property = new ERE_Property();
+            $property = ERE_Property::getInstance();
             $this->loader->add_action('wp_ajax_ere_property_img_upload_ajax', $property, 'property_img_upload_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_property_img_upload_ajax', $property, 'property_img_upload_ajax');
 
@@ -400,11 +400,11 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_ere_view_gallery_ajax', $property, 'view_gallery_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_view_gallery_ajax', $property, 'view_gallery_ajax');
 
-            $invoice=new ERE_Invoice();
+            $invoice= ERE_Invoice::getInstance();
             $this->loader->add_action('wp_ajax_ere_invoice_print_ajax', $invoice, 'invoice_print_ajax');
 
             //compare
-            $compare = new ERE_Compare();
+            $compare = ERE_Compare::getInstance();
             $this->loader->add_action('wp_logout', $compare, 'close_session');
             $this->loader->add_action('ere_show_compare', $compare, 'show_compare_listings', 5);
 
@@ -429,17 +429,20 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('wp_ajax_ere_free_package_ajax', $payment, 'free_package_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_free_package_ajax', $payment, 'free_package_ajax');
 
-            $search=new ERE_Search();
+	        $search = ERE_Search::getInstance();
             $this->loader->add_action('wp_ajax_ere_property_search_ajax', $search, 'ere_property_search_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_property_search_ajax', $search, 'ere_property_search_ajax');
 
             $this->loader->add_action('wp_ajax_ere_property_search_map_ajax', $search, 'ere_property_search_map_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_property_search_map_ajax', $search, 'ere_property_search_map_ajax');
 
+
+
+
             $this->loader->add_action('wp_ajax_ere_ajax_change_price_on_status_change', $search, 'ere_ajax_change_price_on_status_change');
             $this->loader->add_action('wp_ajax_nopriv_ere_ajax_change_price_on_status_change', $search, 'ere_ajax_change_price_on_status_change');
 
-            $save_search=new ERE_Save_Search();
+            $save_search= ERE_Save_Search::getInstance();
             $this->loader->add_action('wp_ajax_ere_save_search_ajax', $save_search, 'save_search_ajax');
 
             $schedule = ERE_Schedule::getInstance();
@@ -447,7 +450,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('ere_per_listing_check_expire', $schedule, 'per_listing_check_expire');
             $this->loader->add_action('ere_saved_search_check_result', $schedule, 'saved_search_check_result');
 
-            $captcha= new ERE_Captcha();
+            $captcha= ERE_Captcha::getInstance();
             $this->loader->add_action('wp_footer', $captcha, 'render_recaptcha');
             $this->loader->add_action('ere_verify_recaptcha', $captcha, 'verify_recaptcha');
             $this->loader->add_action('ere_generate_form_recaptcha', $captcha, 'form_recaptcha');
@@ -471,15 +474,23 @@ if (!class_exists('Essential_Real_Estate')) {
 		        $this->loader->add_filter( 'registration_errors', $captcha, 'verify_recaptcha_wp_registration',10,3 );
 	        }
 
-            $agent=new ERE_Agent();
+            $agent= ERE_Agent::getInstance();
             $this->loader->add_action('wp_ajax_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
             $this->loader->add_action('wp_ajax_nopriv_ere_agent_submit_review_ajax', $agent, 'submit_review_ajax');
 
 	        $this->loader->add_action('ere_agent_rating_meta',$agent,'rating_meta_filter',4,9);
             $this->loader->add_action('deleted_comment', $agent, 'delete_review',10,1);
             $this->loader->add_action('transition_comment_status', $agent, 'approve_review', 10, 3);
+            add_action('admin_init',array($this,'set_current_lang_ajax'));
 
         }
+
+        public function set_current_lang_ajax() {
+	        if ( isset( $_GET[ 'ere_wpml_lang' ] ) ) {
+		        do_action( 'wpml_switch_language',  $_GET[ 'ere_wpml_lang' ] ); // switch the content language
+	        }
+        }
+
         /**
          * Run the loader to execute all of the hooks with WordPress
          */

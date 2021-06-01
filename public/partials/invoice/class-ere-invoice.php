@@ -8,7 +8,21 @@ if (!class_exists('ERE_Invoice')) {
      */
     class ERE_Invoice
     {
-        /**
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
+	    /**
          * Get total my invoice
          * @return int
          */
