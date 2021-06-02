@@ -1,5 +1,10 @@
 Changelog
 =========
+
+### 3.6.1 - June 02, 2021
+* Add field room to search form
+* Fix view galley property when search ajax
+
 ### 3.6.0 - June 01, 2021
 * Fix get current language when ajax wpml
 

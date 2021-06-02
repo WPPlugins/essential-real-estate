@@ -1009,6 +1009,12 @@ if (!class_exists('ERE_Vc_map')) {
 		                ),
 		                array(
 			                'type' => 'checkbox',
+			                'param_name' => 'rooms_enable',
+			                'value' => array(esc_html__('Rooms', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
 			                'param_name' => 'bedrooms_enable',
 			                'value' => array(esc_html__('Bedrooms', 'essential-real-estate') => 'true'),
 			                'edit_field_class' => 'vc_col-sm-6 vc_column',
@@ -1187,6 +1193,12 @@ if (!class_exists('ERE_Vc_map')) {
 			                'type' => 'checkbox',
 			                'param_name' => 'neighborhood_enable',
 			                'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'rooms_enable',
+			                'value' => array(esc_html__('Rooms', 'essential-real-estate') => 'true'),
 			                'edit_field_class' => 'vc_col-sm-6 vc_column',
 		                ),
 		                array(
@@ -1384,6 +1396,12 @@ if (!class_exists('ERE_Vc_map')) {
 			                'type' => 'checkbox',
 			                'param_name' => 'neighborhood_enable',
 			                'value' => array(esc_html__('Neighborhood', 'essential-real-estate') => 'true'),
+			                'edit_field_class' => 'vc_col-sm-6 vc_column',
+		                ),
+		                array(
+			                'type' => 'checkbox',
+			                'param_name' => 'rooms_enable',
+			                'value' => array(esc_html__('Rooms', 'essential-real-estate') => 'true'),
 			                'edit_field_class' => 'vc_col-sm-6 vc_column',
 		                ),
 		                array(

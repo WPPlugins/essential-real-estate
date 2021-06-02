@@ -2825,6 +2825,13 @@ if (!class_exists('ERE_Admin')) {
                                     'title' => esc_html__('Other Fields', 'essential-real-estate'),
                                     'type' => 'group',
                                     'fields' => array(
+	                                    array(
+		                                    'id' => 'rooms_list',
+		                                    'type' => 'text',
+		                                    'title' => esc_html__('Rooms List', 'essential-real-estate'),
+		                                    'subtitle' => esc_html__('Allow only comma separated numbers', 'essential-real-estate'),
+		                                    'default' => '1,2,3,4,5,6,7,8,9,10'
+	                                    ),
                                         array(
                                             'id' => 'bedrooms_list',
                                             'type' => 'text',
@@ -4047,6 +4054,7 @@ if (!class_exists('ERE_Admin')) {
                                         'property_state' => esc_html__('Province / State', 'essential-real-estate'),
                                         'property_city' => esc_html__('City / Town', 'essential-real-estate'),
                                         'property_neighborhood' => esc_html__('Neighborhood', 'essential-real-estate'),
+                                        'property_rooms' => esc_html__('Rooms', 'essential-real-estate'),
                                         'property_bedrooms' => esc_html__('Bedrooms', 'essential-real-estate'),
                                         'property_bathrooms' => esc_html__('Bathrooms', 'essential-real-estate'),
                                         'property_price' => esc_html__('Price', 'essential-real-estate'),
@@ -4059,7 +4067,7 @@ if (!class_exists('ERE_Admin')) {
                                     ),
                                     'value_inline' => false,
                                     'default' => array(
-                                        'property_country', 'property_state', 'property_neighborhood', 'property_label'
+                                        'property_country', 'property_state', 'property_neighborhood', 'property_label', 'property_rooms'
                                     ),
                                     'required' => array('enable_archive_search_form', '=', array('1'))
                                 ),

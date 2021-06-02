@@ -850,6 +850,10 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'checkbox',
 						'title' => esc_html__('Neighborhood','essential-real-estate'),
 					),
+					'rooms_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Rooms','essential-real-estate'),
+					),
 					'bedrooms_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Bedrooms','essential-real-estate'),
@@ -977,6 +981,10 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 						'type' => 'checkbox',
 						'title' => esc_html__('Neighborhood','essential-real-estate'),
 					),
+					'rooms_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Rooms','essential-real-estate'),
+					),
 					'bedrooms_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Bedrooms','essential-real-estate'),
@@ -1098,6 +1106,10 @@ if (!class_exists('ERE_Insert_Shortcode')) {
 					'neighborhood_enable' => array(
 						'type' => 'checkbox',
 						'title' => esc_html__('Neighborhood','essential-real-estate'),
+					),
+					'rooms_enable' => array(
+						'type' => 'checkbox',
+						'title' => esc_html__('Rooms','essential-real-estate'),
 					),
 					'bedrooms_enable' => array(
 						'type' => 'checkbox',

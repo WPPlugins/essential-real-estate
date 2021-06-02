@@ -95,7 +95,7 @@ var ERE = ERE || {};
             return new RegExp(pattern).test($href_default) ? new RegExp(pattern).exec($href_default)[0] : 1;
         },
         view_gallery: function () {
-            $(".property-view-gallery").on('click', function (e) {
+            $(document).on('click','.property-view-gallery', function (e) {
                 e.preventDefault();
                 var $this = $(this),
                     property_id = $this.attr('data-property-id');

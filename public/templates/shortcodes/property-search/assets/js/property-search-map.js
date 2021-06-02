@@ -83,7 +83,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 $(this).parent().find('button').removeClass('active');
                 $(this).addClass('active');
             });
-            $('select[name="type"], select[name="bedrooms"],select[name="bathrooms"] , ' +
+            $('select[name="type"],select[name="rooms"], select[name="bedrooms"],select[name="bathrooms"] , ' +
                 'select[name="garage"], select[name="label"],input[name="keyword"],input[name="address"],input[name="title"],input[name="property_identity"], ' +
                 'select[name="min-price"], select[name="max-price"],select[name="min-area"], select[name="max-area"],select[name="min-land-area"], select[name="min-land-area"], ' +
                 'select[name="city"], select[name="country"], select[name="state"], select[name="neighborhood"], .ere-custom-search-field-select', css_class_wrap).on('change', function () {
@@ -360,7 +360,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
         },
         search_properties: function (search_type) {
 
-            var country, city, state, neighborhood, keyword,  title, area, status, type, bedrooms, bathrooms, min_price, max_price,
+            var country, city, state, neighborhood, keyword,  title, area, status, type,rooms, bedrooms, bathrooms, min_price, max_price,
                 min_area, max_area, address, garage, features, label, min_land_area, max_land_area, property_identity, features_enable;
             var search_form = $(css_class_wrap);
             keyword = search_form.find('input[name="keyword"]').val();
@@ -372,6 +372,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             if (status == undefined) {
                 status = search_form.find('input[name="status"]').val();
             }
+            rooms = search_form.find('select[name="rooms"]').val();
             bedrooms = search_form.find('select[name="bedrooms"]').val();
             bathrooms = search_form.find('select[name="bathrooms"]').val();
             if ($('.ere-sliderbar-price', search_form).length) {
@@ -544,6 +545,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 'neighborhood': neighborhood,
                 'type': type,
                 'status': status,
+                'rooms': rooms,
                 'bedrooms': bedrooms,
                 'bathrooms': bathrooms,
                 'min_price': min_price,

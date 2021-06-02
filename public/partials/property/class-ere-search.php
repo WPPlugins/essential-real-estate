@@ -65,6 +65,7 @@ if (!class_exists('ERE_Search')) {
             $status = isset($_REQUEST['status']) ? ere_clean(wp_unslash($_REQUEST['status']))  : '';
             $bathrooms = isset($_REQUEST['bathrooms']) ? ere_clean(wp_unslash($_REQUEST['bathrooms']))  : '';
             $bedrooms = isset($_REQUEST['bedrooms']) ? ere_clean(wp_unslash($_REQUEST['bedrooms']))  : '';
+	        $rooms = isset($_REQUEST['rooms']) ? ere_clean(wp_unslash($_REQUEST['rooms']))  : '';
             $min_area = isset($_REQUEST['min_area']) ? ere_clean(wp_unslash($_REQUEST['min_area']))  : '';
             $max_area = isset($_REQUEST['max_area']) ? ere_clean(wp_unslash($_REQUEST['max_area']))  : '';
             $min_price = isset($_REQUEST['min_price']) ? ere_clean(wp_unslash($_REQUEST['min_price']))  : '';
@@ -173,6 +174,16 @@ if (!class_exists('ERE_Search')) {
                     'compare' => '=',
                 );
             }
+
+	        if (!empty($rooms)) {
+		        $rooms = sanitize_text_field($rooms);
+		        $meta_query[] = array(
+			        'key' => ERE_METABOX_PREFIX. 'property_rooms',
+			        'value' => $rooms,
+			        'type' => 'CHAR',
+			        'compare' => '=',
+		        );
+	        }
 
             // bedrooms
             if (!empty($garage)) {
@@ -537,6 +548,7 @@ if (!class_exists('ERE_Search')) {
             $type = isset($_REQUEST['type']) ? ere_clean(wp_unslash($_REQUEST['type']))  : '';
             $city = isset($_REQUEST['city']) ? ere_clean(wp_unslash($_REQUEST['city']))  : '';
             $status = isset($_REQUEST['status']) ? ere_clean(wp_unslash($_REQUEST['status']))  : '';
+	        $rooms = isset($_REQUEST['rooms']) ? ere_clean(wp_unslash($_REQUEST['rooms']))  : '';
             $bathrooms = isset($_REQUEST['bathrooms']) ? ere_clean(wp_unslash($_REQUEST['bathrooms']))  : '';
             $bedrooms = isset($_REQUEST['bedrooms']) ? ere_clean(wp_unslash($_REQUEST['bedrooms']))  : '';
             $min_area = isset($_REQUEST['min_area']) ? ere_clean(wp_unslash($_REQUEST['min_area']))  : '';
@@ -647,6 +659,15 @@ if (!class_exists('ERE_Search')) {
                     'compare' => '=',
                 );
             }
+
+	        if (!empty($rooms)) {
+		        $meta_query[] = array(
+			        'key' => ERE_METABOX_PREFIX. 'property_rooms',
+			        'value' => $rooms,
+			        'type' => 'CHAR',
+			        'compare' => '=',
+		        );
+	        }
 
             // bedrooms
             if (!empty($garage)) {

@@ -11,7 +11,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-$search_styles = $show_status_tab = $keyword_enable = $title_enable = $address_enable = $city_enable = $type_enable = $status_enable = $bedrooms_enable =
+$search_styles = $show_status_tab = $keyword_enable = $title_enable = $address_enable = $city_enable = $type_enable = $status_enable = $rooms_enable = $bedrooms_enable =
 $bathrooms_enable =  $price_enable = $price_is_slider= $area_enable = $area_is_slider= $land_area_enable = $land_area_is_slider = $map_search_enable = $advanced_search_enable =
 $country_enable = $state_enable =$neighborhood_enable = $label_enable = $garage_enable =
 $property_identity_enable=$other_features_enable = $color_scheme = $el_class = $request_city='';
@@ -27,6 +27,7 @@ extract(shortcode_atts(array(
     'state_enable' => '',
     'city_enable' => '',
     'neighborhood_enable' => '',
+    'rooms_enable' => '',
     'bedrooms_enable' => '',
     'bathrooms_enable' => '',
     'price_enable' => 'true',
@@ -59,6 +60,7 @@ $request_type = isset($_GET['type']) ? ere_clean(wp_unslash($_GET['type']))  : '
 
 $request_bathrooms = isset($_GET['bathrooms']) ? ere_clean(wp_unslash($_GET['bathrooms']))  : '';
 $request_bedrooms = isset($_GET['bedrooms']) ? ere_clean(wp_unslash($_GET['bedrooms']))  : '';
+$request_rooms = isset($_GET['rooms']) ? ere_clean(wp_unslash($_GET['rooms']))  : '';
 $request_min_area = isset($_GET['min-area']) ? ere_clean(wp_unslash($_GET['min-area']))  : '';
 $request_max_area = isset($_GET['max-area']) ? ere_clean(wp_unslash($_GET['max-area']))  : '';
 $request_min_price = isset($_GET['min-price']) ? ere_clean(wp_unslash($_GET['min-price']))  : '';
@@ -298,6 +300,14 @@ $map_ID = 'ere_result_map-'.rand();
                                             ));
                                         }
                                         break;
+	                                case 'property_rooms':
+		                                if($rooms_enable=='true') {
+			                                ere_get_template('property/search-fields/' . $field . '.php', array(
+				                                'css_class_field' => $css_class_field,
+				                                'request_rooms' => $request_rooms
+			                                ));
+		                                }
+		                                break;
                                     case 'property_bedrooms':
                                         if($bedrooms_enable=='true') {
                                             ere_get_template('property/search-fields/' . $field . '.php', array(

@@ -15,6 +15,7 @@ $address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address']))  : 
 $city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
 $status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : '';
 $type = isset($_GET['type']) ? ere_clean(wp_unslash($_GET['type']))  : '';
+$rooms = isset($_GET['rooms']) ? ere_clean(wp_unslash($_GET['rooms']))  : '';
 $bedrooms = isset($_GET['bedrooms']) ? ere_clean(wp_unslash($_GET['bedrooms']))  : '';
 $bathrooms = isset($_GET['bathrooms']) ? ere_clean(wp_unslash($_GET['bathrooms']))  : '';
 $min_price = isset($_GET['min-price']) ? ere_clean(wp_unslash($_GET['min-price']))  : '';
@@ -276,6 +277,17 @@ if (!empty($bedrooms)) {
         'compare' => '=',
     );
     $parameters.=sprintf( __('Bedrooms: <strong>%s</strong>; ', 'essential-real-estate'), $bedrooms );
+}
+
+if (!empty($rooms)) {
+	$rooms = sanitize_text_field($rooms);
+	$meta_query[] = array(
+		'key' => ERE_METABOX_PREFIX. 'property_rooms',
+		'value' => $rooms,
+		'type' => 'CHAR',
+		'compare' => '=',
+	);
+	$parameters.=sprintf( __('Rooms: <strong>%s</strong>; ', 'essential-real-estate'), $rooms );
 }
 
 // bedrooms check
