@@ -591,7 +591,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             };
 
             $('.ere-custom-search-field',search_form).each(function () {
-                console.log($(this),$(this).val());
                 _data[$(this).attr('name')] = $(this).val();
 
             });
@@ -621,8 +620,8 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                             $property_content.css('opacity', 0);
                             $property_content.html($newElems);
                             ERE.set_item_effect($newElems, 'hide');
-                            var contentTop = $property_content.offset().top - 30;
-                            $('html,body').animate({scrollTop: +contentTop + 'px'}, 500);
+                            //var contentTop = $property_content.offset().top - 30;
+                            //$('html,body').animate({scrollTop: +contentTop + 'px'}, 500);
                             $property_content.css('opacity', 1);
                             $property_content.imagesLoaded(function () {
                                 $newElems = $('.property-item', $property_content);

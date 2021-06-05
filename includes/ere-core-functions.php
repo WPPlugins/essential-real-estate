@@ -368,29 +368,38 @@ if (!function_exists('ere_get_format_money_search_field')) {
 /**
  * Get format number
  */
-if (!function_exists('ere_get_format_number')) {
-    function ere_get_format_number($number,$decimals = 0)
-    {
-	    if ($number === '') {
-		    return 0;
-	    }
-	    $number_digit = 10000;
-	    $number =  intval($number * $number_digit);
-	    if ($number) {
-		    $number_floor = $number/$number_digit;
-		    $number_decimal = $number % $number_digit;
-		    $dec_point = ere_get_option('decimal_separator', '.');
-		    $thousands_sep = ere_get_option('thousand_separator', ',');
-		    $number_floor =  number_format($number_floor, $decimals, $dec_point, $thousands_sep);
-		    if ($number_decimal > 0) {
-			    $number_decimal = substr(($number_decimal/$number_digit) . '',2) ;
-			    return $number_floor . $dec_point . $number_decimal;
-		    }
-		    return $number_floor;
-	    } else {
-		    return 0;
-	    }
-    }
+function ere_get_format_number($number,$decimals = 0)
+{
+	if ($number === '') {
+		return 0;
+	}
+
+	$number_floor = floor($number);
+
+	$dec_point = ere_get_option('decimal_separator', '.');
+	$thousands_sep = ere_get_option('thousand_separator', ',');
+	$number_floor =  number_format($number_floor, $decimals, $dec_point, $thousands_sep);
+
+
+	$number_decimal = $number . '';
+	$number_decimal_index = strpos($number_decimal, $dec_point);
+
+	if ($number_decimal_index !== false) {
+		$number_decimal = substr($number_decimal, $number_decimal_index + 1);
+		if ($number_decimal !== '') {
+			for ($i = strlen($number_decimal) - 1; $i >= 0; $i--) {
+				if ($number_decimal[$i] !== '0') {
+					break;
+				}
+			}
+			$number_decimal = substr($number_decimal, 0, $i+1);
+		}
+	}
+	else {
+		$number_decimal = '';
+	}
+
+	return $number_decimal === '' ? $number_floor : $number_floor . $dec_point . $number_decimal;
 }
 /**
  * Image resize by url

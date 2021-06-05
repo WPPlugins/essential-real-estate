@@ -965,7 +965,10 @@ if (!class_exists('ERE_Search')) {
                         if (!in_array($marker_image_size, array('full', 'thumbnail'))) {
                             $marker_image_size = 'full';
                         }
-                        $image_src = wp_get_attachment_image_src($attach_id, $marker_image_size);
+                        $image_src_arr = wp_get_attachment_image_src($attach_id, $marker_image_size);
+                        if (is_array($image_src_arr)) {
+                        	$image_src = $image_src_arr[0];
+                        }
                     }
                     //$marker_image_size
                     $property_type = get_the_terms($property_id, 'property-type');

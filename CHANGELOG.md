@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.6.2 - June 05, 2021
+* Disable scroll when search ajax
+* Fix function ere_get_format_number
 
 ### 3.6.1 - June 02, 2021
 * Add field room to search form

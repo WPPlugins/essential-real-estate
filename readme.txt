@@ -99,6 +99,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 3.6.2 =
+* Disable scroll when search ajax
+* Fix function ere_get_format_number
 
 = 3.6.1 =
 * Add field room to search form
