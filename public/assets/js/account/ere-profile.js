@@ -4,7 +4,7 @@
         if (typeof ere_profile_vars !== "undefined") {
 
             var ajax_url = ere_profile_vars.ajax_url;
-            var upload_nonce = ere_profile_vars.upload_nonce;
+            var ajax_upload_url = ere_profile_vars.ajax_upload_url;
             var file_type_title = ere_profile_vars.file_type_title;
             var ere_site_url = ere_profile_vars.ere_site_url;
             var confirm_become_agent_msg=ere_profile_vars.confirm_become_agent_msg;
@@ -225,7 +225,7 @@
                 file_data_name: 'ere_upload_file',
                 container: 'ere_profile_plupload_container',
                 multi_selection: false,
-                url: ajax_url + "?action=ere_profile_image_upload_ajax&nonce=" + upload_nonce,
+                url: ajax_upload_url,
                 filters: {
                     mime_types: [
                         {title: file_type_title, extensions: "jpg,jpeg,gif,png"}

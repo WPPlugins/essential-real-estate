@@ -181,10 +181,13 @@ if (!class_exists('ERE_Public')) {
                 )
             );
             //Profile
+	        $profile_ajax_upload_url = add_query_arg( 'action', 'ere_profile_image_upload_ajax', ERE_AJAX_URL );
+			$profile_ajax_upload_url = add_query_arg( 'nonce', wp_create_nonce('ere_allow_upload_nonce'), $profile_ajax_upload_url );
+
             wp_register_script(ERE_PLUGIN_PREFIX . 'profile', ERE_PLUGIN_URL . 'public/assets/js/account/ere-profile' . $min_suffix . '.js', array('jquery', 'plupload', 'jquery-validate'), ERE_PLUGIN_VER, true);
             $user_profile_data = array(
                 'ajax_url' => ERE_AJAX_URL,
-                'upload_nonce' => wp_create_nonce('ere_allow_upload_nonce'),
+                'ajax_upload_url' => $profile_ajax_upload_url,
                 'file_type_title' => esc_html__('Valid file formats', 'essential-real-estate'),
                 'ere_site_url' => site_url(),
                 'confirm_become_agent_msg' => esc_html__('Are you sure you want to become an agent.', 'essential-real-estate'),
@@ -205,14 +208,26 @@ if (!class_exists('ERE_Public')) {
                     $map_icons_path_marker = $default_marker['url'];
                 }
             }
+
+
+            $property_upload_nonce = wp_create_nonce('property_allow_upload');
+	        $property_ajax_upload_url = add_query_arg( 'action', 'ere_property_img_upload_ajax', ERE_AJAX_URL );
+	        $property_ajax_upload_url = add_query_arg( 'nonce', $property_upload_nonce, $property_ajax_upload_url );
+
+	        $property_attachment_ajax_upload_url = add_query_arg( 'action', 'ere_property_attachment_upload_ajax', ERE_AJAX_URL );
+	        $property_attachment_ajax_upload_url = add_query_arg( 'nonce', $property_upload_nonce, $property_attachment_ajax_upload_url );
+
+
             wp_localize_script(ERE_PLUGIN_PREFIX . 'property', 'ere_property_vars', array(
                 'ajax_url' => ERE_AJAX_URL,
+                'ajax_upload_url' => $property_ajax_upload_url,
+                'ajax_upload_attachment_url' => $property_attachment_ajax_upload_url,
                 'googlemap_zoom_level' => $googlemap_zoom_level,
                 'google_map_style' => $google_map_style,
                 'googlemap_marker_icon' => $map_icons_path_marker,
                 'googlemap_default_country' => $googlemap_default_country,
                 'googlemap_coordinate_default' => $googlemap_coordinate_default,
-                'upload_nonce' => wp_create_nonce('property_allow_upload'),
+                'upload_nonce' => $property_upload_nonce,
                 'file_type_title' => esc_html__('Valid file formats', 'essential-real-estate'),
                 'max_property_images' => ere_get_option('max_property_images', '10'),
                 'image_max_file_size' => ere_get_option('image_max_file_size', '1000kb'),

@@ -52,11 +52,11 @@ if ($search_styles == 'style-mini-line') {
 
 $status_default = $show_status_tab == 'true' ?  ere_get_property_status_default_value() : '';
 $request_status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : $status_default;
-$request_city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
+$request_city = isset($_GET['city']) ? wp_filter_kses(wp_unslash($_GET['city']))  : '';
 $request_keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
 $request_title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title']))  : '';
 $request_address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address']))  : '';
-$request_type = isset($_GET['type']) ? ere_clean(wp_unslash($_GET['type']))  : '';
+$request_type = isset($_GET['type']) ? wp_filter_kses(wp_unslash($_GET['type']))  : '';
 
 $request_bathrooms = isset($_GET['bathrooms']) ? ere_clean(wp_unslash($_GET['bathrooms']))  : '';
 $request_bedrooms = isset($_GET['bedrooms']) ? ere_clean(wp_unslash($_GET['bedrooms']))  : '';
@@ -65,15 +65,15 @@ $request_min_area = isset($_GET['min-area']) ? ere_clean(wp_unslash($_GET['min-a
 $request_max_area = isset($_GET['max-area']) ? ere_clean(wp_unslash($_GET['max-area']))  : '';
 $request_min_price = isset($_GET['min-price']) ? ere_clean(wp_unslash($_GET['min-price']))  : '';
 $request_max_price = isset($_GET['max-price']) ? ere_clean(wp_unslash($_GET['max-price'] )) : '';
-$request_state = isset($_GET['state']) ? ere_clean(wp_unslash($_GET['state']))  : '';
-$request_country = isset($_GET['country']) ? ere_clean(wp_unslash($_GET['country']))  : '';
-$request_neighborhood = isset($_GET['neighborhood']) ? ere_clean(wp_unslash($_GET['neighborhood']))  : '';
-$request_label = isset($_GET['label']) ? ere_clean(wp_unslash($_GET['label']))  : '';
+$request_state = isset($_GET['state']) ? wp_filter_kses(wp_unslash($_GET['state']))  : '';
+$request_country = isset($_GET['country']) ? wp_filter_kses(wp_unslash($_GET['country']))  : '';
+$request_neighborhood = isset($_GET['neighborhood']) ? wp_filter_kses(wp_unslash($_GET['neighborhood']))  : '';
+$request_label = isset($_GET['label']) ? wp_filter_kses(wp_unslash($_GET['label']))  : '';
 $request_property_identity = isset($_GET['property_identity']) ? ere_clean(wp_unslash($_GET['property_identity']))  : '';
 $request_garage = isset($_GET['garage']) ? ere_clean(wp_unslash($_GET['garage']))  : '';
 $request_min_land_area = isset($_GET['min-land-area']) ? ere_clean(wp_unslash($_GET['min-land-area']))  : '';
 $request_max_land_area = isset($_GET['max-land-area']) ? ere_clean(wp_unslash($_GET['max-land-area']))  : '';
-$request_features = isset($_GET['other_features']) ? ere_clean(wp_unslash($_GET['other_features']))  : '';
+$request_features = isset($_GET['other_features']) ? wp_filter_kses(wp_unslash($_GET['other_features']))  : '';
 if(!empty($request_features)) {
     $request_features = explode( ';',$request_features );
 }

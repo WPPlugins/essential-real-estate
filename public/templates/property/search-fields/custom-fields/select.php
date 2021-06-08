@@ -11,7 +11,7 @@ $name = isset($field['id']) ? $field['id'] : '';
 if (empty($name)) {
 	return;
 }
-$value = isset($_REQUEST[$name]) ? ere_clean(wp_unslash($_REQUEST[$name] )) : '';
+$value = isset($_REQUEST[$name]) ? wp_filter_kses(wp_unslash($_REQUEST[$name] )) : '';
 $label = isset($field['label']) ? $field['label'] : '';
 
 $options_arr = isset($field['select_choices']) ? $field['select_choices'] : '';

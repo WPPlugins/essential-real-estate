@@ -9,6 +9,8 @@
             dtGlobals.isiPhone	= (/(iPhone|iPod)/.test(navigator.userAgent));
             dtGlobals.isiPad	= (/(iPad|iPod)/.test(navigator.userAgent));
             var ajax_url = ere_property_vars.ajax_url,
+                ajax_upload_url = ere_property_vars.ajax_upload_url,
+                ajax_upload_attachment_url = ere_property_vars.ajax_upload_attachment_url,
                 css_class_wrap = '.property-manager-form',
                 ere_metabox_prefix = ere_property_vars.ere_metabox_prefix,
                 googlemap_zoom_level = ere_property_vars.googlemap_zoom_level,
@@ -280,7 +282,7 @@
                     browse_button:  'ere-floor-'+index,
                     file_data_name: 'property_upload_file',
                     container: 'ere-floor-plupload-container-'+index,
-                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
+                    url: ajax_upload_url,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
@@ -589,7 +591,7 @@
                     container: 'ere_gallery_plupload_container',
                     drop_element: 'ere_gallery_plupload_container',
                     multi_selection: true,
-                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
+                    url: ajax_upload_url,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
@@ -666,7 +668,7 @@
                     container: 'ere_attachments_plupload_container',
                     drop_element: 'ere_attachments_plupload_container',
                     multi_selection: true,
-                    url: ajax_url + "?action=ere_property_attachment_upload_ajax&nonce=" + upload_nonce,
+                    url: ajax_upload_attachment_url,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: attachment_file_type}
@@ -733,7 +735,7 @@
                     browse_button: 'ere_select_images_360',
                     file_data_name: 'property_upload_file',
                     container: 'ere_image_360_plupload_container',
-                    url: ajax_url + "?action=ere_property_img_upload_ajax&nonce=" + upload_nonce,
+                    url: ajax_upload_url,
                     filters: {
                         mime_types: [
                             {title: file_type_title, extensions: "jpg,jpeg,gif,png"}

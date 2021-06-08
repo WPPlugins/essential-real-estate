@@ -1,5 +1,9 @@
 Changelog
 =========
+### 3.6.3 - June 08, 2021
+* Fix search with language Greek
+* Fix upload image with wpml 
+
 ### 3.6.2 - June 05, 2021
 * Disable scroll when search ajax
 * Fix function ere_get_format_number

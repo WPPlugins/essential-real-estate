@@ -417,25 +417,25 @@ if (!class_exists('ERE_Property')) {
 
 
                 if (isset($_POST['locality'])) {
-                    $property_city = sanitize_text_field(wp_unslash($_POST['locality']));
+                    $property_city = wp_filter_kses(wp_unslash($_POST['locality']));
                     wp_set_object_terms($property_id, $property_city, 'property-city');
                 } elseif (isset($_POST['property_city'])) {
-                    $property_city = sanitize_text_field(wp_unslash($_POST['property_city']));
+                    $property_city = wp_filter_kses(wp_unslash($_POST['property_city']));
                     wp_set_object_terms($property_id, $property_city, 'property-city');
                 }
                 if (isset($_POST['neighborhood'])) {
-                    $property_neighborhood = sanitize_text_field(wp_unslash($_POST['neighborhood']));
+                    $property_neighborhood = wp_filter_kses(wp_unslash($_POST['neighborhood']));
                     wp_set_object_terms($property_id, $property_neighborhood, 'property-neighborhood');
                 } elseif (isset($_POST['property_neighborhood'])) {
-                    $property_neighborhood = sanitize_text_field(wp_unslash($_POST['property_neighborhood']));
+                    $property_neighborhood = wp_filter_kses(wp_unslash($_POST['property_neighborhood']));
                     wp_set_object_terms($property_id, $property_neighborhood, 'property-neighborhood');
                 }
 
                 if (isset($_POST['administrative_area_level_1'])) {
-                    $property_state = sanitize_text_field(wp_unslash($_POST['administrative_area_level_1']));
+                    $property_state = wp_filter_kses(wp_unslash($_POST['administrative_area_level_1']));
                     wp_set_object_terms($property_id, $property_state, 'property-state');
                 } elseif (isset($_POST['property_state'])) {
-                    $property_state = sanitize_text_field(wp_unslash($_POST['property_state']));
+                    $property_state = wp_filter_kses(wp_unslash($_POST['property_state']));
                     wp_set_object_terms($property_id, $property_state, 'property-state');
                 }
 
@@ -521,7 +521,7 @@ if (!class_exists('ERE_Property')) {
                 }
 
                 if (isset($_POST['private_note'])) {
-                    update_post_meta($property_id, ERE_METABOX_PREFIX . 'private_note', sanitize_text_field(wp_unslash($_POST['private_note'])));
+                    update_post_meta($property_id, ERE_METABOX_PREFIX . 'private_note', sanitize_textarea_field(wp_unslash($_POST['private_note'])));
                 }
                 return $property_id;
             }
@@ -815,7 +815,7 @@ if (!class_exists('ERE_Property')) {
             if (!isset($_POST['country'])) {
                 return;
             }
-            $country = ere_clean(wp_unslash($_POST['country'])) ;
+            $country = wp_filter_kses(wp_unslash($_POST['country'])) ;
             $type = isset($_POST['type']) ?  ere_clean(wp_unslash($_POST['type'])) : '';
             if (!empty($country)) {
                 $taxonomy_terms = get_categories(
@@ -879,7 +879,7 @@ if (!class_exists('ERE_Property')) {
             if (!isset($_POST['state'])) {
                 return;
             }
-            $state = ere_clean(wp_unslash($_POST['state']));
+            $state = wp_filter_kses(wp_unslash($_POST['state']));
             $type = isset($_POST['type']) ? ere_clean(wp_unslash($_POST['type'])) : '';
             if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
                 $property_state = get_term_by('id', $state, 'property-state');
@@ -949,7 +949,7 @@ if (!class_exists('ERE_Property')) {
             if (!isset($_POST['city'])) {
                 return;
             }
-            $city = ere_clean(wp_unslash($_POST['city']));
+            $city = wp_filter_kses(wp_unslash($_POST['city']));
             $type = isset($_POST['type']) ? ere_clean(wp_unslash($_POST['type'])) : '';
             if (isset($_POST['is_slug']) && ($_POST['is_slug']=='0')) {
                 $property_city = get_term_by('id', $city, 'property-city');

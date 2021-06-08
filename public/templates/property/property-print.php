@@ -481,7 +481,7 @@ $measurement_units = ere_get_measurement_units();
                     <div class="floor-item">
                         <div class="floor-info">
                             <?php if (isset($floor_name) && !empty($floor_name)): ?>
-                                <h4><?php echo !empty($floor_name) ? sanitize_text_field($floor_name) : (esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1)) ?></h4>
+                                <h4><?php echo !empty($floor_name) ? esc_html($floor_name) : (esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1)) ?></h4>
                             <?php endif; ?>
                             <div class="pull-right floor-main-info">
                                 <?php if (isset($floor_size) && !empty($floor_size)): ?>
@@ -489,8 +489,8 @@ $measurement_units = ere_get_measurement_units();
 												<span
                                                         class="floor-info-title"><?php esc_html_e('Size:', 'essential-real-estate'); ?></span>
                                         <span
-                                                class="floor-info-value"><?php echo sanitize_text_field($floor_size); ?>
-                                            <?php echo (isset($floor_size_postfix) && !empty($floor_size_postfix)) ? sanitize_text_field($floor_size_postfix) : '' ?></span>
+                                                class="floor-info-value"><?php echo esc_html($floor_size); ?>
+                                            <?php echo (isset($floor_size_postfix) && !empty($floor_size_postfix)) ? wp_kses_post($floor_size_postfix) : '' ?></span>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (isset($floor_bedrooms) && !empty($floor_bedrooms)): ?>
@@ -498,7 +498,7 @@ $measurement_units = ere_get_measurement_units();
 												<span
                                                         class="floor-info-title"><?php esc_html_e('Bedrooms:', 'essential-real-estate'); ?></span>
                                         <span
-                                                class="floor-info-value"><?php echo sanitize_text_field($floor_bedrooms); ?></span>
+                                                class="floor-info-value"><?php echo esc_html($floor_bedrooms); ?></span>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (isset($floor_bathrooms) && !empty($floor_bathrooms)): ?>
@@ -506,7 +506,7 @@ $measurement_units = ere_get_measurement_units();
 												<span
                                                         class="floor-info-title"><?php esc_html_e('Bathrooms:', 'essential-real-estate'); ?></span>
                                         <span
-                                                class="floor-info-value"><?php echo sanitize_text_field($floor_bathrooms); ?></span>
+                                                class="floor-info-value"><?php echo esc_html($floor_bathrooms); ?></span>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (isset($floor_price) && !empty($floor_price)): ?>
@@ -515,7 +515,7 @@ $measurement_units = ere_get_measurement_units();
                                                         class="floor-info-title"><?php esc_html_e('Price:', 'essential-real-estate'); ?></span>
                                         <span
                                                 class="floor-info-value"><?php echo ere_get_format_money($floor_price); ?>
-                                            <?php echo (isset($floor_price_postfix) && !empty($floor_price_postfix)) ? '/' . sanitize_text_field($floor_price_postfix) : '' ?></span>
+                                            <?php echo (isset($floor_price_postfix) && !empty($floor_price_postfix)) ? '/' . wp_kses_post($floor_price_postfix ) : '' ?></span>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -530,7 +530,7 @@ $measurement_units = ere_get_measurement_units();
                         <?php endif; ?>
                         <?php if (isset($floor_description) && !empty($floor_description)): ?>
                             <div class="floor-description">
-                                <?php echo sanitize_text_field($floor_description); ?>
+                                <?php echo wp_kses_post($floor_description); ?>
                             </div>
                         <?php endif; ?>
                     </div>
