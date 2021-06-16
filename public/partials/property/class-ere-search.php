@@ -408,7 +408,7 @@ if (!class_exists('ERE_Search')) {
 			        continue;
 		        }
 		        $field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
-		        $field_value = isset($_GET[$id]) ? ere_clean( wp_unslash( $_GET[$id] ) ) : '';
+		        $field_value = isset($_GET[$id]) ?  wp_unslash( $_GET[$id] ) : '';
 		        if (!empty($field_value)) {
 			        if ($field_type === 'checkbox_list') {
 				        $meta_query[]      = array(
@@ -891,7 +891,7 @@ if (!class_exists('ERE_Search')) {
 			        continue;
 		        }
 		        $field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
-		        $field_value = isset($_GET[$id]) ? ere_clean( wp_unslash( $_GET[$id] ) ) : '';
+		        $field_value = isset($_GET[$id]) ?  wp_unslash( $_GET[$id] ) : '';
 		        if (!empty($field_value)) {
 			        if ($field_type === 'checkbox_list') {
 				        $meta_query[]      = array(

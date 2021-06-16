@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.6.4 - June 16, 2021
+* Fix translation addition fields width wpml in backend
+
 ### 3.6.3 - June 08, 2021
 * Fix search with language Greek
 * Fix upload image with wpml 

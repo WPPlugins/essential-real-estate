@@ -1687,3 +1687,38 @@ if (!function_exists('ere_urlencode')) {
 		}
 	}
 }
+
+if (!function_exists('ere_string_end_with')) {
+	function ere_string_end_with( $haystack, $needle ) {
+		$length = strlen( $needle );
+		if( !$length ) {
+			return true;
+		}
+		return substr( $haystack, -$length ) === $needle;
+	}
+}
+
+if (!function_exists('ere_custom_load_textdomain')) {
+	add_action('plugin_loaded', 'ere_custom_load_textdomain', 1);
+	function ere_custom_load_textdomain() {
+		if (is_admin()) {
+			$script_name = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
+
+			if ((ere_string_end_with($script_name, '/wp-admin/post-new.php') && (isset($_REQUEST['post_type']) && ($_REQUEST['post_type'] === 'property')))
+				|| (ere_string_end_with($script_name, '/wp-admin/post.php') && isset($_REQUEST['post']) && (isset($_REQUEST['action']) && ($_REQUEST['action'] === 'edit')))) {
+				global $sitepress;
+				if (isset($sitepress) && $sitepress) {
+					$current_lang = $sitepress->get_current_language();
+					$current_locale = $sitepress->locale_utils->get_locale($current_lang);
+					$text_domain = 'admin_texts_ere_options';
+
+					$mo_file = WP_CONTENT_DIR . "/languages/wpml/{$text_domain}-{$current_locale}.mo";
+					if (is_readable($mo_file)) {
+						load_textdomain( $text_domain, $mo_file);
+					}
+				}
+			}
+
+		}
+	}
+}
