@@ -15,7 +15,7 @@ if (!class_exists('GSF_Core_Icons_Popup')) {
 
 		public function init() {
 
-			add_action('init',array($this,'register_icon_font'));
+			add_action('init',array($this,'register_icon_font'),1);
 
 			add_action('wp_enqueue_scripts',array($this,'enqueue_icon_font'));
 

@@ -449,7 +449,7 @@ if (!class_exists('ERE_Search')) {
                     $tax_query
                 );
             }
-
+	        $query_args = apply_filters('ere_property_search_ajax_query_args',$query_args);
             $the_query = new WP_Query($query_args);
             $properties = array();
             $property_html = '';
@@ -931,6 +931,7 @@ if (!class_exists('ERE_Search')) {
                     $tax_query
                 );
             }
+	        $query_args = apply_filters('ere_property_search_map_ajax_query_args',$query_args);
             $data = new WP_Query($query_args);
             $properties = array();
             $total_post = $data->found_posts;

@@ -22,18 +22,23 @@
         <div class="gsf-font-items">
             <# _.each(data.fonts.items, function(item, index) { #>
                 <div class="gsf-font-item" data-name="{{item.family}}">
-                    <div class="gsf-font-item-name">{{item.name}}</div>
+                    <div class="gsf-font-item-name">{{item.family}}</div>
                     <div class="gsf-font-item-action">
 	                    <#if (!item.is_default) {#>
 	                    <a href="#" class="gsf-font-item-action-delete" title="<?php esc_html_e('Delete custom font', 'smart-framework'); ?>"><i class="dashicons dashicons-no-alt"></i></a>
 	                    <# } #>
                         <#if (item.using) {#>
                             <a href="#" class="gsf-font-item-action-add" data-type="custom"
-                               title="<?php esc_html_e('Use this font', 'smart-framework'); ?>"><i class="dashicons dashicons-yes"></i></a>
+                               title="<?php esc_html_e('Font activated', 'smart-framework'); ?>"><i class="dashicons dashicons-yes"></i></a>
                             <#} else {#>
                                 <a href="#" class="gsf-font-item-action-add" data-type="custom"
                                    title="<?php esc_html_e('Use this font', 'smart-framework'); ?>"><i class="dashicons dashicons-plus-alt2"></i></a>
                                 <#}#>
+	                    <a href="#" class="gsf-font-item-change-font"
+	                       data-type="custom"
+	                       title="<?php echo esc_attr__('Replace Font', 'smart-framework') ?>">
+		                    <i class="dashicons dashicons-randomize"></i>
+	                    </a>
                     </div>
                 </div>
                 <# }); #>

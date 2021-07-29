@@ -41,6 +41,7 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 				</div>
 				<?php if ($preset && !empty($current_preset)): ?>
 					<div class="gsf-preset-action">
+						<button type="button" class="button button-success gsf-preset-action-make-default"><i class="dashicons dashicons-upload"></i> <?php esc_html_e('Make Default Options', 'smart-framework'); ?></button>
 						<button type="button" class="button button-danger gsf-preset-action-delete"><i class="dashicons dashicons-no-alt"></i> <?php esc_html_e('Delete Preset', 'smart-framework'); ?></button>
 						<a href="<?php echo esc_url(home_url('/?_gsf_preset=' . $current_preset)); ?>" target="_blank" class="button"><i class="dashicons dashicons-visibility"></i> <?php esc_html_e('Preview', 'smart-framework'); ?></a>
 					</div>

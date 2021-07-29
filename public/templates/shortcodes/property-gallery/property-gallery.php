@@ -224,7 +224,7 @@ if ($property_featured == 'true') {
         )
     );
 }
-
+$args = apply_filters('ere_shortcodes_property_gallery_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 

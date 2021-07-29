@@ -617,7 +617,7 @@ $map_ID = 'ere_result_map-'.rand();
 	                    );
                     }
 
-
+                    $args_prop = apply_filters('ere_shortcodes_property_search_query_args',$args_prop);
                     $data_vertical = new WP_Query($args_prop);
                     $total_post = $data_vertical->found_posts;
                     $custom_property_image_size = '330x180';

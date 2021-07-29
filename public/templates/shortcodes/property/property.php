@@ -249,6 +249,7 @@ if ($property_featured == 'true') {
         'compare' => '=',
     );
 }
+$args = apply_filters('ere_shortcodes_property_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';

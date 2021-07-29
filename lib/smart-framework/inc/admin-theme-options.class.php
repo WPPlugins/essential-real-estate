@@ -36,6 +36,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			add_action('wp_ajax_gsf_create_preset_options', array($this, 'createPresetOptions'));
 			add_action('wp_ajax_gsf_ajax_theme_options', array($this, 'ajaxThemeOption'));
 			add_action('wp_ajax_gsf_delete_preset', array($this, 'deletePreset'));
+			add_action('wp_ajax_gsf_make_default_options', array($this, 'makeDefaultOption'));
 		}
 
 		public function themeOptionsMenu() {
@@ -117,10 +118,13 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				'msgSaveWarning' => esc_html__('Settings have changed, you should save them!', 'smart-framework'),
 				'msgSaveSuccess' => esc_html__('Data saved successfully!', 'smart-framework'),
 				'msgConfirmDeletePreset'   => esc_html__('Are you sure? The current preset will be deleted!', 'smart-framework'),
-				'msgDeletePresetDone' => esc_html__('Reset theme options done', 'smart-framework'),
-				'msgDeletePresetError' => esc_html__('Reset theme options error', 'smart-framework'),
+				'msgDeletePresetDone' => esc_html__('Delete preset options done', 'smart-framework'),
+				'msgDeletePresetError' => esc_html__('Delete preset options error', 'smart-framework'),
 				'msgDeletingPreset' => esc_html__('Deleting Section...', 'smart-framework'),
-				'msgPreventChangeData' => esc_html__('Changes you made may not be saved. Do you want change options?', 'smart-framework')
+				'msgPreventChangeData' => esc_html__('Changes you made may not be saved. Do you want change options?', 'smart-framework'),
+				'msgConfirmMakeDefaultOptions' => esc_html__('Are you sure? Make this preset to default options.', 'smart-framework'),
+				'msgMakingDefaultOptions' => esc_html__('Make this preset to default options...', 'smart-framework'),
+				'msgMakeDefaultOptionsError' => esc_html__('Make this preset to default options error', 'smart-framework'),
 			));
 		}
 
@@ -273,6 +277,43 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				unset($option_keys[$preset_name]);
 			}
 			update_option('gsf_preset_options_keys_' . $option_name, $option_keys);
+		}
+
+		public function makeDefaultOption() {
+			$page = $_POST['_current_page'];
+			$current_preset = $_POST['_current_preset'];
+			$configs = &$this->getOptionConfig($page, !empty($current_preset));
+			$option_name = $configs['option_name'];
+			if ( ! wp_verify_nonce( $_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+				return;
+			}
+
+			$backup = get_option($this->getOptionPresetName($option_name, $current_preset));
+
+
+			$options = get_option($option_name);
+
+			$option_default = GSF()->helper()->getConfigDefault($configs);
+
+			foreach ($backup as $key => $value) {
+				if (isset($option_default[$key])) {
+					$options[$key] = $value;
+				}
+			}
+
+
+			/**
+			 * Update Options
+			 */
+			update_option($option_name, $options);
+
+			/**
+			 * Call action after change options
+			 */
+			do_action("gsf_after_change_options/{$option_name}", $options, '');
+
+			echo 1;
+			die();
 		}
 
 		/**

@@ -174,7 +174,7 @@ if (!empty($property_type) || !empty($property_status) || !empty($property_featu
         );
     }
 }
-
+$args = apply_filters('ere_shortcodes_property_featured_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 

@@ -16,7 +16,6 @@ if (!class_exists('GSF_Field_Sortable')) {
 		function renderContent()
 		{
 			$field_value = $this->getFieldValue();
-
 			if (!is_array($field_value)) {
 				$field_value = array();
 			}

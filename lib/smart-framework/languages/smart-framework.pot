@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Smart-Framework\n"
-"POT-Creation-Date: 2020-08-27 17:01+0700\n"
+"POT-Creation-Date: 2021-07-29 08:21+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -42,7 +42,7 @@ msgstr ""
 msgid "Search result for \"{0}\""
 msgstr ""
 
-#: admin/templates/preset-popup.php:3 admin/templates/theme-options-start.php:66
+#: admin/templates/preset-popup.php:3 admin/templates/theme-options-start.php:67
 msgid "Create Preset Options"
 msgstr ""
 
@@ -71,109 +71,119 @@ msgid "version"
 msgstr ""
 
 #: admin/templates/theme-options-start.php:44
-msgid "Delete Preset"
+msgid "Make Default Options"
 msgstr ""
 
 #: admin/templates/theme-options-start.php:45
+msgid "Delete Preset"
+msgstr ""
+
+#: admin/templates/theme-options-start.php:46
 msgid "Preview"
 msgstr ""
 
-#: admin/templates/theme-options-start.php:56
+#: admin/templates/theme-options-start.php:57
 msgid "Select Preset Options..."
 msgstr ""
 
-#: admin/templates/theme-options-start.php:60
+#: admin/templates/theme-options-start.php:61
 msgid "Default Options"
 msgstr ""
 
-#: admin/templates/theme-options-start.php:70
+#: admin/templates/theme-options-start.php:71
 msgid "Save Options"
 msgstr ""
 
-#: core/fonts/fonts.class.php:52 core/fonts/fonts.class.php:53
+#: core/fonts/fonts.class.php:54 core/fonts/fonts.class.php:55
 #: core/fonts/templates/fonts.php:6
 msgid "Fonts Management"
 msgstr ""
 
-#: core/fonts/fonts.class.php:84
+#: core/fonts/fonts.class.php:86
 msgid "Are you sure delete custom font?"
 msgstr ""
 
-#: core/fonts/fonts.class.php:85
+#: core/fonts/fonts.class.php:87
 msgid "Are you sure remove this font?"
 msgstr ""
 
-#: core/fonts/fonts.class.php:86
+#: core/fonts/fonts.class.php:88
 msgid "Are you sure reset active fonts?"
 msgstr ""
 
-#: core/fonts/fonts.class.php:272
+#: core/fonts/fonts.class.php:274
 msgid "Google Fonts"
 msgstr ""
 
-#: core/fonts/fonts.class.php:273 inc/admin-ajax.class.php:108
+#: core/fonts/fonts.class.php:275 inc/admin-ajax.class.php:108
 msgid "Standard Fonts"
 msgstr ""
 
-#: core/fonts/fonts.class.php:274
+#: core/fonts/fonts.class.php:276
 msgid "Custom Fonts"
 msgstr ""
 
-#: core/fonts/fonts.class.php:525 core/fonts/fonts.class.php:668
-#: core/fonts/fonts.class.php:696 core/fonts/fonts.class.php:708
-#: core/fonts/fonts.class.php:743 core/fonts/fonts.class.php:766
+#: core/fonts/fonts.class.php:528 core/fonts/fonts.class.php:671
+#: core/fonts/fonts.class.php:699 core/fonts/fonts.class.php:736
+#: core/fonts/fonts.class.php:755 core/fonts/fonts.class.php:778
+#: core/fonts/fonts.class.php:816
 msgid "Access deny!"
 msgstr ""
 
-#: core/fonts/fonts.class.php:570 core/fonts/fonts.class.php:579
+#: core/fonts/fonts.class.php:573 core/fonts/fonts.class.php:582
 msgid "Font Exist!"
 msgstr ""
 
-#: core/fonts/fonts.class.php:602
+#: core/fonts/fonts.class.php:605
 msgid "Missing css file!"
 msgstr ""
 
-#: core/fonts/fonts.class.php:660
+#: core/fonts/fonts.class.php:663
 msgid "Only allowed with 1 css file!"
 msgstr ""
 
-#: core/fonts/fonts.class.php:685
+#: core/fonts/fonts.class.php:688
 msgid "Font directory is not deleted"
 msgstr ""
 
-#: core/fonts/fonts.class.php:689 core/fonts/fonts.class.php:701
+#: core/fonts/fonts.class.php:692 core/fonts/fonts.class.php:704
 msgid "Delete custom font done!"
 msgstr ""
 
-#: core/fonts/fonts.class.php:718
+#: core/fonts/fonts.class.php:744
 msgid "Fonts already exists!"
 msgstr ""
 
-#: core/fonts/fonts.class.php:797
+#: core/fonts/fonts.class.php:809
 msgid "Save Done!"
 msgstr ""
 
-#: core/fonts/templates/active.tpl.php:9
+#: core/fonts/templates/active.tpl.php:11 core/fonts/templates/custom.tpl.php:39
+#: core/fonts/templates/google.tpl.php:30 core/fonts/templates/standard.tpl.php:17
+msgid "Replace Font"
+msgstr ""
+
+#: core/fonts/templates/active.tpl.php:14
 msgid "Remove font!"
 msgstr ""
 
-#: core/fonts/templates/active.tpl.php:16
+#: core/fonts/templates/active.tpl.php:21
 msgid "Welcome to font preview!"
 msgstr ""
 
-#: core/fonts/templates/active.tpl.php:23
+#: core/fonts/templates/active.tpl.php:28
 msgid "Variants"
 msgstr ""
 
-#: core/fonts/templates/active.tpl.php:35
+#: core/fonts/templates/active.tpl.php:40
 msgid "Subsets"
 msgstr ""
 
-#: core/fonts/templates/active.tpl.php:48
+#: core/fonts/templates/active.tpl.php:53
 msgid "Selector apply:"
 msgstr ""
 
-#: core/fonts/templates/active.tpl.php:56
+#: core/fonts/templates/active.tpl.php:61
 msgid "Save Changes"
 msgstr ""
 
@@ -198,14 +208,17 @@ msgstr ""
 msgid "Delete custom font"
 msgstr ""
 
-#: core/fonts/templates/custom.tpl.php:32 core/fonts/templates/custom.tpl.php:35
-#: core/fonts/templates/google.tpl.php:22 core/fonts/templates/google.tpl.php:25
+#: core/fonts/templates/custom.tpl.php:32 core/fonts/templates/google.tpl.php:22
 #: core/fonts/templates/standard.tpl.php:10
+msgid "Font activated"
+msgstr ""
+
+#: core/fonts/templates/custom.tpl.php:35 core/fonts/templates/google.tpl.php:25
 #: core/fonts/templates/standard.tpl.php:13
 msgid "Use this font"
 msgstr ""
 
-#: core/fonts/templates/custom.tpl.php:42
+#: core/fonts/templates/custom.tpl.php:47
 msgid "Add Custom Fonts"
 msgstr ""
 
@@ -227,6 +240,19 @@ msgstr ""
 
 #: core/fonts/templates/google.tpl.php:18
 msgid "Preview font"
+msgstr ""
+
+#: core/fonts/templates/select-active.tpl.php:3
+msgid "Are you sure to change the font from \"{1}\" to \"{2}?\""
+msgstr ""
+
+#: core/fonts/templates/select-active.tpl.php:5
+msgid "Select font to replace"
+msgstr ""
+
+#: core/fonts/templates/select-active.tpl.php:12
+#: fields/select_popup/select_popup.class.php:45
+msgid "Change"
 msgstr ""
 
 #: core/icons-popup/templates/icons-popup.tpl.php:44
@@ -294,23 +320,23 @@ msgstr ""
 msgid "+ Add File"
 msgstr ""
 
-#: fields/font/font.class.php:42 fields/typography/typography.class.php:52
+#: fields/font/font.class.php:42 fields/typography/typography.class.php:54
 msgid "Font Family"
 msgstr ""
 
-#: fields/font/font.class.php:43 fields/typography/typography.class.php:53
+#: fields/font/font.class.php:43 fields/typography/typography.class.php:55
 msgid "Select Font Family"
 msgstr ""
 
-#: fields/font/font.class.php:51 fields/typography/typography.class.php:65
+#: fields/font/font.class.php:51 fields/typography/typography.class.php:72
 msgid "Font Size"
 msgstr ""
 
-#: fields/font/font.class.php:55 fields/typography/typography.class.php:69
+#: fields/font/font.class.php:55 fields/typography/typography.class.php:76
 msgid "Font size"
 msgstr ""
 
-#: fields/font/font.class.php:72 fields/typography/typography.class.php:86
+#: fields/font/font.class.php:72 fields/typography/typography.class.php:93
 msgid "Font Weight & Style"
 msgstr ""
 
@@ -354,16 +380,12 @@ msgstr ""
 msgid "Find Address"
 msgstr ""
 
-#: fields/panel/panel.class.php:72
+#: fields/panel/panel.class.php:76
 msgid "+ Add "
 msgstr ""
 
 #: fields/select_ajax/select_ajax.class.php:43
 msgid "multiple"
-msgstr ""
-
-#: fields/select_popup/select_popup.class.php:45
-msgid "Change"
 msgstr ""
 
 #: fields/select_popup/templates/popup.tpl.php:21
@@ -386,23 +408,31 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: fields/typography/typography.class.php:110
+#: fields/typography/typography.class.php:62
+msgid "(Not activated)"
+msgstr ""
+
+#: fields/typography/typography.class.php:99
+msgid "(Missing variant)"
+msgstr ""
+
+#: fields/typography/typography.class.php:124
 msgid "Align"
 msgstr ""
 
-#: fields/typography/typography.class.php:134
+#: fields/typography/typography.class.php:148
 msgid "Text Transform"
 msgstr ""
 
-#: fields/typography/typography.class.php:146
+#: fields/typography/typography.class.php:160
 msgid "Line Height"
 msgstr ""
 
-#: fields/typography/typography.class.php:154
+#: fields/typography/typography.class.php:168
 msgid "Letter Spacing"
 msgstr ""
 
-#: fields/typography/typography.class.php:179
+#: fields/typography/typography.class.php:193
 msgid "Color"
 msgstr ""
 
@@ -525,107 +555,127 @@ msgstr ""
 msgid "No %s"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:105
+#: inc/admin-theme-options.class.php:106
 msgid "Saving Options..."
 msgstr ""
 
-#: inc/admin-theme-options.class.php:106
+#: inc/admin-theme-options.class.php:107
 msgid "Resetting Options..."
 msgstr ""
 
-#: inc/admin-theme-options.class.php:107
+#: inc/admin-theme-options.class.php:108
 msgid "Resetting Section..."
 msgstr ""
 
-#: inc/admin-theme-options.class.php:108
+#: inc/admin-theme-options.class.php:109
 msgid "Are you sure? Resetting will lose all custom values."
 msgstr ""
 
-#: inc/admin-theme-options.class.php:109
+#: inc/admin-theme-options.class.php:110
 msgid "Are you sure? Resetting will lose all custom values in this section."
 msgstr ""
 
-#: inc/admin-theme-options.class.php:110 inc/admin-theme-options.class.php:120
+#: inc/admin-theme-options.class.php:111
 msgid "Reset theme options done"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:111 inc/admin-theme-options.class.php:121
+#: inc/admin-theme-options.class.php:112
 msgid "Reset theme options error"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:112
+#: inc/admin-theme-options.class.php:113
 msgid "Reset section done"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:113
+#: inc/admin-theme-options.class.php:114
 msgid "Reset section error"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:114
+#: inc/admin-theme-options.class.php:115
 msgid ""
 "Are you sure?  This will overwrite all existing option values, please proceed "
 "with caution!"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:115
+#: inc/admin-theme-options.class.php:116
 msgid "Import option done"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:116
+#: inc/admin-theme-options.class.php:117
 msgid "Import option error"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:117
+#: inc/admin-theme-options.class.php:118
 msgid "Settings have changed, you should save them!"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:118
+#: inc/admin-theme-options.class.php:119
 msgid "Data saved successfully!"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:119
+#: inc/admin-theme-options.class.php:120
 msgid "Are you sure? The current preset will be deleted!"
 msgstr ""
 
+#: inc/admin-theme-options.class.php:121
+msgid "Delete preset options done"
+msgstr ""
+
 #: inc/admin-theme-options.class.php:122
-msgid "Deleting Section..."
+msgid "Delete preset options error"
 msgstr ""
 
 #: inc/admin-theme-options.class.php:123
+msgid "Deleting Section..."
+msgstr ""
+
+#: inc/admin-theme-options.class.php:124
 msgid "Changes you made may not be saved. Do you want change options?"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:467
+#: inc/admin-theme-options.class.php:125
+msgid "Are you sure? Make this preset to default options."
+msgstr ""
+
+#: inc/admin-theme-options.class.php:126
+msgid "Make this preset to default options..."
+msgstr ""
+
+#: inc/admin-theme-options.class.php:127
+msgid "Make this preset to default options error"
+msgstr ""
+
+#: inc/admin-theme-options.class.php:508
 msgid "Import/Export Options"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:471
+#: inc/admin-theme-options.class.php:512
 msgid "Import Options"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:475 inc/admin-theme-options.class.php:476
+#: inc/admin-theme-options.class.php:516 inc/admin-theme-options.class.php:517
 msgid "Import"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:476
+#: inc/admin-theme-options.class.php:517
 msgid "Importing..."
 msgstr ""
 
-#: inc/admin-theme-options.class.php:477
+#: inc/admin-theme-options.class.php:518
 msgid ""
 "WARNING! This will overwrite all existing option values, please proceed with "
 "caution!"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:481
+#: inc/admin-theme-options.class.php:522
 msgid "Export Options"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:484
+#: inc/admin-theme-options.class.php:525
 msgid "Download Data File"
 msgstr ""
 
-#: inc/admin-theme-options.class.php:499 inc/admin-theme-options.class.php:551
+#: inc/admin-theme-options.class.php:540 inc/admin-theme-options.class.php:592
 msgid "Save options Done"
 msgstr ""
 

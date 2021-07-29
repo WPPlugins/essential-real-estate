@@ -73,7 +73,7 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date',
 		$args['order'] = 'DESC';
 	}
 }
-
+$args = apply_filters('ere_shortcodes_agency_query_args',$args);
 $agencies = get_categories($args);
 
 $min_suffix = ere_get_option( 'enable_min_css', 0 ) == 1 ? '.min' : '';

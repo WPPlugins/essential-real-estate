@@ -40,11 +40,13 @@ if (!class_exists('GSF_Field_Typography')) {
 			$font_size_value = preg_replace('/em|px|rem/', '', $font_size);
 
 			$current_font = array();
+			$list_font_available = array();
 			foreach ($fonts_active as $font) {
 				if ($font['family'] == $field_value['font_family']) {
 					$current_font = $font;
-					break;
 				}
+
+				array_push($list_font_available, $font['family']);
 			}
 			?>
 			<div class="gsf-field-typography-inner gsf-clearfix">
@@ -54,6 +56,11 @@ if (!class_exists('GSF_Field_Typography')) {
 					        class="gsf-typography-font-family"
 					        name="<?php $this->theInputName(); ?>[font_family]"
 					        data-value="<?php echo esc_attr($field_value['font_family']); ?>">
+						<?php if (!in_array($field_value['font_family'], $list_font_available)): ?>
+							<option value="<?php echo esc_attr($field_value['font_family']); ?>">
+								<?php echo esc_html($field_value['font_family']) ?>
+								<?php echo esc_attr__('(Not activated)', 'smart-framework') ?></option>
+						<?php endif; ?>
 						<?php foreach ($fonts_active as $font): ?>
 							<option value="<?php echo esc_attr($font['family']); ?>"
 								<?php selected($font['family'], $field_value['font_family']); ?>><?php echo esc_html(isset($font['name']) ? $font['name'] : $font['family']); ?></option>
@@ -84,11 +91,18 @@ if (!class_exists('GSF_Field_Typography')) {
 						       name="<?php $this->theInputName(); ?>[font_style]"
 						       value="<?php echo esc_attr($field_value['font_style']); ?>"/>
 						<div class="gsf-typography-label"><?php esc_html_e('Font Weight & Style', 'smart-framework'); ?></div>
+						<?php $current_variant = $field_value['font_weight'].$field_value['font_style']; ?>
 						<select class="gsf-typography-variants">
+							<?php if (!isset($current_font['variants']) || !in_array($current_variant, $current_font['variants'])): ?>
+								<option value="<?php echo esc_attr($current_variant) ?>">
+									<?php echo esc_html($current_variant) ?>
+									<?php echo esc_html__('(Missing variant)', 'smart-framework') ?>
+								</option>
+							<?php endif; ?>
 							<?php if (is_array($current_font) && isset($current_font['variants'])): ?>
 								<?php foreach ($current_font['variants'] as $variant): ?>
 									<option value="<?php echo esc_attr($variant); ?>"
-										<?php selected($variant, $field_value['font_weight'].$field_value['font_style']); ?>><?php echo esc_html($variant); ?></option>
+										<?php selected($variant, $current_variant); ?>><?php echo esc_html($variant); ?></option>
 								<?php endforeach;?>
 							<?php endif; ?>
 						</select>

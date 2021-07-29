@@ -30,6 +30,7 @@ if (!class_exists('GSF_Framework')) {
 
 		public function init() {
 			do_action('gsf_before_init');
+
 			spl_autoload_register(array($this, 'incAutoload'));
 			spl_autoload_register(array($this, 'fieldsAutoload'));
 			$this->includes();
@@ -96,7 +97,7 @@ if (!class_exists('GSF_Framework')) {
 		}
 
 		public function pluginVer() {
-			return '2.0';
+			return '2.2';
 		}
 
 		/**
@@ -157,7 +158,7 @@ if (!class_exists('GSF_Framework')) {
 								0 => array(
 									0 => 'project',
 									1 => array(
-										'name' => esc_html__('Smart Framework', 'Smart Framework'),
+										'name' => esc_html__('Smart Framework', 'smart-framework'),
 										'slug' => 'smart-framework',
 									),
 									2 => array(

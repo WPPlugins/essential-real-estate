@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.6.5 - June 29, 2021
+* Compatible with WooCommerce 5.8
+
 ### 3.6.4 - June 16, 2021
 * Fix translation addition fields width wpml in backend
 

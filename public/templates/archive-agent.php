@@ -80,6 +80,7 @@ if (isset ($_GET['agent_name'])) {
         $args['s'] = $keyword;
     }
 }
+$args = apply_filters('ere_agent_archive_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 $wrapper_classes = implode(' ', array_filter($wrapper_classes));

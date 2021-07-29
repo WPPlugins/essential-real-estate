@@ -42,6 +42,8 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 			add_action( 'wp_ajax_gsf_remove_active_font', array( $this, 'ajaxRemoveActiveFont' ) );
 			add_action( 'wp_ajax_gsf_save_active_font', array( $this, 'ajaxSaveActiveFont' ) );
 			add_action( 'wp_ajax_gsf_reset_active_font', array( $this, 'ajaxResetActiveFont' ) );
+
+			add_action( 'wp_ajax_gsf_change_font', array( $this, 'ajaxChangeFont' ) );
 		}
 
 		public function menu() {
@@ -332,6 +334,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 			GSF()->helper()->getTemplate( 'core/fonts/templates/standard.tpl' );
 			GSF()->helper()->getTemplate( 'core/fonts/templates/custom.tpl' );
 			GSF()->helper()->getTemplate( 'core/fonts/templates/active.tpl' );
+			GSF()->helper()->getTemplate( 'core/fonts/templates/select-active.tpl' );
 		}
 
 		private function isInActiveFont( $fonts, $name ) {
@@ -702,21 +705,11 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 			die();
 		}
 
-		public function ajaxUsingFont() {
-			$nonce = $_REQUEST['_nonce'];
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
-				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
-				die();
-			}
-
-			$font_data           = $_POST['font_data'];
-			$font_data['family'] = wp_unslash( $font_data['family'] );
-
+		private function usingFont($font_data) {
 			$options = $this->getActiveFonts();
 			foreach ( $options as $font ) {
 				if ( $font['family'] == $font_data['family'] ) {
-					wp_send_json_error( esc_html__( 'Fonts already exists!', 'smart-framework' ) );
-					die();
+					return false;
 				}
 			}
 
@@ -733,6 +726,25 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 			$options[]                     = $font_data;
 
 			$this->updateActiveFonts( $options );
+
+			return true;
+		}
+
+		public function ajaxUsingFont() {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
+				die();
+			}
+
+			$font_data           = $_POST['font_data'];
+			$font_data['family'] = wp_unslash( $font_data['family'] );
+
+			if (!$this->usingFont($font_data)) {
+				wp_send_json_error( esc_html__( 'Fonts already exists!', 'smart-framework' ) );
+				die();
+			}
+
 			wp_send_json_success( $font_data );
 			die();
 		}
@@ -796,6 +808,119 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 			$this->updateActiveFonts( $options );
 			wp_send_json_success( esc_html__( 'Save Done!', 'smart-framework' ) );
 			die();
+		}
+
+		public function ajaxChangeFont() {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
+				die();
+			}
+
+			$font_data           = $_POST['font_data'];
+			$font_data['family'] = wp_unslash( $font_data['family'] );
+
+			$from_font = $_POST['from_font'];
+			$to_font = $_POST['to_font'];
+
+			$this->usingFont($font_data);
+
+			// Replace Font in theme options
+			$this->replace_font_in_theme_options($from_font, $to_font);
+
+			// Replace Font for elementor data
+			$this->replace_font_for_elementor_data($from_font, $to_font);
+
+			// Replace Font for VC Builder
+			$this->replace_font_for_vc($from_font, $to_font);
+
+			wp_send_json_success( $font_data );
+			die();
+		}
+
+		private function replace_font_in_theme_options($from_font, $to_font) {
+			$options_keys = apply_filters('gsf_replace_font_option_keys', array(
+				'g5core_typography_options',
+				'g5core_header_options'
+			));
+
+			$preset_prefix = 'gsf_preset_options_keys_';
+
+			$keys = array();
+
+			foreach ($options_keys as $key) {
+				$opt_keys = get_option($preset_prefix . $key, array());
+
+				if (is_array($opt_keys)) {
+					$keys = array_merge($keys, array_keys($opt_keys));
+				}
+			}
+
+			$options_keys = array_merge($options_keys, $keys);
+
+			foreach ($options_keys as $key) {
+				$opt = get_option($key, array());
+				if (!empty($opt)) {
+					$this->replace_font_recursive($opt, $from_font, $to_font);
+
+					update_option($key, $opt);
+				}
+			}
+
+		}
+
+		private function replace_font_recursive(&$data, $from_font, $to_font) {
+			foreach ($data as $key => &$value) {
+				if (is_array($value)) {
+					$this->replace_font_recursive($value, $from_font, $to_font);
+				}
+				else if (($key === 'font_family') && ($value === $from_font)) {
+					$value = $to_font;
+				}
+				elseif (g5core_str_ends_with($key, 'typography_font_family') && ($value === $from_font)) {
+					$value = $to_font;
+				}
+			}
+		}
+
+		private function replace_font_for_elementor_data($from_font, $to_font) {
+			global $wpdb;
+			$elm_data = $wpdb->get_results($wpdb->prepare("SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_elementor_data' AND meta_value LIKE %s", '%' . $wpdb->esc_like($from_font)  . '%'));
+
+			foreach ($elm_data as $row) {
+				$data = json_decode($row->meta_value, true);
+				if (!empty($data)) {
+					$this->replace_font_recursive($data, $from_font, $to_font);
+				}
+
+				$wpdb->update($wpdb->postmeta, array(
+					'meta_value' => json_encode($data)
+				), array(
+					'meta_id' => $row->meta_id
+				));
+			}
+
+			if (class_exists('Elementor\Plugin') && (count($elm_data) > 0)) {
+				Elementor\Plugin::$instance->files_manager->clear_cache();
+			}
+		}
+
+		private function replace_font_for_vc($from_font, $to_font) {
+			$from_font = urlencode($from_font);
+			$to_font = urlencode($to_font);
+
+			global $wpdb;
+			$posts_data = $wpdb->get_results($wpdb->prepare("SELECT ID, post_content FROM {$wpdb->posts} WHERE post_content LIKE %s", '%' . $wpdb->esc_like($from_font)  . '%'));
+
+			foreach ($posts_data as $row) {
+				$row->post_content = str_replace('%22font_family%22%3A%22' . $from_font . '%22', '%22font_family%22%3A%22' . $to_font . '%22', $row->post_content);
+
+				$wpdb->update($wpdb->posts, array(
+					'post_content' => $row->post_content
+				), array(
+					'ID' => $row->ID
+				));
+			}
 		}
 	}
 }
