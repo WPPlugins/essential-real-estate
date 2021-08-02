@@ -215,7 +215,7 @@
                         elem.parent().find('.select2-container').addClass(errorClass).removeClass(validClass);
                     } else {
                         elem.addClass(errorClass).removeClass(validClass);
-                        //elem.closest('.form-group').addClass(errorClass);
+                        elem.closest('.form-group').addClass(errorClass);
                     }
                 },
                 unhighlight: function (element, errorClass, validClass) {
@@ -224,7 +224,7 @@
                         elem.parent().find('.select2-container').removeClass(errorClass).addClass(validClass);
                     } else {
                         elem.removeClass(errorClass).addClass(validClass);
-                        //elem.closest('.form-group').removeClass(errorClass).addClass(validClass);
+                        elem.closest('.form-group').removeClass(errorClass).addClass(validClass);
                     }
                 },
                 rules: {
@@ -233,7 +233,7 @@
                     },
                     property_price_short: {
                         required: this.checkFieldRequired(property_price_short),
-                       // number: true
+                        number: true
                     },
                     'property_type[]': {
                         required: this.checkFieldRequired(property_type)

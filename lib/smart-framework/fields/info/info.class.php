@@ -48,8 +48,8 @@ if (!class_exists('GSF_Field_Info')) {
 			$field_classes[] = 'gsf-field-' . $this->getType();
 			$field_classes[] = 'gsf-layout-' . $this->getLayout();
 			?>
-			<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)); ?>">
-				<div class="<?php echo esc_attr(join(' ', $class_inner)) ?>">
+			<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
+				<div class="<?php echo join(' ', $class_inner) ?>">
 					<div class="gsf-info-content">
 						<?php if (isset($this->_setting['icon'])): ?>
 							<span class="gsf-info-content-icon dashicons <?php echo esc_attr($icon); ?>"></span>

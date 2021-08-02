@@ -39,7 +39,7 @@ if (!class_exists('GSF_Field_Image')) {
 				</div>
 				<div class="gsf-image-info">
 					<input data-field-control="" type="text"
-					       class="gsf-image-url" placeholder="<?php esc_attr_e('No image', 'smart-framework'); ?>"
+					       class="gsf-image-url" placeholder="<?php esc_html_e('No image', 'smart-framework'); ?>"
 					       name="<?php $this->theInputName(); ?>[url]"
 					       value="<?php echo esc_url($field_value['url']); ?>"/>
 					<button type="button" class="button gsf-image-choose-image"><?php esc_html_e('Choose Image', 'smart-framework'); ?></button>

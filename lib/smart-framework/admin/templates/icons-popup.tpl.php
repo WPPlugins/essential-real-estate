@@ -3,7 +3,7 @@
 		<div class="gsf-popup-icon-content">
 			<div class="gsf-popup-icon-left">
 				<div class="gsf-popup-icon-search">
-					<input type="text" placeholder="<?php esc_attr_e('Search Icon...', 'smart-framework'); ?>"/>
+					<input type="text" placeholder="<?php esc_html_e('Search Icon...', 'smart-framework'); ?>"/>
 				</div>
 				<div class="gsf-popup-icon-font">
 					<select>
@@ -38,8 +38,8 @@
 					<# _.each(data, function(item, fontId) { #>
 						<div class="gsf-popup-icon-group-section" data-font-id="{{fontId}}">
 							<h4 class="gsf-popup-icon-group-title"
-							    data-msg-all="<?php esc_attr_e('All Icons', 'smart-framework'); ?>"
-							    data-msg-search="<?php esc_attr_e('Search result for "{0}"', 'smart-framework'); ?>"><?php esc_html_e('All Icons', 'smart-framework'); ?></h4>
+							    data-msg-all="<?php esc_html_e('All Icons', 'smart-framework'); ?>"
+							    data-msg-search="<?php esc_html_e('Search result for "{0}"', 'smart-framework'); ?>"><?php esc_html_e('All Icons', 'smart-framework'); ?></h4>
 							<ul>
 								<# for (var icon in item.icons) { #>
 									<li data-group="{{item.icons[icon]}}" title="{{icon}}"><i class="{{icon}}"></i></li>

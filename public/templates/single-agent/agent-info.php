@@ -22,7 +22,6 @@ $agent_website_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_web
 $agent_facebook_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_facebook_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_facebook_url'][0] : '';
 $agent_twitter_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_twitter_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_twitter_url'][0] : '';
 $agent_linkedin_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_linkedin_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_linkedin_url'][0] : '';
-$agent_tiktok_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_tiktok_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_tiktok_url'][0] : '';
 $agent_pinterest_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_pinterest_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_pinterest_url'][0] : '';
 $agent_instagram_url = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_instagram_url']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_instagram_url'][0] : '';
 $agent_skype = isset($agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_skype']) ? $agent_post_meta_data[ERE_METABOX_PREFIX . 'agent_skype'][0] : '';
@@ -39,7 +38,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
 
 ?>
 
-<div class="single-agent-element agent-single ere_single-agent-info ere__single-agent-element">
+<div class="single-agent-element agent-single">
     <div class="agent-single-inner row">
         <?php
         $avatar_id = get_post_thumbnail_id($agent_id);
@@ -79,7 +78,7 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
             }
         }
         ?>
-        <div class="ere__single-agent-avatar agent-avatar text-center col-lg-3">
+        <div class="agent-avatar text-center col-md-3 col-sm-12">
             <img width="<?php echo esc_attr($width) ?>"
                  height="<?php echo esc_attr($height) ?>"
                  src="<?php echo esc_url($avatar_src) ?>"
@@ -87,80 +86,71 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
                  alt="<?php echo esc_attr($agent_name) ?>"
                  title="<?php echo esc_attr($agent_name) ?>">
             <?php if ($total_property > 0): ?>
-                <?php
-                    $property_archive_link = get_post_type_archive_link('property');
-                    $agent_property_link = add_query_arg('agent_id',$agent_id,$property_archive_link);
-                ?>
                 <a class="btn btn-primary btn-block"
-                   href="<?php echo esc_url($agent_property_link); ?>"
+                   href="<?php echo get_post_type_archive_link('property'); ?>?agent_id=<?php echo esc_attr($agent_id); ?>"
                    title="<?php echo esc_attr($agent_name) ?>"><?php esc_html_e('View All Properties', 'essential-real-estate'); ?></a>
             <?php endif; ?>
         </div>
-        <div class="agent-content col-lg-5">
+        <div class="agent-content col-md-5 col-sm-12">
             <div class="agent-content-top">
                 <?php if (!empty($agent_name)): ?>
-                    <h2 class="ere__single-agent-title agent-title"><?php echo esc_html($agent_name) ?></h2>
+                    <h2 class="agent-title"><?php echo esc_html($agent_name) ?></h2>
                 <?php endif; ?>
-                <div class="ere__single-agent-social agent-social">
+                <div class="agent-social">
                     <?php if (!empty($agent_facebook_url)): ?>
-                        <a title="<?php echo esc_attr__('Facebook','essential-real-estate') ?>" href="<?php echo esc_url($agent_facebook_url); ?>">
+                        <a title="Facebook" href="<?php echo esc_url($agent_facebook_url); ?>">
                             <i class="fa fa-facebook"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($agent_twitter_url)): ?>
-                        <a title="<?php echo esc_attr__('Twitter','essential-real-estate') ?>" href="<?php echo esc_url($agent_twitter_url); ?>">
-                            <i class="fa-brands fa-x-twitter"></i>
+                        <a title="Twitter" href="<?php echo esc_url($agent_twitter_url); ?>">
+                            <i class="fa fa-twitter"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($email)): ?>
-                        <a title="<?php echo esc_attr__('Email','essential-real-estate') ?>" href="mailto:<?php echo esc_attr($email); ?>">
+                        <a title="Email" href="mailto:<?php echo esc_attr($email); ?>">
                             <i class="fa fa-envelope"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($agent_skype)): ?>
-                        <a title="<?php echo esc_attr__('Skype','essential-real-estate') ?>" href="skype:<?php echo esc_url($agent_skype); ?>?call">
+                        <a title="Skype" href="skype:<?php echo esc_url($agent_skype); ?>?call">
                             <i class="fa fa-skype"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($agent_linkedin_url)): ?>
-                        <a title="<?php echo esc_attr__('Linkedin','essential-real-estate') ?>" href="<?php echo esc_url($agent_linkedin_url); ?>">
+                        <a title="Linkedin" href="<?php echo esc_url($agent_linkedin_url); ?>">
                             <i class="fa fa-linkedin"></i>
                         </a>
                     <?php endif; ?>
-                    <?php if (!empty($agent_tiktok_url)): ?>
-                        <a title="<?php echo esc_attr__('Tiktok','essential-real-estate') ?>" href="<?php echo esc_url($agent_tiktok_url); ?>">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                    <?php endif; ?>
                     <?php if (!empty($agent_pinterest_url)): ?>
-                        <a title="<?php echo esc_attr__('Pinterest','essential-real-estate') ?>" href="<?php echo esc_url($agent_pinterest_url); ?>">
+                        <a title="Pinterest" href="<?php echo esc_url($agent_pinterest_url); ?>">
                             <i class="fa fa-pinterest"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($agent_instagram_url)): ?>
-                        <a title="<?php echo esc_attr__('Instagram','essential-real-estate') ?>" href="<?php echo esc_url($agent_instagram_url); ?>">
+                        <a title="Instagram" href="<?php echo esc_url($agent_instagram_url); ?>">
                             <i class="fa fa-instagram"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($agent_youtube_url)): ?>
-                        <a title="<?php echo esc_attr__('Youtube','essential-real-estate') ?>" href="<?php echo esc_url($agent_youtube_url); ?>">
+                        <a title="Youtube" href="<?php echo esc_url($agent_youtube_url); ?>">
                             <i class="fa fa-youtube-play"></i>
                         </a>
                     <?php endif; ?>
                     <?php if (!empty($agent_vimeo_url)): ?>
-                        <a title="<?php echo esc_attr__('Vimeo','essential-real-estate') ?>" href="<?php echo esc_url($agent_vimeo_url); ?>">
+                        <a title="Vimeo" href="<?php echo esc_url($agent_vimeo_url); ?>">
                             <i class="fa fa-vimeo"></i>
                         </a>
                     <?php endif; ?>
                 </div>
                 <?php if (!empty($agent_position)): ?>
-                    <span class="ere__single-agent-position agent-position"><?php echo esc_html($agent_position) ?></span>
+                    <span class="agent-position"><?php echo esc_html($agent_position) ?></span>
                 <?php endif; ?>
-                <span class="ere__single-agent-number-property agent-number-property">
-					<?php /* translators: %s: Number of property agent. */ echo wp_kses_post(sprintf(_n('%s property', '%s properties', $total_property, 'essential-real-estate'), ere_get_format_number($total_property))); ?>
+                <span class="agent-number-property">
+					<?php printf(_n('%s property', '%s properties', $total_property, 'essential-real-estate'), ere_get_format_number($total_property)); ?>
 				</span>
             </div>
-            <div class="ere__single-agent-contact-info agent-contact agent-info">
+            <div class="agent-contact agent-info">
                 <?php if (!empty($agent_office_address)): ?>
                     <div><i class="fa fa-map-marker"></i><strong><?php esc_html_e('Address:', 'essential-real-estate'); ?></strong>
 							<span><?php echo esc_html($agent_office_address) ?></span>
@@ -190,9 +180,20 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
                     </div>
                 <?php endif; ?>
                 <hr class="mg-top-20">
-                <?php the_terms($agent_id,'agency','<div class="ere__single-agent-agency agent-agency"><strong>'. esc_html__('Agency:', 'essential-real-estate') .'</strong> ','','</div>'); ?>
-
                 <?php
+                $agencies =  wp_get_post_terms( $agent_id, 'agency');
+                if(count($agencies)>0){?>
+                <div class="agent-agency">
+                    <strong><?php esc_html_e('Agency:', 'essential-real-estate'); ?></strong>
+                <?php
+                foreach ($agencies as $agency)
+                {
+                    echo '<a href="' . esc_url( get_category_link( $agency->term_id ) ) . '">' . esc_html( $agency->name ) . '</a>';
+                }
+                ?>
+                </div>
+                <?php
+                }
                 if (!empty($agent_company)): ?>
                     <div>
                         <strong><?php esc_html_e('Company:', 'essential-real-estate'); ?></strong>
@@ -219,12 +220,55 @@ $total_property = $ere_property->get_total_properties_by_user($agent_id, $agent_
                 <?php endif; ?>
             </div>
         </div>
-        <div class="ere__single-agent-contact-form contact-agent col-lg-4">
-            <?php ere_template_single_agent_contact_form(); ?>
+        <div class="contact-agent col-md-4 col-sm-12">
+            <div class="ere-heading-style2 contact-agent-title">
+                <h2><?php esc_html_e('Contact', 'essential-real-estate'); ?></h2>
+            </div>
+            <form action="#" method="POST" id="contact-agent-form">
+                <input type="hidden" name="target_email" value="<?php echo esc_attr($email); ?>">
+
+                <div class="form-group">
+                    <input class="form-control" name="sender_name" type="text"
+                           placeholder="<?php esc_attr_e('Full Name', 'essential-real-estate'); ?> *">
+
+                    <div
+                        class="hidden name-error form-error"><?php esc_html_e('Please enter your Name!', 'essential-real-estate'); ?></div>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" name="sender_phone" type="text"
+                           placeholder="<?php esc_attr_e('Phone Number', 'essential-real-estate'); ?> *">
+
+                    <div
+                        class="hidden phone-error form-error"><?php esc_html_e('Please enter your Phone!', 'essential-real-estate'); ?></div>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" name="sender_email" type="email"
+                           placeholder="<?php esc_attr_e('Email Address', 'essential-real-estate'); ?> *">
+
+                    <div class="hidden email-error form-error"
+                         data-not-valid="<?php esc_attr_e('Your Email address is not Valid!', 'essential-real-estate') ?>"
+                         data-error="<?php esc_attr_e('Please enter your Email!', 'essential-real-estate') ?>"><?php esc_html_e('Please enter your Email!', 'essential-real-estate'); ?></div>
+                </div>
+                <div class="form-group">
+						<textarea class="form-control" name="sender_msg" rows="5"
+                                  placeholder="<?php esc_attr_e('Message', 'essential-real-estate'); ?> *"></textarea>
+
+                    <div
+                        class="hidden message-error form-error"><?php esc_html_e('Please enter your Message!', 'essential-real-estate'); ?></div>
+                </div>
+                <?php wp_nonce_field('ere_contact_agent_ajax_nonce', 'ere_security_contact_agent'); ?>
+                <input type="hidden" name="action" id="contact_agent_action" value="ere_contact_agent_ajax">
+                <?php if (ere_enable_captcha('contact_agent')) {
+                    do_action('ere_generate_form_recaptcha');
+                } ?>
+                <button type="submit"
+                        class="agent-contact-btn btn btn-block"><?php esc_html_e('Submit Request', 'essential-real-estate'); ?></button>
+                <div class="form-messages"></div>
+            </form>
         </div>
     </div>
     <?php if (!empty($agent_description)): ?>
-        <div class="ere__single-agent-description agent-description">
+        <div class="agent-description">
             <?php echo wp_kses_post($agent_description) ?>
         </div>
     <?php endif; ?>

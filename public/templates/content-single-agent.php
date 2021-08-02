@@ -1,7 +1,15 @@
 <?php
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 17/01/2017
+ * Time: 10:41 AM
+ */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
+$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+wp_print_styles( ERE_PLUGIN_PREFIX . 'single-agent');
 global $post;
 ?>
 <div id="agent-<?php the_ID(); ?>" <?php post_class('ere-agent-single-wrap ere-agent-single'); ?>>

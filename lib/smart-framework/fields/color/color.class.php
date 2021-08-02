@@ -33,13 +33,13 @@ if (!class_exists('GSF_Field_Color')) {
 			?>
 			<div class="gsf-field-color-inner">
 				<input data-field-control=""
-					<?php GSF()->helper()->render_attr_iff($alpha, 'data-field-no-change', 'true'); ?>
-					<?php GSF()->helper()->render_attr_iff($alpha, 'data-alpha', 'true'); ?>
-                       type="text"
-                       maxlength="<?php echo esc_attr($validate['maxlength']); ?>"
-                       pattern="<?php echo esc_attr($validate['pattern']); ?>"
-                       name="<?php $this->theInputName(); ?>"
-                       value="<?php echo esc_attr($field_value); ?>"/>
+				       <?php echo ($alpha ? 'data-field-no-change="true"' : ''); ?>
+				       type="text"
+				       maxlength="<?php echo esc_attr($validate['maxlength']); ?>"
+				       pattern="<?php echo esc_attr($validate['pattern']); ?>"
+					<?php echo($alpha ? 'data-alpha="true"' : ''); ?>
+				       name="<?php $this->theInputName(); ?>"
+				       value="<?php echo esc_attr($field_value); ?>"/>
 			</div>
 		<?php
 		}

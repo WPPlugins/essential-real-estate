@@ -1,6 +1,32 @@
 .clearfix {
 	clear: both;
 }
+#ere-input-shortcode {
+	width: 910px;
+	position: relative;
+	margin: 55px auto 20px auto;
+	padding: 20px 20px 40px;
+	min-height: 500px;
+	height: auto;
+	background-color: #f8f8f8;
+	border-radius: 2px;
+	-moz-border-radius: 2px;
+	-webkit-border-radius: 2px;
+	box-shadow: 0 0 26px rgba(0, 0, 0, 0.4);
+	-moz-box-shadow: 0 0 26px rgba(0, 0, 0, 0.4);
+	-webkit-box-shadow: 0 0 26px rgba(0, 0, 0, 0.4);
+	-o-box-shadow: 0 0 26px rgba(0, 0, 0, 0.4);
+}
+
+#ere-sc-header {
+	padding: 40px 20px;
+	text-shadow: none!important;
+	margin: -20px -20px 0 -20px;
+	background-color: #eee;
+	border-radius: 2px 2px 0 0;
+	-moz-border-radius: 2px 2px 0 0;
+	-webkit-border-radius: 2px 2px 0 0;
+}
 
 #ere-input-shortcode .label {
 	display: inline-block;
@@ -14,7 +40,6 @@
 	width: 69%;
 	float: right;
 }
-
 #ere-input-shortcode .two-option-wrap {
 	border-bottom: 1px solid #e5e5e5;
 	width: 100%;
@@ -108,17 +133,6 @@
 	#ere-input-shortcode {
 		width: auto;
 	}
-}
-#ere-sc-header .chosen-container {
-	margin-bottom: 0;
-}
-#ere-sc-header strong {
-	width: 180px;
-	flex: 0 0 180px;
-}
-#ere-sc-header select,
-#ere-sc-header .selectize-control {
-	flex: 1 1 auto;
 }
 
 @media (max-width: 767px) {

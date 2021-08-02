@@ -177,7 +177,8 @@ if (!class_exists('ERE_Updater')) {
 						$property_rating[3] = 0;
 						$property_rating[4] = 0;
 						$property_rating[5] = 0;
-						$get_comments = $wpdb->get_results($wpdb->prepare("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = %d AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID AND comment.comment_approved = 1",$post_id));
+						$comments_query = $wpdb->prepare("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = %d AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID AND comment.comment_approved = 1",$post_id);
+						$get_comments = $wpdb->get_results($comments_query);
 						if (!is_null($get_comments)) {
 							foreach ($get_comments as $comment) {
 								$property_rating[$comment->meta_value]++;
@@ -186,37 +187,6 @@ if (!class_exists('ERE_Updater')) {
 						update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_rating', $property_rating);
 					endwhile;
 				endif;
-				wp_reset_postdata();
-				update_option('ere_version', ERE_PLUGIN_VER);
-			}
-
-			if (version_compare( $ere_pre_version, '3.7.4', '<' )) {
-				$args = array(
-					'post_type' => 'property',
-					'posts_per_page' => -1
-				);
-				$properties = new WP_Query($args);
-				if ($properties->have_posts()) {
-					while ($properties->have_posts()): $properties->the_post();
-						$post_id = get_the_ID();
-						$property_price_short = ere_format_decimal(get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', true));
-						if (!empty($property_price_short)) {
-							$property_price_unit = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
-							if (!empty($property_price_short) && is_numeric($property_price_short)) {
-								if (!empty($property_price_unit) && is_numeric($property_price_unit) && intval($property_price_unit)>1) {
-									$property_price=doubleval($property_price_short)*intval($property_price_unit);
-								}
-								else
-								{
-									$property_price=doubleval($property_price_short);
-								}
-								update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', $property_price_short);
-								update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
-							}
-						}
-					endwhile;
-				}
-
 				wp_reset_postdata();
 				update_option('ere_version', ERE_PLUGIN_VER);
 			}

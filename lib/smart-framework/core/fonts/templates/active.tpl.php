@@ -1,6 +1,6 @@
 <script type="text/html" id="tmpl-gsf-active-fonts">
     <div class="gsf-font-active-container" id="active_fonts" style="display: block">
-        <form action="<?php echo esc_url(wp_nonce_url(admin_url('admin-ajax.php?action=gsf_save_active_font'), 'gsf_font_management', '_nonce')) ?>" method="post">
+        <form action="<?php echo admin_url('admin-ajax.php?action=gsf_save_active_font&_nonce=' . GSF()->helper()->getNonceValue()); ?>" method="post">
             <div class="gsf-font-active-items">
                 <# _.each(data.fonts.items, function(item, index) { console.log(item); #>
                     <div class="gsf-font-active-item" data-name="{{item.family}}">
@@ -11,7 +11,7 @@
 	                           title="<?php echo esc_attr__('Replace Font', 'smart-framework') ?>">
 		                        <i class="dashicons dashicons-randomize"></i>
 	                        </a>
-                            <a href="#" class="gsf-font-active-item-remove" title="<?php esc_attr_e('Remove font!', 'smart-framework'); ?>">
+                            <a href="#" class="gsf-font-active-item-remove" title="<?php esc_html_e('Remove font!', 'smart-framework'); ?>">
                                 <i class="dashicons dashicons-no-alt"></i>
                             </a>
                         </div>

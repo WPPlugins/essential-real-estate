@@ -48,11 +48,6 @@ if (!class_exists('GSF_Field_Typography')) {
 
 				array_push($list_font_available, $font['family']);
 			}
-			foreach ($current_font['variants'] as $k => $v) {
-				if (strtolower($v)=== 'regular') {
-					$current_font['variants'][$k] = '400';
-				}
-			}
 			?>
 			<div class="gsf-field-typography-inner gsf-clearfix">
 				<div class="gsf-typography-field gsf-typography-family">
@@ -64,7 +59,7 @@ if (!class_exists('GSF_Field_Typography')) {
 						<?php if (!in_array($field_value['font_family'], $list_font_available)): ?>
 							<option value="<?php echo esc_attr($field_value['font_family']); ?>">
 								<?php echo esc_html($field_value['font_family']) ?>
-								<?php echo esc_html__('(Not activated)', 'smart-framework') ?></option>
+								<?php echo esc_attr__('(Not activated)', 'smart-framework') ?></option>
 						<?php endif; ?>
 						<?php foreach ($fonts_active as $font): ?>
 							<option value="<?php echo esc_attr($font['family']); ?>"
@@ -163,7 +158,7 @@ if (!class_exists('GSF_Field_Typography')) {
 				<?php if (isset($this->_setting['line_height']) && $this->_setting['line_height']): ?>
                     <div class="gsf-typography-field">
                         <div class="gsf-typography-label"><?php esc_html_e('Line Height', 'smart-framework'); ?></div>
-                        <input data-field-control="" name="<?php $this->theInputName(); ?>[line_height]" type="number"  step="0.001"
+                        <input data-field-control="" name="<?php $this->theInputName(); ?>[line_height]" type="number"  step="<?php echo esc_attr(0.01); ?>"
                                class="gsf-typography-line-height-value" value="<?php echo esc_attr($field_value['line_height']); ?>"/>
                     </div>
 				<?php endif;?>
@@ -171,7 +166,7 @@ if (!class_exists('GSF_Field_Typography')) {
 				<?php if (isset($this->_setting['letter_spacing']) && $this->_setting['letter_spacing']): ?>
                     <div class="gsf-typography-field">
                         <div class="gsf-typography-label"><?php esc_html_e('Letter Spacing', 'smart-framework'); ?></div>
-                        <input data-field-control="" name="<?php $this->theInputName(); ?>[letter_spacing]" type="number"  step="0.001"
+                        <input data-field-control="" name="<?php $this->theInputName(); ?>[letter_spacing]" type="number"  step="<?php echo esc_attr(0.01); ?>"
                                class="gsf-typography-letter-spacing-value" value="<?php echo esc_attr($field_value['letter_spacing']); ?>"/>
                     </div>
 				<?php endif;?>
@@ -198,14 +193,14 @@ if (!class_exists('GSF_Field_Typography')) {
                         <div class="gsf-typography-label"><?php esc_html_e('Color', 'smart-framework'); ?></div>
 
                         <input class="gsf-typography-color"
-                               data-field-control=""
+                                data-field-control=""
+		                    <?php echo ($alpha ? 'data-field-no-change="true"' : ''); ?>
                                type="text"
                                maxlength="<?php echo esc_attr($validate['maxlength']); ?>"
                                pattern="<?php echo esc_attr($validate['pattern']); ?>"
+		                    <?php echo($alpha ? 'data-alpha="true"' : ''); ?>
                                name="<?php $this->theInputName(); ?>[color]"
-                               value="<?php echo esc_attr($field_value['color']); ?>"
-	                        <?php GSF()->helper()->render_attr_iff($alpha, 'data-field-no-change', 'true'); ?>
-	                        <?php GSF()->helper()->render_attr_iff($alpha, 'data-alpha', 'true'); ?> />
+                               value="<?php echo esc_attr($field_value['color']); ?>"/>
                     </div>
 				<?php endif;?>
 

@@ -14,7 +14,6 @@ if (!class_exists('ERE_Shortcode_Property_Carousel')) {
 		 */
 		public static function output( $atts )
 		{
-
 			return ere_get_template_html('shortcodes/property-carousel/property-carousel.php', array('atts' => $atts));
 		}
 	}

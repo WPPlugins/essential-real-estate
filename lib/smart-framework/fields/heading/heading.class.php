@@ -20,8 +20,8 @@ if (!class_exists('GSF_Field_Heading')) {
 			$field_classes = array('gsf-field');
 			$field_classes[] = 'gsf-field-' . $this->getType();
 			?>
-			<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)); ?>">
-				<div class="<?php echo esc_attr(join(' ', $class_inner)) ?>">
+			<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
+				<div class="<?php echo join(' ', $class_inner) ?>">
 					<div class="gsf-heading-content">
 						<?php if (!empty($title)): ?>
 							<h3><?php echo wp_kses_post($title); ?></h3>

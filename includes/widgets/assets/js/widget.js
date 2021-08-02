@@ -1,23 +1,23 @@
 (function($){
 	"use strict";
-	var ERE_Widget = {
+	var G5Plus_Widget = {
 		init: function(){
 			this.event();
 			this.widget_select2();
 		},
 		event: function(){
-			$(document).on('widget-added', ERE_Widget.widget_select2);
-			$(document).on('widget-updated', ERE_Widget.widget_select2);
+			$(document).on('widget-added', G5Plus_Widget.widget_select2);
+			$(document).on('widget-updated', G5Plus_Widget.widget_select2);
 		},
 		widget_select2: function(event, widget){
 			if (typeof (widget) == "undefined") {
 				$('#widgets-right select.widget-select2:not(.select2-ready)').each(function(){
-					ERE_Widget.widget_select2_item(this);
+					G5Plus_Widget.widget_select2_item(this);
 				});
 			}
 			else {
 				$('select.widget-select2:not(.select2-ready)', widget).each(function(){
-					ERE_Widget.widget_select2_item(this);
+					G5Plus_Widget.widget_select2_item(this);
 				});
 			}
 		},
@@ -67,6 +67,6 @@
 	};
 
 	$(document).ready(function(){
-		ERE_Widget.init();
+		G5Plus_Widget.init();
 	});
 })(jQuery);
