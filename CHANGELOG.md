@@ -1,10 +1,13 @@
 Changelog
 =========
+### 3.6.7 - August 03, 2021
+* Fix widget "ERE Listing Property Taxonomy" for WordPress 5.8
+
 ### 3.6.6 - August 02, 2021
 * Fix change font
 
 ### 3.6.5 - June 29, 2021
-* Compatible with WooCommerce 5.8
+* Compatible with WordPress 5.8
 
 ### 3.6.4 - June 16, 2021
 * Fix translation addition fields width wpml in backend

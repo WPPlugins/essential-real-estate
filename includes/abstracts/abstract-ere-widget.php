@@ -232,7 +232,7 @@ abstract class ERE_Widget extends WP_Widget {
 
 				case 'checkbox' :
 					?>
-					<p>
+					<p class="ere-widget-checkbox-field">
 						<input class="checkbox <?php echo esc_attr( $class ); ?>" id="<?php echo esc_attr( $this->get_field_id( $key ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( $key ) ); ?>" type="checkbox" value="1" <?php checked( $value, 1 ); ?> />
 						<label for="<?php echo esc_attr($this->get_field_id( $key )); ?>"><?php echo esc_html($setting['label']); ?></label>
 					</p>

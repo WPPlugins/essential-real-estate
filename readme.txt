@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.8
-Stable tag: 3.6.6
+Stable tag: 3.6.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,11 +100,14 @@ Yes! it's always will be free.
 
 == Changelog ==
 
+= 3.6.7 =
+* Fix widget "ERE Listing Property Taxonomy" for WordPress 5.8
+
 = 3.6.6 =
 *  Fix change font
 
 = 3.6.5 =
-*  Compatible with WooCommerce 5.8
+*  Compatible with WordPress 5.8
 
 = 3.6.4 =
 * Fix translation addition fields width wpml in backend
