@@ -702,6 +702,9 @@
 	background-clip: border-box;
 }
 @media (min-width: 768px) {
+	.ere-property.property-zigzac .property-element-inline {
+		display: none;
+	}
 	.ere-property.property-zigzac .property-image,
 	.ere-property.property-zigzac .property-item-content {
 		width: 50%;

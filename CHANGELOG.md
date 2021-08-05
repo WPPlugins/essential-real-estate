@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.6.8 - August 05, 2021
+* Update shortcode property, property carousel
+
 ### 3.6.7 - August 03, 2021
 * Fix widget "ERE Listing Property Taxonomy" for WordPress 5.8
 

@@ -177,6 +177,7 @@
 			$sliderMain.owlCarousel({
 				items: 1,
 				nav: false,
+				navElement : 'div',
 				dots:false,
 				loop: false,
 				smartSpeed: 500,
@@ -188,6 +189,7 @@
 			}).owlCarousel({
 				items : 1,
 				nav:true,
+				navElement : 'div',
 				navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
 				dots: false,
 				rtl: isRTL,

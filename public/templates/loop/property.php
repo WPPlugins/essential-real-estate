@@ -2,6 +2,8 @@
 /**
  * @var $custom_property_image_size
  * @var $property_item_class
+ * @var $property_image_class
+ * @var $property_item_content_class
  */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
@@ -99,10 +101,23 @@ if($property_featured)
 {
     $property_item_class[] = 'ere-property-featured';
 }
+if (!isset($property_image_class)) {
+	$property_image_class = array();
+}
+$property_image_class[] = 'property-image';
+
+
+if (!isset($property_item_content_class)) {
+	$property_item_content_class = array();
+}
+
+$property_item_content_class[] = 'property-item-content';
+
+
 ?>
 <div class="<?php echo join(' ', $property_item_class); ?>">
     <div class="property-inner">
-        <div class="property-image">
+        <div class="<?php echo join(' ', $property_image_class); ?>">
                 <img width="<?php echo esc_attr($width) ?>"
                      height="<?php echo esc_attr($height) ?>"
                      src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt="<?php the_title(); ?>"
@@ -161,7 +176,7 @@ if($property_featured)
                 <?php endif; ?>
 
         </div>
-        <div class="property-item-content">
+        <div class="<?php echo join(' ', $property_item_content_class); ?>">
             <div class="property-heading">
                 <h2 class="property-title"><a href="<?php echo esc_url($property_link); ?>"
                                                     title="<?php the_title(); ?>"><?php the_title() ?></a>

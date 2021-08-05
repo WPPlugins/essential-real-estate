@@ -52,7 +52,7 @@ if (!class_exists('ERE_Template_Hooks')) {
             $this->loader->add_action('ere_archive_property_before_main_content', $this, 'archive_property_search', 10);
             $this->loader->add_action('ere_archive_property_heading', $this, 'archive_property_heading', 10, 4);
             $this->loader->add_action('ere_archive_property_action', $this, 'archive_property_action', 10, 1);
-            $this->loader->add_action('ere_loop_property', $this, 'loop_property', 10, 2);
+            $this->loader->add_action('ere_loop_property', $this, 'loop_property', 10, 4);
             //Advanced Search
             $this->loader->add_action('ere_advanced_search_before_main_content', $this, 'advanced_property_search', 10);
             //Archive Agent
@@ -229,10 +229,17 @@ if (!class_exists('ERE_Template_Hooks')) {
          * loop_property
          * @param $property_item_class
          * @param $custom_property_image_size
+         * @param $property_image_class
+         * @param $property_item_content_class
          */
-        public function loop_property($property_item_class, $custom_property_image_size)
+        public function loop_property($property_item_class, $custom_property_image_size, $property_image_class, $property_item_content_class)
         {
-            ere_get_template('loop/property.php', array('property_item_class' => $property_item_class, 'custom_property_image_size' => $custom_property_image_size));
+            ere_get_template('loop/property.php', array(
+            	'property_item_class' => $property_item_class,
+	            'custom_property_image_size' => $custom_property_image_size,
+	            'property_image_class' => $property_image_class,
+	            'property_item_content_class' => $property_item_content_class
+            ));
         }
 
         /**
