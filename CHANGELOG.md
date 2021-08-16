@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.6.9 - August 16, 2021
+* Fix order by menu order when show property featured top list
+
 ### 3.6.8 - August 05, 2021
 * Update shortcode property, property carousel
 
