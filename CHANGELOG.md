@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.0 - September 30, 2021
+* Fix redirect loop when login page same home page
+
 ### 3.6.9 - August 16, 2021
 * Fix order by menu order when show property featured top list
 

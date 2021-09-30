@@ -314,20 +314,28 @@ if (!class_exists('ERE_Login_Register')) {
 
         }
 
-        public function redirect_is_login() {
-        	if (is_user_logged_in()) {
-		        $login_page_id = ere_get_page_id('login');
-		        $register_page_id = ere_get_page_id('register');
-        		if ((($login_page_id > 0) && is_page($login_page_id)) || (($register_page_id > 0) && is_page($register_page_id)) ) {
-        			$redirect_url = ere_get_permalink( 'my_profile' );
-        			if ($redirect_url === false) {
-				        $redirect_url = home_url('/');
-			        }
-			        $redirect_url = apply_filters('ere_redirect_url_is_login',$redirect_url);
-        			wp_safe_redirect($redirect_url);
-		        }
-	        }
-        }
+	    public function redirect_is_login() {
+		    if (is_user_logged_in()) {
+			    $login_page_id = ere_get_page_id('login');
+			    $register_page_id = ere_get_page_id('register');
+			    if ((($login_page_id > 0) && is_page($login_page_id)) || (($register_page_id > 0) && is_page($register_page_id)) ) {
+				    $redirect_url = ere_get_permalink( 'my_profile' );
+				    if ($redirect_url === false) {
+					    $redirect_url = home_url('/');
+				    }
+				    $redirect_url = apply_filters('ere_redirect_url_is_login',$redirect_url);
+				    $page_on_front_url = '';
+				    if ('page' === get_option( 'show_on_front' )) {
+					    $page_on_front = (int) get_option( 'page_on_front' );
+					    $page_on_front_url = get_permalink($page_on_front);
+				    }
+
+				    if ($redirect_url != $page_on_front_url) {
+						wp_safe_redirect($redirect_url);
+					}
+			    }
+		    }
+	    }
 
     }
 }
