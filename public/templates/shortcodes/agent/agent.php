@@ -69,7 +69,7 @@ if ( $layout_style == 'agent-slider' ) {
 		'"dots": ' . ( $dots ? 'true' : 'false' ),
 		'"nav": ' . ( $nav ? 'true' : 'false' ),
 		'"autoplay": ' . ( $autoplay ? 'true' : 'false' ),
-		'"autoplayTimeout": ' . $autoplaytimeout,
+		'"autoplayTimeout": ' . ($autoplaytimeout ? $autoplaytimeout : 1000),
 		'"loop": ' . ( $loop ? 'true' : 'false' ),
 		'"responsive": {' . implode( ', ', $owl_responsive_attributes ) . '}'
 	);

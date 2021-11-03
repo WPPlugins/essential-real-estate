@@ -1614,6 +1614,9 @@ if (!function_exists('ere_get_search_form_fields_config')) {
 		$config = wp_parse_args($additional_fields,$config);
 		return apply_filters('get_search_form_fields_config',$config);
 	}
+
+
+
 }
 
 if ( ! function_exists('ere_server_protocol') ) {

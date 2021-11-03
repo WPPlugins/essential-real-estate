@@ -27,7 +27,7 @@ if (!class_exists('GSF_Widget')) {
 			$cache_key = $this->get_cache_key($instance);
 
 			if ( isset( $cache[ $cache_key ] ) ) {
-				echo wp_kses_post($cache[ $cache_key ]);
+				echo ($cache[ $cache_key ]);
 				return true;
 			}
 

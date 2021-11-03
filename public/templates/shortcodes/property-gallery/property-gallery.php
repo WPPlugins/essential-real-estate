@@ -32,7 +32,7 @@ extract(shortcode_atts(array(
     'dots' => '',
     'nav' => '',
     'autoplay' => 'true',
-    'autoplaytimeout' => '',
+    'autoplaytimeout' => 1000,
     'property_type' => '',
     'el_class' => ''
 ), $atts));
@@ -87,7 +87,7 @@ if ($is_carousel) {
         '"nav": ' . ($nav ? 'true' : 'false'),
         '"items": 1',
         '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplayTimeout": ' . $autoplaytimeout,
+        '"autoplayTimeout": ' . ($autoplaytimeout ? $autoplaytimeout : 1000),
         '"responsive": {"0" : {"items" : 1, "margin": 0}, "480" : {"items" : 2, "margin": ' . $col_gap . '},
 		"992" : {"items" : ' . (($columns >= 3) ? 3 : $columns) . ', "margin": ' . $col_gap . '},
 		"1200" : {"items" : ' . $columns . ', "margin": ' . $col_gap . '}}'

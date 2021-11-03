@@ -100,7 +100,7 @@ if ($layout_style == 'property-carousel') {
         '"dots": ' . ($dots ? 'true' : 'false'),
         '"nav": ' . ($nav ? 'true' : 'false'),
         '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplayTimeout": ' . $autoplaytimeout,
+        '"autoplayTimeout": ' . ($autoplaytimeout ? $autoplaytimeout : 1000),
         '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
     );
     $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";

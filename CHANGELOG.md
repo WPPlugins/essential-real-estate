@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.1 - November 02, 2021
+* Fix autoplaytimeout in shortcode property_gallery
+
 ### 3.7.0 - September 30, 2021
 * Fix redirect loop when login page same home page
 
