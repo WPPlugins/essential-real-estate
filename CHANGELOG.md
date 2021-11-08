@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.2 - November 08, 2021
+* Fix not display property_status in function print property
+
 ### 3.7.1 - November 02, 2021
 * Fix autoplaytimeout in shortcode property_gallery
 

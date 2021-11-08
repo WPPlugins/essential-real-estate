@@ -89,6 +89,16 @@ if ($property_types) {
         $property_type_arr[] = $property_type->name;
     }
 }
+
+$property_status = get_the_terms($property_id, 'property-status');
+$property_status_arr = array();
+if ($property_status) {
+	foreach ($property_status as $property_stt) {
+		$property_status_arr[] = $property_stt->name;
+	}
+}
+
+
 $property_identity = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_identity']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_identity'][0] : '';
 $price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
 $price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
