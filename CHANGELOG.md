@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.3 - November 17, 2021
+* Fix show additional fields in advanced search form
+
 ### 3.7.2 - November 08, 2021
 * Fix not display property_status in function print property
 
