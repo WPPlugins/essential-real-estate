@@ -70,6 +70,7 @@ if (!class_exists('Essential_Real_Estate')) {
             require_once ERE_PLUGIN_DIR . 'includes/class-ere-loader.php';
             $this->loader = new ERE_Loader();
             require_once ERE_PLUGIN_DIR . 'includes/ere-core-functions.php';
+	        require_once ERE_PLUGIN_DIR . 'includes/ere-formatting-functions.php';
             /**
              * The class responsible for defining internationalization functionality
              * of the plugin.
@@ -504,7 +505,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
 	    public function loader_framework($frameworks) {
 		    $frameworks[] = array(
-			    'version' => '2.4',
+			    'version' => '2.5',
 			    'path' => ERE_PLUGIN_DIR . 'lib/smart-framework/',
 			    'uri' => ERE_PLUGIN_URL . 'lib/smart-framework/',
 			    'plugin_file' => ERE_PLUGIN_FILE,

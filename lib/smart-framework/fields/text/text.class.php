@@ -23,9 +23,10 @@ if (!class_exists('GSF_Field_Text')) {
 		function renderContent()
 		{
 			$field_value = $this->getFieldValue();
-
 			$input_type = isset($this->_setting['input_type']) ? $this->_setting['input_type'] : 'text';
-
+			if (isset($this->_setting['format_value'])) {
+				$field_value = call_user_func($this->_setting['format_value'],$field_value);
+			}
 			$attr = array();
 			if (isset($this->_setting['maxlength'])) {
 				$attr[] = sprintf('maxlength="%s"', esc_attr($this->_setting['maxlength']));

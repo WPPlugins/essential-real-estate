@@ -135,7 +135,7 @@ if (!class_exists('ERE_Public')) {
             wp_enqueue_script('jquery-core');
             wp_enqueue_script('owl.carousel', ERE_PLUGIN_URL . 'public/assets/packages/owl-carousel/owl.carousel.min.js', array('jquery'), '2.3.4', true);
 
-            $dec_point = ere_get_option('decimal_separator', '.');
+            $dec_point = ere_get_price_decimal_separator();
             $thousands_sep = ere_get_option('thousand_separator', ',');
 	        $decimals = ere_get_option('number_of_decimals', 0);
             $currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));

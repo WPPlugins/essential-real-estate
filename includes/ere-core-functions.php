@@ -219,13 +219,13 @@ if (!function_exists('ere_get_page_title')) {
  * Format money
  */
 if (!function_exists('ere_get_format_money')) {
-	function ere_get_format_money($money, $price_unit='',$decimals = 0,$small_sign=false)
+	function ere_get_format_money($money = '', $price_unit='',$decimals = 0,$small_sign=false)
 	{
 
 		$money = doubleval($money);
 		$currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));
 
-		$dec_point = ere_get_option('decimal_separator', '.');
+		$dec_point = ere_get_price_decimal_separator();
 		$thousands_sep = ere_get_option('thousand_separator', ',');
 		if ($decimals == 0) {
 			$decimals = ere_get_option('number_of_decimals', 0);
@@ -376,7 +376,7 @@ function ere_get_format_number($number,$decimals = 0)
 
 	$number_floor = floor($number);
 
-	$dec_point = ere_get_option('decimal_separator', '.');
+	$dec_point = ere_get_price_decimal_separator();
 	$thousands_sep = ere_get_option('thousand_separator', ',');
 	$number_floor =  number_format($number_floor, $decimals, $dec_point, $thousands_sep);
 
@@ -1724,3 +1724,5 @@ if (!function_exists('ere_custom_load_textdomain')) {
 		}
 	}
 }
+
+

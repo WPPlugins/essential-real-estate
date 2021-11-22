@@ -9,6 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 global $hide_property_fields,$property_data, $property_meta_data;
+$dec_point = ere_get_price_decimal_separator();
+$property_price_short_format = '^[0-9]+([' . $dec_point . '][0-9]+)?$';
+$property_price_short = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_short' ]) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_short' ][0] : '';
+$property_price_short = ere_format_localized_price($property_price_short);
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
@@ -28,7 +32,9 @@ global $hide_property_fields,$property_data, $property_meta_data;
                 <div class="form-group">
                     <label for="property_price_short"> <?php esc_html_e( 'Price', 'essential-real-estate' ); echo ere_required_field( 'property_price' );
                         echo esc_html(ere_get_option('currency_sign', '')) . ' ';?>  </label>
-                    <input type="number" id="property_price_short" class="form-control" name="property_price_short" value="<?php if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_short'] ) ) { echo esc_attr( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_short'][0] ); } ?>">
+	                <input pattern="<?php echo esc_attr($property_price_short_format)?>" type="text" id="property_price_short" class="form-control" name="property_price_short"
+	                       value="<?php echo esc_attr($property_price_short)?>">
+	                <small class="form-text text-muted"><?php echo sprintf(esc_html__('Example Value: 12345%s05','essential-real-estate'),$dec_point)  ?></small>
                 </div>
             </div>
             <?php if($enable_price_unit=='1'){?>

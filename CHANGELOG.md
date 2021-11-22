@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.4 - November 22, 2021
+* Fix error show property price when change config Decimal Separator
+
 ### 3.7.3 - November 17, 2021
 * Fix show additional fields in advanced search form
 

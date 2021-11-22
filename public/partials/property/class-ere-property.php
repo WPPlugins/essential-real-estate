@@ -281,9 +281,8 @@ if (!class_exists('ERE_Property')) {
                         update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_unit', 1);
                     }
                     if (isset($_POST['property_price_short'])) {
-                        $property_price_short = ere_clean(wp_unslash($_POST['property_price_short']));
+                        $property_price_short = ere_format_decimal(ere_clean(wp_unslash($_POST['property_price_short'])));
                         update_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_short', $property_price_short);
-
                         if (is_numeric($property_price_short)) {
                             if (isset($_POST['property_price_unit']) && is_numeric($_POST['property_price_unit'])) {
                                 $property_price_unit = absint(wp_unslash($_POST['property_price_unit']));

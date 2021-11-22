@@ -69,7 +69,7 @@ if ($map_style == 'property') {
         }
         $share_social = '';
         $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
-        if (!empty($location)) {
+        if (!empty($location) && !empty($location['location'])) {
             list($lat, $lng) = explode(',', $location['location']);
         }
         $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);

@@ -193,7 +193,7 @@ wp_enqueue_script('google-map');
                         dist = dist * 1.609344 * 1000;
                     }
                     var result = Math.round(dist * 100) / 100;
-                    result = result.toLocaleString().replace(/[^\d.]/ig, '<?php echo ere_get_option('decimal_separator', '.'); ?>');
+                    result = result.toLocaleString().replace(/[^\d.]/ig, '<?php echo ere_get_price_decimal_separator(); ?>');
                     return result;
                 }
 

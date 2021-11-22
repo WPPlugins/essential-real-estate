@@ -282,7 +282,7 @@ if (!class_exists('ERE_Admin')) {
             $meta_prefix = ERE_METABOX_PREFIX;
             $measurement_units = ere_get_measurement_units();
             $measurement_units_land_area = ere_get_measurement_units_land_area();
-            $dec_point = ere_get_option('decimal_separator', '.');
+            $dec_point = ere_get_price_decimal_separator();
             $format_number = '^[0-9]+([' . $dec_point . '][0-9]+)?$';
             $price_unit = array();
             $enable_price_unit = ere_get_option('enable_price_unit', '1');
@@ -337,9 +337,10 @@ if (!class_exists('ERE_Admin')) {
                                                 array(
                                                     'id' => "{$meta_prefix}property_price_short",
                                                     'title' => esc_html__('Price', 'essential-real-estate'),
-                                                    'desc' => esc_html__('Example Value: 50', 'essential-real-estate'),
+                                                    'desc' => sprintf(esc_html__('Example Value: 12345%s05','essential-real-estate'),$dec_point),
                                                     'type' => 'text',
                                                     'pattern' => "{$format_number}",
+	                                                'format_value' => 'ere_format_localized_price',
                                                     'default' => '',
                                                     'col' => $price_short_col,
                                                     'required' => array("{$meta_prefix}property_price_on_call", '=', '0'),
@@ -680,7 +681,7 @@ if (!class_exists('ERE_Admin')) {
                                         array(
                                             'id' => "{$meta_prefix}property_video_url",
                                             'title' => esc_html__('Video URL', 'essential-real-estate'),
-                                            'desc' => esc_html__('Input only URL. YouTube, Vimeo, SWF File and MOV File', 'essential-real-estate'),
+                                            'desc' => esc_html__('Input only URL. YouTube, Vimeo', 'essential-real-estate'),
                                             'type' => 'text',
                                             'col' => 12,
                                         ),

@@ -28,6 +28,7 @@ if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
                 add_action('add_meta_boxes', array($this, 'render_property_meta_boxes'));
                 add_action('save_post', array($this, 'save_property_metaboxes'), 10, 2);
             }
+
         }
 
         /**
@@ -563,7 +564,7 @@ if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
                 {
                     update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', 1);
                 }
-                $property_price_short = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', true);
+                $property_price_short = ere_format_decimal(get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', true));
                 $property_price_unit = get_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
                 if (!empty($property_price_short) && is_numeric($property_price_short)) {
                     if (!empty($property_price_unit) && is_numeric($property_price_unit) && intval($property_price_unit)>1) {
@@ -577,6 +578,7 @@ if (!class_exists('ERE_Admin_Setup_Metaboxes')) {
                 else{
                     $property_price='';
                 }
+	            update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price_short', $property_price_short);
                 update_post_meta($post_id, ERE_METABOX_PREFIX . 'property_price', $property_price);
             }
             if (isset($_POST['ere']['ere_property_country'])) {

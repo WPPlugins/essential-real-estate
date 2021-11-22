@@ -62,7 +62,7 @@ global $hide_property_fields;
             <div class="property-video-url col-sm-6">
                 <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
                 <input type="text" class="form-control" name="property_video_url" id="property_video_url"
-                       placeholder="<?php esc_attr_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>">
+                       placeholder="<?php esc_attr_e('YouTube, Vimeo', 'essential-real-estate'); ?>">
             </div>
             <?php endif; ?>
             <?php if (!in_array("property_image_360", $hide_property_fields)) : ?>

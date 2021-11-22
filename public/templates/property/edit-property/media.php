@@ -127,7 +127,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                 <div class="property-video-url col-sm-6">
                     <label for="property_video_url"><?php esc_html_e('Video URL', 'essential-real-estate'); ?></label>
                     <input type="text" class="form-control" name="property_video_url" id="property_video_url"
-                           placeholder="<?php esc_attr_e('YouTube, Vimeo, SWF File, MOV File', 'essential-real-estate'); ?>"
+                           placeholder="<?php esc_attr_e('YouTube, Vimeo', 'essential-real-estate'); ?>"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'])) {
                                echo esc_attr($property_meta_data[ERE_METABOX_PREFIX . 'property_video_url'][0]);
                            } ?>">
