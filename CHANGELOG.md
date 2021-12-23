@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.5 - December 23, 2021
+* Fix show single property video with domain "https://youtu.be/" 
+
 ### 3.7.4 - November 22, 2021
 * Fix error show property price when change config Decimal Separator
 
