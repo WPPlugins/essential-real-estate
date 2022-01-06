@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.6 - January 06, 2021
+* Update 10 icon file type in property attachment
+
 ### 3.7.5 - December 23, 2021
 * Fix show single property video with domain "https://youtu.be/" 
 

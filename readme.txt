@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.8
-Stable tag: 3.7.5
+Stable tag: 3.7.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,6 @@ FREE plugins but already all PREMIUM FEATURES.
 
 > You can [View demo or buy Homeid WP theme](https://themeforest.net/item/homeid-real-estate-wordpress-theme/30203159?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_homeid).
 > You can [View demo or buy Beyot WP theme](https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_beyot).
-> You can [View demo or buy Fuzdo WP theme](https://themeforest.net/item/fuzdo-real-estate-wordpress-theme/21020693).
 > You can [View demo or buy Benaa WP theme](https://themeforest.net/item/benaa-real-estate-wordpress-theme/21413304?utm_source=wp&utm_medium=ere_description&utm_content=view_demo_benaa).
 
 = Sample Data Demo =
@@ -99,6 +98,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 3.7.6 =
+* Update 10 icon file type in property attachment
+
 = 3.7.5 =
 * Fix show single property video with domain "https://youtu.be/"
 
