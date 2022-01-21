@@ -141,19 +141,21 @@ if (!class_exists('ERE_Public')) {
             $currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));
 	        $currency_position = ere_get_option('currency_position', 'before');
 
-            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery', 'wp-util', 'jquery-validate','jquery-ui-core','jquery-ui-slider','jquery-ui-dialog','jquery-ui-sortable','jquery-ui-touch-punch','bootstrap'), ERE_PLUGIN_VER, true);
-            wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_main_vars', array(
-                'ajax_url' => ERE_AJAX_URL,
-                'confirm_yes_text' => esc_html__('Yes', 'essential-real-estate'),
-                'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
-                'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
-                'sending_text' => esc_html__('Sending email, Please wait...', 'essential-real-estate'),
-                'decimals' => $decimals,
-                'dec_point' => $dec_point,
-                'thousands_sep' => $thousands_sep,
-	            'currency' => $currency,
-	            'currency_position' => $currency_position
-            ));
+	        $ere_main_vars = apply_filters('ere_main_vars', array(
+		        'ajax_url' => ERE_AJAX_URL,
+		        'confirm_yes_text' => esc_html__('Yes', 'essential-real-estate'),
+		        'confirm_no_text' => esc_html__('No', 'essential-real-estate'),
+		        'loading_text' => esc_html__('Processing, Please wait...', 'essential-real-estate'),
+		        'sending_text' => esc_html__('Sending email, Please wait...', 'essential-real-estate'),
+		        'decimals' => $decimals,
+		        'dec_point' => $dec_point,
+		        'thousands_sep' => $thousands_sep,
+		        'currency' => $currency,
+		        'currency_position' => $currency_position
+	        ));
+
+	        wp_enqueue_script(ERE_PLUGIN_PREFIX . 'main', ERE_PLUGIN_URL . 'public/assets/js/ere-main' . $min_suffix . '.js', array('jquery', 'wp-util', 'jquery-validate','jquery-ui-core','jquery-ui-slider','jquery-ui-dialog','jquery-ui-sortable','jquery-ui-touch-punch','bootstrap'), ERE_PLUGIN_VER, true);
+            wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_main_vars', $ere_main_vars);
             //Login
             wp_register_script(ERE_PLUGIN_PREFIX . 'login', ERE_PLUGIN_URL . 'public/assets/js/account/ere-login' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
             wp_localize_script(ERE_PLUGIN_PREFIX . 'login', 'ere_login_vars',
@@ -217,36 +219,37 @@ if (!class_exists('ERE_Public')) {
 	        $property_attachment_ajax_upload_url = add_query_arg( 'action', 'ere_property_attachment_upload_ajax', ERE_AJAX_URL );
 	        $property_attachment_ajax_upload_url = add_query_arg( 'nonce', $property_upload_nonce, $property_attachment_ajax_upload_url );
 
+	        $ere_property_vars = apply_filters('ere_property_vars', array(
+		        'ajax_url' => ERE_AJAX_URL,
+		        'ajax_upload_url' => $property_ajax_upload_url,
+		        'ajax_upload_attachment_url' => $property_attachment_ajax_upload_url,
+		        'googlemap_zoom_level' => $googlemap_zoom_level,
+		        'google_map_style' => $google_map_style,
+		        'googlemap_marker_icon' => $map_icons_path_marker,
+		        'googlemap_default_country' => $googlemap_default_country,
+		        'googlemap_coordinate_default' => $googlemap_coordinate_default,
+		        'upload_nonce' => $property_upload_nonce,
+		        'file_type_title' => esc_html__('Valid file formats', 'essential-real-estate'),
+		        'max_property_images' => ere_get_option('max_property_images', '10'),
+		        'image_max_file_size' => ere_get_option('image_max_file_size', '1000kb'),
+		        'max_property_attachments' => ere_get_option('max_property_attachments', '2'),
+		        'attachment_max_file_size' => ere_get_option('attachment_max_file_size', '1000kb'),
+		        'attachment_file_type' => ere_get_option('attachment_file_type', 'pdf,txt,doc,docx'),
+		        'floor_name_text' => esc_html__('Floor Name', 'essential-real-estate'),
+		        'floor_size_text' => esc_html__('Floor Size', 'essential-real-estate'),
+		        'floor_size_postfix_text' => esc_html__('Floor Size Postfix', 'essential-real-estate'),
+		        'floor_bedrooms_text' => esc_html__('Floor Bedrooms', 'essential-real-estate'),
+		        'floor_bathrooms_text' => esc_html__('Floor Bathrooms', 'essential-real-estate'),
+		        'floor_price_text' => esc_html__('Floor Price', 'essential-real-estate'),
+		        'floor_price_postfix_text' => esc_html__('Floor Price Postfix', 'essential-real-estate'),
+		        'floor_image_text' => esc_html__('Floor Image', 'essential-real-estate'),
+		        'floor_description_text' => esc_html__('Floor Description', 'essential-real-estate'),
+		        'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
+		        'ere_metabox_prefix' => ERE_METABOX_PREFIX,
+		        'enable_filter_location'=>$enable_filter_location
+	        ));
 
-            wp_localize_script(ERE_PLUGIN_PREFIX . 'property', 'ere_property_vars', array(
-                'ajax_url' => ERE_AJAX_URL,
-                'ajax_upload_url' => $property_ajax_upload_url,
-                'ajax_upload_attachment_url' => $property_attachment_ajax_upload_url,
-                'googlemap_zoom_level' => $googlemap_zoom_level,
-                'google_map_style' => $google_map_style,
-                'googlemap_marker_icon' => $map_icons_path_marker,
-                'googlemap_default_country' => $googlemap_default_country,
-                'googlemap_coordinate_default' => $googlemap_coordinate_default,
-                'upload_nonce' => $property_upload_nonce,
-                'file_type_title' => esc_html__('Valid file formats', 'essential-real-estate'),
-                'max_property_images' => ere_get_option('max_property_images', '10'),
-                'image_max_file_size' => ere_get_option('image_max_file_size', '1000kb'),
-                'max_property_attachments' => ere_get_option('max_property_attachments', '2'),
-                'attachment_max_file_size' => ere_get_option('attachment_max_file_size', '1000kb'),
-                'attachment_file_type' => ere_get_option('attachment_file_type', 'pdf,txt,doc,docx'),
-                'floor_name_text' => esc_html__('Floor Name', 'essential-real-estate'),
-                'floor_size_text' => esc_html__('Floor Size', 'essential-real-estate'),
-                'floor_size_postfix_text' => esc_html__('Floor Size Postfix', 'essential-real-estate'),
-                'floor_bedrooms_text' => esc_html__('Floor Bedrooms', 'essential-real-estate'),
-                'floor_bathrooms_text' => esc_html__('Floor Bathrooms', 'essential-real-estate'),
-                'floor_price_text' => esc_html__('Floor Price', 'essential-real-estate'),
-                'floor_price_postfix_text' => esc_html__('Floor Price Postfix', 'essential-real-estate'),
-                'floor_image_text' => esc_html__('Floor Image', 'essential-real-estate'),
-                'floor_description_text' => esc_html__('Floor Description', 'essential-real-estate'),
-                'floor_upload_text' => esc_html__('Choose image', 'essential-real-estate'),
-                'ere_metabox_prefix' => ERE_METABOX_PREFIX,
-                'enable_filter_location'=>$enable_filter_location
-            ));
+            wp_localize_script(ERE_PLUGIN_PREFIX . 'property', 'ere_property_vars', $ere_property_vars);
             wp_register_script(ERE_PLUGIN_PREFIX . 'property_steps', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property-steps' . $min_suffix . '.js', array('jquery', 'jquery-validate', ERE_PLUGIN_PREFIX . 'property'), ERE_PLUGIN_VER, true);
             $property_req_fields = ere_get_option('required_fields', array('property_title', 'property_type', 'property_price', 'property_map_address'));
             if (!is_array($property_req_fields)) {
