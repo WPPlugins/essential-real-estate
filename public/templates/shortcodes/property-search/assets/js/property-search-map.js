@@ -321,23 +321,24 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
         },
         full_screen: function () {
             if ($('.ere-search-properties-map.style-vertical').length > 0) {
-                var $window_height = $(window).outerHeight(),
-                    admin_height = $('#wpadminbar').outerHeight();
+                var  map_height = $(window).outerHeight();
 
-                if (admin_height == null) {
-                    admin_height = 0;
+                if ($('#wpadminbar').length > 0) {
+                    map_height -= $('#wpadminbar').outerHeight();
                 }
-                var header_height = $('header').outerHeight(),
-                    footer_height = $('footer').outerHeight(),
-                    admin_bar_height = $('.wpadminbar').outerHeight(),
-                    map_height = $window_height - admin_height - header_height - footer_height - admin_bar_height;
+
+                if ($('header').length > 0) {
+                    map_height -= $('header').outerHeight();
+                }
+
+                if ($('footer').length > 0) {
+                    map_height -= $('footer').outerHeight();
+                }
+
+
                 $('.ere-search-properties-map.style-vertical .ere-map-search').css('height', map_height);
                 $('.ere-search-properties-map.style-vertical .ere-map-search .ere-map-result').css('height', map_height);
-                $('.col-scroll-vertical').css({
-                    'height': map_height,
-                    'overflow-y': 'scroll',
-                    'overflow-x': 'hidden'
-                });
+                $('.col-scroll-vertical').css('height', map_height);
 
                 var $container = $('.owl-carousel', '.list-property-result-ajax'),
                     $newElems = $('.property-item', $container);

@@ -1,6 +1,13 @@
 Changelog
 =========
-### 3.7.6 - January 06, 2021
+### 3.7.8 - January 20,2025
+* Fix shortcode property search
+
+### 3.7.7 - January 20,2022
+* Add filter: ere_property_vars
+* Add filter: ere_main_vars
+
+### 3.7.6 - January 06, 2022
 * Update 10 icon file type in property attachment
 
 ### 3.7.5 - December 23, 2021
