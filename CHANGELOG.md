@@ -1,6 +1,9 @@
 Changelog
 =========
-### 3.7.8 - January 20,2025
+### 3.7.9 - February 08,2022
+* Fix display custom field in search form
+
+### 3.7.8 - January 20,2022
 * Fix shortcode property search
 
 ### 3.7.7 - January 20,2022
