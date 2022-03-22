@@ -92,14 +92,9 @@ $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
 $pin_cluster_enable = ere_get_option('googlemap_pin_cluster', '1');
 $google_map_style = ere_get_option('googlemap_style', '');
-wp_enqueue_script('google-map');
-wp_enqueue_script('markerclusterer');
+
 $enable_filter_location = ere_get_option('enable_filter_location', 0);
-if($enable_filter_location==1)
-{
-    wp_enqueue_style( 'select2_css');
-    wp_enqueue_script('select2_js');
-}
+
 $google_map_needed = 'true';
 $map_cluster_icon_url = ERE_PLUGIN_URL . 'public/assets/images/map-cluster-icon.png';
 $default_cluster = ere_get_option('cluster_icon', '');
@@ -109,23 +104,6 @@ if ($default_cluster != '') {
     }
 }
 
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_map', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-search-map/assets/js/property-search-map' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
-wp_localize_script(ERE_PLUGIN_PREFIX . 'search_map', 'ere_search_map_vars',
-    array(
-        'ajax_url' => ERE_AJAX_URL,
-        'not_found' => esc_html__("We didn't find any results, you can retry with other keyword.", 'essential-real-estate'),
-        'googlemap_default_zoom' => $googlemap_zoom_level,
-        'clusterIcon' => $map_cluster_icon_url,
-        'google_map_needed' => $google_map_needed,
-        'google_map_style' => $google_map_style,
-        'pin_cluster_enable' => $pin_cluster_enable,
-        'price_is_slider' => $price_is_slider,
-        'item_amount' => $item_amount,
-        'marker_image_size' => $marker_image_size,
-        'enable_filter_location'=>$enable_filter_location
-    )
-);
-wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-search-map');
 $geo_location = ere_get_option('geo_location');
 /* Class col style for form*/
 $css_class_field = 'col-md-4 col-sm-6 col-xs-12';
@@ -571,7 +549,6 @@ $map_ID = 'ere_result_map-' . rand();
                     $total_post = $data_vertical->found_posts;
                     $custom_property_image_size = '370x220';
                     $property_item_class = array('property-item ere-item-wrap');
-                    wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property');
                     ?>
                     <div class="title-result">
                         <h2 class="uppercase">

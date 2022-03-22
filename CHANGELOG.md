@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.10 - March 22,2022
+* Fix enqueue script in shortcode Property Search Map
+
 ### 3.7.9 - February 08,2022
 * Fix display custom field in search form
 
