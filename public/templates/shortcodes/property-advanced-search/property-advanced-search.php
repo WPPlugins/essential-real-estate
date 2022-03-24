@@ -43,7 +43,6 @@ extract(shortcode_atts(array(
     'el_class' => ''
 ), $atts));
 
-
 $status_default= $layout == 'tab' ? ere_get_property_status_default_value() : '';
 $request_city = isset($_GET['city']) ? wp_filter_kses(wp_unslash($_GET['city']))  : '';
 $request_keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
@@ -83,20 +82,11 @@ $wrapper_classes = array(
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 $enable_filter_location = ere_get_option('enable_filter_location', 0);
-if($enable_filter_location==1)
-{
-    wp_enqueue_style( 'select2_css');
-    wp_enqueue_script('select2_js');
-}
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'advanced_search_js', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-advanced-search/assets/js/property-advanced-search' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
-wp_localize_script(ERE_PLUGIN_PREFIX . 'advanced_search_js', 'ere_property_advanced_search_vars',
-    array(
-        'ajax_url' => ERE_AJAX_URL,
-        'price_is_slider' => $price_is_slider,
-        'enable_filter_location'=>$enable_filter_location
-    )
+$options = array(
+	'ajax_url' => ERE_AJAX_URL,
+	'price_is_slider' => $price_is_slider,
+	'enable_filter_location'=>$enable_filter_location
 );
-wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-advanced-search');
 $css_class_field = 'col-md-4 col-sm-6 col-xs-12';
 $css_class_half_field = 'col-md-2 col-sm-3 col-xs-12';
 if ($column == '1') {
@@ -113,7 +103,7 @@ if ($column == '1') {
     $css_class_half_field = 'col-md-3 col-sm-3 col-xs-12';
 }
 ?>
-<div class="<?php echo join(' ', $wrapper_classes) ?>">
+<div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo join(' ', $wrapper_classes) ?>">
     <div class="form-search-wrap">
         <div class="form-search-inner">
             <div class="ere-search-content">

@@ -1,12 +1,29 @@
 var ERE_Property_Advanced_Search = ERE_Property_Advanced_Search || {};
 (function ($) {
     'use strict';
-    var ajax_url = ere_property_advanced_search_vars.ajax_url;
-    var price_is_slider = ere_property_advanced_search_vars.price_is_slider;
+    var ajax_url = '';// ere_property_advanced_search_vars.ajax_url;
+    var price_is_slider = '';// ere_property_advanced_search_vars.price_is_slider;
     var css_class_wrap = '.ere-property-advanced-search';
 
     ERE_Property_Advanced_Search = {
         init: function () {
+
+            if ($(css_class_wrap).length === 0) {
+                return;
+            }
+
+            if (typeof ($(css_class_wrap).data('options')) !== "undefined") {
+                window['ere_property_advanced_search_vars'] = $(css_class_wrap).data('options');
+            }
+
+            if (typeof (ere_property_advanced_search_vars) === "undefined") {
+                return;
+            }
+
+            ajax_url = ere_property_advanced_search_vars.ajax_url;
+            price_is_slider = ere_property_advanced_search_vars.price_is_slider;
+
+
             var enable_filter_location=ere_property_advanced_search_vars.enable_filter_location;
             if(enable_filter_location=='1')
             {
@@ -292,6 +309,8 @@ var ERE_Property_Advanced_Search = ERE_Property_Advanced_Search || {};
         }
     };
     $(document).ready(function () {
-        ERE_Property_Advanced_Search.init();
+        if (!$('body').hasClass('elementor-editor-active')) {
+            ERE_Property_Advanced_Search.init();
+        }
     });
 })(jQuery);

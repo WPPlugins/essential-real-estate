@@ -1,8 +1,9 @@
+var ERE_property_featured = ERE_property_featured || {};
 (function ($) {
 	"use strict";
 	var checkFilter = true,
 		isRTL = $('body').hasClass('rtl');
-	var ERE_property_featured = {
+	ERE_property_featured = {
 		vars: {
 			filter_id: '',
 			property_items: []
@@ -22,6 +23,7 @@
 		},
 		filterCarousel: function () {
 			var property_owl_filter = $('.ere-property-featured [data-filter-type="carousel"]');
+			console.log(property_owl_filter);
 			property_owl_filter.each(function () {
 				var objectClick = $('a', $(this));
 				ERE_property_featured.executeFilter(objectClick);
@@ -243,6 +245,8 @@
 		}
 	};
 	$(document).ready(function () {
-		ERE_property_featured.init();
+		if (!$('body').hasClass('elementor-editor-active')) {
+			ERE_property_featured.init();
+		}
 	});
 })(jQuery);

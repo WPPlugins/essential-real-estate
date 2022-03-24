@@ -288,7 +288,9 @@ if (!class_exists('ERE_Public')) {
                 'processing_text' => esc_html__('Processing, Please wait...', 'essential-real-estate')
             );
             wp_localize_script(ERE_PLUGIN_PREFIX . 'payment', 'ere_payment_vars', $payment_data);
-            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+
+            wp_register_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel');
             $enable_captcha = ere_get_option('enable_captcha', array());
             if (is_array($enable_captcha) && count($enable_captcha) > 0) {
 
@@ -307,6 +309,26 @@ if (!class_exists('ERE_Public')) {
                 );
             }
             wp_register_script('star-rating', ERE_PLUGIN_URL . 'public/assets/js/star-rating.min.js', array('jquery'), '4.0.3', true);
+
+
+	        wp_register_script('isotope', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/isotope.pkgd.min.js', array('jquery'), '3.0.6', true);
+	        wp_register_script('imageLoaded', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/imagesloaded.pkgd.min.js', array('jquery'), '4.1.4', true);
+
+
+            // shortcodes
+	        wp_register_script(ERE_PLUGIN_PREFIX . 'search_map', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-search-map/assets/js/property-search-map' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+
+	        wp_register_script(ERE_PLUGIN_PREFIX . 'search_js_map', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property-search-map' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+	        wp_register_script(ERE_PLUGIN_PREFIX . 'search_js', ERE_PLUGIN_URL.'public/templates/shortcodes/property-search/assets/js/property-search' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+
+	        wp_register_script(ERE_PLUGIN_PREFIX . 'property_featured', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-featured/assets/js/property-featured' . $min_suffix . '.js', array('jquery', ERE_PLUGIN_PREFIX . 'owl_carousel'), ERE_PLUGIN_VER, true);
+
+
+	        wp_register_script(ERE_PLUGIN_PREFIX . 'advanced_search_js', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-advanced-search/assets/js/property-advanced-search' . $min_suffix . '.js', array('jquery'), ERE_PLUGIN_VER, true);
+
+	        wp_register_script(ERE_PLUGIN_PREFIX . 'property_gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/js/property-gallery' . $min_suffix . '.js', array('jquery','imageLoaded','isotope',ERE_PLUGIN_PREFIX.'owl_carousel'), ERE_PLUGIN_VER, true);
+
+
         }
 
         public function register_assets() {

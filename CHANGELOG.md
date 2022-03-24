@@ -1,5 +1,11 @@
 Changelog
 =========
+### 3.7.11 - March 24,2022
+* Fix enqueue script in shortcode Property Search
+* Fix enqueue script in shortcode Property Gallery
+* Fix enqueue script in shortcode Property Featured
+* Fix enqueue script in shortcode Property Advanced Search
+
 ### 3.7.10 - March 22,2022
 * Fix enqueue script in shortcode Property Search Map
 
