@@ -102,6 +102,9 @@ if ($column == '1') {
     $css_class_field = 'col-md-3 col-sm-6 col-xs-12';
     $css_class_half_field = 'col-md-3 col-sm-3 col-xs-12';
 }
+$css_class_field = apply_filters('ere_property_advanced_search_css_class_field',$css_class_field,$column);
+$css_class_half_field = apply_filters('ere_property_advanced_search_css_class_half_field',$css_class_half_field,$column);
+
 ?>
 <div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo join(' ', $wrapper_classes) ?>">
     <div class="form-search-wrap">

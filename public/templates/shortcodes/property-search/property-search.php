@@ -162,6 +162,8 @@ switch ($search_styles) {
         $css_class_half_field = 'col-md-2 col-sm-3 col-xs-12';
         break;
 }
+$css_class_field = apply_filters('ere_property_search_css_class_field',$css_class_field,$search_styles);
+$css_class_half_field = apply_filters('ere_property_search_css_class_half_field',$css_class_half_field,$search_styles);
 $map_ID = 'ere_result_map-'.rand();
 ?>
 <div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo join(' ', $wrapper_classes) ?>">

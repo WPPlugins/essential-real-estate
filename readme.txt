@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.8
-Stable tag: 3.7.11
+Stable tag: 3.7.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,8 @@ Yes! it's always will be free.
 
 == Changelog ==
 
+= 3.7.12 =
+* Update filter css field for shortcode Property Search
 = 3.7.11 =
 * Fix enqueue script in shortcode Property Search
 * Fix enqueue script in shortcode Property Gallery

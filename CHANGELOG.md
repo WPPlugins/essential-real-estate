@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.12 - March 25,2022
+* Update filter css field for shortcode Property Search
+
 ### 3.7.11 - March 24,2022
 * Fix enqueue script in shortcode Property Search
 * Fix enqueue script in shortcode Property Gallery

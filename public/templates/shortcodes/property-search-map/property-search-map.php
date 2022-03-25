@@ -100,8 +100,8 @@ if ( $default_cluster != '' ) {
 	}
 }
 /* Class col style for form*/
-$css_class_field      = 'col-md-4 col-sm-6 col-xs-12';
-$css_class_half_field = 'col-md-2 col-sm-3 col-xs-12';
+$css_class_field      = apply_filters('ere_property_search_map_css_class_field','col-md-4 col-sm-6 col-xs-12') ;
+$css_class_half_field = apply_filters('ere_property_search_map_css_class_half_field','col-md-2 col-sm-3 col-xs-12') ;
 $map_ID               = 'ere_result_map-' . rand();
 $enable_filter_location = ere_get_option('enable_filter_location', 0);
 $options = array(
