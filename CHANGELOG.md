@@ -1,5 +1,9 @@
 Changelog
 =========
+### 3.7.13 - March 28,2022
+* Fix enqueue script in shortcode Property Carousel
+
+
 ### 3.7.12 - March 25,2022
 * Update filter css field for shortcode Property Search
 
