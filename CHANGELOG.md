@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.16 - April 02,2022
+* Fix ajax shortocde property gallery
+
 ### 3.7.15 - April 02,2022
 * Fix don't display map in shortcode property search
 

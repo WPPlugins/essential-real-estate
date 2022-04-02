@@ -634,7 +634,7 @@ class ERE_Shortcodes {
 	{
 		$property_type = isset($_REQUEST['property_type']) ? str_replace('.', '', ere_clean(wp_unslash($_REQUEST['property_type']))) : '';
 		$is_carousel = isset($_REQUEST['is_carousel']) ? ere_clean(wp_unslash($_REQUEST['is_carousel']))  : '';
-		$columns_gap = isset($_REQUEST['columns_gap']) ? absint(wp_unslash($_REQUEST['columns_gap'])) : 30;
+		$columns_gap = isset($_REQUEST['columns_gap']) ? wp_unslash($_REQUEST['columns_gap']) : 'col-gap-30';
 		$columns = isset($_REQUEST['columns']) ? absint(wp_unslash($_REQUEST['columns'])) : 4;
 		$item_amount = isset($_REQUEST['item_amount']) ? absint(wp_unslash($_REQUEST['item_amount'])) : 10;
 		$image_size = isset($_REQUEST['image_size']) ? ere_clean(wp_unslash($_REQUEST['image_size'])) : '';
