@@ -10,6 +10,10 @@ var ERE_Property_Search = ERE_Property_Search || {};
                 return;
             }
 
+            if ($(css_class_wrap).hasClass('ere-search-properties-map')) {
+                return;
+            }
+
             if (typeof ($(css_class_wrap).data('options')) !== "undefined") {
                 window['ere_search_vars'] = $(css_class_wrap).data('options');
             }

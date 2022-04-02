@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.15 - April 02,2022
+* Fix don't display map in shortcode property search
+
 ### 3.7.14 - March 28,2022
 * Fix enqueue script in shortcode Property Slider
 

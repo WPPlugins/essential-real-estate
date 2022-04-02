@@ -16,7 +16,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                 return;
             }
 
-
 	        if (typeof ($(css_class_wrap).data('options')) !== "undefined") {
 		        window['ere_search_vars'] = $(css_class_wrap).data('options');
 	        }

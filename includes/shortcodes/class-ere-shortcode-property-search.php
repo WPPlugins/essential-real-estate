@@ -15,13 +15,20 @@ if (!class_exists('ERE_Shortcode_Property_Search')) {
 		public static function output( $atts )
 		{
 			$search_styles = isset($atts['search_styles']) ? $atts['search_styles'] : 'style-default';
+			$map_search_enable = isset($atts['map_search_enable']) ? $atts['map_search_enable'] : '';
+
 			if ($search_styles === 'style-vertical' || $search_styles === 'style-absolute') {
+				$map_search_enable='true';
+			}
+
+			if ($map_search_enable == 'true') {
 				wp_enqueue_script('google-map');
 				wp_enqueue_script('markerclusterer');
 				wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js_map');
 			} else {
 				wp_enqueue_script(ERE_PLUGIN_PREFIX . 'search_js');
 			}
+
 
 			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-search');
 			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property');
