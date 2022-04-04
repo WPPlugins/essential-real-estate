@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.7.17 - April 02,2022
+* Fix ajax shortocde property
+
 ### 3.7.16 - April 02,2022
 * Fix ajax shortocde property gallery
 

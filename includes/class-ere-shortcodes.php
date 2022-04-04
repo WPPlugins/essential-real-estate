@@ -683,7 +683,7 @@ class ERE_Shortcodes {
 		$items_amount = isset($_REQUEST['items_amount']) ? absint(wp_unslash($_REQUEST['items_amount'])) : 10;
 		$columns = isset($_REQUEST['columns']) ? absint(wp_unslash($_REQUEST['columns'])) :  4;
 		$image_size = isset($_REQUEST['image_size']) ? ere_clean(wp_unslash($_REQUEST['image_size'])) : '';
-		$columns_gap = isset($_REQUEST['columns_gap']) ? absint(wp_unslash($_REQUEST['columns_gap'])) : 30;
+		$columns_gap = isset($_REQUEST['columns_gap']) ? wp_unslash($_REQUEST['columns_gap']) : 'col-gap-30';
 		$view_all_link = isset($_REQUEST['view_all_link']) ? ere_clean(wp_unslash($_REQUEST['view_all_link'])) : '';
 
 		$property_type= isset($_REQUEST['property_type']) ? ere_clean(wp_unslash($_REQUEST['property_type'])) : '';
