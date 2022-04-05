@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 5.8
-Stable tag: 3.7.17
+Stable tag: 3.8.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,31 +98,31 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
-= 3.7.17 =
+= 3.8.7 =
 * Fix ajax shortocde property
 
-= 3.7.16 =
+= 3.8.6 =
 * Fix ajax shortocde property gallery
 
-= 3.7.15 =
+= 3.8.5 =
 * Fix don't display map in shortcode property search
 
-= 3.7.14 =
+= 3.8.4 =
 * Fix enqueue script in shortcode Property Slider
 
-= 3.7.13 =
+= 3.8.3 =
 * Fix enqueue script in shortcode Property Carousel
 
-= 3.7.12 =
+= 3.8.2 =
 * Update filter css field for shortcode Property Search
 
-= 3.7.11 =
+= 3.8.1 =
 * Fix enqueue script in shortcode Property Search
 * Fix enqueue script in shortcode Property Gallery
 * Fix enqueue script in shortcode Property Featured
 * Fix enqueue script in shortcode Property Advanced Search
 
-= 3.7.10 =
+= 3.8.0 =
 * Fix: enqueue script in shortcode Property Search Map
 
 = 3.7.9 =

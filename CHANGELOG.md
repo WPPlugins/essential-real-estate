@@ -1,30 +1,30 @@
 Changelog
 =========
-### 3.7.17 - April 02,2022
+### 3.8.7 - April 02,2022
 * Fix ajax shortocde property
 
-### 3.7.16 - April 02,2022
+### 3.8.6 - April 02,2022
 * Fix ajax shortocde property gallery
 
-### 3.7.15 - April 02,2022
+### 3.8.5 - April 02,2022
 * Fix don't display map in shortcode property search
 
-### 3.7.14 - March 28,2022
+### 3.8.4 - March 28,2022
 * Fix enqueue script in shortcode Property Slider
 
-### 3.7.13 - March 28,2022
+### 3.8.3 - March 28,2022
 * Fix enqueue script in shortcode Property Carousel
 
-### 3.7.12 - March 25,2022
+### 3.8.2 - March 25,2022
 * Update filter css field for shortcode Property Search
 
-### 3.7.11 - March 24,2022
+### 3.8.1 - March 24,2022
 * Fix enqueue script in shortcode Property Search
 * Fix enqueue script in shortcode Property Gallery
 * Fix enqueue script in shortcode Property Featured
 * Fix enqueue script in shortcode Property Advanced Search
 
-### 3.7.10 - March 22,2022
+### 3.8.0 - March 22,2022
 * Fix enqueue script in shortcode Property Search Map
 
 ### 3.7.9 - February 08,2022
