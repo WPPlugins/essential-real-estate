@@ -77,7 +77,13 @@ var ERE = ERE || {};
             return s.join(dec);
         },
         tooltip: function () {
-            $('[data-toggle="tooltip"]').tooltip();
+            //$('[data-toggle="tooltip"]').tooltip();
+            $('[data-toggle="tooltip"]').each(function () {
+                var configs = {
+                    container: $(this).parent()
+                };
+                $(this).tooltip(configs);
+            });
         },
         login_modal: function () {
             $("#ere_signin_modal").modal('show');

@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.8.8 - April 19,2022
+* Fix tooltip
+
 ### 3.8.7 - April 02,2022
 * Fix ajax shortocde property
 
