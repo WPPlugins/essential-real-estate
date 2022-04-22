@@ -23,7 +23,6 @@ var ERE_property_featured = ERE_property_featured || {};
 		},
 		filterCarousel: function () {
 			var property_owl_filter = $('.ere-property-featured [data-filter-type="carousel"]');
-			console.log(property_owl_filter);
 			property_owl_filter.each(function () {
 				var objectClick = $('a', $(this));
 				ERE_property_featured.executeFilter(objectClick);

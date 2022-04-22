@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.8.9 - April 22,2022
+* Change register google map assets
+
 ### 3.8.8 - April 19,2022
 * Fix tooltip
 
