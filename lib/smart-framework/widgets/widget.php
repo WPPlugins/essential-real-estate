@@ -27,7 +27,7 @@ if (!class_exists('GSF_Widget')) {
 			$cache_key = $this->get_cache_key($instance);
 
 			if ( isset( $cache[ $cache_key ] ) ) {
-				echo wp_kses_post($cache[ $cache_key ]);
+				echo ($cache[ $cache_key ]);
 				return true;
 			}
 
@@ -102,13 +102,13 @@ if (!class_exists('GSF_Widget')) {
 		 * @return string|void
 		 */
 		public function form( $instance ) {
+
 			if (!empty($_POST['gsf_group_status'])) {
-				$group_status = GSF()->helper()->sanitize_text($_POST['gsf_group_status']);
 				foreach ( $this->settings['fields'] as $idx => $field ) {
 					if ( $field['type'] === 'group' && ! empty( $field['id'] ) ) {
 						$id = &$field['id'];
-						if ( ! empty( $group_status[ $id ] ) ) {
-							$this->settings['fields'][ $idx ]['toggle_default'] = $group_status[ $id ] === 'open' ? true : false;
+						if ( ! empty( $_POST['gsf_group_status'][ $id ] ) ) {
+							$this->settings['fields'][ $idx ]['toggle_default'] = $_POST['gsf_group_status'][ $id ] === 'open' ? true : false;
 						}
 					}
 				}
@@ -140,16 +140,16 @@ if (!class_exists('GSF_Widget')) {
 			}
 
 
-			echo wp_kses_post($args['before_widget']);
+			echo $args['before_widget'];
 
 
 			if ( $title = apply_filters( 'widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base ) ) {
-				echo wp_kses_post($args['before_title'] . $title . $args['after_title']);
+				echo $args['before_title'] . $title . $args['after_title'];
 			}
 		}
 
 		public function widget_end( $args ) {
-			echo wp_kses_post($args['after_widget']);
+			echo $args['after_widget'];
 		}
 	}
 }

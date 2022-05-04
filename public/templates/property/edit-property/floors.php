@@ -18,15 +18,10 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
     </div>
     <div class="property-fields">
         <div class="property-floors-control">
-            <div class="form-check form-group">
-                <input class="form-check-input" type="radio" name="floors_enable" id="floors_enable_0" value="0" <?php checked($floors_enable, '0'); ?>>
-                <label class="form-check-label" for="floors_enable_0"><?php esc_html_e('Disable', 'essential-real-estate'); ?></label>
-            </div>
-            <div class="form-check form-group">
-                <input class="form-check-input" type="radio" name="floors_enable" id="floors_enable_1" value="1" <?php checked($floors_enable, '1'); ?>>
-                <label class="form-check-label" for="floors_enable_1"><?php esc_html_e('Enable', 'essential-real-estate'); ?></label>
-            </div>
-
+            <label><input value="1" <?php checked($floors_enable, '1'); ?> type="radio"
+                          name="floors_enable"><?php esc_html_e('Enable', 'essential-real-estate'); ?></label>
+            <label><input value="0" <?php checked($floors_enable, '0'); ?> type="radio"
+                          name="floors_enable"><?php esc_html_e('Disable', 'essential-real-estate'); ?></label>
         </div>
         <div class="property-floors-data">
             <table class="add-sort-table">
@@ -45,11 +40,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floor_name_'. intval($row_num)) ?>"><?php esc_html_e('Floor Name', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_name_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Name', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX  . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_name]' ) ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_name]"
                                                     type="text"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX  . 'floor_name_' . intval($row_num)) ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_name_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_name']); ?>">
                                             </div>
@@ -58,11 +53,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floor_price_' . intval($row_num)) ?>"><?php esc_html_e('Floor Price (Only digits)', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_price_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Price (Only digits)', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX  . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_price]') ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_price]"
                                                     type="number"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX  . 'floor_price_' . intval($row_num)) ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_price_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_price']); ?>">
                                             </div>
@@ -70,11 +65,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floor_price_postfix_' . intval($row_num)) ?>"><?php esc_html_e('Price Postfix', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_price_postfix_<?php echo intval($row_num); ?>"><?php esc_html_e('Price Postfix', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_price_postfix]')  ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_price_postfix]"
                                                     type="text"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floor_price_postfix_' . intval($row_num)) ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_price_postfix_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_price_postfix']); ?>">
                                             </div>
@@ -82,11 +77,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_size_' . intval($row_num) )  ?>"><?php esc_html_e('Floor Size (Only digits)', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_size_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Size (Only digits)', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_size]') ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_size]"
                                                     type="number"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_size_' . intval($row_num) )  ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_size_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_size']); ?>">
                                             </div>
@@ -94,11 +89,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_size_postfix_' . intval($row_num) )  ?>"><?php esc_html_e('Size Postfix', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_size_postfix_<?php echo intval($row_num); ?>"><?php esc_html_e('Size Postfix', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_size_postfix]') ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_size_postfix]"
                                                     type="text"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_size_postfix_' . intval($row_num) ); ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_size_postfix_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_size_postfix']); ?>">
                                             </div>
@@ -106,11 +101,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_bedrooms_' . intval($row_num) ) ?>"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms_<?php echo intval($row_num); ?>"><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_bedrooms]') ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms]"
                                                     type="number"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_bedrooms_' . intval($row_num) ) ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_bedrooms_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_bedrooms']); ?>">
                                             </div>
@@ -118,11 +113,11 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_bathrooms_' . intval($row_num) ) ?>"><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms_<?php echo intval($row_num); ?>"><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></label>
                                                 <input
-                                                    name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_bathrooms]') ?>"
+                                                    name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms]"
                                                     type="number"
-                                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_bathrooms_' . intval($row_num) ) ?>"
+                                                    id="<?php echo ERE_METABOX_PREFIX ?>floor_bathrooms_<?php echo intval($row_num); ?>"
                                                     class="form-control"
                                                     value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_bathrooms']); ?>">
                                             </div>
@@ -130,31 +125,31 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label
-                                                    for="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_image_url_' . intval($row_num) ) ?>"><?php esc_html_e('Floor Image', 'essential-real-estate'); ?></label>
+                                                    for="<?php echo ERE_METABOX_PREFIX ?>floor_image_url_<?php echo intval($row_num); ?>"><?php esc_html_e('Floor Image', 'essential-real-estate'); ?></label>
 
-                                                <div id="ere-floor-plupload-container-<?php echo esc_attr(intval($row_num)); ?>" class="file-upload-block">
+                                                <div id="ere-floor-plupload-container-<?php echo intval($row_num); ?>" class="file-upload-block">
                                                     <input
-                                                        name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_image][url]') ?>"
+                                                        name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_image][url]"
                                                         type="text"
-                                                        id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_image_url_' . intval($row_num) ) ?>"
+                                                        id="<?php echo ERE_METABOX_PREFIX ?>floor_image_url_<?php echo intval($row_num); ?>"
                                                         class="ere_floor_image_url form-control"
                                                         value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_image']['url']); ?>">
                                                     <input type="hidden" class="ere_floor_image_id"
-                                                           name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_image][id]') ?>"
+                                                           name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_image][id]"
                                                            value="<?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_image']['id']); ?>"
-                                                           id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_image_id_' . intval($row_num) ) ?>"/>
-                                                    <button type="button" id="ere-floor-<?php echo esc_attr(intval($row_num)) ; ?>" style="position: absolute" title="<?php esc_attr_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
+                                                           id="<?php echo ERE_METABOX_PREFIX ?>floor_image_id_<?php echo intval($row_num); ?>"/>
+                                                    <button type="button" id="ere-floor-<?php echo intval($row_num); ?>" style="position: absolute" title="<?php esc_attr_e('Choose image','essential-real-estate') ?>" class="ere_floorsImg"><i class="fa fa-file-image-o"></i></button>
                                                 </div>
-                                                <div id="ere-floor-errors-log-<?php echo esc_attr(intval($row_num)) ; ?>"></div>
+                                                <div id="ere-floor-errors-log-<?php echo intval($row_num); ?>"></div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <label
-                                                for="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_description_' . intval($row_num) ) ?>"><?php esc_html_e('Plan Description', 'essential-real-estate'); ?></label>
+                                                for="<?php echo ERE_METABOX_PREFIX ?>floor_description_<?php echo intval($row_num); ?>"><?php esc_html_e('Plan Description', 'essential-real-estate'); ?></label>
                                     <textarea
-                                        name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'floors[' . intval($row_num) . '][' . ERE_METABOX_PREFIX . 'floor_description]') ?>"
+                                        name="<?php echo ERE_METABOX_PREFIX ?>floors[<?php echo intval($row_num); ?>][<?php echo ERE_METABOX_PREFIX ?>floor_description]"
                                         rows="4"
-                                        id="<?php echo esc_attr(ERE_METABOX_PREFIX .  'floor_description_' . intval($row_num) ) ?>"
+                                        id="<?php echo ERE_METABOX_PREFIX ?>floor_description_<?php echo intval($row_num); ?>"
                                         class="form-control"><?php echo esc_attr($floor[ERE_METABOX_PREFIX . 'floor_description']); ?></textarea>
                                         </div>
                                     </div>

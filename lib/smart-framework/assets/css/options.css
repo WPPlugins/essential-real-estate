@@ -6,7 +6,6 @@
 	position: relative;
 }
 .gsf-theme-options-page i.dashicons {
-	display: inline;
 	vertical-align: middle;
 	font-size: 1.2em;
 }
@@ -86,7 +85,8 @@
 	min-height: 400px;
 }
 
-.gsf-theme-options-backup-popup-wrapper {
+.gsf-theme-options-backup-popup-wrapper,
+.gsf-theme-options-preset-popup {
 	position: relative;
 	background: #FFF;
 	width: auto;
@@ -94,6 +94,16 @@
 	margin: 0 auto;
 	overflow: auto;
 }
+.gsf-theme-options-preset-popup {
+	max-width: 420px;
+}
+.gsf-theme-options-preset-popup-content {
+	padding: 15px;
+}
+.gsf-theme-options-preset-popup-content input {
+	width: 250px;
+}
+
 
 .gsf-theme-options-backup-header {
 	position: relative;
@@ -131,6 +141,7 @@
 	padding-top: 5px;
 	color: #b12121;
 }
+.gsf-theme-options-preset-popup .mfp-close,
 .gsf-theme-options-backup-popup-wrapper .mfp-close {
 	color: #fff;
 }
@@ -170,13 +181,6 @@
 }
 .gsf-theme-options-footer {
 	border-top: solid 1px #ddd;
-}
-
-.gsf-theme-options-preset-popup-content > div {
-	display: flex;
-}
-.gsf-theme-options-preset-popup-content input {
-	flex: 1 1 auto;
 }
 .gsf-theme-options-preset {
 	float: left;

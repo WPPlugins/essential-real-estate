@@ -15,7 +15,7 @@ if (!class_exists('GSF_Field_Checkbox')) {
 			?>
 			<div class="gsf-field-checkbox-inner">
 				<label>
-					<input data-field-control="" type="checkbox" <?php GSF()->helper()->render_attr_iff($field_value, 'checked', 'checked'); ?>
+					<input data-field-control="" type="checkbox"<?php echo $field_value ? 'checked="checked"' : ''; ?>
 					       name="<?php $this->theInputName(); ?>"
 					       value="1"/>
                     <?php if (isset($this->_setting['desc'])): ?>

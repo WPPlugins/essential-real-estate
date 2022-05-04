@@ -14,8 +14,7 @@ global $property_data, $property_meta_data, $hide_property_fields;
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Type', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-type">
-        <div class="row">
+    <div class="property-fields property-type row">
         <?php if (!in_array("property_type", $hide_property_fields)) {?>
             <div class="col-sm-6">
                 <div class="form-group">
@@ -51,6 +50,5 @@ global $property_data, $property_meta_data, $hide_property_fields;
                 </div>
             </div>
         <?php } ?>
-    </div>
     </div>
 </div>

@@ -15,8 +15,7 @@ var ERE_property_featured = ERE_property_featured || {};
 			this.cityFilterScrollBar();
 			var $propertySyncWrap = $('.property-sync-content-wrap');
 			$propertySyncWrap.each(function () {
-				var $this = $(this);
-				ERE_property_featured.syncPropertyCarousel($this);
+				ERE_property_featured.syncPropertyCarousel($(this));
 			});
 			this.calcPaddingTopBottom();
 			setTimeout( this.calcPaddingTopBottom,300 );
@@ -162,9 +161,8 @@ var ERE_property_featured = ERE_property_featured || {};
 				if ($this.outerHeight() > 530 ) {
 					$this.css('height', '530px');
 					$this.css('overflow-y', 'auto');
-
-					if (typeof(PerfectScrollbar) !== 'undefined') {
-						new PerfectScrollbar(this, {
+					if ($.isFunction($.fn.perfectScrollbar)) {
+						$this.perfectScrollbar({
 							wheelSpeed: 0.5,
 							suppressScrollX: true
 						});
@@ -224,14 +222,8 @@ var ERE_property_featured = ERE_property_featured || {};
 				var number = el.item.index;
 				$sliderMain.data('owl.carousel').to(number, 500, true);
 			}
-
-
-			setTimeout(function (){
-				window.dispatchEvent(new Event('resize'));
-			},500);
 		},
 		calcPaddingTopBottom: function () {
-			return;
 			$('.main-content-inner', '.property-sync-carousel').each(function () {
 				var $this = $(this),
 					$thisHeight = $this.height(),

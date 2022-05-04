@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 $title = get_the_title($property_id);
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = '';
-if (!empty($location) && !empty($location['location'])) {
+if (!empty($location)) {
     list($lat, $lng) = explode(',', $location['location']);
 } else {
     return;
@@ -70,13 +70,13 @@ $map_id = 'map-' . uniqid();
         marker = new google.maps.Marker({
             position: property_position,
             map: map,
-            title: '<?php echo esc_js($title) ?>',
+            title: '<?php echo esc_html($title) ?>',
             animation: google.maps.Animation.DROP,
             icon: '<?php echo esc_html($map_icons_path_marker) ?>'
         });
         google.maps.event.addListener(marker, 'click', (function (marker) {
             return function () {
-                infoWindow.setContent('<h6>' + '<?php echo esc_js($title) ?>' + '</h6>');
+                infoWindow.setContent('<h6>' + '<?php echo esc_html($title) ?>' + '</h6>');
                 infoWindow.open(map, marker);
             }
         })(marker));

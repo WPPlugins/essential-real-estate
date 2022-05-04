@@ -12,18 +12,18 @@ if (!class_exists('GSF_Field_Group')) {
 			$field_classes[] = 'gsf-field-' . $this->getType();
 			$field_classes[] = 'gsf-layout-' . $this->getLayout();
 
-			$attr_style = array();
+			$attr_style = '';
 			if (!(isset($this->_setting['toggle_default']) ? $this->_setting['toggle_default'] : true)) {
-				$attr_style['style'] = 'display:none;';
+				$attr_style = 'style="display:none"';
 				$field_classes[] = 'in';
 			}
 			?>
-			<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)); ?>">
+			<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
 					<h4 class="gsf-field-group-title">
-						<?php echo esc_html($this->_setting['title']); ?>
+						<?php echo esc_attr($this->_setting['title']); ?>
 						<span class="gsf-field-group-title-toggle"></span>
 					</h4>
-					<div class="gsf-field-group-content" <?php GSF()->helper()->render_html_attr($attr_style); ?>>
+					<div class="gsf-field-group-content" <?php echo $attr_style; ?>>
 
 						<?php
 						foreach ($this->_setting['fields'] as &$setting) {

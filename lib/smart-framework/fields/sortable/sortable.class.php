@@ -55,7 +55,7 @@ if (!class_exists('GSF_Field_Sortable')) {
 								<span><?php echo esc_html($this->_setting['options'][$sortValue]); ?></span>
 							</label>
 						</div>
-						<input class="gsf-field-sortable-sort" data-field-control="" type="hidden" name="<?php $this->theInputName(); ?>[sort_order]" value="<?php echo esc_attr(join('|', $sort)) ?>"/>
+						<input class="gsf-field-sortable-sort" data-field-control="" type="hidden" name="<?php $this->theInputName(); ?>[sort_order]" value="<?php echo join('|', $sort) ?>"/>
 					<?php endif; ?>
 				<?php endforeach;?>
 			</div>

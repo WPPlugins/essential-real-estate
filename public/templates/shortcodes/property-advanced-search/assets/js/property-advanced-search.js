@@ -67,6 +67,21 @@ var ERE_Property_Advanced_Search = ERE_Property_Advanced_Search || {};
             });
             this.register_slider_filter();
             this.set_slider_value();
+            $('.other-features-wrap .btn-other-features', css_class_wrap).on('click', function (event) {
+                event.preventDefault();
+                $('.other-features-list', css_class_wrap).slideToggle();
+                $(this).toggleClass('show');
+                if ($(this).hasClass('show') == true) {
+                    $('input[name="features-search"]', css_class_wrap).attr('value', '1');
+                    $(this).find('i').removeClass('fa-chevron-down');
+                    $(this).find('i').addClass('fa-chevron-up');
+                }
+                else {
+                    $('input[name="features-search"]', css_class_wrap).attr('value', '0');
+                    $(this).find('i').removeClass('fa-chevron-up');
+                    $(this).find('i').addClass('fa-chevron-down');
+                }
+            });
         },
         get_states_by_country: function () {
             var $this = $(".ere-property-country-ajax", css_class_wrap);
@@ -178,17 +193,16 @@ var ERE_Property_Advanced_Search = ERE_Property_Advanced_Search || {};
                     }
                 });
                 if (other_features !== '') {
-                    other_features = other_features.substring(0, other_features.length - 1);
+                    other_features = other_features.substring('0', other_features.length - 1);
                     search_field['other_features'] = other_features;
                 }
                 if (search_field !== []) {
                     for (var k in search_field) {
                         if (search_field.hasOwnProperty(k)) {
-                            query_string += k + "=" + encodeURIComponent(search_field[k]) + "&";
+                            query_string += k + "=" + search_field[k] + "&";
                         }
                     }
                 }
-
                 query_string = query_string.substring('0', query_string.length - 1);
                 window.location.href = search_url + query_string;
             });

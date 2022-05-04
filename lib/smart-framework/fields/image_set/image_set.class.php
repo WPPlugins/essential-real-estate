@@ -14,7 +14,6 @@ if (!class_exists('GSF_Field_Image_Set')) {
 			if (!isset($this->_setting['options']) || !is_array($this->_setting['options'])) {
 				return;
 			}
-
 			$field_value = $this->getFieldValue();
 
 			$is_multiple = isset($this->_setting['multiple']) && $this->_setting['multiple'];
@@ -26,18 +25,14 @@ if (!class_exists('GSF_Field_Image_Set')) {
 
 			$img_attr = array();
 			if (isset($this->_setting['width']) && !empty($this->_setting['width'])) {
-				$img_attr['width'] = $this->_setting['width'];
+				$img_attr[] = sprintf('width="%s"', esc_attr($this->_setting['width']));
 			}
 			if (isset($this->_setting['height']) && !empty($this->_setting['height'])) {
-				$img_attr['height'] = $this->_setting['height'];
+				$img_attr[] = sprintf('height="%s"', esc_attr($this->_setting['height']));
 			}
 
-			$field_attrs = array();
-			if ($is_multiple) {
-                $field_attrs['data-multiple'] = 'true';
-			}
 			?>
-			<div class="gsf-field-image_set-inner" <?php GSF()->helper()->render_html_attr($field_attrs); ?>>
+			<div class="gsf-field-image_set-inner" <?php echo ($is_multiple ? 'data-multiple="true"': ''); ?>>
 				<?php foreach ($this->_setting['options'] as $key => $value): ?>
 					<?php $key = (string)$key; ?>
 					<label>
@@ -51,9 +46,9 @@ if (!class_exists('GSF_Field_Image_Set')) {
 							$img_alt = isset($value['label']) ? $value['label'] : $key;
 							$img_src = isset($value['img']) ? $value['img'] : $value;
 						?>
-						<img class="<?php echo esc_attr($allowClear ? 'gsf-allow-clear' : ''); ?>"
+						<img class="<?php echo ($allowClear ? 'gsf-allow-clear' : ''); ?>"
 						     src="<?php echo esc_url($img_src); ?>"
-							<?php GSF()->helper()->render_html_attr($img_attr); ?>
+							<?php echo join(' ', $img_attr); ?>
 							 alt="<?php echo esc_attr($img_alt); ?>"/>
 						<?php if ($label !== ''): ?>
 							<p><?php echo esc_html($label) ?></p>

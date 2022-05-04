@@ -20,6 +20,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 			add_action('wp_ajax_gsf_get_posts', array($this, 'getPosts'));
 			add_action('wp_ajax_gsf_get_fonts', array($this, 'getFonts'));
 			add_action('wp_ajax_gsf_get_font_icons', array($this, 'getFontIcons'));
+			add_action('wp_ajax_gsf_get_section_config', array($this, 'getSectionConfig'));
 		}
 
 		/**
@@ -27,9 +28,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		 */
 		public function getAttachmentId()
 		{
-			check_ajax_referer(GSF()->helper()->getNonceVerifyKey());
-
-			$url = isset($_GET['url']) ? sanitize_url($_GET['url']) : '';
+			$url = isset($_GET['url']) ? $_GET['url'] : '';
 			if (empty($url)) {
 				echo 0;
 			} else {
@@ -43,11 +42,9 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		 */
 		public function getPosts()
 		{
-			check_ajax_referer(GSF()->helper()->getNonceVerifyKey());
-
 			add_filter('posts_where', array($this, 'titleLikePostsWhere'), 10, 2);
-			$keyword = isset($_GET['keyword']) ? GSF()->helper()->sanitize_text($_GET['keyword']) : '';
-			$post_type = isset($_GET['post_type']) ? GSF()->helper()->sanitize_text($_GET['post_type']) : 'post';
+			$keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
+			$post_type = isset($_GET['post_type']) ? $_GET['post_type'] : 'post';
 			$search_query = array(
 				'post_title_like' => $keyword,
 				'order'           => 'ASC',
@@ -66,7 +63,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 					'label' => $post->post_title
 				);
 			}
-			echo wp_json_encode($ret);
+			echo json_encode($ret);
 			die();
 		}
 
@@ -85,8 +82,6 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		 */
 		public function getFonts()
 		{
-			check_ajax_referer(GSF()->helper()->getNonceVerifyKey());
-
 			$webfonts = json_decode(GSF()->file()->getContents(GSF()->pluginDir('assets/webfonts.json')), true);
 			$standard_fonts = array(
 				"Arial, Helvetica, sans-serif"                         => "Arial, Helvetica, sans-serif",
@@ -148,15 +143,17 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 					'subsets'      => isset($font['subsets']) ? $font['subsets'] : array(),
 				);
 			}
-			echo wp_json_encode(apply_filters('gsf_font_list', $fonts));
+			echo json_encode(apply_filters('gsf_font_list', $fonts));
 			die();
 
 		}
 
 		public function getFontIcons() {
-			check_ajax_referer(GSF()->helper()->getNonceVerifyKey());
-
-			echo wp_json_encode(GSF()->helper()->getFontIcons());
+			$nonce = $_POST['nonce'];
+			if (!wp_verify_nonce($nonce, GSF()->helper()->getNonceVerifyKey())) {
+				die();
+			}
+			echo json_encode(GSF()->helper()->getFontIcons());
 			die();
 		}
 	}

@@ -15,14 +15,14 @@
                     <div class="gsf-font-item-name">{{item.family}}</div>
                     <div class="gsf-font-item-action">
                         <a href="https://www.google.com/fonts/specimen/{{item.family.replace(' ','+')}}" target="_blank"
-                           title="<?php esc_attr_e('Preview font', 'smart-framework'); ?>"
+                           title="<?php esc_html_e('Preview font', 'smart-framework'); ?>"
                            class="gsf-font-item-action-preview"><i class="dashicons dashicons-visibility"></i></a>
                         <#if (item.using) {#>
                             <a href="#" class="gsf-font-item-action-add" data-type="google"
-                               title="<?php esc_attr_e('Font activated', 'smart-framework'); ?>"><i class="dashicons dashicons-yes"></i></a>
+                               title="<?php esc_html_e('Font activated', 'smart-framework'); ?>"><i class="dashicons dashicons-yes"></i></a>
                             <#} else {#>
                                 <a href="#" class="gsf-font-item-action-add" data-type="google"
-                                   title="<?php esc_attr_e('Use this font', 'smart-framework'); ?>"><i class="dashicons dashicons-plus-alt2"></i></a>
+                                   title="<?php esc_html_e('Use this font', 'smart-framework'); ?>"><i class="dashicons dashicons-plus-alt2"></i></a>
                                 <#}#>
 
 	                    <a href="#" class="gsf-font-item-change-font"

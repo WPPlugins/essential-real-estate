@@ -58,7 +58,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 				array( $this, 'binderPage' )
 			);
 
-			$current_page = isset( $_GET['page'] ) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
+			$current_page = isset( $_GET['page'] ) ? $_GET['page'] : '';
 			if ( $current_page == 'g5core_fonts_management' ) {
 				// Enqueue common styles and scripts
 				add_action( 'admin_init', array( $this, 'adminEnqueueStyles' ) );
@@ -68,17 +68,18 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function adminEnqueueStyles() {
-			wp_enqueue_style( GSF()->assetsHandle( 'fonts' ), GSF()->helper()->getAssetUrl( 'core/fonts/assets/fonts.min.css' ), array('g5-utils'), GSF()->pluginVer() );
+			wp_enqueue_style( 'magnific-popup' );
+			wp_enqueue_style( GSF()->assetsHandle( 'fonts' ), GSF()->helper()->getAssetUrl( 'core/fonts/assets/fonts.min.css' ), array(), GSF()->pluginVer() );
 		}
 
 		public function adminEnqueueScripts() {
+			wp_enqueue_script( 'magnific-popup' );
 			wp_enqueue_script( GSF()->assetsHandle( 'fonts' ), GSF()->helper()->getAssetUrl( 'core/fonts/assets/fonts.min.js' ), array(
 				'jquery',
 				'wp-util',
-				'jquery-form',
-				'g5-utils'
+				'jquery-form'
 			), GSF()->pluginVer(), true );
-			wp_localize_script( GSF()->assetsHandle( 'fonts' ), 'GSF_FONT_META_DATA', array(
+			wp_localize_script( GSF()->assetsHandle( 'fonts' ), 'GSF_META_DATA', array(
 				'ajaxUrl'                    => admin_url( 'admin-ajax.php' ),
 				'nonce'                      => GSF()->helper()->getNonceValue(),
 				'font_url'                   => $this->fontResoucesUrl(),
@@ -92,7 +93,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 			$fonts = $this->getFontEnqueue();
 
 			foreach ( $fonts['urls'] as $key => $url ) {
-				wp_enqueue_style( GSF()->assetsHandle(sanitize_key($key )), $url, 10 );
+				wp_enqueue_style( GSF()->assetsHandle( $key ), $url, 10 );
 			}
 			$custom_css = $fonts['custom_css'];
 			if ( ! empty( $custom_css ) ) {
@@ -160,10 +161,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 						}
 					case 'custom':
 						{
-                            if (isset($font['family']) && isset($font['css_file'])) {
-                                $urls[ 'custom_font_' . $font['family'] ] = isset( $font['css_url'] ) ? $font['css_url'] : $this->fontResoucesUrl() . $font['css_file'];
-                            }
-
+							$urls[ 'custom_font_' . $font['family'] ] = isset( $font['css_url'] ) ? $font['css_url'] : $this->fontResoucesUrl() . $font['css_file'];
 						}
 				}
 				if ( ! empty( $font['selector'] ) ) {
@@ -280,13 +278,13 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxGetFontList() {
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( 'Access deny!' );
 				die();
 			}
 
-			$font_type = sanitize_text_field(wp_unslash($_REQUEST['font_type']));
+			$font_type = $_REQUEST['font_type'];
 			$data      = array(
 				'font_type' => $font_type
 			);
@@ -525,125 +523,75 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxUploadFonts() {
-			if (!current_user_can('manage_options')) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
-
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
-				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
-				die();
-			}
-
-            if ( empty($_FILES['file_font']) || $_FILES['file_font']['error'] !== UPLOAD_ERR_OK ) {
-                wp_send_json_error(esc_html__('Invalid upload!', 'smart-framework'), 400);
-            }
-
-            $file = $_FILES['file_font'];
-            $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-            if ( $ext !== 'zip' ) {
-                wp_send_json_error(esc_html__('Only ZIP file allowed!', 'smart-framework'), 400);
-            }
-
-            $allowed_mimes = [
-                'application/zip',
-                'application/x-zip-compressed',
-                'multipart/x-zip'
-            ];
-
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $mime  = finfo_file($finfo, $file['tmp_name']);
-            finfo_close($finfo);
-
-            if ( ! in_array($mime, $allowed_mimes, true) ) {
-                wp_send_json_error(esc_html__('Invalid file type!', 'smart-framework'), 400);
-            }
-
-            if (!file_exists($this->fontResoucesDir())) {
-                GSF()->file()->mkdir($this->fontResoucesDir());
-            }
-
-			$name          = sanitize_text_field(wp_unslash($_POST['name']));
+			$name          = $_POST['name'];
 			$sanitize_name = sanitize_title( $name );
 
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            $upload = wp_handle_upload($file, [
-                'test_form' => false,
-                'mimes'     => [
-                    'zip' => 'application/zip'
-                ]
-            ]);
+			if ( ! file_exists( $this->fontResoucesDir() ) ) {
+				GSF()->file()->mkdir( $this->fontResoucesDir() );
+			}
 
-            if ( isset($upload['error']) ) {
-                wp_send_json_error($upload['error'], 400);
-            }
+			$target_file = $this->fontResoucesDir() . $_FILES['file_font']['name'];
+			move_uploaded_file( $_FILES['file_font']["tmp_name"], $target_file );
 
-            $zip_path = $upload['file'];
-            $zip = new ZipArchive;
-            $allow_extract = array();
-            $css_file = '';
-            $css_count = 0;
-            $font_dir = '';
-            $create_font_dir = false;
-            if ( $zip->open($zip_path) === true ) {
-                for ( $i = 0; $i < $zip->numFiles; $i++ ) {
-                    $entry = $zip->getNameIndex($i);
 
-                    if ( strpos($entry, '../') !== false ) {
-                        continue;
-                    }
+			// Extract
+			$zip             = new ZipArchive;
+			$allow_extract   = array();
+			$css_file        = '';
+			$css_count       = 0;
+			$font_dir        = '';
+			$create_font_dir = false;
+			if ( file_exists( $target_file ) && ( $fp = $zip->open( $target_file ) ) ) {
+				for ( $i = 0; $i < $zip->numFiles; $i ++ ) {
+					$entry = $zip->getNameIndex( $i );
+					if ( preg_match( '/__MACOSX/', $entry ) ) {
+						continue;
+					}
+					if ( preg_match( '/((\.eot)|(\.svg)|(\.ttf)|(\.woff)|(\.woff2)|(\.css))$/', $entry ) ) {
+						$allow_extract[] = $entry;
+					}
+					if ( preg_match( '/(\.css)$/', $entry ) ) {
+						$css_file  = $entry;
+						$css_count += 1;
+					}
+					$entry_exp = preg_split( '/[\/\\\\]/', $entry );
+					if ( count( $entry_exp ) == 1 ) {
+						$create_font_dir = true;
+					} else {
+						$font_dir = $entry_exp[0];
+					}
+				}
 
-                    if ( preg_match('/__MACOSX/', $entry) ) {
-                        continue;
-                    }
-
-                    if ( preg_match('/\.(php|phtml|phar|exe|js|sh)$/i', $entry) ) {
-                        continue;
-                    }
-
-                    if ( preg_match('/\.(eot|svg|ttf|woff|woff2|css)$/i', $entry) ) {
-                        $allow_extract[] = $entry;
-                    }
-
-                    if ( preg_match('/\.css$/i', $entry) ) {
-                        $css_file = $entry;
-                        $css_count++;
-                    }
-
-                    $entry_exp = preg_split('/[\/\\\\]/', $entry);
-                    if ( count($entry_exp) === 1 ) {
-                        $create_font_dir = true;
-                    } else {
-                        $font_dir = $entry_exp[0];
-                    }
-                }
-
-                if ( $css_count !== 1 ) {
-                    $zip->close();
-                    unlink($zip_path);
-                    wp_send_json_error(esc_html__('Only allowed with 1 css file!', 'smart-framework'));
-                }
-
-                $extract_dir = $create_font_dir
-                    ? $this->fontResoucesDir() . $sanitize_name
-                    : $this->fontResoucesDir();
-
-                if ( file_exists($extract_dir) ) {
-                    $zip->close();
-                    unlink($zip_path);
-                    wp_send_json_error(esc_html__('Font Exist!', 'smart-framework'));
-                }
-
-                if ( $create_font_dir ) {
-                    GSF()->file()->mkdir($extract_dir);
-                }
-
-                $zip->extractTo($extract_dir, $allow_extract);
-                $zip->close();
-            }
-
-            unlink($zip_path);
+				if ( $css_count === 1 ) {
+					if ( $create_font_dir ) {
+						if ( @file_exists( $this->fontResoucesDir() . $sanitize_name ) ) {
+							wp_send_json_error( esc_html__( 'Font Exist!', 'smart-framework' ) );
+							$zip->close();
+							unlink( $target_file );
+							die();
+						}
+						GSF()->file()->mkdir( $this->fontResoucesDir() . $sanitize_name );
+						$zip->extractTo( $this->fontResoucesDir() . $sanitize_name, $allow_extract );
+					} else {
+						if ( @file_exists( $this->fontResoucesDir() . $font_dir ) ) {
+							wp_send_json_error( esc_html__( 'Font Exist!', 'smart-framework' ) );
+							$zip->close();
+							unlink( $target_file );
+							die();
+						}
+						$zip->extractTo( $this->fontResoucesDir(), $allow_extract );
+					}
+				}
+				$zip->close();
+			}
+			if ( file_exists( $target_file ) ) {
+				unlink( $target_file );
+			}
 
 			$variants    = array();
 			$font_family = '';
@@ -718,68 +666,36 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxDeleteCustomFont() {
-
-            if ( ! current_user_can('manage_options') ) {
-                wp_send_json_error(
-                    esc_html__('Permission denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-            $nonce = sanitize_text_field(wp_unslash($_REQUEST['_nonce'] ?? ''));
-            if ( ! wp_verify_nonce($nonce, 'gsf_font_management') ) {
-                wp_send_json_error(
-                    esc_html__('Access denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-            if ( empty($_POST['family_name']) ) {
-                wp_send_json_error(
-                    esc_html__('Missing font family!', 'smart-framework'),
-                    400
-                );
-            }
-
-			$family_name = sanitize_text_field(wp_unslash($_POST['family_name']));
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
+				die();
+			}
+			$family_name = $_POST['family_name'];
+			$family_name = wp_unslash( $family_name );
 
 			$option_fonts = $this->getCustomFonts();
-
-            if ( empty($option_fonts) || ! is_array($option_fonts) ) {
-                wp_send_json_error(
-                    esc_html__('No custom fonts found!', 'smart-framework'),
-                    404
-                );
-            }
-
-            foreach ($option_fonts as $key => $font) {
-                if ($font['family'] == $family_name) {
-                    if (GSF()->file()->delete($this->fontResoucesDir() . $font['font_dir'], true, 'd')) {
-                        $data_delete = $option_fonts[$key];
-                        unset($option_fonts[$key]);
-                        $this->setCustomFonts($option_fonts);
-                        wp_send_json_success($data_delete);
-                        die();
-                    }
-                    wp_send_json_error(esc_html__('Font directory is not deleted','smart-framework'));
-                    die();
-                }
-            }
-            wp_send_json_success(esc_html__('Delete custom font done!','smart-framework'));
+			$data_delete  = array();
+			foreach ( $option_fonts as $key => $font ) {
+				if ( $font['family'] == $family_name ) {
+					if ( GSF()->file()->delete( $this->fontResoucesDir() . $font['font_dir'], true, 'd' ) ) {
+						$data_delete = $option_fonts[ $key ];
+						unset( $option_fonts[ $key ] );
+						$this->setCustomFonts( $option_fonts );
+						wp_send_json_success( $data_delete );
+						die();
+					}
+					wp_send_json_error( esc_html__( 'Font directory is not deleted', 'smart-framework' ) );
+					die();
+				}
+			}
+			wp_send_json_success( esc_html__( 'Delete custom font done!', 'smart-framework' ) );
+			die();
 		}
 
 		public function ajaxResetActiveFont() {
-
-            if ( ! current_user_can('manage_options') ) {
-                wp_send_json_error(
-                    esc_html__('Permission denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -815,23 +731,14 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxUsingFont() {
-
-            if ( ! current_user_can('manage_options') ) {
-                wp_send_json_error(
-                    esc_html__('Permission denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
 
-			$font_data           = GSF()->helper()->sanitize_text($_POST['font_data']);
+			$font_data           = $_POST['font_data'];
+			$font_data['family'] = wp_unslash( $font_data['family'] );
 
 			if (!$this->usingFont($font_data)) {
 				wp_send_json_error( esc_html__( 'Fonts already exists!', 'smart-framework' ) );
@@ -843,21 +750,14 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxRemoveActiveFont() {
-            if ( ! current_user_can('manage_options') ) {
-                wp_send_json_error(
-                    esc_html__('Permission denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
 
-			$family_name = sanitize_text_field(wp_unslash($_POST['family_name']));
+			$family_name = $_POST['family_name'];
+			$family_name = wp_unslash( $family_name );
 			$options     = $this->getActiveFonts();
 			$font_data   = null;
 			foreach ( $options as $key => $value ) {
@@ -873,23 +773,15 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxSaveActiveFont() {
-            if ( ! current_user_can('manage_options') ) {
-                wp_send_json_error(
-                    esc_html__('Permission denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
 
 			$options = $this->getActiveFonts();
 
-			$fonts = GSF()->helper()->sanitize_text($_POST['font']);
+			$fonts = $_POST['font'];
 			if ( ! array( $fonts ) ) {
 				$fonts = array();
 			}
@@ -919,24 +811,17 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxChangeFont() {
-
-            if ( ! current_user_can('manage_options') ) {
-                wp_send_json_error(
-                    esc_html__('Permission denied!', 'smart-framework'),
-                    403
-                );
-            }
-
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-
-			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
+			$nonce = $_REQUEST['_nonce'];
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
 
-			$font_data           = GSF()->helper()->sanitize_text($_POST['font_data']);
-			$from_font = GSF()->helper()->sanitize_text($_POST['from_font']);
-			$to_font = GSF()->helper()->sanitize_text($_POST['to_font']);
+			$font_data           = $_POST['font_data'];
+			$font_data['family'] = wp_unslash( $font_data['family'] );
+
+			$from_font = $_POST['from_font'];
+			$to_font = $_POST['to_font'];
 
 			$this->usingFont($font_data);
 
@@ -984,6 +869,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 
 		}
 
+
 		private function str_ends_with( $haystack, $needle ) {
 			$length = strlen( $needle );
 			if( !$length ) {
@@ -1017,7 +903,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 				}
 
 				$wpdb->update($wpdb->postmeta, array(
-					'meta_value' => wp_json_encode($data)
+					'meta_value' => json_encode($data)
 				), array(
 					'meta_id' => $row->meta_id
 				));

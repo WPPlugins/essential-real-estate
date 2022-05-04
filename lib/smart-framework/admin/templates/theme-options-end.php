@@ -1,8 +1,4 @@
-<?php
-/**
- * @var bool $is_exists_section
- */
-?>		<div class="gsf-theme-options-footer gsf-clearfix">
+		<div class="gsf-theme-options-footer gsf-clearfix">
 			<div class="gsf-theme-options-action">
 				<button class="button gsf-theme-options-import" type="button"><?php esc_html_e('Import/Export', 'smart-framework'); ?></button>
 				<?php if ($is_exists_section): ?>

@@ -264,23 +264,43 @@ p.gsf-font-active-preview-text {
 }
 
 /** Custom Font Popup **/
-.gsf-custom-font-popup label {
+#gsf-custom-font-popup {
+	width: 480px;
+	margin: auto;
+	background-color: #fff;
+}
+#gsf-custom-font-popup header {
+	background-color: #0073AA;
+	color: #fff;
+}
+#gsf-custom-font-popup header h4 {
+	padding: 15px 20px;
+	margin: 0;
+	font-size: 15px;
+}
+#gsf-custom-font-popup form {
+	padding: 20px;
+}
+#gsf-custom-font-popup label {
 	display: block;
 	font-weight: 700;
 	margin-bottom: 3px;
 }
-.gsf-custom-font-popup input {
+#gsf-custom-font-popup input {
 	width: 100%;
 }
-.gsf-custom-font-popup form > div {
+#gsf-custom-font-popup form > div {
 	display: block;
 	width: 100%;
 	margin-bottom: 10px;
 }
-.gsf-custom-font-popup p {
+#gsf-custom-font-popup p {
 	color: #777;
 	font-style: italic;
 	margin: 0 0 20px;
+}
+#gsf-custom-font-popup .mfp-close{
+	color: #fff;
 }
 
 /* Popup css */
