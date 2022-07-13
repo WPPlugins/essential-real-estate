@@ -3,8 +3,8 @@ Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 5.9
-Stable tag: 3.9.0
+Tested up to: 6.0
+Stable tag: 3.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,9 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 3.9.1 =
+* Fix function ere_is_agent
+
 = 3.9.0 =
 * Update function make property feature in property list admin
 

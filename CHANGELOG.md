@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.9.1 - July 13,2022
+* Fix function ere_is_agent
+
 ### 3.9.0 - May 04,2022
 * Update function make property feature in property list admin
 

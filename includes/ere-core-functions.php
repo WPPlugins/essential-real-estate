@@ -149,7 +149,7 @@ if (!function_exists('ere_is_agent')) {
         wp_get_current_user();
         $user_id = $current_user->ID;
         $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-        if (!empty($agent_id) && (get_post_type($agent_id) == 'agent')) {
+        if (!empty($agent_id) && (get_post_type($agent_id) == 'agent') && (get_post_status($agent_id) == 'publish')) {
             return true;
         }
         return false;
