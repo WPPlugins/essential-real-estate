@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.9.2 - July 21,2022
+* Fix display Property Media in submit property page
+
 ### 3.9.1 - July 13,2022
 * Fix function ere_is_agent
 

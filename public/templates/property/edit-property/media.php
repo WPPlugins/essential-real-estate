@@ -18,45 +18,43 @@ global $property_data,$hide_property_fields,$property_meta_data;
         <label class="media-gallery-title"><?php esc_html_e( 'Photo Gallery', 'essential-real-estate' ); ?></label>
         <div class="ere-property-gallery">
             <div class="media-gallery">
-                <div class="row">
-                    <div id="property_gallery_thumbs_container">
-                        <?php
-                        $property_images = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', true );
-                        $property_images = explode('|', $property_images);
-                        $featured_image_id = get_post_thumbnail_id( $property_data->ID );
-                        if($featured_image_id) {
-                            $property_images[] = $featured_image_id;
-                        }
-                        $property_images = array_unique($property_images);
-                        if( !empty($property_images[0])) {
-                            foreach ($property_images as $attach_id) {
-                                $is_featured_image = ($featured_image_id == $attach_id);
-                                $featured_icon = ($is_featured_image) ? 'fa-star' : 'fa-star-o';
-                                echo '<div class="col-sm-2 media-thumb-wrap __thumb">';
-                                echo '<figure class="media-thumb">';
-                                echo wp_get_attachment_image($attach_id, 'thumbnail');
-                                echo '<div class="media-item-actions">';
-                                echo '<a class="icon icon-delete" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($attach_id) . '" href="javascript:void(0)">';
-                                echo '<i class="fa fa-trash-o"></i>';
-                                echo '</a>';
-                                echo '<a class="icon icon-fav icon-featured" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($attach_id) . '" href="javascript:void(0)">';
-                                echo '<i class="fa ' . esc_attr($featured_icon) . '"></i>';
-                                echo '</a>';
-                                echo '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' . intval($attach_id) . '">';
-                                echo '<span style="display: none;" class="icon icon-loader">';
-                                echo '<i class="fa fa-spinner fa-spin"></i>';
-                                echo '</span>';
-                                echo '</div>';
-                                if ($is_featured_image) {
-                                    echo '<input type="hidden" class="featured-image-id" name="featured_image_id" value="' . intval($attach_id) . '">';
-                                }
-                                echo '</figure>';
-                                echo '</div>';
-                            }
-                        }
-                        ?>
-                    </div>
-                </div>
+	            <div id="property_gallery_thumbs_container" class="row">
+		            <?php
+		            $property_images = get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_images', true );
+		            $property_images = explode('|', $property_images);
+		            $featured_image_id = get_post_thumbnail_id( $property_data->ID );
+		            if($featured_image_id) {
+			            $property_images[] = $featured_image_id;
+		            }
+		            $property_images = array_unique($property_images);
+		            if( !empty($property_images[0])) {
+			            foreach ($property_images as $attach_id) {
+				            $is_featured_image = ($featured_image_id == $attach_id);
+				            $featured_icon = ($is_featured_image) ? 'fa-star' : 'fa-star-o';
+				            echo '<div class="col-sm-2 media-thumb-wrap __thumb">';
+				            echo '<figure class="media-thumb">';
+				            echo wp_get_attachment_image($attach_id, 'thumbnail');
+				            echo '<div class="media-item-actions">';
+				            echo '<a class="icon icon-delete" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($attach_id) . '" href="javascript:void(0)">';
+				            echo '<i class="fa fa-trash-o"></i>';
+				            echo '</a>';
+				            echo '<a class="icon icon-fav icon-featured" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($attach_id) . '" href="javascript:void(0)">';
+				            echo '<i class="fa ' . esc_attr($featured_icon) . '"></i>';
+				            echo '</a>';
+				            echo '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' . intval($attach_id) . '">';
+				            echo '<span style="display: none;" class="icon icon-loader">';
+				            echo '<i class="fa fa-spinner fa-spin"></i>';
+				            echo '</span>';
+				            echo '</div>';
+				            if ($is_featured_image) {
+					            echo '<input type="hidden" class="featured-image-id" name="featured_image_id" value="' . intval($attach_id) . '">';
+				            }
+				            echo '</figure>';
+				            echo '</div>';
+			            }
+		            }
+		            ?>
+	            </div>
             </div>
             <div id="ere_gallery_plupload_container" class="media-drag-drop">
                 <h4>
@@ -72,40 +70,38 @@ global $property_data,$hide_property_fields,$property_meta_data;
         <label class="media-attachments-title"><?php esc_html_e( 'File Attachments', 'essential-real-estate' ); ?></label>
         <div class="ere-property-attachments">
             <div class="media-attachments">
-                <div class="row">
-                    <div id="property_attachments_thumbs_container">
-                        <?php
-                        $property_attachment_arg =  get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_attachments', false );
-                        $property_attachments=(isset($property_attachment_arg) && is_array($property_attachment_arg) && count( $property_attachment_arg ) > 0)? $property_attachment_arg[0]: '';
-                        $property_attachments = explode('|', $property_attachments);
-                        $property_attachments = array_unique($property_attachments);
-                        if($property_attachment_arg && !empty($property_attachments[0])) {
-                            foreach ($property_attachments as $attach_id) {
-                                $attach_url = wp_get_attachment_url( $attach_id );
-                                $file_type          = wp_check_filetype( $attach_url);
-                                $file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
-                                $thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
-                                $file_name          = basename($attach_url);
-                                echo '<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap __thumb">';
-                                echo '<figure class="media-thumb">';
-                                echo '<img src="'. esc_url($thumb_url)  .'">';
-                                echo '<a href="'. esc_url($attach_url) .'">'.  $file_name .'</a>';
-                                echo '<div class="media-item-actions">';
-                                echo '<a class="icon icon-delete" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
-                                echo '<i class="fa fa-trash-o"></i>';
-                                echo '</a>';
-                                echo '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' . esc_attr(intval($attach_id))  . '">';
-                                echo '<span style="display: none;" class="icon icon-loader">';
-                                echo '<i class="fa fa-spinner fa-spin"></i>';
-                                echo '</span>';
-                                echo '</div>';
-                                echo '</figure>';
-                                echo '</div>';
-                            }
-                        }
-                        ?>
-                    </div>
-                </div>
+	            <div id="property_attachments_thumbs_container" class="row">
+		            <?php
+		            $property_attachment_arg =  get_post_meta( $property_data->ID,ERE_METABOX_PREFIX. 'property_attachments', false );
+		            $property_attachments=(isset($property_attachment_arg) && is_array($property_attachment_arg) && count( $property_attachment_arg ) > 0)? $property_attachment_arg[0]: '';
+		            $property_attachments = explode('|', $property_attachments);
+		            $property_attachments = array_unique($property_attachments);
+		            if($property_attachment_arg && !empty($property_attachments[0])) {
+			            foreach ($property_attachments as $attach_id) {
+				            $attach_url = wp_get_attachment_url( $attach_id );
+				            $file_type          = wp_check_filetype( $attach_url);
+				            $file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
+				            $thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
+				            $file_name          = basename($attach_url);
+				            echo '<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap __thumb">';
+				            echo '<figure class="media-thumb">';
+				            echo '<img src="'. esc_url($thumb_url)  .'">';
+				            echo '<a href="'. esc_url($attach_url) .'">'.  $file_name .'</a>';
+				            echo '<div class="media-item-actions">';
+				            echo '<a class="icon icon-delete" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
+				            echo '<i class="fa fa-trash-o"></i>';
+				            echo '</a>';
+				            echo '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' . esc_attr(intval($attach_id))  . '">';
+				            echo '<span style="display: none;" class="icon icon-loader">';
+				            echo '<i class="fa fa-spinner fa-spin"></i>';
+				            echo '</span>';
+				            echo '</div>';
+				            echo '</figure>';
+				            echo '</div>';
+			            }
+		            }
+		            ?>
+	            </div>
             </div>
             <div id="ere_attachments_plupload_container" class="media-drag-drop">
                 <h4>
