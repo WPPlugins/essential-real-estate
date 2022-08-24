@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.9.3 - August 24,2022
+* Fix warning empty property location
+
 ### 3.9.2 - July 21,2022
 * Fix display Property Media in submit property page
 

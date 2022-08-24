@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 $title = get_the_title($property_id);
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = '';
-if (!empty($location)) {
+if (!empty($location) && !empty($location['location'])) {
     list($lat, $lng) = explode(',', $location['location']);
 } else {
     return;

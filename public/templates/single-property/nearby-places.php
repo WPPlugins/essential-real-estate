@@ -14,7 +14,7 @@ if ($default_marker != '') {
 }
 $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
 $lat = $lng = $nearby_places_field = $PlaceArray = $nearby_places_field_type = $nearby_places_field_label = $nearby_places_field_icon = '';
-if (!empty($location)) {
+if (!empty($location) && !empty($location['location'])) {
     list($lat, $lng) = explode(',', $location['location']);
 } else {
     return;

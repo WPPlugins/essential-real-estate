@@ -382,6 +382,7 @@ if (!class_exists('ERE_Public')) {
          */
         public function template_loader($template)
         {
+
             $find = array();
             $file = '';
 
@@ -437,7 +438,6 @@ if (!class_exists('ERE_Public')) {
                 $find[] = ERE()->template_path() . $file;
 
             } elseif (is_post_type_archive('property') || is_page('properties')) {
-
                 $file = 'archive-property.php';
                 $find[] = $file;
                 $find[] = ERE()->template_path() . $file;
@@ -459,6 +459,7 @@ if (!class_exists('ERE_Public')) {
                     $template = ERE_PLUGIN_DIR . '/public/templates/' . $file;
                 }
             }
+
 
             return $template;
         }
