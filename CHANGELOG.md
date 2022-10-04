@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.9.4 - October 04,2022
+* Fix widget top agent order by total property
+
 ### 3.9.3 - August 24,2022
 * Fix warning empty property location
 
