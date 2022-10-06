@@ -1,5 +1,8 @@
 Changelog
 =========
+### 3.9.5 - October 06,2022
+* Fix widget top agent order by total property in elementor editor
+
 ### 3.9.4 - October 04,2022
 * Fix widget top agent order by total property
 

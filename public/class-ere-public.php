@@ -84,6 +84,15 @@ if (!class_exists('ERE_Public')) {
             wp_register_style(ERE_PLUGIN_PREFIX . 'single-property', ERE_PLUGIN_URL . 'public/assets/css/single-property' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'dashboard', ERE_PLUGIN_URL . 'public/assets/css/dashboard' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'submit-property', ERE_PLUGIN_URL . 'public/assets/css/submit-property' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+
+
+	        if (class_exists('Elementor\Plugin') && Elementor\Plugin::$instance->preview->is_preview_mode()){
+		        // Widget
+		        wp_enqueue_style(ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget');
+		        wp_enqueue_style(ERE_PLUGIN_PREFIX . 'mortgage-calculator');
+		        wp_enqueue_style(ERE_PLUGIN_PREFIX . 'search-form-widget');
+		        wp_enqueue_style(ERE_PLUGIN_PREFIX . 'top-agents');
+	        }
         }
 
         /**

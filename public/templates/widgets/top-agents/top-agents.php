@@ -17,6 +17,9 @@ $args = array(
 	'post_type'           => 'agent',
 	'ignore_sticky_posts' => true,
 	'post_status'         => 'publish',
+	'posts_per_page' => -1,
+	'orderby' => 'date',
+	'order'   => 'DESC',
 );
 $data = new WP_Query($args);
 $array_agent = array();
@@ -39,8 +42,7 @@ if ($data->have_posts()):
 	endwhile;
 endif;
 uasort( $array_agent, 'ere_sort_by_order_callback' );
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'top-agents');
+wp_enqueue_style( ERE_PLUGIN_PREFIX . 'top-agents');
 
 ?>
 	<div class="ere-list-top-agents-wrap">
