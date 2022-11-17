@@ -122,19 +122,19 @@ if ($map_search_enable=='true'){
 	$options = array(
 		'ajax_url' => ERE_AJAX_URL,
 		'not_found' => esc_html__("We didn't find any results, you can retry with other keyword.", 'essential-real-estate'),
-		'googlemap_default_zoom' => $googlemap_zoom_level,
-		'clusterIcon' => $map_cluster_icon_url,
+		'googlemap_default_zoom' => esc_attr($googlemap_zoom_level),
+		'clusterIcon' => esc_url($map_cluster_icon_url) ,
 		'google_map_needed' => $google_map_needed,
-		'google_map_style' => $google_map_style,
-		'pin_cluster_enable' => $pin_cluster_enable,
-		'price_is_slider'=> $price_is_slider,
-		'enable_filter_location'=>$enable_filter_location
+		'google_map_style' => esc_attr($google_map_style) ,
+		'pin_cluster_enable' => esc_attr($pin_cluster_enable),
+		'price_is_slider'=> esc_attr($price_is_slider),
+		'enable_filter_location'=> esc_attr($enable_filter_location)
 	);
 }else{
 	$options = array(
 		'ajax_url' => ERE_AJAX_URL,
-		'price_is_slider'=> $price_is_slider,
-		'enable_filter_location'=>$enable_filter_location
+		'price_is_slider'=> esc_attr($price_is_slider),
+		'enable_filter_location'=> esc_attr($enable_filter_location)
 	);
 }
 $geo_location = ere_get_option('geo_location');
@@ -166,7 +166,7 @@ $css_class_field = apply_filters('ere_property_search_css_class_field',$css_clas
 $css_class_half_field = apply_filters('ere_property_search_css_class_half_field',$css_class_half_field,$search_styles);
 $map_ID = 'ere_result_map-'.rand();
 ?>
-<div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo join(' ', $wrapper_classes) ?>">
+<div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>">
     <?php if ($map_search_enable=='true'): ?>
         <div class="ere-map-search clearfix <?php if (!empty($class_col_half_map)) echo esc_attr($class_col_half_map); ?>">
             <div class="search-map-inner clearfix">

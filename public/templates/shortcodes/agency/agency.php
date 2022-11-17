@@ -83,7 +83,7 @@ $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/js/agency' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-agency-wrap">
-	<div class="<?php echo join( ' ', $wrapper_classes ) ?>">
+	<div class="<?php echo esc_attr(join( ' ', $wrapper_classes ))  ?>">
 		<?php if ( $include_heading && (!empty( $heading_sub_title ) || !empty( $heading_title ))) :
 			$heading_class=$heading_text_align;
 			?>
@@ -98,7 +98,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 		<div class="agency-action-wrap">
 			<div class="agency-action">
 				<div class="agency-action-item">
-					<form method="get" action="<?php echo get_page_link();?>">
+					<form method="get" action="<?php echo esc_url(get_page_link());?>">
 						<div class="form-group input-group search-box">
 							<input type="text" name="keyword"
 																			  value="<?php echo esc_attr($keyword); ?>"
@@ -170,7 +170,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 
 					$agency_link = get_term_link( $agency->slug, 'agency' );
 					?>
-					<div class="<?php echo join( ' ', $agency_item_class ); ?>">
+					<div class="<?php echo esc_attr(join( ' ', $agency_item_class )); ?>">
 						<div class="agency-inner pd-bottom-60 sm-pd-bottom-40">
 							<?php if ( ! empty( $logo_src ) ): ?>
 								<?php list( $width, $height ) = getimagesize( $logo_src ); ?>

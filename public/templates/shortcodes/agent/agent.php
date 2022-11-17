@@ -51,25 +51,25 @@ if ( $layout_style == 'agent-slider' ) {
 
 	$owl_responsive_attributes = array();
 	// Mobile <= 480px
-	$owl_responsive_attributes[] = '"0" : {"items" : ' . $items_mb . ', "margin": 0}';
+	$owl_responsive_attributes[] = '"0" : {"items" : ' . esc_attr($items_mb)  . ', "margin": 0}';
 
 	// Extra small devices ( < 768px)
-	$owl_responsive_attributes[] = '"481" : {"items" : ' . $items_xs . ', "margin": 30}';
+	$owl_responsive_attributes[] = '"481" : {"items" : ' . esc_attr($items_xs)  . ', "margin": 30}';
 
 	// Small devices Tablets ( < 992px)
-	$owl_responsive_attributes[] = '"768" : {"items" : ' . $items_sm . ', "margin": 30}';
+	$owl_responsive_attributes[] = '"768" : {"items" : ' . esc_attr($items_sm ) . ', "margin": 30}';
 
 	// Medium devices ( < 1199px)
-	$owl_responsive_attributes[] = '"992" : {"items" : ' . $items_md . ', "margin": 30}';
+	$owl_responsive_attributes[] = '"992" : {"items" : ' . esc_attr($items_md ) . ', "margin": 30}';
 
 	// Medium devices ( > 1199px)
-	$owl_responsive_attributes[] = '"1200" : {"items" : ' . $items . ', "margin": 30}';
+	$owl_responsive_attributes[] = '"1200" : {"items" : ' . esc_attr($items ) . ', "margin": 30}';
 
 	$owl_attributes       = array(
 		'"dots": ' . ( $dots ? 'true' : 'false' ),
 		'"nav": ' . ( $nav ? 'true' : 'false' ),
 		'"autoplay": ' . ( $autoplay ? 'true' : 'false' ),
-		'"autoplayTimeout": ' . ($autoplaytimeout ? $autoplaytimeout : 1000),
+		'"autoplayTimeout": ' . ($autoplaytimeout ? esc_attr($autoplaytimeout)  : 1000),
 		'"loop": ' . ( $loop ? 'true' : 'false' ),
 		'"responsive": {' . implode( ', ', $owl_responsive_attributes ) . '}'
 	);
@@ -116,7 +116,7 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templat
 ?>
 	<div class="ere-agent-wrap">
 		<?php if ( $data->have_posts() ): ?>
-			<div class="<?php echo join( ' ', $wrapper_classes ) ?>" <?php echo implode( ' ', $wrapper_attributes ); ?>>
+			<div class="<?php echo esc_attr(join( ' ', $wrapper_classes ))  ?>" <?php echo implode( ' ', $wrapper_attributes ); ?>>
 				<?php
 				$no_avatar_src  = ERE_PLUGIN_URL . 'public/assets/images/profile-avatar.png';
 				$default_avatar = ere_get_option( 'default_user_avatar', '' );
@@ -268,7 +268,8 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templat
 
 				if ( $show_paging == 'true' ) {
 					?>
-					<div class="agent-paging-wrap" data-admin-url="<?php echo ERE_AJAX_URL; ?>"
+					<div class="agent-paging-wrap"
+					     data-admin-url="<?php echo wp_nonce_url( ERE_AJAX_URL, 'ere_agent_paging_ajax_action', 'ere_agent_paging_ajax_nonce' )  ?>"
 					     data-layout="<?php echo esc_attr( $layout_style ); ?>"
 					     data-item-amount="<?php echo esc_attr( $item_amount ); ?>"
 					     data-image-size="<?php echo esc_attr( $image_size ); ?>"

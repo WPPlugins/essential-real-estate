@@ -17,10 +17,9 @@ extract(shortcode_atts(array(
     'el_class'    => ''
 ), $atts));
 
-$wrapper_attributes = array();
 $wrapper_styles = array();
 if ($map_height != '') {
-    $wrapper_styles[] = 'style="height: ' . $map_height . '"';
+    $wrapper_styles[] = 'style="height: ' . esc_attr($map_height)  . '"';
 }
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';

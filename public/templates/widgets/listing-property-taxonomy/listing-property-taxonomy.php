@@ -56,7 +56,7 @@ $the_taxonomy = get_categories($taxonomy_args);
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 wp_print_styles( ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget');
 ?>
-    <div class="<?php echo implode( ' ',$widget_wrapper_classes  ); ?>">
+    <div class="<?php echo esc_attr(implode( ' ',$widget_wrapper_classes  )); ?>">
         <ul>
             <?php foreach ($the_taxonomy as $term){
             	?>

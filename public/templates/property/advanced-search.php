@@ -608,7 +608,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
                 </div>
             </div>
         </div>
-        <div class="<?php echo join( ' ', $wrapper_classes ) ?>">
+        <div class="<?php echo esc_attr(join( ' ', $wrapper_classes )) ?>">
             <?php if ( $data->have_posts() ) :
                 while ( $data->have_posts() ): $data->the_post(); ?>
 

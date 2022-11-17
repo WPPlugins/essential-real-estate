@@ -30,7 +30,6 @@ extract(shortcode_atts(array(
 $property_item_class = array('property-item');
 $property_content_class = array('property-content');
 $property_content_attributes = array();
-$wrapper_attributes = array();
 $wrapper_classes = array(
     'ere-property-carousel ere-property property-carousel clearfix',
     $color_scheme,
@@ -48,15 +47,15 @@ if ($columns_gap == 'col-gap-30') {
 $property_content_class[] = 'owl-carousel manual';
 $owl_responsive_attributes = array();
 // Mobile <= 480px
-$owl_responsive_attributes[] = '"0" : {"items" : 1, "margin": '.$col_gap.'}';
+$owl_responsive_attributes[] = '"0" : {"items" : 1, "margin": '. esc_attr($col_gap) .'}';
 
 // Small devices Tablets ( < 992px)
-$owl_responsive_attributes[] = '"768" : {"items" : 2, "margin": '.$col_gap.'}';
+$owl_responsive_attributes[] = '"768" : {"items" : 2, "margin": '. esc_attr($col_gap) .'}';
 
 // Medium devices ( > 1199px)
-$owl_responsive_attributes[] = '"1200" : {"items" : 3, "margin": '.$col_gap.'}';
+$owl_responsive_attributes[] = '"1200" : {"items" : 3, "margin": '. esc_attr($col_gap) .'}';
 
-$owl_responsive_attributes[] = '"1820" : {"items" : 4, "margin": '.$col_gap.'}';
+$owl_responsive_attributes[] = '"1820" : {"items" : 4, "margin": '. esc_attr($col_gap) .'}';
 
 $owl_attributes = array(
     '"dots": false',
@@ -161,7 +160,7 @@ $data = new WP_Query($args);
 $total_post = $data->found_posts;
 ?>
 <div class="ere-property-wrap">
-    <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
+    <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>">
         <div class="navigation-wrap">
             <?php if ($include_heading) :
                 $heading_class=$color_scheme;
@@ -176,7 +175,7 @@ $total_post = $data->found_posts;
                 </div>
             <?php endif; ?>
         </div>
-        <div class="<?php echo join(' ', $property_content_class) ?>"
+        <div class="<?php echo esc_attr(join(' ', $property_content_class)) ?>"
              data-callback="owl_callback" <?php echo implode(' ', $property_content_attributes); ?>>
             <?php if ($data->have_posts()) :
                 while ($data->have_posts()): $data->the_post();

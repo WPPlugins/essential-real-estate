@@ -80,27 +80,27 @@ if ($layout_style == 'property-carousel') {
 
     $owl_responsive_attributes = array();
     // Mobile <= 480px
-    $owl_responsive_attributes[] = '"0" : {"items" : ' . $items_mb . ', "margin": ' . (($items_mb > 1) ? $col_gap : '0') . '}';
+    $owl_responsive_attributes[] = '"0" : {"items" : ' . esc_attr($items_mb)  . ', "margin": ' . (($items_mb > 1) ? esc_attr($col_gap)  : '0') . '}';
 
     // Extra small devices ( < 768px)
-    $owl_responsive_attributes[] = '"480" : {"items" : ' . $items_xs . ', "margin": ' . (($items_xs > 1) ? $col_gap : '0') . '}';
+    $owl_responsive_attributes[] = '"480" : {"items" : ' . esc_attr($items_xs)  . ', "margin": ' . (($items_xs > 1) ? esc_attr($col_gap)  : '0') . '}';
 
     // Small devices Tablets ( < 992px)
-    $owl_responsive_attributes[] = '"768" : {"items" : ' . $items_sm . ', "margin": ' . (($items_sm > 1) ? $col_gap : '0') . '}';
+    $owl_responsive_attributes[] = '"768" : {"items" : ' . esc_attr($items_sm)  . ', "margin": ' . (($items_sm > 1) ? esc_attr($col_gap)  : '0') . '}';
 
     // Medium devices ( < 1199px)
-    $owl_responsive_attributes[] = '"992" : {"items" : ' . $items_md . ', "margin": ' . (($items_md > 1) ? $col_gap : '0') . '}';
+    $owl_responsive_attributes[] = '"992" : {"items" : ' . esc_attr($items_md)  . ', "margin": ' . (($items_md > 1) ? esc_attr($col_gap)  : '0') . '}';
 
     // Medium devices ( > 1199px)
-    $owl_responsive_attributes[] = '"1200" : {"items" : ' . (($columns >= 4) ? 4 : $columns) . ', "margin": ' . (($columns > 1) ? $col_gap : '0') . '}';
+    $owl_responsive_attributes[] = '"1200" : {"items" : ' . (($columns >= 4) ? 4 : esc_attr($columns) ) . ', "margin": ' . (($columns > 1) ? esc_attr($col_gap)  : '0') . '}';
 
-    $owl_responsive_attributes[] = '"1820" : {"items" : ' . $columns . ', "margin": ' . $col_gap . '}';
+    $owl_responsive_attributes[] = '"1820" : {"items" : ' . esc_attr($columns)  . ', "margin": ' . esc_attr($col_gap) . '}';
 
     $owl_attributes = array(
         '"dots": ' . ($dots ? 'true' : 'false'),
         '"nav": ' . ($nav ? 'true' : 'false'),
         '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplayTimeout": ' . ($autoplaytimeout ? $autoplaytimeout : 1000),
+        '"autoplayTimeout": ' . ($autoplaytimeout ? esc_attr($autoplaytimeout)  : 1000),
         '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
     );
     $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
@@ -128,7 +128,7 @@ if ($layout_style == 'property-carousel') {
 }
 
 if (!empty($view_all_link)) {
-    $wrapper_attributes[] = "data-view-all-link='" . $view_all_link . "'";
+    $wrapper_attributes[] = "data-view-all-link='" . esc_attr($view_all_link)  . "'";
 }
 
 $args = array(
@@ -258,7 +258,7 @@ $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
-    <div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
+    <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
         <?php if ($include_heading) :
             $heading_class='';
             ?>
@@ -274,10 +274,10 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
         </div>
         <?php endif; ?>
         <?php if ($layout_style == 'property-carousel'): ?>
-        <div class="<?php echo join(' ', $property_content_class) ?>" data-section-id="<?php echo uniqid(); ?>"
+        <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" data-section-id="<?php echo uniqid(); ?>"
              data-callback="owl_callback" <?php echo implode(' ', $property_content_attributes); ?>>
             <?php else: ?>
-            <div class="<?php echo join(' ', $property_content_class) ?>">
+            <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>">
                 <?php endif; ?>
                 <?php if ($data->have_posts()) :
                     $index = 0;
@@ -326,7 +326,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
         <?php
         if ($show_paging == 'true') { ?>
             <div class="property-paging-wrap"
-                 data-admin-url="<?php echo ERE_AJAX_URL; ?>"
+                 data-admin-url="<?php echo wp_nonce_url( ERE_AJAX_URL, 'ere_property_paging_ajax_action', 'ere_property_paging_ajax_nonce' )  ?>"
                  data-layout="<?php echo esc_attr($layout_style); ?>"
                  data-items-amount="<?php echo esc_attr($item_amount); ?>"
                  data-columns="<?php echo esc_attr($columns); ?>"

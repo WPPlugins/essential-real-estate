@@ -115,9 +115,9 @@ $property_item_content_class[] = 'property-item-content';
 
 
 ?>
-<div class="<?php echo join(' ', $property_item_class); ?>">
+<div class="<?php echo esc_attr(join(' ', $property_item_class)) ; ?>">
     <div class="property-inner">
-        <div class="<?php echo join(' ', $property_image_class); ?>">
+        <div class="<?php echo esc_attr(join(' ', $property_image_class)) ; ?>">
                 <img width="<?php echo esc_attr($width) ?>"
                      height="<?php echo esc_attr($height) ?>"
                      src="<?php echo esc_url($image_src) ?>" onerror="this.src = '<?php echo esc_url($no_image_src) ?>';" alt="<?php the_title(); ?>"
@@ -176,7 +176,7 @@ $property_item_content_class[] = 'property-item-content';
                 <?php endif; ?>
 
         </div>
-        <div class="<?php echo join(' ', $property_item_content_class); ?>">
+        <div class="<?php echo esc_attr(join(' ', $property_item_content_class)); ?>">
             <div class="property-heading">
                 <h2 class="property-title"><a href="<?php echo esc_url($property_link); ?>"
                                                     title="<?php the_title(); ?>"><?php the_title() ?></a>

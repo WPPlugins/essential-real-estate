@@ -32,7 +32,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'mini_search_js', ERE_PLUGIN_URL.'public/t
 wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-mini-search');
 $advanced_search = ere_get_permalink('advanced_search');
 ?>
-<div class="<?php echo join(' ', $wrapper_classes) ?>">
+<div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>">
     <div data-href="<?php echo esc_url($advanced_search) ?>" class="ere-mini-search-properties-form">
         <?php if ($status_enable=='true'): ?>
             <select name="status" title="<?php esc_attr_e('Property Status', 'essential-real-estate') ?>"

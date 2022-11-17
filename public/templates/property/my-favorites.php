@@ -38,7 +38,7 @@ $custom_property_image_size = ere_get_option('archive_property_image_size', '330
         <div class="panel panel-default ere-my-favorites">
             <div class="panel-heading"><?php esc_html_e('My Favorites ', 'essential-real-estate'); ?></div>
             <div class="panel-body">
-                <div class="<?php echo join(' ', $wrapper_classes) ?>">
+                <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>">
                     <?php if ($favorites->have_posts()) :
                         while ($favorites->have_posts()): $favorites->the_post(); ?>
                             <?php ere_get_template('content-property.php', array(

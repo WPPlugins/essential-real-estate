@@ -107,19 +107,19 @@ $enable_filter_location = ere_get_option('enable_filter_location', 0);
 $options = array(
 	'ajax_url'               => ERE_AJAX_URL,
 	'not_found'              => esc_html__( "We didn't find any results, you can retry with other keyword.", 'essential-real-estate' ),
-	'googlemap_default_zoom' => $googlemap_zoom_level,
-	'clusterIcon'            => $map_cluster_icon_url,
+	'googlemap_default_zoom' => esc_attr($googlemap_zoom_level) ,
+	'clusterIcon'            => esc_url($map_cluster_icon_url),
 	'google_map_needed'      => $google_map_needed,
-	'google_map_style'       => $google_map_style,
-	'pin_cluster_enable'     => $pin_cluster_enable,
-	'price_is_slider'        => $price_is_slider,
-	'item_amount'            => $item_amount,
-	'marker_image_size'      => $marker_image_size,
-	'enable_filter_location' => $enable_filter_location
+	'google_map_style'       => esc_attr($google_map_style),
+	'pin_cluster_enable'     => esc_attr($pin_cluster_enable),
+	'price_is_slider'        => esc_attr($price_is_slider),
+	'item_amount'            => esc_attr($item_amount) ,
+	'marker_image_size'      => esc_attr($marker_image_size) ,
+	'enable_filter_location' => esc_attr($enable_filter_location)
 );
 
 ?>
-<div data-options="<?php echo esc_attr( json_encode($options) ) ?>" class="<?php echo join( ' ', $wrapper_classes ) ?>">
+<div data-options="<?php echo esc_attr( json_encode($options) ) ?>" class="<?php echo esc_attr(join( ' ', $wrapper_classes ))  ?>">
 	<div class="ere-map-search col-lg-5 col-md-12 col-sm-12 col-no-padding clearfix">
 		<div class="search-map-inner clearfix">
 			<div id="<?php echo esc_attr( $map_ID ) ?>" class="ere-map-result">

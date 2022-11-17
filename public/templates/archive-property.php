@@ -196,7 +196,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
                 <?php do_action('ere_archive_property_heading', $total_post, $taxonomy_title, $agent_id, $author_id); ?>
                 <?php do_action('ere_archive_property_action', $taxonomy_name); ?>
             </div>
-            <div class="<?php echo join(' ', $wrapper_classes) ?>">
+            <div class="<?php echo esc_attr(join(' ', $wrapper_classes))?>">
                 <?php if ($data->have_posts()) :
                     while ($data->have_posts()): $data->the_post(); ?>
                         <?php ere_get_template('content-property.php', array(

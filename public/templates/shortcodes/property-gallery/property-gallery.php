@@ -55,12 +55,12 @@ if (empty($property_types)) {
 }
 
 if ($category_filter) {
-    $filter_attributes[] = 'data-is-carousel="' . $is_carousel . '"';
-    $filter_attributes[] = 'data-columns-gap="' . $columns_gap . '"';
-    $filter_attributes[] = 'data-columns="' . $columns . '"';
-    $filter_attributes[] = "data-item-amount='" . $item_amount . "'";
-    $filter_attributes[] = "data-image-size='" . $image_size . "'";
-    $filter_attributes[] = "data-color-scheme='" . $color_scheme . "'";
+    $filter_attributes[] = 'data-is-carousel="' . esc_attr($is_carousel)  . '"';
+    $filter_attributes[] = 'data-columns-gap="' . esc_attr($columns_gap)  . '"';
+    $filter_attributes[] = 'data-columns="' . esc_attr($columns)  . '"';
+    $filter_attributes[] = "data-item-amount='" . esc_attr($item_amount) . "'";
+    $filter_attributes[] = "data-image-size='" . esc_attr($image_size)  . "'";
+    $filter_attributes[] = "data-color-scheme='" . esc_attr($color_scheme)  . "'";
     $filter_attributes[] = 'data-item=".property-item"';
     $content_attributes[] = 'data-filter-content="filter"';
 }
@@ -79,7 +79,7 @@ if ($columns_gap == 'col-gap-30') {
 } else {
     $col_gap = 0;
 }
-if ($is_carousel) {
+if (filter_var($is_carousel,FILTER_VALIDATE_BOOLEAN)) {
     $content_attributes[] = 'data-type="carousel"';
     $property_content_class[] = 'owl-carousel manual';
     $owl_attributes = array(
@@ -87,10 +87,10 @@ if ($is_carousel) {
         '"nav": ' . ($nav ? 'true' : 'false'),
         '"items": 1',
         '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplayTimeout": ' . ($autoplaytimeout ? $autoplaytimeout : 1000),
-        '"responsive": {"0" : {"items" : 1, "margin": 0}, "480" : {"items" : 2, "margin": ' . $col_gap . '},
-		"992" : {"items" : ' . (($columns >= 3) ? 3 : $columns) . ', "margin": ' . $col_gap . '},
-		"1200" : {"items" : ' . $columns . ', "margin": ' . $col_gap . '}}'
+        '"autoplayTimeout": ' . ($autoplaytimeout ? esc_attr($autoplaytimeout)  : 1000),
+        '"responsive": {"0" : {"items" : 1, "margin": 0}, "480" : {"items" : 2, "margin": ' . esc_attr($col_gap)  . '},
+		"992" : {"items" : ' . (($columns >= 3) ? 3 : esc_attr($columns) ) . ', "margin": ' . esc_attr($col_gap ) . '},
+		"1200" : {"items" : ' . esc_attr($columns ) . ', "margin": ' . esc_attr($col_gap) . '}}'
     );
     $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
     if ($category_filter) {
@@ -118,7 +118,7 @@ if ($is_carousel) {
     $property_item_class[] = 'ere-item-wrap';
     if ($category_filter) {
         $filter_attributes[] = 'data-filter-type="filter"';
-        $filter_attributes[] = 'data-filter-style="' . $filter_style . '"';
+        $filter_attributes[] = 'data-filter-style="' . esc_attr($filter_style) . '"';
     }
 }
 
@@ -229,13 +229,13 @@ $data = new WP_Query($args);
 $total_post = $data->found_posts;
 ?>
 <div class="ere-property-wrap">
-    <div class="<?php echo join(' ', $wrapper_classes) ?>">
+    <div class="<?php echo esc_attr(join(' ', $wrapper_classes))?>">
         <?php $filter_id = rand(); ?>
         <?php if ($category_filter):
             $filter_item_class = 'portfolio-filter-category';
             ?>
             <div class="filter-wrap">
-                <div class="filter-inner" data-admin-url="<?php echo ERE_AJAX_URL; ?>">
+                <div class="filter-inner" data-admin-url="<?php echo esc_url( wp_nonce_url( ERE_AJAX_URL, 'ere_property_gallery_fillter_ajax_action', 'ere_property_gallery_fillter_ajax_nonce' ) ); ?>">
                     <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) :
                         $heading_class=$color_scheme;
                         ?>
@@ -249,8 +249,8 @@ $total_post = $data->found_posts;
                         </div>
                     <?php endif; ?>
                     <div
-                        data-filter_id="<?php echo esc_attr($filter_id); ?>" <?php echo implode(' ', $filter_attributes); ?>
-                        class="<?php echo implode(' ', $filter_class); ?>">
+                        data-filter_id="<?php echo esc_attr($filter_id); ?>" <?php echo (implode(' ', $filter_attributes)); ?>
+                        class="<?php echo esc_attr(implode(' ', $filter_class)); ?>">
                         <?php
                         if (!empty($property_types)) {
                             $property_type_arr = explode(',', $property_types);?>
@@ -285,12 +285,12 @@ $total_post = $data->found_posts;
         <?php endif; ?>
         <?php if ($is_carousel): ?>
         <div
-            class="<?php echo join(' ', $property_content_class) ?>" <?php if ($category_filter): ?> data-filter_id="<?php echo esc_attr($filter_id); ?>"<?php endif; ?>
+            class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" <?php if ($category_filter): ?> data-filter_id="<?php echo esc_attr($filter_id); ?>"<?php endif; ?>
             data-callback="owl_callback" <?php echo implode(' ', $property_content_attributes); ?>
             <?php echo implode(' ', $content_attributes); ?>>
             <?php else: ?>
             <div
-                class="<?php echo join(' ', $property_content_class) ?>" <?php if ($category_filter): ?> data-filter_id="<?php echo esc_attr($filter_id); ?>"<?php endif; ?>
+                class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" <?php if ($category_filter): ?> data-filter_id="<?php echo esc_attr($filter_id); ?>"<?php endif; ?>
                 <?php echo implode(' ', $content_attributes); ?>>
                 <?php endif; ?>
                 <?php if ($data->have_posts()) :
@@ -356,7 +356,7 @@ $total_post = $data->found_posts;
                             }
                         }
                         ?>
-                        <div class="<?php echo join(' ', array_merge($property_item_class, $property_type_class)); ?>">
+                        <div class="<?php echo esc_attr(join(' ', array_merge($property_item_class, $property_type_class))); ?>">
                             <div class="property-inner">
                                 <div class="property-image">
                                     <img width="<?php echo esc_attr($width) ?>"
@@ -376,16 +376,15 @@ $total_post = $data->found_posts;
                                             <?php if (!empty($price)): ?>
                                                 <span class="property-price">
                                                     <?php if (!empty($price_prefix)) {
-                                                        echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                                     } ?>
                                                     <?php echo ere_get_format_money($price_short, $price_unit) ?>
                                                     <?php if (!empty($price_postfix)) {
-                                                        echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                                     } ?>
                                                 </span>
                                             <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
-                                                <span
-                                                    class="property-price"><?php echo ere_get_option('empty_price_text', '') ?></span>
+                                                <span class="property-price"><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
                                             <?php endif; ?>
                                             <?php if (!empty($property_address)):
                                                 $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);

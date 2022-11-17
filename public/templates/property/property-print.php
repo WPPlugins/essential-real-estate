@@ -295,19 +295,19 @@ $measurement_units = ere_get_measurement_units();
                     if (count($property_state_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Province / State:', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_state_arr); ?></span>
+                            <span><?php echo esc_html(join(', ', $property_state_arr)); ?></span>
                         </li>
                     <?php endif;
                     if (count($property_city_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('City:', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_city_arr); ?></span>
+                            <span><?php echo esc_html(join(', ', $property_city_arr)); ?></span>
                         </li>
                     <?php endif;
                     if (count($property_neighborhood_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Neighborhood:', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_neighborhood_arr); ?></span>
+                            <span><?php echo esc_html(join(', ', $property_neighborhood_arr)) ; ?></span>
                         </li>
                     <?php endif;
                     if (!empty($property_zip)): ?>
@@ -353,13 +353,13 @@ $measurement_units = ere_get_measurement_units();
                     <?php if (count($property_type_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Property Type', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_type_arr) ?></span>
+                            <span><?php echo esc_html(join(', ', $property_type_arr))  ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (count($property_status_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Property status', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_status_arr) ?></span>
+                            <span><?php echo esc_html(join(', ', $property_status_arr))  ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_rooms)): ?>
@@ -405,7 +405,7 @@ $measurement_units = ere_get_measurement_units();
                         <li>
                             <strong><?php esc_html_e('Label', 'essential-real-estate'); ?></strong>
                             <?php if ($property_label_arr): ?>
-                                <span><?php echo join(', ', $property_label_arr) ?></span><?php endif; ?>
+                                <span><?php echo esc_html(join(', ', $property_label_arr))  ?></span><?php endif; ?>
                         </li>
                     <?php endif; ?>
 

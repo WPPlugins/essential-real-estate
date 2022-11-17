@@ -28,11 +28,9 @@ extract(shortcode_atts(array(
 	'el_class' => ''
 ), $atts));
 
-$wrapper_attributes = array();
 $wrapper_styles = array();
 $property_item_class = array();
 $property_content_class = array('property-content-wrap');
-
 if (empty($property_cities)) {
 	$property_ids = array();
 	$args1 = array(
@@ -178,7 +176,7 @@ $args = apply_filters('ere_shortcodes_property_featured_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 ?>
-<div class="<?php echo join(' ', $wrapper_classes) ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
+<div class="<?php echo esc_attr(join(' ', $wrapper_classes)) ?>">
 	<?php if ($layout_style == 'property-list-two-columns'): ?>
 		<?php if ($include_heading) :
 			$heading_class=$color_scheme.' '. $heading_text_align;
@@ -192,7 +190,7 @@ $total_post = $data->found_posts;
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
-		<div class="<?php echo join(' ', $property_content_class); ?>">
+		<div class="<?php echo esc_attr(join(' ', $property_content_class)); ?>">
 			<?php if ($data->have_posts()) :
 				$index = 0;
 				$width = 240;
@@ -259,7 +257,7 @@ $total_post = $data->found_posts;
 
 					$property_link = get_the_permalink();
 					?>
-					<div class="<?php echo join(' ', $property_item_class); ?>">
+					<div class="<?php echo esc_attr(join(' ', $property_item_class)); ?>">
 						<div class="property-inner">
 							<div class="property-image">
 								<img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>"
@@ -330,17 +328,17 @@ $total_post = $data->found_posts;
 									<div class="property-price">
                                          <span>
                                             <?php if (!empty($price_prefix)) {
-	                                            echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+	                                            echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                             } ?>
                                             <?php echo ere_get_format_money($price_short,$price_unit) ?>
                                             <?php if (!empty($price_postfix)) {
-	                                            echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+	                                            echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                             } ?>
                                         </span>
 									</div>
 								<?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
 									<div class="property-price">
-										<span><?php echo ere_get_option('empty_price_text', '') ?></span>
+										<span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
 									</div>
 								<?php endif; ?>
 								<?php if (!empty($property_address)):

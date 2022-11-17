@@ -1725,4 +1725,20 @@ if (!function_exists('ere_custom_load_textdomain')) {
 	}
 }
 
+if (!function_exists('ere_do_shortcode')) {
+	function ere_do_shortcode($name, $attrs = array()) {
+		$special_chars = array('[', ']', '"', "'");
+		$sc_params = '';
+		foreach ($attrs as $k => $v) {
+			$v = str_replace($special_chars, '', $v);
+			if (!is_array($v) || !is_object($v)) {
+				$sc_params .= " {$k}=\"{$v}\"";
+			}
+		}
+		$short_code = "[{$name}{$sc_params}]";
+		return do_shortcode($short_code);
+	}
+}
+
+
 

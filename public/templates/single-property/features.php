@@ -128,13 +128,13 @@ wp_enqueue_script('bootstrap-tabcollapse');
                     <?php if (count($property_type_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Property Type', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_type_arr) ?></span>
+                            <span><?php echo esc_html(join(', ', $property_type_arr))  ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (count($property_status_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Property status', 'essential-real-estate'); ?></strong>
-                            <span><?php echo join(', ', $property_status_arr) ?></span>
+                            <span><?php echo esc_html(join(', ', $property_status_arr))  ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (!empty($property_rooms)): ?>
@@ -180,7 +180,7 @@ wp_enqueue_script('bootstrap-tabcollapse');
                         <li>
                             <strong><?php esc_html_e('Label', 'essential-real-estate'); ?></strong>
                             <?php if ($property_label_arr): ?>
-                                <span><?php echo join(', ', $property_label_arr) ?></span><?php endif; ?>
+                                <span><?php echo esc_html(join(', ', $property_label_arr))  ?></span><?php endif; ?>
                         </li>
                     <?php endif; ?>
 

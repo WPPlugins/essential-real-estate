@@ -62,19 +62,19 @@ $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) 
             if (count($property_state_arr) > 0): ?>
                 <li>
                     <strong><?php esc_html_e('Province / State:', 'essential-real-estate'); ?></strong>
-                    <span><?php echo join(', ', $property_state_arr); ?></span>
+                    <span><?php echo esc_html(join(', ', $property_state_arr)) ; ?></span>
                 </li>
             <?php endif;
             if (count($property_city_arr) > 0): ?>
                 <li>
                     <strong><?php esc_html_e('City / Town:', 'essential-real-estate'); ?></strong>
-                    <span><?php echo join(', ', $property_city_arr); ?></span>
+                    <span><?php echo esc_html(join(', ', $property_city_arr)); ?></span>
                 </li>
             <?php endif;
             if (count($property_neighborhood_arr) > 0): ?>
                 <li>
                     <strong><?php esc_html_e('Neighborhood:', 'essential-real-estate'); ?></strong>
-                    <span><?php echo join(', ', $property_neighborhood_arr); ?></span>
+                    <span><?php echo esc_html(join(', ', $property_neighborhood_arr)); ?></span>
                 </li>
             <?php endif;
             if (!empty($property_zip)): ?>

@@ -106,7 +106,7 @@ $css_class_field = apply_filters('ere_property_advanced_search_css_class_field',
 $css_class_half_field = apply_filters('ere_property_advanced_search_css_class_half_field',$css_class_half_field,$column);
 
 ?>
-<div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo join(' ', $wrapper_classes) ?>">
+<div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo esc_attr(join(' ', $wrapper_classes)) ?>">
     <div class="form-search-wrap">
         <div class="form-search-inner">
             <div class="ere-search-content">

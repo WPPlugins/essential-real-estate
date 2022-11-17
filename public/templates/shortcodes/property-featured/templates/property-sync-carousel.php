@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $property_content_class = array('property-sync-content-wrap row');
 $property_item_class = array('property-item');
 ?>
-<div class="<?php echo join(' ', $property_content_class); ?>">
+<div class="<?php echo esc_attr(join(' ', $property_content_class)) ; ?>">
     <?php if ($data->have_posts()) :
         $width = 945;
         $height = 605;
@@ -104,7 +104,7 @@ $property_item_class = array('property-item');
                             $property_link = get_the_permalink();
 	                        $list_property_img_html[] = array( $image_src,get_the_title(),$property_link);
                             ?>
-                            <div class="<?php echo join(' ', $property_item_class); ?>">
+                            <div class="<?php echo esc_attr(join(' ', $property_item_class)); ?>">
                                 <div class="property-item-content">
                                     <div class="property-heading">
                                         <h2><a href="<?php echo esc_url($property_link); ?>"
@@ -112,16 +112,16 @@ $property_item_class = array('property-item');
                                         <?php if (!empty($price)): ?>
                                             <span class="property-price">
                                                 <?php if (!empty($price_prefix)) {
-                                                    echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                                    echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                                 } ?>
                                                 <?php echo ere_get_format_money($price_short,$price_unit) ?>
                                                 <?php if (!empty($price_postfix)) {
-                                                    echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                                    echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                                 } ?>
                                             </span>
                                         <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                             <span
-                                                class="property-price"><?php echo ere_get_option('empty_price_text', '') ?></span>
+                                                class="property-price"><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
                                         <?php endif; ?>
                                         <?php if ($property_status) : ?>
                                             <div class="property-status">

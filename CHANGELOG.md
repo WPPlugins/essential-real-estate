@@ -1,5 +1,9 @@
 Changelog
 =========
+### 3.9.6 - November 17,2022
+* Fix Reflected Cross-Site Scripting issue.
+* encodeURIComponent property search
+
 ### 3.9.5 - October 06,2022
 * Fix widget top agent order by total property in elementor editor
 
