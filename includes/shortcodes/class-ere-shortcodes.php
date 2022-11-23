@@ -263,9 +263,9 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		public function property_gallery_fillter_ajax() {
 			$property_type = isset( $_REQUEST['property_type'] ) ? str_replace( '.', '', ere_clean( wp_unslash( $_REQUEST['property_type'] ) ) ) : '';
 			$is_carousel   = isset( $_REQUEST['is_carousel'] ) ? ere_clean( wp_unslash( $_REQUEST['is_carousel'] ) ) : '';
-			$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? wp_unslash( $_REQUEST['columns_gap'] ) : 'col-gap-30';
-			$columns       = isset( $_REQUEST['columns'] ) ? absint( wp_unslash( $_REQUEST['columns'] ) ) : 4;
-			$item_amount   = isset( $_REQUEST['item_amount'] ) ? absint( wp_unslash( $_REQUEST['item_amount'] ) ) : 10;
+			$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? ere_clean(wp_unslash( $_REQUEST['columns_gap'] ))  : 'col-gap-30';
+			$columns       = isset( $_REQUEST['columns'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['columns'] ))  ) : 4;
+			$item_amount   = isset( $_REQUEST['item_amount'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['item_amount'] ))  ) : 10;
 			$image_size    = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 			$color_scheme  = isset( $_REQUEST['color_scheme'] ) ? ere_clean( wp_unslash( $_REQUEST['color_scheme'] ) ) : '';
 			echo ere_do_shortcode( 'ere_property_gallery', array(
@@ -296,7 +296,7 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 			$property_neighborhood = isset( $_REQUEST['property_neighborhood'] ) ? ere_clean( wp_unslash( $_REQUEST['property_neighborhood'] ) ) : '';
 			$property_label        = isset( $_REQUEST['property_label'] ) ? ere_clean( wp_unslash( $_REQUEST['property_label'] ) ) : '';
 			$color_scheme          = isset( $_REQUEST['color_scheme'] ) ? ere_clean( wp_unslash( $_REQUEST['color_scheme'] ) ) : '';
-			$item_amount           = isset( $_REQUEST['item_amount'] ) ? absint( wp_unslash( $_REQUEST['item_amount'] ) ) : 10;
+			$item_amount           = isset( $_REQUEST['item_amount'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['item_amount'] ))  ) : 10;
 			$image_size            = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 			$include_heading       = isset( $_REQUEST['include_heading'] ) ? ere_clean( wp_unslash( $_REQUEST['include_heading'] ) ) : '';
 			$heading_sub_title     = isset( $_REQUEST['heading_sub_title'] ) ? ere_clean( wp_unslash( $_REQUEST['heading_sub_title'] ) ) : '';
@@ -327,12 +327,12 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * Property paging
 		 */
 		public function property_paging_ajax() {
-			$paged         = isset( $_REQUEST['paged'] ) ? absint( wp_unslash( $_REQUEST['paged'] ) ) : 1;
+			$paged         = isset( $_REQUEST['paged'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['paged'] ))  ) : 1;
 			$layout        = isset( $_REQUEST['layout'] ) ? ere_clean( wp_unslash( $_REQUEST['layout'] ) ) : '';
-			$items_amount  = isset( $_REQUEST['items_amount'] ) ? absint( wp_unslash( $_REQUEST['items_amount'] ) ) : 10;
-			$columns       = isset( $_REQUEST['columns'] ) ? absint( wp_unslash( $_REQUEST['columns'] ) ) : 4;
+			$items_amount  = isset( $_REQUEST['items_amount'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['items_amount'] ))  ) : 10;
+			$columns       = isset( $_REQUEST['columns'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['columns'] ) ) ) : 4;
 			$image_size    = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
-			$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? wp_unslash( $_REQUEST['columns_gap'] ) : 'col-gap-30';
+			$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? ere_clean(wp_unslash( $_REQUEST['columns_gap'] )) : 'col-gap-30';
 			$view_all_link = isset( $_REQUEST['view_all_link'] ) ? ere_clean( wp_unslash( $_REQUEST['view_all_link'] ) ) : '';
 
 			$property_type         = isset( $_REQUEST['property_type'] ) ? ere_clean( wp_unslash( $_REQUEST['property_type'] ) ) : '';
@@ -373,9 +373,9 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * Agent paging
 		 */
 		public function agent_paging_ajax() {
-			$paged       = isset( $_REQUEST['paged'] ) ? absint( wp_unslash( $_REQUEST['paged'] ) ) : 1;
+			$paged       = isset( $_REQUEST['paged'] ) ? absint( ere_clean(wp_unslash( $_REQUEST['paged'] )) ) : 1;
 			$layout      = isset( $_REQUEST['layout'] ) ? ere_clean( wp_unslash( $_REQUEST['layout'] ) ) : '';
-			$item_amount = isset( $_REQUEST['item_amount'] ) ? absint( wp_unslash( $_REQUEST['item_amount'] ) ) : 10;
+			$item_amount = isset( $_REQUEST['item_amount'] ) ? absint( ere_clean(wp_unslash( $_REQUEST['item_amount'] )) ) : 10;
 			$items       = isset( $_REQUEST['items'] ) ? ere_clean( wp_unslash( $_REQUEST['items'] ) ) : '';
 			$image_size  = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 			$show_paging = isset( $_REQUEST['show_paging'] ) ? ere_clean( wp_unslash( $_REQUEST['show_paging'] ) ) : '';

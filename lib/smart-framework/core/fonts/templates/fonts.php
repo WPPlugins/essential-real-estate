@@ -9,7 +9,7 @@ $index = 0;
         <div class="gsf-font-listing">
             <h4 class="gsf-title">
                 <span><?php esc_html_e('Available Fonts', 'smart-framework'); ?></span>
-                <input id="search_fonts" type="text" placeholder="<?php esc_html_e('Search fonts...', 'smart-framework'); ?>"/>
+                <input id="search_fonts" type="text" placeholder="<?php esc_attr_e('Search fonts...', 'smart-framework'); ?>"/>
             </h4>
             <div class="gsf-font-listing-inner">
                 <ul class="gsf-font-type gsf-clearfix">

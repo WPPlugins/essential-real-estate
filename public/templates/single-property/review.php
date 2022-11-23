@@ -7,9 +7,9 @@ $property_id = get_the_ID();
 $property_rating = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_rating', true);
 $rating = $total_reviews = $total_stars = 0;
 
-$comments_query = "SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = $property_id AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID AND ( comment.comment_approved = 1 OR comment.user_id = $user_id )";
+$comments_query = $wpdb->prepare("SELECT * FROM {$wpdb->comments}  as comment INNER JOIN {$wpdb->commentmeta} as meta WHERE  comment.comment_post_ID = %d AND meta.meta_key = 'property_rating' AND  meta.comment_id = comment.comment_ID AND (comment.comment_approved = 1 OR comment.user_id = %d)", $property_id, $user_id);
 $get_comments = $wpdb->get_results($comments_query);
-$my_review = $wpdb->get_row("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = $property_id AND comment.user_id = $user_id  AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID ORDER BY comment.comment_ID DESC");
+$my_review = $wpdb->get_row( $wpdb->prepare("SELECT * FROM {$wpdb->comments} as comment INNER JOIN {$wpdb->commentmeta} as meta WHERE comment.comment_post_ID = %d AND comment.user_id = %d AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID ORDER BY comment.comment_ID DESC", $property_id, $user_id));
 
 if (!is_null($get_comments)) {
     foreach ($get_comments as $comment) {
@@ -28,10 +28,10 @@ if (!is_null($get_comments)) {
         <h2><?php esc_html_e('Ratings & Reviews', 'essential-real-estate'); ?></h2>
     </div>
     <div class="ere-property-element">
-        <div class="aggregate-rating" data-score="<?php echo round($rating, 2); ?>" itemscope
-             itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
+        <div class="aggregate-rating" data-score="<?php echo esc_attr(round($rating, 2)) ; ?>" itemscope
+             itemtype="<?php echo ere_server_protocol() ; ?>schema.org/AggregateRating">
             <div class="ratings-summary">
-                <span class="ratings-average" itemprop="ratingValue"><?php echo round($rating, 2); ?></span>
+                <span class="ratings-average" itemprop="ratingValue"><?php echo esc_attr(round($rating, 2)) ; ?></span>
                 <input class="rating ere-show-rating-only" name="rating" value="<?php echo esc_attr($rating); ?>"
                        type="text" data-size="sm">
                 <span class="ratings-count"
@@ -79,7 +79,7 @@ if (!is_null($get_comments)) {
                     }
                     $user_link = get_author_posts_url($comment->user_id);
                     ?>
-                    <li class="media" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/Review">
+                    <li class="media" itemscope itemtype="<?php echo  ere_server_protocol(); ?>schema.org/Review">
                         <div class="media-left" itemprop="author" itemscope
                              itemtype="<?php echo ere_server_protocol(); ?>schema.org/Person">
                             <figure>

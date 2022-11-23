@@ -35,16 +35,16 @@ if ($form == 'edit-property') {
         $check_package = $ere_profile->user_package_available($user_id);
         $select_packages_link = ere_get_permalink('packages');
         if ($check_package == 0) {
-            print '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('You are not yet subscribed to a listing! Before you can list a property, you must select a listing package. Click the button below to select a listing package.', 'essential-real-estate') . ' </div>
-                   <a class="btn btn-default" href="' . $select_packages_link . '">' . esc_html__('Get a Listing Package', 'essential-real-estate') . '</a>';
+            echo '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('You are not yet subscribed to a listing! Before you can list a property, you must select a listing package. Click the button below to select a listing package.', 'essential-real-estate') . ' </div>
+                   <a class="btn btn-default" href="' . esc_url($select_packages_link) . '">' . esc_html__('Get a Listing Package', 'essential-real-estate') . '</a>';
             return;
         } elseif ($check_package == -1) {
-            print '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package has expired! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
-                   <a class="btn btn-default" href="' . $select_packages_link . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
+            echo '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package has expired! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
+                   <a class="btn btn-default" href="' . esc_url($select_packages_link) . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
             return;
         } elseif ($check_package == -2) {
-            print '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package doesn\'t allow you to publish any more properties! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
-                   <a class="btn btn-default" href="' . $select_packages_link . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
+            echo '<div class="ere-message alert alert-warning" role="alert">' . esc_html__('Your current listing package doesn\'t allow you to publish any more properties! Please click the button below to select a new listing package.', 'essential-real-estate') . '</div>
+                   <a class="btn btn-default" href="' . esc_url($select_packages_link) . '">' . esc_html__('Upgrade Listing Package', 'essential-real-estate') . '</a>';
             return;
         }
     }

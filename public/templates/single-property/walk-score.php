@@ -28,7 +28,7 @@ if ($walkscore_api_key != '') {
             <div class="ere-property-element">
                 <div class="walkscore-logo">
                     <a href="https://www.walkscore.com" target="_blank">
-                        <img src="https://cdn.walk.sc/images/api-logo.png"
+                        <img src="<?php esc_url(ERE_PLUGIN_URL . 'public/assets/images/walk-core-logo.png') ?>"
                              alt="<?php esc_attr_e('Walk Scores', 'essential-real-estate'); ?>">
                     </a>
                 </div>

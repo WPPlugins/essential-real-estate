@@ -32,7 +32,7 @@ if (!class_exists('ERE_Agent')) {
             wp_get_current_user();
             $user_id = $current_user->ID;
             $user = get_user_by('id', $user_id);
-            $agent_id = isset($_POST['agent_id']) ? absint(wp_unslash($_POST['agent_id'])) : -1;
+            $agent_id = isset($_POST['agent_id']) ? absint(ere_clean(wp_unslash($_POST['agent_id']))) : -1;
             $rating_value = isset($_POST['rating']) ? ere_clean(wp_unslash($_POST['rating'])) : '';
             $my_review = $wpdb->get_row($wpdb->prepare("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = %d AND comment.user_id = %d  AND meta.meta_key = 'agent_rating' AND meta.comment_id = comment.comment_ID ORDER BY comment.comment_ID DESC",$agent_id,$user_id));
             $comment_approved = 1;

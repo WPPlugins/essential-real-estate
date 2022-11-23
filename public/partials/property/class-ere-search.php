@@ -106,7 +106,6 @@ if (!class_exists('ERE_Search')) {
 
             }
             if (!empty($address)) {
-                $address = sanitize_text_field($address);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_address',
                     'value' => $address,
@@ -155,7 +154,6 @@ if (!class_exists('ERE_Search')) {
 
             //bathroom
             if (!empty($bathrooms)) {
-                $bathrooms = sanitize_text_field($bathrooms);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_bathrooms',
                     'value' => $bathrooms,
@@ -166,7 +164,6 @@ if (!class_exists('ERE_Search')) {
 
             // bedrooms
             if (!empty($bedrooms)) {
-                $bedrooms = sanitize_text_field($bedrooms);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_bedrooms',
                     'value' => $bedrooms,
@@ -176,7 +173,6 @@ if (!class_exists('ERE_Search')) {
             }
 
 	        if (!empty($rooms)) {
-		        $rooms = sanitize_text_field($rooms);
 		        $meta_query[] = array(
 			        'key' => ERE_METABOX_PREFIX. 'property_rooms',
 			        'value' => $rooms,
@@ -187,7 +183,6 @@ if (!class_exists('ERE_Search')) {
 
             // bedrooms
             if (!empty($garage)) {
-                $garage = sanitize_text_field($garage);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_garage',
                     'value' => $garage,
@@ -312,7 +307,6 @@ if (!class_exists('ERE_Search')) {
                 );
             }
             if (!empty($property_identity)) {
-                $property_identity = sanitize_text_field($property_identity);
                 $meta_query[] = array(
                     'key' => ERE_METABOX_PREFIX. 'property_identity',
                     'value' => $property_identity,
@@ -372,7 +366,7 @@ if (!class_exists('ERE_Search')) {
 				        )
 			        );
 		        } else if ($keyword_field === 'prop_city_state_county') {
-			        $taxlocation[] = sanitize_title(wp_kses($_GET['keyword'], array()));
+			        $taxlocation[] = sanitize_title(wp_unslash($_GET['keyword']));
 			        $_tax_query = array();
 			        $_tax_query['relation'] = 'OR';
 
@@ -408,7 +402,7 @@ if (!class_exists('ERE_Search')) {
 			        continue;
 		        }
 		        $field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
-		        $field_value = isset($_GET[$id]) ?  wp_unslash( $_GET[$id] ) : '';
+		        $field_value = isset($_GET[$id]) ?  ere_clean( wp_unslash($_GET[$id])  ) : '';
 		        if (!empty($field_value)) {
 			        if ($field_type === 'checkbox_list') {
 				        $meta_query[]      = array(
@@ -855,7 +849,7 @@ if (!class_exists('ERE_Search')) {
 				        )
 			        );
 		        } else if ($keyword_field === 'prop_city_state_county') {
-			        $taxlocation[] = sanitize_title(wp_kses($_GET['keyword'], array()));
+			        $taxlocation[] = sanitize_title(wp_unslash($_GET['keyword']));
 			        $_tax_query = array();
 			        $_tax_query['relation'] = 'OR';
 
@@ -890,8 +884,8 @@ if (!class_exists('ERE_Search')) {
 		        if ($field === false) {
 			        continue;
 		        }
-		        $field_type = isset($field['field_type']) ? $field['field_type'] : 'text';
-		        $field_value = isset($_GET[$id]) ?  wp_unslash( $_GET[$id] ) : '';
+		        $field_type = isset($field['field_type']) ? ere_clean(wp_unslash($field['field_type']))  : 'text';
+		        $field_value = isset($_GET[$id]) ?  ere_clean( wp_unslash($_GET[$id])) : '';
 		        if (!empty($field_value)) {
 			        if ($field_type === 'checkbox_list') {
 				        $meta_query[]      = array(
@@ -948,7 +942,6 @@ if (!class_exists('ERE_Search')) {
                 ?>
                 <div class="ere-property clearfix property-grid property-vertical-map-listing col-gap-10 columns-3 columns-md-3 columns-sm-2 columns-xs-1 columns-mb-1">
                 <?php
-                $default_image=ere_get_option('default_property_image','');
                 while ($data->have_posts()): $data->the_post();
                     $property_id = get_the_ID();
                     $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
@@ -1060,8 +1053,8 @@ if (!class_exists('ERE_Search')) {
 
                 $min_price_change = $min_price;
                 $max_price_change = $max_price;
-                $slide_html='<div class="ere-sliderbar-price ere-sliderbar-filter" data-min-default="'. $min_price.'" data-max-default="'.$max_price.'" data-min="'.$min_price_change.'" data-max="'.$max_price_change.'">
-                    <div class="title-slider-filter">'. esc_html__('Price', 'essential-real-estate').'[<span class="min-value">'. ere_get_format_money($min_price_change).'</span> - <span class="max-value">'. ere_get_format_money($max_price_change).'</span>]
+                $slide_html='<div class="ere-sliderbar-price ere-sliderbar-filter" data-min-default="'. esc_attr($min_price) .'" data-max-default="'. esc_attr($max_price) .'" data-min="'. esc_attr($min_price_change) .'" data-max="'. esc_attr($max_price_change) .'">
+                    <div class="title-slider-filter">'. esc_html__('Price', 'essential-real-estate').'[<span class="min-value">'. wp_kses_post(ere_get_format_money($min_price_change))  .'</span> - <span class="max-value">'. wp_kses_post(ere_get_format_money($max_price_change))  .'</span>]
                         <input type="hidden" name="min-price" class="min-input-request"
                                value="'. esc_attr($min_price_change) .'">
                         <input type="hidden" name="max-price" class="max-input-request"
@@ -1092,7 +1085,7 @@ if (!class_exists('ERE_Search')) {
                 if (is_array($property_price_array_min) && !empty($property_price_array_min)) {
                     foreach ($property_price_array_min as $n) {
                         $min_price_html.='<option value="'. esc_attr($n) .'">';
-                        $min_price_html.=ere_get_format_money_search_field($n).'</option>';
+                        $min_price_html.=  ere_get_format_money_search_field($n).'</option>';
                     }
                 }
                 $max_price_html='<option value="">'.esc_html__('Max Price', 'essential-real-estate').'</option>';

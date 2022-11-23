@@ -24,9 +24,12 @@ $nearby_places_rank_by = ere_get_option('nearby_places_rank_by');
 $set_map_height = ere_get_option('set_map_height');
 $nearby_places_distance_in = ere_get_option('nearby_places_distance_in');
 $nearby_places_field = ere_get_option('nearby_places_field');
+
+$place_array = array();
+
 if ($nearby_places_field != "") {
     foreach ($nearby_places_field as $data) {
-        $PlaceArray .= "'" . (isset($data['nearby_places_select_field_type']) ? $data['nearby_places_select_field_type'] : '') . "',";
+	    $place_array[] = $data['nearby_places_select_field_type'];
         $nearby_places_field_type .= (isset($data['nearby_places_select_field_type']) ? $data['nearby_places_select_field_type'] : '') . ",";
         $nearby_places_field_label .= (isset($data['nearby_places_field_label']) ? $data['nearby_places_field_label'] : '') . ",";
         $nearby_places_field_icon .= (isset($data['nearby_places_field_icon']['url']) ? $data['nearby_places_field_icon']['url'] : '') . ",";
@@ -73,17 +76,18 @@ wp_enqueue_script('google-map');
                 var map, lat = "<?php echo esc_js($lat) ?>", lng = "<?php echo esc_js($lng) ?>", infowindow, i;
                 var bounds = new google.maps.LatLngBounds();
                 var map_icons_path_marker = '<?php echo esc_url_raw($map_icons_path_marker) ?>';
-                var PlaceArray = [<?php echo $PlaceArray; ?>];
+                var PlaceArray = <?php echo ere_render_js_array($place_array) ?>;
                 var PlacePlaceArray = '<?php echo esc_js($nearby_places_field_type); ?>'.split(',');
                 var PlaceLabelArray = '<?php echo esc_js($nearby_places_field_label); ?>'.split(',');
                 var PlaceIconArray = '<?php echo esc_js($nearby_places_field_icon); ?>'.split(',');
-                var distance_in = '<?php echo $nearby_places_distance_in ?>';
+                var distance_in = '<?php echo esc_js($nearby_places_distance_in) ?>';
                 var Place_Counter = 0;
-                var rank_by = '<?php echo $nearby_places_rank_by ?>';
+                var rank_by = '<?php echo esc_js($nearby_places_rank_by) ?>';
                 var PlaceDetail = [];
                 for (var n = 0; n < PlacePlaceArray.length; n++) {
                     PlaceDetail[PlacePlaceArray[n]] = [PlaceLabelArray[n], PlaceIconArray[n]];
                 }
+
                 function initialize() {
                     "use strict";
                     var myLatLng = new google.maps.LatLng(lat, lng);
@@ -206,10 +210,12 @@ wp_enqueue_script('google-map');
                         $this.css('max-height', +map_height.height());
                         $this.css('overflow-y', 'scroll');
                         $this.css('overflow-x', 'hidden');
-                        $this.perfectScrollbar({
-                            wheelSpeed: 0.5,
-                            suppressScrollX: true
-                        });
+                        if (($this.length > 0) && (typeof(PerfectScrollbar) !== 'undefined')) {
+                            new PerfectScrollbar($this[0], {
+                                wheelSpeed: 0.5,
+                                suppressScrollX: true
+                            });
+                        }
                     }
                 }
             }

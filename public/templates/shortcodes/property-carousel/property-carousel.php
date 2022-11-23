@@ -29,7 +29,7 @@ extract(shortcode_atts(array(
 
 $property_item_class = array('property-item');
 $property_content_class = array('property-content');
-$property_content_attributes = array();
+
 $wrapper_classes = array(
     'ere-property-carousel ere-property property-carousel clearfix',
     $color_scheme,
@@ -45,24 +45,29 @@ if ($columns_gap == 'col-gap-30') {
     $col_gap = 0;
 }
 $property_content_class[] = 'owl-carousel manual';
-$owl_responsive_attributes = array();
-// Mobile <= 480px
-$owl_responsive_attributes[] = '"0" : {"items" : 1, "margin": '. esc_attr($col_gap) .'}';
-
-// Small devices Tablets ( < 992px)
-$owl_responsive_attributes[] = '"768" : {"items" : 2, "margin": '. esc_attr($col_gap) .'}';
-
-// Medium devices ( > 1199px)
-$owl_responsive_attributes[] = '"1200" : {"items" : 3, "margin": '. esc_attr($col_gap) .'}';
-
-$owl_responsive_attributes[] = '"1820" : {"items" : 4, "margin": '. esc_attr($col_gap) .'}';
 
 $owl_attributes = array(
-    '"dots": false',
-    '"nav": true',
-    '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
+	'dots' => false,
+	'nav' => true,
+	'responsive' => array(
+		'0' => array(
+			'items' => 1,
+			'margin' => $col_gap
+		),
+		'768' => array(
+			'items' => 2,
+			'margin' => $col_gap
+		),
+		'1200' => array(
+			'items' => 3,
+			'margin' => $col_gap
+		),
+		'1820' => array(
+			'items' => 4,
+			'margin' => $col_gap
+		),
+	)
 );
-$property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
 
 $args = array(
     'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
@@ -176,7 +181,7 @@ $total_post = $data->found_posts;
             <?php endif; ?>
         </div>
         <div class="<?php echo esc_attr(join(' ', $property_content_class)) ?>"
-             data-callback="owl_callback" <?php echo implode(' ', $property_content_attributes); ?>>
+             data-callback="owl_callback" data-plugin-options="<?php echo esc_attr(json_encode($owl_attributes)) ?>">
             <?php if ($data->have_posts()) :
                 while ($data->have_posts()): $data->the_post();
 		                ere_get_template('content-property.php', array(

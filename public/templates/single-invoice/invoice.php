@@ -157,7 +157,7 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			</tr>
 			<tr>
 				<th><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
-				<td><?php echo esc_html( $total_price ); ?></td>
+				<td><?php echo wp_kses_post( $total_price ); ?></td>
 			</tr>
 			</tbody>
 		</table>
@@ -167,7 +167,7 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 		<a href="javascript:void(0)" id="invoice-print" data-toggle="tooltip"
 		   title="<?php esc_attr_e( 'Print', 'essential-real-estate' ); ?>"
 		   data-invoice-id="<?php echo esc_attr( $invoice_id ); ?>"
-		   data-ajax-url="<?php echo ERE_AJAX_URL; ?>">
+		   data-ajax-url="<?php echo esc_url(ERE_AJAX_URL) ; ?>">
 			<i class="fa fa-print"></i>
 		</a>
 		<?php endif;?>

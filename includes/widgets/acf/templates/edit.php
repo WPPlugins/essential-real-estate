@@ -97,7 +97,7 @@
                     <div class="button-groups">
                         <a class="button deletion" data-section-id="<?php echo esc_attr($section_id) ?>"
                            data-section-wrap="<?php echo esc_attr($data_section_wrap) ?>"
-                           href="javascript:void(0);">Delete</a>
+                           href="javascript:void(0);"><?php echo esc_html__('Delete','essential-real-estate') ?></a>
                     </div>
                 </div>
             </div>
@@ -108,7 +108,7 @@
         ?>
     </div>
     <div class="button-groups"><a class="button add" href="javascript:void(0);"
-                                  data-section-wrap="<?php echo esc_attr($data_section_wrap) ?>">Add row</a>
+                                  data-section-wrap="<?php echo esc_attr($data_section_wrap) ?>"><?php echo esc_html__('Add row','essential-real-estate') ?></a>
     </div>
     <?php }?>
 

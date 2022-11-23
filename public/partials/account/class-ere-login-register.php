@@ -283,7 +283,7 @@ if (!class_exists('ERE_Login_Register')) {
 
             if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
 
-            } else if ( isset( $_GET[ 'action' ] ) && ( $_GET[ 'action' ] == 'delete' ) ) {
+            } else if ( isset( $_GET[ 'action' ] ) && ( sanitize_text_field(wp_unslash($_GET[ 'action' ]))  == 'delete' ) ) {
 
             } else {
                 if ($this-> is_user_restricted() ) {

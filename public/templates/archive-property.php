@@ -26,8 +26,11 @@ $custom_property_items_mb = ere_get_option('archive_property_items_mb', '1');
 
 $property_item_class = array();
 ERE_Compare::open_session();
-if (isset($_SESSION["property_view_as"]) && !empty($_SESSION["property_view_as"]) && in_array($_SESSION["property_view_as"], array('property-list', 'property-grid'))) {
-    $custom_property_layout_style = $_SESSION["property_view_as"];
+
+$ss_property_view_as = isset($_SESSION["property_view_as"]) ? sanitize_text_field(wp_unslash($_SESSION["property_view_as"])) : '';
+
+if (in_array($ss_property_view_as, array('property-list', 'property-grid'))) {
+    $custom_property_layout_style = $ss_property_view_as;
 }
 
 $wrapper_classes = array(
@@ -65,16 +68,18 @@ $args = array(
     'ignore_sticky_posts' => 1,
     'post_status' => 'publish'
 );
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
-    if ($_GET['sortby'] == 'a_price') {
+
+$sortby = isset($_GET['sortby']) ? sanitize_text_field(wp_unslash($_GET['sortby'])) : '';
+if (in_array($sortby, array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
+    if ($sortby == 'a_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
         $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_price') {
+    } else if ($sortby == 'd_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
         $args['order'] = 'DESC';
-    } else if ($_GET['sortby'] == 'featured') {
+    } else if ($sortby == 'featured') {
     	/*$args['orderby'] = array(
             'meta_value_num' => 'DESC',
             'date' => 'DESC',
@@ -84,16 +89,16 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
 	    $args['ere_orderby_featured'] = true;
 
     }
-    else if ($_GET['sortby'] == 'most_viewed') {
+    else if ($sortby == 'most_viewed') {
         /*$args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_views_count';
         $args['order'] = 'DESC';*/
 	    $args['ere_orderby_viewed'] = true;
     }
-    else if ($_GET['sortby'] == 'a_date') {
+    else if ($sortby == 'a_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_date') {
+    } else if ($sortby == 'd_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'DESC';
     }
@@ -113,11 +118,12 @@ if ($property_status) {
     }
 }
 $tax_query = array();
-if (isset($_GET['status']) && in_array($_GET['status'], $property_status_arr) && $taxonomy_name != 'property-status') {
+$status = isset($_GET['status']) ? sanitize_text_field(wp_unslash($_GET['status']))  : '';
+if (in_array($status, $property_status_arr) && $taxonomy_name != 'property-status') {
     $tax_query[] = array(
         'taxonomy' => 'property-status',
         'field' => 'slug',
-        'terms' => explode(',', ere_clean(wp_unslash($_GET['status']))),
+        'terms' => explode(',', $status),
         'operator' => 'IN'
     );
 }
@@ -142,13 +148,15 @@ if ($tax_count > 0) {
     );
 }
 $author_id = $agent_id = '';
-if (isset($_GET['user_id']) ||isset($_GET['agent_id']) ) {
-    if (isset($_GET['user_id'])) {
-        $author_id = ere_clean(wp_unslash($_GET['user_id']));
+$_user_id = isset($_GET['user_id']) ? ere_clean(wp_unslash($_GET['user_id'])) : '';
+$_agent_id = isset($_GET['agent_id']) ? ere_clean(wp_unslash($_GET['agent_id'])) : '';
+if (($_user_id != '' ) || ($_agent_id != '') ) {
+    if ($_user_id != '') {
+        $author_id = $_user_id;
         $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $author_id);
     }
-    if (isset($_GET['agent_id'])) {
-        $agent_id = ere_clean(wp_unslash($_GET['agent_id']));
+    if ($_agent_id != '') {
+        $agent_id = $_agent_id;
         $author_id = get_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_user_id', true);
     }
     if (!empty($author_id) && $author_id > 0 && !empty($agent_id) && $agent_id > 0) {

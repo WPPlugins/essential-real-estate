@@ -47,7 +47,6 @@ class ERE_Background_Emailer extends WP_Background_Process {
 
 	protected function task( $callback ) {
 		if ( isset($callback['email'] ) ) {
-			//error_log(json_encode($callback));
 			try {
 				$email=$callback['email'];
 				$email_type=$callback['email_type'];

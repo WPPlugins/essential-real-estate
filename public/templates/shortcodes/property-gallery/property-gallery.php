@@ -42,7 +42,9 @@ $property_content_class = array('property-content clearfix');
 $property_content_attributes = array();
 $content_attributes = array();
 $filter_class = array('hidden-mb property-filter-content');
+
 $filter_attributes = array();
+
 if (empty($property_types)) {
     $property_types_all = get_categories(array('taxonomy' => 'property-type', 'hide_empty' => 0, 'orderby' => 'ASC'));
     $property_types = array();
@@ -55,14 +57,15 @@ if (empty($property_types)) {
 }
 
 if ($category_filter) {
-    $filter_attributes[] = 'data-is-carousel="' . esc_attr($is_carousel)  . '"';
-    $filter_attributes[] = 'data-columns-gap="' . esc_attr($columns_gap)  . '"';
-    $filter_attributes[] = 'data-columns="' . esc_attr($columns)  . '"';
-    $filter_attributes[] = "data-item-amount='" . esc_attr($item_amount) . "'";
-    $filter_attributes[] = "data-image-size='" . esc_attr($image_size)  . "'";
-    $filter_attributes[] = "data-color-scheme='" . esc_attr($color_scheme)  . "'";
-    $filter_attributes[] = 'data-item=".property-item"';
-    $content_attributes[] = 'data-filter-content="filter"';
+    $filter_attributes['data-is-carousel'] = $is_carousel;
+    $filter_attributes['data-columns-gap'] = $columns_gap;
+    $filter_attributes['data-columns'] = $columns;
+    $filter_attributes['data-item-amount'] = $item_amount;
+    $filter_attributes['data-image-size'] = $image_size;
+    $filter_attributes['data-color-scheme'] = $color_scheme;
+    $filter_attributes['data-item'] = '.property-item';
+
+    $content_attributes['data-filter-content'] = 'filter';
 }
 $wrapper_classes = array(
     'ere-property-gallery clearfix',
@@ -80,27 +83,45 @@ if ($columns_gap == 'col-gap-30') {
     $col_gap = 0;
 }
 if (filter_var($is_carousel,FILTER_VALIDATE_BOOLEAN)) {
-    $content_attributes[] = 'data-type="carousel"';
+    $content_attributes['data-type'] = 'carousel';
     $property_content_class[] = 'owl-carousel manual';
+
     $owl_attributes = array(
-        '"dots": ' . ($dots ? 'true' : 'false'),
-        '"nav": ' . ($nav ? 'true' : 'false'),
-        '"items": 1',
-        '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplayTimeout": ' . ($autoplaytimeout ? esc_attr($autoplaytimeout)  : 1000),
-        '"responsive": {"0" : {"items" : 1, "margin": 0}, "480" : {"items" : 2, "margin": ' . esc_attr($col_gap)  . '},
-		"992" : {"items" : ' . (($columns >= 3) ? 3 : esc_attr($columns) ) . ', "margin": ' . esc_attr($col_gap ) . '},
-		"1200" : {"items" : ' . esc_attr($columns ) . ', "margin": ' . esc_attr($col_gap) . '}}'
+        'dots' => (bool) $dots,
+        'nav' => (bool) $nav,
+        'items' => 1,
+        'autoplay' => (bool) $autoplay,
+        'autoplayTimeout' => ($autoplaytimeout ? $autoplaytimeout  : 1000),
+        'responsive' => array(
+            '0' => array(
+                'items' => 1,
+                'margin' => 0
+            ),
+            '480' => array(
+	            'items' => 2,
+	            'margin' => $col_gap
+            ),
+            '992' => array(
+	            'items' => ($columns >= 3) ? 3 : $columns,
+	            'margin' => $col_gap
+            ),
+            '1200' => array(
+	            'items' => $columns,
+	            'margin' => $col_gap
+            )
+        )
     );
-    $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
+    $property_content_attributes['data-plugin-options'] = $owl_attributes;
+
     if ($category_filter) {
         $filter_class[] = 'property-filter-carousel';
-        $filter_attributes[] = 'data-filter-type="carousel"';
-        $content_attributes[] = 'data-layout="filter"';
+        $filter_attributes['data-filter-type'] = 'carousel';
+        $content_attributes['data-layout'] = 'filter';
     }
 } else {
-    $content_attributes[] = 'data-type="grid"';
-    $content_attributes[] = 'data-layout="fitRows"';
+    $content_attributes['data-type'] = 'grid';
+    $content_attributes['data-layout'] = 'fitRows';
+
     $wrapper_classes[] = $columns_gap;
     if ($columns_gap == 'col-gap-30') {
         $property_item_class[] = 'mg-bottom-30';
@@ -117,8 +138,8 @@ if (filter_var($is_carousel,FILTER_VALIDATE_BOOLEAN)) {
     $property_content_class[] = 'columns-mb-1';
     $property_item_class[] = 'ere-item-wrap';
     if ($category_filter) {
-        $filter_attributes[] = 'data-filter-type="filter"';
-        $filter_attributes[] = 'data-filter-style="' . esc_attr($filter_style) . '"';
+        $filter_attributes['data-filter-type'] = 'filter';
+        $filter_attributes['data-filter-style'] = $filter_style;
     }
 }
 
@@ -249,7 +270,7 @@ $total_post = $data->found_posts;
                         </div>
                     <?php endif; ?>
                     <div
-                        data-filter_id="<?php echo esc_attr($filter_id); ?>" <?php echo (implode(' ', $filter_attributes)); ?>
+                        data-filter_id="<?php echo esc_attr($filter_id); ?>" <?php ere_render_html_attr($filter_attributes); ?>
                         class="<?php echo esc_attr(implode(' ', $filter_class)); ?>">
                         <?php
                         if (!empty($property_types)) {
@@ -286,12 +307,12 @@ $total_post = $data->found_posts;
         <?php if ($is_carousel): ?>
         <div
             class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" <?php if ($category_filter): ?> data-filter_id="<?php echo esc_attr($filter_id); ?>"<?php endif; ?>
-            data-callback="owl_callback" <?php echo implode(' ', $property_content_attributes); ?>
-            <?php echo implode(' ', $content_attributes); ?>>
+            data-callback="owl_callback" <?php echo ere_render_html_attr($property_content_attributes); ?>
+            <?php ere_render_html_attr($content_attributes);  ?>>
             <?php else: ?>
             <div
                 class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" <?php if ($category_filter): ?> data-filter_id="<?php echo esc_attr($filter_id); ?>"<?php endif; ?>
-                <?php echo implode(' ', $content_attributes); ?>>
+                <?php ere_render_html_attr($content_attributes);  ?>>
                 <?php endif; ?>
                 <?php if ($data->have_posts()) :
                     $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
@@ -378,7 +399,7 @@ $total_post = $data->found_posts;
                                                     <?php if (!empty($price_prefix)) {
                                                         echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                                     } ?>
-                                                    <?php echo ere_get_format_money($price_short, $price_unit) ?>
+                                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
                                                     <?php if (!empty($price_postfix)) {
                                                         echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                                     } ?>

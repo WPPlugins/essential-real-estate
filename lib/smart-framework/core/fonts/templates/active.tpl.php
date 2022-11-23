@@ -11,7 +11,7 @@
 	                           title="<?php echo esc_attr__('Replace Font', 'smart-framework') ?>">
 		                        <i class="dashicons dashicons-randomize"></i>
 	                        </a>
-                            <a href="#" class="gsf-font-active-item-remove" title="<?php esc_html_e('Remove font!', 'smart-framework'); ?>">
+                            <a href="#" class="gsf-font-active-item-remove" title="<?php esc_attr_e('Remove font!', 'smart-framework'); ?>">
                                 <i class="dashicons dashicons-no-alt"></i>
                             </a>
                         </div>

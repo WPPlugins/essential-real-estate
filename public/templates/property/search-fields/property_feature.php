@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             };
             if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
                 foreach ($parents_items as $parents_item) {
-                    echo '<h4 class="property-feature-name">' . $parents_item->name . '</h4>';
+                    echo '<h4 class="property-feature-name">' . esc_html($parents_item->name)  . '</h4>';
                     echo '<div class="row">';
                     foreach ($child_items as $child_item) {
                         if ($child_item->parent == $parents_item->term_id) {

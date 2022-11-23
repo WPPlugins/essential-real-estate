@@ -56,7 +56,7 @@ if (!class_exists('ERE_Save_Search')) {
             wp_get_current_user();
             $query  =  isset($_REQUEST['ere_query']) ? ere_clean(wp_unslash($_REQUEST['ere_query'])) : '';
             $table_name         = $wpdb->prefix . 'ere_save_search';
-            $url  = isset($_REQUEST['ere_url']) ? esc_url_raw(wp_unslash($_REQUEST['ere_url'])) : '';
+            $url  = isset($_REQUEST['ere_url']) ? sanitize_url(wp_unslash($_REQUEST['ere_url'])) : '';
             $title  = isset($_REQUEST['ere_title']) ?  ere_clean(wp_unslash($_REQUEST['ere_title'])) : '';
             $params  = isset($_REQUEST['ere_params']) ?  ere_clean(wp_unslash($_REQUEST['ere_params'])) : '';
             $wpdb->insert(
@@ -87,8 +87,7 @@ if (!class_exists('ERE_Save_Search')) {
         public function get_total_save_search(){
             $user_id = get_current_user_id();
             global $wpdb;
-            $table_name         = $wpdb->prefix . 'ere_save_search';
-            $results       = $wpdb->get_results( 'SELECT * FROM ' . $table_name . ' WHERE user_id = ' . $user_id, OBJECT );
+            $results       = $wpdb->get_results( $wpdb->prepare("SELECT * FROM {$wpdb->prefix}ere_save_search WHERE user_id = %d", $user_id), OBJECT );
             return count($results);
         }
     }

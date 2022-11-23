@@ -141,7 +141,7 @@ if (!class_exists('GSF_Field')) {
 		}
 
 		public function theDataType() {
-			echo sprintf(' data-field-type="%s"', $this->getType());
+			echo sprintf(' data-field-type="%s"', esc_attr($this->getType()));
 		}
 
 		/**
@@ -154,7 +154,7 @@ if (!class_exists('GSF_Field')) {
 
 		/**
 		 * Field empty value
-		 * @return string
+		 * @return mixed
 		 */
 		public function getEmptyValue() {
 			if ($this->isClone()) {
@@ -191,7 +191,7 @@ if (!class_exists('GSF_Field')) {
 			if (!is_string($value)) {
 				$value = json_encode($value);
 			}
-			echo sprintf(" data-field-value='%s'",
+			echo sprintf(' data-field-value="%s"',
 				in_array($this->getType(), array('panel', 'row', 'group', 'repeater')) ? '' : esc_attr($value));
 		}
 
@@ -256,14 +256,14 @@ if (!class_exists('GSF_Field')) {
 		public function theRequired() {
 			$required = isset($this->_setting['required']) ? $this->_setting['required'] : array();
 			if (!empty($required)) {
-				printf(" data-required='%s'", json_encode($required));
+				printf(' data-required="%s"', esc_attr(json_encode($required)));
 			}
 		}
 
 		public function thePreset() {
 			$preset_setting = isset($this->_setting['preset']) ? $this->_setting['preset'] : array();
 			if (!empty($preset_setting)) {
-				printf(" data-preset='%s'", json_encode($preset_setting));
+				printf(' data-preset="%s"', esc_attr(json_encode($preset_setting)));
 			}
 		}
 
@@ -288,14 +288,14 @@ if (!class_exists('GSF_Field')) {
 			?>
 			<?php if ($this->isInRow()): ?>
 				<?php $field_classes[] = 'gsf-col gsf-col-' . $this->getCol(); ?>
-				<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
-					<div class="gsf-col-inner gsf-col-layout-<?php echo $this->getLayout(); ?>">
+				<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)); ?>">
+					<div class="gsf-col-inner gsf-col-layout-<?php echo esc_attr($this->getLayout()); ?>">
 			<?php else:; ?>
 				<?php $field_classes[] = 'gsf-layout-' . $this->getLayout(); ?>
-				<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
+				<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)); ?>">
 					<div class="gsf-row">
-						<div class="gsf-col gsf-col-<?php echo $this->getCol(); ?>">
-							<div class="gsf-col-inner gsf-col-layout-<?php echo $this->getLayout(); ?>">
+						<div class="gsf-col gsf-col-<?php echo esc_attr($this->getCol()); ?>">
+							<div class="gsf-col-inner gsf-col-layout-<?php echo esc_attr($this->getLayout()); ?>">
 			<?php endif;?>
 			<?php
 		}
@@ -372,9 +372,9 @@ if (!class_exists('GSF_Field')) {
 					$count_clone = !is_array($this->_value) ? 1 : count($this->_value);
 					$count_clone = $count_clone > 0 ? $count_clone : 1;
 					?>
-					<div class="gsf-field-clone-wrapper <?php echo $this->isSort() ? 'gsf-field-clone-sortable' : '' ; ?>">
+					<div class="gsf-field-clone-wrapper <?php echo esc_attr($this->isSort() ? 'gsf-field-clone-sortable' : ''); ?>">
 						<?php for ($index = 0; $index < $count_clone; $index++): ?>
-							<div class="gsf-field-clone-item" data-clone-index="<?php echo $index; ?>">
+							<div class="gsf-field-clone-item" data-clone-index="<?php echo esc_attr($index); ?>">
 								<div class="gsf-field-content-inner">
 									<?php
 									$this->_cloneIndex = $index;

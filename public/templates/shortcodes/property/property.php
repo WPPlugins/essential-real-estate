@@ -78,32 +78,40 @@ if ($layout_style == 'property-carousel') {
         $col_gap = 0;
     }
 
-    $owl_responsive_attributes = array();
-    // Mobile <= 480px
-    $owl_responsive_attributes[] = '"0" : {"items" : ' . esc_attr($items_mb)  . ', "margin": ' . (($items_mb > 1) ? esc_attr($col_gap)  : '0') . '}';
+	$owl_attributes = array(
+		'dots' => (bool) $dots,
+		'nav' => (bool) $nav,
+		'autoplay' => (bool) $autoplay,
+		'autoplayTimeout' => $autoplaytimeout ? $autoplaytimeout  : 1000,
+		'responsive' => array(
+			"0" => array(
+				'items' => $items_mb,
+				'margin' => ($items_mb > 1) ? esc_attr($col_gap)  : '0'
+			),
+			"480" => array(
+				'items' => $items_xs,
+				'margin' => ($items_xs > 1) ? esc_attr($col_gap)  : '0'
+			),
+			"768" => array(
+				'items' => $items_sm,
+				'margin' => ($items_sm > 1) ? esc_attr($col_gap)  : '0'
+			),
+			"992" => array(
+				'items' => $items_md,
+				'margin' => ($items_md > 1) ? esc_attr($col_gap)  : '0'
+			),
+			"1200" => array(
+				'items' => ($columns >= 4) ? 4 : esc_attr($columns),
+				'margin' => ($columns > 1) ? esc_attr($col_gap)  : '0'
+			),
+			"1820" => array(
+				'items' => $columns,
+				'margin' => $col_gap
+			)
+		)
+	);
 
-    // Extra small devices ( < 768px)
-    $owl_responsive_attributes[] = '"480" : {"items" : ' . esc_attr($items_xs)  . ', "margin": ' . (($items_xs > 1) ? esc_attr($col_gap)  : '0') . '}';
-
-    // Small devices Tablets ( < 992px)
-    $owl_responsive_attributes[] = '"768" : {"items" : ' . esc_attr($items_sm)  . ', "margin": ' . (($items_sm > 1) ? esc_attr($col_gap)  : '0') . '}';
-
-    // Medium devices ( < 1199px)
-    $owl_responsive_attributes[] = '"992" : {"items" : ' . esc_attr($items_md)  . ', "margin": ' . (($items_md > 1) ? esc_attr($col_gap)  : '0') . '}';
-
-    // Medium devices ( > 1199px)
-    $owl_responsive_attributes[] = '"1200" : {"items" : ' . (($columns >= 4) ? 4 : esc_attr($columns) ) . ', "margin": ' . (($columns > 1) ? esc_attr($col_gap)  : '0') . '}';
-
-    $owl_responsive_attributes[] = '"1820" : {"items" : ' . esc_attr($columns)  . ', "margin": ' . esc_attr($col_gap) . '}';
-
-    $owl_attributes = array(
-        '"dots": ' . ($dots ? 'true' : 'false'),
-        '"nav": ' . ($nav ? 'true' : 'false'),
-        '"autoplay": ' . ($autoplay ? 'true' : 'false'),
-        '"autoplayTimeout": ' . ($autoplaytimeout ? esc_attr($autoplaytimeout)  : 1000),
-        '"responsive": {' . implode(', ', $owl_responsive_attributes) . '}'
-    );
-    $property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
+    $property_content_attributes['data-plugin-options'] = $owl_attributes;
 } else {
     $wrapper_classes[] = $columns_gap;
     if ($columns_gap == 'col-gap-30') {
@@ -128,7 +136,7 @@ if ($layout_style == 'property-carousel') {
 }
 
 if (!empty($view_all_link)) {
-    $wrapper_attributes[] = "data-view-all-link='" . esc_attr($view_all_link)  . "'";
+    $wrapper_attributes['data-view-all-link'] = $view_all_link;
 }
 
 $args = array(
@@ -258,7 +266,7 @@ $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
-    <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>" <?php echo implode(' ', $wrapper_attributes); ?>>
+    <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>" <?php ere_render_html_attr($wrapper_attributes); ?>>
         <?php if ($include_heading) :
             $heading_class='';
             ?>
@@ -274,8 +282,8 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/a
         </div>
         <?php endif; ?>
         <?php if ($layout_style == 'property-carousel'): ?>
-        <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" data-section-id="<?php echo uniqid(); ?>"
-             data-callback="owl_callback" <?php echo implode(' ', $property_content_attributes); ?>>
+        <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" data-section-id="<?php echo esc_attr(uniqid()) ; ?>"
+             data-callback="owl_callback" <?php ere_render_html_attr($property_content_attributes); ?>>
             <?php else: ?>
             <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>">
                 <?php endif; ?>

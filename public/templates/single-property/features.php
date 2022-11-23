@@ -111,18 +111,18 @@ wp_enqueue_script('bootstrap-tabcollapse');
                             <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
                         <span class="ere-property-price">
                                     <?php if (!empty($price_prefix)) {
-                                        echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                     } ?>
-                                    <?php echo ere_get_format_money($price_short, $price_unit) ?>
+                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
                                     <?php if (!empty($price_postfix)) {
-                                        echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                     } ?>
                                 </span>
                         </li>
                     <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                         <li>
                             <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                            <span><?php echo ere_get_option('empty_price_text', '') ?></span>
+                            <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (count($property_type_arr) > 0): ?>
@@ -258,18 +258,18 @@ wp_enqueue_script('bootstrap-tabcollapse');
 
                         if (is_taxonomy_hierarchical('property-feature') && count($child_items) > 0) {
                             foreach ($parents_items as $parents_item) {
-                                echo '<h4>' . $parents_item->name . '</h4>';
+                                echo '<h4>' . esc_html($parents_item->name)  . '</h4>';
                                 echo '<div class="row mg-bottom-30">';
                                 foreach ($child_items as $child_item) {
                                     if ($child_item->parent == $parents_item->term_id) {
                                         $term_link = get_term_link($child_item, 'property-feature');
 
                                         if (in_array($child_item->term_id, $features_terms_id)) {
-                                            echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $child_item->name . '</a></div>';
+                                            echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . esc_html($child_item->name) . '</a></div>';
                                         } else {
                                             $hide_empty_features = ere_get_option('hide_empty_features', 1);
                                             if ($hide_empty_features != 1) {
-                                                echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $child_item->name . '</a></div>';
+                                                echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . esc_html($child_item->name) . '</a></div>';
                                             }
                                         }
                                     };
@@ -282,11 +282,11 @@ wp_enqueue_script('bootstrap-tabcollapse');
                                 $term_link = get_term_link($parents_item, 'property-feature');
 
                                 if (in_array($parents_item->term_id, $features_terms_id)) {
-                                    echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . $parents_item->name . '</a></div>';
+                                    echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . esc_html($parents_item->name) . '</a></div>';
                                 } else {
                                     $hide_empty_features = ere_get_option('hide_empty_features', 1);
                                     if ($hide_empty_features != 1) {
-                                        echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . $parents_item->name . '</a></div>';
+                                        echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . esc_html($parents_item->name) . '</a></div>';
                                     }
                                 }
                             };
@@ -333,7 +333,7 @@ wp_enqueue_script('bootstrap-tabcollapse');
             if (!empty($property_image_360) && $property_virtual_tour_type == '0') :?>
                 <div id="ere-virtual_tour_360" class="tab-pane fade">
                     <iframe width="100%" height="600" scrolling="no" allowfullscreen
-                            src="<?php echo ERE_PLUGIN_URL . "public/assets/packages/vr-view/index.html?image=" . esc_url($property_image_360); ?>"></iframe>
+                            src="<?php echo esc_url(ERE_PLUGIN_URL . "public/assets/packages/vr-view/index.html?image=" . $property_image_360) ; ?>"></iframe>
                 </div>
             <?php elseif (!empty($property_virtual_tour) && $property_virtual_tour_type == '1'): ?>
                 <div id="ere-virtual_tour_360" class="tab-pane fade">

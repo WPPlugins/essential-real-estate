@@ -41,13 +41,13 @@ wp_enqueue_script('select2_js');
                             <?php
                             $countries = ere_get_selected_countries();
                             foreach ($countries as $key => $country):
-                                echo '<option ' . selected($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0], $key, false) . ' value="' . $key . '">' . $country . '</option>';
+                                echo '<option ' . selected($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0], $key, false) . ' value="' . esc_attr($key)  . '">' . esc_html($country)  . '</option>';
                             endforeach;
                             ?>
                         </select>
                     <?php } else { ?>
                         <input type="text" class="form-control" name="country"
-                               value="<?php echo ere_get_country_by_code($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>"
+                               value="<?php echo esc_attr(ere_get_country_by_code($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0])) ; ?>"
                                id="country">
                         <input name="country_short" type="hidden"
                                value="<?php echo esc_attr($property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0]); ?>">
@@ -60,7 +60,7 @@ wp_enqueue_script('select2_js');
                 <div class="form-group ere-loading-ajax-wrap">
                     <label for="state"><?php echo esc_html__('Province / State', 'essential-real-estate') . ere_required_field('state'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
-                        <select name="property_state" id="state" class="ere-property-state-ajax form-control" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-state'); ?>">
+                        <select name="property_state" id="state" class="ere-property-state-ajax form-control" data-selected="<?php echo esc_attr(ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-state')) ; ?>">
                             <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-state',true); ?>
                         </select>
                     <?php } else { ?>
@@ -76,7 +76,7 @@ wp_enqueue_script('select2_js');
                 <div class="form-group ere-loading-ajax-wrap">
                     <label for="city"><?php echo esc_html__('City / Town', 'essential-real-estate') . ere_required_field('city'); ?></label>
                     <?php if ($location_dropdowns == 1) { ?>
-                        <select name="property_city" id="city" class="ere-property-city-ajax form-control" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-city'); ?>">
+                        <select name="property_city" id="city" class="ere-property-city-ajax form-control" data-selected="<?php echo esc_attr(ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-city')) ; ?>">
                             <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-city',true); ?>
                         </select>
                     <?php } else { ?>
@@ -92,7 +92,7 @@ wp_enqueue_script('select2_js');
             <div class="form-group ere-loading-ajax-wrap">
                 <label for="neighborhood"><?php echo esc_html__('Neighborhood', 'essential-real-estate') . ere_required_field('neighborhood'); ?></label>
                 <?php if ($location_dropdowns == 1) { ?>
-                    <select name="property_neighborhood" id="neighborhood" class="ere-property-neighborhood-ajax form-control" data-selected="<?php echo ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-neighborhood'); ?>">
+                    <select name="property_neighborhood" id="neighborhood" class="ere-property-neighborhood-ajax form-control" data-selected="<?php echo esc_attr(ere_get_taxonomy_slug_by_post_id($property_data->ID, 'property-neighborhood')) ; ?>">
                         <?php ere_get_taxonomy_by_post_id($property_data->ID, 'property-neighborhood',true); ?>
                     </select>
                 <?php } else { ?>

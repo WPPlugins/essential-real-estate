@@ -21,8 +21,8 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 </div>
 <div class="wrap"><h2 style="display: none"></h2></div>
 <div class="gsf-theme-options-wrapper wrap" style="display: block">
-	<form action="<?php echo admin_url( 'admin-ajax.php' ) . '?action=gsf_save_options'; ?>" method="post" enctype="multipart/form-data" class="gsf-theme-options-form">
-		<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo GSF()->helper()->getNonceValue() ?>" />
+	<form action="<?php echo esc_url(admin_url( 'admin-ajax.php' ) . '?action=gsf_save_options'); ?>" method="post" enctype="multipart/form-data" class="gsf-theme-options-form">
+		<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo esc_attr(GSF()->helper()->getNonceValue()) ?>" />
 		<input type="hidden" id="_current_page" name="_current_page" value="<?php echo esc_attr($page); ?>" />
 		<input type="hidden" id="_current_preset" name="_current_preset" value="<?php echo esc_attr($current_preset); ?>" />
 		<?php if (GSF()->adminThemeOption()->current_section !== ''): ?>
@@ -33,7 +33,7 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 				<div class="gsf-theme-options-title">
 					<h1>
 						<?php echo esc_html($page_title) ?>
-						<span><?php esc_html_e('version', 'smart-framework'); ?> <?php echo $theme->get('Version'); ?></span>
+						<span><?php esc_html_e('version', 'smart-framework'); ?> <?php echo esc_html($theme->get('Version')); ?></span>
 					</h1>
 					<?php if (!empty($desc)): ?>
 						<p><?php echo wp_kses_post($desc) ?></p>
@@ -60,7 +60,7 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 							<ul>
 								<li data-preset=""><?php esc_html_e('Default Options', 'smart-framework'); ?></li>
 								<?php foreach ($preset_listing as $preset_name=> $preset_title): ?>
-									<li data-preset="<?php echo esc_attr($preset_name); ?>"><?php echo esc_attr($preset_title); ?></li>
+									<li data-preset="<?php echo esc_attr($preset_name); ?>"><?php echo esc_html($preset_title); ?></li>
 								<?php endforeach;?>
 							</ul>
 						</div>

@@ -28,7 +28,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		 */
 		public function getAttachmentId()
 		{
-			$url = isset($_GET['url']) ? $_GET['url'] : '';
+			$url = isset($_GET['url']) ? sanitize_url($_GET['url']) : '';
 			if (empty($url)) {
 				echo 0;
 			} else {
@@ -43,8 +43,8 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		public function getPosts()
 		{
 			add_filter('posts_where', array($this, 'titleLikePostsWhere'), 10, 2);
-			$keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
-			$post_type = isset($_GET['post_type']) ? $_GET['post_type'] : 'post';
+			$keyword = isset($_GET['keyword']) ? GSF()->helper()->sanitize_text($_GET['keyword']) : '';
+			$post_type = isset($_GET['post_type']) ? GSF()->helper()->sanitize_text($_GET['post_type']) : 'post';
 			$search_query = array(
 				'post_title_like' => $keyword,
 				'order'           => 'ASC',
@@ -149,7 +149,8 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		}
 
 		public function getFontIcons() {
-			$nonce = $_POST['nonce'];
+			$nonce = isset($_POST['nonce']) ? GSF()->helper()->sanitize_text($_POST['nonce']) : '';
+
 			if (!wp_verify_nonce($nonce, GSF()->helper()->getNonceVerifyKey())) {
 				die();
 			}

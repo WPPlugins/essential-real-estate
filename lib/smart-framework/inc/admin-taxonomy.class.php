@@ -36,7 +36,6 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 				return;
 			}
 			wp_enqueue_media();
-			wp_enqueue_style('magnific-popup');
 			wp_enqueue_style(GSF()->assetsHandle('fields'));
 			wp_enqueue_style(GSF()->assetsHandle('term-meta'));
 
@@ -47,7 +46,6 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 				return;
 			}
 			wp_enqueue_media();
-			wp_enqueue_script('magnific-popup');
 			wp_enqueue_script(GSF()->assetsHandle('fields'));
 			wp_enqueue_script(GSF()->assetsHandle('term-meta'));
 			wp_localize_script(GSF()->assetsHandle('fields'), 'GSF_META_DATA', array(
@@ -141,8 +139,10 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		public function ajaxMetaForm() {
-			$taxonomy = $_REQUEST['taxonomy'];
-			$this->termMetaDisplay($taxonomy, true);
+		    if (isset($_REQUEST['taxonomy'])) {
+			    $taxonomy = GSF()->helper()->sanitize_text($_REQUEST['taxonomy']);
+			    $this->termMetaDisplay($taxonomy, true);
+            }
 		}
 
 		public function termMetaAddDisplay($taxonomy) {
@@ -203,7 +203,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
             }
             $meta_configs = &$this->getMetaConfig();
             $meta_field_keys = array();
-            $current_taxonomy = $_POST['taxonomy'];
+            $current_taxonomy = GSF()->helper()->sanitize_text($_POST['taxonomy']);
 
             $meta_default = array();
 
@@ -218,10 +218,11 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
             }
 
             foreach ($meta_field_keys as $meta_id => $field_meta) {
-                if (isset($_POST[$meta_id])) {
-                    $meta_value = $_POST[$meta_id];
-                    update_term_meta($term_id, $meta_id, $meta_value);
-                }
+	            $meta_value = isset($_POST[$meta_id])
+                    ? GSF()->helper()->sanitize_text($_POST[$meta_id])
+                    : $field_meta['empty_value'];
+
+	            update_term_meta($term_id, $meta_id, $meta_value);
             }
         }
 
@@ -231,7 +232,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 			}
 			$meta_configs = &$this->getMetaConfig();
 			$meta_field_keys = array();
-			$current_taxonomy = $_POST['taxonomy'];
+			$current_taxonomy = GSF()->helper()->sanitize_text($_POST['taxonomy']);
 
 			$meta_default = array();
 
@@ -246,12 +247,9 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 			}
 
 			foreach ($meta_field_keys as $meta_id => $field_meta) {
-				if (isset($_POST[$meta_id])) {
-					$meta_value = $_POST[$meta_id];
-				}
-				else {
-					$meta_value = $field_meta['empty_value'];
-				}
+				$meta_value = isset($_POST[$meta_id])
+                    ? GSF()->helper()->sanitize_text($_POST[$meta_id])
+                    : $field_meta['empty_value'];
 				update_term_meta($term_id, $meta_id, $meta_value);
 			}
 		}
@@ -264,7 +262,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		private function getMetaValue(&$configs) {
-			$id = isset($_GET['tag_ID']) ? $_GET['tag_ID'] : '0';
+			$id = isset($_GET['tag_ID']) ? GSF()->helper()->sanitize_text($_GET['tag_ID']) : '0';
 			$meta_values = array();
 			$config_keys = GSF()->helper()->getConfigKeys($configs);
 			$config_defaults = GSF()->helper()->getConfigDefault($configs);
@@ -299,8 +297,8 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		private function isTermPage() {
-			$taxonomy = isset($_REQUEST['taxonomy']) ? $_REQUEST['taxonomy'] : '';
-			$action = isset($_REQUEST['action']) ? $_REQUEST['action'] : '';
+			$taxonomy = isset($_REQUEST['taxonomy']) ? GSF()->helper()->sanitize_text($_REQUEST['taxonomy']) : '';
+			$action = isset($_REQUEST['action']) ? GSF()->helper()->sanitize_text($_REQUEST['action']) : '';
 			if (empty($action)) {
 				$screen = get_current_screen();
 				$action = $screen->base;
@@ -309,7 +307,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		private function isNewPage() {
-			$action = isset($_REQUEST['action']) ? $_REQUEST['action'] : '';
+			$action = isset($_REQUEST['action']) ? GSF()->helper()->sanitize_text($_REQUEST['action']) : '';
 			if (empty($action)) {
 				$screen = get_current_screen();
 				$action = $screen->base;

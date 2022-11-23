@@ -122,7 +122,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 					?>
 					<?php if (GSF()->adminThemeOption()->is_theme_option_page): ?>
 						<?php
-						$section_current_id = isset($_GET['section']) ? $_GET['section'] : '';
+						$section_current_id = isset($_GET['section']) ? $this->sanitize_text($_GET['section']) : '';
 						if ($section_current_id === '') {
 							$section_current_id = array_keys($config['section']);
 							$section_current_id = $section_current_id[0];
@@ -132,7 +132,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 							<?php if ($section_current_id === $section['id']): ?>
 								<div id="section_<?php echo esc_attr($section['id']) ?>" class="gsf-section-container">
 									<h4 class="gsf-section-title">
-										<i class="gsf-section-title-icon <?php echo isset($section['icon']) ? esc_attr($section['icon']) : 'dashicons dashicons-admin-generic'; ?>"></i>
+										<i class="gsf-section-title-icon <?php echo esc_attr(isset($section['icon']) ? $section['icon'] : 'dashicons dashicons-admin-generic'); ?>"></i>
 										<span><?php echo esc_html($section['title']); ?></span>
 										<span class="gsf-section-title-toggle"></span>
 									</h4>
@@ -149,7 +149,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 						<?php foreach ($config['section'] as &$section): ?>
 							<div id="section_<?php echo esc_attr($section['id']) ?>" class="gsf-section-container">
 								<h4 class="gsf-section-title">
-									<i class="gsf-section-title-icon <?php echo isset($section['icon']) ? esc_attr($section['icon']) : 'dashicons dashicons-admin-generic'; ?>"></i>
+									<i class="gsf-section-title-icon <?php echo esc_attr(isset($section['icon']) ? $section['icon'] : 'dashicons dashicons-admin-generic'); ?>"></i>
 									<span><?php echo esc_html($section['title']); ?></span>
 									<span class="gsf-section-title-toggle"></span>
 								</h4>
@@ -394,7 +394,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 		 * @param $current
 		 */
 		public function theSelected($value, $current) {
-			echo ((is_array($current) && in_array($value, $current)) || (!is_array($current) && ($value == $current))) ? 'selected="selected"' : '';
+			$this->render_attr_iff(is_array($current) && in_array($value, $current), 'selected', 'selected');
 		}
 
 		/**
@@ -404,7 +404,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 		 * @param $current
 		 */
 		public function theChecked($value, $current) {
-			echo ((is_array($current) && in_array($value, $current)) || (!is_array($current) && ($value == $current))) ? 'checked="checked"' : '';
+			$this->render_attr_iff(is_array($current) && in_array($value, $current), 'checked', 'checked');
 		}
 
 		/**
@@ -527,5 +527,32 @@ if (!class_exists('GSF_Inc_Helper')) {
 				}
 			}
 		}
+
+		/**
+		 * Clean variables using sanitize_text_field. Arrays are cleaned recursively.
+		 * Non-scalar values are ignored.
+		 *
+		 * @param string|array $var Data to sanitize.
+		 * @return string|array
+		 */
+		function sanitize_text($var) {
+			if ( is_array( $var ) ) {
+				return array_map( array($this, 'sanitize_text'), $var );
+			} else {
+				return is_scalar( $var ) ? sanitize_text_field( wp_unslash($var) ) : $var;
+			}
+		}
+
+		function render_html_attr($attrs) {
+			foreach ($attrs as $k => $v) {
+				echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+			}
+		}
+
+		function render_attr_iff($condition, $attr, $value) {
+		    if ($condition) {
+		        echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+		    }
+        }
 	}
 }

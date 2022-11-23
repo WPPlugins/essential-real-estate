@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-$property_id = isset($_GET['property_id']) ? absint(wp_unslash($_GET['property_id'])) : 0;
+$property_id = isset($_GET['property_id']) ? absint(ere_clean(wp_unslash($_GET['property_id']))) : 0;
 $terms_conditions = ere_get_option('payment_terms_condition');
 $enable_paypal = ere_get_option('enable_paypal',1);
 $enable_stripe = ere_get_option('enable_stripe',1);
@@ -17,7 +17,7 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
             <ul class="list-group">
                 <li class="list-group-item">
             <span
-                class="badge"><?php echo ere_get_format_money($price_featured_listing); ?></span>
+                class="badge"><?php echo wp_kses_post(ere_get_format_money($price_featured_listing)); ?></span>
                     <label>
                         <input type="radio" class="ere_payment_for" name="ere_payment_for" value="3" checked>
                         <?php esc_html_e('Upgrade to Featured', 'essential-real-estate'); ?>

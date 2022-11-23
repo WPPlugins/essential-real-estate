@@ -35,19 +35,19 @@ global $property_data,$hide_property_fields,$property_meta_data;
 				            echo '<figure class="media-thumb">';
 				            echo wp_get_attachment_image($attach_id, 'thumbnail');
 				            echo '<div class="media-item-actions">';
-				            echo '<a class="icon icon-delete" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($attach_id) . '" href="javascript:void(0)">';
+				            echo '<a class="icon icon-delete" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
 				            echo '<i class="fa fa-trash-o"></i>';
 				            echo '</a>';
-				            echo '<a class="icon icon-fav icon-featured" data-property-id="' . intval($property_data->ID) . '" data-attachment-id="' . intval($attach_id) . '" href="javascript:void(0)">';
+				            echo '<a class="icon icon-fav icon-featured" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
 				            echo '<i class="fa ' . esc_attr($featured_icon) . '"></i>';
 				            echo '</a>';
-				            echo '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' . intval($attach_id) . '">';
+				            echo '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' . esc_attr(intval($attach_id))  . '">';
 				            echo '<span style="display: none;" class="icon icon-loader">';
 				            echo '<i class="fa fa-spinner fa-spin"></i>';
 				            echo '</span>';
 				            echo '</div>';
 				            if ($is_featured_image) {
-					            echo '<input type="hidden" class="featured-image-id" name="featured_image_id" value="' . intval($attach_id) . '">';
+					            echo '<input type="hidden" class="featured-image-id" name="featured_image_id" value="' . esc_attr(intval($attach_id))  . '">';
 				            }
 				            echo '</figure>';
 				            echo '</div>';
@@ -86,7 +86,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
 				            echo '<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap __thumb">';
 				            echo '<figure class="media-thumb">';
 				            echo '<img src="'. esc_url($thumb_url)  .'">';
-				            echo '<a href="'. esc_url($attach_url) .'">'.  $file_name .'</a>';
+				            echo '<a href="'. esc_url($attach_url) .'">'. esc_html($file_name)  .'</a>';
 				            echo '<div class="media-item-actions">';
 				            echo '<a class="icon icon-delete" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
 				            echo '<i class="fa fa-trash-o"></i>';
@@ -112,7 +112,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                         class="btn btn-primary"><?php esc_html_e('Select Files', 'essential-real-estate'); ?></button>
                 <p><?php
                     $attachment_file_type=ere_get_option('attachment_file_type','pdf,txt,doc,docx');
-                    echo wp_kses_post(sprintf(__('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate'),$attachment_file_type));
+                    echo sprintf( wp_kses_post( __('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate')),$attachment_file_type);
                     ?></p>
             </div>
             <div id="ere_attachments_errors_log"></div>
@@ -151,7 +151,7 @@ global $property_data,$hide_property_fields,$property_meta_data;
                 <div id="ere_image_360_errors_log"></div>
                 <?php if(!empty($property_image_360_url)):?>
                 <div id="ere_property_image_360_view" data-plugin-url="<?php echo esc_url(ERE_PLUGIN_URL); ?>">
-                    <iframe width="100%" height="200" scrolling="no" allowfullscreen src="<?php echo ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360_url); ?>"></iframe>
+                    <iframe width="100%" height="200" scrolling="no" allowfullscreen src="<?php echo esc_url(ERE_PLUGIN_URL."public/assets/packages/vr-view/index.html?image=".esc_url($property_image_360_url)) ; ?>"></iframe>
                 </div>
                 <?php endif;?>
             </div>

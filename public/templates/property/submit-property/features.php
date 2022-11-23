@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         if (is_taxonomy_hierarchical('property-feature') && count($child_items)>0) {
             foreach ($parents_items as $parents_item) {
                 echo '<div class="ere-heading-style2 property-fields-title">';
-                echo '<h2>' . $parents_item->name . '</h2>';
+                echo '<h2>' . esc_html($parents_item->name)  . '</h2>';
                 echo '</div>';
                 echo '<div class="property-fields property-feature row">';
                 foreach ($child_items as $child_item) {

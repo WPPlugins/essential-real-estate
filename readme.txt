@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 6.1.1
-Stable tag: 3.9.6
+Stable tag: 4.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,14 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+= 4.0.0 =
+* Fix Reflected Cross-Site Scripting issue.
+* Update: out of date libraries
+* Remove: Libraries that are no longer maintained are not permitted
+* Remove: Calling files remotely
+* Fix: Variables and options must be escaped when echo'd
+* Don't use calls like // phpcs:ignore and // WPCS: XSS ok."
 
 = 3.9.6 =
 * Fix Reflected Cross-Site Scripting issue.

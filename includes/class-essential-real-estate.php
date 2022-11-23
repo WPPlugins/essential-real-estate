@@ -231,7 +231,8 @@ if (!class_exists('Essential_Real_Estate')) {
                 $this->loader->add_action('admin_init', $setup_page, 'redirect');
 
                 // property custom columns
-                if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'property') {
+	            $post_type = isset($_GET['post_type']) ? sanitize_text_field(wp_unslash($_GET['post_type'])) : '';
+                if (($pagenow == 'edit.php') && ($post_type == 'property')) {
                     $this->loader->add_filter('manage_edit-property_columns', $admin_property, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $admin_property, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-property_sortable_columns', $admin_property, 'sortable_columns');
@@ -240,25 +241,25 @@ if (!class_exists('Essential_Real_Estate')) {
                 }
 
                 // agent custom columns
-                if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'agent') {
+                if (($pagenow == 'edit.php')  && ($post_type == 'agent')) {
                     $this->loader->add_filter('manage_edit-agent_columns', $admin_agent, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $admin_agent, 'display_custom_column');
                     $this->loader->add_filter('post_row_actions', $admin_agent, 'modify_list_row_actions',10,2);
                 }
                 // package custom columns
-                if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'package') {
+                if (($pagenow == 'edit.php') && ($post_type == 'package')) {
                     $this->loader->add_filter('manage_edit-package_columns', $admin_package, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $admin_package, 'display_custom_column');
                     $this->loader->add_filter('post_row_actions', $admin_package, 'modify_list_row_actions',10,2);
                 }
                 // agent package custom columns
-                if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'user_package') {
+                if (($pagenow == 'edit.php') && ($post_type == 'user_package')) {
                     $this->loader->add_filter('manage_edit-user_package_columns', $admin_user_package, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $admin_user_package, 'display_custom_column');
                     $this->loader->add_filter('post_row_actions', $admin_user_package, 'modify_list_row_actions',10,2);
                 }
                 // Invoice custom columns
-                if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'invoice') {
+                if (($pagenow == 'edit.php' ) && ($post_type == 'invoice')) {
                     $this->loader->add_filter('manage_edit-invoice_columns', $admin_invoice, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $admin_invoice, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-invoice_sortable_columns', $admin_invoice, 'sortable_columns');
@@ -266,7 +267,7 @@ if (!class_exists('Essential_Real_Estate')) {
                     $this->loader->add_filter('post_row_actions', $admin_invoice, 'modify_list_row_actions',10,2);
                 }
                 // Trans_log custom columns
-                if ($pagenow == 'edit.php' && isset($_GET['post_type']) && esc_attr($_GET['post_type']) == 'trans_log') {
+                if (($pagenow == 'edit.php')  && ($post_type == 'trans_log')) {
                     $this->loader->add_filter('manage_edit-trans_log_columns', $admin_trans_log, 'register_custom_column_titles');
                     $this->loader->add_action('manage_posts_custom_column', $admin_trans_log, 'display_custom_column');
                     $this->loader->add_filter('manage_edit-trans_log_sortable_columns', $admin_trans_log, 'sortable_columns');
@@ -490,7 +491,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
         public function set_current_lang_ajax() {
 	        if ( isset( $_GET[ 'ere_wpml_lang' ] ) ) {
-		        do_action( 'wpml_switch_language',  $_GET[ 'ere_wpml_lang' ] ); // switch the content language
+		        do_action( 'wpml_switch_language', sanitize_text_field(wp_unslash($_GET[ 'ere_wpml_lang' ] )) ); // switch the content language
 	        }
         }
 
@@ -507,7 +508,7 @@ if (!class_exists('Essential_Real_Estate')) {
 
 	    public function loader_framework($frameworks) {
 		    $frameworks[] = array(
-			    'version' => '2.5',
+			    'version' => '3.0',
 			    'path' => ERE_PLUGIN_DIR . 'lib/smart-framework/',
 			    'uri' => ERE_PLUGIN_URL . 'lib/smart-framework/',
 			    'plugin_file' => ERE_PLUGIN_FILE,

@@ -9,7 +9,7 @@
 			if (!empty($field_value)) {
 				$thumbnail = wp_get_attachment_image_src($field_value, 'thumbnail');
 				if ($thumbnail && is_array($thumbnail)) {
-					echo '<span data-id="' . $field_value . '"><img src="' . $thumbnail[0] . '" /><span class="close">x</span></span>';
+					echo '<span data-id="' . esc_attr($field_value) . '"><img src="' . esc_url($thumbnail[0]) . '" /><span class="close">x</span></span>';
 				}
 			}
 			?>

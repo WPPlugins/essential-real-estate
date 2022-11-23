@@ -41,7 +41,7 @@ if (!class_exists('GSF_Field_Map')) {
 						<div class="gsf-map-suggest"></div>
 					</div>
 				<?php endif;?>
-				<div class="gsf-map-canvas" data-options="<?php echo esc_attr(wp_json_encode($js_options)); ?>"></div>
+				<div class="gsf-map-canvas" data-options="<?php echo esc_attr(json_encode($js_options)); ?>"></div>
 			</div>
 			<?php
 		}

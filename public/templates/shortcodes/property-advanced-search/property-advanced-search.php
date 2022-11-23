@@ -44,12 +44,12 @@ extract(shortcode_atts(array(
 ), $atts));
 
 $status_default= $layout == 'tab' ? ere_get_property_status_default_value() : '';
-$request_city = isset($_GET['city']) ? wp_filter_kses(wp_unslash($_GET['city']))  : '';
+$request_city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
 $request_keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
 $request_title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title']))  : '';
 $request_address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address'] )) : '';
-$request_type = isset($_GET['type']) ? wp_filter_kses(wp_unslash($_GET['type']))  : '';
-$request_status = isset($_GET['status']) ? wp_filter_kses(wp_unslash($_GET['status']))  : $status_default;
+$request_type = isset($_GET['type']) ? ere_clean(wp_unslash($_GET['type']))  : '';
+$request_status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : $status_default;
 $request_bathrooms = isset($_GET['bathrooms']) ? ere_clean(wp_unslash($_GET['bathrooms']))  : '';
 $request_rooms = isset($_GET['rooms']) ? ere_clean(wp_unslash($_GET['rooms']))  : '';
 $request_bedrooms = isset($_GET['bedrooms']) ? ere_clean(wp_unslash($_GET['bedrooms']))  : '';
@@ -59,14 +59,14 @@ $request_min_area = isset($_GET['min-area']) ? ere_clean(wp_unslash($_GET['min-a
 $request_max_area = isset($_GET['max-area']) ? ere_clean(wp_unslash($_GET['max-area']))  : '';
 $request_min_land_area = isset($_GET['min-land-area']) ? ere_clean(wp_unslash($_GET['min-land-area']))  : '';
 $request_max_land_area = isset($_GET['max-land-area']) ? ere_clean(wp_unslash($_GET['max-land-area']))  : '';
-$request_state = isset($_GET['state']) ? wp_filter_kses(wp_unslash($_GET['state']))  : '';
-$request_country = isset($_GET['country']) ? wp_filter_kses(wp_unslash($_GET['country']))  : '';
-$request_neighborhood = isset($_GET['neighborhood']) ? wp_filter_kses(wp_unslash($_GET['neighborhood']))  : '';
-$request_label = isset($_GET['label']) ? wp_filter_kses(wp_unslash($_GET['label']))  : '';
+$request_state = isset($_GET['state']) ? ere_clean(wp_unslash($_GET['state']))  : '';
+$request_country = isset($_GET['country']) ? ere_clean(wp_unslash($_GET['country']))  : '';
+$request_neighborhood = isset($_GET['neighborhood']) ? ere_clean(wp_unslash($_GET['neighborhood']))  : '';
+$request_label = isset($_GET['label']) ? ere_clean(wp_unslash($_GET['label']))  : '';
 $request_property_identity = isset($_GET['property_identity']) ? ere_clean(wp_unslash($_GET['property_identity']))  : '';
 $request_garage = isset($_GET['garage']) ? ere_clean(wp_unslash($_GET['garage']))  : '';
 
-$request_features = isset($_GET['other_features']) ? wp_filter_kses(wp_unslash($_GET['other_features']))  : '';
+$request_features = isset($_GET['other_features']) ? ere_clean(wp_unslash($_GET['other_features']))  : '';
 if (!empty($request_features)) {
     $request_features = explode(';', $request_features);
 }
@@ -83,9 +83,9 @@ $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
 $min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
 $enable_filter_location = ere_get_option('enable_filter_location', 0);
 $options = array(
-	'ajax_url' => ERE_AJAX_URL,
-	'price_is_slider' => $price_is_slider,
-	'enable_filter_location'=>$enable_filter_location
+	'ajax_url' => esc_url(ERE_AJAX_URL),
+	'price_is_slider' => esc_attr($price_is_slider) ,
+	'enable_filter_location'=> esc_attr($enable_filter_location)
 );
 $css_class_field = 'col-md-4 col-sm-6 col-xs-12';
 $css_class_half_field = 'col-md-2 col-sm-3 col-xs-12';
@@ -106,7 +106,7 @@ $css_class_field = apply_filters('ere_property_advanced_search_css_class_field',
 $css_class_half_field = apply_filters('ere_property_advanced_search_css_class_half_field',$css_class_half_field,$column);
 
 ?>
-<div data-options="<?php echo esc_attr(json_encode($options))?>" class="<?php echo esc_attr(join(' ', $wrapper_classes)) ?>">
+<div data-options="<?php echo esc_attr(json_encode($options)); ?>" class="<?php echo esc_attr(join(' ', $wrapper_classes)) ?>">
     <div class="form-search-wrap">
         <div class="form-search-inner">
             <div class="ere-search-content">

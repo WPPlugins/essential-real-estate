@@ -58,17 +58,18 @@ if (isset ($_GET['keyword'])) {
 	$args['include'] = $unique;
 }
 
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date','a_name','d_name'))) {
-	if ($_GET['sortby'] == 'a_date') {
+$sortby = isset($_GET['sortby']) ? ere_clean(wp_unslash($_GET['sortby'])) : '';
+if (in_array($sortby, array('a_date','d_date','a_name','d_name'))) {
+	if ($sortby == 'a_date') {
 		$args['orderby'] = 'date';
 		$args['order'] = 'ASC';
-	} else if ($_GET['sortby'] == 'd_date') {
+	} else if ($sortby == 'd_date') {
 		$args['orderby'] = 'date';
 		$args['order'] = 'DESC';
-	}else if ($_GET['sortby'] == 'a_name') {
+	}else if ($sortby == 'a_name') {
 		$args['orderby'] = 'name__like';
 		$args['order'] = 'ASC';
-	}else if ($_GET['sortby'] == 'd_name') {
+	}else if ($sortby == 'd_name') {
 		$args['orderby'] = 'name__like';
 		$args['order'] = 'DESC';
 	}
@@ -298,7 +299,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templat
 		<div class="clearfix"></div>
 		<?php
 		if ( $show_paging == 'true' ) {?>
-			<div class="agency-paging-wrap" data-admin-url="<?php echo ERE_AJAX_URL; ?>"
+			<div class="agency-paging-wrap" data-admin-url="<?php echo esc_url(ERE_AJAX_URL) ; ?>"
 			     data-items-amount="<?php echo esc_attr( $item_amount ); ?>" >
 				<?php
 				$args = array(

@@ -8,7 +8,6 @@ if (!class_exists('GSF_Field_Selectize')) {
         public function enqueue()
         {
             wp_enqueue_style('selectize');
-            wp_enqueue_style('selectize-default');
             wp_enqueue_script('selectize');
 
             wp_enqueue_script(GSF()->assetsHandle('field_selectize'), GSF()->helper()->getAssetUrl('fields/selectize/assets/selectize.min.js'), array(), GSF()->pluginVer(), true);
@@ -114,13 +113,13 @@ if (!class_exists('GSF_Field_Selectize')) {
 
             $attr = array();
             if (isset($this->_setting['width'])) {
-                $attr[] = sprintf('style="width:%s"', $this->_setting['width']);
+                $attr['style'] = "width:{$this->_setting['width']}";
             }
 
             if (isset($this->_setting['tags']) && $this->_setting['tags']) {
-                $attr[] = 'data-tags="true"';
+                $attr['data-tags'] = 'true';
                 if (is_array($this->_setting['options'])) {
-                    $attr[] = 'multiple="multiple"';
+                    $attr['multiple'] = 'multiple';
                     $multiple = true;
 
                     if (is_array($field_value)) {
@@ -130,7 +129,10 @@ if (!class_exists('GSF_Field_Selectize')) {
                     }
                 }
             } else if ($multiple) {
-                $attr[] = 'multiple="multiple"';
+                $attr['multiple'] = 'multiple';
+            }
+	        if (isset($this->_setting['drag']) && $this->_setting['drag']) {
+		        $attr['data-drag'] = 'true';
             }
 
             ?>
@@ -141,23 +143,22 @@ if (!class_exists('GSF_Field_Selectize')) {
                            data-field-set-value="true"
                            type="text" name="<?php $this->theInputName(); ?>"
                            class="gsf-selectize" value="<?php echo esc_attr($field_value); ?>"
-                        <?php echo join(' ', $attr); ?>
-                        <?php if (isset($this->_setting['drag']) && $this->_setting['drag']): ?>
-                            data-drag="true"
-                        <?php endif; ?> />
+                        <?php GSF()->helper()->render_html_attr($attr); ?>/>
                 <?php else: ?>
-                    <select data-field-control=""
+                    <?php
+	                if ($is_deselect) {
+                        $attr['data-allow-clear'] = 'true';
+	                }
+	                if (isset($this->_setting['placeholder'])) {
+		                $attr['data-placeholder'] = $this->_setting['placeholder'];
+	                }
+	                $attr['data-value'] = $field_value;
+                    ?>
+                    <select data-field-control="" class="gsf-selectize"
                             data-field-no-change="true"
                             data-field-set-value="true"
-                        <?php echo join(' ', $attr); ?>
-                            name="<?php $this->theInputName(); ?><?php echo $multiple ? '[]' : ''; ?>"
-                        <?php echo $is_deselect ? 'data-allow-clear="true"' : ''; ?>
-                        <?php echo isset($this->_setting['placeholder']) ? 'data-placeholder="' . esc_attr($this->_setting['placeholder']) . '"' : ''; ?>
-                            data-value='<?php echo esc_attr(is_array($field_value) ? json_encode($field_value) : $field_value) ?>'
-                        <?php if (isset($this->_setting['drag']) && $this->_setting['drag']): ?>
-                            data-drag="true"
-                        <?php endif; ?>
-                            class="gsf-selectize">
+                            name="<?php $this->theInputName(); ?><?php echo esc_attr($multiple ? '[]' : ''); ?>"
+	                    <?php GSF()->helper()->render_html_attr($attr); ?>>
                         <option class="empty-select" value="" <?php GSF()->helper()->theSelected('', $field_value); ?>></option>
                         <?php foreach ($this->_setting['options'] as $key => $value): ?>
                             <?php if (is_array($value)): ?>
@@ -173,10 +174,10 @@ if (!class_exists('GSF_Field_Selectize')) {
                         <?php endforeach; ?>
                     </select>
                     <?php if (!empty($edit_link)): ?>
-                        <a <?php echo ($is_link_target ? 'target="_blank"' : '') ; ?> href="#" class="gsf-selectize-edit-link button button-primary" data-link="<?php echo esc_attr($edit_link); ?>"><?php esc_html_e('Edit', 'smart-framework') ?></a>
+                        <a <?php GSF()->helper()->render_attr_iff($is_link_target, 'target', '_blank'); ?> href="#" class="gsf-selectize-edit-link button button-primary" data-link="<?php echo esc_url($edit_link); ?>"><?php esc_html_e('Edit', 'smart-framework') ?></a>
                     <?php endif; ?>
                     <?php if (!empty($create_link)): ?>
-                        <a <?php echo ($is_link_target ? 'target="_blank"' : '') ; ?> class="gsf-selectize-create-link button button-primary" href="<?php echo esc_attr($create_link) ?>" target="_blank" title="<?php esc_attr_e('Add New', 'smart-framework') ?>"><?php esc_html_e('Add New', 'smart-framework'); ?></a>
+                        <a <?php GSF()->helper()->render_attr_iff($is_link_target, 'target', '_blank'); ?> class="gsf-selectize-create-link button button-primary" href="<?php echo esc_url($create_link) ?>" target="_blank" title="<?php esc_attr_e('Add New', 'smart-framework') ?>"><?php esc_html_e('Add New', 'smart-framework'); ?></a>
                     <?php endif; ?>
                 <?php endif;?>
             </div>

@@ -12,9 +12,9 @@ $features = '';
 $keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
 $title = isset($_GET['title']) ? ere_clean(wp_unslash($_GET['title']))  : '';
 $address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address']))  : '';
-$city = isset($_GET['city']) ? wp_filter_kses(wp_unslash($_GET['city']))  : '';
-$status = isset($_GET['status']) ? wp_filter_kses(wp_unslash($_GET['status']))  : '';
-$type = isset($_GET['type']) ? wp_filter_kses(wp_unslash($_GET['type']))  : '';
+$city = isset($_GET['city']) ? ere_clean(wp_unslash($_GET['city']))  : '';
+$status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : '';
+$type = isset($_GET['type']) ? ere_clean(wp_unslash($_GET['type']))  : '';
 $rooms = isset($_GET['rooms']) ? ere_clean(wp_unslash($_GET['rooms']))  : '';
 $bedrooms = isset($_GET['bedrooms']) ? ere_clean(wp_unslash($_GET['bedrooms']))  : '';
 $bathrooms = isset($_GET['bathrooms']) ? ere_clean(wp_unslash($_GET['bathrooms']))  : '';
@@ -22,15 +22,15 @@ $min_price = isset($_GET['min-price']) ? ere_clean(wp_unslash($_GET['min-price']
 $max_price = isset($_GET['max-price']) ? ere_clean(wp_unslash($_GET['max-price']))  : '';
 $min_area = isset($_GET['min-area']) ? ere_clean(wp_unslash($_GET['min-area']))  : '';
 $max_area = isset($_GET['max-area']) ? ere_clean(wp_unslash($_GET['max-area']))  : '';
-$country = isset($_GET['country']) ? wp_filter_kses(wp_unslash($_GET['country']))  : '';
-$state = isset($_GET['state']) ? wp_filter_kses(wp_unslash($_GET['state']))  : '';
-$neighborhood = isset($_GET['neighborhood']) ? wp_filter_kses(wp_unslash($_GET['neighborhood']))  : '';
+$country = isset($_GET['country']) ? ere_clean(wp_unslash($_GET['country']))  : '';
+$state = isset($_GET['state']) ? ere_clean(wp_unslash($_GET['state']))  : '';
+$neighborhood = isset($_GET['neighborhood']) ? ere_clean(wp_unslash($_GET['neighborhood']))  : '';
 $garage = isset($_GET['garage']) ? ere_clean(wp_unslash($_GET['garage'] )) : '';
-$label = isset($_GET['label']) ? wp_filter_kses(wp_unslash($_GET['label']))  : '';
+$label = isset($_GET['label']) ? ere_clean(wp_unslash($_GET['label']))  : '';
 $min_land_area = isset($_GET['min-land-area']) ? ere_clean(wp_unslash($_GET['min-land-area']))  : '';
 $max_land_area = isset($_GET['max-land-area']) ? ere_clean(wp_unslash($_GET['max-land-area']))  : '';
 $property_identity = isset($_GET['property_identity']) ? ere_clean(wp_unslash($_GET['property_identity']))  : '';
-$features = isset($_GET['other_features']) ? wp_filter_kses(wp_unslash($_GET['other_features'] )) : '';
+$features = isset($_GET['other_features']) ? ere_clean(wp_unslash($_GET['other_features'] )) : '';
 if(!empty($features)) {
 	$features = explode( ';',$features );
 }
@@ -55,11 +55,12 @@ $custom_property_items_xs = ere_get_option( 'search_property_items_xs', '1' );
 $custom_property_items_mb = ere_get_option( 'search_property_items_mb', '1' );
 
 ERE_Compare::open_session();
-if(isset( $_SESSION["property_view_as"] ) && !empty( $_SESSION["property_view_as"] ) && in_array($_SESSION["property_view_as"], array('property-list', 'property-grid'))) {
-    $custom_property_layout_style = $_SESSION["property_view_as"];
+
+$ss_property_view_as = isset($_SESSION["property_view_as"]) ? sanitize_text_field(wp_unslash($_SESSION["property_view_as"])) : '';
+if(in_array($ss_property_view_as, array('property-list', 'property-grid'))) {
+    $custom_property_layout_style = $ss_property_view_as;
 }
 $property_item_class         = array();
-
 $wrapper_classes = array(
     'ere-property clearfix',
     $custom_property_layout_style,
@@ -99,16 +100,19 @@ $args = array(
     'ignore_sticky_posts' => 1,
     'post_status'         => 'publish',
 );
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
-    if ($_GET['sortby'] == 'a_price') {
+
+$sortby = isset($_GET['sortby']) ? sanitize_text_field(wp_unslash($_GET['sortby'])) : '';
+
+if (in_array($sortby, array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
+    if ($sortby == 'a_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
         $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_price') {
+    } else if ($sortby == 'd_price') {
         $args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
         $args['order'] = 'DESC';
-    } else if ($_GET['sortby'] == 'featured') {
+    } else if ($sortby == 'featured') {
         /*$args['orderby'] = array(
             'meta_value_num' => 'DESC',
             'date' => 'DESC',
@@ -116,16 +120,16 @@ if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_pric
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
 	    $args['ere_orderby_featured'] = true;
     }
-    else if ($_GET['sortby'] == 'most_viewed') {
+    else if ($sortby == 'most_viewed') {
         /*$args['orderby'] = 'meta_value_num';
         $args['meta_key'] = ERE_METABOX_PREFIX . 'property_views_count';
         $args['order'] = 'DESC';*/
 	    $args['ere_orderby_viewed'] = true;
     }
-    else if ($_GET['sortby'] == 'a_date') {
+    else if ($sortby == 'a_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_date') {
+    } else if ($sortby == 'd_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'DESC';
     }
@@ -170,7 +174,7 @@ if ($keyword !== '') {
 			)
 		);
 	} else if ($keyword_field === 'prop_city_state_county') {
-		$taxlocation[] = sanitize_title(wp_kses($_GET['keyword'], array()));
+		$taxlocation[] = sanitize_title(wp_unslash($_GET['keyword']));
 		$_tax_query = array();
 		$_tax_query['relation'] = 'OR';
 
@@ -555,7 +559,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
         <div class="above-archive-property">
             <div class="ere-heading">
                 <h2><?php esc_html_e('Results', 'essential-real-estate') ?>
-                    <sub>(<?php echo ere_get_format_number($total_post); ?>)</sub></h2>
+                    <sub>(<?php echo esc_html(ere_get_format_number($total_post)) ; ?>)</sub></h2>
             </div>
             <div class="archive-property-action sort-view-property">
                 <div class="sort-property property-filter property-dropdown">
@@ -598,7 +602,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'publ
                         </li>
                     </ul>
                 </div>
-                <div class="view-as" data-admin-url="<?php echo ERE_AJAX_URL; ?>">
+                <div class="view-as" data-admin-url="<?php echo esc_url(ERE_AJAX_URL); ?>">
                     <span data-view-as="property-list" class="view-as-list" title="<?php esc_attr_e( 'View as List', 'essential-real-estate' ) ?>">
                         <i class="fa fa-list-ul"></i>
                     </span>

@@ -17,42 +17,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $property_content_class = array('property-content-wrap row');
 $property_item_class = array('property-item');
-$property_content_attributes = array('data-type="carousel"');
+
 $filter_class = array('hidden-mb property-filter-content');
-$filter_attributes = array();
-
-$filter_attributes[] = 'data-layout_style="' . esc_attr($layout_style)  . '"';
-$filter_attributes[] = "data-property_type='" . esc_attr($property_type)  . "'";
-$filter_attributes[] = "data-property_status='" . esc_attr($property_status)  . "'";
-$filter_attributes[] = "data-property_feature='" . esc_attr($property_feature)  . "'";
-$filter_attributes[] = "data-property_cities='" . esc_attr($property_cities)  . "'";
-$filter_attributes[] = "data-property_state='" . esc_attr($property_state)  . "'";
-$filter_attributes[] = "data-property_neighborhood='" . esc_attr($property_neighborhood)  . "'";
-$filter_attributes[] = "data-property_label='" . esc_attr($property_label)  . "'";
-$filter_attributes[] = "data-color_scheme='" . esc_attr($color_scheme)  . "'";
-$filter_attributes[] = "data-item_amount='" . esc_attr($item_amount)  . "'";
-$filter_attributes[] = "data-image_size='" . esc_attr($image_size2)  . "'";
-$filter_attributes[] = "data-include_heading='" . esc_attr($include_heading)  . "'";
-$filter_attributes[] = "data-heading_sub_title='" . esc_attr($heading_sub_title)  . "'";
-$filter_attributes[] = "data-heading_title='" . esc_attr($heading_title)  . "'";
-$filter_attributes[] = "data-heading_text_align='" . esc_attr($heading_text_align)  . "'";
-$filter_attributes[] = "data-property_city='" . esc_attr($property_city)  . "'";
-$filter_attributes[] = "data-el_class='" . esc_attr($el_class) . "'";
-$filter_attributes[] = 'data-item=".property-item"';
-$property_content_attributes[] = 'data-filter-content="filter"';
-
+$filter_class[] = 'property-filter-carousel';
+$filter_attributes = array(
+	'data-layout_style' => $layout_style,
+	'data-property_type' => $property_type,
+	'data-property_status' => $property_status,
+	'data-property_feature' => $property_feature,
+	'data-property_cities' => $property_cities,
+	'data-property_state' => $property_state,
+	'data-property_neighborhood' => $property_neighborhood,
+	'data-property_label' => $property_label,
+	'data-color_scheme' => $color_scheme,
+	'data-item_amount' => $item_amount,
+	'data-image_size' => $image_size2,
+	'data-include_heading' => $include_heading,
+	'data-heading_sub_title' => $heading_sub_title,
+	'data-heading_title' => $heading_title,
+	'data-heading_text_align' => $heading_text_align,
+	'data-property_city' => $property_city,
+	'data-el_class' => $el_class,
+	'data-item' => '.property-item',
+    'data-filter-type' => 'carousel'
+);
 $owl_attributes = array(
-    '"dots": true',
-    '"nav": false',
-    '"items": 1',
-    '"autoplay": true',
-    '"autoplayTimeout": 1000'
+	'dots' => true,
+    'nav' => false,
+    'items' => 1,
+    'autoplay' => true,
+    'autoplayTimeout' => 1000
 );
 
-$property_content_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
-$filter_class[] = 'property-filter-carousel';
-$filter_attributes[] = 'data-filter-type="carousel"';
-$property_content_attributes[] = 'data-layout="filter"';
+$property_content_attributes = array(
+	'data-type' => 'carousel',
+    'data-filter-content' => 'filter',
+    'data-plugin-options' => $owl_attributes,
+    'data-layout' => 'filter'
+);
+
 ?>
 <?php $filter_id = rand(); ?>
 <?php if ($include_heading && (!empty($heading_sub_title) || !empty($heading_title))) :
@@ -70,7 +73,7 @@ $property_content_attributes[] = 'data-layout="filter"';
 <div class="<?php echo esc_attr(join(' ', $property_content_class)); ?>">
     <div class="filter-wrap col-md-3" data-admin-url="<?php echo esc_url( wp_nonce_url( ERE_AJAX_URL, 'ere_property_featured_fillter_city_ajax_action', 'ere_property_featured_fillter_city_ajax_nonce' ) ); ?>">
         <div data-filter_id="<?php echo esc_attr($filter_id); ?>"
-             class="<?php echo esc_attr(join(' ', $filter_class)) ; ?>" <?php echo join(' ', $filter_attributes); ?>>
+             class="<?php echo esc_attr(join(' ', $filter_class)) ; ?>" <?php ere_render_html_attr($filter_attributes); ?>>
             <?php
             if (!empty($property_cities)) {
                 $property_city_arr = explode(',', $property_cities);
@@ -102,7 +105,7 @@ $property_content_attributes[] = 'data-layout="filter"';
         </div>
     </div>
     <div class="property-content-inner col-md-9">
-        <div class="property-content owl-carousel" <?php echo join(' ', $property_content_attributes); ?>
+        <div class="property-content owl-carousel" <?php ere_render_html_attr($property_content_attributes); ?>
              data-filter_id="<?php echo esc_attr($filter_id); ?>">
             <?php if ($data->have_posts()) :
                 $width = 835;
@@ -187,9 +190,9 @@ $property_content_attributes[] = 'data-layout="filter"';
                                             <?php if (!empty($price_prefix)) {
                                                 echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                             } ?>
-                                            <?php echo ere_get_format_money($price_short,$price_unit) ?>
+                                            <?php echo wp_kses_post(ere_get_format_money($price_short,$price_unit))  ?>
                                             <?php if (!empty($price_postfix)) {
-                                                echo '<span class="property-price-postfix"> / ' . esc_attr($price_postfix)  . '</span>';
+                                                echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                             } ?>
                                         </span>
                                     <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>

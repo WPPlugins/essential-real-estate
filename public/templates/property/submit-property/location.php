@@ -42,7 +42,7 @@ wp_enqueue_script('select2_js');
                             <?php
                             $countries = ere_get_selected_countries();
                             foreach ($countries as $key => $country):
-                                echo '<option ' . selected($default_country, $key, false) . ' value="' . $key . '">' . $country . '</option>';
+                                echo '<option ' . selected($default_country, $key, false) . ' value="' . esc_attr($key)  . '">' . esc_html($country)  . '</option>';
                             endforeach;
                             ?>
                         </select>

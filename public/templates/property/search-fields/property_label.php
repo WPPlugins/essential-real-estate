@@ -15,8 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <select name="label" title="<?php esc_attr_e('Property Label', 'essential-real-estate') ?>"
             class="search-field form-control" data-default-value="">
         <?php ere_get_taxonomy_slug('property-label', $request_label); ?>
-        <option
-            value="" <?php if (empty($request_label)) echo 'selected'; ?>>
+        <option value="" <?php selected('',$request_label); ?>>
             <?php esc_html_e('All Labels', 'essential-real-estate') ?></option>
     </select>
 </div>

@@ -200,7 +200,7 @@ class ERE_Shortcodes {
 
 		// If doing an action, show conditional content if needed....
 		if ( ! empty( $_REQUEST['action'] ) ) {
-			$action = sanitize_title( wp_slash( $_REQUEST['action'] ) );
+			$action = ere_clean( wp_slash( $_REQUEST['action'] ) );
 			if ( has_action( 'ere_my_properties_content_' . $action ) ) {
 				do_action( 'ere_my_properties_content_' . $action, $atts );
 
@@ -211,10 +211,10 @@ class ERE_Shortcodes {
 			$post_status = array( 'publish', 'expired', 'pending', 'hidden' );
 		}
 		if ( ! empty( $_REQUEST['post_status'] ) ) {
-			$post_status = sanitize_title( wp_unslash( $_REQUEST['post_status'] ) );
+			$post_status = ere_clean( wp_unslash( $_REQUEST['post_status'] ) );
 		}
 		if ( ! empty( $_REQUEST['property_status'] ) ) {
-			$property_status = sanitize_title( wp_slash( $_REQUEST['property_status'] ) );
+			$property_status = ere_clean( wp_slash( $_REQUEST['property_status'] ) );
 			$tax_query[]     = array(
 				'taxonomy' => 'property-status',
 				'field'    => 'slug',
@@ -222,7 +222,7 @@ class ERE_Shortcodes {
 			);
 		}
 		if ( ! empty( $_REQUEST['property_identity'] ) ) {
-			$property_identity = sanitize_text_field( wp_unslash( $_REQUEST['property_identity'] ) );
+			$property_identity = ere_clean( wp_unslash( $_REQUEST['property_identity'] ) );
 			$meta_query[]      = array(
 				'key'     => ERE_METABOX_PREFIX . 'property_identity',
 				'value'   => $property_identity,
@@ -232,7 +232,7 @@ class ERE_Shortcodes {
 		}
 
 		if ( ! empty( $_REQUEST['title'] ) ) {
-			$title = sanitize_text_field( wp_unslash( $_REQUEST['title'] ) );
+			$title = ere_clean( wp_unslash( $_REQUEST['title'] ) );
 		}
 		$query_args = array(
 			'post_type'           => 'property',
@@ -281,10 +281,10 @@ class ERE_Shortcodes {
 	 * Property Handler
 	 */
 	public function my_properties_handler() {
-		if ( ! empty( $_REQUEST['action'] ) && ! empty( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'ere_my_properties_actions' ) ) {
+		if ( ! empty( $_REQUEST['action'] ) && ! empty( $_REQUEST['_wpnonce'] ) && wp_verify_nonce(ere_clean(wp_unslash($_REQUEST['_wpnonce'])) , 'ere_my_properties_actions' ) ) {
 			$ere_profile = new ERE_Profile();
-			$action      = isset( $_REQUEST['action'] ) ? sanitize_title( wp_unslash( $_REQUEST['action'] ) ) : '';
-			$property_id = isset( $_REQUEST['property_id'] ) ? absint( wp_unslash( $_REQUEST['property_id'] ) ) : '';
+			$action      = isset( $_REQUEST['action'] ) ? ere_clean( wp_unslash( $_REQUEST['action'] ) ) : '';
+			$property_id = isset( $_REQUEST['property_id'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['property_id'] ))  ) : '';
 			global $current_user;
 			wp_get_current_user();
 			$user_id = $current_user->ID;
@@ -299,7 +299,7 @@ class ERE_Shortcodes {
 						// Trash it
 						wp_trash_post( $property_id );
 						// Message
-						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post( sprintf( __( '<strong>Success!</strong> %s has been deleted', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf( wp_kses_post(__( '<strong>Success!</strong> %s has been deleted', 'essential-real-estate' )), $property->post_title ) . '</div>';
 
 						break;
 					case 'mark_featured' :
@@ -320,9 +320,9 @@ class ERE_Shortcodes {
 								}
 								update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured', 1 );
 								update_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured_date', current_time( 'mysql' ) );
-								self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post( sprintf( __( '<strong>Success!</strong> %s has been featured', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+								self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(wp_kses_post( __( '<strong>Success!</strong> %s has been featured', 'essential-real-estate' )), $property->post_title ) . '</div>';
 							} else {
-								self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post( sprintf( __( '<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+								self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . sprintf(wp_kses_post( __( '<strong>Warning!</strong> %s Cannot be marked as featured. Either your package does not support featured listings, or you have use all featured listing available under your plan.', 'essential-real-estate' )), $property->post_title ) . '</div>';
 							}
 						} elseif ( $paid_submission_type == 'per_listing' ) {
 							$price_featured_listing = apply_filters( 'ere_price_featured_listing_for_check_mark_featured', ere_get_option( 'price_featured_listing', 0 ) );
@@ -348,7 +348,7 @@ class ERE_Shortcodes {
 							}
 							$package_key = get_the_author_meta( ERE_METABOX_PREFIX . 'package_key', $user_id );
 							update_post_meta( $property_id, ERE_METABOX_PREFIX . 'package_key', $package_key );
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post( sprintf( __( '<strong>Success!</strong> %s has been allow edit', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(wp_kses_post( __( '<strong>Success!</strong> %s has been allow edit', 'essential-real-estate' )), $property->post_title ) . '</div>';
 						} else {
 							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post( __( '<strong>Warning!</strong> Can not make "Allow Edit" this property', 'essential-real-estate' ) ) . '</div>';
 						}
@@ -379,7 +379,7 @@ class ERE_Shortcodes {
 							if ( $listing_avl != - 1 ) {
 								update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_number_listings', $listing_avl - 1 );
 							}
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post( sprintf( __( '<strong>Success!</strong> %s has been reactivate', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(wp_kses_post( __( '<strong>Success!</strong> %s has been reactivate', 'essential-real-estate' )), $property->post_title ) . '</div>';
 						} else {
 							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post( __( '<strong>Warning!</strong> Can not relist this property', 'essential-real-estate' ) ) . '</div>';
 						}
@@ -406,7 +406,7 @@ class ERE_Shortcodes {
 							'submission_url'   => get_permalink( $property_id )
 						);
 						ere_send_email( get_option( 'admin_email' ), 'admin_mail_relist_listing', $args );
-						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf( __( '<strong>Success!</strong> %s has been resend for approval', 'essential-real-estate' ), $property->post_title ) . '</div>';
+						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(wp_kses_post( __( '<strong>Success!</strong> %s has been resend for approval', 'essential-real-estate' )), $property->post_title ) . '</div>';
 						break;
 					case 'payment_listing' :
 						$payment_page_link = ere_get_permalink( 'payment' );
@@ -420,7 +420,7 @@ class ERE_Shortcodes {
 							'post_status' => 'hidden'
 						);
 						wp_update_post( $data );
-						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post( sprintf( __( '<strong>Success!</strong> %s has been hidden', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+						self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' .  sprintf(wp_kses_post(__( '<strong>Success!</strong> %s has been hidden', 'essential-real-estate' )) , $property->post_title )  . '</div>';
 						break;
 					case 'show' :
 						if ( $property->post_status == 'hidden' ) {
@@ -430,7 +430,7 @@ class ERE_Shortcodes {
 								'post_status' => 'publish'
 							);
 							wp_update_post( $data );
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . wp_kses_post( sprintf( __( '<strong>Success!</strong> %s has been publish', 'essential-real-estate' ), $property->post_title ) ) . '</div>';
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' .  sprintf( wp_kses_post(__( '<strong>Success!</strong> %s has been publish', 'essential-real-estate' )) , $property->post_title ) . '</div>';
 						} else {
 							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post( __( '<strong>Warning!</strong> Can not publish this property', 'essential-real-estate' ) ) . '</div>';
 						}
@@ -443,7 +443,7 @@ class ERE_Shortcodes {
 				do_action( 'ere_my_properties_do_action', $action, $property_id );
 
 			} catch ( Exception $e ) {
-				self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . $e->getMessage() . '</div>';
+				self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . esc_html($e->getMessage())  . '</div>';
 			}
 		}
 	}
@@ -466,7 +466,7 @@ class ERE_Shortcodes {
 		$user_id = $current_user->ID;
 		global $wpdb;
 		$table_name = $wpdb->prefix . 'ere_save_search';
-		$results    = $wpdb->get_results( 'SELECT * FROM ' . $table_name . ' WHERE user_id = ' . $user_id, OBJECT );
+		$results    = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->prefix}ere_save_search WHERE user_id = %d", $user_id), OBJECT );
 		echo self::$ere_message;
 		ere_get_template( 'property/my-save-search.php', array( 'save_seach' => $results ) );
 
@@ -477,9 +477,9 @@ class ERE_Shortcodes {
 	 * Saved Search Handler
 	 */
 	public function my_save_search_handler() {
-		if ( ! empty( $_REQUEST['action'] ) && ! empty( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'ere_my_save_search_actions' ) ) {
-			$action  = isset( $_REQUEST['action'] ) ? sanitize_title( wp_unslash( $_REQUEST['action'] ) ) : '';
-			$save_id = isset( $_REQUEST['save_id'] ) ? absint( wp_unslash( $_REQUEST['save_id'] ) ) : '';
+		if ( ! empty( $_REQUEST['action'] ) && ! empty( $_REQUEST['_wpnonce'] ) && wp_verify_nonce(ere_clean(wp_unslash($_REQUEST['_wpnonce'])) , 'ere_my_save_search_actions' ) ) {
+			$action  = isset( $_REQUEST['action'] ) ? ere_clean( wp_unslash( $_REQUEST['action'] ) ) : '';
+			$save_id = isset( $_REQUEST['save_id'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['save_id'] ) ) ) : '';
 			global $current_user;
 			wp_get_current_user();
 			$user_id = $current_user->ID;
@@ -487,11 +487,10 @@ class ERE_Shortcodes {
 				switch ( $action ) {
 					case 'delete' :
 						global $wpdb;
-						$table_name = $wpdb->prefix . 'ere_save_search';
-						$results    = $wpdb->get_row( 'SELECT * FROM ' . $table_name . ' WHERE id = ' . $save_id );
+						$results = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}ere_save_search WHERE id = %d", $save_id));
 						if ( $user_id == $results->user_id ) {
-							$wpdb->delete( $table_name, array( 'id' => $save_id ), array( '%d' ) );
-							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf( __( '<strong>Success!</strong> %s has been deleted', 'essential-real-estate' ), $results->title ) . '</div>';
+							$wpdb->delete( $wpdb->prefix . 'ere_save_search', array( 'id' => $save_id ), array( '%d' ) );
+							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf( wp_kses_post(__( '<strong>Success!</strong> %s has been deleted', 'essential-real-estate' )) , $results->title ) . '</div>';
 						}
 						break;
 					default :
@@ -502,7 +501,7 @@ class ERE_Shortcodes {
 				do_action( 'ere_my_save_search_do_action', $action, $save_id );
 
 			} catch ( Exception $e ) {
-				self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . $e->getMessage() . '</div>';
+				self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . esc_html($e->getMessage())  . '</div>';
 			}
 		}
 	}
@@ -673,15 +672,15 @@ class ERE_Shortcodes {
 	 */
 	public function property_gallery_fillter_ajax() {
 		if ( ! isset( $_GET['ere_property_gallery_fillter_ajax_nonce'] )
-		     || ! wp_verify_nonce( $_GET['ere_property_gallery_fillter_ajax_nonce'], 'ere_property_gallery_fillter_ajax_action' ) ) {
+		     || ! wp_verify_nonce( ere_clean(wp_unslash($_GET['ere_property_gallery_fillter_ajax_nonce'])) , 'ere_property_gallery_fillter_ajax_action' ) ) {
 			wp_send_json_error( esc_html__( 'Access Deny!', 'essential-real-estate' ) );
 		}
 
 		$property_type = isset( $_REQUEST['property_type'] ) ? str_replace( '.', '', ere_clean( wp_unslash( $_REQUEST['property_type'] ) ) ) : '';
 		$is_carousel   = isset( $_REQUEST['is_carousel'] ) ? ere_clean( wp_unslash( $_REQUEST['is_carousel'] ) ) : '';
-		$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? wp_unslash( $_REQUEST['columns_gap'] ) : 'col-gap-30';
-		$columns       = isset( $_REQUEST['columns'] ) ? absint( wp_unslash( $_REQUEST['columns'] ) ) : 4;
-		$item_amount   = isset( $_REQUEST['item_amount'] ) ? absint( wp_unslash( $_REQUEST['item_amount'] ) ) : 10;
+		$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? ere_clean (wp_unslash( $_REQUEST['columns_gap'] )) : 'col-gap-30';
+		$columns       = isset( $_REQUEST['columns'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['columns'] ))) : 4;
+		$item_amount   = isset( $_REQUEST['item_amount'] ) ? absint( ere_clean(wp_unslash( $_REQUEST['item_amount'] ))  ) : 10;
 		$image_size    = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 		$color_scheme  = isset( $_REQUEST['color_scheme'] ) ? ere_clean( wp_unslash( $_REQUEST['color_scheme'] ) ) : '';
 
@@ -704,7 +703,7 @@ class ERE_Shortcodes {
 	 */
 	public function property_featured_fillter_city_ajax() {
 		if ( ! isset( $_GET['ere_property_featured_fillter_city_ajax_nonce'] )
-		     || ! wp_verify_nonce( $_GET['ere_property_featured_fillter_city_ajax_nonce'], 'ere_property_featured_fillter_city_ajax_action' ) ) {
+		     || ! wp_verify_nonce( ere_clean(wp_unslash($_GET['ere_property_featured_fillter_city_ajax_nonce'])) , 'ere_property_featured_fillter_city_ajax_action' ) ) {
 			wp_send_json_error( esc_html__( 'Access Deny!', 'essential-real-estate' ) );
 		}
 
@@ -718,7 +717,7 @@ class ERE_Shortcodes {
 		$property_neighborhood = isset( $_REQUEST['property_neighborhood'] ) ? ere_clean( wp_unslash( $_REQUEST['property_neighborhood'] ) ) : '';
 		$property_label        = isset( $_REQUEST['property_label'] ) ? ere_clean( wp_unslash( $_REQUEST['property_label'] ) ) : '';
 		$color_scheme          = isset( $_REQUEST['color_scheme'] ) ? ere_clean( wp_unslash( $_REQUEST['color_scheme'] ) ) : '';
-		$item_amount           = isset( $_REQUEST['item_amount'] ) ? absint( wp_unslash( $_REQUEST['item_amount'] ) ) : 10;
+		$item_amount           = isset( $_REQUEST['item_amount'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['item_amount'] )) ) : 10;
 		$image_size            = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 		$include_heading       = isset( $_REQUEST['include_heading'] ) ? ere_clean( wp_unslash( $_REQUEST['include_heading'] ) ) : '';
 		$heading_sub_title     = isset( $_REQUEST['heading_sub_title'] ) ? ere_clean( wp_unslash( $_REQUEST['heading_sub_title'] ) ) : '';
@@ -751,16 +750,16 @@ class ERE_Shortcodes {
 	 */
 	public function property_paging_ajax() {
 		if ( ! isset( $_GET['ere_property_paging_ajax_nonce'] )
-		     || ! wp_verify_nonce( $_GET['ere_property_paging_ajax_nonce'], 'ere_property_paging_ajax_action' ) ) {
+		     || ! wp_verify_nonce(ere_clean(wp_unslash($_GET['ere_property_paging_ajax_nonce'])) , 'ere_property_paging_ajax_action' ) ) {
 			wp_send_json_error( esc_html__( 'Access Deny!', 'essential-real-estate' ) );
 		}
 
-		$paged         = isset( $_REQUEST['paged'] ) ? absint( wp_unslash( $_REQUEST['paged'] ) ) : 1;
+		$paged         = isset( $_REQUEST['paged'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['paged'] )) ) : 1;
 		$layout        = isset( $_REQUEST['layout'] ) ? ere_clean( wp_unslash( $_REQUEST['layout'] ) ) : '';
 		$items_amount  = isset( $_REQUEST['items_amount'] ) ? absint( wp_unslash( $_REQUEST['items_amount'] ) ) : 10;
 		$columns       = isset( $_REQUEST['columns'] ) ? absint( wp_unslash( $_REQUEST['columns'] ) ) : 4;
-		$image_size    = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
-		$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? wp_unslash( $_REQUEST['columns_gap'] ) : 'col-gap-30';
+		$image_size    = isset( $_REQUEST['image_size'] ) ? ere_clean( ere_clean(wp_unslash( $_REQUEST['image_size'] )) ) : '';
+		$columns_gap   = isset( $_REQUEST['columns_gap'] ) ? ere_clean(wp_unslash( $_REQUEST['columns_gap'] ))  : 'col-gap-30';
 		$view_all_link = isset( $_REQUEST['view_all_link'] ) ? ere_clean( wp_unslash( $_REQUEST['view_all_link'] ) ) : '';
 
 		$property_type         = isset( $_REQUEST['property_type'] ) ? ere_clean( wp_unslash( $_REQUEST['property_type'] ) ) : '';
@@ -803,13 +802,13 @@ class ERE_Shortcodes {
 	public function agent_paging_ajax() {
 
 		if ( ! isset( $_GET['ere_agent_paging_ajax_nonce'] )
-		     || ! wp_verify_nonce( $_GET['ere_agent_paging_ajax_nonce'], 'ere_agent_paging_ajax_action' ) ) {
+		     || ! wp_verify_nonce( ere_clean(wp_unslash($_GET['ere_agent_paging_ajax_nonce'])) , 'ere_agent_paging_ajax_action' ) ) {
 			wp_send_json_error( esc_html__( 'Access Deny!', 'essential-real-estate' ) );
 		}
 
-		$paged       = isset( $_REQUEST['paged'] ) ? absint( wp_unslash( $_REQUEST['paged'] ) ) : 1;
+		$paged       = isset( $_REQUEST['paged'] ) ? absint( ere_clean(wp_unslash( $_REQUEST['paged'] ))  ) : 1;
 		$layout      = isset( $_REQUEST['layout'] ) ? ere_clean( wp_unslash( $_REQUEST['layout'] ) ) : '';
-		$item_amount = isset( $_REQUEST['item_amount'] ) ? absint( wp_unslash( $_REQUEST['item_amount'] ) ) : 10;
+		$item_amount = isset( $_REQUEST['item_amount'] ) ? absint(ere_clean(wp_unslash( $_REQUEST['item_amount'] ))  ) : 10;
 		$items       = isset( $_REQUEST['items'] ) ? ere_clean( wp_unslash( $_REQUEST['items'] ) ) : '';
 		$image_size  = isset( $_REQUEST['image_size'] ) ? ere_clean( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 		$show_paging = isset( $_REQUEST['show_paging'] ) ? ere_clean( wp_unslash( $_REQUEST['show_paging'] ) ) : '';

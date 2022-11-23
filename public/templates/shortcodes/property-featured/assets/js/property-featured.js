@@ -161,8 +161,9 @@ var ERE_property_featured = ERE_property_featured || {};
 				if ($this.outerHeight() > 530 ) {
 					$this.css('height', '530px');
 					$this.css('overflow-y', 'auto');
-					if ($.isFunction($.fn.perfectScrollbar)) {
-						$this.perfectScrollbar({
+
+					if (typeof(PerfectScrollbar) !== 'undefined') {
+						new PerfectScrollbar(this, {
 							wheelSpeed: 0.5,
 							suppressScrollX: true
 						});

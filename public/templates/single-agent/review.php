@@ -27,9 +27,9 @@ if ( !is_null( $get_comments )) {
     <div class="ere-heading-style2">
         <h2><?php esc_html_e('Ratings & Reviews', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="aggregate-rating" data-score="<?php echo round($rating, 2); ?>" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
+    <div class="aggregate-rating" data-score="<?php echo esc_attr(round($rating, 2)) ; ?>" itemscope itemtype="<?php echo ere_server_protocol(); ?>schema.org/AggregateRating">
         <div class="ratings-summary">
-            <span class="ratings-average" itemprop="ratingValue"><?php echo round($rating, 2); ?></span>
+            <span class="ratings-average" itemprop="ratingValue"><?php echo esc_attr(round($rating, 2)) ; ?></span>
             <input class="rating ere-show-rating-only" name="rating" value="<?php echo esc_attr($rating); ?>" type="text" data-size="sm">
             <span class="ratings-count" itemprop="reviewCount"><?php printf( _n( '%s Review', '%s Reviews', $total_reviews, 'essential-real-estate' ), $total_reviews ); ?></span>
         </div>
@@ -174,7 +174,7 @@ if ( !is_null( $get_comments )) {
                 var $form = $this.parents( 'form' );
                 $.ajax({
                     type: 'POST',
-                    url: '<?php echo ERE_AJAX_URL ?>',
+                    url: '<?php echo ERE_AJAX_URL  ?>',
                     data: $form.serialize(),
                     dataType: 'json',
                     beforeSend: function( ) {

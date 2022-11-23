@@ -40,7 +40,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function themeOptionsMenu() {
-			$current_page = isset($_GET['page']) ? $_GET['page'] : '';
+			$current_page = isset($_GET['page']) ? GSF()->helper()->sanitize_text($_GET['page']) : '';
 			$configs = &$this->getOptionConfig();
 
 			foreach ($configs as $page => $config) {
@@ -87,7 +87,6 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
 		public function adminEnqueueStyles() {
 			wp_enqueue_media();
-			wp_enqueue_style('magnific-popup');
 			wp_enqueue_style(GSF()->assetsHandle('options'));
 			wp_enqueue_style(GSF()->assetsHandle('fields'));
 
@@ -95,7 +94,6 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
 		public function adminEnqueueScripts() {
 			wp_enqueue_media();
-			wp_enqueue_script('magnific-popup');
 			wp_enqueue_script('quicktags');
 
 			wp_enqueue_script(GSF()->assetsHandle('fields'));
@@ -191,7 +189,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
 		public function get_current_option_key($option_name, $preset_name = '') {
 			if (isset($_REQUEST['_gsf_preset'])) {
-				$preset_name_query = $_REQUEST['_gsf_preset'];
+				$preset_name_query = GSF()->helper()->sanitize_text($_REQUEST['_gsf_preset']);
 				$preset_name_query = explode('|', $preset_name_query);
 
 				foreach ($preset_name_query as $preset_key) {
@@ -280,11 +278,13 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function makeDefaultOption() {
-			$page = $_POST['_current_page'];
-			$current_preset = $_POST['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
-			if ( ! wp_verify_nonce( $_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+			$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				return;
 			}
 
@@ -321,8 +321,8 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		 */
 		public function binderPage() {
 			add_action('admin_footer', array($this, 'binderPresetPopup'));
-			$page = $_GET['page'];
-			$current_preset = isset($_GET['_gsf_preset']) ? $_GET['_gsf_preset'] : '';
+			$page = isset($_GET['page']) ? GSF()->helper()->sanitize_text($_GET['page']) : '';
+			$current_preset = isset($_GET['_gsf_preset']) ? GSF()->helper()->sanitize_text($_GET['_gsf_preset']) : '';
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$enable_preset = isset($configs['preset']) ? $configs['preset'] : false;
 
@@ -330,9 +330,8 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				$current_preset = '';
 			}
 
-			$page = isset($_GET['page']) ? $_GET['page'] : '';
+			$current_section_id = isset($_GET['section']) ? GSF()->helper()->sanitize_text($_GET['section']) : '';
 
-			$current_section_id = isset($_GET['section']) ? $_GET['section'] : '';
 			if (($current_section_id === '') && isset($configs['section'])) {
 				$section_keys = array_keys($configs['section']);
 				$current_section_id = isset($section_keys[0]) ? $section_keys[0] : '';
@@ -383,15 +382,15 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function createPresetOptions() {
-			$page = $_POST['_current_page'];
-			$current_preset = $_POST['_current_preset'];
-			$preset_title = $_POST['_preset_title'];
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
+			$preset_title = GSF()->helper()->sanitize_text($_POST['_preset_title']);
 			$new_preset_name = sanitize_title($preset_title);
 
 			$configs = &$this->getOptionConfig($page, !empty($new_preset_name));
 			$enable_preset = isset($configs['preset']) ? $configs['preset'] : false;
 
-			$current_section_id = isset($_POST['_current_section']) ? $_POST['_current_section'] : '';
+			$current_section_id = isset($_POST['_current_section']) ? GSF()->helper()->sanitize_text($_POST['_current_section']) : '';
 			if (($current_section_id === '') && isset($configs['section'])) {
 				$section_keys = array_keys($configs['section']);
 				$current_section_id = isset($section_keys[0]) ? $section_keys[0] : '';
@@ -407,7 +406,9 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
 			$options = get_option($this->getOptionPresetName($option_name, $current_preset));
 
-			if (wp_verify_nonce($_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey())) {
+			$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+
+			if (wp_verify_nonce($nonce, GSF()->helper()->getNonceVerifyKey())) {
 				$new_preset_name = $option_name . '__' . sanitize_title($preset_title);
 
 				$option_keys = $this->getPresetOptionKeys($option_name);
@@ -455,12 +456,12 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function ajaxThemeOption() {
-			$page = $_POST['_current_page'];
-			$current_preset = $_POST['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
 
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 
-			$current_section_id = isset($_POST['_current_section']) ? $_POST['_current_section'] : '';
+			$current_section_id = isset($_POST['_current_section']) ? GSF()->helper()->sanitize_text($_POST['_current_section']) : '';
 			if (($current_section_id === '') && isset($configs['section'])) {
 				$section_keys = array_keys($configs['section']);
 				$current_section_id = isset($section_keys[0]) ? $section_keys[0] : '';
@@ -496,33 +497,32 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function importPopup() {
-			$page = $_GET['_current_page'];
-			$current_preset = $_GET['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_GET['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_GET['_current_preset']);
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
 			$options = get_option($this->getOptionPresetName($option_name, $current_preset));
 			?>
-			<div class="gsf-theme-options-backup-popup-wrapper mfp-with-anim">
-				<div class="gsf-theme-options-backup-popup">
-					<div class="gsf-theme-options-backup-header gsf-clearfix">
-						<h4><?php esc_html_e('Import/Export Options', 'smart-framework'); ?></h4>
-					</div>
-					<div class="gsf-theme-options-backup-content">
+			<div class="g5u-popup-container">
+				<div class="g5u-popup gsf-theme-options-backup-popup">
+					<h4 class="g5u-popup-header"><?php esc_html_e( 'Import/Export Options', 'g5-core' ); ?></h4>
+					<div class="g5u-popup-body gsf-theme-options-backup-content">
 						<section>
-							<h5><?php esc_html_e('Import Options', 'smart-framework'); ?></h5>
+							<h5><?php esc_html_e( 'Import Options', 'g5-core' ); ?></h5>
 							<div class="gsf-theme-options-backup-import">
 								<textarea></textarea>
 								<button type="button" class="button"
-								        data-import-text="<?php esc_attr_e('Import', 'smart-framework'); ?>"
-								        data-importing-text="<?php esc_attr_e('Importing...', 'smart-framework'); ?>"><?php esc_html_e('Import', 'smart-framework'); ?></button>
-								<span class=""><?php esc_html_e('WARNING! This will overwrite all existing option values, please proceed with caution!', 'smart-framework'); ?></span>
+								        data-import-text="<?php esc_attr_e( 'Import', 'g5-core' ); ?>"
+								        data-importing-text="<?php esc_attr_e( 'Importing...', 'g5-core' ); ?>"><?php esc_html_e( 'Import', 'g5-core' ); ?></button>
+								<span class=""><?php esc_html_e( 'WARNING! This will overwrite all existing option values, please proceed with caution!', 'g5-core' ); ?></span>
 							</div>
 						</section>
 						<section>
-							<h5><?php esc_html_e('Export Options', 'smart-framework'); ?></h5>
+							<h5><?php esc_html_e( 'Export Options', 'g5-core' ); ?></h5>
 							<div class="gsf-theme-options-backup-export">
-								<textarea readonly><?php echo base64_encode(json_encode($options)); ?></textarea>
-								<button type="button" class="button"><?php esc_html_e('Download Data File', 'smart-framework'); ?></button>
+								<textarea readonly><?php echo esc_textarea(base64_encode( json_encode( $options ) )); ?></textarea>
+								<button type="button"
+								        class="button"><?php esc_html_e( 'Download Data File', 'g5-core' ); ?></button>
 							</div>
 						</section>
 					</div>
@@ -536,29 +536,27 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		 * Save Options
 		 */
 		public function saveOptions() {
-			if (!wp_verify_nonce($_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey())) {
+		    $nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+			if (!wp_verify_nonce($nonce, GSF()->helper()->getNonceVerifyKey())) {
 				wp_send_json_success(esc_html__('Save options Done', 'smart-framework'));
 				die();
 			}
 
-			$page = $_POST['_current_page'];
-			$current_preset = $_POST['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
 
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
-			$current_section = isset($_POST['_current_section']) ? $_POST['_current_section'] : '';
+			$current_section = isset($_POST['_current_section']) ? GSF()->helper()->sanitize_text($_POST['_current_section']) : '';
 
 			$config_keys = GSF()->helper()->getConfigKeys($configs, $current_section);
 			$field_default = GSF()->helper()->getConfigDefault($configs);
 			$config_options = array();
 			foreach ($config_keys as $meta_id => $field_meta) {
-				if (isset($_POST[$meta_id])) {
-					$meta_value = $_POST[$meta_id];
-				}
-				else {
-					$meta_value = $field_meta['empty_value'];
+				$meta_value = isset($_POST[$meta_id])
+                    ? GSF()->helper()->sanitize_text($_POST[$meta_id])
+                    : $field_meta['empty_value'];
 
-				}
 				$config_options[$meta_id] = wp_unslash($meta_value);
 			}
 			$options = $this->getOptions($option_name, $current_preset, false);
@@ -596,12 +594,14 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		 * Export theme options
 		 */
 		public function exportThemeOption() {
-			$page = $_GET['_current_page'];
-			$current_preset = $_GET['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_GET['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_GET['_current_preset']);
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
 
-			if ( ! wp_verify_nonce( $_GET['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+			$nonce = isset($_GET['_wpnonce']) ? GSF()->helper()->sanitize_text($_GET['_wpnonce']) : '';
+
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				return;
 			}
 
@@ -614,7 +614,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			header( 'Cache-Control: must-revalidate' );
 			header( 'Pragma: public' );
 
-			echo base64_encode(json_encode($options));
+			echo wp_kses_post(base64_encode(json_encode($options)));
 			die();
 		}
 
@@ -622,17 +622,24 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		 * Import Options
 		 */
 		public function importThemeOptions() {
-			$page = $_POST['_current_page'];
-			$current_preset = $_POST['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
-			if ( ! wp_verify_nonce( $_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+
+			$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				return;
 			}
+
 			if (!isset($_POST['backup_data'])) {
 				return;
 			}
-			$backup = json_decode(base64_decode($_POST['backup_data']), true);
+
+			$backup_data = GSF()->helper()->sanitize_text($_POST['backup_data']);
+
+			$backup = json_decode(base64_decode($backup_data), true);
 			if (($backup == null) || !is_array($backup)) {
 				return;
 			}
@@ -676,12 +683,15 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function resetThemeOptions() {
-			$page = $_POST['_current_page'];
-			$current_preset = isset($_POST['_current_preset']) ?  $_POST['_current_preset'] : '';
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = isset($_POST['_current_preset']) ?  GSF()->helper()->sanitize_text($_POST['_current_preset']) : '';
 
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
-			if ( ! wp_verify_nonce( $_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+
+			$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				return;
 			}
 
@@ -715,14 +725,17 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function resetSectionOptions() {
-			$page = $_POST['_current_page'];
-			$current_preset = isset($_POST['_current_preset']) ? $_POST['_current_preset'] : '';
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = isset($_POST['_current_preset']) ? GSF()->helper()->sanitize_text($_POST['_current_preset']) : '';
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
-			if ( ! wp_verify_nonce( $_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+
+			$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				return;
 			}
-			$section = $_POST['section'];
+			$section = GSF()->helper()->sanitize_text($_POST['section']);
 			if (empty($section)) {
 				return;
 			}
@@ -761,11 +774,14 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			die();
 		}
 		public function deletePreset() {
-			$page = $_POST['_current_page'];
-			$current_preset = $_POST['_current_preset'];
+			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
+			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
 			$configs = &$this->getOptionConfig($page, !empty($current_preset));
 			$option_name = $configs['option_name'];
-			if ( ! wp_verify_nonce( $_POST['_wpnonce'], GSF()->helper()->getNonceVerifyKey() ) ) {
+
+			$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+
+			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
 				return;
 			}
 
@@ -854,7 +870,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				}
 			}
 			if (isset($_REQUEST['_gsf_preset'])) {
-				$preset_name = $_REQUEST['_gsf_preset'];
+				$preset_name = GSF()->helper()->sanitize_text($_REQUEST['_gsf_preset']);
 			}
 			$options_key = $this->getOptionPresetName($option_name, $preset_name);
 			update_option($options_key, $options);

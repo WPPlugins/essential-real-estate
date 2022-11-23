@@ -14,7 +14,7 @@ if (is_array($property_floors) && count($property_floors) > 0):
                 <?php foreach ($property_floors as $floor): ?>
                     <li <?php if ($index === 0): ?>class="active"<?php endif; ?>><a data-toggle="tab"
                                                                                     href="#ere-floor-<?php echo esc_attr($index); ?>">
-                            <?php echo !empty($floor[ERE_METABOX_PREFIX . 'floor_name']) ? sanitize_text_field($floor[ERE_METABOX_PREFIX . 'floor_name']) : (esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1)) ?></a>
+                            <?php echo !empty($floor[ERE_METABOX_PREFIX . 'floor_name']) ? esc_html($floor[ERE_METABOX_PREFIX . 'floor_name']) : (esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1)) ?></a>
                     </li>
                     <?php $index++; ?>
                 <?php endforeach; ?>
@@ -51,35 +51,43 @@ if (is_array($property_floors) && count($property_floors) > 0):
                         <?php endif; ?>
                         <?php if (isset($floor_description) && !empty($floor_description)): ?>
                             <div class="floor-description">
-                                <p><?php echo sanitize_text_field($floor_description); ?></p>
+                                <p><?php echo wp_kses_post($floor_description); ?></p>
                             </div>
                         <?php endif; ?>
                         <ul class="list-2-col ere-property-list">
                             <?php if (isset($floor_size) && !empty($floor_size)): ?>
                                 <li>
                                     <strong><?php esc_html_e('Size', 'essential-real-estate'); ?></strong>
-								<span><?php echo sanitize_text_field($floor_size); ?>
-                                    <?php echo (isset($floor_size_postfix) && !empty($floor_size_postfix)) ? sanitize_text_field($floor_size_postfix) : '' ?>
+								<span>
+                                    <?php echo esc_html($floor_size); ?>
+                                    <?php if (isset($floor_size_postfix) && !empty($floor_size_postfix)): ?>
+                                        <?php echo esc_html($floor_size_postfix) ?>
+                                    <?php endif; ?>
 								</span>
                                 </li>
                             <?php endif; ?>
                             <?php if (isset($floor_bedrooms) && !empty($floor_bedrooms)): ?>
                                 <li>
                                     <strong><?php esc_html_e('Bedrooms', 'essential-real-estate'); ?></strong>
-                                    <span><?php echo sanitize_text_field($floor_bedrooms); ?></span>
+                                    <span><?php echo esc_html($floor_bedrooms); ?></span>
                                 </li>
                             <?php endif; ?>
                             <?php if (isset($floor_bathrooms) && !empty($floor_bathrooms)): ?>
                                 <li>
                                     <strong><?php esc_html_e('Bathrooms', 'essential-real-estate'); ?></strong>
-                                    <span><?php echo sanitize_text_field($floor_bathrooms); ?></span>
+                                    <span><?php echo esc_html($floor_bathrooms); ?></span>
                                 </li>
                             <?php endif; ?>
 
                             <?php if (isset($floor_price) && !empty($floor_price)): ?>
                                 <li>
                                     <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                                    <span><?php echo ere_get_format_money($floor_price); ?><?php echo (isset($floor_price_postfix) && !empty($floor_price_postfix)) ? ' / ' . sanitize_text_field($floor_price_postfix) : '' ?></span>
+                                    <span>
+                                        <?php echo wp_kses_post(ere_get_format_money($floor_price)) ; ?>
+                                        <?php if (isset($floor_price_postfix) && !empty($floor_price_postfix)): ?>
+                                            <?php echo esc_html(' / ' . $floor_price_postfix) ?>
+                                        <?php endif; ?>
+                                    </span>
                                 </li>
                             <?php endif; ?>
 

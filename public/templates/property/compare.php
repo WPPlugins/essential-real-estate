@@ -89,8 +89,8 @@ if (!empty($property_ids)) {
 		$property_item .= '<th><div class="property-inner">';
 		$no_image_src=''.$no_image_src.'';
 		$property_item .= '<div class="property-image-wrap">
-								<a href="' . $property_link . '" title="' . get_the_title() . '"></a>
-								<img src="'. esc_url($image_src) .'" class="ere-property-image" alt="' . get_the_title() . '" title="' . get_the_title() . '">
+								<a href="' . esc_url($property_link) . '" title="' . esc_attr(get_the_title()) . '"></a>
+								<img src="'. esc_url($image_src) .'" class="ere-property-image" alt="' . esc_attr(get_the_title()) . '" title="' . esc_attr(get_the_title()) . '">
 							</div>';
 		if (!empty($property_label)) {
 			$property_item .= '<div class="property-label">';
@@ -99,7 +99,7 @@ if (!empty($property_ids)) {
 					$label_color = get_term_meta($label_item->term_id, 'property_label_color', true);
 					$property_item .= '<p class="label-item">
 											<span class="property-label-bg" style="background-color: '. esc_attr($label_color).' !important;">
-												' . $label_item->name . '
+												' . esc_html($label_item->name) . '
 												<span class="property-arrow" style="border-left-color: '. esc_attr($label_color) .' !important; border-right-color: '. esc_attr($label_color).' !important;"></span>
 											</span>
 										</p>';
@@ -111,11 +111,11 @@ if (!empty($property_ids)) {
 		if (!empty($price))
 		{
 			if (!empty($price_prefix)) {
-				$property_price='<span class="property-price-prefix">' . $price_prefix . ' </span>';
+				$property_price='<span class="property-price-prefix">' . esc_html($price_prefix) . ' </span>';
 			}
 			$property_price.=ere_get_format_money( $price_short,$price_unit );
 			if (!empty($price_postfix)) {
-				$property_price.='<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+				$property_price.='<span class="property-price-postfix"> / ' . esc_html($price_postfix) . '</span>';
 			}
 		}
 		else
@@ -124,33 +124,33 @@ if (!empty($property_ids)) {
 		}
 
 		$property_item .= '<div class="property-item-content">
-								<h2 class="property-title"><a href="' . $property_link . '" title="' . get_the_title() . '">' . get_the_title() . '</a></h2>
+								<h2 class="property-title"><a href="' . esc_url($property_link)  . '" title="' . esc_attr(get_the_title()) . '">' . esc_html(get_the_title()) . '</a></h2>
 								<div class="property-info">
-									'.$property_price.'
-									<div class="property-location" title="' . $property_address . '">
+									'. wp_kses_post($property_price) .'
+									<div class="property-location" title="' . esc_attr($property_address)  . '">
 										<i class="fa fa-map-marker"></i>
-										<span>' . $property_address . '</span>
+										<span>' . esc_html($property_address)  . '</span>
 									</div>
 								</div>
 							</div>';
 		$property_item .= '</div></th>';
 		if (!in_array("property_type", $hide_compare_fields)) {
 			if (!empty($property_types)) {
-				$types .= '<td>' . join(', ', $property_type_arr) . '</td>';
+				$types .= '<td>' . esc_html(join(', ', $property_type_arr)) . '</td>';
 			} else {
 				$types .= $empty_field;
 			}
 		}
 		if (!in_array("property_status", $hide_compare_fields)) {
 			if (!empty($property_status)) {
-				$status .= '<td>' . join(', ', $property_status_arr) . '</td>';
+				$status .= '<td>' . esc_html(join(', ', $property_status_arr)) . '</td>';
 			} else {
 				$status .= $empty_field;
 			}
 		}
 		if (!in_array("property_year", $hide_compare_fields)) {
 			if (!empty($property_year)) {
-				$year .= '<td>' . $property_year . '</td>';
+				$year .= '<td>' . esc_html($property_year) . '</td>';
 			} else {
 				$year .= $empty_field;
 			}
@@ -164,35 +164,35 @@ if (!empty($property_ids)) {
 		}
 		if (!in_array("property_rooms", $hide_compare_fields)) {
 			if (!empty($property_rooms)) {
-				$rooms .= '<td>' . $property_rooms . '</td>';
+				$rooms .= '<td>' . esc_html($property_rooms) . '</td>';
 			} else {
 				$rooms .= $empty_field;
 			}
 		}
 		if (!in_array("property_bedrooms", $hide_compare_fields)) {
 			if (!empty($property_bedrooms)) {
-				$bedrooms .= '<td>' . $property_bedrooms . '</td>';
+				$bedrooms .= '<td>' . esc_html($property_bedrooms) . '</td>';
 			} else {
 				$bedrooms .= $empty_field;
 			}
 		}
 		if (!in_array("property_bathrooms", $hide_compare_fields)) {
 			if (!empty($property_bathrooms)) {
-				$bathrooms .= '<td>' . $property_bathrooms . '</td>';
+				$bathrooms .= '<td>' . esc_html($property_bathrooms) . '</td>';
 			} else {
 				$bathrooms .= $empty_field;
 			}
 		}
 		if (!in_array("property_garage", $hide_compare_fields)) {
 			if (!empty($property_garage)) {
-				$garage .= '<td>' . $property_garage . '</td>';
+				$garage .= '<td>' . esc_html($property_garage) . '</td>';
 			} else {
 				$garage .= $empty_field;
 			}
 		}
 		if (!in_array("property_garage_size", $hide_compare_fields)) {
 			if (!empty($property_garage_size)) {
-				$garage_size .= '<td>' . sprintf( '%s %s',$property_garage_size, $measurement_units) . '</td>';
+				$garage_size .= '<td>' . wp_kses_post(sprintf( '%s %s',$property_garage_size, $measurement_units)) . '</td>';
 			} else {
 				$garage_size .= $empty_field;
 			}

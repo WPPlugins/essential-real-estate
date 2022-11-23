@@ -55,18 +55,13 @@ if ($area_is_slider=='true'):
             <?php
             $property_size_dropdown_min = ere_get_option('property_size_dropdown_min', '0,100,300,500,700,900,1100,1300,1500,1700,1900');
             $property_size_array = explode(',', $property_size_dropdown_min);
-            if (is_array($property_size_array) && !empty($property_size_array)) {
-                foreach ($property_size_array as $n) {
-                    ?>
-                    <option
-                        value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_area) {
-                        echo 'selected';
-                    } ?>>
-                        <?php echo wp_kses_post(sprintf( '%s %s',ere_get_format_number($n), $measurement_units)); ?>
-                    </option>
-                    <?php
-                }
-            } ?>
+            ?>
+	        <?php if (is_array($property_size_array) && !empty($property_size_array) ): ?>
+		        <?php foreach ($property_size_array as $n) : ?>
+			        <option <?php selected($request_min_area,$n) ?> value="<?php echo esc_attr($n)?>"><?php echo wp_kses_post(sprintf( '%s %s',ere_get_format_number($n), $measurement_units))?></option>
+		        <?php endforeach; ?>
+	        <?php endif; ?>
+
         </select>
     </div>
     <div class="<?php echo esc_attr($css_class_half_field); ?> form-group">
@@ -78,18 +73,12 @@ if ($area_is_slider=='true'):
             <?php
             $property_size_dropdown_max = ere_get_option('property_size_dropdown_max', '200,400,600,800,1000,1200,1400,1600,1800,2000');
             $property_size_array = explode(',', $property_size_dropdown_max);
-            if (is_array($property_size_array) && !empty($property_size_array)) {
-                foreach ($property_size_array as $n) {
-                    ?>
-                    <option
-                        value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_max_area) {
-                        echo 'selected';
-                    } ?>>
-                        <?php echo wp_kses_post(sprintf('%s %s',ere_get_format_number($n), $measurement_units)); ?>
-                    </option>
-                    <?php
-                }
-            } ?>
+            ?>
+	        <?php if (is_array($property_size_array) && !empty($property_size_array) ): ?>
+		        <?php foreach ($property_size_array as $n) : ?>
+			        <option <?php selected($request_max_area,$n) ?> value="<?php echo esc_attr($n)?>"><?php echo wp_kses_post(sprintf( '%s %s',ere_get_format_number($n), $measurement_units))?></option>
+		        <?php endforeach; ?>
+	        <?php endif; ?>
         </select>
     </div>
 <?php endif; ?>

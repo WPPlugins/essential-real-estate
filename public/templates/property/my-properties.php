@@ -71,7 +71,7 @@ $user_id = $current_user->ID;
         <div class="panel panel-default ere-my-properties">
             <div class="panel-heading"><?php esc_html_e('My Properties', 'essential-real-estate'); ?></div>
             <div class="panel-body">
-                <form method="get" action="<?php echo get_page_link(); ?>" class="ere-my-properties-search">
+                <form method="get" action="<?php echo esc_url(get_page_link()) ; ?>" class="ere-my-properties-search">
                     <div class="row">
                         <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                             <div class="form-group">
@@ -81,7 +81,7 @@ $user_id = $current_user->ID;
                                         title="<?php esc_attr_e('Property Status', 'essential-real-estate') ?>">
                                     <?php ere_get_property_status_search_slug($property_status); ?>
                                     <option
-                                        value="" <?php if (empty($property_status)) echo esc_attr('selected'); ?>>
+                                        value="" <?php selected('', $property_status); ?>>
                                         <?php esc_html_e('All Status', 'essential-real-estate') ?>
                                     </option>
                                 </select>
@@ -203,7 +203,7 @@ $user_id = $current_user->ID;
                                     <h4 class="ere-post-title"><?php echo esc_html($property->post_title); ?></h4>
                                 <?php endif; ?>
                                 <span class="ere-my-property-address"><i class="fa fa-map-marker"></i>
-                                    <?php echo get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true); ?>
+                                    <?php echo esc_html(get_post_meta($property->ID, ERE_METABOX_PREFIX . 'property_address', true)); ?>
                                     </span>
                                 <span class="ere-my-property-total-views"><i class="fa fa-eye"></i>
                                     <?php
@@ -212,7 +212,7 @@ $user_id = $current_user->ID;
                                     ?>
                                 </span>
                                 <span class="ere-my-property-date"><i class="fa fa-calendar"></i>
-                                <?php echo date_i18n(get_option('date_format'), strtotime($property->post_date)); ?>
+                                <?php echo esc_html(date_i18n(get_option('date_format'), strtotime($property->post_date))) ; ?>
                                 </span>
                                 <?php
                                 $listing_expire = ere_get_option('per_listing_expire_days');

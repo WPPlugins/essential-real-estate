@@ -121,7 +121,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
                 return;
             }
             wp_enqueue_media();
-            wp_enqueue_style('magnific-popup');
             wp_enqueue_style(GSF()->assetsHandle('fields'));
 
         }
@@ -131,7 +130,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
                 return;
             }
             wp_enqueue_media();
-            wp_enqueue_script('magnific-popup');
             wp_enqueue_script(GSF()->assetsHandle('fields'));
             //wp_enqueue_script(GSF()->assetsHandle('meta-box'));
 
@@ -160,12 +158,11 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
         }
 
         public function saveMetaBoxes($post_id) {
-            if (empty($_POST) || (!isset($_POST['_wpnonce']))) {
-                return;
-            }
-            $wpnonceKey = "update-post_{$post_id}";
-            if (!wp_verify_nonce($_POST['_wpnonce'],$wpnonceKey)) return;
+        	$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
 
+            $wpnonceKey = "update-post_{$post_id}";
+
+            if (!wp_verify_nonce($nonce, $wpnonceKey)) return;
             $meta_configs = &$this->getMetaConfig();
             $meta_field_keys = array();
             $current_post_type = $this->getCurrentPostType();
@@ -179,12 +176,10 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
 	        $meta_field_keys = apply_filters('gsf_save_metabox_meta_field_keys', $meta_field_keys, $post_id, $current_post_type);
 
 	        foreach ($meta_field_keys as $meta_id => $field_meta) {
-		        if (isset($_POST[$meta_id])) {
-			        $meta_value = $_POST[$meta_id];
-		        }
-		        else {
-			        $meta_value = $field_meta['empty_value'];
-		        }
+		        $meta_value = isset($_POST[$meta_id])
+			        ? GSF()->helper()->sanitize_text($_POST[$meta_id])
+			        : $field_meta['empty_value'];
+
 		        update_post_meta($post_id, $meta_id, $meta_value);
 	        }
         }

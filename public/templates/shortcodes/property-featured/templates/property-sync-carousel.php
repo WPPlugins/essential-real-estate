@@ -114,7 +114,7 @@ $property_item_class = array('property-item');
                                                 <?php if (!empty($price_prefix)) {
                                                     echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                                 } ?>
-                                                <?php echo ere_get_format_money($price_short,$price_unit) ?>
+                                                <?php echo wp_kses_post(ere_get_format_money($price_short,$price_unit))  ?>
                                                 <?php if (!empty($price_postfix)) {
                                                     echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                                 } ?>

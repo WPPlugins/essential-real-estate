@@ -68,18 +68,18 @@ $args['meta_query'][] = array(
 );
 $data = new WP_Query($args);
 wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
+
 $owl_attributes = array(
-    '"items":1',
-    '"dots": true',
-    '"nav": false',
-    '"autoplay": true',
-    '"loop": true',
-    '"responsive": {}'
+	'items' => 1,
+	'dots' => true,
+	'nav' => false,
+	'autoplay' => true,
+	'loop' => true,
+	'responsive' => array()
 );
-$wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes) . "}'";
 ?>
 <div class="list-featured-properties" >
-    <div class="owl-carousel" <?php echo implode(' ', $wrapper_attributes); ?>>
+    <div class="owl-carousel" data-plugin-options="<?php echo esc_attr(json_encode($owl_attributes)) ?>">
         <?php if ($data->have_posts()):
             while ($data->have_posts()): $data->the_post();
                 $attach_id = get_post_thumbnail_id();
@@ -148,17 +148,17 @@ $wrapper_attributes[] = "data-plugin-options='{" . implode(', ', $owl_attributes
                                 <div class="property-price">
                                     <span>
                                         <?php if (!empty($price_prefix)) {
-                                            echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                            echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                         } ?>
-                                        <?php echo ere_get_format_money($price_short,$price_unit) ?>
+                                        <?php echo wp_kses_post(ere_get_format_money($price_short,$price_unit))  ?>
                                         <?php if (!empty($price_postfix)) {
-                                            echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                            echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                         } ?>
                                     </span>
                                 </div>
                             <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                                 <div class="property-price">
-                                    <span><?php echo ere_get_option('empty_price_text', '') ?></span>
+                                    <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
                                 </div>
                             <?php endif; ?>
                             <?php if (!empty($property_address)):

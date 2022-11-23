@@ -19,7 +19,7 @@ extract(shortcode_atts(array(
 
 $wrapper_styles = array();
 if ($map_height != '') {
-    $wrapper_styles[] = 'style="height: ' . esc_attr($map_height)  . '"';
+    $wrapper_styles['style'] = "height: {$map_height};";
 }
 
 $min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
@@ -55,11 +55,11 @@ if ($map_style == 'property') {
         if (!empty($price))
         {
             if (!empty($price_prefix)) {
-                $property_price='<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                $property_price='<span class="property-price-prefix">' . esc_html($price_prefix) . ' </span>';
             }
             $property_price.=ere_get_format_money( $price_short,$price_unit );
             if (!empty($price_postfix)) {
-                $property_price.='<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                $property_price.='<span class="property-price-postfix"> / ' . esc_html($price_postfix) . '</span>';
             }
         }
         else
@@ -107,7 +107,7 @@ if (!empty($icon)) {
     $icon_url = $icon[0];
 }
 ?>
-<div id="map-property-single" <?php echo implode(' ', $wrapper_styles); ?> class="text-center">
+<div id="map-property-single" class="text-center" <?php ere_render_html_attr($wrapper_styles); ?>>
 </div>
 
 <script>

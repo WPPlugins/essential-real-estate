@@ -139,7 +139,7 @@ if ( $agent_display_option != 'no'):
 						<h4><?php if ( ! empty( $agent_link ) ): ?><a title="<?php echo esc_attr( $agent_name ) ?>" href="<?php echo esc_url( $agent_link ) ?>"><?php endif; ?><?php echo esc_attr( $agent_name ) ?><?php if ( ! empty( $agent_link ) ): ?></a><?php endif; ?></h4>
 					<?php endif; ?>
 					<?php if ( ! empty( $agent_position ) ): ?>
-						<span><?php echo esc_html( $agent_position ) ?></span>
+						<span><?php echo wp_kses_post( $agent_position ) ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="agent-social">

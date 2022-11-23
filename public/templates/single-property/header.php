@@ -31,14 +31,14 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 				<div>
 					<?php if (!empty( $property_price ) ): ?>
 						<span class="property-price">
-						<?php if(!empty( $property_price_prefix )) {echo '<span class="property-price-prefix">'.$property_price_prefix.' </span>';} ?>
+						<?php if(!empty( $property_price_prefix )) {echo '<span class="property-price-prefix">'. esc_html($property_price_prefix) .' </span>';} ?>
 						<?php
-						echo ere_get_format_money( $property_price_short,$property_price_unit );
+						echo wp_kses_post(ere_get_format_money( $property_price_short,$property_price_unit )) ;
 						?>
-						<?php if(!empty( $property_price_postfix )) {echo '<span class="property-price-postfix"> / '.$property_price_postfix.'</span>';} ?>
+						<?php if(!empty( $property_price_postfix )) {echo '<span class="property-price-postfix"> / '. esc_html($property_price_postfix) .'</span>';} ?>
 					</span>
 					<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
-						<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
+						<span class="property-price"><?php echo esc_html(ere_get_option( 'empty_price_text', '' ))  ?></span>
 					<?php endif; ?>
 					<?php
 					if ( $property_status ) : ?>
@@ -142,7 +142,7 @@ $property_price_postfix      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 
 			<?php endif;
 			if(ere_get_option('enable_print_property','1')=='1'):?>
 			<a href="javascript:void(0)" id="property-print"
-			   data-ajax-url="<?php echo ERE_AJAX_URL; ?>" data-toggle="tooltip"
+			   data-ajax-url="<?php echo esc_url(ERE_AJAX_URL) ; ?>" data-toggle="tooltip"
 			   data-original-title="<?php esc_attr_e( 'Print', 'essential-real-estate' ); ?>"
 			   data-property-id="<?php echo esc_attr( $property_id ); ?>"><i class="fa fa-print"></i></a>
 			<?php endif;?>

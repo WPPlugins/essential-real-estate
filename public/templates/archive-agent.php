@@ -20,8 +20,9 @@ $column_xs = ere_get_option('archive_agent_column_xs', '2');
 $column_mb = ere_get_option('archive_agent_column_mb', '1');
 
 ERE_Compare::open_session();
-if (isset($_SESSION["agent_view_as"]) && !empty($_SESSION["agent_view_as"]) && in_array($_SESSION["agent_view_as"], array('agent-list', 'agent-grid'))) {
-    $agent_layout_style = ere_clean(wp_unslash($_SESSION["agent_view_as"]));
+$ss_agent_view_as = isset($_SESSION["agent_view_as"]) ? ere_clean(wp_unslash($_SESSION["agent_view_as"])) : '';
+if (in_array($ss_agent_view_as, array('agent-list', 'agent-grid'))) {
+    $agent_layout_style = $ss_agent_view_as;
 }
 
 $wrapper_classes = array(
@@ -48,17 +49,18 @@ $args = array(
     'ignore_sticky_posts' => 1,
     'post_status' => 'publish'
 );
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date','a_name','d_name'))) {
-    if ($_GET['sortby'] == 'a_date') {
+$sortby = isset($_GET['sortby']) ? ere_clean(wp_unslash($_GET['sortby'])) : '';
+if (in_array($sortby, array('a_date','d_date','a_name','d_name'))) {
+    if ($sortby == 'a_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_date') {
+    } else if ($sortby == 'd_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'DESC';
-    }else if ($_GET['sortby'] == 'a_name') {
+    }else if ($sortby == 'a_name') {
         $args['orderby'] = 'post_title';
         $args['order'] = 'ASC';
-    }else if ($_GET['sortby'] == 'd_name') {
+    }else if ($sortby == 'd_name') {
         $args['orderby'] = 'post_title';
         $args['order'] = 'DESC';
     }
@@ -73,13 +75,11 @@ if (!empty($agency)) {
         )
     );
 }
-$keyword = '';
-if (isset ($_GET['agent_name'])) {
-    $keyword = ere_clean(wp_unslash($_GET['agent_name']));
-    if (!empty($keyword)) {
-        $args['s'] = $keyword;
-    }
+$keyword = isset($_GET['agent_name']) ? ere_clean(wp_unslash($_GET['agent_name'])) : '';
+if (!empty($keyword)) {
+	$args['s'] = $keyword;
 }
+
 $args = apply_filters('ere_agent_archive_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;

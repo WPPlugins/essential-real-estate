@@ -179,17 +179,17 @@ $measurement_units = ere_get_measurement_units();
                             <div class="property-price">
 								<span class="ere-property-price">
                                     <?php if (!empty($price_prefix)) {
-                                        echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                     } ?>
-                                    <?php echo ere_get_format_money($price_short, $price_unit) ?>
+                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
                                     <?php if (!empty($price_postfix)) {
-                                        echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                     } ?>
                                 </span>
                             </div>
                         <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                             <div class="property-price">
-                                <span><?php echo ere_get_option('empty_price_text', '') ?></span>
+                                <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -336,18 +336,18 @@ $measurement_units = ere_get_measurement_units();
                             <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
                             <span class="ere-property-price">
                                     <?php if (!empty($price_prefix)) {
-                                        echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
                                     } ?>
-                                    <?php echo ere_get_format_money($price_short, $price_unit) ?>
+                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
                                     <?php if (!empty($price_postfix)) {
-                                        echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
                                     } ?>
                                 </span>
                         </li>
                     <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
                         <li>
                             <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                            <span><?php echo ere_get_option('empty_price_text', '') ?></span>
+                            <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
                         </li>
                     <?php endif; ?>
                     <?php if (count($property_type_arr) > 0): ?>
@@ -496,11 +496,11 @@ $measurement_units = ere_get_measurement_units();
                             <div class="pull-right floor-main-info">
                                 <?php if (isset($floor_size) && !empty($floor_size)): ?>
                                     <div class="floor-size">
-												<span
-                                                        class="floor-info-title"><?php esc_html_e('Size:', 'essential-real-estate'); ?></span>
-                                        <span
-                                                class="floor-info-value"><?php echo esc_html($floor_size); ?>
-                                            <?php echo (isset($floor_size_postfix) && !empty($floor_size_postfix)) ? wp_kses_post($floor_size_postfix) : '' ?></span>
+										<span class="floor-info-title"><?php esc_html_e('Size:', 'essential-real-estate'); ?></span>
+                                        <span class="floor-info-value"><?php echo esc_html($floor_size); ?>
+                                            <?php if (isset($floor_size_postfix) && !empty($floor_size_postfix)): ?>
+                                                <?php echo wp_kses_post($floor_size_postfix) ?>
+                                            <?php endif; ?>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (isset($floor_bedrooms) && !empty($floor_bedrooms)): ?>
@@ -521,11 +521,12 @@ $measurement_units = ere_get_measurement_units();
                                 <?php endif; ?>
                                 <?php if (isset($floor_price) && !empty($floor_price)): ?>
                                     <div class="floor-price">
-												<span
-                                                        class="floor-info-title"><?php esc_html_e('Price:', 'essential-real-estate'); ?></span>
-                                        <span
-                                                class="floor-info-value"><?php echo ere_get_format_money($floor_price); ?>
-                                            <?php echo (isset($floor_price_postfix) && !empty($floor_price_postfix)) ? '/' . wp_kses_post($floor_price_postfix ) : '' ?></span>
+										<span class="floor-info-title"><?php esc_html_e('Price:', 'essential-real-estate'); ?></span>
+                                        <span class="floor-info-value"><?php echo wp_kses_post(ere_get_format_money($floor_price)) ; ?>
+                                            <?php if (isset($floor_price_postfix) && !empty($floor_price_postfix)): ?>
+                                                <?php echo esc_html('/' . $floor_price_postfix ) ?>
+                                            <?php endif; ?>
+                                        </span>
                                     </div>
                                 <?php endif; ?>
                             </div>

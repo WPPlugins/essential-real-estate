@@ -33,14 +33,16 @@ $wrapper_classes = array(
 
 if($layout_style == 'navigation-middle') {
 	$property_content_class[] = 'owl-carousel manual';
+
 	$owl_attributes = array(
-		'"items": 1',
-		'"dots": false',
-		'"nav": true',
-		'"autoplay": true',
-		'"autoplayTimeout": 5000'
+		'items' => 1,
+		'dots' => false,
+		'nav' => true,
+		'autoplay' => true,
+		'autoplayTimeout' => 5000
 	);
-	$property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_attributes ) . "}'";
+
+	$property_content_attributes['data-plugin-options'] = $owl_attributes;
 }
 
 $args = array(
@@ -140,7 +142,7 @@ $total_post = $data->found_posts;
 <div class="ere-property-wrap">
 	<div class="<?php echo esc_attr(join( ' ', $wrapper_classes ))  ?>">
 		<?php if ( $layout_style == 'navigation-middle' ): ?>
-			<div class="<?php echo esc_attr(join( ' ', $property_content_class ))  ?>" data-callback="owl_callback" <?php echo implode( ' ', $property_content_attributes ); ?>>
+			<div class="<?php echo esc_attr(join( ' ', $property_content_class ))  ?>" data-callback="owl_callback" <?php ere_render_html_attr($property_content_attributes); ?>>
 				<?php if ( $data->have_posts() ) :
 				$no_image_src= ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
 				$default_image=ere_get_option('default_property_image','');
@@ -228,15 +230,15 @@ $total_post = $data->found_posts;
 													<?php if (!empty( $price ) ): ?>
 														<span class="property-price">
 															<?php if (!empty($price_prefix)) {
-																echo '<span class="property-price-prefix">' . $price_prefix . ' </span>';
+																echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
 															} ?>
-															<?php echo ere_get_format_money($price_short,$price_unit) ?>
+															<?php echo wp_kses_post(ere_get_format_money($price_short,$price_unit))  ?>
 															<?php if (!empty($price_postfix)) {
-																echo '<span class="property-price-postfix"> / ' . $price_postfix . '</span>';
+																echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
 															} ?>
 														</span>
 													<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
-														<span class="property-price"><?php echo ere_get_option( 'empty_price_text', '' ) ?></span>
+														<span class="property-price"><?php echo esc_html(ere_get_option( 'empty_price_text', '' ))  ?></span>
 													<?php endif; ?>
 													<?php
 													$property_status = get_the_terms( $property_id, 'property-status' );
@@ -400,7 +402,7 @@ $total_post = $data->found_posts;
 															<?php if (!empty($price_prefix)) {
 																echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
 															} ?>
-															<?php echo ere_get_format_money($price_short,$price_unit) ?>
+															<?php echo wp_kses_post(ere_get_format_money($price_short,$price_unit) ) ?>
 															<?php if (!empty($price_postfix)) {
 																echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
 															} ?>

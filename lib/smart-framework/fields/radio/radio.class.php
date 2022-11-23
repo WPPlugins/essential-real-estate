@@ -15,7 +15,7 @@ if (!class_exists('GSF_Field_Radio')) {
 				switch ($this->_setting['data']) {
 					case 'preset':
 						if (isset($this->_setting['data-option'])) {
-							$this->_setting['options'] = GSF()->themeOptionPage()->getPresetOptionKeys($this->_setting['data-option']);
+							$this->_setting['options'] = GSF()->adminThemeOption()->getPresetOptionKeys($this->_setting['data-option']);
 						}
 						break;
 					case 'sidebar':
@@ -41,7 +41,7 @@ if (!class_exists('GSF_Field_Radio')) {
 			$field_value = $this->getFieldValue();
 			$value_inline = isset($this->_setting['value_inline']) ? $this->_setting['value_inline'] : true;
 			?>
-			<div class="gsf-field-radio-inner <?php echo ($value_inline ? 'value-inline' : ''); ?>">
+			<div class="gsf-field-radio-inner <?php echo esc_attr($value_inline ? 'value-inline' : ''); ?>">
 				<?php foreach ($this->_setting['options'] as $key => $value): ?>
 					<label>
 						<input data-field-control="" type="radio" <?php GSF()->helper()->theChecked($key, $field_value) ?>

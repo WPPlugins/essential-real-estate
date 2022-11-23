@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             class="search-field form-control" data-default-value="">
         <?php ere_get_taxonomy_slug('property-type', $request_type); ?>
         <option
-            value="" <?php if (empty($request_type)) echo 'selected'; ?>>
+            value="" <?php selected('',$request_type)?>>
             <?php esc_html_e('All Types', 'essential-real-estate') ?>
         </option>
     </select>

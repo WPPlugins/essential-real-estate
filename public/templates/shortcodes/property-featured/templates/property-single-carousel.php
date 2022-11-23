@@ -19,12 +19,11 @@ $property_content_class = array( 'property-content-wrap' );
 $property_item_class    = array( 'property-item' );
 
 $owl_attributes = array(
-	'"dots": true',
-	'"nav": false',
-	'"items": 1'
+	'dots' => true,
+	'nav' => false,
+	'items' => 1
 );
 
-$property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_attributes ) . "}'";
 ?>
 <?php if($include_heading) :
 	$heading_class=$color_scheme.' '. $heading_text_align;
@@ -41,7 +40,7 @@ $property_content_attributes[] = "data-plugin-options='{" . implode( ', ', $owl_
 <?php endif; ?>
 <div class="<?php echo esc_attr(join( ' ', $property_content_class )); ?>">
 	<div class="property-content-inner">
-		<div class="property-content owl-carousel manual" <?php echo join( ' ', $property_content_attributes ); ?>>
+		<div class="property-content owl-carousel manual" data-plugin-options="<?php echo esc_attr(json_encode($owl_attributes)) ?>">
 			<?php if ( $data->have_posts() ) :
 				$width = 570;
 				$height = 320;

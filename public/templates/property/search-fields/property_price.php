@@ -49,8 +49,8 @@ if ($request_status !== '') {
          data-max="<?php echo esc_attr($max_price_change); ?>">
         <div class="title-slider-filter">
             <?php esc_html_e('Price', 'essential-real-estate') ?> [<span
-                class="min-value"><?php echo ere_get_format_money($min_price_change) ?></span> - <span
-                class="max-value"><?php echo ere_get_format_money($max_price_change) ?></span>]
+                class="min-value"><?php echo wp_kses_post(ere_get_format_money($min_price_change))  ?></span> - <span
+                class="max-value"><?php echo wp_kses_post(ere_get_format_money($max_price_change))  ?></span>]
             <input type="hidden" name="min-price" class="min-input-request"
                    value="<?php echo esc_attr($min_price_change) ?>">
             <input type="hidden" name="max-price" class="max-input-request"
@@ -88,17 +88,13 @@ if ($request_status !== '') {
             </option>
             <?php
             $property_price_array = explode(',', $property_price_dropdown_min);
-            if (is_array($property_price_array) && !empty($property_price_array)) {
-                foreach ($property_price_array as $n) {
-                    ?>
-                    <option
-                        value="<?php echo esc_attr($n) ?>" <?php if ($n == $request_min_price) {
-                        echo esc_attr('selected');
-                    } ?>><?php echo ere_get_format_money_search_field($n); ?>
-                    </option>
-                    <?php
-                }
-            } ?>
+            ?>
+	        <?php if (is_array($property_price_array) && !empty($property_price_array) ): ?>
+		        <?php foreach ($property_price_array as $n) : ?>
+			        <option <?php selected($request_min_price,$n) ?> value="<?php echo esc_attr($n)?>"><?php echo ere_get_format_money_search_field($n) ?></option>
+		        <?php endforeach; ?>
+	        <?php endif; ?>
+
         </select>
     </div>
     <div class="<?php echo esc_attr($css_class_half_field); ?> form-group">
@@ -109,16 +105,12 @@ if ($request_status !== '') {
             </option>
             <?php
             $property_price_array = explode(',', $property_price_dropdown_max);
-            if (is_array($property_price_array) && !empty($property_price_array)) {
-                foreach ($property_price_array as $n) {
-                    ?>
-                    <option value="<?php echo  esc_attr($n) ?>" <?php if ($n == $request_max_price) {
-                        echo esc_attr('selected');
-                    } ?>><?php echo ere_get_format_money_search_field($n); ?>
-                    </option>
-                    <?php
-                }
-            } ?>
+            ?>
+	        <?php if (is_array($property_price_array) && !empty($property_price_array) ): ?>
+		        <?php foreach ($property_price_array as $n) : ?>
+			        <option <?php selected($request_max_price,$n) ?> value="<?php echo esc_attr($n)?>"><?php echo ere_get_format_money_search_field($n) ?></option>
+		        <?php endforeach; ?>
+	        <?php endif; ?>
         </select>
     </div>
 <?php endif; ?>

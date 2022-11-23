@@ -299,7 +299,7 @@ if (!function_exists('ere_get_format_money')) {
 
 		if($small_sign==true)
 		{
-			$currency='<sup>'.$currency.'</sup>';
+			$currency='<sup>' . esc_html($currency) . '</sup>';
 		}
 
 		if ($currency_position == 'before') {
@@ -430,7 +430,7 @@ if (!function_exists('ere_image_resize_url')) {
 
         // Get the image file path
         $file_path = parse_url($url);
-        $file_path = $_SERVER['DOCUMENT_ROOT'] . $file_path['path'];
+        $file_path = sanitize_text_field($_SERVER['DOCUMENT_ROOT']) . $file_path['path'];
         $wp_upload_folder = wp_upload_dir();
         $wp_upload_folder = $wp_upload_folder['basedir'];
         $file_path = explode('/uploads/', $file_path);
@@ -471,8 +471,11 @@ if (!function_exists('ere_image_resize_url')) {
         // Suffix applied to filename
         $suffix = "{$dest_width}x{$dest_height}";
 
+	    $file_name = "{$name}-{$suffix}.{$ext}";
+	    $file_name = sanitize_file_name($file_name);
+
         // Get the destination file name
-        $dest_file_name = "{$dir}/{$name}-{$suffix}.{$ext}";
+        $dest_file_name = "{$dir}/{$file_name}";
 
         if (!file_exists($dest_file_name)) {
 
@@ -617,124 +620,7 @@ if (!function_exists('ere_delete_resized_images')) {
         }
     }
 }
-/**
- * Get image resize
- */
-if (!function_exists('ere_image_resize ')) {
-    function ere_image_resize($attach_id = null, $img_url = null, $width = '', $height = '', $crop = false)
-    {
-        // this is an attachment, so we have the ID
-        $image_src = array();
-        if ($attach_id) {
-            $image_src = wp_get_attachment_image_src($attach_id, 'full');
-            $actual_file_path = get_attached_file($attach_id);
-            // this is not an attachment, let's use the image url
-        } elseif ($img_url) {
-            $file_path = parse_url($img_url);
-            $actual_file_path = rtrim(ABSPATH, '/') . $file_path['path'];
-            $orig_size = getimagesize($actual_file_path);
-            $image_src[0] = $img_url;
-            $image_src[1] = $orig_size[0];
-            $image_src[2] = $orig_size[1];
-        }
-        if (!empty($actual_file_path)) {
-            $file_info = pathinfo($actual_file_path);
-            $extension = '.' . $file_info['extension'];
 
-            // the image path without the extension
-            $no_ext_path = $file_info['dirname'] . '/' . $file_info['filename'];
-
-            $cropped_img_path = $no_ext_path . '-' . $width . 'x' . $height . $extension;
-
-            // checking if the file size is larger than the target size
-            // if it is smaller or the same size, stop right here and return
-            if ($image_src[1] > $width || $image_src[2] > $height) {
-
-                // the file is larger, check if the resized version already exists (for $crop = true but will also work for $crop = false if the sizes match)
-                if (file_exists($cropped_img_path)) {
-                    $cropped_img_url = str_replace(basename($image_src[0]), basename($cropped_img_path), $image_src[0]);
-                    $vt_image = array(
-                        'url' => $cropped_img_url,
-                        'width' => $width,
-                        'height' => $height,
-                    );
-
-                    return $vt_image;
-                }
-
-                if (false == $crop) {
-                    // calculate the size proportionaly
-                    $proportional_size = wp_constrain_dimensions($image_src[1], $image_src[2], $width, $height);
-                    $resized_img_path = $no_ext_path . '-' . $proportional_size[0] . 'x' . $proportional_size[1] . $extension;
-
-                    // checking if the file already exists
-                    if (file_exists($resized_img_path)) {
-                        $resized_img_url = str_replace(basename($image_src[0]), basename($resized_img_path), $image_src[0]);
-
-                        $vt_image = array(
-                            'url' => $resized_img_url,
-                            'width' => $proportional_size[0],
-                            'height' => $proportional_size[1],
-                        );
-
-                        return $vt_image;
-                    }
-                }
-
-                // no cache files - let's finally resize it
-                $img_editor = wp_get_image_editor($actual_file_path);
-
-                if (is_wp_error($img_editor) || is_wp_error($img_editor->resize($width, $height, $crop))) {
-                    return array(
-                        'url' => '',
-                        'width' => '',
-                        'height' => '',
-                    );
-                }
-
-                $new_img_path = $img_editor->generate_filename();
-
-                if (is_wp_error($img_editor->save($new_img_path))) {
-                    return array(
-                        'url' => '',
-                        'width' => '',
-                        'height' => '',
-                    );
-                }
-                if (!is_string($new_img_path)) {
-                    return array(
-                        'url' => '',
-                        'width' => '',
-                        'height' => '',
-                    );
-                }
-
-                $new_img_size = getimagesize($new_img_path);
-                $new_img = str_replace(basename($image_src[0]), basename($new_img_path), $image_src[0]);
-
-                // resized output
-                $vt_image = array(
-                    'url' => $new_img,
-                    'width' => $new_img_size[0],
-                    'height' => $new_img_size[1],
-                );
-
-                return $vt_image;
-            }
-
-            // default output - without resizing
-            $vt_image = array(
-                'url' => $image_src[0],
-                'width' => $image_src[1],
-                'height' => $image_src[2],
-            );
-
-            return $vt_image;
-        }
-
-        return false;
-    }
-}
 /**
  * ere_admin_taxonomy_terms
  */
@@ -804,9 +690,9 @@ if (!function_exists('ere_get_taxonomy_target_by_id')) {
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
                 if ((is_array($target_term_id) && in_array($term->term_id,$target_term_id)) || ($target_term_id == $term->term_id)) {
-                    echo '<option value="' . $term->term_id . '" selected>' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->term_id)  . '" selected>' . esc_html($prefix . $term->name)  . '</option>';
                 } else {
-                    echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->term_id)  . '">' . esc_html($prefix . $term->name)  . '</option>';
                 }
             }
         }
@@ -821,9 +707,9 @@ if (!function_exists('ere_get_taxonomy_target_by_name')) {
         if (!empty($taxonomy_terms)) {
             foreach ($taxonomy_terms as $term) {
                 if ((is_array($target_term_name) && in_array($term->name,$target_term_name)) || ($target_term_name == $term->name)) {
-                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->slug ) . '" selected>' . esc_html($prefix . $term->name)  . '</option>';
                 } else {
-                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->slug)  . '">' . esc_html($prefix . $term->name)  . '</option>';
                 }
             }
         }
@@ -880,9 +766,9 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
 			        }
 
 			        if ((is_array($target_by_name) && in_array($term->name,$target_by_name)) || ($target_by_name == $term->name)) {
-				        echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+				        echo '<option value="' . esc_attr($term->slug)  . '" selected>' . esc_html($prefix . $term->name)  . '</option>';
 			        } else {
-				        echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+				        echo '<option value="' . esc_attr($term->slug)  . '">' . esc_html($prefix . $term->name)  . '</option>';
 			        }
 
 			        ere_get_taxonomy_by_post_id($post_id,$taxonomy_name,$is_target_by_name,$show_default_none,$multiple,$term->term_id, $prefix . '&#8212;',$target_by_name);
@@ -920,9 +806,9 @@ if (!function_exists('ere_get_taxonomy_by_post_id')) {
 			        }
 
 			        if ((is_array($target_by_id) && in_array($term->term_id,$target_by_id)) || ($target_by_id == $term->term_id)) {
-				        echo '<option value="' . $term->term_id . '" selected>' . $prefix . $term->name . '</option>';
+				        echo '<option value="' . esc_attr($term->term_id)  . '" selected>' . esc_html($prefix . $term->name)  . '</option>';
 			        } else {
-				        echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
+				        echo '<option value="' . esc_attr($term->term_id ) . '">' . esc_html($prefix . $term->name)  . '</option>';
 			        }
 
 			        ere_get_taxonomy_by_post_id($post_id,$taxonomy_name,$is_target_by_name,$show_default_none,$multiple,$term->term_id, $prefix . '&#8212;',$target_by_id);
@@ -971,9 +857,9 @@ if (!function_exists('ere_get_taxonomy')) {
 		        }
 
 		        if ($value_as_slug) {
-			        echo '<option value="' . $term->slug . '">' .$prefix . $term->name . '</option>';
+			        echo '<option value="' . esc_attr($term->slug ) . '">' . esc_html($prefix . $term->name)  . '</option>';
 		        } else {
-			        echo '<option value="' . $term->term_id . '">' . $prefix . $term->name . '</option>';
+			        echo '<option value="' . esc_attr($term->term_id)  . '">' . esc_html($prefix . $term->name ) . '</option>';
 		        }
 
 		        ere_get_taxonomy($taxonomy_name,$value_as_slug,$show_default_none, $term->term_id,$prefix . '&#8212;');
@@ -1028,9 +914,9 @@ if (!function_exists('ere_get_taxonomy_slug')) {
 	            }
 
                 if ($target_term_slug == $term->slug) {
-                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->slug)  . '" selected>' . esc_html($prefix . $term->name)  . '</option>';
                 } else {
-                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->slug)  . '">' . esc_html($prefix . $term->name)  . '</option>';
                 }
 
 	            ere_get_taxonomy_slug($taxonomy_name,$target_term_slug, $term->term_id,$prefix . '&#8212;');
@@ -1096,9 +982,9 @@ if (!function_exists('ere_get_property_status_search_slug')) {
         if (!empty($property_status)) {
             foreach ($property_status as $term) {
                 if ($target_term_slug == $term->slug) {
-                    echo '<option value="' . $term->slug . '" selected>' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->slug)  . '" selected>' . esc_html($prefix . $term->name)  . '</option>';
                 } else {
-                    echo '<option value="' . $term->slug . '">' . $prefix . $term->name . '</option>';
+                    echo '<option value="' . esc_attr($term->slug)  . '">' . esc_html($prefix . $term->name)  . '</option>';
                 }
             }
         }
@@ -1662,7 +1548,7 @@ if (!function_exists('ere_clean')) {
         if ( is_array( $var ) ) {
             return array_map( 'ere_clean', $var );
         } else {
-            return is_scalar( $var ) ? sanitize_text_field( $var ) : $var;
+            return is_scalar( $var ) ? sanitize_text_field( wp_unslash($var) ) : $var;
         }
     }
 }
@@ -1704,10 +1590,10 @@ if (!function_exists('ere_custom_load_textdomain')) {
 	add_action('plugin_loaded', 'ere_custom_load_textdomain', 1);
 	function ere_custom_load_textdomain() {
 		if (is_admin()) {
-			$script_name = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
+			$script_name = isset($_SERVER['SCRIPT_NAME']) ? sanitize_text_field($_SERVER['SCRIPT_NAME']) : '';
 
-			if ((ere_string_end_with($script_name, '/wp-admin/post-new.php') && (isset($_REQUEST['post_type']) && ($_REQUEST['post_type'] === 'property')))
-				|| (ere_string_end_with($script_name, '/wp-admin/post.php') && isset($_REQUEST['post']) && (isset($_REQUEST['action']) && ($_REQUEST['action'] === 'edit')))) {
+			if ((ere_string_end_with($script_name, '/wp-admin/post-new.php') && (isset($_REQUEST['post_type']) && (sanitize_text_field(wp_unslash($_REQUEST['post_type'])) === 'property')))
+				|| (ere_string_end_with($script_name, '/wp-admin/post.php') && isset($_REQUEST['post']) && (isset($_REQUEST['action']) && (sanitize_text_field(wp_unslash($_REQUEST['action']))  === 'edit')))) {
 				global $sitepress;
 				if (isset($sitepress) && $sitepress) {
 					$current_lang = $sitepress->get_current_language();
@@ -1740,5 +1626,47 @@ if (!function_exists('ere_do_shortcode')) {
 	}
 }
 
+if (!function_exists('ere_get_admin_template')) {
+	function ere_get_admin_template($template, $args = array())
+	{
+		if (!empty($args) && is_array($args)) {
+			extract($args);
+		}
 
+		$located =  apply_filters('ere_get_admin_template', ERE_PLUGIN_DIR . $template, $template, $args);
 
+		do_action('ere_before_get_admin_template', $located, $template, $args);
+
+		include($located);
+
+		do_action('ere_after_get_admin_template', $located, $template, $args);
+	}
+}
+
+if (!function_exists('ere_render_html_attr')) {
+	function ere_render_html_attr($attrs) {
+		foreach ($attrs as $k => $v) {
+			echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+		}
+	}
+}
+
+if (!function_exists('ere_render_attr_iff')) {
+	function ere_render_attr_iff($condition, $attr, $value) {
+		if ($condition) {
+			echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+		}
+	}
+}
+if (!function_exists('ere_render_js_array')) {
+	function ere_render_js_array($arr) {
+		echo '[';
+		foreach ($arr as $index => $v) {
+			if ($index > 0) {
+				echo ',';
+			}
+			echo "'" . esc_js($v) . "'";
+		}
+		echo ']';
+	}
+}

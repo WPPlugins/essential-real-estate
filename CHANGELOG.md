@@ -1,5 +1,13 @@
 Changelog
 =========
+### 4.0.0 - November 21,2022
+* Fix Reflected Cross-Site Scripting issue.
+* Update: out of date libraries
+* Remove: Libraries that are no longer maintained are not permitted
+* Remove: Calling files remotely
+* Fix: Variables and options must be escaped when echo'd
+* Don't use calls like // phpcs:ignore and // WPCS: XSS ok."
+
 ### 3.9.6 - November 17,2022
 * Fix Reflected Cross-Site Scripting issue.
 * encodeURIComponent property search

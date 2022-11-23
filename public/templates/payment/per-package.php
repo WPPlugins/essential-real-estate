@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 global $current_user;
 $current_user = wp_get_current_user();
 $user_id = $current_user->ID;
-$package_id = isset($_GET['package_id']) ? $_GET['package_id'] : '';
+$package_id = isset($_GET['package_id']) ? sanitize_text_field(wp_unslash($_GET['package_id']))  : '';
 $user_package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user_id);
 $ere_profile=new ERE_Profile();
 $check_package=$ere_profile->user_package_available($user_id);
@@ -53,7 +53,7 @@ $select_packages_link = ere_get_permalink('packages');
             <ul class="list-group">
                 <li class="list-group-item">
                     <span
-                        class="badge"><?php echo get_the_title($package_id); ?></span><?php esc_html_e('Package', 'essential-real-estate'); ?>
+                        class="badge"><?php echo esc_html(get_the_title($package_id)) ; ?></span><?php esc_html_e('Package', 'essential-real-estate'); ?>
                 </li>
                 <li class="list-group-item">
             <span
@@ -84,7 +84,7 @@ $select_packages_link = ere_get_permalink('packages');
                 </li>
                 <li class="list-group-item">
             <span
-                class="badge"><?php echo ere_get_format_money($package_price); ?></span><?php esc_html_e('Total Price:', 'essential-real-estate'); ?>
+                class="badge"><?php echo wp_kses_post(ere_get_format_money($package_price)) ; ?></span><?php esc_html_e('Total Price:', 'essential-real-estate'); ?>
 
                 </li>
                 <li class="list-group-item text-center">

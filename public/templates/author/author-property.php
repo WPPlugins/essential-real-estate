@@ -14,7 +14,7 @@ $total_property = $ere_property->get_total_properties_by_user( $agent_id, $autho
 		<div class="agent-properties-inner">
 			<div class="ere-heading">
 				<h2><?php esc_html_e( 'My properties', 'essential-real-estate' ); ?>
-					<sub>(<?php echo ere_get_format_number( $total_property ); ?>)</sub></h2>
+					<sub>(<?php echo esc_html(ere_get_format_number( $total_property )) ; ?>)</sub></h2>
 			</div>
 			<?php echo ere_do_shortcode( 'ere_property', array(
 				'layout_style' => "property-list",

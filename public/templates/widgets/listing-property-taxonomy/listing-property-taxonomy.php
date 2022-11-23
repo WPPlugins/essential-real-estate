@@ -61,7 +61,7 @@ wp_print_styles( ERE_PLUGIN_PREFIX . 'listing-property-taxonomy-widget');
             <?php foreach ($the_taxonomy as $term){
             	?>
 	            <li>
-		            <a href="<?php echo get_term_link($term,"property-{$taxonomy}")?>">
+		            <a href="<?php echo esc_url(get_term_link($term,"property-{$taxonomy}")) ?>">
 			            <i class="fa fa-caret-right"></i> <?php echo esc_html($term->name)?>
 			            <?php if ($show_count): ?>
 			            <span class="item-count">(<?php echo esc_html($term->count)?>)</span>

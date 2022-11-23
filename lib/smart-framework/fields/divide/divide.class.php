@@ -16,7 +16,7 @@ if (!class_exists('GSF_Field_Divide')) {
 				$field_classes[] = 'gsf-divide-style-' . $this->_setting['style'];
 			}
 			?>
-			<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
+			<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)) ?>">
 				<div><span></span></div>
 			</div>
 			<?php

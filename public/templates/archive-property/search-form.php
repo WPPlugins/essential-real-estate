@@ -39,7 +39,7 @@ $other_features_enable    = ! in_array( "property_feature", $hide_archive_search
 $property_price_field_layout = ere_get_option( 'archive_search_price_field_layout', '0' );
 $property_size_field_layout  = ere_get_option( 'archive_search_size_field_layout', '0' );
 $property_land_field_layout  = ere_get_option( 'archive_search_land_field_layout', '0' );
-$shortcode_attr = array(
+$shortcode_attr              = array(
 	'layout'                   => 'tab',
 	'column'                   => 3,
 	'color_scheme'             => 'color-dark',
@@ -66,8 +66,8 @@ $shortcode_attr = array(
 	'property_identity_enable' => $property_identity_enable ? 'true' : 'false',
 	'other_features_enable'    => $other_features_enable ? 'true' : 'false'
 );
-$additional_fields        = ere_get_search_additional_fields();
+$additional_fields           = ere_get_search_additional_fields();
 foreach ( $additional_fields as $k => $v ) {
-	$shortcode_attr["{$k}_enable"] = !in_array( $k, $hide_archive_search_fields ) ? "true" : "false";
+	$shortcode_attr["{$k}_enable"] = ! in_array( $k, $hide_archive_search_fields ) ? "true" : "false";
 }
-echo ere_do_shortcode( 'ere_property_advanced_search', $shortcode_attr);
+echo ere_do_shortcode( 'ere_property_advanced_search', $shortcode_attr );
