@@ -1,5 +1,10 @@
 Changelog
 =========
+### 4.0.1 - November 24,2022
+* Add filter wp_kses_allowed_html: allow svg tag 
+* Fix: condition issue in theSelected and theChecked
+* Add new action: ere_insert_user_package
+
 ### 4.0.0 - November 21,2022
 * Fix Reflected Cross-Site Scripting issue.
 * Update: out of date libraries

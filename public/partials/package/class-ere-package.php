@@ -87,6 +87,10 @@ if ( ! class_exists( 'ERE_Package' ) ) {
 			update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_id', $package_id );
 			$package_key = uniqid();
 			update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_key', $package_key );
+
+			do_action('ere_insert_user_package',$user_id, $package_id );
+
+
 			$headers = apply_filters( "ere_contact_mail_header", array( 'Content-Type: text/html; charset=UTF-8' ) );
 			$message = esc_html__( 'Hi there,', 'essential-real-estate' ) . "\r\n\r\n";
 			$message .= sprintf( esc_html__( "Your new package on  %s is activated! You should go check it out.", 'essential-real-estate' ), get_option( 'blogname' ) ) . "\r\n\r\n";
@@ -97,6 +101,7 @@ if ( ! class_exists( 'ERE_Package' ) ) {
 				sprintf( esc_html__( '[%s] Package Activated', 'essential-real-estate' ), get_option( 'blogname' ) ),
 				$message,
 				$headers );
+
 		}
 
 		public function get_expired_date( $package_id, $package_user_id ) {

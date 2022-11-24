@@ -18,6 +18,7 @@ if (!class_exists('GSF_Core_Icons_Popup')) {
 			add_action('wp_enqueue_scripts',array($this,'enqueue_icon_font'));
 			add_action('admin_footer', array($this, 'icon_svg_template'));
 			add_action('wp_footer', array($this, 'icon_svg_template'));
+			add_filter('wp_kses_allowed_html', array($this,'allowed_svg_tag'));
 		}
 
 		public function enqueue()
@@ -69,6 +70,40 @@ if (!class_exists('GSF_Core_Icons_Popup')) {
 
 		public function icon_svg_template() {
 			GSF()->helper()->getTemplate('core/icons-popup/templates/icons-svg.tpl');
+		}
+
+		public function allowed_svg_tag($tags) {
+			$svg_args = array(
+				'svg'      => array(
+					'class'           => true,
+					'aria-hidden'     => true,
+					'aria-labelledby' => true,
+					'role'            => true,
+					'xmlns'           => true,
+					'width'           => true,
+					'height'          => true,
+					'viewbox'         => true,
+					'id'              => true
+				),
+				'g'        => array( 'fill' => true ),
+				'title'    => array( 'title' => true ),
+				'line'     => array(
+					'id' => true,
+					'x1' => true,
+					'y1' => true,
+					'x2' => true,
+					'y2' => true
+				),
+				'polyline' => array(
+					'id'     => true,
+					'points' => true
+				),
+				'path' => array(
+					'd' => true,
+					'fill' => true
+				)
+			);
+			return wp_parse_args($svg_args,$tags);
 		}
 	}
 }

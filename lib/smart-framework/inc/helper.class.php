@@ -394,7 +394,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 		 * @param $current
 		 */
 		public function theSelected($value, $current) {
-			$this->render_attr_iff(is_array($current) && in_array($value, $current), 'selected', 'selected');
+			$this->render_attr_iff((is_array($current) && in_array($value, $current)) || (!is_array($current) && ($value == $current)), 'selected', 'selected');
 		}
 
 		/**
@@ -404,7 +404,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 		 * @param $current
 		 */
 		public function theChecked($value, $current) {
-			$this->render_attr_iff(is_array($current) && in_array($value, $current), 'checked', 'checked');
+			$this->render_attr_iff((is_array($current) && in_array($value, $current)) || (!is_array($current) && ($value == $current)), 'checked', 'checked');
 		}
 
 		/**
