@@ -53,27 +53,27 @@ if ( $layout_style == 'agent-slider' ) {
 		'dots' => (bool) $dots,
 		'nav' => (bool) $nav,
 		'autoplay' => (bool) $autoplay,
-		'autoplayTimeout' => ($autoplaytimeout ? $autoplaytimeout  : 1000),
+		'autoplayTimeout' => ($autoplaytimeout ? (int) $autoplaytimeout  : 1000),
 		'loop' => (bool) $loop,
 		'responsive' => array(
 			'0' => array(
-				'items' => $items_mb,
+				'items' => (int)$items_mb,
 				'margin' => 0
 			),
 			'481' => array(
-				'items' => $items_xs,
+				'items' => (int)$items_xs,
 				'margin' => 30
 			),
 			'768' => array(
-				'items' => $items_sm,
+				'items' => (int)$items_sm,
 				'margin' => 30
 			),
 			'992' => array(
-				'items' => $items_md,
+				'items' => (int)$items_md,
 				'margin' => 30
 			),
 			'1200' => array(
-				'items' => $items,
+				'items' => (int)$items,
 				'margin' => 30
 			),
         )

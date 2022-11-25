@@ -82,30 +82,30 @@ if ($layout_style == 'property-carousel') {
 		'dots' => (bool) $dots,
 		'nav' => (bool) $nav,
 		'autoplay' => (bool) $autoplay,
-		'autoplayTimeout' => $autoplaytimeout ? $autoplaytimeout  : 1000,
+		'autoplayTimeout' => $autoplaytimeout ? (int)$autoplaytimeout  : 1000,
 		'responsive' => array(
 			"0" => array(
-				'items' => $items_mb,
-				'margin' => ($items_mb > 1) ? esc_attr($col_gap)  : '0'
+				'items' => (int)$items_mb,
+				'margin' => ($items_mb > 1) ? $col_gap  : 0
 			),
 			"480" => array(
-				'items' => $items_xs,
-				'margin' => ($items_xs > 1) ? esc_attr($col_gap)  : '0'
+				'items' => (int)$items_xs,
+				'margin' => ($items_xs > 1) ? $col_gap  : 0
 			),
 			"768" => array(
-				'items' => $items_sm,
-				'margin' => ($items_sm > 1) ? esc_attr($col_gap)  : '0'
+				'items' => (int)$items_sm,
+				'margin' => ($items_sm > 1) ? $col_gap  : 0
 			),
 			"992" => array(
-				'items' => $items_md,
-				'margin' => ($items_md > 1) ? esc_attr($col_gap)  : '0'
+				'items' => (int)$items_md,
+				'margin' => ($items_md > 1) ? $col_gap  : 0
 			),
 			"1200" => array(
-				'items' => ($columns >= 4) ? 4 : esc_attr($columns),
-				'margin' => ($columns > 1) ? esc_attr($col_gap)  : '0'
+				'items' => ($columns >= 4) ? 4 : (int) $columns,
+				'margin' => ($columns > 1) ? $col_gap  : 0
 			),
 			"1820" => array(
-				'items' => $columns,
+				'items' => (int)$columns,
 				'margin' => $col_gap
 			)
 		)

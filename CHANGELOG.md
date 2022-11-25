@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.0.2 - November 25,2022
+* Fix: owl responsive issue 
+
 ### 4.0.1 - November 24,2022
 * Add filter wp_kses_allowed_html: allow svg tag 
 * Fix: condition issue in theSelected and theChecked

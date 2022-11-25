@@ -91,7 +91,7 @@ if (filter_var($is_carousel,FILTER_VALIDATE_BOOLEAN)) {
         'nav' => (bool) $nav,
         'items' => 1,
         'autoplay' => (bool) $autoplay,
-        'autoplayTimeout' => ($autoplaytimeout ? $autoplaytimeout  : 1000),
+        'autoplayTimeout' => ($autoplaytimeout ? (int)$autoplaytimeout  : 1000),
         'responsive' => array(
             '0' => array(
                 'items' => 1,
@@ -102,11 +102,11 @@ if (filter_var($is_carousel,FILTER_VALIDATE_BOOLEAN)) {
 	            'margin' => $col_gap
             ),
             '992' => array(
-	            'items' => ($columns >= 3) ? 3 : $columns,
+	            'items' => ($columns >= 3) ? 3 : (int)$columns,
 	            'margin' => $col_gap
             ),
             '1200' => array(
-	            'items' => $columns,
+	            'items' => (int)$columns,
 	            'margin' => $col_gap
             )
         )
