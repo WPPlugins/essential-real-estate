@@ -1314,7 +1314,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				$args = $box['args'];
 			}
 			$taxonomy = '';
-			extract( wp_parse_args( $args, $defaults ), EXTR_SKIP );
+			extract( wp_parse_args( $args, $defaults ));
 			$tax          = get_taxonomy( $taxonomy );
 			$selected     = wp_get_object_terms( $post->ID, $taxonomy, array( 'fields' => 'ids' ) );
 			$hierarchical = $tax->hierarchical;

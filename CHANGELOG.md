@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.0.3 - November 26,2022
+* Fix: issue taxonomy metabox in property page
+
 ### 4.0.2 - November 25,2022
 * Fix: owl responsive issue 
 
