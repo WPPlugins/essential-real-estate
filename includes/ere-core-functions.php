@@ -1646,7 +1646,12 @@ if (!function_exists('ere_get_admin_template')) {
 if (!function_exists('ere_render_html_attr')) {
 	function ere_render_html_attr($attrs) {
 		foreach ($attrs as $k => $v) {
-			echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+		    if (is_bool($v)) {
+                echo esc_attr($k) . '="'. ($v ? 'true' : 'false') . '" ';
+            }
+		    else {
+                echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+            }
 		}
 	}
 }
@@ -1654,7 +1659,12 @@ if (!function_exists('ere_render_html_attr')) {
 if (!function_exists('ere_render_attr_iff')) {
 	function ere_render_attr_iff($condition, $attr, $value) {
 		if ($condition) {
-			echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+            if (is_bool($value)) {
+                echo esc_attr($attr) . '="' . ($value ? 'true' : 'false') . '"';
+            }
+            else {
+                echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+            }
 		}
 	}
 }

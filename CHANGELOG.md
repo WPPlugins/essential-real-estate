@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.0.4 - November 26,2022
+* Fix: render html attr boolean type
+
 ### 4.0.3 - November 26,2022
 * Fix: issue taxonomy metabox in property page
 

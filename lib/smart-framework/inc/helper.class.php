@@ -545,13 +545,23 @@ if (!class_exists('GSF_Inc_Helper')) {
 
 		function render_html_attr($attrs) {
 			foreach ($attrs as $k => $v) {
-				echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+                if (is_bool($v)) {
+                    echo esc_attr($k) . '="'. ($v ? 'true' : 'false') . '" ';
+                }
+                else {
+                    echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+                }
 			}
 		}
 
 		function render_attr_iff($condition, $attr, $value) {
 		    if ($condition) {
-		        echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+                if (is_bool($value)) {
+                    echo esc_attr($attr) . '="'. ($value ? 'true' : 'false') . '" ';
+                }
+                else {
+                    echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+                }
 		    }
         }
 	}
