@@ -176,9 +176,13 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
 	        $meta_field_keys = apply_filters('gsf_save_metabox_meta_field_keys', $meta_field_keys, $post_id, $current_post_type);
 
 	        foreach ($meta_field_keys as $meta_id => $field_meta) {
-		        $meta_value = isset($_POST[$meta_id])
-			        ? GSF()->helper()->sanitize_text($_POST[$meta_id])
-			        : $field_meta['empty_value'];
+		        $field_type = isset($field_meta['type']) ? $field_meta['type'] : 'text';
+		        if (in_array($field_type,array('editor','ace_editor','textarea'))) {
+			        $meta_value = isset($_POST[$meta_id]) ? wp_filter_post_kses($_POST[$meta_id]) : $field_meta['empty_value'];
+		        } else {
+			        $meta_value = isset($_POST[$meta_id]) ? GSF()->helper()->sanitize_text($_POST[$meta_id]) : $field_meta['empty_value'];
+		        }
+		        $meta_value = apply_filters('gsf_get_filed_value_on_save_option',$meta_value,$meta_id,$field_meta );
 
 		        update_post_meta($post_id, $meta_id, $meta_value);
 	        }

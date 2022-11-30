@@ -1,6 +1,9 @@
 Changelog
 =========
-### 4.0.4 - November 26,2022
+### 4.0.5 - November 30,2022
+* Fix: issue sanitize_text_field for html content
+
+### 4.0.4 - November 29,2022
 * Fix: render html attr boolean type
 
 ### 4.0.3 - November 26,2022
