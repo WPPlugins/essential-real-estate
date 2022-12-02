@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 17/01/2017
- * Time: 09:50 AM
- */
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
@@ -75,26 +69,20 @@ wp_enqueue_script('bootstrap-tabcollapse');
 <div class="single-property-element property-info-tabs property-tab">
     <div class="ere-property-element">
         <ul id="ere-features-tabs" class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab"
-                                  href="#ere-overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a>
-            </li>
+            <li><a class="nav-link active" data-toggle="tab" href="#ere-overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a></li>
             <?php if ($property_features): ?>
-                <li><a data-toggle="tab"
-                       href="#ere-features"><?php esc_html_e('Features', 'essential-real-estate'); ?></a></li>
+                <li><a class="nav-link" data-toggle="tab" href="#ere-features"><?php esc_html_e('Features', 'essential-real-estate'); ?></a></li>
             <?php endif; ?>
             <?php if (!empty($property_video)) : ?>
-                <li><a data-toggle="tab" href="#ere-video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a>
-                </li>
+                <li><a class="nav-link" data-toggle="tab" href="#ere-video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
             <?php endif; ?>
             <?php
             if ((!empty($property_image_360) || !empty($property_virtual_tour)) && ($property_virtual_tour_type == '0' || $property_virtual_tour_type == '1')): ?>
-                <li><a data-toggle="tab"
-                       href="#ere-virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a>
-                </li>
+                <li><a class="nav-link" data-toggle="tab" href="#ere-virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a></li>
             <?php endif; ?>
         </ul>
         <div class="tab-content">
-            <div id="ere-overview" class="tab-pane fade in active">
+            <div id="ere-overview" class="tab-pane fade active show">
                 <ul class="list-2-col ere-property-list">
                     <li>
                         <strong><?php esc_html_e('Property ID', 'essential-real-estate'); ?></strong>
@@ -107,8 +95,7 @@ wp_enqueue_script('bootstrap-tabcollapse');
                         ?></span>
                     </li>
                     <?php if (!empty($price)): ?>
-                        <li>
-                            <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
+                        <li><strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
                         <span class="ere-property-price">
                                     <?php if (!empty($price_prefix)) {
                                         echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';

@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.0.6 - December 02,2022
+* Fix: issue single property tab (overview, featured, ect...)
+
 ### 4.0.5 - November 30,2022
 * Fix: issue sanitize_text_field for html content
 
