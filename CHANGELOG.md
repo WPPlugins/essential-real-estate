@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.0.7 - December 05,2022
+* Fix sanitize_url payment return link
+
 ### 4.0.6 - December 02,2022
 * Fix: issue single property tab (overview, featured, ect...)
 

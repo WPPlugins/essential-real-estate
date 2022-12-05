@@ -349,7 +349,7 @@ if (!class_exists('ERE_Payment')) {
             $output['property_id'] = $property_id;
             $output['payment_for'] = $payment_for;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
-            echo esc_url($payment_approval_url);
+            echo sanitize_url($payment_approval_url);
             wp_die();
         }
 
@@ -430,7 +430,7 @@ if (!class_exists('ERE_Payment')) {
             $output['access_token'] = $access_token;
             $output['package_id'] = $package_id;
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer', $output);
-            echo esc_url($payment_approval_url) ;
+            echo sanitize_url($payment_approval_url) ;
             wp_die();
         }
 
@@ -466,7 +466,7 @@ if (!class_exists('ERE_Payment')) {
             ere_send_email($admin_email, 'admin_mail_new_wire_transfer', $args);
             $payment_completed_link = ere_get_permalink('payment_completed');
             $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
-            echo esc_url($return_link);
+	        echo sanitize_url($return_link);
             wp_die();
         }
 
@@ -513,7 +513,7 @@ if (!class_exists('ERE_Payment')) {
             }
             $payment_completed_link = ere_get_permalink('payment_completed');
             $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
-            echo esc_url($return_link);
+            echo sanitize_url($return_link);
             wp_die();
         }
 
@@ -538,7 +538,7 @@ if (!class_exists('ERE_Payment')) {
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'free_package', 'yes');
             $payment_completed_link = ere_get_permalink('payment_completed');
             $return_link = add_query_arg(array('payment_method' => 3, 'free_package' => $invoice_id), $payment_completed_link);
-            echo esc_url($return_link);
+            echo sanitize_url($return_link);
             wp_die();
         }
 
