@@ -355,6 +355,8 @@ if (!class_exists('ERE_Property')) {
                                     $arr[] = $v;
                                 }
                                 update_post_meta($property_id, $field['id'], $arr);
+                            } elseif ($field['type'] == 'textarea') {
+	                            update_post_meta($property_id, $field['id'], wp_filter_post_kses($_POST[$field['id']]));
                             } else {
                                 update_post_meta($property_id, $field['id'], ere_clean(wp_unslash($_POST[$field['id']])));
                             }
@@ -452,7 +454,7 @@ if (!class_exists('ERE_Property')) {
                 }
 
                 if (isset($_POST[ERE_METABOX_PREFIX . 'floors'])) {
-                    $floors_post = ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'floors']));
+                    $floors_post = ere_sanitize_filter_post_kses($_POST[ERE_METABOX_PREFIX . 'floors']);
                     if (!empty($floors_post)) {
                         update_post_meta($property_id, ERE_METABOX_PREFIX . 'floors', $floors_post);
                     }

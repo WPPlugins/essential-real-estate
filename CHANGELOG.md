@@ -1,5 +1,7 @@
 Changelog
 =========
+### 4.0.9 - December 08,2022
+* Fix display single property floor
 
 ### 4.0.8 - December 08,2022
 * Fix issue sanitize panel value and repeater value

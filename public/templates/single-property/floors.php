@@ -12,8 +12,14 @@ if (is_array($property_floors) && count($property_floors) > 0):
         <div class="ere-property-element">
             <ul id="ere-floors-tabs" class="nav nav-tabs">
                 <?php foreach ($property_floors as $floor): ?>
-                    <li <?php if ($index === 0): ?>class="active"<?php endif; ?>><a data-toggle="tab"
-                                                                                    href="#ere-floor-<?php echo esc_attr($index); ?>">
+                    <?php
+	                    $nav_link_classes = array('nav-link');
+	                    if ($index === 0) {
+	                    	$nav_link_classes[] = 'active';
+	                    }
+	                 ?>
+                    <li>
+	                    <a class="<?php echo esc_attr(join(' ',$nav_link_classes)) ?>" data-toggle="tab" href="#ere-floor-<?php echo esc_attr($index); ?>">
                             <?php echo !empty($floor[ERE_METABOX_PREFIX . 'floor_name']) ? esc_html($floor[ERE_METABOX_PREFIX . 'floor_name']) : (esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1)) ?></a>
                     </li>
                     <?php $index++; ?>
@@ -38,7 +44,7 @@ if (is_array($property_floors) && count($property_floors) > 0):
                     $gallery_id = 'ere_floor-' . rand();
                     ?>
                     <div id="ere-floor-<?php echo esc_attr($index) ?>"
-                         class="tab-pane fade<?php if ($index === 0): ?> in active<?php endif; ?>">
+                         class="tab-pane fade<?php if ($index === 0): ?> show active<?php endif; ?>">
                         <?php if (!empty($image_src)): ?>
                             <div class="floor-image ere-light-gallery mg-bottom-20">
                                 <img src="<?php echo esc_url($image_src); ?>" alt="<?php the_title_attribute(); ?>">
