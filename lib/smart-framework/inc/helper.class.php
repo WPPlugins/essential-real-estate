@@ -543,6 +543,14 @@ if (!class_exists('GSF_Inc_Helper')) {
 			}
 		}
 
+        function sanitize_filter_post_kses($var) {
+            if ( is_array( $var ) ) {
+                return array_map( array($this, 'sanitize_filter_post_kses'), $var );
+            } else {
+                return is_scalar( $var ) ? wp_filter_post_kses( wp_unslash($var) ) : $var;
+            }
+        }
+
 		function render_html_attr($attrs) {
 			foreach ($attrs as $k => $v) {
                 if (is_bool($v)) {

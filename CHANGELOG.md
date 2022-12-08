@@ -1,5 +1,9 @@
 Changelog
 =========
+
+### 4.0.8 - December 08,2022
+* Fix issue sanitize panel value and repeater value
+
 ### 4.0.7 - December 05,2022
 * Fix sanitize_url payment return link
 
