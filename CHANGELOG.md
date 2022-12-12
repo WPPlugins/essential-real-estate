@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.0 - December 12,2022
+* Update google font
+
 ### 4.0.9 - December 08,2022
 * Fix display single property floor
 
