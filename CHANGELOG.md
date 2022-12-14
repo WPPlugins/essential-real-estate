@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.1 - December 14,2022
+* Fix issue sanitizes text data
+
 ### 4.1.0 - December 12,2022
 * Update google font
 
