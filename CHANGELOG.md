@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.2 - December 15,2022
+* Update field typography
+
 ### 4.1.1 - December 14,2022
 * Fix issue sanitizes text data
 

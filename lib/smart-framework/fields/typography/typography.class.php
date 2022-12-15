@@ -163,7 +163,7 @@ if (!class_exists('GSF_Field_Typography')) {
 				<?php if (isset($this->_setting['line_height']) && $this->_setting['line_height']): ?>
                     <div class="gsf-typography-field">
                         <div class="gsf-typography-label"><?php esc_html_e('Line Height', 'smart-framework'); ?></div>
-                        <input data-field-control="" name="<?php $this->theInputName(); ?>[line_height]" type="number"  step="0.01"
+                        <input data-field-control="" name="<?php $this->theInputName(); ?>[line_height]" type="number"  step="0.001"
                                class="gsf-typography-line-height-value" value="<?php echo esc_attr($field_value['line_height']); ?>"/>
                     </div>
 				<?php endif;?>
@@ -171,7 +171,7 @@ if (!class_exists('GSF_Field_Typography')) {
 				<?php if (isset($this->_setting['letter_spacing']) && $this->_setting['letter_spacing']): ?>
                     <div class="gsf-typography-field">
                         <div class="gsf-typography-label"><?php esc_html_e('Letter Spacing', 'smart-framework'); ?></div>
-                        <input data-field-control="" name="<?php $this->theInputName(); ?>[letter_spacing]" type="number"  step="0.01"
+                        <input data-field-control="" name="<?php $this->theInputName(); ?>[letter_spacing]" type="number"  step="0.001"
                                class="gsf-typography-letter-spacing-value" value="<?php echo esc_attr($field_value['letter_spacing']); ?>"/>
                     </div>
 				<?php endif;?>
