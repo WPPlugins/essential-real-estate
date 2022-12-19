@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.3 - December 19,2022
+* Fix issue background field
+
 ### 4.1.2 - December 15,2022
 * Update field typography
 
