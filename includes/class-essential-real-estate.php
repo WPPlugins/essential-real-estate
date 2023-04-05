@@ -108,6 +108,8 @@ if (!class_exists('Essential_Real_Estate')) {
             global $ere_background_emailer;
             $ere_background_emailer= new ERE_Background_Emailer();
             $this->forms = new ERE_Forms();
+
+			do_action('ere_include_library');
         }
         /**
          * Define the locale for this plugin for internationalization.

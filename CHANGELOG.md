@@ -1,5 +1,11 @@
 Changelog
 =========
+### 4.1.4 - April 05,2023
+* Add: Action ere_include_library
+* Add: Filter ere_invoice_total_money
+* Add: Filter ere_get_invoice_payment_type
+* Add: Filter ere_trans_log_total_money
+
 ### 4.1.3 - December 19,2022
 * Fix issue background field
 

@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 6.1.1
-Stable tag: 4.1.3
+Stable tag: 4.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,12 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+= 4.1.4 =
+* Add: Action ere_include_library
+* Add: Filter ere_invoice_total_money
+* Add: Filter ere_get_invoice_payment_type
+* Add: Filter ere_trans_log_total_money
 
 = 4.1.3 =
 * Fix: issue background field

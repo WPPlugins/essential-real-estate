@@ -61,6 +61,7 @@ if (!class_exists('ERE_Invoice')) {
 
             $price_featured_submission = apply_filters('ere_insert_invoice_price_featured_submission',ere_get_option('price_featured_listing','0'),$package_id) ;
             $price_featured_submission =  floatval( $price_featured_submission );
+
             $total_money=0;
             if( $payment_type != 'Package' ) {
                 if( $payment_for ==3 ) {
@@ -83,6 +84,9 @@ if (!class_exists('ERE_Invoice')) {
                     $total_money = get_post_meta( $item_id,ERE_METABOX_PREFIX. 'package_price', true);
                 }
             }
+
+	        $total_money = apply_filters('ere_invoice_total_money', $total_money, $payment_type, $item_id, $payment_for, $payment_method);
+
             $time = time();
             $invoice_date = date('Y-m-d H:i:s', $time);
 
@@ -176,7 +180,7 @@ if (!class_exists('ERE_Invoice')) {
                     return esc_html__('Listing with Featured','essential-real-estate');
                     break;
                 default:
-                    return '';
+                    return apply_filters('ere_get_invoice_payment_type', $payment_type);
             }
         }
 
