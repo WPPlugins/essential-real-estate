@@ -271,6 +271,10 @@ $user_id = $current_user->ID;
                                                 $actions['edit'] = array('label' => __('Edit', 'essential-real-estate'), 'tooltip' => __('Edit Property', 'essential-real-estate'), 'nonce' => false, 'confirm' => '');
                                             }
 
+	                                        if ($prop_featured == 1) {
+		                                        $actions['remove_featured'] = array('label' => __('Remove featured', 'essential-real-estate'), 'tooltip' => __('Remove Featured of Property', 'essential-real-estate'), 'nonce' => true, 'confirm' => esc_html__('Are you sure you want to remove featured of property?', 'essential-real-estate'));
+	                                        }
+
                                             break;
                                         case 'expired' :
                                             if ($paid_submission_type == 'per_package') {

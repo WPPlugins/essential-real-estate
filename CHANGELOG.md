@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.5 - April 27,2023
+* Add function remove featured of property in my property page
+
 ### 4.1.4 - April 05,2023
 * Add: Action ere_include_library
 * Add: Filter ere_invoice_total_money

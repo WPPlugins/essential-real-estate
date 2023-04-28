@@ -435,6 +435,10 @@ class ERE_Shortcodes {
 							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post( __( '<strong>Warning!</strong> Can not publish this property', 'essential-real-estate' ) ) . '</div>';
 						}
 						break;
+					case 'remove_featured':
+						delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured');
+						delete_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured_date');
+						break;
 					default :
 						do_action( 'ere_my_properties_do_action_' . $action );
 						break;
