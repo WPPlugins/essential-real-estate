@@ -158,11 +158,17 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
         }
 
         public function saveMetaBoxes($post_id) {
-        	$nonce = isset($_POST['_wpnonce']) ? GSF()->helper()->sanitize_text($_POST['_wpnonce']) : '';
+	        // $post_id and $post are required
+	        if ( empty($post_id)) {
+		        return;
+	        }
 
-            $wpnonceKey = "update-post_{$post_id}";
+	        // Dont' save meta boxes for revisions or autosaves.
+	        if ( (defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE) || is_int( wp_is_post_revision( $post_id ) ) || is_int( wp_is_post_autosave( $post_id ) ) ) {
+		        return;
+	        }
 
-            if (!wp_verify_nonce($nonce, $wpnonceKey)) return;
+
             $meta_configs = &$this->getMetaConfig();
             $meta_field_keys = array();
             $current_post_type = $this->getCurrentPostType();
@@ -186,7 +192,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
                 }
 
 		        $meta_value = apply_filters('gsf_get_filed_value_on_save_option',$meta_value,$meta_id,$field_meta );
-
 		        update_post_meta($post_id, $meta_id, $meta_value);
 	        }
         }

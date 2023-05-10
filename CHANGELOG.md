@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.7 - May 10,2023
+* Fix save post meta when preview change
+
 ### 4.1.6 - May 10,2023
 * Fix error remove property price when preview change 
 

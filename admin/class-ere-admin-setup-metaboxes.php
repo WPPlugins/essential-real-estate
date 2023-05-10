@@ -471,9 +471,17 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 		 * @return bool
 		 */
 		public function save_invoices_metaboxes( $post_id, $post ) {
-			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-				return false;
+
+			// $post_id and $post are required
+			if ( empty($post_id) || empty($post)) {
+				return FALSE;
 			}
+
+			// Dont' save meta boxes for revisions or autosaves.
+			if ( (defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE) || is_int( wp_is_post_revision( $post ) ) || is_int( wp_is_post_autosave( $post ) ) ) {
+				return FALSE;
+			}
+
 			if ( ! isset( $_POST['ere_invoice_nonce_field'] ) || ! wp_verify_nonce( ere_clean( wp_unslash( $_POST['ere_invoice_nonce_field'] ) ), plugin_basename( __FILE__ ) ) ) {
 				return false;
 			}
@@ -540,13 +548,22 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 		 *
 		 * @return bool
 		 */
-		public function save_property_metaboxes( $post_id ) {
+		public function save_property_metaboxes( $post_id, $post ) {
+
+			// $post_id and $post are required
+			if ( empty($post_id) || empty($post)) {
+				return FALSE;
+			}
+
+			// Dont' save meta boxes for revisions or autosaves.
+			if ( (defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE) || is_int( wp_is_post_revision( $post ) ) || is_int( wp_is_post_autosave( $post ) ) ) {
+				return FALSE;
+			}
+
 			if ( ! is_admin() ) {
 				return false;
 			}
-			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-				return false;
-			}
+
 			$agent_display_option = get_post_meta( $post_id, ERE_METABOX_PREFIX . 'agent_display_option', true );
 			if ( isset( $agent_display_option ) && ( 'author_info' == $agent_display_option ) ) {
 				$post_author = get_post_field( 'post_author', $post_id );
@@ -591,7 +608,6 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 				$country = ere_clean( wp_unslash( $_POST['ere']['ere_property_country'] ) );
 				update_post_meta( $post_id, ERE_METABOX_PREFIX . 'property_country', $country );
 			}
-
 			return true;
 		}
 
