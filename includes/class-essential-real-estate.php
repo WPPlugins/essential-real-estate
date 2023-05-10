@@ -203,7 +203,7 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_filter('parse_query', $admin_agent, 'agent_filter');
             $this->loader->add_filter('pre_get_posts', $admin_agent, 'post_types_admin_order');
 
-            $this->loader->add_action('save_post', $admin_agent, 'save_agent_meta', 10, 2);
+            $this->loader->add_action('save_post', $admin_agent, 'save_agent_meta', 20, 2);
             $this->loader->add_action('admin_init', $admin_agent, 'approve_agent');
             // Package Post Type
             $admin_package = new ERE_Admin_Package();

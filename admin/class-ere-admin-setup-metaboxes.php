@@ -17,14 +17,14 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 			}
 			if ( $typenow == 'invoice' ) {
 				add_action( 'add_meta_boxes', array( $this, 'render_invoice_meta_boxes' ) );
-				add_action( 'save_post', array( $this, 'save_invoices_metaboxes' ), 10, 2 );
+				add_action( 'save_post', array( $this, 'save_invoices_metaboxes' ), 20, 2 );
 			}
 			if ( $typenow == 'trans_log' ) {
 				add_action( 'add_meta_boxes', array( $this, 'render_trans_log_meta_boxes' ) );
 			}
 			if ( $typenow == 'property' ) {
 				add_action( 'add_meta_boxes', array( $this, 'render_property_meta_boxes' ) );
-				add_action( 'save_post', array( $this, 'save_property_metaboxes' ), 10, 2 );
+				add_action( 'save_post', array( $this, 'save_property_metaboxes' ), 20, 2 );
 			}
 
 		}

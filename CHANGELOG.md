@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.1.6 - May 10,2023
+* Fix error remove property price when preview change 
+
 ### 4.1.5 - April 27,2023
 * Add function remove featured of property in my property page
 
