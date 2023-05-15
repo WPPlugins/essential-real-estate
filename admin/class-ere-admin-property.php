@@ -45,8 +45,6 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 			return $new_columns;
 		}
 
-
-
 		/**
 		 * Display custom column for properties
 		 *
@@ -65,10 +63,10 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 					}
 					break;
 				case 'type':
-                    echo wp_kses_post(ere_admin_taxonomy_terms( $post->ID, 'property-type', 'property' ));
+					echo ere_admin_taxonomy_terms( $post->ID, 'property-type', 'property' );
 					break;
 				case 'status':
-					echo wp_kses_post(ere_admin_taxonomy_terms( $post->ID, 'property-status', 'property' ));
+					echo ere_admin_taxonomy_terms( $post->ID, 'property-status', 'property' );
 					break;
 				case 'price':
 					$price = get_post_meta( $post->ID, ERE_METABOX_PREFIX . 'property_price', true );
@@ -89,7 +87,7 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 						$featured_icon = 'tips dashicons dashicons-star-empty';
 					}
 
-					$url = wp_nonce_url( admin_url( 'admin-ajax.php?action=ere_admin_feature_property&id=' . $post->ID ), 'ere_featured_property' );
+					$url = wp_nonce_url( admin_url( 'admin-ajax.php?action=ere_admin_feature_property&id=' . $post->ID ), 'dip-feature-property' );
 					echo '<a href="' . esc_url( $url ) . '"><i data-tip="' . esc_attr( $featured_text ) . '" class="' . esc_attr( $featured_icon ) . '"></i></a>';
 
 					break;
@@ -175,8 +173,6 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 
 			return $vars;
 		}
-
-
 
 		/**
 		 * Modify property slug
@@ -405,8 +401,7 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 					$selected      = isset( $_GET[ $taxonomy ] ) ? $_GET[ $taxonomy ] : '';
 					$info_taxonomy = get_taxonomy( $taxonomy );
 					wp_dropdown_categories( array(
-                        /* translators: %s: taxonomy label */
-						'show_option_all' => sprintf( esc_html__( 'All %s', 'essential-real-estate' ),  $info_taxonomy->label ),
+						'show_option_all' => sprintf( esc_html__( 'All %s', 'essential-real-estate' ), esc_html( $info_taxonomy->label ) ),
 						'taxonomy'        => $taxonomy,
 						'name'            => $taxonomy,
 						'orderby'         => 'name',
@@ -467,13 +462,13 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 		}
 
 		public function feature() {
-            check_ajax_referer('ere_featured_property');
-
+			if ( ! isset( $_GET['_wpnonce'] ) ) {
+				return;
+			}
+			if ( ! wp_verify_nonce( ere_clean( wp_unslash( $_GET['_wpnonce'] ) ), 'dip-feature-property' ) ) {
+				return;
+			}
 			$property_id = isset( $_GET['id'] ) ? ere_clean( wp_unslash( $_GET['id'] ) ) : 0;
-
-            if (!current_user_can('manage_options')) {
-                wp_die(esc_html__('Permission denied', 'essential-real-estate'));
-            }
 
 			$is_featured = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured', true );
 			if ( $is_featured == 1 ) {

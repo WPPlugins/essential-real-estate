@@ -1,7 +1,6 @@
 <?php
 /**
  * @var string $option_name
- * @var string $version
  * @var string $page
  * @var string $current_preset
  * @var string $page_title
@@ -14,6 +13,7 @@ if (!$preset) {
 GSF()->adminThemeOption()->is_theme_option_page = true;
 GSF()->adminThemeOption()->current_preset = $current_preset;
 GSF()->adminThemeOption()->current_page = $page;
+
 $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 ?>
 <div class="gsf-theme-options-page-loading">
@@ -21,9 +21,8 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 </div>
 <div class="wrap"><h2 style="display: none"></h2></div>
 <div class="gsf-theme-options-wrapper wrap" style="display: block">
-	<form action="<?php echo esc_url(wp_nonce_url(admin_url('admin-ajax.php?action=gsf_save_options'), 'gsf_save_options')) ?>"
-          method="post" enctype="multipart/form-data" class="gsf-theme-options-form">
-        <?php wp_nonce_field('gsf_theme_options_management') ?>
+	<form action="<?php echo esc_url(admin_url( 'admin-ajax.php' ) . '?action=gsf_save_options'); ?>" method="post" enctype="multipart/form-data" class="gsf-theme-options-form">
+		<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo esc_attr(GSF()->helper()->getNonceValue()) ?>" />
 		<input type="hidden" id="_current_page" name="_current_page" value="<?php echo esc_attr($page); ?>" />
 		<input type="hidden" id="_current_preset" name="_current_preset" value="<?php echo esc_attr($current_preset); ?>" />
 		<?php if (GSF()->adminThemeOption()->current_section !== ''): ?>
@@ -34,7 +33,7 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 				<div class="gsf-theme-options-title">
 					<h1>
 						<?php echo esc_html($page_title) ?>
-						<span><?php esc_html_e('version', 'smart-framework'); ?> <?php echo esc_html($version); ?></span>
+						<span><?php esc_html_e('version', 'smart-framework'); ?> <?php echo esc_html($theme->get('Version')); ?></span>
 					</h1>
 					<?php if (!empty($desc)): ?>
 						<p><?php echo wp_kses_post($desc) ?></p>

@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 07/02/2017
+ * Time: 2:37 CH
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
@@ -10,31 +16,30 @@ get_header('ere');
  */
 do_action( 'ere_before_main_content' );
 do_action( 'ere_taxonomy_agency_before_main_content' );
-$agency        = get_term_by( 'slug', get_query_var( 'term' ), get_query_var( 'taxonomy' ) );
 ?>
-<div class="ere-agency-single-wrap ere__single-agency-wrap">
-    <?php
-    /**
-     * ere_taxonomy_agency_before_summary hook.
-     */
-    do_action( 'ere_taxonomy_agency_before_summary',$agency );
-    ?>
-    <?php
-    /**
-     * Hook: ere_taxonomy_agency_summary.
-     *
-     * @hooked ere_template_single_agency_header - 5
-     */
-    do_action( 'ere_taxonomy_agency_summary', $agency ); ?>
-    <?php
-    /**
-     * Hook: ere_taxonomy_agency_after_summary.
-     *
-     * @hooked ere_template_single_agency_tabs - 5
-     * @hooked ere_template_single_agency_agent - 10
-     */
-    do_action( 'ere_taxonomy_agency_after_summary',$agency );
-    ?>
+<div class="ere-agency-single-wrap">
+    <div class="agency-single">
+        <?php
+        /**
+         * ere_taxonomy_agency_before_summary hook.
+         */
+        do_action( 'ere_taxonomy_agency_before_summary' );
+        ?>
+        <?php
+        /**
+         * ere_taxonomy_agency_summary hook.
+         *
+         * @hooked taxonomy_agency_detail - 10
+         */
+        do_action( 'ere_taxonomy_agency_summary' ); ?>
+        <?php
+        /**
+         * ere_taxonomy_agency_after_summary hook.
+         */
+        do_action( 'ere_taxonomy_agency_after_summary' );
+        ?>
+
+    </div>
 </div>
 <?php
 do_action( 'ere_taxonomy_agency_after_main_content' );

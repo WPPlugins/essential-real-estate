@@ -1,11 +1,15 @@
 <?php
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 7/15/2017
+ * Time: 11:20 PM
+ * @var $css_class_field
+ * @var $request_bathrooms
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-/**
- * @var $css_class_field
- */
-$request_bathrooms = isset($_GET['bathrooms']) ? ere_clean(wp_unslash($_GET['bathrooms']))  : '';
 $bathrooms_list = ere_get_option('bathrooms_list','1,2,3,4,5,6,7,8,9,10');
 $bathrooms_array = explode( ',', $bathrooms_list );
 ?>

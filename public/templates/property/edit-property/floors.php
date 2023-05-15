@@ -18,15 +18,10 @@ $floors_enable = get_post_meta($property_data->ID, ERE_METABOX_PREFIX . 'floors_
     </div>
     <div class="property-fields">
         <div class="property-floors-control">
-            <div class="form-check form-group">
-                <input class="form-check-input" type="radio" name="floors_enable" id="floors_enable_0" value="0" <?php checked($floors_enable, '0'); ?>>
-                <label class="form-check-label" for="floors_enable_0"><?php esc_html_e('Disable', 'essential-real-estate'); ?></label>
-            </div>
-            <div class="form-check form-group">
-                <input class="form-check-input" type="radio" name="floors_enable" id="floors_enable_1" value="1" <?php checked($floors_enable, '1'); ?>>
-                <label class="form-check-label" for="floors_enable_1"><?php esc_html_e('Enable', 'essential-real-estate'); ?></label>
-            </div>
-
+            <label><input value="1" <?php checked($floors_enable, '1'); ?> type="radio"
+                          name="floors_enable"><?php esc_html_e('Enable', 'essential-real-estate'); ?></label>
+            <label><input value="0" <?php checked($floors_enable, '0'); ?> type="radio"
+                          name="floors_enable"><?php esc_html_e('Disable', 'essential-real-estate'); ?></label>
         </div>
         <div class="property-floors-data">
             <table class="add-sort-table">

@@ -47,7 +47,6 @@ global $hide_property_fields;
                         class="btn btn-primary"><?php esc_html_e('Select Files', 'essential-real-estate'); ?></button>
                 <p><?php
                     $attachment_file_type=ere_get_option('attachment_file_type','pdf,txt,doc,docx');
-                    /* translators: %s: attachment file type. */
                     echo  wp_kses_post(sprintf(__('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate'),$attachment_file_type));
                     ?></p>
             </div>

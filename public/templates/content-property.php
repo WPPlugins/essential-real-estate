@@ -6,20 +6,12 @@
  * @var $property_item_content_class
  */
 
-if (!isset($property_item_class)) {
-    $property_item_class = array();
-}
-
 if (!isset($property_image_class)) {
 	$property_image_class = array();
 }
 
 if (!isset($property_item_content_class)) {
 	$property_item_content_class = array();
-}
-
-if (!isset($custom_property_image_size)) {
-    $custom_property_image_size = ere_get_option( 'archive_property_image_size', ere_get_loop_property_image_size_default() );
 }
 
 

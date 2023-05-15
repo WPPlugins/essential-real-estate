@@ -189,7 +189,7 @@ if (!class_exists('GSF_Field')) {
 		public function theDataValue() {
 			$value = $this->getDataValue();
 			if (!is_string($value)) {
-				$value = wp_json_encode($value);
+				$value = json_encode($value);
 			}
 			echo sprintf(' data-field-value="%s"',
 				in_array($this->getType(), array('panel', 'row', 'group', 'repeater')) ? '' : esc_attr($value));
@@ -256,14 +256,14 @@ if (!class_exists('GSF_Field')) {
 		public function theRequired() {
 			$required = isset($this->_setting['required']) ? $this->_setting['required'] : array();
 			if (!empty($required)) {
-				printf(' data-required="%s"', esc_attr(wp_json_encode($required)));
+				printf(' data-required="%s"', esc_attr(json_encode($required)));
 			}
 		}
 
 		public function thePreset() {
 			$preset_setting = isset($this->_setting['preset']) ? $this->_setting['preset'] : array();
 			if (!empty($preset_setting)) {
-				printf(' data-preset="%s"', esc_attr(wp_json_encode($preset_setting)));
+				printf(' data-preset="%s"', esc_attr(json_encode($preset_setting)));
 			}
 		}
 

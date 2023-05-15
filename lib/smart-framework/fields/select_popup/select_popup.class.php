@@ -42,7 +42,7 @@ if (!class_exists('GSF_Field_Select_Popup')) {
 					        data-title="<?php echo esc_attr($this->getFieldTitle()) ?>"
 					        data-items="<?php echo esc_attr($items) ?>"
 					        data-popup-width="<?php echo esc_attr($popup_width) ?>"
-					        data-options="<?php echo esc_attr(wp_json_encode($this->_setting['options'])) ?>"><?php esc_html_e('Change','smart-framework') ?></button>
+					        data-options="<?php echo esc_attr(json_encode($this->_setting['options'])) ?>"><?php esc_html_e('Change','smart-framework') ?></button>
 				</div>
 			</div>
 		<?php

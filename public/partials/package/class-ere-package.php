@@ -82,7 +82,7 @@ if ( ! class_exists( 'ERE_Package' ) ) {
 			update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_number_listings', $package_number_listings );
 			update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_number_featured', $package_number_featured );
 			$time = time();
-			$date = gmdate( 'Y-m-d H:i:s', $time );
+			$date = date( 'Y-m-d H:i:s', $time );
 			update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_activate_date', $date );
 			update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_id', $package_id );
 			$package_key = uniqid();
@@ -93,13 +93,11 @@ if ( ! class_exists( 'ERE_Package' ) ) {
 
 			$headers = apply_filters( "ere_contact_mail_header", array( 'Content-Type: text/html; charset=UTF-8' ) );
 			$message = esc_html__( 'Hi there,', 'essential-real-estate' ) . "\r\n\r\n";
-            /* translators: %s: site name */
 			$message .= sprintf( esc_html__( "Your new package on  %s is activated! You should go check it out.", 'essential-real-estate' ), get_option( 'blogname' ) ) . "\r\n\r\n";
 
 			$user       = get_user_by( 'id', $user_id );
 			$user_email = $user->user_email;
 			wp_mail( $user_email,
-                /* translators: %s: site name */
 				sprintf( esc_html__( '[%s] Package Activated', 'essential-real-estate' ), get_option( 'blogname' ) ),
 				$message,
 				$headers );
@@ -107,9 +105,6 @@ if ( ! class_exists( 'ERE_Package' ) ) {
 		}
 
 		public function get_expired_date( $package_id, $package_user_id ) {
-			if (!ere_package_is_visible($package_id)) {
-				return  '';
-			}
 			$package_unlimited_time = get_post_meta( $package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true );
 			if ( $package_unlimited_time == 1 ) {
 				$expired_date = esc_html__( 'Never Expires', 'essential-real-estate' );

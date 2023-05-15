@@ -13,15 +13,14 @@ $location_dropdowns = ere_get_option('location_dropdowns',1);
 $property_location = get_post_meta( $property_data->ID, ERE_METABOX_PREFIX . 'property_location', true );
 $property_map_address = isset($property_location['address']) ? $property_location['address'] : '';
 list( $lat, $long ) =  isset($property_location['location']) && !empty($property_location['location']) ? explode( ',', $property_location['location'] ) : array('', '');
+wp_enqueue_style( 'select2_css');
+wp_enqueue_script('select2_js');
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Location', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-location">
-        <div class="row">
-
-
+    <div class="property-fields property-location row">
         <?php if (!in_array("property_map_address", $hide_property_fields)) {?>
         <div class="col-sm-4">
             <div class="form-group">
@@ -115,17 +114,14 @@ list( $lat, $long ) =  isset($property_location['location']) && !empty($property
             </div>
         </div>
         <?php } ?>
-        </div>
     </div>
+
 </div>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Google Map Location', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-location">
-        <div class="row">
-
-
+    <div class="property-fields property-location row">
         <div class="col-sm-9">
             <div class="map_canvas" id="map" style="height: 300px">
             </div>
@@ -146,7 +142,6 @@ list( $lat, $long ) =  isset($property_location['location']) && !empty($property
                 <a id="reset" href="#"
                    style="display:none;"><?php esc_html_e('Reset Marker', 'essential-real-estate'); ?></a>
             </div>
-        </div>
         </div>
     </div>
 </div>

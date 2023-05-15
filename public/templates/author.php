@@ -9,6 +9,7 @@ get_header('ere');
  * @hooked ere_output_content_wrapper_start - 10 (outputs opening divs for the content)
  */
 do_action( 'ere_before_main_content' );
+wp_print_styles( ERE_PLUGIN_PREFIX . 'single-agent');
 ?>
 <div class="ere-author-wrap ere-agent-single-wrap">
     <div class="ere-author ere-agent-single">

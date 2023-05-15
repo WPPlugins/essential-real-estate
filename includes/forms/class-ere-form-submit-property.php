@@ -69,16 +69,6 @@ if ( ! class_exists( 'ERE_Form_Submit_Property' ) ) {
 		 * Submit step
 		 */
 		public function submit() {
-            if (!is_user_logged_in()) {
-                echo ere_get_template_html('global/access-denied.php', array('type' => 'not_login'));
-                return;
-            }
-
-			if (!ere_is_cap_customer()) {
-				echo ere_get_template_html( 'global/access-denied.php', array( 'type' => 'not_permission' ) );
-				return;
-			}
-
 			ere_get_template( 'property/property-submit.php', array(
 				'form'               => $this->form_name,
 				'property_id'        => $this->get_property_id(),
@@ -101,12 +91,6 @@ if ( ! class_exists( 'ERE_Form_Submit_Property' ) ) {
 
 				return;
 			}
-
-            if (!ere_is_cap_customer()) {
-                echo ere_get_template_html( 'global/access-denied.php', array( 'type' => 'not_permission' ) );
-                return;
-            }
-
 			try {
 				$paid_submission_type = ere_get_option( 'paid_submission_type', 'no' );
 				$payment_page_link    = ere_get_permalink( 'payment' );

@@ -61,35 +61,25 @@ if (!function_exists('ere_get_template_part')) {
 if (!function_exists('ere_get_template')) {
     function ere_get_template($template_name, $args = array(), $template_path = '', $default_path = '')
     {
+        if (!empty($args) && is_array($args)) {
+            extract($args);
+        }
 
         $located = ere_locate_template($template_name, $template_path, $default_path);
 
         if (!file_exists($located)) {
+            _doing_it_wrong(__FUNCTION__, sprintf('<code>%s</code> does not exist.', $located), '2.1');
             return;
         }
 
         // Allow 3rd party plugin filter template file from their plugin.
         $located = apply_filters('ere_get_template', $located, $template_name, $args, $template_path, $default_path);
 
-	    $action_args = array(
-		    'template_name' => $template_name,
-		    'located'       => $located,
-		    'args'          => $args,
-		    'template_path' => $template_path
-	    );
+        do_action('ere_before_template_part', $template_name, $template_path, $located, $args);
 
-	    if ( ! empty( $args ) && is_array( $args ) ) {
-		    if ( isset( $args['action_args'] ) ) {
-			    unset( $args['action_args'] );
-		    }
-		    extract( $args ); // @codingStandardsIgnoreLine
-	    }
+        include($located);
 
-        do_action('ere_before_template_part', $action_args['template_name'],$action_args['template_path'], $action_args['located'] , $action_args['args']);
-
-        include($action_args['located']);
-
-	    do_action('ere_after_template_part', $action_args['template_name'],$action_args['template_path'], $action_args['located'] , $action_args['args']);
+        do_action('ere_after_template_part', $template_name, $template_path, $located, $args);
     }
 }
 /**
@@ -164,19 +154,6 @@ if (!function_exists('ere_is_agent')) {
         }
         return false;
     }
-}
-
-if (!function_exists('ere_is_agent_pending')) {
-	function ere_is_agent_pending() {
-		global $current_user;
-		wp_get_current_user();
-		$user_id = $current_user->ID;
-		$agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
-		if (!empty($agent_id) && (get_post_type($agent_id) == 'agent') && (get_post_status($agent_id) == 'pending')) {
-			return true;
-		}
-		return false;
-	}
 }
 if (!function_exists('ere_allow_submit')){
     function ere_allow_submit(){
@@ -263,7 +240,7 @@ if (!function_exists('ere_get_format_money')) {
 		$billion_text_default=esc_html__('billion', 'essential-real-estate');
 		$billion_text = ere_get_option('billion_text', $billion_text_default);
 
-        $is_rtl = ere_is_rtl();
+		$enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
 
 		$currency_position = ere_get_option('currency_position', 'before');
 
@@ -276,7 +253,7 @@ if (!function_exists('ere_get_format_money')) {
 			'thousand_text' => $thousand_text,
 			'million_text' => $million_text,
 			'billion_text' => $billion_text,
-			'enable_rtl_mode' => $is_rtl,
+			'enable_rtl_mode' => $enable_rtl_mode,
 			'currency_position' => $currency_position
 		));
 		extract($currency_data);
@@ -307,7 +284,7 @@ if (!function_exists('ere_get_format_money')) {
 			{
 				$formatted_price = number_format($money, $decimals, $dec_point, $thousands_sep);
 
-				if ($is_rtl) {
+				if (is_rtl() || ($enable_rtl_mode==1) || isset($_GET['RTL'])) {
 					$formatted_price=' '.$unit_text. ' '. $formatted_price;
 				}
 				else{
@@ -369,8 +346,8 @@ if (!function_exists('ere_get_format_money_search_field')) {
                     $formatted_price=$thousand;
                 }
                 $formatted_price=$formatted_price.' '.$unit_text .' ';
-                $is_rtl = ere_is_rtl();
-                if ($is_rtl) {
+                $enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
+                if (is_rtl() || ($enable_rtl_mode==1) || isset($_GET['RTL'])) {
                     $formatted_price=' '.$unit_text. ' '. $formatted_price;
                 }
                 $currency = ere_get_option('currency_sign', esc_html__('$', 'essential-real-estate'));
@@ -393,42 +370,36 @@ if (!function_exists('ere_get_format_money_search_field')) {
  */
 function ere_get_format_number($number,$decimals = 0)
 {
-    if ($number === '' || $number === null) {
-        return 0;
-    }
+	if ($number === '') {
+		return 0;
+	}
 
-    $dec_point = ere_get_price_decimal_separator();
-    $thousands_sep = ere_get_option('thousand_separator', ',');
+	$number_floor = floor($number);
 
-    // Normalize number: convert decimal separator to dot for PHP processing
-    if (is_string($number)) {
-        $number = str_replace($thousands_sep, '', $number); // remove thousand separators
-        if ($dec_point !== '.') {
-            $number = str_replace($dec_point, '.', $number);
-        }
-    }
-
-    // Ensure numeric
-    if (!is_numeric($number)) {
-        return 0;
-    }
+	$dec_point = ere_get_price_decimal_separator();
+	$thousands_sep = ere_get_option('thousand_separator', ',');
+	$number_floor =  number_format($number_floor, $decimals, $dec_point, $thousands_sep);
 
 
-    $number = (float) $number;
-    $number_floor = floor($number);
-    $number_floor = number_format($number_floor, $decimals, $dec_point, $thousands_sep);
-    // Extract decimal part from original float
-    $number_decimal = $number - floor($number);
-    if ($number_decimal > 0) {
-        $number_decimal = rtrim(substr(number_format($number_decimal, 10, '.', ''), 2), '0');
-    } else {
-        $number_decimal = '';
-    }
+	$number_decimal = $number . '';
+	$number_decimal_index = strpos($number_decimal, $dec_point);
 
-    return $number_decimal === ''
-        ? $number_floor
-        : $number_floor . $dec_point . $number_decimal;
+	if ($number_decimal_index !== false) {
+		$number_decimal = substr($number_decimal, $number_decimal_index + 1);
+		if ($number_decimal !== '') {
+			for ($i = strlen($number_decimal) - 1; $i >= 0; $i--) {
+				if ($number_decimal[$i] !== '0') {
+					break;
+				}
+			}
+			$number_decimal = substr($number_decimal, 0, $i+1);
+		}
+	}
+	else {
+		$number_decimal = '';
+	}
 
+	return $number_decimal === '' ? $number_floor : $number_floor . $dec_point . $number_decimal;
 }
 /**
  * Image resize by url
@@ -436,6 +407,7 @@ function ere_get_format_number($number,$decimals = 0)
 if (!function_exists('ere_image_resize_url')) {
     function ere_image_resize_url($url, $width = NULL, $height = NULL, $crop = true, $retina = false)
     {
+
         global $wpdb;
 
         if (empty($url))
@@ -457,14 +429,11 @@ if (!function_exists('ere_image_resize_url')) {
         $retina = $retina ? ($retina === true ? 2 : $retina) : 1;
 
         // Get the image file path
-        $file_path = wp_parse_url($url);
-
+        $file_path = parse_url($url);
         $file_path = sanitize_text_field($_SERVER['DOCUMENT_ROOT']) . $file_path['path'];
-        $wp_upload_dir = wp_upload_dir();
-        $wp_upload_folder = $wp_upload_dir['basedir'];
-
+        $wp_upload_folder = wp_upload_dir();
+        $wp_upload_folder = $wp_upload_folder['basedir'];
         $file_path = explode('/uploads/', $file_path);
-
         if (is_array($file_path)) {
             if (count($file_path) > 1) {
                 $file_path = $wp_upload_folder . '/' . $file_path[1];
@@ -478,10 +447,9 @@ if (!function_exists('ere_image_resize_url')) {
         // Check for Multisite
         if (is_multisite()) {
             global $blog_id;
-            $file_path = str_replace("/sites/{$blog_id}/sites/{$blog_id}/", "/sites/{$blog_id}/", $file_path);
-            $wp_upload_dir = wp_get_upload_dir();
+            $blog_details = get_blog_details($blog_id);
+            $file_path = str_replace($blog_details->path . 'files/', '/wp-content/blogs.dir/' . $blog_id . '/files/', $file_path);
         }
-
 
         // Destination width and height variables
         $dest_width = $width * $retina;
@@ -500,42 +468,27 @@ if (!function_exists('ere_image_resize_url')) {
             return new WP_Error('bmp_mime_type', esc_html__('Image is BMP. Please use either JPG or PNG.', 'essential-real-estate'), $url);
         }
 
+        // Suffix applied to filename
+        $suffix = "{$dest_width}x{$dest_height}";
 
 	    $file_name = "{$name}-{$suffix}.{$ext}";
 	    $file_name = sanitize_file_name($file_name);
 
         // Get the destination file name
         $dest_file_name = "{$dir}/{$file_name}";
+
         if (!file_exists($dest_file_name)) {
 
             /*
              *  Bail if this image isn't in the Media Library.
              *  We only want to resize Media Library images, so we can be sure they get deleted correctly when appropriate.
              */
-            $attachment = $wpdb->get_row(
-                $wpdb->prepare(
-                    "SELECT ID as post_id FROM $wpdb->posts WHERE guid = %s",
-                    $url
-                )
-            );
-            if (!$attachment) {
-                $relative_file_path = str_replace($wp_upload_dir['baseurl'] . '/', '', $url);
-                $attachment = $wpdb->get_row(
-                    $wpdb->prepare(
-                        "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s",
-                        $relative_file_path
-                    )
-                );
-            }
-
-            if ($attachment) {
-                $attachment_id = $attachment->post_id;
-            } else {
+            $query = $wpdb->prepare("SELECT * FROM $wpdb->posts WHERE guid='%s'", $url);
+            $get_attachment = $wpdb->get_results($query);
+            if (!$get_attachment)
                 return array('url' => $url, 'width' => $width, 'height' => $height);
-            }
 
-
-            // Load WordPress Image Editor
+            // Load Wordpress Image Editor
             $editor = wp_get_image_editor($file_path);
             if (is_wp_error($editor))
                 return array('url' => $url, 'width' => $width, 'height' => $height);
@@ -586,10 +539,10 @@ if (!function_exists('ere_image_resize_url')) {
 	            $resized_type = $saved['mime-type'];
 
 	            // Add the resized dimensions to original image metadata (so we can delete our resized images when the original image is delete from the Media Library)
-	            $metadata = wp_get_attachment_metadata($attachment_id);
+	            $metadata = wp_get_attachment_metadata($get_attachment[0]->ID);
 	            if (isset($metadata['image_meta'])) {
 		            $metadata['image_meta']['resized_images'][] = $resized_width . 'x' . $resized_height;
-		            wp_update_attachment_metadata($attachment_id, $metadata);
+		            wp_update_attachment_metadata($get_attachment[0]->ID, $metadata);
 	            }
 
 	            // Create the image array
@@ -663,7 +616,7 @@ if (!function_exists('ere_delete_resized_images')) {
             $file = $upload_dir . '/' . $pathinfo['dirname'] . '/' . $pathinfo['filename'] . '-' . $dims . '.' . $pathinfo['extension'];
 
             // Delete the resized image
-            wp_delete_file($file);
+            @unlink($file);
         }
     }
 }
@@ -1362,15 +1315,15 @@ if (!function_exists('ere_get_measurement_units')) {
     {
         $measurement_units = ere_get_option('measurement_units', 'SqFt');
         if ($measurement_units == 'custom') {
-            $measurement_units = ere_get_option('custom_measurement_units', 'SqFt');
+            return ere_get_option('custom_measurement_units', 'SqFt');
         }
         else
         {
 	        if ($measurement_units === 'm2') {
 		        $measurement_units = 'm<sup>2</sup>';
 	        }
+            return $measurement_units;
         }
-        return apply_filters('ere_get_measurement_units', $measurement_units);
     }
 }
 if (!function_exists('ere_get_measurement_units_land_area')) {
@@ -1382,16 +1335,15 @@ if (!function_exists('ere_get_measurement_units_land_area')) {
             $measurement_units = ere_get_measurement_units();
         }
         if ($measurement_units == 'custom') {
-	        $measurement_units = ere_get_option('custom_measurement_units_land_area', 'SqFt');
+            return ere_get_option('custom_measurement_units_land_area', 'SqFt');
         }
         else
         {
 	        if ($measurement_units === 'm2') {
 		        $measurement_units = 'm<sup>2</sup>';
 	        }
+            return $measurement_units;
         }
-
-	    return apply_filters('ere_get_measurement_units_land_area', $measurement_units);
     }
 }
 if (!function_exists('ere_render_additional_fields')) {
@@ -1550,28 +1502,6 @@ if (!function_exists('ere_get_search_form_fields_config')) {
 	}
 }
 
-function ere_get_search_form_fields_config_default() {
-    return apply_filters('ere_search_form_fields_config_default',array(
-        'property_status',
-        'property_type',
-        'property_title',
-        'property_address',
-        'property_country',
-        'property_state',
-        'property_city',
-        'property_neighborhood',
-        'property_bedrooms',
-        'property_bathrooms',
-        'property_price',
-        'property_size',
-        'property_land',
-        'property_label',
-        'property_garage',
-        'property_identity',
-        'property_feature'
-    ));
-}
-
 
 
 if ( ! function_exists('ere_server_protocol') ) {
@@ -1588,7 +1518,6 @@ if ( ! function_exists('ere_get_comment_time') ) {
     function ere_get_comment_time($comment_id = 0)
     {
         return sprintf(
-            /* translators: %s: human time diff  */
             _x('%s ago', 'Human-readable time', 'essential-real-estate'),
             human_time_diff(
                 get_comment_date('U', $comment_id),
@@ -1631,120 +1560,6 @@ if (!function_exists('ere_sanitize_filter_post_kses')) {
 		} else {
 			return is_scalar( $var ) ? wp_filter_post_kses( wp_unslash($var) ) : $var;
 		}
-	}
-}
-
-if ( ! function_exists( 'ere_user_content_allowed_html' ) ) {
-	/**
-	 * Allowed HTML for content submitted by front-end users (property description, custom textarea fields, reviews...).
-	 *
-	 * Same as the post allow-list, but without data-* attributes: plugin/theme scripts read their
-	 * configuration from data-* attributes (data-plugin-options, data-options...), so user content
-	 * must never be able to provide them.
-	 *
-	 * @since 5.3.8
-	 * @return array
-	 */
-	function ere_user_content_allowed_html() {
-		$allowed = wp_kses_allowed_html( 'post' );
-		foreach ( $allowed as $tag => $attributes ) {
-			if ( is_array( $attributes ) ) {
-				unset( $allowed[ $tag ]['data-*'] );
-				foreach ( array_keys( $attributes ) as $attribute ) {
-					if ( 0 === strpos( strtolower( $attribute ), 'data-' ) ) {
-						unset( $allowed[ $tag ][ $attribute ] );
-					}
-				}
-			}
-		}
-
-		return apply_filters( 'ere_user_content_allowed_html', $allowed );
-	}
-}
-
-if ( ! function_exists( 'ere_strip_reserved_classes' ) ) {
-	/**
-	 * Remove class names that plugin/theme scripts use as JavaScript hooks
-	 * (ere__owl-carousel, ere__start-rating, g5plus__owl-carousel, owl-*...) from already KSES-filtered HTML.
-	 *
-	 * @since 5.3.8
-	 * @param string $html Unslashed HTML that already went through wp_kses().
-	 * @return string
-	 */
-	function ere_strip_reserved_classes( $html ) {
-		if ( ! is_string( $html ) || false === stripos( $html, 'class' ) ) {
-			return $html;
-		}
-		$pattern = apply_filters( 'ere_user_content_reserved_class_pattern', '/^(ere__|ere-|g5plus__|owl-)/i' );
-
-		// After wp_kses() a tag never contains ">" and class values are always quoted.
-		return preg_replace_callback( '/<[a-z][^>]*>/i', function ( $tag ) use ( $pattern ) {
-			return preg_replace_callback( '/(\sclass\s*=\s*)(?:"([^"]*)"|\'([^\']*)\')/i', function ( $match ) use ( $pattern ) {
-				$value   = isset( $match[3] ) ? $match[3] : $match[2];
-				$classes = preg_split( '/\s+/', trim( $value ), -1, PREG_SPLIT_NO_EMPTY );
-				$keep    = array();
-				foreach ( $classes as $class ) {
-					if ( ! preg_match( $pattern, $class ) ) {
-						$keep[] = $class;
-					}
-				}
-
-				return $match[1] . '"' . str_replace( '"', '&quot;', implode( ' ', $keep ) ) . '"';
-			}, $tag[0] );
-		}, $html );
-	}
-}
-
-if ( ! function_exists( 'ere_kses_user_content' ) ) {
-	/**
-	 * Sanitize HTML submitted by front-end users. Input and output are unslashed.
-	 *
-	 * @since 5.3.8
-	 * @param string $content
-	 * @return string
-	 */
-	function ere_kses_user_content( $content ) {
-		if ( ! is_scalar( $content ) ) {
-			return '';
-		}
-		$content = wp_kses( (string) $content, ere_user_content_allowed_html() );
-
-		return ere_strip_reserved_classes( $content );
-	}
-}
-
-if ( ! function_exists( 'ere_filter_user_content_kses' ) ) {
-	/**
-	 * Drop-in replacement of wp_filter_post_kses() for front-end user content:
-	 * expects slashed data and returns slashed data.
-	 *
-	 * @since 5.3.8
-	 * @param string $data
-	 * @return string
-	 */
-	function ere_filter_user_content_kses( $data ) {
-		if ( ! is_scalar( $data ) ) {
-			return '';
-		}
-
-		return wp_slash( ere_kses_user_content( wp_unslash( $data ) ) );
-	}
-}
-
-if ( ! function_exists( 'ere_sanitize_filter_user_content_kses' ) ) {
-	/**
-	 * Recursive version of ere_filter_user_content_kses(), same behavior as ere_sanitize_filter_post_kses().
-	 *
-	 * @since 5.3.8
-	 * @param mixed $var
-	 * @return mixed
-	 */
-	function ere_sanitize_filter_user_content_kses( $var ) {
-		if ( is_array( $var ) ) {
-			return array_map( 'ere_sanitize_filter_user_content_kses', $var );
-		}
-
-		return is_scalar( $var ) ? ere_filter_user_content_kses( wp_unslash( $var ) ) : $var;
 	}
 }
 
@@ -1866,7 +1681,7 @@ if (!function_exists('ere_render_html_attr')) {
                 echo esc_attr($k) . '="'. ($v ? 'true' : 'false') . '" ';
             }
 		    else {
-                echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : wp_json_encode($v)) . '" ';
+                echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
             }
 		}
 	}
@@ -1879,7 +1694,7 @@ if (!function_exists('ere_render_attr_iff')) {
                 echo esc_attr($attr) . '="' . ($value ? 'true' : 'false') . '"';
             }
             else {
-                echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : wp_json_encode($value)) . '"';
+                echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
             }
 		}
 	}
@@ -1895,70 +1710,4 @@ if (!function_exists('ere_render_js_array')) {
 		}
 		echo ']';
 	}
-}
-
-function ere_get_google_map_skins() {
-    return apply_filters( 'ere_google_map_skins', array(
-        ''  => _x( 'Default', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin1'  => _x( 'Vanilla', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin2'  => _x( 'Midnight', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin3'  => _x( 'Grayscale', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin4'  => _x( 'Blue Water', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin5'  => _x( 'Nature', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin6'  => _x( 'Light', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin7'  => _x( 'Teal', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin8'  => _x( 'Iceberg', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin9'  => _x( 'Violet', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin10' => _x( 'Ocean', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin11' => _x( 'Dark', 'Google Maps Skin', 'essential-real-estate' ),
-        'skin12' => _x( 'Standard', 'Google Maps Skin', 'essential-real-estate' ),
-        'custom' => _x( 'Custom', 'Google Maps Skin', 'essential-real-estate' )
-    ) );
-}
-
-function ere_get_google_map_autocomplete_types() {
-    return apply_filters( 'ere_google_map_autocomplete_types', array(
-        'geocode'       => esc_html__( 'Geocode', 'essential-real-estate' ),
-        'address'       => esc_html__( 'Address', 'essential-real-estate' ),
-        'establishment' => esc_html__( 'Establishment', 'essential-real-estate' ),
-        '(regions)'     => esc_html__( 'Regions', 'essential-real-estate' ),
-        '(cities)'      => esc_html__( 'Cities', 'essential-real-estate' )
-    ) );
-}
-
-
-function ere_get_property_form_section_config()
-{
-    return array(
-        'title_des' => esc_html__( 'Title & Description', 'essential-real-estate' ),
-        'location'  => esc_html__( 'Property Location', 'essential-real-estate' ),
-        'type'      => esc_html__( 'Property Type', 'essential-real-estate' ),
-        'price'     => esc_html__( 'Property Price', 'essential-real-estate' ),
-        'features'  => esc_html__( 'Property Features', 'essential-real-estate' ),
-        'details'   => esc_html__( 'Property Details', 'essential-real-estate' ),
-        'media'     => esc_html__( 'Property Media', 'essential-real-estate' ),
-        'floors'    => esc_html__( 'Floor Plans', 'essential-real-estate' ),
-        'contact'   => esc_html__( 'Contact Information', 'essential-real-estate' ),
-    );
-}
-
-function ere_get_property_form_section_config_default()
-{
-    return array(
-        'title_des',
-        'location',
-        'type',
-        'price',
-        'features',
-        'details',
-        'media',
-        'floors',
-        'contact'
-    );
-}
-
-function ere_is_rtl()
-{
-    $enable_rtl_mode = ere_get_option('enable_rtl_mode', 0);
-    return is_rtl() || ($enable_rtl_mode == 1) || isset($_GET['RTL']);
 }

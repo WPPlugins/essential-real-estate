@@ -485,7 +485,7 @@
                             'property_id': property_id,
                             'attachment_id': attachment_id,
                             'type': 'gallery',
-                            'removeNonce': $this.data('nonce')
+                            'removeNonce': upload_nonce
                         },
                         success: function (response) {
                             if (response.success) {
@@ -552,7 +552,7 @@
                             'property_id': property_id,
                             'attachment_id': attachment_id,
                             'type': 'attachments',
-                            'removeNonce': $this.data('nonce')
+                            'removeNonce': upload_nonce
                         },
                         success: function (response) {
                             if (response.success) {
@@ -637,8 +637,8 @@
                             '<figure class="media-thumb">' +
                             '<img src="' + response.url + '"/>' +
                             '<div class="media-item-actions">' +
-                            '<a class="icon icon-delete" data-property-id="0" data-nonce="' + response.delete_nonce + '" data-attachment-id="' + response.attachment_id + '" href="javascript:;"><i class="fa fa-trash-o"></i></a>' +
-                            '<a class="icon icon-featured" data-property-id="0" data-attachment-id="' + response.attachment_id + '" href="javascript:;"><i class="fa fa-star-o"></i></a>' +
+                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-featured" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-star-o"></i></a>' +
                             '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
@@ -716,7 +716,7 @@
                             '<img src="' + response.thumb_url + '"/>' +
                             '<a href="'+ response.url +'">' + response.file_name + '</a>'+
                             '<div class="media-item-actions">' +
-                            '<a class="icon icon-delete" data-nonce="' + response.delete_nonce + '" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
                             '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
@@ -770,9 +770,8 @@
                         $('.ere_image_360_url').val(response.full_image);
                         $('.ere_image_360_id').val(response.attachment_id);
                         var plugin_url = $('#ere_property_image_360_view').attr('data-plugin-url');
-                        var _iframe = $('<iframe width="100%" height="200" scrolling="no" allowfullscreen></iframe>')
-                            .attr('src', plugin_url + 'public/assets/packages/vr-view/index.html?image=' + encodeURIComponent(response.full_image));
-                        $('#ere_property_image_360_view').empty().append(_iframe);
+                        var _iframe = '<iframe width="100%" height="200" scrolling="no" allowfullscreen src="' + plugin_url + 'public/assets/packages/vr-view/index.html?image=' + response.full_image + '"></iframe>';
+                        $('#ere_property_image_360_view').html(_iframe);
                     }
                 });
             };

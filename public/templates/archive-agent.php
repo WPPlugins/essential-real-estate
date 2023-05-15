@@ -84,20 +84,20 @@ $args = apply_filters('ere_agent_archive_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 $wrapper_classes = implode(' ', array_filter($wrapper_classes));
+
+$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+wp_print_styles( ERE_PLUGIN_PREFIX . 'agent');
+wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-agent');
+
+$min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
+wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-agent', ERE_PLUGIN_URL . 'public/assets/js/agent/ere-archive-agent' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
     <div class="ere-archive-agent-wrap">
         <?php do_action('ere_archive_agent_before_main_content');?>
         <div class="ere-archive-agent">
-            <div class="above-archive-agent ere__archive-agent-above">
-                <?php
-                /**
-                 * Hook: ere_before_archive_agent.
-                 *
-                 * @hooked ere_template_archive_agent_heading - 5
-                 * @hooked ere_template_archive_agent_action - 15
-                 */
-                do_action('ere_before_archive_agent', $total_post);
-                ?>
+            <div class="above-archive-agent mg-bottom-60 sm-mg-bottom-40">
+                <?php do_action('ere_archive_agent_heading', $total_post); ?>
+                <?php do_action('ere_archive_agent_action', $keyword); ?>
             </div>
             <?php if ($data->have_posts()): ?>
                 <div class="<?php echo esc_attr($wrapper_classes) ?>">
@@ -110,7 +110,7 @@ $wrapper_classes = implode(' ', array_filter($wrapper_classes));
                     <?php endwhile; ?>
                 </div>
             <?php else: ?>
-                <?php ere_get_template('loop/content-none.php'); ?>
+                <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
                 <?php
             endif; ?>
             <div class="clearfix"></div>

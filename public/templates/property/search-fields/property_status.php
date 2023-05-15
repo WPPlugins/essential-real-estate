@@ -1,11 +1,15 @@
 <?php
+/**
+ * Created by G5Theme.
+ * User: trungpq
+ * Date: 7/15/2017
+ * Time: 11:20 PM
+ * @var $css_class_field
+ * @var $request_status
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-/**
- * @var $css_class_field
- */
-$request_status = isset($_GET['status']) ? ere_clean(wp_unslash($_GET['status']))  : '';
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <select name="status" title="<?php esc_attr_e('Property Status', 'essential-real-estate') ?>"

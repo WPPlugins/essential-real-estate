@@ -37,13 +37,13 @@ if (!class_exists('GSF_Field_Slider')) {
 				<?php if ($is_range): ?>
 					<input data-field-control="" class="gsf-slider-from" type="text" pattern="(-)?[0-9]*"
 					       name="<?php $this->theInputName(); ?>[from]" value="<?php echo esc_attr($field_value['from']); ?>"/>
-					<div class="gsf-slider-place" data-options="<?php echo esc_attr(wp_json_encode($option)); ?>"></div>
+					<div class="gsf-slider-place" data-options="<?php echo esc_attr(json_encode($option)); ?>"></div>
 					<input data-field-control="" class="gsf-slider-to" type="text" pattern="(-)?[0-9]*"
 					       name="<?php $this->theInputName(); ?>[to]" value="<?php echo esc_attr($field_value['to']); ?>"/>
 				<?php else: ?>
 					<input data-field-control="" class="gsf-slider" type="text" pattern="(-)?[0-9]*"
 					       name="<?php $this->theInputName(); ?>" value="<?php echo esc_attr($field_value); ?>"/>
-					<div class="gsf-slider-place" data-options="<?php echo esc_attr(wp_json_encode($option)); ?>"></div>
+					<div class="gsf-slider-place" data-options="<?php echo esc_attr(json_encode($option)); ?>"></div>
 				<?php endif;?>
 			</div>
 		<?php

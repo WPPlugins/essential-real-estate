@@ -15,7 +15,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
     <div class="col-md-6 col-sm-12">
         <div class="ere-payment-for panel panel-default">
             <div class="ere-package-title panel-heading"><?php esc_html_e('Choose Option', 'essential-real-estate'); ?></div>
-            <ul class="list-group p-0">
+            <ul class="list-group">
                 <li class="list-group-item">
             <span
                 class="badge"><?php echo wp_kses_post(ere_get_format_money($price_per_listing)); ?></span>
@@ -38,8 +38,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                 <li class="list-group-item list-group-item-info">
                     <?php
                     $number_expire_days=ere_get_option('number_expire_days',0);
-                    /* translators: %s: Number expire days. */
-                    echo wp_kses_post(sprintf( _n( 'Note: Number expire days: <strong>%s day</strong>', 'Note: Number expire days: <strong>%s days</strong>', $number_expire_days, 'essential-real-estate' ), $number_expire_days ));
+                    printf( _n( 'Note: Number expire days: <strong>%s day</strong>', 'Note: Number expire days: <strong>%s days</strong>', $number_expire_days, 'essential-real-estate' ), $number_expire_days );
                     ?>
                 </li>
                 <?php endif;?>
@@ -91,7 +90,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo esc_attr($property_id); ?>">
 
-        <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php /* translators: %s: link terms & conditions of page . */ echo wp_kses_post(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'),get_permalink($terms_conditions))); ?></p>
+        <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php echo wp_kses_post(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'),get_permalink($terms_conditions))); ?></p>
         <button id="ere_payment_listing" type="button"
                 class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>
     </div>

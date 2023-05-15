@@ -36,7 +36,7 @@ if (!class_exists('GSF_Field_Select_Ajax')) {
                         data-drag="true"
                         class="gsf-select-ajax repositories"
                         name="<?php $this->theInputName(); ?><?php echo esc_attr($multiple ? '[]' : ''); ?>"
-                        data-value="<?php echo esc_attr(is_array($field_value) ? wp_json_encode($field_value) : $field_value) ?>"
+                        data-value="<?php echo esc_attr(is_array($field_value) ? json_encode($field_value) : $field_value) ?>"
                         placeholder="<?php echo esc_attr($place_holder); ?>"
                         data-source="<?php echo esc_attr($post_type); ?>"
                         <?php GSF()->helper()->render_attr_iff($multiple, 'multiple', 'multiple'); ?>>

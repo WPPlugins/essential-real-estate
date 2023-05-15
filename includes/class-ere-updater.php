@@ -177,7 +177,8 @@ if (!class_exists('ERE_Updater')) {
 						$property_rating[3] = 0;
 						$property_rating[4] = 0;
 						$property_rating[5] = 0;
-						$get_comments = $wpdb->get_results($wpdb->prepare("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = %d AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID AND comment.comment_approved = 1",$post_id));
+						$comments_query = $wpdb->prepare("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = %d AND meta.meta_key = 'property_rating' AND meta.comment_id = comment.comment_ID AND comment.comment_approved = 1",$post_id);
+						$get_comments = $wpdb->get_results($comments_query);
 						if (!is_null($get_comments)) {
 							foreach ($get_comments as $comment) {
 								$property_rating[$comment->meta_value]++;

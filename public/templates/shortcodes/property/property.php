@@ -29,7 +29,7 @@ extract(shortcode_atts(array(
     'items_xs' => '1',
     'items_mb' => '1',
     'view_all_link' => '',
-    'image_size' => ere_get_loop_property_image_size_default(),
+    'image_size' => '330x180',
     'show_paging' => '',
     'include_heading' => '',
     'heading_sub_title' => '',
@@ -46,12 +46,11 @@ extract(shortcode_atts(array(
     'el_class' => ''
 ), $atts));
 $property_item_class = array('ere-item-wrap property-item');
-$property_content_classes = array('property-content');
+$property_content_class = array('property-content');
 $property_content_attributes = array();
 $wrapper_attributes = array();
 $wrapper_classes = array(
-    'ere-property',
-    'clearfix',
+    'ere-property clearfix',
     $layout_style,
     $el_class
 );
@@ -60,16 +59,12 @@ if ($layout_style == 'property-zigzac' || $layout_style == 'property-list') {
     $columns_gap = 'col-gap-0';
 }
 if ($layout_style == 'property-carousel') {
-    $property_content_classes[] = 'owl-carousel ere__owl-carousel';
+    $property_content_class[] = 'owl-carousel manual';
     if ($nav) {
-	    if (in_array($nav_position, array('top-right','bottom-center'))) {
-            $property_content_classes[] = 'owl-nav-size-sm';
-	    }
         if (!$move_nav && !empty($nav_position)) {
-            $property_content_classes[] = 'owl-nav-' . $nav_position;
+            $property_content_class[] = 'owl-nav-' . $nav_position;
         } elseif ($move_nav) {
-            $property_content_classes[] = 'owl-nav-top-right';
-            $property_content_classes[] = 'owl-nav-size-sm';
+            $property_content_class[] = 'owl-nav-top-right';
             $wrapper_classes[] = 'owl-move-nav-par-with-heading';
         }
     }
@@ -118,7 +113,7 @@ if ($layout_style == 'property-carousel') {
 
     $property_content_attributes['data-plugin-options'] = $owl_attributes;
 } else {
-    $property_content_classes[] = $columns_gap;
+    $wrapper_classes[] = $columns_gap;
     if ($columns_gap == 'col-gap-30') {
         $property_item_class[] = 'mg-bottom-30';
     } elseif ($columns_gap == 'col-gap-20') {
@@ -126,9 +121,9 @@ if ($layout_style == 'property-carousel') {
     } elseif ($columns_gap == 'col-gap-10') {
         $property_item_class[] = 'mg-bottom-10';
     }
-    $property_content_classes[] = 'clearfix';
+
     if ($layout_style == 'property-grid') {
-        $property_content_classes[] = 'columns-' . $columns . ' columns-md-' . $items_md . ' columns-sm-' . $items_sm . ' columns-xs-' . $items_xs . ' columns-mb-' . $items_mb;
+        $property_content_class[] = 'columns-' . $columns . ' columns-md-' . $items_md . ' columns-sm-' . $items_sm . ' columns-xs-' . $items_xs . ' columns-mb-' . $items_mb;
     }
     if ($layout_style == 'property-list') {
         //$image_size = '330x180';
@@ -136,7 +131,7 @@ if ($layout_style == 'property-carousel') {
     }
     if ($layout_style == 'property-zigzac') {
         //$image_size = '290x270';
-        $property_content_classes[] = 'columns-2 columns-md-2 columns-sm-1';
+        $property_content_class[] = 'columns-2 columns-md-2 columns-sm-1';
     }
 }
 
@@ -144,77 +139,191 @@ if (!empty($view_all_link)) {
     $wrapper_attributes['data-view-all-link'] = $view_all_link;
 }
 
-$_atts =  array(
-    'item_amount' => ($item_amount > 0) ? $item_amount : -1,
+$args = array(
+    'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
+    'post_type' => 'property',
     'paged' => $paged,
-    'author_id' => $author_id,
-    'agent_id' => $agent_id,
-    'featured' => $property_featured
+    'post_status' => 'publish',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
 );
+$featured_toplist = ere_get_option('featured_toplist', 1);
+if($featured_toplist!=0)
+{
+    /*$args['orderby'] = array(
+        'menu_order'=>'ASC',
+        'meta_value_num' => 'DESC',
+        'date' => 'DESC',
+    );
+    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
+	$args['ere_orderby_featured'] = true;
+}
+if (!empty($property_type) || !empty($property_status) || !empty($property_feature) || !empty($property_city)
+    || !empty($property_state) || !empty($property_neighborhood) || !empty($property_label)
+) {
+    $args['tax_query'] = array();
+    if (!empty($property_type)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-type',
+            'field' => 'slug',
+            'terms' => explode(',', $property_type),
+            'operator' => 'IN'
+        );
+    }
+    if (!empty($property_status)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-status',
+            'field' => 'slug',
+            'terms' => explode(',', $property_status),
+            'operator' => 'IN'
+        );
+    }
+    if (!empty($property_feature)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-feature',
+            'field' => 'slug',
+            'terms' => explode(',', $property_feature),
+            'operator' => 'IN'
+        );
+    }
+    if (!empty($property_city)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-city',
+            'field' => 'slug',
+            'terms' => explode(',', $property_city),
+            'operator' => 'IN'
+        );
+    }
+    if (!empty($property_state)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-state',
+            'field' => 'slug',
+            'terms' => explode(',', $property_state),
+            'operator' => 'IN'
+        );
+    }
+    if (!empty($property_neighborhood)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-neighborhood',
+            'field' => 'slug',
+            'terms' => explode(',', $property_neighborhood),
+            'operator' => 'IN'
+        );
+    }
+    if (!empty($property_label)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'property-label',
+            'field' => 'slug',
+            'terms' => explode(',', $property_label),
+            'operator' => 'IN'
+        );
+    }
+}
+$args['meta_query'] = array();
+if (!empty($author_id) && !empty($agent_id)) {
+    $args['meta_query'] = array(
+        'relation' => 'OR',
+        array(
+            'key' => ERE_METABOX_PREFIX . 'property_agent',
+            'value' => explode(',', $agent_id),
+            'compare' => 'IN'
+        ),
+        array(
+            'key' => ERE_METABOX_PREFIX . 'property_author',
+            'value' => explode(',', $author_id),
+            'compare' => 'IN'
+        )
+    );
+} else {
+    if (!empty($author_id)) {
+        $args['author'] = $author_id;
+    } else if (!empty($agent_id)) {
+        $args['meta_query'] = array(
+            array(
+                'key' => ERE_METABOX_PREFIX . 'property_agent',
+                'value' => explode(',', $agent_id),
+                'compare' => 'IN'
+            )
+        );
+    }
+}
 
-if (!empty($property_type)) {
-    $_atts['type'] = explode(',', $property_type);
+if ($property_featured == 'true') {
+    $args['meta_query'][] = array(
+        'key' => ERE_METABOX_PREFIX . 'property_featured',
+        'value' => true,
+        'compare' => '=',
+    );
 }
-if (!empty($property_status)) {
-    $_atts['status'] = explode(',', $property_status);
-}
-if (!empty($property_feature)) {
-    $_atts['features'] = explode(',', $property_feature);
-}
-
-if (!empty($property_city)) {
-    $_atts['city'] = explode(',', $property_city);
-}
-if (!empty($property_state)) {
-    $_atts['state'] = explode(',', $property_state);
-}
-if (!empty($property_neighborhood)) {
-    $_atts['neighborhood'] = explode(',', $property_neighborhood);
-}
-
-if (!empty($property_label)) {
-    $_atts['label'] = explode(',', $property_label);
-}
-
-$args = ere_get_property_query_args($_atts);
 $args = apply_filters('ere_shortcodes_property_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
-$property_content_class = join(' ', apply_filters('ere_shortcodes_property_content_classes',$property_content_classes,$atts));
-$wrapper_class = join(' ', apply_filters('ere_shortcodes_property_wrapper_classes',$wrapper_classes,$atts));
+$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
+wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property');
+$min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
+wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
 <div class="ere-property-wrap">
-    <div class="<?php echo esc_attr($wrapper_class)  ?>" <?php ere_render_html_attr($wrapper_attributes); ?>>
-        <?php if ($include_heading) : ?>
+    <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>" <?php ere_render_html_attr($wrapper_attributes); ?>>
+        <?php if ($include_heading) :
+            $heading_class='';
+            ?>
         <div class="container">
-            <?php ere_template_heading(array(
-                'heading_title' => $heading_title,
-                'heading_sub_title' => $heading_sub_title,
-            )) ?>
+            <div class="ere-heading ere-item-wrap <?php echo esc_attr($heading_class); ?>">
+                <?php if (!empty($heading_title)): ?>
+                    <h2><?php echo esc_html($heading_title); ?></h2>
+                <?php endif; ?>
+                <?php if (!empty($heading_sub_title)): ?>
+                    <p><?php echo esc_html($heading_sub_title); ?></p>
+                <?php endif; ?>
+            </div>
         </div>
         <?php endif; ?>
         <?php if ($layout_style == 'property-carousel'): ?>
-        <div class="<?php echo esc_attr($property_content_class)  ?>" data-section-id="<?php echo esc_attr(uniqid()) ; ?>"
+        <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>" data-section-id="<?php echo esc_attr(uniqid()) ; ?>"
              data-callback="owl_callback" <?php ere_render_html_attr($property_content_attributes); ?>>
             <?php else: ?>
-            <div class="<?php echo esc_attr($property_content_class)  ?>">
+            <div class="<?php echo esc_attr(join(' ', $property_content_class))  ?>">
                 <?php endif; ?>
                 <?php if ($data->have_posts()) :
+                    $index = 0;
                     while ($data->have_posts()): $data->the_post();
+                        $property_avatar_class = array();
+                        $property_item_content_class = array();
+                        if ($layout_style == 'property-zigzac') {
+                            if (($index + 1) % 4 == 0) {
+                                $property_avatar_class[] = 'col-md-push-6 col-sm-push-6';
+                                $property_item_content_class[] = 'col-md-pull-6 col-sm-pull-6';
+                            }
+                            if (($index + 2) % 4 == 0) {
+                                $property_avatar_class[] = 'col-md-push-6';
+                                $property_item_content_class[] = 'col-md-pull-6';
+                            }
+                            if (($index + 3) % 4 == 0) {
+                                $property_avatar_class[] = 'col-md-push-0 col-sm-push-6';
+                                $property_item_content_class[] = 'col-md-pull-0 col-sm-pull-6';
+                            }
+                        }
 	                    ere_get_template('content-property.php', array(
 		                    'custom_property_image_size' => $image_size,
 		                    'property_item_class' => $property_item_class,
+		                    'property_image_class' => $property_avatar_class,
+		                    'property_item_content_class' => $property_item_content_class
 	                    ));
+	                    $index++;
                         ?>
                     <?php endwhile;
                 else: if (empty($agent_id) && empty($author_id)): ?>
-                    <?php ere_get_template('loop/content-none.php'); ?>
+                    <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
                 <?php endif; ?>
                 <?php endif; ?>
                 <?php if ($layout_style == 'property-carousel'): ?>
             </div>
             <?php else: ?>
         </div>
+        <div class="clearfix"></div>
     <?php endif; ?>
         <?php if (!empty($view_all_link)): ?>
             <div class="view-all-link">
@@ -225,7 +334,7 @@ $wrapper_class = join(' ', apply_filters('ere_shortcodes_property_wrapper_classe
         <?php
         if ($show_paging == 'true') { ?>
             <div class="property-paging-wrap"
-                 data-admin-url="<?php echo esc_url(wp_nonce_url( ERE_AJAX_URL, 'ere_property_paging_ajax_action', 'ere_property_paging_ajax_nonce' ))   ?>"
+                 data-admin-url="<?php echo wp_nonce_url( ERE_AJAX_URL, 'ere_property_paging_ajax_action', 'ere_property_paging_ajax_nonce' )  ?>"
                  data-layout="<?php echo esc_attr($layout_style); ?>"
                  data-items-amount="<?php echo esc_attr($item_amount); ?>"
                  data-columns="<?php echo esc_attr($columns); ?>"

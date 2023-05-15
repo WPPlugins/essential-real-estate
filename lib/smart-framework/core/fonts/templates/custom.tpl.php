@@ -7,7 +7,7 @@
 					    <strong><?php esc_html_e( 'Add Custom Font', 'smart-framework' ); ?></strong>
 				    </h4>
 				    <div class="g5u-popup-body">
-					    <form action="<?php echo esc_url(wp_nonce_url(admin_url('admin-ajax.php?action=gsf_upload_fonts'), 'gsf_font_management', '_nonce')) ?>" method="post" enctype="multipart/form-data">
+					    <form action="<?php echo admin_url('admin-ajax.php?action=gsf_upload_fonts&_nonce=' . GSF()->helper()->getNonceValue()); ?>" method="post" enctype="multipart/form-data">
 						    <div>
 							    <label><?php esc_html_e('Font name:', 'smart-framework'); ?></label>
 							    <input type="text" name="name" required=""/>

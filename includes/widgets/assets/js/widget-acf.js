@@ -4,12 +4,12 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 	ERE_Widget_Acf = {
 		templates : [],
 		init : function() {
+
 			this.collapse();
 			this.changeTitle();
 			this.uploadImage();
 			this.addSection();
 			this.deleteSection();
-			this.initControls();
 			$(document).on('widget_acf_make_template_done',ERE_Widget_Acf.initControls);
 			$(document).on('widget-added', ERE_Widget_Acf.makeTemplate);
 			$(document).on('widget-updated', ERE_Widget_Acf.makeTemplate);
@@ -323,8 +323,8 @@ var ERE_Widget_Acf = ERE_Widget_Acf || {};
 			}
 			ERE_Widget_Acf.sortable($wrapper);
 			ERE_Widget_Acf.initCheckbox($wrapper);
-			ERE_Widget_Acf.initSelectize($wrapper);
 			ERE_Widget_Acf.registerRequireElement($wrapper);
+			ERE_Widget_Acf.initSelectize($wrapper);
 		}
 	};
 

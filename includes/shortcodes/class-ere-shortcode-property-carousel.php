@@ -14,6 +14,8 @@ if (!class_exists('ERE_Shortcode_Property_Carousel')) {
 		 */
 		public static function output( $atts )
 		{
+			wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-carousel');
+			wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property');
 
 			return ere_get_template_html('shortcodes/property-carousel/property-carousel.php', array('atts' => $atts));
 		}

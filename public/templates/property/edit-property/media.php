@@ -9,8 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 global $property_data,$hide_property_fields,$property_meta_data;
-$user_id = get_current_user_id();
-
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
@@ -29,20 +27,15 @@ $user_id = get_current_user_id();
 			            $property_images[] = $featured_image_id;
 		            }
 		            $property_images = array_unique($property_images);
-
-
 		            if( !empty($property_images[0])) {
 			            foreach ($property_images as $attach_id) {
 				            $is_featured_image = ($featured_image_id == $attach_id);
 				            $featured_icon = ($is_featured_image) ? 'fa-star' : 'fa-star-o';
-
-                            $delete_nonce = wp_create_nonce("ERE_Delete_Property_Attachment_{$user_id}_{$attach_id}_{$property_data->ID}");
-
 				            echo '<div class="col-sm-2 media-thumb-wrap __thumb">';
 				            echo '<figure class="media-thumb">';
 				            echo wp_get_attachment_image($attach_id, 'thumbnail');
 				            echo '<div class="media-item-actions">';
-				            echo '<a class="icon icon-delete" data-nonce="' . esc_attr($delete_nonce) . '" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
+				            echo '<a class="icon icon-delete" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
 				            echo '<i class="fa fa-trash-o"></i>';
 				            echo '</a>';
 				            echo '<a class="icon icon-fav icon-featured" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
@@ -90,15 +83,12 @@ $user_id = get_current_user_id();
 				            $file_type_name = isset( $file_type['ext'] ) ? $file_type['ext'] : '';
 				            $thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
 				            $file_name          = basename($attach_url);
-
-				            $delete_nonce = wp_create_nonce("ERE_Delete_Property_Attachment_{$user_id}_{$attach_id}_{$property_data->ID}");
-
 				            echo '<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 media-thumb-wrap __thumb">';
 				            echo '<figure class="media-thumb">';
 				            echo '<img src="'. esc_url($thumb_url)  .'">';
 				            echo '<a href="'. esc_url($attach_url) .'">'. esc_html($file_name)  .'</a>';
 				            echo '<div class="media-item-actions">';
-				            echo '<a class="icon icon-delete" data-nonce="' . esc_attr($delete_nonce) . '" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
+				            echo '<a class="icon icon-delete" data-property-id="' . esc_attr(intval($property_data->ID))  . '" data-attachment-id="' . esc_attr(intval($attach_id))  . '" href="javascript:void(0)">';
 				            echo '<i class="fa fa-trash-o"></i>';
 				            echo '</a>';
 				            echo '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' . esc_attr(intval($attach_id))  . '">';
@@ -122,8 +112,7 @@ $user_id = get_current_user_id();
                         class="btn btn-primary"><?php esc_html_e('Select Files', 'essential-real-estate'); ?></button>
                 <p><?php
                     $attachment_file_type=ere_get_option('attachment_file_type','pdf,txt,doc,docx');
-                    /* translators: %s: attachment file type. */
-                    echo wp_kses_post( sprintf(__('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate'),$attachment_file_type));
+                    echo sprintf( wp_kses_post( __('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate')),$attachment_file_type);
                     ?></p>
             </div>
             <div id="ere_attachments_errors_log"></div>
