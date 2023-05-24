@@ -168,6 +168,8 @@ if (!class_exists('ERE_Login_Register')) {
                     echo json_encode( array( 'success' => true, 'message' => esc_html__('A generated password was sent to your email, please check email!', 'essential-real-estate') ) );
                 }
                 $this-> wp_new_user_notification( $user_id, $user_password );
+
+				do_action('ere_register_user_success', $user_id);
             }
             wp_die();
         }
