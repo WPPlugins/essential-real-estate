@@ -1,9 +1,12 @@
 Changelog
 =========
+### 4.2.0 - May 29,2023
+* Fix edit link in field selectize smart framework
+
 ### 4.1.9 - May 24,2023
 * Add action hook: ere_register_user_success
 * Change class: ERE_Profile
-* 
+
 ### 4.1.8 - May 15,2023
 * Fix translation text in file ere-property.js
 

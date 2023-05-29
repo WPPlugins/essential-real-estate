@@ -340,8 +340,9 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$this->current_section = $current_section_id;
 
 			$this->enqueueOptionsAssets($configs);
-
+			$theme = wp_get_theme();
 			$option_name = $configs['option_name'];
+			$version = isset($configs['version']) ? $configs['version'] :  $theme->get('Version');
 			if (!empty($current_preset)) {
 				$preset_keys = $this->getPresetOptionKeys($option_name);
 				if (isset($preset_keys[$current_preset])) {
@@ -361,6 +362,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				GSF()->helper()->getTemplate('admin/templates/theme-options-start',
 					array(
 						'option_name' => $option_name,
+						'version' => $version,
 						'page' => $page,
 						'current_preset' => $current_preset,
 						'page_title' => $configs['page_title'],
@@ -402,7 +404,9 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				die(0);
 			}
 
+			$theme = wp_get_theme();
 			$option_name = $configs['option_name'];
+			$version = isset($configs['version']) ? $configs['version'] :  $theme->get('Version');
 
 			$options = get_option($this->getOptionPresetName($option_name, $current_preset));
 
@@ -440,6 +444,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			GSF()->helper()->getTemplate('admin/templates/theme-options-start',
 				array(
 					'option_name' => $option_name,
+					'version' => $version,
 					'page' => $page,
 					'current_preset' => $new_preset_name,
 					'page_title' => $configs['page_title'],
@@ -469,7 +474,9 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
 			$this->current_section = $current_section_id;
 
+			$theme = wp_get_theme();
 			$option_name = $configs['option_name'];
+			$version = isset($configs['version']) ? $configs['version'] :  $theme->get('Version');
 			$options = get_option($this->getOptionPresetName($option_name, $current_preset));
 
 			$option_keys = $this->getPresetOptionKeys($option_name);
@@ -481,6 +488,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			GSF()->helper()->getTemplate('admin/templates/theme-options-start',
 				array(
 					'option_name' => $option_name,
+					'version' => $version,
 					'page' => $page,
 					'current_preset' => $current_preset,
 					'page_title' => $configs['page_title'],

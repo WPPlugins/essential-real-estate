@@ -1,6 +1,7 @@
 <?php
 /**
  * @var string $option_name
+ * @var string $version
  * @var string $page
  * @var string $current_preset
  * @var string $page_title
@@ -13,7 +14,6 @@ if (!$preset) {
 GSF()->adminThemeOption()->is_theme_option_page = true;
 GSF()->adminThemeOption()->current_preset = $current_preset;
 GSF()->adminThemeOption()->current_page = $page;
-
 $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 ?>
 <div class="gsf-theme-options-page-loading">
@@ -33,7 +33,7 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 				<div class="gsf-theme-options-title">
 					<h1>
 						<?php echo esc_html($page_title) ?>
-						<span><?php esc_html_e('version', 'smart-framework'); ?> <?php echo esc_html($theme->get('Version')); ?></span>
+						<span><?php esc_html_e('version', 'smart-framework'); ?> <?php echo esc_html($version); ?></span>
 					</h1>
 					<?php if (!empty($desc)): ?>
 						<p><?php echo wp_kses_post($desc) ?></p>

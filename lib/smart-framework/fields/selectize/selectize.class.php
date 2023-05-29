@@ -174,7 +174,7 @@ if (!class_exists('GSF_Field_Selectize')) {
                         <?php endforeach; ?>
                     </select>
                     <?php if (!empty($edit_link)): ?>
-                        <a <?php GSF()->helper()->render_attr_iff($is_link_target, 'target', '_blank'); ?> href="#" class="gsf-selectize-edit-link button button-primary" data-link="<?php echo esc_url($edit_link); ?>"><?php esc_html_e('Edit', 'smart-framework') ?></a>
+                        <a <?php GSF()->helper()->render_attr_iff($is_link_target, 'target', '_blank'); ?> href="#" class="gsf-selectize-edit-link button button-primary" data-link="<?php echo esc_attr($edit_link); ?>"><?php esc_html_e('Edit', 'smart-framework') ?></a>
                     <?php endif; ?>
                     <?php if (!empty($create_link)): ?>
                         <a <?php GSF()->helper()->render_attr_iff($is_link_target, 'target', '_blank'); ?> class="gsf-selectize-create-link button button-primary" href="<?php echo esc_url($create_link) ?>" target="_blank" title="<?php esc_attr_e('Add New', 'smart-framework') ?>"><?php esc_html_e('Add New', 'smart-framework'); ?></a>
