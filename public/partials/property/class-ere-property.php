@@ -203,6 +203,7 @@ if (!class_exists('ERE_Property')) {
             $auto_publish = ere_get_option('auto_publish', 1);
             $auto_publish_edited = ere_get_option('auto_publish_edited', 1);
             $paid_submission_type = ere_get_option('paid_submission_type', 'no');
+	        $package_num_properties = 0;
 
             if (isset($_POST['property_title'])) {
                 $new_property['post_title'] = ere_clean(wp_unslash($_POST['property_title']));
@@ -240,7 +241,8 @@ if (!class_exists('ERE_Property')) {
                         $package_key = get_the_author_meta(ERE_METABOX_PREFIX . 'package_key', $user_id);
                         update_post_meta($property_id, ERE_METABOX_PREFIX . 'package_key', $package_key);
                         $package_num_properties = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_listings', $user_id);
-                        if ($package_num_properties - 1 >= 0) {
+	                    $package_num_properties = intval($package_num_properties);
+						if ($package_num_properties - 1 >= 0) {
                             update_user_meta($user_id, ERE_METABOX_PREFIX . 'package_number_listings', $package_num_properties - 1);
                         }
                     }
@@ -524,6 +526,9 @@ if (!class_exists('ERE_Property')) {
                 if (isset($_POST['private_note'])) {
                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'private_note', ere_clean(wp_unslash($_POST['private_note'])));
                 }
+
+	            do_action('ere_submit_property_done', $property_id, $submit_action, $paid_submission_type, $package_num_properties);
+
                 return $property_id;
             }
 

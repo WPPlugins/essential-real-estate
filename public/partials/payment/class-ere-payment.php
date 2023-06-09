@@ -64,7 +64,7 @@ if (!class_exists('ERE_Payment')) {
             $currency_code = ere_get_option('currency_code', 'USD');
             $package_price = $package_price * 100;
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $stripe_processor_link = add_query_arg(array('payment_method' => 2), $payment_completed_link);
+            $stripe_processor_link = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 2), $payment_completed_link);
             wp_enqueue_script('stripe-checkout');
             wp_localize_script('stripe-checkout','ere_stripe_vars',array(
                  'ere_stripe_per_package' => array(
@@ -113,7 +113,7 @@ if (!class_exists('ERE_Payment')) {
             $price_submission = $price_featured_submission * 100;
 
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $stripe_processor_link = add_query_arg(array('payment_method' => 2), $payment_completed_link);
+            $stripe_processor_link = add_query_arg(array('pay_type' => 'upgrade_listing', 'payment_method' => 2), $payment_completed_link);
 
             wp_enqueue_script('stripe-checkout');
             wp_localize_script('stripe-checkout','ere_stripe_vars',array(
@@ -163,7 +163,7 @@ if (!class_exists('ERE_Payment')) {
             $price_submission = $price_submission * 100;
 
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $stripe_processor_link = add_query_arg(array('payment_method' => 2), $payment_completed_link);
+            $stripe_processor_link = add_query_arg(array('pay_type' => 'per_listing', 'payment_method' => 2), $payment_completed_link);
 
 
             wp_enqueue_script('stripe-checkout');
@@ -287,7 +287,7 @@ if (!class_exists('ERE_Payment')) {
             $access_token = $this->get_paypal_access_token();
             $cancel_link = ere_get_permalink('my_properties');
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('payment_method' => 1), $payment_completed_link);
+            $return_link = add_query_arg(array('pay_type' => 'per_listing', 'payment_method' => 1), $payment_completed_link);
             $payment = array(
                 'intent' => 'sale',
                 "redirect_urls" => array(
@@ -382,7 +382,7 @@ if (!class_exists('ERE_Payment')) {
             $url = $host . '/v1/payments/payment';
             $access_token = $this->get_paypal_access_token();
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_url = add_query_arg(array('payment_method' => 1), $payment_completed_link);
+            $return_url = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 1), $payment_completed_link);
             $dash_profile_link = ere_get_permalink('my_properties');
 
             $payment = array(
@@ -465,7 +465,7 @@ if (!class_exists('ERE_Payment')) {
             ere_send_email($user_email, 'mail_new_wire_transfer', $args);
             ere_send_email($admin_email, 'admin_mail_new_wire_transfer', $args);
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
+            $return_link = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
 	        echo sanitize_url($return_link);
             wp_die();
         }
@@ -512,7 +512,7 @@ if (!class_exists('ERE_Payment')) {
                 ere_send_email($admin_email, 'admin_mail_paid_submission_listing', $args);
             }
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
+            $return_link = add_query_arg(array('pay_type' => 'per_listing', 'payment_method' => 3, 'order_id' => $invoice_id), $payment_completed_link);
             echo sanitize_url($return_link);
             wp_die();
         }
@@ -537,7 +537,7 @@ if (!class_exists('ERE_Payment')) {
             $this->ere_package->insert_user_package($user_id, $package_id);
             update_user_meta($user_id, ERE_METABOX_PREFIX . 'free_package', 'yes');
             $payment_completed_link = ere_get_permalink('payment_completed');
-            $return_link = add_query_arg(array('payment_method' => 3, 'free_package' => $invoice_id), $payment_completed_link);
+            $return_link = add_query_arg(array('pay_type' => 'per_package', 'payment_method' => 3, 'free_package' => $invoice_id), $payment_completed_link);
             echo sanitize_url($return_link);
             wp_die();
         }

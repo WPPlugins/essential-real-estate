@@ -1,5 +1,10 @@
 Changelog
 =========
+### 4.2.1 - June 09,2023
+* Add filter: ere_user_package_available
+* Add action: ere_submit_property_done
+* Add payment type in payment completed page
+
 ### 4.2.0 - May 29,2023
 * Fix edit link in field selectize smart framework
 

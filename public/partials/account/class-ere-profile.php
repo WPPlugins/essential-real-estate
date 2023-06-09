@@ -463,14 +463,17 @@ if (!class_exists('ERE_Profile')) {
 
         /**
          * Check package available
+         *
          * @param $user_id
          * @return int
          */
         public function user_package_available($user_id)
         {
+            $package_available_result = 1;
+
             $package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user_id);
             if (empty($package_id)) {
-                return 0;
+	            $package_available_result = 0;
             } else {
                 $ere_package = new ERE_Package();
                 $package_unlimited_time = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true);
@@ -478,15 +481,18 @@ if (!class_exists('ERE_Profile')) {
                     $expired_date = $ere_package->get_expired_time($package_id, $user_id);
                     $today = time();
                     if ($today > $expired_date) {
-                        return -1;
+	                    $package_available_result = -1;
                     }
                 }
-                $package_num_properties = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_listings', $user_id);
-                if ($package_num_properties != -1 && $package_num_properties < 1) {
-                    return -2;
+                if ($package_available_result != -1) {
+	                $package_num_properties = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_listings', $user_id);
+	                if ($package_num_properties != -1 && $package_num_properties < 1) {
+		                $package_available_result = -2;
+	                }
                 }
             }
-            return 1;
+
+            return apply_filters('ere_user_package_available', $package_available_result, $user_id);
         }
 
         public function custom_user_profile_fields($user)
