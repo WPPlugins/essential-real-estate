@@ -63,6 +63,10 @@ class ERE_Shortcodes {
 		}
 	}
 
+	public function set_message($message) {
+		self::$ere_message = $message;
+	}
+
 	/**
 	 * Shortcode Wrapper.
 	 *

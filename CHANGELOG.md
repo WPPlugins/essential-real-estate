@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.2.2 - June 12,2023
+* Add method set_messsage for class ERE_Shortcodes
+
 ### 4.2.1 - June 09,2023
 * Add filter: ere_user_package_available
 * Add action: ere_submit_property_done
