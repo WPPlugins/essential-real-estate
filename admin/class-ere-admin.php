@@ -3518,7 +3518,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 								'linkedin'  => esc_html__( 'Linkedin', 'essential-real-estate' ),
 								'tumblr'    => esc_html__( 'Tumblr', 'essential-real-estate' ),
 								'pinterest' => esc_html__( 'Pinterest', 'essential-real-estate' ),
-								'whatsup'   => esc_html__( 'WhatsUp', 'essential-real-estate' )
+								'whatsup'   => esc_html__( 'WhatsApp', 'essential-real-estate' )
 							),
 
 							//See how default has changed? you also don't need to specify opts that are 0.

@@ -99,6 +99,9 @@ Yes! it's always will be free.
 
 == Changelog ==
 
+= 4.2.3 =
+* Update template socialshare
+
 = 4.2.2 =
 * Add method set_messsage for class ERE_Shortcodes
 

@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.2.3 - June 13,2023
+* Update template socialshare
+
 ### 4.2.2 - June 12,2023
 * Add method set_messsage for class ERE_Shortcodes
 

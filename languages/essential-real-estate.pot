@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: essential-real-estate\n"
-"POT-Creation-Date: 2023-05-15 10:26+0700\n"
+"POT-Creation-Date: 2023-06-13 14:38+0700\n"
 "PO-Revision-Date: 2017-02-18 15:35+0700\n"
 "Last-Translator: \n"
 "Language-Team: G5Theme <g5plus@outlook.com>\n"
@@ -39,7 +39,7 @@ msgid "Email"
 msgstr ""
 
 #: admin/class-ere-admin-agent.php:23
-#: public/partials/account/class-ere-profile.php:505
+#: public/partials/account/class-ere-profile.php:520
 #: public/templates/account/my-profile.php:185
 #: public/templates/shortcodes/agency/agency.php:261
 #: public/templates/taxonomy/agency-detail.php:143
@@ -277,9 +277,9 @@ msgstr ""
 #: includes/ere-core-functions.php:751 includes/ere-core-functions.php:753
 #: includes/ere-core-functions.php:793 includes/ere-core-functions.php:795
 #: includes/ere-core-functions.php:848
-#: public/partials/property/class-ere-property.php:854
-#: public/partials/property/class-ere-property.php:924
-#: public/partials/property/class-ere-property.php:995
+#: public/partials/property/class-ere-property.php:859
+#: public/partials/property/class-ere-property.php:929
+#: public/partials/property/class-ere-property.php:1000
 #: public/templates/property/edit-property/price.php:46
 #: public/templates/property/submit-property/price.php:44
 msgid "None"
@@ -928,7 +928,7 @@ msgid "Expiry Date"
 msgstr ""
 
 #: admin/class-ere-admin-user-package.php:73
-#: public/partials/account/class-ere-profile.php:597
+#: public/partials/account/class-ere-profile.php:612
 #: public/templates/package/package.php:102
 #: public/templates/payment/per-package.php:62
 #: public/templates/payment/per-package.php:73
@@ -1520,7 +1520,7 @@ msgstr ""
 msgid "Agent Information"
 msgstr ""
 
-#: admin/class-ere-admin.php:887 public/partials/account/class-ere-profile.php:543
+#: admin/class-ere-admin.php:887 public/partials/account/class-ere-profile.php:558
 #: public/templates/account/my-profile.php:216
 msgid "Position"
 msgstr ""
@@ -1530,22 +1530,22 @@ msgid "Mobile Number"
 msgstr ""
 
 #: admin/class-ere-admin.php:909 admin/class-ere-admin.php:1530
-#: public/partials/account/class-ere-profile.php:514
+#: public/partials/account/class-ere-profile.php:529
 msgid "Fax Number"
 msgstr ""
 
 #: admin/class-ere-admin.php:920 admin/class-ere-admin.php:3438
-#: public/partials/account/class-ere-profile.php:534
+#: public/partials/account/class-ere-profile.php:549
 msgid "Company Name"
 msgstr ""
 
 #: admin/class-ere-admin.php:925 admin/class-ere-admin.php:1535
-#: public/partials/account/class-ere-profile.php:561
+#: public/partials/account/class-ere-profile.php:576
 #: public/templates/account/my-profile.php:227
 msgid "Office Number"
 msgstr ""
 
-#: admin/class-ere-admin.php:936 public/partials/account/class-ere-profile.php:552
+#: admin/class-ere-admin.php:936 public/partials/account/class-ere-profile.php:567
 #: public/templates/account/my-profile.php:238
 msgid "Office Address"
 msgstr ""
@@ -1557,7 +1557,7 @@ msgid "Website"
 msgstr ""
 
 #: admin/class-ere-admin.php:952 admin/class-ere-admin.php:1491
-#: public/partials/account/class-ere-profile.php:570
+#: public/partials/account/class-ere-profile.php:585
 #: public/templates/account/my-profile.php:249
 #: public/templates/shortcodes/agency/agency.php:285
 #: public/templates/taxonomy/agency-detail.php:126
@@ -1565,12 +1565,12 @@ msgid "Licenses"
 msgstr ""
 
 #: admin/class-ere-admin.php:957 admin/class-ere-admin.php:1595
-#: admin/class-ere-admin.php:2294 public/partials/account/class-ere-profile.php:523
+#: admin/class-ere-admin.php:2294 public/partials/account/class-ere-profile.php:538
 #: public/templates/account/my-profile.php:283
 msgid "Skype"
 msgstr ""
 
-#: admin/class-ere-admin.php:967 public/partials/account/class-ere-profile.php:650
+#: admin/class-ere-admin.php:967 public/partials/account/class-ere-profile.php:665
 msgid "Social Profiles"
 msgstr ""
 
@@ -3208,11 +3208,13 @@ msgstr ""
 msgid "Show Social Share in single property"
 msgstr ""
 
-#: admin/class-ere-admin.php:3516 public/partials/account/class-ere-profile.php:655
+#: admin/class-ere-admin.php:3516 public/partials/account/class-ere-profile.php:670
+#: public/templates/global/social-share.php:28
 msgid "Facebook"
 msgstr ""
 
-#: admin/class-ere-admin.php:3517 public/partials/account/class-ere-profile.php:664
+#: admin/class-ere-admin.php:3517 public/partials/account/class-ere-profile.php:679
+#: public/templates/global/social-share.php:33
 msgid "Twitter"
 msgstr ""
 
@@ -3220,16 +3222,17 @@ msgstr ""
 msgid "Linkedin"
 msgstr ""
 
-#: admin/class-ere-admin.php:3519
+#: admin/class-ere-admin.php:3519 public/templates/global/social-share.php:43
 msgid "Tumblr"
 msgstr ""
 
-#: admin/class-ere-admin.php:3520 public/partials/account/class-ere-profile.php:682
+#: admin/class-ere-admin.php:3520 public/partials/account/class-ere-profile.php:697
+#: public/templates/global/social-share.php:49
 msgid "Pinterest"
 msgstr ""
 
 #: admin/class-ere-admin.php:3521
-msgid "WhatsUp"
+msgid "WhatsApp"
 msgstr ""
 
 #: admin/class-ere-admin.php:3545 public/templates/single-invoice/invoice.php:168
@@ -4417,30 +4420,30 @@ msgstr ""
 msgid "ERE Customer"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:295
+#: includes/class-ere-shortcodes.php:299
 #: includes/shortcodes/system/class-ere-shortcode-property.php:72
 msgid "Invalid ID"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:302 includes/class-ere-shortcodes.php:497
+#: includes/class-ere-shortcodes.php:306 includes/class-ere-shortcodes.php:501
 #: includes/shortcodes/system/class-ere-shortcode-property.php:79
 #: includes/shortcodes/system/class-ere-shortcode-property.php:419
 #, php-format
 msgid "<strong>Success!</strong> %s has been deleted"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:309
+#: includes/class-ere-shortcodes.php:313
 #: includes/shortcodes/system/class-ere-shortcode-property.php:86
 msgid "This position has already been filled"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:323
+#: includes/class-ere-shortcodes.php:327
 #: includes/shortcodes/system/class-ere-shortcode-property.php:100
 #, php-format
 msgid "<strong>Success!</strong> %s has been featured"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:325
+#: includes/class-ere-shortcodes.php:329
 #: includes/shortcodes/system/class-ere-shortcode-property.php:102
 #, php-format
 msgid ""
@@ -4449,53 +4452,53 @@ msgid ""
 "available under your plan."
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:351
+#: includes/class-ere-shortcodes.php:355
 #: includes/shortcodes/system/class-ere-shortcode-property.php:128
 #, php-format
 msgid "<strong>Success!</strong> %s has been allow edit"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:353
+#: includes/class-ere-shortcodes.php:357
 #: includes/shortcodes/system/class-ere-shortcode-property.php:130
 msgid "<strong>Warning!</strong> Can not make \"Allow Edit\" this property"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:382
+#: includes/class-ere-shortcodes.php:386
 #: includes/shortcodes/system/class-ere-shortcode-property.php:159
 #, php-format
 msgid "<strong>Success!</strong> %s has been reactivate"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:384
+#: includes/class-ere-shortcodes.php:388
 #: includes/shortcodes/system/class-ere-shortcode-property.php:161
 msgid "<strong>Warning!</strong> Can not relist this property"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:409
+#: includes/class-ere-shortcodes.php:413
 #: includes/shortcodes/system/class-ere-shortcode-property.php:186
 #, php-format
 msgid "<strong>Success!</strong> %s has been resend for approval"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:423
+#: includes/class-ere-shortcodes.php:427
 #: includes/shortcodes/system/class-ere-shortcode-property.php:200
 #, php-format
 msgid "<strong>Success!</strong> %s has been hidden"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:433
+#: includes/class-ere-shortcodes.php:437
 #: includes/shortcodes/system/class-ere-shortcode-property.php:210
 #, php-format
 msgid "<strong>Success!</strong> %s has been publish"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:435
+#: includes/class-ere-shortcodes.php:439
 #: includes/shortcodes/system/class-ere-shortcode-property.php:212
 msgid "<strong>Warning!</strong> Can not publish this property"
 msgstr ""
 
-#: includes/class-ere-shortcodes.php:680 includes/class-ere-shortcodes.php:711
-#: includes/class-ere-shortcodes.php:758 includes/class-ere-shortcodes.php:810
+#: includes/class-ere-shortcodes.php:684 includes/class-ere-shortcodes.php:715
+#: includes/class-ere-shortcodes.php:762 includes/class-ere-shortcodes.php:814
 msgid "Access Deny!"
 msgstr ""
 
@@ -6784,49 +6787,49 @@ msgstr ""
 msgid "A generated password was sent to your email, please check email!"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:211
+#: public/partials/account/class-ere-login-register.php:213
 msgid "Enter a username or email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:219
+#: public/partials/account/class-ere-login-register.php:221
 msgid "There is no user registered with that email address."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:227
+#: public/partials/account/class-ere-login-register.php:229
 msgid "Invalid username"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:240
+#: public/partials/account/class-ere-login-register.php:242
 msgid "Someone has requested a password reset for the following account:"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:242
+#: public/partials/account/class-ere-login-register.php:244
 #, php-format
 msgid "Username: %s"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:243
+#: public/partials/account/class-ere-login-register.php:245
 msgid "If this was a mistake, just ignore this email and nothing will happen."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:244
+#: public/partials/account/class-ere-login-register.php:246
 msgid "To reset your password, visit the following address:"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:252
+#: public/partials/account/class-ere-login-register.php:254
 #, php-format
 msgid "[%s] Password Reset"
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:256
+#: public/partials/account/class-ere-login-register.php:258
 msgid "The email could not be sent."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:256
+#: public/partials/account/class-ere-login-register.php:258
 msgid "Possible reason: your host may have disabled the mail() function."
 msgstr ""
 
-#: public/partials/account/class-ere-login-register.php:259
+#: public/partials/account/class-ere-login-register.php:261
 msgid "Please, Check your email"
 msgstr ""
 
@@ -6860,190 +6863,191 @@ msgstr ""
 msgid "Success!"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:400
+#: public/partials/account/class-ere-profile.php:392
 msgid "You have successfully registered and is pending approval by an admin!"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:402
+#: public/partials/account/class-ere-profile.php:394
 msgid "You have successfully registered!"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:405
-#: public/partials/account/class-ere-profile.php:408
+#: public/partials/account/class-ere-profile.php:397
+#: public/partials/account/class-ere-profile.php:417
 msgid "Failed!"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:429
+#: public/partials/account/class-ere-profile.php:438
 msgid "New password or confirm password is blank"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:433
+#: public/partials/account/class-ere-profile.php:442
 msgid "Passwords do not match"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:440
+#: public/partials/account/class-ere-profile.php:449
 msgid "Password Updated"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:442
+#: public/partials/account/class-ere-profile.php:451
 msgid "Old password is not correct"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:493
+#: public/partials/account/class-ere-profile.php:508
 msgid "Profile Info"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:497
+#: public/partials/account/class-ere-profile.php:512
 msgid "Profile Picture"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:505
-#: public/partials/account/class-ere-profile.php:507
-#: public/partials/account/class-ere-profile.php:508
+#: public/partials/account/class-ere-profile.php:520
+#: public/partials/account/class-ere-profile.php:522
+#: public/partials/account/class-ere-profile.php:523
 msgid "author_mobile_number"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:514
-#: public/partials/account/class-ere-profile.php:516
-#: public/partials/account/class-ere-profile.php:517
+#: public/partials/account/class-ere-profile.php:529
+#: public/partials/account/class-ere-profile.php:531
+#: public/partials/account/class-ere-profile.php:532
 msgid "author_fax_number"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:523
-#: public/partials/account/class-ere-profile.php:525
-#: public/partials/account/class-ere-profile.php:526
+#: public/partials/account/class-ere-profile.php:538
+#: public/partials/account/class-ere-profile.php:540
+#: public/partials/account/class-ere-profile.php:541
 msgid "author_skype"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:534
-#: public/partials/account/class-ere-profile.php:536
-#: public/partials/account/class-ere-profile.php:537
+#: public/partials/account/class-ere-profile.php:549
+#: public/partials/account/class-ere-profile.php:551
+#: public/partials/account/class-ere-profile.php:552
 msgid "author_company"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:543
-#: public/partials/account/class-ere-profile.php:545
-#: public/partials/account/class-ere-profile.php:546
+#: public/partials/account/class-ere-profile.php:558
+#: public/partials/account/class-ere-profile.php:560
+#: public/partials/account/class-ere-profile.php:561
 msgid "author_position"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:552
-#: public/partials/account/class-ere-profile.php:554
-#: public/partials/account/class-ere-profile.php:555
+#: public/partials/account/class-ere-profile.php:567
+#: public/partials/account/class-ere-profile.php:569
+#: public/partials/account/class-ere-profile.php:570
 msgid "author_office_address"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:561
-#: public/partials/account/class-ere-profile.php:563
-#: public/partials/account/class-ere-profile.php:564
+#: public/partials/account/class-ere-profile.php:576
+#: public/partials/account/class-ere-profile.php:578
+#: public/partials/account/class-ere-profile.php:579
 msgid "author_office_number"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:570
-#: public/partials/account/class-ere-profile.php:572
-#: public/partials/account/class-ere-profile.php:573
+#: public/partials/account/class-ere-profile.php:585
+#: public/partials/account/class-ere-profile.php:587
+#: public/partials/account/class-ere-profile.php:588
 msgid "author_licenses"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:580
-#: public/partials/account/class-ere-profile.php:582
-#: public/partials/account/class-ere-profile.php:583
+#: public/partials/account/class-ere-profile.php:595
+#: public/partials/account/class-ere-profile.php:597
+#: public/partials/account/class-ere-profile.php:598
 msgid "author_agent_id"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:580
+#: public/partials/account/class-ere-profile.php:595
 msgid "Agent Id"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:606
+#: public/partials/account/class-ere-profile.php:621
 msgid "Package Info"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:610
+#: public/partials/account/class-ere-profile.php:625
 msgid "Package Id"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:614
+#: public/partials/account/class-ere-profile.php:629
 msgid "Package Name"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:618
+#: public/partials/account/class-ere-profile.php:633
 msgid "Listings Included"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:628
+#: public/partials/account/class-ere-profile.php:643
 msgid "Listings Remaining"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:633
+#: public/partials/account/class-ere-profile.php:648
 msgid "Featured Included"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:638
+#: public/partials/account/class-ere-profile.php:653
 msgid "Featured Remaining"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:643
+#: public/partials/account/class-ere-profile.php:658
 #: public/templates/invoice/my-invoices.php:72
 #: public/templates/invoice/my-invoices.php:75
 msgid "End Date"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:655
-#: public/partials/account/class-ere-profile.php:657
-#: public/partials/account/class-ere-profile.php:658
+#: public/partials/account/class-ere-profile.php:670
+#: public/partials/account/class-ere-profile.php:672
+#: public/partials/account/class-ere-profile.php:673
 msgid "author_facebook_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:664
-#: public/partials/account/class-ere-profile.php:666
-#: public/partials/account/class-ere-profile.php:667
+#: public/partials/account/class-ere-profile.php:679
+#: public/partials/account/class-ere-profile.php:681
+#: public/partials/account/class-ere-profile.php:682
 msgid "author_twitter_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:673
-#: public/partials/account/class-ere-profile.php:675
-#: public/partials/account/class-ere-profile.php:676
+#: public/partials/account/class-ere-profile.php:688
+#: public/partials/account/class-ere-profile.php:690
+#: public/partials/account/class-ere-profile.php:691
 msgid "author_linkedin_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:673
+#: public/partials/account/class-ere-profile.php:688
+#: public/templates/global/social-share.php:38
 msgid "LinkedIn"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:682
-#: public/partials/account/class-ere-profile.php:684
-#: public/partials/account/class-ere-profile.php:685
+#: public/partials/account/class-ere-profile.php:697
+#: public/partials/account/class-ere-profile.php:699
+#: public/partials/account/class-ere-profile.php:700
 msgid "author_pinterest_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:691
-#: public/partials/account/class-ere-profile.php:693
-#: public/partials/account/class-ere-profile.php:694
+#: public/partials/account/class-ere-profile.php:706
+#: public/partials/account/class-ere-profile.php:708
+#: public/partials/account/class-ere-profile.php:709
 msgid "author_instagram_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:691
+#: public/partials/account/class-ere-profile.php:706
 msgid "Instagram"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:700
-#: public/partials/account/class-ere-profile.php:702
-#: public/partials/account/class-ere-profile.php:703
+#: public/partials/account/class-ere-profile.php:715
+#: public/partials/account/class-ere-profile.php:717
+#: public/partials/account/class-ere-profile.php:718
 msgid "author_youtube_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:700
+#: public/partials/account/class-ere-profile.php:715
 msgid "Youtube"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:709
-#: public/partials/account/class-ere-profile.php:711
-#: public/partials/account/class-ere-profile.php:712
+#: public/partials/account/class-ere-profile.php:724
+#: public/partials/account/class-ere-profile.php:726
+#: public/partials/account/class-ere-profile.php:727
 msgid "author_vimeo_url"
 msgstr ""
 
-#: public/partials/account/class-ere-profile.php:709
+#: public/partials/account/class-ere-profile.php:724
 msgid "Vimeo"
 msgstr ""
 
@@ -7171,68 +7175,68 @@ msgstr ""
 msgid "Document upload failed!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:613
+#: public/partials/property/class-ere-property.php:618
 msgid "Target Email address is not properly configured!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:625
+#: public/partials/property/class-ere-property.php:630
 #, php-format
 msgid "New message sent by %s using contact form at %s"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:627
+#: public/partials/property/class-ere-property.php:632
 msgid "You have received a message from: "
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:629
+#: public/partials/property/class-ere-property.php:634
 msgid "Phone Number : "
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:632
+#: public/partials/property/class-ere-property.php:637
 msgid "Property Url: "
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:634
+#: public/partials/property/class-ere-property.php:639
 msgid "Additional message is as follows."
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:636
+#: public/partials/property/class-ere-property.php:641
 #, php-format
 msgid "You can contact %s via email %s"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:643
+#: public/partials/property/class-ere-property.php:648
 msgid "Message Sent Successfully!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:645
+#: public/partials/property/class-ere-property.php:650
 msgid "Server Error: WordPress mail function failed!"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:683
+#: public/partials/property/class-ere-property.php:688
 msgid "Added"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:686
+#: public/partials/property/class-ere-property.php:691
 msgid "Removed"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:691
+#: public/partials/property/class-ere-property.php:696
 msgid "You are not login"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:870
+#: public/partials/property/class-ere-property.php:875
 #: public/templates/property/search-fields/property_state.php:18
 msgid "All States"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:940
+#: public/partials/property/class-ere-property.php:945
 #: public/templates/property/search-fields/property_city.php:19
 #: public/templates/property/search-fields/property_city.php:24
 msgid "All Cities"
 msgstr ""
 
-#: public/partials/property/class-ere-property.php:1011
+#: public/partials/property/class-ere-property.php:1016
 #: public/templates/property/search-fields/property_neighborhood.php:18
 msgid "All Neighborhoods"
 msgstr ""
@@ -7632,6 +7636,16 @@ msgstr ""
 
 #: public/templates/global/save-search-modal.php:50
 msgid "Save"
+msgstr ""
+
+#: public/templates/global/social-share.php:52
+msgid ""
+"  \n"
+"\n"
+msgstr ""
+
+#: public/templates/global/social-share.php:54
+msgid "Whats App"
 msgstr ""
 
 #: public/templates/invoice/invoice-print.php:11
