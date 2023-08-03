@@ -58,7 +58,9 @@ if (!class_exists('ERE_Public')) {
             // shortcode
             wp_register_style(ERE_PLUGIN_PREFIX . 'agency', ERE_PLUGIN_URL . 'public/templates/shortcodes/agency/assets/css/agency' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templates/shortcodes/agent/assets/css/agent' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
-            wp_register_style(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property/assets/css/property' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+            //wp_register_style(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/templates/shortcodes/property/assets/css/property' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+	        wp_register_style(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/assets/shortcode-css/property' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
+
             wp_register_style(ERE_PLUGIN_PREFIX . 'property-carousel', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-carousel/assets/css/property-carousel' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'property-featured', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-featured/assets/css/property-featured' . $min_suffix . '.css', array('owl.carousel'), ERE_PLUGIN_VER, 'all');
             wp_register_style(ERE_PLUGIN_PREFIX . 'property-gallery', ERE_PLUGIN_URL . 'public/templates/shortcodes/property-gallery/assets/css/property-gallery' . $min_suffix . '.css', array(), ERE_PLUGIN_VER, 'all');

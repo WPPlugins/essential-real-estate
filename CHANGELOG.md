@@ -1,5 +1,9 @@
 Changelog
 =========
+### 4.2.4 - August 03,2023
+* Fix error action view gallery of property
+* Fix style property label
+
 ### 4.2.3 - June 13,2023
 * Update template socialshare
 

@@ -700,33 +700,22 @@ if (!class_exists('ERE_Property')) {
             wp_die();
         }
 
-        /**
-         * view gallery property
-         */
-        public function view_gallery_ajax()
-        {
-            $property_id = isset($_POST['property_id']) ?  absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
-            $property_gallery = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_images', true);
-            $ajax_response = '';
-            $index = 0;
-            if ($property_gallery):
-                $property_gallery = explode( '|', $property_gallery );
-                foreach ( $property_gallery as $image ):
-                    $index++;
-                    $image_full_src = wp_get_attachment_image_src($image, 'full');
-                    if ( ! empty( $image_full_src ) ) {
-                        if ( $index==1 ) {
-                            $ajax_response.='<a class="property-view-gallery btn-view-gallery-' . esc_attr($property_id)  . '" href="'. esc_url($image_full_src[0]).'"><i class="fa fa-camera"></i></a>';
-                        }
-                        else{
-                            $ajax_response.='<a style="display:none;" href="'. esc_url($image_full_src[0]).'"></a>';
-                        }
-                    }
-                endforeach;
-            endif;
-            echo json_encode($ajax_response);
-            wp_die();
-        }
+	    public function view_gallery_ajax() {
+		    $property_id = isset($_POST['property_id']) ?  absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
+		    $gallery = ere_get_property_gallery_image($property_id);
+		    if ($gallery === FALSE) {
+			    wp_send_json_error(esc_html__('No Images','essential-real-estate'));
+		    }
+		    $images = [];
+		    foreach ($gallery as $image) {
+			    $image_src = wp_get_attachment_image_src($image, 'full');
+			    if (is_array($image_src)) {
+				    $images[] = $image_src[0];
+			    }
+		    }
+		    wp_send_json_success($images);
+	    }
+
         /**
          * Get total favorite
          * @return int

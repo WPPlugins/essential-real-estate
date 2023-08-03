@@ -10,6 +10,7 @@ var ERE = ERE || {};
         dec_point= ere_main_vars.dec_point,
         thousands_sep= ere_main_vars.thousands_sep;
     ERE = {
+        _ajax_process: false,
         init: function () {
             this.register_pattern_validator();
             this.show_wire_transfer_info();
@@ -101,13 +102,29 @@ var ERE = ERE || {};
             return new RegExp(pattern).test($href_default) ? new RegExp(pattern).exec($href_default)[0] : 1;
         },
         view_gallery: function () {
-            $(document).on('click','.property-view-gallery', function (e) {
-                e.preventDefault();
+            var _self = this;
+            $(document).on('click','.property-view-gallery',function (event){
+                event.preventDefault();
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
                 var $this = $(this),
-                    property_id = $this.attr('data-property-id');
-                var $parent = $this.parent();
-                if (!$this.parent().hasClass('on-handle')) {
-                    $this.parent().addClass('on-handle');
+                    property_id = $this.attr('data-property-id'),
+                    $icon = $this.find('i'),
+                    gallery = $this.data('gallery'),
+                    $wrap = $this.closest('.property-inner');
+                if ($icon.length) {
+                    $icon.data('class', $icon.attr('class'));
+                }
+
+                if (typeof gallery !== 'undefined') {
+                    _self._ajax_process = false;
+                    $this.lightGallery({
+                        hash: false,
+                        thumbnail:false,
+                        dynamic: true,
+                        dynamicEl: gallery,
+                    });
+                } else {
                     $.ajax({
                         type: 'post',
                         url: ajax_url,
@@ -117,19 +134,41 @@ var ERE = ERE || {};
                             'property_id': property_id
                         },
                         beforeSend: function () {
-                            $this.children('i').addClass('fa-spinner fa-spin');
+                            $wrap.addClass('property-active-hover');
+                            $icon.attr('class','fa fa-spinner fa-spin');
                         },
-                        success: function (data) {
-                            $parent.html(data);
-                            $parent.lightGallery({thumbnail:false});
-                            $(".btn-view-gallery-" + property_id + "").trigger("click");
+                        success: function (response) {
+                            if (response.success) {
+                                var _data = [];
+                                for (var i = 0; i < response.data.length; i++) {
+                                    _data.push({
+                                        'src': response.data[i],
+                                    });
+                                }
+
+                                if (typeof gallery === 'undefined') {
+                                    $this.data('gallery', _data);
+                                }
+
+                                $this.lightGallery({
+                                    hash: false,
+                                    thumbnail:false,
+                                    dynamic: true,
+                                    dynamicEl: _data,
+                                });
+                            }
+                            $wrap.removeClass('property-active-hover');
+                            _self._ajax_process = false;
+                            $icon.attr('class', $icon.data('class'));
                         },
                         error: function () {
-                            $this.children('i').removeClass('fa-spinner fa-spin');
-                            $this.parent().removeClass('on-handle');
+                            _self._ajax_process = false;
+                            $icon.attr('class', $icon.data('class'));
+                            $wrap.removeClass('property-active-hover');
                         }
                     });
                 }
+
             });
         },
         favorite: function () {

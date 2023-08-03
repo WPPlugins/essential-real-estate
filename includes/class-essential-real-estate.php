@@ -109,6 +109,9 @@ if (!class_exists('Essential_Real_Estate')) {
             $ere_background_emailer= new ERE_Background_Emailer();
             $this->forms = new ERE_Forms();
 
+
+	        require_once ERE_PLUGIN_DIR . 'includes/functions/functions.php';
+
 			do_action('ere_include_library');
         }
         /**
