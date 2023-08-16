@@ -14,6 +14,7 @@
                 dots:false,
                 loop: false,
                 smartSpeed: 500,
+                autoHeight: true,
                 rtl: isRTL
             }).on('changed.owl.carousel', syncPosition);
 

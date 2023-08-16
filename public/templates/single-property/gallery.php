@@ -15,6 +15,7 @@ if ($property_gallery):
                 $gallery_id = 'ere_gallery-' . rand();
                 foreach ($property_gallery as $image):
                     $image_src = ere_image_resize_id($image, 870, 420, true);
+	                $image_src = apply_filters('ere_property_image_main_url',$image_src,$image);
                     $image_full_src = wp_get_attachment_image_src($image, 'full');
                     if (!empty($image_src)) {
                         ?>
