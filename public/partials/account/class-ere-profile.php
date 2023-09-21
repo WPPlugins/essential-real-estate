@@ -318,6 +318,18 @@ if (!class_exists('ERE_Profile')) {
         }
 
         public function register_user_as_agent($user_id) {
+			if (ere_is_agent()) {
+				$ajax_response = array('success' => true, 'message' => esc_html__('You are already an agent, you cannot register as an agent again!', 'essential-real-estate'));
+				return $ajax_response;
+			}
+
+			if (ere_is_agent_pending()) {
+				$ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered and is pending approval by an admin!', 'essential-real-estate'));
+				return $ajax_response;
+			}
+
+
+
 	        $user = get_user_by( 'id', $user_id );
 
 	        $full_name = $user->user_login;

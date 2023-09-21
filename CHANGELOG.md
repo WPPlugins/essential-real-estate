@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.2.6 - September 21,2023
+* Fix error of registering as agent multiple times 
+
 ### 4.2.5 - August 16,2023
 * Fix auto height gallery property
 

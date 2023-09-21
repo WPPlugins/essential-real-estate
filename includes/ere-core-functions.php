@@ -155,6 +155,19 @@ if (!function_exists('ere_is_agent')) {
         return false;
     }
 }
+
+if (!function_exists('ere_is_agent_pending')) {
+	function ere_is_agent_pending() {
+		global $current_user;
+		wp_get_current_user();
+		$user_id = $current_user->ID;
+		$agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
+		if (!empty($agent_id) && (get_post_type($agent_id) == 'agent') && (get_post_status($agent_id) == 'pending')) {
+			return true;
+		}
+		return false;
+	}
+}
 if (!function_exists('ere_allow_submit')){
     function ere_allow_submit(){
         $enable_submit_property_via_frontend = ere_get_option('enable_submit_property_via_frontend', 1);

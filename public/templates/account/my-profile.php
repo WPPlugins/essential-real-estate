@@ -54,7 +54,8 @@ if ( $default_avatar != '' ) {
 }
 $user_as_agent                       = ere_get_option( 'user_as_agent', 1 );
 $enable_submit_property_via_frontend = ere_get_option( 'enable_submit_property_via_frontend', 1 );
-$is_agent                            = ere_is_agent();
+$is_agent = ere_is_agent();
+$is_agent_pending = ere_is_agent_pending();
 
 wp_enqueue_script( 'plupload' );
 wp_enqueue_script( ERE_PLUGIN_PREFIX . 'profile' );
@@ -79,25 +80,22 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								$message = '';
 								if ( ! $is_agent ) {
 									if ( $user_as_agent == 1 ) {
-										$become_agent_terms_condition = ere_get_option( 'become_agent_terms_condition' );
-										$message                      = sprintf( __( 'If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate' ), get_permalink( $become_agent_terms_condition ) );
+										if ($is_agent_pending) {
+											$message = esc_html__( 'Your account need to be approved by admin to become an agent, if you want to return to normal account, you must click the button below', 'essential-real-estate' );
+										} else {
+											$become_agent_terms_condition = ere_get_option( 'become_agent_terms_condition' );
+											$message                      = sprintf( __( 'If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate' ), get_permalink( $become_agent_terms_condition ) );
+										}
 									}
 								} else {
-									$agent_id     = get_the_author_meta( ERE_METABOX_PREFIX . 'author_agent_id', $user_id );
-									$agent_status = get_post_status( $agent_id );
-									if ( $agent_status == 'publish' ) {
-										$message = esc_html__( 'Your current account type is set to agent, if you want to remove your agent account, and return to normal account, you must click the button below', 'essential-real-estate' );
-									} else {
-										$message = esc_html__( 'Your account need to be approved by admin to become an agent, if you want to return to normal account, you must click the button below', 'essential-real-estate' );
-									}
+									$message = esc_html__( 'Your current account type is set to agent, if you want to remove your agent account, and return to normal account, you must click the button below', 'essential-real-estate' );
 								}
-								if ( $is_agent || $user_as_agent == 1 ):?>
+								if ( $is_agent || $is_agent_pending || $user_as_agent == 1 ):?>
 									<div class="col-sm-12">
 										<div class="jumbotron ere-account-agent">
 											<h4><?php esc_html_e( 'Agent Account', 'essential-real-estate' ); ?></h4>
-
 											<p><?php echo wp_kses_post( $message ); ?></p>
-											<?php if ( ! $is_agent ): ?>
+											<?php if ( ! $is_agent && !$is_agent_pending ): ?>
 												<?php wp_nonce_field( 'ere_become_agent_ajax_nonce', 'ere_security_become_agent' ); ?>
 												<button type="button" class="btn btn-primary"
 												        id="ere_user_as_agent"><?php esc_html_e( 'Become an Agent', 'essential-real-estate' ); ?></button>
