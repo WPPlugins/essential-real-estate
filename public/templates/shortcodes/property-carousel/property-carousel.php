@@ -31,10 +31,13 @@ $property_item_class = array('property-item');
 $property_content_class = array('property-content');
 
 $wrapper_classes = array(
-    'ere-property-carousel ere-property property-carousel clearfix',
-    $color_scheme,
-    $el_class
+	'ere-property-carousel',
+	'ere-property',
+	'property-carousel',
+	'owl-nav-inline',
+	$el_class
 );
+
 if ($columns_gap == 'col-gap-30') {
     $col_gap = 30;
 } elseif ($columns_gap == 'col-gap-20') {

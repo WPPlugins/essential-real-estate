@@ -118,7 +118,7 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 						</div>
 						<div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
 							<div class="form-group">
-								<input id="search_invoice" type="submit" class="btn btn-default display-block"
+								<input id="search_invoice" type="submit" class="btn btn-default d-inline-block"
 								       value="<?php esc_attr_e( 'Search', 'essential-real-estate' ); ?>">
 							</div>
 						</div>

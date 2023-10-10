@@ -8,8 +8,15 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+$users_can_register = ERE_Login_Register::getInstance()->users_can_register();
+$login_text = esc_html__('Login','essential-real-estate');
+if ($users_can_register) {
+	$login_text = esc_html__('Login or Register','essential-real-estate');
+}
+
+
 if(!is_user_logged_in()):?>
-    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user"></i><span class="hidden-xs"><?php esc_html_e('Login or Register','essential-real-estate') ?></span></a>
+    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user"></i><span class="hidden-xs"><?php echo esc_html($login_text) ?></span></a>
 <?php else:
     global $current_user;
     wp_get_current_user();

@@ -44,6 +44,16 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'register' );
 				       type="password"/>
 			</div>
 		<?php } ?>
+		<?php
+
+		/**
+		 * Fires following the 'Email' field in the user registration form.
+		 *
+		 * @since 2.1.0
+		 */
+		do_action( 'register_form' );
+
+		?>
 		<div class="form-group control-term-condition">
 			<div class="checkbox">
 				<label>

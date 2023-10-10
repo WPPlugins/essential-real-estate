@@ -235,7 +235,7 @@ $property_item_class = array('property-item');
             </div>
         </div>
         <div class="property-image-content col-lg-6 col-md-12">
-            <div class="property-image-carousel owl-carousel manual ere-carousel-manual">
+            <div class="property-image-carousel owl-carousel manual ere-carousel-manual owl-nav-inline">
                 <?php
                 foreach ($list_property_img_html as $item) { ?>
                     <div class="property-item">

@@ -337,6 +337,9 @@
   background-color: rgba(34, 34, 34, 0.6);
   z-index: 1;
 }
+.ere-property .property-action i {
+  font-family: FontAwesome;
+}
 .ere-property .property-item-content {
   padding-top: 17px;
 }

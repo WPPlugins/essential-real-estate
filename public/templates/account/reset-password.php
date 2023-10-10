@@ -22,8 +22,8 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login' );
 			<?php if ( ere_enable_captcha( 'reset_password' ) ) {
 				do_action( 'ere_generate_form_recaptcha' );
 			} ?>
-			<button type="submit"
-			        class="btn btn-primary btn-block ere_forgetpass"><?php esc_html_e( 'Get new password', 'essential-real-estate' ); ?></button>
 		</div>
+		<button type="submit"
+		        class="btn btn-primary btn-block ere_forgetpass"><?php esc_html_e( 'Get new password', 'essential-real-estate' ); ?></button>
 	</form>
 </div>

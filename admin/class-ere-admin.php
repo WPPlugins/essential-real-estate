@@ -2242,20 +2242,6 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 							'required'  => array( 'user_as_agent', '=', '1' )
 						),
 						array(
-							'id'       => 'enable_social_login',
-							'title'    => esc_html__( 'Enable Social Login', 'essential-real-estate' ),
-							'subtitle' => sprintf( __( 'Please activate %s WordPress Social Login %s plugin', 'essential-real-estate' ),
-								'<a href="https://wordpress.org/plugins/wordpress-social-login/" target="_blank">',
-								'</a>'
-							),
-							'type'     => 'button_set',
-							'options'  => array(
-								'1' => esc_html__( 'Yes', 'essential-real-estate' ),
-								'0' => esc_html__( 'No', 'essential-real-estate' ),
-							),
-							'default'  => '1',
-						),
-						array(
 							'id'      => 'enable_register_tab',
 							'title'   => esc_html__( 'Enable Register tab on Login & Register popup', 'essential-real-estate' ),
 							'type'    => 'button_set',

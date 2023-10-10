@@ -1,9 +1,5 @@
 <?php
 /**
- * Created by G5Theme.
- * User: trungpq
- * Date: 01/01/16
- * Time: 5:11 PM
  * @var $atts
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,6 +27,15 @@ if ( $redirect != 'my_profile' ) {
 			<input name="user_password" class="form-control control-icon"
 			       placeholder="<?php esc_attr_e( 'Password', 'essential-real-estate' ); ?>" type="password"/>
 		</div>
+		<?php
+		/**
+		 * Fires following the 'Password' field in the login form.
+		 *
+		 * @since 2.1.0
+		 */
+		do_action( 'login_form' );
+		?>
+
 		<div class="checkbox">
 			<label>
 				<input name="remember" type="checkbox">
@@ -48,15 +53,6 @@ if ( $redirect != 'my_profile' ) {
 		<button type="submit" data-redirect-url="<?php echo esc_url( $redirect_url ); ?>"
 		        class="ere-login-button btn btn-primary btn-block"><?php esc_html_e( 'Login', 'essential-real-estate' ); ?></button>
 	</form>
-	<hr>
-	<?php
-	$enable_social_login = ere_get_option( 'enable_social_login', 1 );
-	if ( $enable_social_login == 1 ) {
-		if ( has_action( 'wordpress_social_login' ) ) {
-			do_action( 'wordpress_social_login' );
-		}
-	}
-	?>
 </div>
 <div class="ere-reset-password-wrap" style="display: none">
 	<?php echo ere_get_template_html( 'account/reset-password.php' ); ?>

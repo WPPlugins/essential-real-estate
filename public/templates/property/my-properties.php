@@ -115,7 +115,7 @@ $user_id = $current_user->ID;
                                     <input type="hidden" name="post_status"
                                            value="<?php echo esc_attr($post_status); ?>"/>
                                 <?php endif; ?>
-                                <input type="submit" id="search_property" class="btn btn-default display-block"
+                                <input type="submit" id="search_property" class="btn btn-default d-inline-block"
                                        value="<?php esc_attr_e('Search', 'essential-real-estate'); ?>">
                             </div>
                         </div>

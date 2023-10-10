@@ -358,6 +358,9 @@
 		transition: all 0.3s;
 		background-color: rgba(34, 34, 34, 0.6);
 		z-index: 1;
+		i {
+			font-family: FontAwesome;
+		}
 	}
 	.property-item-content {
 		padding-top: 17px;

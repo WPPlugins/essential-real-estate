@@ -339,6 +339,14 @@ if (!class_exists('ERE_Login_Register')) {
 		    }
 	    }
 
+	    /**
+	     * Check users can register
+	     * @return bool
+	     */
+		public function users_can_register() {
+			$enable_register_tab = ere_get_option( 'enable_register_tab', 1 );
+			return $enable_register_tab == 1;
+		}
+
     }
 }
-new ERE_Login_Register();

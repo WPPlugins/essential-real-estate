@@ -363,7 +363,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 							<?php endif; ?>
 						</div>
 						<?php wp_nonce_field( 'ere_update_profile_ajax_nonce', 'ere_security_update_profile' ); ?>
-						<button type="button" class="btn btn-primary display-block"
+						<button type="button" class="btn btn-primary d-inline-block"
 						        id="ere_update_profile"><?php esc_html_e( 'Update Profile', 'essential-real-estate' ); ?></button>
 					</form>
 				</div>
@@ -399,7 +399,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 
 						</div>
 						<?php wp_nonce_field( 'ere_change_password_ajax_nonce', 'ere_security_change_password' ); ?>
-						<button type="button" class="btn btn-primary display-block"
+						<button type="button" class="btn btn-primary d-inline-block"
 						        id="ere_change_pass"><?php esc_html_e( 'Update Password', 'essential-real-estate' ); ?></button>
 					</form>
 				</div>

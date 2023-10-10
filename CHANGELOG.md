@@ -1,5 +1,9 @@
 Changelog
 =========
+### 4.2.7 - October 10,2023
+* Remove option "enable_social_login"
+* Change css to scss file main.css
+
 ### 4.2.6 - September 21,2023
 * Fix error of registering as agent multiple times 
 

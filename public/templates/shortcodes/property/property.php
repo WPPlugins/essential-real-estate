@@ -61,6 +61,9 @@ if ($layout_style == 'property-zigzac' || $layout_style == 'property-list') {
 if ($layout_style == 'property-carousel') {
     $property_content_class[] = 'owl-carousel manual';
     if ($nav) {
+	    if (in_array($nav_position, array('top-right','bottom-center'))) {
+		    $property_content_class[] = 'owl-nav-inline';
+	    }
         if (!$move_nav && !empty($nav_position)) {
             $property_content_class[] = 'owl-nav-' . $nav_position;
         } elseif ($move_nav) {
