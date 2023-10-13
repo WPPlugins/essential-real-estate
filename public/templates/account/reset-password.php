@@ -19,10 +19,17 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login' );
 			<input type="hidden" name="ere_security_reset_password"
 			       value="<?php echo wp_create_nonce( 'ere_reset_password_ajax_nonce' ); ?>"/>
 			<input type="hidden" name="action" value="ere_reset_password_ajax">
-			<?php if ( ere_enable_captcha( 'reset_password' ) ) {
-				do_action( 'ere_generate_form_recaptcha' );
-			} ?>
 		</div>
+		<?php
+
+		/**
+		 * Fires inside the lostpassword form tags, before the hidden fields.
+		 *
+		 * @since 2.1.0
+		 */
+		do_action( 'lostpassword_form' );
+
+		?>
 		<button type="submit"
 		        class="btn btn-primary btn-block ere_forgetpass"><?php esc_html_e( 'Get new password', 'essential-real-estate' ); ?></button>
 	</form>

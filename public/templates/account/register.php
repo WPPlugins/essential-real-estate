@@ -67,9 +67,6 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'register' );
 				</label>
 			</div>
 		</div>
-		<?php if ( ere_enable_captcha( 'register' ) ) {
-			do_action( 'ere_generate_form_recaptcha' );
-		} ?>
 		<input type="hidden" name="ere_register_security"
 		       value="<?php echo wp_create_nonce( 'ere_register_ajax_nonce' ); ?>"/>
 		<input type="hidden" name="action" value="ere_register_ajax">

@@ -47,9 +47,6 @@ if ( $redirect != 'my_profile' ) {
 		<input type="hidden" name="action" value="ere_login_ajax">
 		<a href="javascript:void(0)"
 		   class="ere-reset-password"><?php esc_html_e( 'Lost password', 'essential-real-estate' ) ?></a>
-		<?php if ( ere_enable_captcha( 'login' ) ) {
-			do_action( 'ere_generate_form_recaptcha' );
-		} ?>
 		<button type="submit" data-redirect-url="<?php echo esc_url( $redirect_url ); ?>"
 		        class="ere-login-button btn btn-primary btn-block"><?php esc_html_e( 'Login', 'essential-real-estate' ); ?></button>
 	</form>

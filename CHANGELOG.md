@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.2.8 - October 13,2023
+* Fix display duplicate Captcha at login form
+
 ### 4.2.7 - October 10,2023
 * Remove option "enable_social_login"
 * Change css to scss file main.css
