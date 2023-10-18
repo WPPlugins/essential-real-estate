@@ -87,7 +87,9 @@ if (!empty($property_ids)) {
 		$property_link = get_the_permalink();
 		$measurement_units = ere_get_measurement_units();
 		$property_item .= '<th><div class="property-inner">';
-		$no_image_src=''.$no_image_src.'';
+		if (empty($image_src)) {
+			$image_src = $no_image_src;
+		}
 		$property_item .= '<div class="property-image-wrap">
 								<a href="' . esc_url($property_link) . '" title="' . esc_attr(get_the_title()) . '"></a>
 								<img src="'. esc_url($image_src) .'" class="ere-property-image" alt="' . esc_attr(get_the_title()) . '" title="' . esc_attr(get_the_title()) . '">
@@ -349,16 +351,6 @@ if (!empty($property_ids)) {
 			</table>
 		</div>
 	</div>
-	<script type="text/javascript">
-		jQuery(window).on('load',function() {
-			jQuery('.ere-property-image').each(function(){
-				var image = jQuery(this);
-				if(image.context.naturalWidth == 0 || image.readyState == 'uninitialized'){
-					image.attr('src','<?php echo esc_url($no_image_src);?>');
-				}
-			});
-		});
-	</script>
 <?php
 	wp_reset_postdata();
 } else {?>

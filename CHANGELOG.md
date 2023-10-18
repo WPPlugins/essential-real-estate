@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.2.9 - October 18,2023
+* Fix error javascript in compare page
+
 ### 4.2.8 - October 13,2023
 * Fix display duplicate Captcha at login form
 
