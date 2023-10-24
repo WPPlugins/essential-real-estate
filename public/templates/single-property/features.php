@@ -235,52 +235,108 @@ wp_enqueue_script('bootstrap-tabcollapse');
                         'orderby' => 'term_id',
                         'order' => 'ASC'
                     ));
-                    $parents_items = $child_items = array();
-                    if ($all_features) {
-                        foreach ($all_features as $term) {
-                            if (0 == $term->parent) $parents_items[] = $term;
-                            if ($term->parent) $child_items[] = $term;
-                        };
-                        $property_archive_link = get_post_type_archive_link('property');
+                    $parents_items = array();
+                    $multi_level = FALSE;
+                    $hide_empty_features = ere_get_option('hide_empty_features', 1);
+					$map_feature = array();
+					foreach ($all_features as $k =>  $v){
+						$map_feature[$v->term_id] = $v;
+					}
+					?>
+						<?php if ($all_features): ?>
+                                <?php
+				                    foreach ($all_features as $term) {
+					                    if (0 == $term->parent) {
+						                    if (!isset($parents_items[$term->term_id])) {
+							                    $parents_items[$term->term_id] = array(
+													'term' => $term,
+								                    'child' => array()
+							                    );
+						                    }
+					                    } else {
+						                    $multi_level = TRUE;
+						                    if (!isset($parents_items[$term->parent])) {
+							                    $parents_items[$term->parent] = array(
+								                    'term' => $map_feature[$term->parent],
+								                    'child' => array()
+							                    );
+						                    }
+						                    $parents_items[$term->parent]['child'][] = $term;
+					                    }
 
-                        if (is_taxonomy_hierarchical('property-feature') && count($child_items) > 0) {
-                            foreach ($parents_items as $parents_item) {
-                                echo '<h4>' . esc_html($parents_item->name)  . '</h4>';
-                                echo '<div class="row mg-bottom-30">';
-                                foreach ($child_items as $child_item) {
-                                    if ($child_item->parent == $parents_item->term_id) {
-                                        $term_link = get_term_link($child_item, 'property-feature');
+				                    };
+				                    $property_archive_link = get_post_type_archive_link('property');
+	                            ?>
+                                <?php if ($multi_level): ?>
+									<?php foreach ($parents_items as $k => $v): ?>
+										<?php
+											 $found = FALSE;
+											 $found_child = FALSE;
+											 $term = $v['term'];
+											 $child = isset($v['child']) ? $v['child'] : array();
+											 if (in_array($term->term_id,$features_terms_id) || ($hide_empty_features != 1)) {
+												 $found = TRUE;
+											 }
+										?>
 
-                                        if (in_array($child_item->term_id, $features_terms_id)) {
-                                            echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . esc_html($child_item->name) . '</a></div>';
-                                        } else {
-                                            $hide_empty_features = ere_get_option('hide_empty_features', 1);
-                                            if ($hide_empty_features != 1) {
-                                                echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . esc_html($child_item->name) . '</a></div>';
-                                            }
-                                        }
-                                    };
-                                };
-                                echo '</div>';
-                            };
-                        } else {
-                            echo '<div class="row">';
-                            foreach ($parents_items as $parents_item) {
-                                $term_link = get_term_link($parents_item, 'property-feature');
+									<?php if (is_array($child) && count($child) > 0): ?>
+										<?php ob_start();?>
+										<div class="row mg-bottom-30">
+											<?php foreach ($child as $child_term ): ?>
+												<?php $term_link = get_term_link($child_term, 'property-feature'); ?>
+												<?php if (in_array($child_term->term_id, $features_terms_id)): ?>
+													<?php $found = TRUE;
+													$found_child = TRUE;?>
+													<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap">
+														<a class="feature-checked" href="<?php echo esc_url($term_link)?>"><i class="fa fa-check-square-o"></i> <?php echo esc_html($child_term->name) ?></a>
+													</div>
+												<?php elseif ($hide_empty_features != 1): ?>
+													<?php $found = TRUE;
+													$found_child = TRUE;?>
+													<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap">
+														<a class="feature-unchecked" href="<?php echo esc_url($term_link)?>"><i class="fa fa-square-o"></i> <?php echo esc_html($child_term->name) ?></a>
+													</div>
+												<?php endif; ?>
+											<?php endforeach; ?>
+										</div>
+										<?php $child_content = ob_get_clean(); ?>
 
-                                if (in_array($parents_item->term_id, $features_terms_id)) {
-                                    echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-checked"><i class="fa fa-check-square-o"></i> ' . esc_html($parents_item->name) . '</a></div>';
-                                } else {
-                                    $hide_empty_features = ere_get_option('hide_empty_features', 1);
-                                    if ($hide_empty_features != 1) {
-                                        echo '<div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap"><a href="' . esc_url($term_link) . '" class="feature-unchecked"><i class="fa fa-square-o"></i> ' . esc_html($parents_item->name) . '</a></div>';
-                                    }
-                                }
-                            };
-                            echo '</div>';
-                        };
-                    };
-                    ?>
+										<?php if ($found_child) {
+											echo ob_get_clean();
+										} ?>
+									<?php endif; ?>
+
+										<?php ob_start(); ?>
+										<h4><?php echo esc_html($term->name)?></h4>
+										<?php if ($found_child) {
+											echo wp_kses_post($child_content);
+									} ?>
+										<?php $content = ob_get_clean(); ?>
+
+										<?php if ($found) {
+											echo wp_kses_post($content);
+										} ?>
+		                            <?php endforeach; ?>
+
+                                <?php else: ?>
+	                                <div class="row">
+		                                <?php foreach ($parents_items as $k => $v): ?>
+		                                    <?php $term = $v['term'] ?>
+		                                    <?php $term_link = get_term_link($term, 'property-feature');  ?>
+		                                     <?php if (in_array($term->term_id, $features_terms_id)): ?>
+			                                    <div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap">
+				                                    <a class="feature-checked" href="<?php echo esc_url($term_link)?>"><i class="fa fa-check-square-o"></i> <?php echo esc_html($term->name) ?></a>
+			                                    </div>
+		                                     <?php elseif ($hide_empty_features != 1): ?>
+				                                <div class="col-md-3 col-xs-6 col-mb-12 property-feature-wrap">
+					                                <a class="feature-unchecked" href="<?php echo esc_url($term_link)?>"><i class="fa fa-square-o"></i> <?php echo esc_html($term->name) ?></a>
+				                                </div>
+		                                     <?php endif; ?>
+		                                <?php endforeach; ?>
+	                                </div>
+                                <?php endif; ?>
+
+                        <?php endif; ?>
                 </div>
             <?php endif; ?>
             <?php if (!empty($property_video)) : ?>

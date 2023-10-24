@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.3.0 - October 24,2023
+* Fix display property feature in single property page
+
 ### 4.2.9 - October 18,2023
 * Fix error javascript in compare page
 
