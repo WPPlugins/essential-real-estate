@@ -105,6 +105,9 @@ if ( ! class_exists( 'ERE_Package' ) ) {
 		}
 
 		public function get_expired_date( $package_id, $package_user_id ) {
+			if (!ere_package_is_visible($package_id)) {
+				return  '';
+			}
 			$package_unlimited_time = get_post_meta( $package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true );
 			if ( $package_unlimited_time == 1 ) {
 				$expired_date = esc_html__( 'Never Expires', 'essential-real-estate' );

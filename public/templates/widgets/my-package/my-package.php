@@ -18,7 +18,7 @@ $packages_link = ere_get_permalink('packages');
 if ($package_remaining_listings == -1) {
     $package_remaining_listings = esc_html__('Unlimited', 'essential-real-estate');
 }
-if (!empty($package_id)) :
+if (ere_package_is_visible($package_id)) :
     $package_title = get_the_title($package_id);
     $package_listings = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_number_listings', true);
     $package_unlimited_listing = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_listing', true);

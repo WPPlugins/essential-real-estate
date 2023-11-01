@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.3.1 - November 01,2023
+* Check package is visible
+
 ### 4.3.0 - October 24,2023
 * Fix display property feature in single property page
 
