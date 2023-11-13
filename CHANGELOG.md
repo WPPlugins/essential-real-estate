@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.3.2 - November 13,2023
+* Fix page payment redirect to homepage
+
 ### 4.3.1 - November 01,2023
 * Check package is visible
 

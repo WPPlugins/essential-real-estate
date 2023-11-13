@@ -21,7 +21,7 @@ if ($is_upgrade == 1) {
         wp_redirect(home_url());
     }
 }
-if (ere_package_is_visible($package_id) && empty($property_id)) {
+if (!ere_package_is_visible($package_id) && empty($property_id)) {
     wp_redirect(home_url());
 }
 $ere_property = new ERE_Property();
