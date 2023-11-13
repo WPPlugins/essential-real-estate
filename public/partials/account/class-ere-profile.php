@@ -484,7 +484,7 @@ if (!class_exists('ERE_Profile')) {
             $package_available_result = 1;
 
             $package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user_id);
-            if (ere_package_is_visible($package_id)) {
+            if (!ere_package_is_visible($package_id)) {
 	            $package_available_result = 0;
             } else {
                 $ere_package = new ERE_Package();
