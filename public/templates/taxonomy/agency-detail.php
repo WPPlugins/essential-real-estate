@@ -26,7 +26,6 @@ $agency_skype         = get_term_meta( $agency_term->term_id, 'agency_skype', tr
 $agency_youtube_url   = get_term_meta( $agency_term->term_id, 'agency_youtube_url', true );
 
 $enable_agents_of_agency = ere_get_option( 'enable_agents_of_agency', '1' );
-wp_enqueue_script( 'bootstrap-tabcollapse' );
 // Query Property of Agency
 $args         = array(
 	'post_type'   => 'agent',
@@ -261,34 +260,34 @@ if ( ! empty( $logo_src ) ) :
 	</div>
 	</div>
 <?php $enable_property_of_agency = ere_get_option( 'enable_property_of_agency', '1' ); ?>
-	<div class="agency-details-tab">
+	<div class="agency-details-tab ere-tabs">
 		<ul class="nav nav-tabs" id="ere-agency-details-tabs">
 			<?php if ( ! empty( $agency_content ) ): ?>
-				<li class="active"><a data-toggle="tab"
+				<li class="nav-item"><a class="nav-link active" data-toggle="tab"
 				                      href="#agency-overview"><?php esc_html_e( 'Overview', 'essential-real-estate' ); ?></a>
 				</li>
 			<?php endif; ?>
 			<?php if ( $enable_property_of_agency ): ?>
-				<li<?php if ( empty( $agency_content ) ): ?> class="active"<?php endif; ?>><a data-toggle="tab"
+				<li class="nav-item"><a class="nav-link<?php echo (empty($agency_content)) ? ' active' : '' ?>" data-toggle="tab"
 				                                                                              href="#agency-properties"><?php esc_html_e( 'Properties', 'essential-real-estate' ); ?></a>
 				</li>
 			<?php endif; ?>
 			<?php if ( ! empty( $agency_map_address['location'] ) ): ?>
-				<li<?php if ( empty( $agency_content ) && ! $enable_property_of_agency ): ?> class="active"<?php endif; ?>>
-					<a data-toggle="tab"
+				<li class="nav-item">
+					<a class="nav-link<?php echo ( empty( $agency_content ) && ! $enable_property_of_agency ) ? ' active' : '' ?>" data-toggle="tab"
 					   href="#agency-location"><?php esc_html_e( 'Location', 'essential-real-estate' ); ?></a>
 				</li>
 			<?php endif; ?>
 		</ul>
 		<div class="tab-content">
 			<?php if ( ! empty( $agency_content ) ): ?>
-				<div id="agency-overview" class="tab-pane fade in active">
+				<div id="agency-overview" class="tab-pane fade show active">
 					<?php echo wp_kses_post( $agency_content ); ?>
 				</div>
 			<?php endif; ?>
 			<?php if ( $enable_property_of_agency ): ?>
 				<div id="agency-properties"
-				     class="tab-pane fade <?php if ( empty( $agency_content ) ): ?> in active<?php endif; ?>">
+				     class="tab-pane fade <?php if ( empty( $agency_content ) ): ?> show active<?php endif; ?>">
 					<?php
 					$property_of_agency_layout_style = ere_get_option( 'property_of_agency_layout_style', 'property-grid' );
 					$property_of_agency_items_amount = ere_get_option( 'property_of_agency_items_amount', 6 );
@@ -332,7 +331,7 @@ if ( ! empty( $logo_src ) ) :
 				</div>
 			<?php endif; ?>
 			<div id="agency-location"
-			     class="tab-pane fade <?php if ( empty( $agency_content ) && ! $enable_property_of_agency ): ?> in active<?php endif; ?>">
+			     class="tab-pane fade <?php if ( empty( $agency_content ) && ! $enable_property_of_agency ): ?> show active<?php endif; ?>">
 				<?php
 				list( $lat, $lng ) = explode( ',', $agency_map_address['location'] );
 				echo ere_do_shortcode( 'ere_property_map', array(
@@ -345,11 +344,6 @@ if ( ! empty( $logo_src ) ) :
 			</div>
 		</div>
 	</div>
-	<script type="text/javascript">
-		jQuery(document).ready(function ($) {
-			$('#ere-agency-details-tabs').tabCollapse();
-		});
-	</script>
 <?php
 $agency_term_slug = $agency_term->slug;
 do_action( 'ere_taxonomy_agency_agents', $agency_term_slug ); ?>

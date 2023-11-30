@@ -63,8 +63,6 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_gallery', 10 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_description', 15 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_location', 20 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_features', 25 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_floors', 30 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_attachments', 35 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_map_directions', 40 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_nearby_places', 45 );
@@ -326,25 +324,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			ere_get_template( 'single-property/location.php' );
 		}
 
-		/**
-		 * single_property_features
-		 */
-		public function single_property_features() {
-			ere_get_template( 'single-property/features.php' );
-		}
 
-		/**
-		 * single_property_floors
-		 */
-		public function single_property_floors() {
-			global $post;
-			$property_meta_data    = get_post_custom( $post->ID );
-			$property_floors       = get_post_meta( $post->ID, ERE_METABOX_PREFIX . 'floors', true );
-			$property_floor_enable = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'floors_enable' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'floors_enable' ][0] : '';
-			if ( $property_floor_enable && $property_floors ) {
-				ere_get_template( 'single-property/floors.php', array( 'property_floors' => $property_floors ) );
-			}
-		}
 
 		/**
 		 * single_property_map_directions

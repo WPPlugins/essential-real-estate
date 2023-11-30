@@ -1,11 +1,11 @@
 Changelog
 =========
-### 4.3.3 - November 13,2023
-* Fix function user_package_available
+### 4.3.4 - November 30,2023
+* Add template ere_template_loop_property_price, ere_template_loop_property_title, ere_template_loop_property_location
+* Fix style property tabs
 
 ### 4.3.2 - November 13,2023
 * Fix page payment redirect to homepage
-
 
 ### 4.3.1 - November 01,2023
 * Check package is visible

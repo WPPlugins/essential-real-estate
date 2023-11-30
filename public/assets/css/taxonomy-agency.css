@@ -60,6 +60,20 @@
 .agency-details-tab {
 	position: relative;
 }
+.agency-details-tab .tab-content {
+	position: relative;
+	z-index: 2;
+}
+
+.agency-details-tab .tab-content > .tab-pane {
+	padding: 30px;
+	background-color: #fff;
+}
+
+.agency-details-tab .nav-tabs {
+	margin-bottom: 0;
+}
+/*
 .agency-details-tab .nav-tabs {
 	border-bottom: none;
 	background-color: #222;
@@ -91,14 +105,8 @@
 	background-color: #fb6a19;
 	color: #fff;
 }
-.agency-details-tab .tab-content {
-	position: relative;
-	z-index: 2;
-}
-.agency-details-tab .tab-content > .tab-pane {
-	padding: 30px;
-	background-color: #fff;
-}
+
+
 @media (max-width: 767px) {
 	.beyot-class .agency-details-tab:before {
 		display: none;
@@ -121,7 +129,7 @@
 	.agency-details-tab:before {
 		display: none;
 	}
-}
+}*/
 .ere-agency-single-wrap .panel-title>a{
 	display: block;
 }

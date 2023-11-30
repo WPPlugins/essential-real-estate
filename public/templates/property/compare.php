@@ -76,14 +76,6 @@ if (!empty($property_ids)) {
 				}
 			}
 		}
-		$price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
-		$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
-		$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
-		$price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
-		$price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
-
-		$property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
-
 		$property_link = get_the_permalink();
 		$measurement_units = ere_get_measurement_units();
 		$property_item .= '<th><div class="property-inner">';
@@ -109,30 +101,22 @@ if (!empty($property_ids)) {
 			endforeach;
 			$property_item .= '</div>';
 		}
-		$property_price='';
-		if (!empty($price))
-		{
-			if (!empty($price_prefix)) {
-				$property_price='<span class="property-price-prefix">' . esc_html($price_prefix) . ' </span>';
-			}
-			$property_price.=ere_get_format_money( $price_short,$price_unit );
-			if (!empty($price_postfix)) {
-				$property_price.='<span class="property-price-postfix"> / ' . esc_html($price_postfix) . '</span>';
-			}
-		}
-		else
-		{
-			$property_price=ere_get_option('empty_price_text', '');
-		}
+		ob_start();
+		ere_template_loop_property_price($property_id);
+		$property_price_html = ob_get_clean();
+
+		ob_start();
+		ere_template_loop_property_title($property_id);
+		$property_title_html = ob_get_clean();
+
+		ob_start();
+		ere_template_loop_property_location($property_id);
+		$property_location_html = ob_get_clean();
 
 		$property_item .= '<div class="property-item-content">
-								<h2 class="property-title"><a href="' . esc_url($property_link)  . '" title="' . esc_attr(get_the_title()) . '">' . esc_html(get_the_title()) . '</a></h2>
+								'. $property_title_html .'
 								<div class="property-info">
-									'. wp_kses_post($property_price) .'
-									<div class="property-location" title="' . esc_attr($property_address)  . '">
-										<i class="fa fa-map-marker"></i>
-										<span>' . esc_html($property_address)  . '</span>
-									</div>
+									'. $property_price_html . $property_location_html .'
 								</div>
 							</div>';
 		$property_item .= '</div></th>';

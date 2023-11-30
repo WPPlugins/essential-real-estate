@@ -423,7 +423,7 @@ if (!class_exists('ERE_Search')) {
 	        }
 
 
-
+	        $meta_query = apply_filters('ere_property_search_ajax_meta_query_args',$meta_query);
 	        $meta_count = count($meta_query);
 	        if ($meta_count > 0 || !empty($keyword_array)) {
 		        $query_args['meta_query'] = array(
@@ -436,6 +436,7 @@ if (!class_exists('ERE_Search')) {
 		        );
 	        }
 
+	        $tax_query = apply_filters('ere_property_search_ajax_tax_query_args',$tax_query);
             $tax_count = count($tax_query);
             if ($tax_count > 0) {
                 $query_args['tax_query'] = array(

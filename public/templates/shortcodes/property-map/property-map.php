@@ -35,7 +35,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
         'google_map_style' => $google_map_style
     )
 );
-$title = $icon_url = $price =$price_short=$price_unit=$price_prefix= $price_postfix=$img_src = $property_address = $link = $share_social = '';
+$title = $icon_url = $img_src = $property_address = $link = $share_social = '';
 $icon = isset($icon) ? $icon : '';
 $width=$height=100;
 if ($map_style == 'property') {
@@ -46,26 +46,6 @@ if ($map_style == 'property') {
         $img_src = ere_image_resize_id($attach_id, $width, $height, true);
         $title = get_the_title($property_id);
         $link = get_the_permalink($property_id);
-        $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
-        $price_short = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_short', true);
-        $price_unit = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
-        $price_prefix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_prefix', true);
-        $price_postfix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_postfix', true);
-        $property_price='';
-        if (!empty($price))
-        {
-            if (!empty($price_prefix)) {
-                $property_price='<span class="property-price-prefix">' . esc_html($price_prefix) . ' </span>';
-            }
-            $property_price.=ere_get_format_money( $price_short,$price_unit );
-            if (!empty($price_postfix)) {
-                $property_price.='<span class="property-price-postfix"> / ' . esc_html($price_postfix) . '</span>';
-            }
-        }
-        else
-        {
-            $property_price=ere_get_option('empty_price_text', '');
-        }
         $share_social = '';
         $location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
         if (!empty($location) && !empty($location['location'])) {
@@ -89,7 +69,7 @@ if ($map_style == 'property') {
                     <div class = "item-thumb"><a href="<?php echo esc_url($link) ?>"><img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>" src="<?php echo esc_url($img_src) ?>" alt="<?php echo esc_attr($title) ?>"></a></div>
                 <?php endif;?>
                 <div class="item-body"><a href="<?php echo esc_url($link) ?>" class="title-marker"><?php echo esc_attr($title) ?></a>
-                    <div class="price-marker"><?php echo wp_kses_post($property_price); ?></div>
+	                <div class="price-marker"><?php ere_template_loop_property_price($property_id); ?></div>
                     <div class="address-marker" title="<?php echo esc_attr($property_address) ?>"><i class="fa fa-map-marker"></i><?php echo esc_html($property_address) ?></div>
                 </div>
             </div>

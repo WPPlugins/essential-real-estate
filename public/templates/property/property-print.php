@@ -100,11 +100,6 @@ if ($property_status) {
 
 
 $property_identity = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_identity']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_identity'][0] : '';
-$price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
-$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
-$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
-$price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
-$price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
 $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 $property_rooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'][0] : '0';
 $property_bedrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bedrooms'][0] : '0';
@@ -165,33 +160,9 @@ $measurement_units = ere_get_measurement_units();
             <div class="property-main-info">
                 <div class="property-heading">
                     <div class="pull-left">
-                        <?php $title = get_the_title($property_id);
-                        if (isset($title) && !empty($title)):?>
-                            <h2 class="property-title"><?php echo esc_html($title); ?></h2>
-                        <?php endif; ?>
-                        <?php if (!empty($property_address)): ?>
-                            <div class="property-location" title="<?php echo esc_attr($property_address) ?>">
-                                <i class="fa fa-map-marker"></i>
-                                <span><?php echo esc_html($property_address) ?></span>
-                            </div>
-                        <?php endif; ?>
-                        <?php if (!empty($price)): ?>
-                            <div class="property-price">
-								<span class="ere-property-price">
-                                    <?php if (!empty($price_prefix)) {
-                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
-                                    } ?>
-                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
-                                    <?php if (!empty($price_postfix)) {
-                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
-                                    } ?>
-                                </span>
-                            </div>
-                        <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
-                            <div class="property-price">
-                                <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
-                            </div>
-                        <?php endif; ?>
+	                    <?php ere_template_loop_property_title($property_id); ?>
+	                    <?php ere_template_loop_property_location($property_id); ?>
+	                    <?php ere_template_loop_property_price($property_id); ?>
                     </div>
                     <div class="property-link-api pull-right">
                         <img class="qr-image"
@@ -331,25 +302,10 @@ $measurement_units = ere_get_measurement_units();
                             }
                             ?></span>
                     </li>
-                    <?php if (!empty($price)): ?>
-                        <li>
-                            <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                            <span class="ere-property-price">
-                                    <?php if (!empty($price_prefix)) {
-                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
-                                    } ?>
-                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
-                                    <?php if (!empty($price_postfix)) {
-                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
-                                    } ?>
-                                </span>
-                        </li>
-                    <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
-                        <li>
-                            <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
-                        </li>
-                    <?php endif; ?>
+                    <li>
+                        <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
+                        <?php ere_template_loop_property_price($property_id); ?>
+                    </li>
                     <?php if (count($property_type_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Property Type', 'essential-real-estate'); ?></strong>

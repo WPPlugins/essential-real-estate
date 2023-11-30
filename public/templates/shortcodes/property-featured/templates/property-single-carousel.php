@@ -92,13 +92,6 @@ $owl_attributes = array(
 					$excerpt = get_the_excerpt();
 
 					$property_meta_data = get_post_custom( $property_id );
-
-					$price                 = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price' ][0] : '';
-					$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
-					$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
-					$price_prefix          = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
-					$price_postfix         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_price_postfix' ][0] : '';
-					$property_address      = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_address' ][0] : '';
 					$property_size         = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_size' ][0] : '';
 					$property_bedrooms     = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bedrooms' ][0] : '0';
 					$property_bathrooms    = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'property_bathrooms' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'property_bathrooms' ][0] : '0';
@@ -120,22 +113,8 @@ $owl_attributes = array(
 							</div>
 							<div class="property-item-content col-md-6">
 								<div class="property-heading">
-									<h2><a href="<?php echo esc_url( $property_link ); ?>"
-									       title="<?php the_title(); ?>"><?php the_title(); ?></a></h2>
-
-											<?php if ( ! empty( $price ) ): ?>
-												<span class="property-price">
-													<?php if (!empty($price_prefix)) {
-														echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
-													} ?>
-													<?php echo ere_get_format_money($price_short,$price_unit) ?>
-													<?php if (!empty($price_postfix)) {
-														echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix) . '</span>';
-													} ?>
-												</span>
-											<?php elseif (ere_get_option( 'empty_price_text', '' )!='' ): ?>
-												<span class="property-price"><?php echo esc_html(ere_get_option( 'empty_price_text', '' ))  ?></span>
-											<?php endif; ?>
+									<?php ere_template_loop_property_title($property_id); ?>
+									<?php ere_template_loop_property_price($property_id); ?>
 											<?php if ( $property_status ) : ?>
 												<div class="property-status">
 													<?php foreach ( $property_status as $status ) :
@@ -146,23 +125,7 @@ $owl_attributes = array(
 											<?php endif; ?>
 
 
-
-									<?php if ( ! empty( $property_address ) ):
-										$property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
-										if($property_location)
-										{
-											$google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
-										}
-										else
-										{
-											$google_map_address_url = "http://maps.google.com/?q=" . $property_address;
-										}?>
-										<div class="property-location" title="<?php echo esc_attr( $property_address ) ?>">
-											<i class="fa fa-map-marker"></i>
-											<a target="_blank"
-											   href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
-										</div>
-									<?php endif; ?>
+									<?php ere_template_loop_property_location($property_id); ?>
 								</div>
 								<?php if ( isset( $excerpt ) && ! empty( $excerpt ) ): ?>
 									<div class="property-excerpt">

@@ -61,9 +61,6 @@ if (!function_exists('ere_get_template_part')) {
 if (!function_exists('ere_get_template')) {
     function ere_get_template($template_name, $args = array(), $template_path = '', $default_path = '')
     {
-        if (!empty($args) && is_array($args)) {
-            extract($args);
-        }
 
         $located = ere_locate_template($template_name, $template_path, $default_path);
 
@@ -75,11 +72,25 @@ if (!function_exists('ere_get_template')) {
         // Allow 3rd party plugin filter template file from their plugin.
         $located = apply_filters('ere_get_template', $located, $template_name, $args, $template_path, $default_path);
 
-        do_action('ere_before_template_part', $template_name, $template_path, $located, $args);
+	    $action_args = array(
+		    'template_name' => $template_name,
+		    'located'       => $located,
+		    'args'          => $args,
+		    'template_path' => $template_path
+	    );
 
-        include($located);
+	    if ( ! empty( $args ) && is_array( $args ) ) {
+		    if ( isset( $args['action_args'] ) ) {
+			    unset( $args['action_args'] );
+		    }
+		    extract( $args ); // @codingStandardsIgnoreLine
+	    }
 
-        do_action('ere_after_template_part', $template_name, $template_path, $located, $args);
+        do_action('ere_before_template_part', $action_args['template_name'],$action_args['template_path'], $action_args['located'] , $action_args['args']);
+
+        include($action_args['located']);
+
+	    do_action('ere_after_template_part', $action_args['template_name'],$action_args['template_path'], $action_args['located'] , $action_args['args']);
     }
 }
 /**

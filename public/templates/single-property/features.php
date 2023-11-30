@@ -40,11 +40,6 @@ $property_virtual_tour_type = get_post_meta($property_id, ERE_METABOX_PREFIX . '
 if (empty($property_virtual_tour_type)) {
     $property_virtual_tour_type = '0';
 }
-$price = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price'][0] : '';
-$price_short = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_short']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_short'][0] : '';
-$price_unit = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_unit'][0] : '';
-$price_prefix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_prefix'][0] : '';
-$price_postfix = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_price_postfix'][0] : '';
 $property_year = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_year']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_year'][0] : '';
 $property_rooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_rooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_rooms'][0] : '0';
 $property_bathrooms = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_bathrooms'][0] : '0';
@@ -63,22 +58,20 @@ if ($additional_features > 0) {
 $property_garage = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_garage'][0] : '0';
 $property_land = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0] : '';
 $additional_fields = ere_render_additional_fields();
-wp_enqueue_script('bootstrap-tabcollapse');
 ?>
-
-<div class="single-property-element property-info-tabs property-tab">
+<div class="single-property-element property-info-tabs property-tab ere-tabs">
     <div class="ere-property-element">
         <ul id="ere-features-tabs" class="nav nav-tabs">
-            <li><a class="nav-link active" data-toggle="tab" href="#ere-overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a></li>
+            <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#ere-overview"><?php esc_html_e('Overview', 'essential-real-estate'); ?></a></li>
             <?php if ($property_features): ?>
-                <li><a class="nav-link" data-toggle="tab" href="#ere-features"><?php esc_html_e('Features', 'essential-real-estate'); ?></a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#ere-features"><?php esc_html_e('Features', 'essential-real-estate'); ?></a></li>
             <?php endif; ?>
             <?php if (!empty($property_video)) : ?>
-                <li><a class="nav-link" data-toggle="tab" href="#ere-video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#ere-video"><?php esc_html_e('Video', 'essential-real-estate'); ?></a></li>
             <?php endif; ?>
             <?php
             if ((!empty($property_image_360) || !empty($property_virtual_tour)) && ($property_virtual_tour_type == '0' || $property_virtual_tour_type == '1')): ?>
-                <li><a class="nav-link" data-toggle="tab" href="#ere-virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#ere-virtual_tour_360"><?php esc_html_e('Virtual Tour', 'essential-real-estate'); ?></a></li>
             <?php endif; ?>
         </ul>
         <div class="tab-content">
@@ -94,24 +87,9 @@ wp_enqueue_script('bootstrap-tabcollapse');
                         }
                         ?></span>
                     </li>
-                    <?php if (!empty($price)): ?>
-                        <li><strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                        <span class="ere-property-price">
-                                    <?php if (!empty($price_prefix)) {
-                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
-                                    } ?>
-                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
-                                    <?php if (!empty($price_postfix)) {
-                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
-                                    } ?>
-                                </span>
-                        </li>
-                    <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
-                        <li>
-                            <strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
-                            <span><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
-                        </li>
-                    <?php endif; ?>
+                    <li><strong><?php esc_html_e('Price', 'essential-real-estate'); ?></strong>
+                     <?php ere_template_loop_property_price($property_id); ?>
+                    </li>
                     <?php if (count($property_type_arr) > 0): ?>
                         <li>
                             <strong><?php esc_html_e('Property Type', 'essential-real-estate'); ?></strong>
@@ -385,9 +363,4 @@ wp_enqueue_script('bootstrap-tabcollapse');
             <?php endif; ?>
         </div>
     </div>
-    <script type="text/javascript">
-        jQuery(document).ready(function ($) {
-            $('#ere-features-tabs').tabCollapse();
-        });
-    </script>
 </div>

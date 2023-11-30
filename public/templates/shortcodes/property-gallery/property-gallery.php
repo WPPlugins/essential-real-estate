@@ -359,14 +359,6 @@ $total_post = $data->found_posts;
                                 list($width, $height) = getimagesize($image_src);
                             }
                         }
-
-                        $price = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price', true);
-                        $price_short = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_short', true);
-                        $price_unit = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_unit', true);
-
-                        $price_prefix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_prefix', true);
-                        $price_postfix = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_price_postfix', true);
-                        $property_address = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_address', true);
                         $property_link = get_the_permalink();
 
                         $property_type_list = get_the_terms($property_id, 'property-type');
@@ -388,39 +380,10 @@ $total_post = $data->found_posts;
                                          title="<?php the_title(); ?>">
 
                                     <div class="property-item-content">
-                                        <h2 class="property-title"><a
-                                                href="<?php echo esc_url($property_link); ?>"
-                                                title="<?php the_title(); ?>"><?php the_title() ?></a>
-                                        </h2>
-
+	                                    <?php ere_template_loop_property_title($property_id); ?>
                                         <div class="property-info">
-                                            <?php if (!empty($price)): ?>
-                                                <span class="property-price">
-                                                    <?php if (!empty($price_prefix)) {
-                                                        echo '<span class="property-price-prefix">' . esc_html($price_prefix)  . ' </span>';
-                                                    } ?>
-                                                    <?php echo wp_kses_post(ere_get_format_money($price_short, $price_unit))  ?>
-                                                    <?php if (!empty($price_postfix)) {
-                                                        echo '<span class="property-price-postfix"> / ' . esc_html($price_postfix)  . '</span>';
-                                                    } ?>
-                                                </span>
-                                            <?php elseif (ere_get_option('empty_price_text', '') != ''): ?>
-                                                <span class="property-price"><?php echo esc_html(ere_get_option('empty_price_text', ''))  ?></span>
-                                            <?php endif; ?>
-                                            <?php if (!empty($property_address)):
-                                                $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_location', true);
-                                                if ($property_location) {
-                                                    $google_map_address_url = "http://maps.google.com/?q=" . $property_location['address'];
-                                                } else {
-                                                    $google_map_address_url = "http://maps.google.com/?q=" . $property_address;
-                                                } ?>
-                                                <div class="property-location"
-                                                     title="<?php echo esc_attr($property_address) ?>">
-                                                    <i class="fa fa-map-marker"></i>
-                                                    <a target="_blank"
-                                                       href="<?php echo esc_url($google_map_address_url); ?>"><span><?php echo esc_html($property_address) ?></span></a>
-                                                </div>
-                                            <?php endif; ?>
+	                                        <?php ere_template_loop_property_price($property_id); ?>
+	                                        <?php ere_template_loop_property_location($property_id); ?>
                                         </div>
                                     </div>
                                     <a class="property-link" href="<?php echo esc_url($property_link); ?>"

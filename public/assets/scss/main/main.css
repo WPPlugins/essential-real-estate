@@ -820,6 +820,79 @@
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(102, 175, 233, 0.6);
 }
 
+.ere-tabs {
+  --ere-tabs-bg: #222;
+  --ere-tabs-text-color: #8f8f8f;
+  --ere-tabs-card-header-bg-color: #f8f8f8;
+  --ere-tabs-card-header-text-color: #f8f8f8;
+  --ere-tabs-card-header-font-size: 16px;
+}
+.ere-tabs .nav-tabs {
+  border-bottom: none;
+  background-color: var(--ere-tabs-bg);
+  margin: 0 0 30px 0;
+}
+.ere-tabs .nav-tabs .nav-link {
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  color: var(--ere-tabs-text-color);
+  padding: 19px 30px;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+.ere-tabs .nav-tabs .nav-link.active, .ere-tabs .nav-tabs .nav-link:hover {
+  background-color: var(--ere-color-accent);
+  color: var(--ere-color-accent-foreground);
+}
+.ere-tabs .tab-content table {
+  width: 100%;
+  border: none;
+}
+.ere-tabs .tab-content table td {
+  width: 50%;
+}
+.ere-tabs .tab-content table tr:nth-child(2n-1) th,
+.ere-tabs .tab-content table tr:nth-child(2n-1) td {
+  background-color: #f8f8f8;
+}
+.ere-tabs .tab-content table th,
+.ere-tabs .tab-content table td {
+  padding: 8.5px 18px;
+  border: none;
+}
+.ere-tabs .tab-content table th {
+  font-weight: 500;
+  color: #222;
+}
+.ere-tabs .tab-content table td {
+  font-weight: 400;
+  color: #8f8f8f;
+}
+.ere-tabs .card {
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0;
+  -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.ere-tabs .card .nav-link {
+  padding: 0;
+  color: inherit;
+}
+.ere-tabs .card:last-child {
+  margin-bottom: 0;
+}
+.ere-tabs .card-header {
+  color: var(--ere-tabs-card-header-text-color);
+  background-color: var(--ere-tabs-card-header-bg-color);
+  padding: 15px;
+}
+.ere-tabs .card-header .card-title {
+  font-size: var(--ere-tabs-card-header-font-size);
+}
+
 .property-element-inline,
 .agency-element-inline {
   display: table;
@@ -1174,6 +1247,10 @@ h2.property-title {
 .ere_widget_featured_properties .property-inner {
   padding: 0 !important;
   background-color: transparent !important;
+}
+.ere_widget_recent_properties .property-price,
+.ere_widget_featured_properties .property-price {
+  display: block;
 }
 
 .ere_widget_search_form .search-properties-form .row .form-group:last-child {
@@ -1836,6 +1913,19 @@ ul.ere-my-package {
   }
 
   .hidden-mb {
+    display: none !important;
+  }
+}
+.visible-xs {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .visible-xs {
+    display: block !important;
+  }
+
+  .hidden-xs {
     display: none !important;
   }
 }

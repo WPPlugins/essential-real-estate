@@ -501,7 +501,7 @@ foreach ($additional_fields as $id => $title) {
 	}
 }
 
-
+$meta_query = apply_filters('ere_ere_advanced_search_meta_query_args',$meta_query);
 
 $meta_count = count($meta_query);
 if ($meta_count > 0 || !empty($keyword_array)) {
@@ -520,7 +520,7 @@ if ($meta_count > 0 || !empty($keyword_array)) {
     'relation' => 'AND',
     $meta_query
 );*/
-
+$tax_query = apply_filters('ere_ere_advanced_search_tax_query_args',$tax_query);
 $tax_count = count($tax_query);
 if ($tax_count > 0) {
     $args['tax_query'] = array(
@@ -529,8 +529,7 @@ if ($tax_count > 0) {
     );
 }
 
-
-
+$args = apply_filters('ere_advanced_search_query_args',$args);
 $data       = new WP_Query( $args );
 $search_query=$args;
 $total_post = $data->found_posts;

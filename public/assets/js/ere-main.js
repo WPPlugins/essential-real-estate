@@ -29,6 +29,7 @@ var ERE = ERE || {};
             this.sync_property_carousel($property_sync_wrap);
             this.light_gallery();
             this.contact_agent_by_email();
+            this.tab_collapse();
         },
         show_wire_transfer_info: function(){
             $('input[type=radio][name=ere_payment_method]').on('change', function() {
@@ -661,6 +662,9 @@ var ERE = ERE || {};
                 var number = $(this).index();
                 $sliderMain.data('owl.carousel').to(number, 500, true);
             });
+        },
+        tab_collapse: function () {
+            $('#ere-floors-tabs,#ere-features-tabs,#ere-agency-details-tabs').tabCollapse();
         }
     };
     $(document).ready(function () {
