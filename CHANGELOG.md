@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.3.5 - December 04,2023
+* Fix template property title
+
 ### 4.3.4 - November 30,2023
 * Add template ere_template_loop_property_price, ere_template_loop_property_title, ere_template_loop_property_location
 * Fix style property tabs
