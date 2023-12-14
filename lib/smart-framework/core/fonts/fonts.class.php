@@ -78,7 +78,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 				'jquery-form',
 				'g5-utils'
 			), GSF()->pluginVer(), true );
-			wp_localize_script( GSF()->assetsHandle( 'fonts' ), 'GSF_META_DATA', array(
+			wp_localize_script( GSF()->assetsHandle( 'fonts' ), 'GSF_FONT_META_DATA', array(
 				'ajaxUrl'                    => admin_url( 'admin-ajax.php' ),
 				'nonce'                      => GSF()->helper()->getNonceValue(),
 				'font_url'                   => $this->fontResoucesUrl(),
@@ -278,7 +278,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 
 		public function ajaxGetFontList() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
 				wp_send_json_error( 'Access deny!' );
 				die();
 			}
@@ -522,9 +522,13 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		}
 
 		public function ajaxUploadFonts() {
-			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
+			if (!current_user_can('manage_options')) {
+				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
+				die();
+			}
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
+			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -536,17 +540,23 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 				GSF()->file()->mkdir( $this->fontResoucesDir() );
 			}
 
-			$target_file = $this->fontResoucesDir() . sanitize_file_name($_FILES['file_font']['name']);
-			move_uploaded_file( $_FILES['file_font']["tmp_name"], $target_file );
+			$target_file = $_FILES['file_font']["tmp_name"];
 
-
-			// Extract
+			// Extract zip file
 			$zip             = new ZipArchive;
 			$allow_extract   = array();
 			$css_file        = '';
 			$css_count       = 0;
 			$font_dir        = '';
 			$create_font_dir = false;
+
+			// Check zip file incorrect
+			$check_zip = $zip->open($target_file, ZipArchive::CHECKCONS);
+			if ($check_zip !== TRUE) {
+				wp_send_json_error( esc_html__( 'Zip file incorrect!', 'smart-framework' ) );
+				die();
+			}
+
 			if ( file_exists( $target_file ) && ( $fp = $zip->open( $target_file ) ) ) {
 				for ( $i = 0; $i < $zip->numFiles; $i ++ ) {
 					$entry = $zip->getNameIndex( $i );
@@ -669,7 +679,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		public function ajaxDeleteCustomFont() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -697,7 +707,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		public function ajaxResetActiveFont() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'ajaxResetActiveFont' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -735,7 +745,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		public function ajaxUsingFont() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -754,7 +764,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		public function ajaxRemoveActiveFont() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -777,7 +787,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		public function ajaxSaveActiveFont() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'gsf_font_management' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}
@@ -816,7 +826,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 		public function ajaxChangeFont() {
 			$nonce = isset($_REQUEST['_nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_nonce'])) : '';
 
-			if ( ! wp_verify_nonce( $nonce, GSF()->helper()->getNonceVerifyKey() ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'ajaxResetActiveFont' ) ) {
 				wp_send_json_error( esc_html__( 'Access deny!', 'smart-framework' ) );
 				die();
 			}

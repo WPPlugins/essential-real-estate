@@ -87,7 +87,7 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 						$featured_icon = 'tips dashicons dashicons-star-empty';
 					}
 
-					$url = wp_nonce_url( admin_url( 'admin-ajax.php?action=ere_admin_feature_property&id=' . $post->ID ), 'dip-feature-property' );
+					$url = wp_nonce_url( admin_url( 'admin-ajax.php?action=ere_admin_feature_property&id=' . $post->ID ), 'ere_featured_property' );
 					echo '<a href="' . esc_url( $url ) . '"><i data-tip="' . esc_attr( $featured_text ) . '" class="' . esc_attr( $featured_icon ) . '"></i></a>';
 
 					break;
@@ -462,12 +462,8 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 		}
 
 		public function feature() {
-			if ( ! isset( $_GET['_wpnonce'] ) ) {
-				return;
-			}
-			if ( ! wp_verify_nonce( ere_clean( wp_unslash( $_GET['_wpnonce'] ) ), 'dip-feature-property' ) ) {
-				return;
-			}
+            check_ajax_referer('ere_featured_property');
+
 			$property_id = isset( $_GET['id'] ) ? ere_clean( wp_unslash( $_GET['id'] ) ) : 0;
 
 			$is_featured = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured', true );

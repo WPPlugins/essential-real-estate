@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 6.4.1
-Stable tag: 4.3.5
+Stable tag: 4.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,11 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 4.4.0 =
+* Fixed: Prevent users with limited privileges on the site, like subscribers, from momentarily uploading malicious PHP files disguised as ZIP archives, which may lead to remote code execution.
+* Fixed: Apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Stored XSS attacks.
+* Fixed: apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Denial of Service attacks.
+
 = 4.3.5 =
 * Fix template property title
 

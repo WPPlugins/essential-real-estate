@@ -21,8 +21,9 @@ $preset_listing = GSF()->adminThemeOption()->getPresetOptionKeys($option_name);
 </div>
 <div class="wrap"><h2 style="display: none"></h2></div>
 <div class="gsf-theme-options-wrapper wrap" style="display: block">
-	<form action="<?php echo esc_url(admin_url( 'admin-ajax.php' ) . '?action=gsf_save_options'); ?>" method="post" enctype="multipart/form-data" class="gsf-theme-options-form">
-		<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo esc_attr(GSF()->helper()->getNonceValue()) ?>" />
+	<form action="<?php echo esc_url(wp_nonce_url(admin_url('admin-ajax.php?action=gsf_save_options'), 'gsf_save_options')) ?>"
+          method="post" enctype="multipart/form-data" class="gsf-theme-options-form">
+        <?php wp_nonce_field('gsf_theme_options_management') ?>
 		<input type="hidden" id="_current_page" name="_current_page" value="<?php echo esc_attr($page); ?>" />
 		<input type="hidden" id="_current_preset" name="_current_preset" value="<?php echo esc_attr($current_preset); ?>" />
 		<?php if (GSF()->adminThemeOption()->current_section !== ''): ?>

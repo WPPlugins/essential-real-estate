@@ -139,6 +139,11 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		public function ajaxMetaForm() {
+            if (!current_user_can('manage_categories')) {
+                die();
+            }
+            check_ajax_referer('gsf_term_meta');
+
 		    if (isset($_REQUEST['taxonomy'])) {
 			    $taxonomy = GSF()->helper()->sanitize_text($_REQUEST['taxonomy']);
 			    $this->termMetaDisplay($taxonomy, true);
@@ -147,7 +152,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 
 		public function termMetaAddDisplay($taxonomy) {
 			?>
-			<div class="gsf-term-meta-wrapper gsf-term-meta-add-new" data-taxonomy="<?php echo esc_attr($taxonomy); ?>">
+			<div class="gsf-term-meta-wrapper gsf-term-meta-add-new" data-nonce="<?php echo esc_attr(wp_create_nonce('gsf_term_meta')) ?>" data-taxonomy="<?php echo esc_attr($taxonomy); ?>">
 				<?php $this->termMetaDisplay($taxonomy, true); ?>
 			</div>
 			<?php
@@ -157,7 +162,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 			?>
 			<tr class="form-field">
 				<td colspan="2" style="padding: 0">
-					<div class="gsf-term-meta-wrapper gsf-term-meta-edit">
+					<div class="gsf-term-meta-wrapper gsf-term-meta-edit" data-nonce="<?php echo esc_attr(wp_create_nonce('gsf_term_meta')) ?>">
 						<?php $this->termMetaDisplay($taxonomy, false); ?>
 					</div>
 				</td>
