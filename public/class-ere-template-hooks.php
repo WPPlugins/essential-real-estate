@@ -60,7 +60,6 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 
 			//Single Property
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_header', 5 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_gallery', 10 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_description', 15 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_location', 20 );
 			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_attachments', 35 );
@@ -296,12 +295,6 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			ere_get_template( 'single-property/review.php' );
 		}
 
-		/**
-		 * single_property_gallery
-		 */
-		public function single_property_gallery() {
-			ere_get_template( 'single-property/gallery.php' );
-		}
 
 		/**
 		 * single_property_description

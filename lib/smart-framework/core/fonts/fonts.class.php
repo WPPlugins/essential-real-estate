@@ -160,7 +160,10 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 						}
 					case 'custom':
 						{
-							$urls[ 'custom_font_' . $font['family'] ] = isset( $font['css_url'] ) ? $font['css_url'] : $this->fontResoucesUrl() . $font['css_file'];
+                            if (isset($font['family']) && isset($font['css_file'])) {
+                                $urls[ 'custom_font_' . $font['family'] ] = isset( $font['css_url'] ) ? $font['css_url'] : $this->fontResoucesUrl() . $font['css_file'];
+                            }
+
 						}
 				}
 				if ( ! empty( $font['selector'] ) ) {

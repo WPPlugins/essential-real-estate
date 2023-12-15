@@ -160,7 +160,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 		public function register_post_type( $post_types ) {
 			$post_types ['property']     = apply_filters( 'ere_register_post_type_property', array(
 				'label'           => esc_html__( 'Properties', 'essential-real-estate' ),
-				'singular_name'   => esc_html__( 'Property', 'essential-real-estate' ),
+				'singular_name'   => esc_html__( 'Properties ', 'essential-real-estate' ),
 				'rewrite'         => array(
 					'slug' => apply_filters( 'ere_property_slug', 'property' ),
 				),
@@ -2303,7 +2303,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 		private function property_option() {
 			return apply_filters( 'ere_register_option_property', array(
 				'id'     => 'ere_property_option',
-				'title'  => esc_html__( 'Property', 'essential-real-estate' ),
+				'title'  => esc_html__( 'Properties', 'essential-real-estate' ),
 				'icon'   => 'dashicons dashicons-building',
 				'fields' => array_merge(
 					apply_filters( 'ere_register_option_property_top', array() ),
@@ -3843,7 +3843,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 					apply_filters( 'ere_register_option_comments_reviews_main', array(
 						array(
 							'id'     => 'section_comments_reviews_property',
-							'title'  => esc_html__( 'Property', 'essential-real-estate' ),
+							'title'  => esc_html__( 'Properties', 'essential-real-estate' ),
 							'type'   => 'group',
 							'fields' => array(
 								array(

@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.4.1 - December 15,2023
+* improve template single property features tab
+
 ### 4.4.0 - December 14,2023
 * Fixed: Prevent users with limited privileges on the site, like subscribers, from momentarily uploading malicious PHP files disguised as ZIP archives, which may lead to remote code execution.
 * Fixed: Apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Stored XSS attacks.

@@ -66,7 +66,7 @@ wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-type');
 				</a>
 			</div>
 			<div class="property-count"><span><?php echo esc_attr( $type_count ); ?></span>
-                <?php echo esc_html(_n('Property', 'Properties', $type_count, 'essential-real-estate')); ?>
+                <?php echo esc_html__('Properties','essential-real-estate'); ?>
             </div>
 		</div>
 	</div>

@@ -117,7 +117,7 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 			//Image with Animation
 			$ere_shortcodes['ere_property']                 = array(
 				'type'  => 'custom',
-				'title' => esc_html__( 'Property', 'essential-real-estate' ),
+				'title' => esc_html__( 'Properties', 'essential-real-estate' ),
 				'attr'  => array(
 					'layout_style'          => array(
 						'type'    => 'select',
