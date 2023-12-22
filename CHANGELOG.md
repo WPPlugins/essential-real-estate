@@ -1,5 +1,8 @@
 Changelog
 =========
+### 4.4.2 - December 21,2023
+* Fix don't display additional fields in single property
+
 ### 4.4.1 - December 15,2023
 * improve template single property features tab
 

@@ -180,7 +180,7 @@ function ere_get_single_property_overview($property_id = '')
             $property_field_content = wpautop( $property_field_content );
         }
         if ( ! empty( $property_field_content ) ) {
-            $meta[ $field['id'] ] = array(
+            $overview[ $field['id'] ] = array(
                 'title'    => $field['title'],
                 'content'  => '<span>' . $property_field_content . '</span>',
                 'priority' => $priority,
@@ -189,13 +189,14 @@ function ere_get_single_property_overview($property_id = '')
         $priority+= 10;
     }
 
+
     $additional_features = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_features', true );
     if ( $additional_features > 0 ) {
         $additional_feature_title = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_feature_title', true );
         $additional_feature_value = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'additional_feature_value', true );
         for ( $i = 0; $i < $additional_features; $i ++ ) {
             if ( ! empty( $additional_feature_title[ $i ] ) && ! empty( $additional_feature_value[ $i ] ) ) {
-                $meta[ sanitize_title( $additional_feature_title[ $i ] ) ] = array(
+                $overview[ sanitize_title( $additional_feature_title[ $i ] ) ] = array(
                     'title'    => $additional_feature_title[ $i ],
                     'content'  => '<span>' . $additional_feature_value[ $i ] . '</span>',
                     'priority' => $priority,
