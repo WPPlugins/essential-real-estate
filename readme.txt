@@ -3,8 +3,8 @@ Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 6.4.1
-Stable tag: 4.4.2
+Tested up to: 6.5.3
+Stable tag: 4.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,15 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+
+= 4.4.3 =
+* Add action: ere_update_profile_ajax_success
+* Add action: ere_relist_per_package_done
+* Add filter: ere_check_edit_property_for_per_package
+* Update: issue send mail in mailer background process
+* Fix: Security issue remove attachment in submit property shortcode
+* Fix: XSS security issue in property map shortcode
+
 = 4.4.2 =
 * Fix don't display additional fields in single property
 

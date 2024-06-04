@@ -50,12 +50,17 @@ class ERE_Background_Emailer extends WP_Background_Process {
 			try {
 				$email=$callback['email'];
 				$email_type=$callback['email_type'];
-				$args = $callback['args'];
-				if ($args['user_lang']) {
+				$args = isset($callback['args']) ? $callback['args'] : array();
+				if (!is_array($args)) {
+					$args = array();
+				}
+
+				if (isset($args['user_lang']) && $args['user_lang']) {
 					do_action( 'wpml_switch_language', $args['user_lang'] );
 				}
 
 				$email_enable = ere_get_option("{$email_type}_enable",'1');
+
 				if ($email_enable == '1') {
 					$message = ere_get_option($email_type, '');
 					$message =wpautop($message);
@@ -70,12 +75,15 @@ class ERE_Background_Emailer extends WP_Background_Process {
 					$args ['user_email'] = $email;
 					$user = get_user_by('email', $email);
 					$args ['username'] = $user->user_login;
-
 					foreach ($args as $key => $val) {
+						if ($val === null) {
+							continue;
+						}
 						$subject = str_replace('%' . $key, $val, $subject);
 						$message = str_replace('%' . $key, $val, $message);
 					}
 					$headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
+
 					@wp_mail(
 						$email,
 						$subject,

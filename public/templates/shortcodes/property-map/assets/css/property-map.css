@@ -1,15 +1,15 @@
-#map-property-single .infoBox {
+.ere-property-map .infoBox {
   overflow: inherit !important;
   position: relative;
   border: 5px solid rgba(0, 0, 0, 0.05);
   box-shadow: 0 5px 13px rgba(0, 0, 0, 0.22);
 }
-#map-property-single .infoBox > img {
+.ere-property-map .infoBox > img {
   z-index: 5;
   padding: 3px 3px 0 0;
   width: auto !important;
 }
-#map-property-single .infoBox:after {
+.ere-property-map .infoBox:after {
   border: solid transparent;
   content: ' ';
   height: 0;
@@ -28,12 +28,12 @@
   -webkit-transform: translate(-50%, 0);
   transform: translate(-50%, 0);
 }
-#map-property-single .marker-content {
+.ere-property-map .marker-content {
   background-color: #fff;
   padding: 22px 20px;
   text-align: left;
 }
-#map-property-single .marker-content:after {
+.ere-property-map .marker-content:after {
   border: solid transparent;
   content: ' ';
   height: 0;
@@ -52,22 +52,22 @@
   -webkit-transform: translate(-50%, 0);
   transform: translate(-50%, 0);
 }
-#map-property-single .marker-content-item {
+.ere-property-map .marker-content-item {
   overflow: hidden;
 }
-#map-property-single .item-thumb {
+.ere-property-map .item-thumb {
   display: inline-block;
   float: left;
   margin-right: 12px;
 }
-#map-property-single .item-thumb img {
+.ere-property-map .item-thumb img {
   float: left;
 }
-#map-property-single .item-body {
+.ere-property-map .item-body {
   overflow: hidden;
 }
-#map-property-single .item-body .title-marker,
-#map-property-single .item-body .price-marker {
+.ere-property-map .item-body .title-marker,
+.ere-property-map .item-body .price-marker {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
@@ -75,16 +75,16 @@
   color: #222;
   text-transform: capitalize;
 }
-#map-property-single .item-body .price-marker {
+.ere-property-map .item-body .price-marker {
   font-weight: 600;
 }
-#map-property-single .item-body .address-marker {
+.ere-property-map .item-body .address-marker {
   font-size: 12px;
   color: #8f8f8f;
 }
-#map-property-single .item-body .address-marker i {
+.ere-property-map .item-body .address-marker i {
   margin-right: 10px;
 }
-#map-property-single .item-body a:hover {
+.ere-property-map .item-body a:hover {
   color: #fb6a19;
 }

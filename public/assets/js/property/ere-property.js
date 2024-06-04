@@ -485,7 +485,7 @@
                             'property_id': property_id,
                             'attachment_id': attachment_id,
                             'type': 'gallery',
-                            'removeNonce': upload_nonce
+                            'removeNonce': $this.data('nonce')
                         },
                         success: function (response) {
                             if (response.success) {
@@ -552,7 +552,7 @@
                             'property_id': property_id,
                             'attachment_id': attachment_id,
                             'type': 'attachments',
-                            'removeNonce': upload_nonce
+                            'removeNonce': $this.data('nonce')
                         },
                         success: function (response) {
                             if (response.success) {
@@ -637,8 +637,8 @@
                             '<figure class="media-thumb">' +
                             '<img src="' + response.url + '"/>' +
                             '<div class="media-item-actions">' +
-                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
-                            '<a class="icon icon-featured" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-star-o"></i></a>' +
+                            '<a class="icon icon-delete" data-property-id="0" data-nonce="' + response.delete_nonce + '" data-attachment-id="' + response.attachment_id + '" href="javascript:;"><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-featured" data-property-id="0" data-attachment-id="' + response.attachment_id + '" href="javascript:;"><i class="fa fa-star-o"></i></a>' +
                             '<input type="hidden" class="property_image_ids" name="property_image_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +
@@ -716,7 +716,7 @@
                             '<img src="' + response.thumb_url + '"/>' +
                             '<a href="'+ response.url +'">' + response.file_name + '</a>'+
                             '<div class="media-item-actions">' +
-                            '<a class="icon icon-delete" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
+                            '<a class="icon icon-delete" data-nonce="' + response.delete_nonce + '" data-property-id="0"  data-attachment-id="' + response.attachment_id + '" href="javascript:;" ><i class="fa fa-trash-o"></i></a>' +
                             '<input type="hidden" class="property_attachment_ids" name="property_attachment_ids[]" value="' + response.attachment_id + '"/>' +
                             '<span style="display: none;" class="icon icon-loader"><i class="fa fa-spinner fa-spin"></i></span>' +
                             '</div>' +

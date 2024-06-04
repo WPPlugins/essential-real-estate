@@ -28,6 +28,7 @@ wp_enqueue_style( ERE_PLUGIN_PREFIX . 'google-map-property');
 $google_map_style = ere_get_option('googlemap_style', '');
 $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
 wp_enqueue_script('google-map');
+
 //wp_enqueue_script('infobox');
 /*Set variable javascript property*/
 wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
@@ -38,6 +39,7 @@ wp_localize_script(ERE_PLUGIN_PREFIX . 'main', 'ere_property_map_vars',
 $title = $icon_url = $img_src = $property_address = $link = $share_social = '';
 $icon = isset($icon) ? $icon : '';
 $width=$height=100;
+$html_content='';
 if ($map_style == 'property') {
     $lat = $lng = '';
     $property_id = isset($property_id) ? $property_id : '';
@@ -87,67 +89,13 @@ if (!empty($icon)) {
     $icon_url = $icon[0];
 }
 ?>
-<div id="map-property-single" class="text-center" <?php ere_render_html_attr($wrapper_styles); ?>>
+<div data-lat="<?php echo esc_attr($lat) ?>"
+     data-lng="<?php echo esc_attr($lng) ?>"
+     data-title="<?php echo esc_attr($title) ?>"
+     data-icon="<?php echo esc_attr($icon_url) ?>"
+     data-map-style="<?php echo esc_attr($map_style) ?>"
+     data-zoom-level="<?php echo esc_attr($googlemap_zoom_level) ?>"
+     data-property-marker="<?php echo esc_attr($html_content) ?>"
+     data-no-location-text="<?php echo esc_attr__('No Location!', 'essential-real-estate') ?>"
+     class="ere-property-map text-center" <?php ere_render_html_attr($wrapper_styles); ?>>
 </div>
-
-<script>
-    jQuery(document).ready(function () {
-        var bounds = new google.maps.LatLngBounds();
-        <?php if(!empty($lat) && !empty($lng)): ?>
-        var lat = '<?php echo esc_attr($lat) ?>', lng = '<?php echo esc_attr($lng) ?>';
-        var infoWindow = new google.maps.InfoWindow(), marker;
-        var position = new google.maps.LatLng(lat, lng);
-        var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-        var isDraggable = w > 1024;
-        var mapOptions = {
-            mapTypeId: 'roadmap',
-            center: position,
-            draggable: isDraggable,
-            scrollwheel: false
-        };
-        var map = new google.maps.Map(document.getElementById("map-property-single"), mapOptions);
-        bounds.extend(position);
-        marker = new google.maps.Marker({
-            position: position,
-            map: map,
-            title: '<?php echo esc_html($title) ?>',
-            icon: '<?php echo esc_url($icon_url) ?>',
-            animation: google.maps.Animation.DROP
-        });
-        <?php if($map_style == 'property') :?>
-        var infobox = new InfoBox({
-            disableAutoPan: true, //false
-            maxWidth: 250,
-            alignBottom: true,
-            pixelOffset: new google.maps.Size(-148, -90),
-            zIndex: null,
-            infoBoxClearance: new google.maps.Size(1, 1),
-            isHidden: false,
-            pane: "floatPane",
-            enableEventPropagation: false,
-            boxStyle: {
-                width: "300px"
-            }
-        });
-        google.maps.event.addListener(marker, 'click', function () {
-            infobox.setContent('<?php echo wp_kses_post($html_content);?>');
-            infobox.open(map, this);
-        });
-        <?php endif; ?>
-        map.fitBounds(bounds);
-        var google_map_style = ere_property_map_vars.google_map_style;
-        if (google_map_style !== '') {
-            var styles = JSON.parse(google_map_style);
-            map.setOptions({styles: styles});
-        }
-        var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
-            this.setZoom(<?php echo esc_js($googlemap_zoom_level); ?>);
-            google.maps.event.removeListener(boundsListener);
-        });
-        <?php else: ?>
-        document.getElementById('map-property-single').append('No Location!');
-        document.getElementById('map-property-single').style.height = '120px';
-        <?php endif; ?>
-    });
-</script>
-

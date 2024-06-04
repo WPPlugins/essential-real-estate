@@ -295,6 +295,7 @@ if (!class_exists('ERE_Profile')) {
                 update_post_meta($agent_id, '_thumbnail_id', $profile_pic_id);
             }
             echo json_encode(array('success' => true, 'message' => esc_html__('Profile updated', 'essential-real-estate')));
+	        do_action('ere_update_profile_ajax_success', $user_id);
             wp_die();
         }
 
@@ -503,7 +504,6 @@ if (!class_exists('ERE_Profile')) {
 	                }
                 }
             }
-
             return apply_filters('ere_user_package_available', $package_available_result, $user_id);
         }
 

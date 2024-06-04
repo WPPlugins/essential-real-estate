@@ -28,7 +28,11 @@ if (!class_exists('ERE_Property')) {
         public function remove_property_attachment_ajax()
         {
             $nonce = isset($_POST['removeNonce']) ? ere_clean(wp_unslash($_POST['removeNonce'])) : '';
-            if (!wp_verify_nonce($nonce, 'property_allow_upload')) {
+			$user_id = get_current_user_id();
+	        $attachment_id = isset($_POST['attachment_id']) ? absint(ere_clean(wp_unslash($_POST['attachment_id']))) : 0;
+	        $property_id = isset($_POST['property_id']) ? absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
+
+            if (!wp_verify_nonce($nonce, "ERE_Delete_Property_Attachment_{$user_id}_{$attachment_id}_{$property_id}")) {
                 $json_response = array(
                     'success' => false,
                     'reason' => esc_html__('Security check fails', 'essential-real-estate')
@@ -123,11 +127,14 @@ if (!class_exists('ERE_Property')) {
                 $thumbnail_url = wp_get_attachment_thumb_url($attach_id);
                 $fullimage_url = wp_get_attachment_image_src($attach_id, 'full');
 
+	            $user_id = get_current_user_id();
+
                 $ajax_response = array(
                     'success' => true,
                     'url' => $thumbnail_url,
                     'attachment_id' => $attach_id,
-                    'full_image' => $fullimage_url[0]
+                    'full_image' => $fullimage_url[0],
+                    'delete_nonce' => wp_create_nonce("ERE_Delete_Property_Attachment_{$user_id}_{$attach_id}_0")
                 );
                 echo json_encode($ajax_response);
                 wp_die();
@@ -171,12 +178,15 @@ if (!class_exists('ERE_Property')) {
                 $file_type_name = isset($file_type['ext']) ? $file_type['ext'] : '';
                 $thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
 
+				$user_id = get_current_user_id();
+
                 $ajax_response = array(
                     'success' => true,
                     'url' => $attach_url,
                     'attachment_id' => $attach_id,
                     'thumb_url' => $thumb_url,
-                    'file_name' => $file_name
+                    'file_name' => $file_name,
+	                'delete_nonce' => wp_create_nonce("ERE_Delete_Property_Attachment_{$user_id}_{$attach_id}_0")
                 );
                 echo json_encode($ajax_response);
                 wp_die();
@@ -256,7 +266,11 @@ if (!class_exists('ERE_Property')) {
                     $property_package_key = get_post_meta($new_property['ID'], ERE_METABOX_PREFIX . 'package_key', true);
                     $ere_profile = new ERE_Profile();
                     $check_package = $ere_profile->user_package_available($user_id);
-                    if (empty($property_package_key) || ($current_package_key != $property_package_key) || ($check_package == -1) || ($check_package == 0)) {
+
+					// Default: allow = 1
+					$ere_check_edit_property_for_per_package = apply_filters('ere_check_edit_property_for_per_package', 1, $new_property['ID'], $user_id);
+
+                    if (($ere_check_edit_property_for_per_package == 1) && (empty($property_package_key) || ($current_package_key != $property_package_key) || ($check_package == -1) || ($check_package == 0))) {
                         return -1;
                     }
                 }

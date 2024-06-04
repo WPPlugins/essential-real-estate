@@ -384,6 +384,9 @@ class ERE_Shortcodes {
 								update_user_meta( $user_id, ERE_METABOX_PREFIX . 'package_number_listings', $listing_avl - 1 );
 							}
 							self::$ere_message = '<div class="ere-message alert alert-success" role="alert">' . sprintf(wp_kses_post( __( '<strong>Success!</strong> %s has been reactivate', 'essential-real-estate' )), $property->post_title ) . '</div>';
+
+							do_action('ere_relist_per_package_done', $property_id, $user_id);
+
 						} else {
 							self::$ere_message = '<div class="ere-message alert alert-danger" role="alert">' . wp_kses_post( __( '<strong>Warning!</strong> Can not relist this property', 'essential-real-estate' ) ) . '</div>';
 						}

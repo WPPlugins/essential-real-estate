@@ -30,6 +30,7 @@ var ERE = ERE || {};
             this.light_gallery();
             this.contact_agent_by_email();
             this.tab_collapse();
+            this.propertyMap();
         },
         show_wire_transfer_info: function(){
             $('input[type=radio][name=ere_payment_method]').on('change', function() {
@@ -665,6 +666,79 @@ var ERE = ERE || {};
         },
         tab_collapse: function () {
             $('#ere-floors-tabs,#ere-features-tabs,#ere-agency-details-tabs').tabCollapse();
+        },
+        propertyMap: function () {
+            $('.ere-property-map').each(function () {
+                var $this = $(this);
+                var lat = $this.data('lat'),
+                    lng = $this.data('lng');
+                if ((lat === undefined) || (lat === '') || (lng === undefined) || (lng === '') || isNaN(lat) || isNaN(lng)) {
+                    $this.append($this.data('no-location-text'));
+                    $this.css('height', '120px');
+                }
+                else {
+                    var title = $this.data('title'),
+                        icon = $this.data('icon'),
+                        mapStyle = $this.data('map-style'),
+                        zoomLevel = $this.data('zoom-level');
+
+                    var bounds = new google.maps.LatLngBounds();
+                    var marker;
+                    var position = new google.maps.LatLng(lat, lng);
+                    var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+                    var isDraggable = w > 1024;
+                    var mapOptions = {
+                        mapTypeId: 'roadmap',
+                        center: position,
+                        draggable: isDraggable,
+                        scrollwheel: false
+                    };
+
+                    var map = new google.maps.Map(this, mapOptions);
+                    bounds.extend(position);
+                    marker = new google.maps.Marker({
+                        position: position,
+                        map: map,
+                        title: title,
+                        icon: icon,
+                        animation: google.maps.Animation.DROP
+                    });
+
+                    if (mapStyle === 'property') {
+                        var property_maker = $this.data('property-marker');
+
+                        var infobox = new InfoBox({
+                            disableAutoPan: true, //false
+                            maxWidth: 250,
+                            alignBottom: true,
+                            pixelOffset: new google.maps.Size(-148, -90),
+                            zIndex: null,
+                            infoBoxClearance: new google.maps.Size(1, 1),
+                            isHidden: false,
+                            pane: "floatPane",
+                            enableEventPropagation: false,
+                            boxStyle: {
+                                width: "300px"
+                            }
+                        });
+                        google.maps.event.addListener(marker, 'click', function () {
+                            infobox.setContent(property_maker);
+                            infobox.open(map, this);
+                        });
+                    }
+
+                    map.fitBounds(bounds);
+                    var google_map_style = ere_property_map_vars.google_map_style;
+                    if (google_map_style !== '') {
+                        var styles = JSON.parse(google_map_style);
+                        map.setOptions({styles: styles});
+                    }
+                    var boundsListener = google.maps.event.addListener((map), 'idle', function (event) {
+                        this.setZoom(zoomLevel);
+                        google.maps.event.removeListener(boundsListener);
+                    });
+                }
+            });
         }
     };
     $(document).ready(function () {

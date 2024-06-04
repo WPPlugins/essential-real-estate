@@ -1,5 +1,13 @@
 Changelog
 =========
+### 4.4.3 - June 04,2024
+* Add action: ere_update_profile_ajax_success
+* Add action: ere_relist_per_package_done
+* Add filter: ere_check_edit_property_for_per_package
+* Update: issue send mail in mailer background process
+* Fix: Security issue remove attachment in submit property shortcode
+* Fix: XSS security issue in property map shortcode
+
 ### 4.4.2 - December 21,2023
 * Fix don't display additional fields in single property
 
