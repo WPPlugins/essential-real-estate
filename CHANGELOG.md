@@ -1,5 +1,10 @@
 Changelog
 =========
+### 4.4.4 - June 24, 2024
+* Fix: Security issue remove attachment in submit property shortcode
+* Add filter: ere_get_measurement_units
+* Add filer: ere_get_measurement_units_land_area
+
 ### 4.4.3 - June 04,2024
 * Add action: ere_update_profile_ajax_success
 * Add action: ere_relist_per_package_done

@@ -23,47 +23,112 @@ if (!class_exists('ERE_Property')) {
 	    }
 
 	    /**
+	     * Validate remove attachment file
+	     *
+	     * @param $property_id
+	     * @param $attachment_id
+	     * @param $type
+	     *
+	     * @return bool
+	     */
+		public function validate_remove_attachment($property_id, $attachment_id, $type = 'gallery') {
+			$user_id = get_current_user_id();
+
+			$is_check = false;
+
+			if ($property_id > 0) {
+				// Check $property of current user
+				$property = get_post($property_id);
+				if ($property->post_author != $user_id) {
+					return false;
+				}
+
+				// Check $attachment_id of $property_id
+				$meta_key = '';
+				if ($type === 'gallery') {
+					$meta_key = ERE_METABOX_PREFIX . 'property_images';
+				} else {
+					$meta_key = ERE_METABOX_PREFIX . 'property_attachments';
+				}
+				$property_images = get_post_meta($property_id,$meta_key,true);
+				$property_images = array_map('intval',  array_filter(explode('|', $property_images))) ;
+				$str_img_ids = '';
+
+				if (!empty($property_images)) {
+					foreach ($property_images as $property_image) {
+						if ($property_image == $attachment_id) {
+							$is_check = true;
+						} else {
+							$str_img_ids .= '|' . intval($property_image);
+						}
+					}
+					$str_img_ids = substr($str_img_ids, 1);
+
+					if ($is_check) {
+						update_post_meta($property_id,$meta_key,$str_img_ids);
+					}
+				}
+			}
+
+			// Check $attachment_id of current user
+			if (!$is_check) {
+				$meta_key = ERE_METABOX_PREFIX . 'property_attachment';
+				$property_images = get_user_meta($user_id,$meta_key,true);
+				$property_images = array_map('intval',  array_filter(explode('|', $property_images))) ;
+				$str_img_ids = '';
+				if (!empty($property_images)) {
+					foreach ($property_images as $property_image) {
+						if ($property_image == $attachment_id) {
+							$is_check = true;
+						} else {
+							$str_img_ids .= '|' . intval($property_image);
+						}
+					}
+					$str_img_ids = substr($str_img_ids, 1);
+					update_user_meta($user_id,$meta_key,$str_img_ids);
+				}
+			}
+
+			return $is_check;
+		}
+
+	    /**
          * Remove property thumbnail
          */
-        public function remove_property_attachment_ajax()
-        {
-            $nonce = isset($_POST['removeNonce']) ? ere_clean(wp_unslash($_POST['removeNonce'])) : '';
-			$user_id = get_current_user_id();
-	        $attachment_id = isset($_POST['attachment_id']) ? absint(ere_clean(wp_unslash($_POST['attachment_id']))) : 0;
-	        $property_id = isset($_POST['property_id']) ? absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
+	    public function remove_property_attachment_ajax()
+	    {
+		    $nonce = isset($_POST['removeNonce']) ? ere_clean(wp_unslash($_POST['removeNonce'])) : '';
+		    $user_id = get_current_user_id();
+		    $attachment_id = isset($_POST['attachment_id']) ? absint(ere_clean(wp_unslash($_POST['attachment_id']))) : 0;
+		    $property_id = isset($_POST['property_id']) ? absint(ere_clean(wp_unslash($_POST['property_id']))) : 0;
 
-            if (!wp_verify_nonce($nonce, "ERE_Delete_Property_Attachment_{$user_id}_{$attachment_id}_{$property_id}")) {
-                $json_response = array(
-                    'success' => false,
-                    'reason' => esc_html__('Security check fails', 'essential-real-estate')
-                );
-                echo json_encode($json_response);
-                wp_die();
-            }
-            $success = false;
-            if (isset($_POST['property_id']) && isset($_POST['attachment_id'])) {
-                $property_id = absint(ere_clean(wp_unslash($_POST['property_id']))) ;
-                $type = isset($_POST['type']) ? ere_clean(wp_unslash($_POST['type'])) : '';
-                $attachment_id = absint(ere_clean(wp_unslash($_POST['attachment_id'])));
-                if ($property_id > 0) {
-                    if ($type === 'gallery') {
-                        delete_post_meta($property_id, ERE_METABOX_PREFIX . 'property_images', $attachment_id);
-                    } else {
-                        delete_post_meta($property_id, ERE_METABOX_PREFIX . 'property_attachments', $attachment_id);
-                    }
-                    $success = true;
-                }
-                if ($attachment_id > 0) {
-                    wp_delete_attachment($attachment_id);
-                    $success = true;
-                }
-            }
-            $ajax_response = array(
-                'success' => $success,
-            );
-            echo json_encode($ajax_response);
-            wp_die();
-        }
+		    if (!wp_verify_nonce($nonce, "ERE_Delete_Property_Attachment_{$user_id}_{$attachment_id}_{$property_id}")) {
+			    $json_response = array(
+				    'success' => false,
+				    'reason' => esc_html__('Security check fails', 'essential-real-estate')
+			    );
+			    echo json_encode($json_response);
+			    wp_die();
+		    }
+		    $success = false;
+		    if (isset($_POST['property_id']) && isset($_POST['attachment_id'])) {
+			    $property_id = absint(ere_clean(wp_unslash($_POST['property_id']))) ;
+			    $type = isset($_POST['type']) ? ere_clean(wp_unslash($_POST['type'])) : '';
+			    $attachment_id = absint(ere_clean(wp_unslash($_POST['attachment_id'])));
+
+			    $is_check = $this->validate_remove_attachment($property_id, $attachment_id, $type);
+
+			    if (($attachment_id > 0) && $is_check) {
+				    wp_delete_attachment($attachment_id);
+				    $success = true;
+			    }
+		    }
+		    $ajax_response = array(
+			    'success' => $success,
+		    );
+		    echo json_encode($ajax_response);
+		    wp_die();
+	    }
 
         public function delete_property_attachments($postid)
         {
@@ -128,6 +193,15 @@ if (!class_exists('ERE_Property')) {
                 $fullimage_url = wp_get_attachment_image_src($attach_id, 'full');
 
 	            $user_id = get_current_user_id();
+                $meta_key = ERE_METABOX_PREFIX . 'property_attachment';
+                $meta_value = get_user_meta($user_id,$meta_key,true);
+                if (empty($meta_value)) {
+                    $meta_value = $attach_id;
+                } else {
+                    $meta_value .= "|{$attach_id}";
+                }
+                update_user_meta($user_id,$meta_key,$meta_value);
+
 
                 $ajax_response = array(
                     'success' => true,
@@ -179,6 +253,14 @@ if (!class_exists('ERE_Property')) {
                 $thumb_url = ERE_PLUGIN_URL . 'public/assets/images/attachment/attach-' . $file_type_name . '.png';
 
 				$user_id = get_current_user_id();
+                $meta_key = ERE_METABOX_PREFIX . 'property_attachment';
+                $meta_value = get_user_meta($user_id,$meta_key,true);
+                if (empty($meta_value)) {
+                    $meta_value = $attach_id;
+                } else {
+                    $meta_value .= "|{$attach_id}";
+                }
+                update_user_meta($user_id,$meta_key,$meta_value);
 
                 $ajax_response = array(
                     'success' => true,
@@ -541,6 +623,8 @@ if (!class_exists('ERE_Property')) {
                     update_post_meta($property_id, ERE_METABOX_PREFIX . 'private_note', ere_clean(wp_unslash($_POST['private_note'])));
                 }
 
+                delete_user_meta($user_id,ERE_METABOX_PREFIX . 'property_attachment');
+
 	            do_action('ere_submit_property_done', $property_id, $submit_action, $paid_submission_type, $package_num_properties);
 
                 return $property_id;
@@ -580,9 +664,13 @@ if (!class_exists('ERE_Property')) {
         {
             $args = array(
                 'post_type' => 'property',
-                'post_status' => $post_status,
                 'author' => get_current_user_id(),
             );
+
+            if (!empty($post_status)) {
+                $args['post_status'] = $post_status;
+            }
+
             $properties = new WP_Query($args);
             wp_reset_postdata();
             return $properties->found_posts;

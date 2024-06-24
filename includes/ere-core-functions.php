@@ -1339,15 +1339,16 @@ if (!function_exists('ere_get_measurement_units')) {
     {
         $measurement_units = ere_get_option('measurement_units', 'SqFt');
         if ($measurement_units == 'custom') {
-            return ere_get_option('custom_measurement_units', 'SqFt');
+	        $measurement_units = ere_get_option('custom_measurement_units', 'SqFt');
         }
         else
         {
 	        if ($measurement_units === 'm2') {
 		        $measurement_units = 'm<sup>2</sup>';
 	        }
-            return $measurement_units;
         }
+
+		return apply_filters('ere_get_measurement_units', $measurement_units);
     }
 }
 if (!function_exists('ere_get_measurement_units_land_area')) {
@@ -1359,15 +1360,16 @@ if (!function_exists('ere_get_measurement_units_land_area')) {
             $measurement_units = ere_get_measurement_units();
         }
         if ($measurement_units == 'custom') {
-            return ere_get_option('custom_measurement_units_land_area', 'SqFt');
+	        $measurement_units = ere_get_option('custom_measurement_units_land_area', 'SqFt');
         }
         else
         {
 	        if ($measurement_units === 'm2') {
 		        $measurement_units = 'm<sup>2</sup>';
 	        }
-            return $measurement_units;
         }
+
+	    return apply_filters('ere_get_measurement_units_land_area', $measurement_units);
     }
 }
 if (!function_exists('ere_render_additional_fields')) {
