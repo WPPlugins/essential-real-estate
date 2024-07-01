@@ -169,6 +169,9 @@ if (!class_exists('ERE_Login_Register')) {
                 }
                 $this-> wp_new_user_notification( $user_id, $user_password );
 
+	            $wp_user_object = new WP_User($user_id);
+	            $wp_user_object->set_role('ere_customer');
+
 				do_action('ere_register_user_success', $user_id);
             }
             wp_die();

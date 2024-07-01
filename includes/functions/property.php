@@ -269,3 +269,12 @@ function ere_get_property_virtual_tour($args = array()) {
     return false;
 
 }
+
+/**
+ * Check current user is ere_customer role
+ *
+ * @return bool
+ */
+function ere_is_cap_customer() {
+	return current_user_can('ere_customer') || current_user_can('administrator');
+}

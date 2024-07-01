@@ -97,6 +97,15 @@ if (!class_exists('ERE_Property')) {
          */
 	    public function remove_property_attachment_ajax()
 	    {
+			if (!ere_is_cap_customer()) {
+				$json_response = array(
+					'success' => false,
+					'reason' => esc_html__('Security check fails', 'essential-real-estate')
+				);
+				echo json_encode($json_response);
+				wp_die();
+			}
+
 		    $nonce = isset($_POST['removeNonce']) ? ere_clean(wp_unslash($_POST['removeNonce'])) : '';
 		    $user_id = get_current_user_id();
 		    $attachment_id = isset($_POST['attachment_id']) ? absint(ere_clean(wp_unslash($_POST['attachment_id']))) : 0;
@@ -164,6 +173,15 @@ if (!class_exists('ERE_Property')) {
 
         public function property_img_upload_ajax()
         {
+	        if (!ere_is_cap_customer()) {
+		        $json_response = array(
+			        'success' => false,
+			        'reason' => esc_html__('Security check fails', 'essential-real-estate')
+		        );
+		        echo json_encode($json_response);
+		        wp_die();
+	        }
+
             $nonce = isset($_REQUEST['nonce']) ? ere_clean(wp_unslash($_REQUEST['nonce'])) : '';
             if (!wp_verify_nonce($nonce, 'property_allow_upload')) {
                 $ajax_response = array('success' => false, 'reason' => esc_html__('Security check failed!', 'essential-real-estate'));
@@ -222,6 +240,15 @@ if (!class_exists('ERE_Property')) {
 
         public function property_attachment_upload_ajax()
         {
+	        if (!ere_is_cap_customer()) {
+		        $json_response = array(
+			        'success' => false,
+			        'reason' => esc_html__('Security check fails', 'essential-real-estate')
+		        );
+		        echo json_encode($json_response);
+		        wp_die();
+	        }
+
             $nonce = isset($_REQUEST['nonce']) ? ere_clean(wp_unslash($_REQUEST['nonce'])) : '';
             if (!wp_verify_nonce($nonce, 'property_allow_upload')) {
                 $ajax_response = array('success' => false, 'reason' => esc_html__('Security check failed!', 'essential-real-estate'));

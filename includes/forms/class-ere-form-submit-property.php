@@ -69,6 +69,11 @@ if ( ! class_exists( 'ERE_Form_Submit_Property' ) ) {
 		 * Submit step
 		 */
 		public function submit() {
+			if (!ere_is_cap_customer()) {
+				echo ere_get_template_html( 'global/access-denied.php', array( 'type' => 'not_permission' ) );
+
+				return;
+			}
 			ere_get_template( 'property/property-submit.php', array(
 				'form'               => $this->form_name,
 				'property_id'        => $this->get_property_id(),

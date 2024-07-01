@@ -1,5 +1,11 @@
 Changelog
 =========
+### 4.4.5 - July 01, 2024
+* Fix: Security issue remove attachment in submit property shortcode
+* Fix: Adding capability checks
+* Update: Ere Customer Role
+* Add: function ere_is_cap_customer
+
 ### 4.4.4 - June 24, 2024
 * Fix: Security issue remove attachment in submit property shortcode
 * Add filter: ere_get_measurement_units

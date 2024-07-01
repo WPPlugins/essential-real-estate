@@ -7,3 +7,4 @@ require_once ERE_PLUGIN_DIR . 'includes/functions/property.php';
 require_once ERE_PLUGIN_DIR . 'includes/functions/package.php';
 require_once ERE_PLUGIN_DIR . 'includes/functions/templates.php';
 require_once ERE_PLUGIN_DIR . 'includes/functions/template-hooks.php';
+require_once ERE_PLUGIN_DIR . 'includes/functions/update-data.php';
