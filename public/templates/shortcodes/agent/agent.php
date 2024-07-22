@@ -42,7 +42,7 @@ $wrapper_classes = array(
 $gf_item_wrap = '';
 
 if ( $layout_style == 'agent-slider' ) {
-	$wrapper_classes[] = 'owl-carousel manual';
+	$wrapper_classes[] = 'owl-carousel ere__owl-carousel';
 	$show_paging       = 'false';
 
 	if ( $nav ) {
@@ -111,13 +111,7 @@ if ( $agency != '' ) {
 }
 $args = apply_filters('ere_shortcodes_agent_query_args',$args);
 $data = new WP_Query( $args );
-
-$min_suffix = ere_get_option( 'enable_min_css', 0 ) == 1 ? '.min' : '';
-wp_enqueue_style( ERE_PLUGIN_PREFIX . 'agent' );
-
-$min_suffix_js = ere_get_option( 'enable_min_js', 0 ) == 1 ? '.min' : '';
-wp_enqueue_script( ERE_PLUGIN_PREFIX . 'owl_carousel', ERE_PLUGIN_URL . 'public/assets/js/ere-carousel' . $min_suffix_js . '.js', array( 'jquery' ), ERE_PLUGIN_VER, true );
-wp_enqueue_script( ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templates/shortcodes/agent/assets/js/agent' . $min_suffix_js . '.js', array( 'jquery' ), ERE_PLUGIN_VER, true );
+wp_enqueue_script( ERE_PLUGIN_PREFIX . 'agent');
 
 ?>
 	<div class="ere-agent-wrap">
@@ -210,13 +204,14 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templat
 										                          href="<?php echo esc_url( $agent_link ) ?>"><?php echo esc_html( $agent_name ) ?></a>
 										</h2>
 									<?php endif; ?>
-									<span><?php
+									<span class="ere__agent-count"><?php
 										$ere_property   = new ERE_Property();
 										$total_property = $ere_property->get_total_properties_by_user( $agent_id, $agent_user_id );
-										printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number( $total_property ) );
+                                        /* translators: %s: Number of property agent. */
+										echo esc_html(sprintf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number( $total_property ) )) ;
 										?></span>
 									<?php if ( ! empty( $agent_description ) && ( $layout_style == 'agent-list' ) ): ?>
-										<p><?php echo wp_kses_post( $agent_description ) ?></p>
+										<p class="ere__agent-excerpt"><?php echo wp_kses_post( $agent_description ) ?></p>
 									<?php endif; ?>
 								</div>
 								<div class="agent-social">
@@ -274,23 +269,26 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'agent', ERE_PLUGIN_URL . 'public/templat
 
 				if ( $show_paging == 'true' ) {
 					?>
-					<div class="agent-paging-wrap"
-					     data-admin-url="<?php echo wp_nonce_url( ERE_AJAX_URL, 'ere_agent_paging_ajax_action', 'ere_agent_paging_ajax_nonce' )  ?>"
-					     data-layout="<?php echo esc_attr( $layout_style ); ?>"
-					     data-item-amount="<?php echo esc_attr( $item_amount ); ?>"
-					     data-image-size="<?php echo esc_attr( $image_size ); ?>"
-					     data-items="<?php echo esc_attr( $items ); ?>"
-					     data-show-paging="<?php echo esc_attr( $show_paging ); ?>"
-					     data-post-not-in="<?php echo esc_attr( $post_not_in ); ?>">
-						<?php $max_num_pages = $data->max_num_pages;
-						set_query_var( 'paged', $paged );
-						ere_get_template( 'global/pagination.php', array( 'max_num_pages' => $max_num_pages ) );
-						?>
-					</div>
+
 				<?php } ?>
 			</div>
+            <?php if ($show_paging == 'true'):  ?>
+                <div class="agent-paging-wrap"
+                     data-admin-url="<?php echo esc_url(wp_nonce_url( ERE_AJAX_URL, 'ere_agent_paging_ajax_action', 'ere_agent_paging_ajax_nonce' ))   ?>"
+                     data-layout="<?php echo esc_attr( $layout_style ); ?>"
+                     data-item-amount="<?php echo esc_attr( $item_amount ); ?>"
+                     data-image-size="<?php echo esc_attr( $image_size ); ?>"
+                     data-items="<?php echo esc_attr( $items ); ?>"
+                     data-show-paging="<?php echo esc_attr( $show_paging ); ?>"
+                     data-post-not-in="<?php echo esc_attr( $post_not_in ); ?>">
+                    <?php $max_num_pages = $data->max_num_pages;
+                    set_query_var( 'paged', $paged );
+                    ere_get_template( 'global/pagination.php', array( 'max_num_pages' => $max_num_pages ) );
+                    ?>
+                </div>
+            <?php endif; ?>
 		<?php else: ?>
-			<div class="item-not-found"><?php esc_html_e( 'No item found', 'essential-real-estate' ); ?></div>
+            <?php ere_get_template('loop/content-none.php'); ?>
 		<?php endif; ?>
 	</div>
 <?php

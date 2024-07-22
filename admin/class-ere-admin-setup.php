@@ -66,7 +66,12 @@ if ( ! class_exists( 'ERE_Admin_Setup' ) ) {
 		public function menu_welcome_page_callback() {
 			?>
 			<div class="wrap about-wrap">
-				<h1><?php echo sprintf( __( 'Welcome to Essential Real Estate %s', 'essential-real-estate' ), ERE_PLUGIN_VER ) ?></h1>
+				<h1>
+                    <?php
+                    /* translators: %s: plugin version */
+                        echo  sprintf( esc_html__( 'Welcome to Essential Real Estate %s', 'essential-real-estate' ), esc_html(ERE_PLUGIN_VER))
+                    ?>
+                </h1>
 				<div class="about-text">
 					<?php esc_html_e( 'Essential Real Estate is a latest plugins of Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list propery, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.', 'essential-real-estate' ) ?>
 				</div>
@@ -74,9 +79,9 @@ if ( ! class_exists( 'ERE_Admin_Setup' ) ) {
 					<img src="<?php echo esc_url( ERE_PLUGIN_URL . 'admin/assets/images/logo.png' ); ?>"
 					     title="<?php esc_attr_e( 'Logo', 'essential-real-estate' ) ?>">
 				</div>
-				<a href="<?php echo admin_url( 'admin.php?page=ere_setup' ) ?>"
+				<a href="<?php echo esc_url(admin_url( 'admin.php?page=ere_setup' ))  ?>"
 				   class="button button-primary"><?php esc_html_e( 'Setup page', 'essential-real-estate' ) ?></a>
-				<a href="<?php echo admin_url( 'admin.php?page=ere_options' ) ?>"
+				<a href="<?php echo esc_url(admin_url( 'admin.php?page=ere_options' ))  ?>"
 				   class="button button-secondary"><?php esc_html_e( 'Settings', 'essential-real-estate' ) ?></a>
 				<div style="margin-top: 50px;">
 					<iframe width="420" height="315"
@@ -179,7 +184,13 @@ if ( ! class_exists( 'ERE_Admin_Setup' ) ) {
 					<h3><?php esc_html_e( 'Setup Wizard Introduction', 'essential-real-estate' ); ?></h3>
 					<p><?php echo wp_kses_post( __( 'Thanks for installing <em>Essential-Real-Estate</em>!', 'essential-real-estate' ) ); ?></p>
 					<p><?php esc_html_e( 'This setup wizard will help you get started by creating the pages for property submission, property management, profile management, listing property, listing agent, packages, payment, login, register...', 'essential-real-estate' ); ?></p>
-					<p><?php printf( __( 'If you want to skip the wizard and setup the pages and shortcodes yourself manually, the process is still relatively simple. Refer to the %sdocumentation%s for help.', 'essential-real-estate' ), '<a href="http://document.g5plus.net/essential-real-estate">', '</a>' ); ?></p>
+					<p><?php
+                        /* translators: %1$s,%2$s is replaced with "string" */
+                        echo wp_kses_post(sprintf( __( 'If you want to skip the wizard and setup the pages and shortcodes yourself manually, the process is still relatively simple. Refer to the %1$sdocumentation%2$s for help.', 'essential-real-estate' ),
+                            '<a href="http://document.g5plus.net/essential-real-estate">',
+                            '</a>' ));
+                        ?>
+                    </p>
 
 					<p class="submit">
 						<a href="<?php echo esc_url( add_query_arg( 'step', 2 ) ); ?>"
@@ -193,7 +204,14 @@ if ( ! class_exists( 'ERE_Admin_Setup' ) ) {
 
 					<h3><?php esc_html_e( 'Page Setup', 'essential-real-estate' ); ?></h3>
 
-					<p><?php printf( __( '<em>essential-real-estate</em> includes %1$sshortcodes%2$s which can be used within your %3$spages%2$s to output content. These can be created for you below. For more information on the essential-real-estate shortcodes view the %4$sshortcode documentation%2$s.', 'essential-real-estate' ), '<a href="https://codex.wordpress.org/shortcode" title="What is a shortcode?" target="_blank" class="help-page-link">', '</a>', '<a href="http://codex.wordpress.org/Pages" target="_blank" class="help-page-link">', '<a href="http://document.g5plus.net/essential-real-estate" target="_blank" class="help-page-link">' ); ?></p>
+					<p><?php
+                        /* translators: %1$s: open tag a link of WordPress shorcode; %2$s: close tag a; %3$s: open tag a link of WordPress page;  %3$s: open tag a link of document plugin essential-real-estate */
+                        echo wp_kses_post(sprintf( __( '<em>essential-real-estate</em> includes %1$sshortcodes%2$s which can be used within your %3$spages%2$s to output content. These can be created for you below. For more information on the essential-real-estate shortcodes view the %4$sshortcode documentation%2$s.', 'essential-real-estate' ),
+                            '<a href="https://codex.wordpress.org/shortcode" title="What is a shortcode?" target="_blank" class="help-page-link">',
+                            '</a>',
+                            '<a href="http://codex.wordpress.org/Pages" target="_blank" class="help-page-link">',
+                            '<a href="http://document.g5plus.net/essential-real-estate" target="_blank" class="help-page-link">' )) ; ?>
+                    </p>
 
 					<form action="<?php echo esc_url( add_query_arg( 'step', 3 ) ); ?>" method="post">
 						<table class="ere-shortcodes widefat">
@@ -253,15 +271,15 @@ if ( ! class_exists( 'ERE_Admin_Setup' ) ) {
 
 					<ul class="ere-next-steps">
 						<li>
-							<a href="<?php echo admin_url( 'themes.php?page=ere_options' ); ?>"><?php esc_html_e( 'Real Estate plugin settings', 'essential-real-estate' ); ?></a>
+							<a href="<?php echo esc_url(admin_url( 'themes.php?page=ere_options' )); ?>"><?php esc_html_e( 'Real Estate plugin settings', 'essential-real-estate' ); ?></a>
 						</li>
 						<li>
-							<a href="<?php echo admin_url( 'post-new.php?post_type=property' ); ?>"><?php esc_html_e( 'Add a property the back-end', 'essential-real-estate' ); ?></a>
+							<a href="<?php echo esc_url(admin_url( 'post-new.php?post_type=property' )); ?>"><?php esc_html_e( 'Add a property the back-end', 'essential-real-estate' ); ?></a>
 						</li>
 						<?php foreach ( $pages_to_create as $k => $v ): ?>
 							<?php if ( $permalink = ere_get_permalink( $k ) ): ?>
 								<li>
-									<a href="<?php echo esc_url( $permalink ); ?>"><?php echo ere_get_page_title( $k ) ?></a>
+									<a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html(ere_get_page_title( $k ))  ?></a>
 								</li>
 							<?php endif; ?>
 						<?php endforeach; ?>

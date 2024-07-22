@@ -1,10 +1,10 @@
-=== Plugin Name ===
+=== Essential Real Estate ===
 Contributors: g5theme
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RC62AS34KU8WY
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
-Tested up to: 6.5.3
-Stable tag: 4.4.5
+Tested up to: 6.5.4
+Stable tag: 5.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,46 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 5.0.0 =
+* Improved property search form in shortcode property-search, property-advanced-search, property-search-map
+* Improved css shortcode property-search, property-advanced-search, property-search-map
+* Improved query property in archive property and shortcode property-search, property-advanced-search, property-search-map
+* Improved property search field
+* Improved archive property
+* Fix title popup save-search-modal
+* Improved css dashboard pages
+* Improved css package item
+* Add filters in my favorites pages
+* Add hook 'ere_update_profile_ajax_success'
+* Improved shortcode property
+* Add template heading
+* Add hook 'ere_loop_property_heading', 'ere_after_loop_property_heading' in template loop/property.php
+* Add filter 'ere_loop_property_image_size_default'
+* Improved shortcode property-carousel
+* Improved css page archive property
+* Fix shortcode agency error when logo is empty
+* Improved shortcode property-mini-search
+* Change action 'ere_advanced_search_before_main_content' to action 'ere_before_advanced_search'
+* Improved shortcode property gallery
+* Improved shortcode property slider
+* Improved shortcode property type
+* Improved css shortcode agent
+* Improved shortcode property featured
+* Improved css single agent page
+* Improved review in single agent page and single agent page
+* Improved css widget agent
+* Improved single property page
+* Update widget mortgage-calculator
+* Update widget listing-property-taxonomy
+* Update shortcode agency
+* Update single agency page
+* Update my property page
+* Update css submit property page
+* Update login, register page
+* Update rtl css
+* Add shortcode nearby place
+* Update shortcode property map
+* Add filter 'ere_get_measurement_units_land_area', 'ere_get_measurement_units'
 
 = 4.4.5 =
 * Fix: Security issue remove attachment in submit property shortcode

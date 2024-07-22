@@ -261,9 +261,9 @@ class StripeObject implements ArrayAccess, JsonSerializable
     public function __toJSON()
     {
         if (defined('JSON_PRETTY_PRINT')) {
-            return json_encode($this->__toArray(true), JSON_PRETTY_PRINT);
+            return wp_json_encode($this->__toArray(true), JSON_PRETTY_PRINT);
         } else {
-            return json_encode($this->__toArray(true));
+            return wp_json_encode($this->__toArray(true));
         }
     }
 

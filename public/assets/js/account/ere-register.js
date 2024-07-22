@@ -1,6 +1,7 @@
 (function ($) {
     'use strict';
     $(document).ready(function () {
+        return;
         if (typeof ere_register_vars !== "undefined") {
             var ajax_url = ere_register_vars.ajax_url;
             var loading = ere_register_vars.loading;

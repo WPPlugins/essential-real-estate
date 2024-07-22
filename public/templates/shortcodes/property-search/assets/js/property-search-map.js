@@ -87,7 +87,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     $(this).find('i').removeClass('fa-chevron-up');
                     $(this).find('i').addClass('fa-chevron-down');
                 }
-                ERE_Property_Map_Search.search_on_change();
             });
             $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).on('register.again', function () {
                 $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).each(function () {

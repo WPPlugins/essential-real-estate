@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by G5Theme.
- * User: Kaga
- * Date: 21/12/2016
- * Time: 9:35 AM
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }

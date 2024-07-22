@@ -1,9 +1,4 @@
 .ere-tabs {
-	--ere-tabs-bg: #222;
-	--ere-tabs-text-color: #8f8f8f;
-	--ere-tabs-card-header-bg-color: #f8f8f8;
-	--ere-tabs-card-header-text-color: #f8f8f8;
-	--ere-tabs-card-header-font-size: 16px;
 	.nav-tabs {
 		border-bottom: none;
 		background-color: var(--ere-tabs-bg);
@@ -76,6 +71,14 @@
 		padding: 15px;
 		.card-title {
 			font-size: var(--ere-tabs-card-header-font-size);
+			color: inherit;
+		}
+	}
+
+	.ere__single-property-element {
+		margin-bottom: 0;
+		> .ere-heading-style2 {
+			display: none;
 		}
 	}
 }

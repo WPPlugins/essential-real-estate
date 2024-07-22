@@ -47,16 +47,16 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 ) );
 ?>
 <div class="row ere-user-dashboard">
-	<div class="col-lg-3 col-md-3 col-sm-12 col-xs-12 ere-dashboard-sidebar">
+	<div class="col-lg-3 ere-dashboard-sidebar">
 		<?php ere_get_template( 'global/dashboard-menu.php', array( 'cur_menu' => 'my_invoices' ) ); ?>
 	</div>
-	<div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 ere-dashboard-content">
-		<div class="panel panel-default ere-my-invoices">
-			<div class="panel-heading"><?php esc_html_e( 'My Invoices', 'essential-real-estate' ); ?></div>
-			<div class="panel-body">
+	<div class="col-lg-9 ere-dashboard-content">
+		<div class="card ere-card ere-my-invoices">
+            <div class="card-header"><h5 class="card-title m-0"><?php echo esc_html__('My Invoices', 'essential-real-estate'); ?></h5></div>
+            <div class="card-body">
 				<form method="get" action="<?php echo esc_url(get_page_link()) ; ?>">
 					<div class="row">
-						<div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+						<div class="col-lg-2 col-sm-6">
 							<div class="form-group">
 								<label class="sr-only"
 								       for="start_date"><?php esc_html_e( 'Start Date', 'essential-real-estate' ); ?></label>
@@ -66,7 +66,7 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 								       class="form-control input_date">
 							</div>
 						</div>
-						<div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+						<div class="col-lg-2 col-sm-6">
 							<div class="form-group">
 								<label class="sr-only"
 								       for="end_date"><?php esc_html_e( 'End Date', 'essential-real-estate' ); ?></label>
@@ -76,7 +76,7 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 								       class="form-control input_date">
 							</div>
 						</div>
-						<div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+						<div class="col-lg-3 col-sm-6">
 							<div class="form-group">
 								<label class="sr-only"
 								       for="invoice_type"><?php esc_html_e( 'Invoice Type', 'essential-real-estate' ); ?></label>
@@ -99,7 +99,7 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 								</select>
 							</div>
 						</div>
-						<div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+						<div class="col-lg-3 col-sm-6">
 							<div class="form-group">
 								<label class="sr-only"
 								       for="invoice_status"><?php esc_html_e( 'Payment Status', 'essential-real-estate' ); ?></label>
@@ -116,7 +116,7 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 								</select>
 							</div>
 						</div>
-						<div class="col-lg-2 col-md-2 col-sm-6 col-xs-12">
+						<div class="col-lg-2 col-sm-6">
 							<div class="form-group">
 								<input id="search_invoice" type="submit" class="btn btn-default d-inline-block"
 								       value="<?php esc_attr_e( 'Search', 'essential-real-estate' ); ?>">
@@ -149,12 +149,12 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 											<td class="<?php echo esc_attr( $key ); ?>"
 											    data-title="<?php echo esc_attr( $column ); ?>">
 												<?php if ( 'id' === $key ): ?>
-													<a href="<?php echo get_permalink( $invoice->ID ); ?>"><?php echo esc_html( $invoice->ID ); ?></a>
+													<a href="<?php echo esc_url(get_permalink( $invoice->ID )) ; ?>"><?php echo esc_html( $invoice->ID ); ?></a>
 												<?php
 												elseif ( 'date' === $key ) :
-													echo date_i18n( get_option( 'date_format' ), strtotime( $invoice->post_date ) );
+													echo esc_html(date_i18n( get_option( 'date_format' ), strtotime( $invoice->post_date ) )) ;
 												elseif ( 'type' === $key ):
-													echo ERE_Invoice::get_invoice_payment_type( $invoice_meta['invoice_payment_type'] );
+													echo esc_html(ERE_Invoice::get_invoice_payment_type( $invoice_meta['invoice_payment_type'] )) ;
 												elseif ( 'item_name' === $key ):
 													$item_name = get_the_title( $invoice_meta['invoice_item_id'] );
 													echo esc_html( $item_name );
@@ -172,7 +172,7 @@ $my_invoices_columns = apply_filters( 'ere_my_invoices_columns', array(
 													<a class="btn-action" data-toggle="tooltip"
 													   data-placement="bottom"
 													   title="<?php esc_attr_e( 'Print Invoice', 'essential-real-estate' ); ?>"
-													   href="<?php echo get_permalink( $invoice->ID ); ?>"><i
+													   href="<?php echo esc_url(get_permalink( $invoice->ID )) ; ?>"><i
 																class="fa fa-print"></i></a>
 												<?php endif; ?>
 											</td>

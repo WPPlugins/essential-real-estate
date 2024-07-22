@@ -82,22 +82,39 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 						'name'                       => $name,
 						'singular_name'              => $singular_name,
 						'menu_name'                  => $label,
+                        /* translators: %s: label of taxonomy */
 						'search_items'               => sprintf(esc_html__('Search %s', 'smart-framework'), $label),
+                        /* translators: %s: label of taxonomy */
 						'popular_items'              => sprintf(esc_html__('Popular %s', 'smart-framework'), $label),
+                        /* translators: %s: label of taxonomy */
 						'all_items'                  => sprintf(esc_html__('All %s', 'smart-framework'), $label),
+                        /* translators: %s: singular name of taxonomy */
 						'parent_item'                => sprintf(esc_html__('Parent %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'parent_item_colon'          => sprintf(esc_html__('Parent %s:', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'edit_item'                  => sprintf(esc_html__('Edit %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'view_item'                  => sprintf(esc_html__('View %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'update_item'                => sprintf(esc_html__('Update %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'add_new_item'               => sprintf(esc_html__('Add New %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'new_item_name'              => sprintf(esc_html__('New %s New', 'smart-framework'), $singular_name),
+                        /* translators: %s: label of taxonomy */
 						'separate_items_with_commas' => sprintf(esc_html__('Separate %s with commas', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'add_or_remove_items'        => sprintf(esc_html__('Add or remove %s', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'choose_from_most_used'      => sprintf(esc_html__('Choose from the most used %s', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'not_found'                  => sprintf(esc_html__('No %s found.', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'no_terms'                   => sprintf(esc_html__('No %s', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'items_list_navigation'      => sprintf(esc_html__('%s list navigation', 'smart-framework'), $label),
+                        /* translators: %s: label of taxonomy */
 						'items_list'                 => sprintf(esc_html__('%s list', 'smart-framework'), $label),
 					)
 				);

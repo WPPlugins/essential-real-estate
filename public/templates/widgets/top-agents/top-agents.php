@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by G5Theme.
- * User: Kaga
- * Date: 21/12/2016
- * Time: 9:35 AM
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
@@ -42,8 +36,6 @@ if ($data->have_posts()):
 	endwhile;
 endif;
 uasort( $array_agent, 'ere_sort_by_order_callback' );
-wp_enqueue_style( ERE_PLUGIN_PREFIX . 'top-agents');
-
 ?>
 	<div class="ere-list-top-agents-wrap">
 		<div class="ere-list-top-agents">
@@ -88,23 +80,24 @@ wp_enqueue_style( ERE_PLUGIN_PREFIX . 'top-agents');
 						</div>
 						<div class="agent-info">
 							<?php if (!empty($agent_name)): ?>
-								<h2 class="agent-name"><a title="<?php echo esc_attr($agent_name) ?>"
+								<h4 class="agent-name"><a title="<?php echo esc_attr($agent_name) ?>"
 								                          href="<?php echo esc_url($agent_link) ?>"><?php echo esc_html($agent_name) ?></a>
-								</h2>
+								</h4>
 							<?php endif;
 							if (!empty($agent_position)): ?>
 								<span class="agent-position"><?php echo esc_html($agent_position) ?></span>
 							<?php endif; ?>
 							<div class="agent-total-properties">
 								<?php
-								printf( _n( '<span class="total-properties">%s</span> property', '<span class="total-properties">%s</span> properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property ));
+                                /* translators: %s: Number of property. */
+								echo wp_kses_post(sprintf( _n( '<span class="total-properties">%s</span> property', '<span class="total-properties">%s</span> properties', $total_property, 'essential-real-estate' ), ere_get_format_number($total_property )));
 								?>
 							</div>
 						</div>
 					</div>
 				<?php endforeach; ?>
 			<?php else: ?>
-				<div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
+                <?php ere_get_template('loop/content-none.php'); ?>
 			<?php endif; ?>
 		</div>
 	</div>

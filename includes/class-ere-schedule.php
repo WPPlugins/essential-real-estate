@@ -104,7 +104,7 @@ if (!class_exists('ERE_Schedule')) {
 			if ($new_properties->have_posts()) {
 				global $wpdb;
 				$table_name         = $wpdb->prefix . 'ere_save_search';
-				$results        = $wpdb->get_results( 'SELECT * FROM ' . $table_name, OBJECT );
+				$results        = $wpdb->get_results( "SELECT * FROM {$table_name}", OBJECT );
 				if ( sizeof ( $results ) !== 0 ){
 					foreach ( $results as $result ){
 						$search_query = unserialize( base64_decode( $result->query ) );

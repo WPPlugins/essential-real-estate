@@ -53,7 +53,7 @@ if (!class_exists('ERE_Trans_Log')) {
 	        $total_money = apply_filters('ere_trans_log_total_money', $total_money, $payment_type, $item_id, $payment_for, $payment_method);
 
             $time = time();
-            $trans_log_date = date('Y-m-d H:i:s', $time);
+            $trans_log_date = gmdate('Y-m-d H:i:s', $time);
 
             $ere_meta = array();
             $ere_meta['trans_log_item_id'] = $item_id;

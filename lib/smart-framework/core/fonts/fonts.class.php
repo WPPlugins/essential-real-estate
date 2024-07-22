@@ -586,7 +586,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 						if ( @file_exists( $this->fontResoucesDir() . $sanitize_name ) ) {
 							wp_send_json_error( esc_html__( 'Font Exist!', 'smart-framework' ) );
 							$zip->close();
-							unlink( $target_file );
+                            wp_delete_file( $target_file );
 							die();
 						}
 						GSF()->file()->mkdir( $this->fontResoucesDir() . $sanitize_name );
@@ -595,7 +595,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 						if ( @file_exists( $this->fontResoucesDir() . $font_dir ) ) {
 							wp_send_json_error( esc_html__( 'Font Exist!', 'smart-framework' ) );
 							$zip->close();
-							unlink( $target_file );
+                            wp_delete_file( $target_file );
 							die();
 						}
 						$zip->extractTo( $this->fontResoucesDir(), $allow_extract );
@@ -604,7 +604,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 				$zip->close();
 			}
 			if ( file_exists( $target_file ) ) {
-				unlink( $target_file );
+                wp_delete_file( $target_file );
 			}
 
 			$variants    = array();
@@ -917,7 +917,7 @@ if ( ! class_exists( 'GSF_Core_Fonts' ) ) {
 				}
 
 				$wpdb->update($wpdb->postmeta, array(
-					'meta_value' => json_encode($data)
+					'meta_value' => wp_json_encode($data)
 				), array(
 					'meta_id' => $row->meta_id
 				));

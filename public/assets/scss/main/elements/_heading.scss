@@ -48,14 +48,6 @@
 		}
 	}
 
-	&.text-center {
-		&:after,
-		span {
-			margin-left: auto;
-			margin-right: auto;
-		}
-	}
-
 	&:after {
 		content: '';
 		display: block;
@@ -65,11 +57,24 @@
 		margin-top: 16px;
 	}
 
-	&:after,
-	span {
-		margin-left: 0;
-		margin-right: auto;
+	&.text-center {
+		&:after,
+		span {
+			margin-left: auto;
+			margin-right: auto;
+		}
 	}
+
+	&.text-right {
+		span,
+		&:after {
+			margin-left: auto;
+		}
+	}
+
+
+
+
 
 	&.color-light {
 		h2,

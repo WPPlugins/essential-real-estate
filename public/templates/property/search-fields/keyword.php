@@ -5,8 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 /**
  * @var $css_class_field
- * @var $request_keyword
  */
+$request_keyword = isset($_GET['keyword']) ? ere_clean(wp_unslash($_GET['keyword']))  : '';
 $keyword_field = ere_get_option('keyword_field','prop_address');
 
 if( $keyword_field == 'prop_title' ) {

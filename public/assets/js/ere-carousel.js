@@ -7,7 +7,7 @@ var ERE_Carousel = ERE_Carousel || {};
 			this.owlCarousel();
 		},
 		owlCarousel: function () {
-			$('.owl-carousel:not(.ere-carousel-manual):not(.owl-loaded)').each(function () {
+			$('.ere__owl-carousel:not(.owl-loaded)').each(function () {
 				var slider = $(this);
 				var defaults = {
 					items: 4,

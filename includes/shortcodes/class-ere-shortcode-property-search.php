@@ -30,8 +30,6 @@ if (!class_exists('ERE_Shortcode_Property_Search')) {
 			}
 
 
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-search');
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property');
 
 			$enable_filter_location = ere_get_option('enable_filter_location', 0);
 			if($enable_filter_location==1)

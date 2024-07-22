@@ -122,7 +122,8 @@ $user_id = get_current_user_id();
                         class="btn btn-primary"><?php esc_html_e('Select Files', 'essential-real-estate'); ?></button>
                 <p><?php
                     $attachment_file_type=ere_get_option('attachment_file_type','pdf,txt,doc,docx');
-                    echo sprintf( wp_kses_post( __('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate')),$attachment_file_type);
+                    /* translators: %s: attachment file type. */
+                    echo wp_kses_post( sprintf(__('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate'),$attachment_file_type));
                     ?></p>
             </div>
             <div id="ere_attachments_errors_log"></div>

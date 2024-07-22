@@ -65,14 +65,14 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 }
 ?>
 <div class="row ere-user-dashboard">
-	<div class="col-lg-3 col-md-3 col-sm-12 col-xs-12 ere-dashboard-sidebar">
+	<div class="col-lg-3 ere-dashboard-sidebar">
 		<?php ere_get_template( 'global/dashboard-menu.php', array( 'cur_menu' => 'my_profile' ) ); ?>
 	</div>
-	<div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 ere-dashboard-content">
+	<div class="col-lg-9 ere-dashboard-content">
 		<div class="ere-my-profile">
-			<div class="panel panel-default">
-				<div class="panel-heading"><?php esc_html_e( 'Account Settings', 'essential-real-estate' ); ?></div>
-				<div class="panel-body profile-wrap update-profile">
+			<div class="card ere-card ere-card-account-settings">
+                <div class="card-header"><h5 class="card-title m-0"><?php echo esc_html__('Account Settings', 'essential-real-estate'); ?></h5></div>
+				<div class="card-body profile-wrap update-profile">
 					<form action="#" class="ere-update-profile">
 						<div class="row">
 							<?php
@@ -84,6 +84,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 											$message = esc_html__( 'Your account need to be approved by admin to become an agent, if you want to return to normal account, you must click the button below', 'essential-real-estate' );
 										} else {
 											$become_agent_terms_condition = ere_get_option( 'become_agent_terms_condition' );
+                                            /* translators: %s: link of page become agent terms condition. */
 											$message                      = sprintf( __( 'If you want to become an agent, please read our <a class="accent-color" target="_blank" href="%s">Terms & Conditions</a> first', 'essential-real-estate' ), get_permalink( $become_agent_terms_condition ) );
 										}
 									}
@@ -150,43 +151,33 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							</div>
 							<div class="col-sm-6">
-								<div class="row">
-									<div class="col-sm-12">
-										<div class="form-group">
-											<label
-													for="user_firstname"><?php esc_html_e( 'First Name', 'essential-real-estate' ); ?></label>
-											<input type="text" name="user_firstname" id="user_firstname"
-											       class="form-control"
-											       value="<?php echo esc_attr( $user_firstname ); ?>">
-										</div>
-									</div>
-									<div class="col-sm-12">
-										<div class="form-group">
-											<label
-													for="user_lastname"><?php esc_html_e( 'Last Name', 'essential-real-estate' ); ?></label>
-											<input type="text" name="user_lastname" id="user_lastname"
-											       class="form-control"
-											       value="<?php echo esc_attr( $user_lastname ); ?>">
-										</div>
-									</div>
-									<div class="col-sm-12">
-										<div class="form-group">
-											<label
-													for="user_email"><?php esc_html_e( 'Email', 'essential-real-estate' ); ?></label>
-											<input type="text" name="user_email" id="user_email" class="form-control"
-											       value="<?php echo esc_attr( $user_email ); ?>">
-										</div>
-									</div>
-									<div class="col-sm-12">
-										<div class="form-group">
-											<label
-													for="user_mobile_number"><?php esc_html_e( 'Mobile', 'essential-real-estate' ); ?></label>
-											<input type="text" id="user_mobile_number" name="user_mobile_number"
-											       class="form-control"
-											       value="<?php echo esc_attr( $user_mobile_number ); ?>">
-										</div>
-									</div>
-								</div>
+                                <div class="form-group">
+                                    <label
+                                            for="user_firstname"><?php esc_html_e( 'First Name', 'essential-real-estate' ); ?></label>
+                                    <input type="text" name="user_firstname" id="user_firstname"
+                                           class="form-control"
+                                           value="<?php echo esc_attr( $user_firstname ); ?>">
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                            for="user_lastname"><?php esc_html_e( 'Last Name', 'essential-real-estate' ); ?></label>
+                                    <input type="text" name="user_lastname" id="user_lastname"
+                                           class="form-control"
+                                           value="<?php echo esc_attr( $user_lastname ); ?>">
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                            for="user_email"><?php esc_html_e( 'Email', 'essential-real-estate' ); ?></label>
+                                    <input type="text" name="user_email" id="user_email" class="form-control"
+                                           value="<?php echo esc_attr( $user_email ); ?>">
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                            for="user_mobile_number"><?php esc_html_e( 'Mobile', 'essential-real-estate' ); ?></label>
+                                    <input type="text" id="user_mobile_number" name="user_mobile_number"
+                                           class="form-control"
+                                           value="<?php echo esc_attr( $user_mobile_number ); ?>">
+                                </div>
 							</div>
 						</div>
 						<div class="form-group">
@@ -197,7 +188,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 						<div class="row">
 							<?php if ( ere_is_agent() ): ?>
 								<?php if ( ! in_array( "user_company", $hide_user_info_fields ) ): ?>
-									<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+									<div class="col-lg-4  col-sm-6">
 										<div class="form-group">
 											<label
 													for="user_company"><?php esc_html_e( 'Company', 'essential-real-estate' ); ?></label>
@@ -208,7 +199,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 									</div>
 								<?php endif; ?>
 								<?php if ( ! in_array( "user_position", $hide_user_info_fields ) ): ?>
-									<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+									<div class="col-lg-4  col-sm-6">
 										<div class="form-group">
 											<label
 													for="user_position"><?php esc_html_e( 'Position', 'essential-real-estate' ); ?></label>
@@ -219,7 +210,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 									</div>
 								<?php endif; ?>
 								<?php if ( ! in_array( "user_office_number", $hide_user_info_fields ) ): ?>
-									<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+									<div class="col-lg-4  col-sm-6">
 										<div class="form-group">
 											<label
 													for="user_office_number"><?php esc_html_e( 'Office Number', 'essential-real-estate' ); ?></label>
@@ -230,7 +221,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 									</div>
 								<?php endif; ?>
 								<?php if ( ! in_array( "user_office_address", $hide_user_info_fields ) ): ?>
-									<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+									<div class="col-lg-4  col-sm-6">
 										<div class="form-group">
 											<label
 													for="user_office_address"><?php esc_html_e( 'Office Address', 'essential-real-estate' ); ?></label>
@@ -241,7 +232,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 									</div>
 								<?php endif; ?>
 								<?php if ( ! in_array( "user_licenses", $hide_user_info_fields ) ): ?>
-									<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+									<div class="col-lg-4  col-sm-6">
 										<div class="form-group">
 											<label
 													for="user_licenses"><?php esc_html_e( 'Licenses', 'essential-real-estate' ); ?></label>
@@ -253,7 +244,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								<?php endif; ?>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_fax_number", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_fax_number"><?php esc_html_e( 'Fax', 'essential-real-estate' ); ?></label>
@@ -264,7 +255,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_website_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_website_url"><?php esc_html_e( 'Website URL', 'essential-real-estate' ); ?></label>
@@ -275,7 +266,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_skype", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_skype"><?php esc_html_e( 'Skype', 'essential-real-estate' ); ?></label>
@@ -285,7 +276,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_facebook_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_facebook_url"><?php esc_html_e( 'Facebook URL', 'essential-real-estate' ); ?></label>
@@ -296,7 +287,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_twitter_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_twitter_url"><?php esc_html_e( 'Twitter URL', 'essential-real-estate' ); ?></label>
@@ -307,7 +298,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_linkedin_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_linkedin_url"><?php esc_html_e( 'Linkedin URL', 'essential-real-estate' ); ?></label>
@@ -318,7 +309,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_instagram_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_instagram_url"><?php esc_html_e( 'Instagram URL', 'essential-real-estate' ); ?></label>
@@ -329,7 +320,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_pinterest_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_pinterest_url"><?php esc_html_e( 'Pinterest URL', 'essential-real-estate' ); ?></label>
@@ -340,7 +331,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_youtube_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_youtube_url"><?php esc_html_e( 'Youtube URL', 'essential-real-estate' ); ?></label>
@@ -351,7 +342,7 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 								</div>
 							<?php endif; ?>
 							<?php if ( ! in_array( "user_vimeo_url", $hide_user_info_fields ) ): ?>
-								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+								<div class="col-lg-4  col-sm-6">
 									<div class="form-group">
 										<label
 												for="user_vimeo_url"><?php esc_html_e( 'Vimeo URL', 'essential-real-estate' ); ?></label>
@@ -368,27 +359,27 @@ if ( ! is_array( $hide_user_info_fields ) ) {
 					</form>
 				</div>
 			</div>
-			<div class="panel panel-default">
-				<div class="panel-heading"><?php esc_html_e( 'Change password', 'essential-real-estate' ); ?></div>
-				<div class="panel-body profile-wrap change-password">
+			<div class="card ere-card ere-card-change-password mt-4">
+                <div class="card-header"><h5 class="card-title m-0"><?php echo esc_html__('Change password', 'essential-real-estate'); ?></h5></div>
+				<div class="card-body profile-wrap change-password">
 					<form action="#" class="ere-change-password">
 						<div id="password_reset_msgs" class="ere_messages message"></div>
 						<div class="row">
-							<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+							<div class="col-lg-4  col-sm-6">
 								<div class="form-group">
 									<label
 											for="oldpass"><?php esc_html_e( 'Old Password', 'essential-real-estate' ); ?></label>
 									<input id="oldpass" value="" class="form-control" name="oldpass" type="password">
 								</div>
 							</div>
-							<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+							<div class="col-lg-4  col-sm-6">
 								<div class="form-group">
 									<label
 											for="newpass"><?php esc_html_e( 'New Password ', 'essential-real-estate' ); ?></label>
 									<input id="newpass" value="" class="form-control" name="newpass" type="password">
 								</div>
 							</div>
-							<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+							<div class="col-lg-4  col-sm-6">
 								<div class="form-group">
 									<label
 											for="confirmpass"><?php esc_html_e( 'Confirm Password', 'essential-real-estate' ); ?></label>

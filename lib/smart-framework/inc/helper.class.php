@@ -74,8 +74,6 @@ if (!class_exists('GSF_Inc_Helper')) {
 			}
 			$located = GSF()->pluginDir($slug . '.php');
 			if (!file_exists($located)) {
-				_doing_it_wrong(__FUNCTION__, sprintf('<code>%s</code> does not exist.', $slug), '1.0');
-
 				return;
 			}
 			include($located);
@@ -415,7 +413,7 @@ if (!class_exists('GSF_Inc_Helper')) {
 		 */
 		public function getAttachmentIdByUrl($url) {
 			global $wpdb;
-			$attachment = $wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE guid='%s';", $url));
+			$attachment = $wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE guid=%s;", $url));
 			if (!empty($attachment)) {
 				return $attachment[0];
 			}
@@ -557,7 +555,7 @@ if (!class_exists('GSF_Inc_Helper')) {
                     echo esc_attr($k) . '="'. ($v ? 'true' : 'false') . '" ';
                 }
                 else {
-                    echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : json_encode($v)) . '" ';
+                    echo esc_attr($k) . '="'. esc_attr(is_scalar($v) ? $v : wp_json_encode($v)) . '" ';
                 }
 			}
 		}
@@ -568,7 +566,7 @@ if (!class_exists('GSF_Inc_Helper')) {
                     echo esc_attr($attr) . '="'. ($value ? 'true' : 'false') . '" ';
                 }
                 else {
-                    echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : json_encode($value)) . '"';
+                    echo esc_attr($attr) . '="' . esc_attr(is_scalar($value) ? $value : wp_json_encode($value)) . '"';
                 }
 		    }
         }

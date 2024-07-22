@@ -1,27 +1,18 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 01/11/16
- * Time: 5:11 PM
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
-wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login' );
 ?>
-<div class="ere-resset-password-wrap">
-	<div class="ere_messages message ere_messages_reset_password"></div>
-	<form method="post" enctype="multipart/form-data">
-		<div class="form-group control-username">
-			<input name="user_login" class="form-control control-icon reset_password_user_login"
-			       placeholder="<?php esc_attr_e( 'Enter your username or email', 'essential-real-estate' ); ?>">
-			<input type="hidden" name="ere_security_reset_password"
-			       value="<?php echo wp_create_nonce( 'ere_reset_password_ajax_nonce' ); ?>"/>
-			<input type="hidden" name="action" value="ere_reset_password_ajax">
-		</div>
+<div class="ere__account-login-wrap ere-reset-password-wrap">
+	<form class="needs-validation" novalidate>
+        <div class="ere_messages message ere_messages_reset_password"></div>
+        <div class="form-group control-username">
+            <label class="sr-only"><?php echo esc_html__( 'Username or email address', 'essential-real-estate' ); ?></label>
+            <input required name="user_login" class="form-control reset_password_user_login"
+                   placeholder="<?php echo esc_attr__( 'Username or email address', 'essential-real-estate' ); ?>"
+                   type="text"/>
+        </div>
 		<?php
-
 		/**
 		 * Fires inside the lostpassword form tags, before the hidden fields.
 		 *
@@ -30,7 +21,11 @@ wp_enqueue_script( ERE_PLUGIN_PREFIX . 'login' );
 		do_action( 'lostpassword_form' );
 
 		?>
-		<button type="submit"
-		        class="btn btn-primary btn-block ere_forgetpass"><?php esc_html_e( 'Get new password', 'essential-real-estate' ); ?></button>
+		<button type="submit" class="btn btn-primary btn-block ere_forgetpass"><?php esc_html_e( 'Get new password', 'essential-real-estate' ); ?></button>
+        <input type="hidden" name="ere_security_reset_password"
+               value="<?php echo esc_attr(wp_create_nonce( 'ere_reset_password_ajax_nonce' )); ?>"/>
+        <input type="hidden" name="action" value="ere_reset_password_ajax">
 	</form>
+    <a href="javascript:void(0)"
+       class="ere-back-to-login"><?php esc_html_e( 'Back to Login', 'essential-real-estate' ) ?></a>
 </div>

@@ -60,7 +60,6 @@ class ERE_Background_Emailer extends WP_Background_Process {
 				}
 
 				$email_enable = ere_get_option("{$email_type}_enable",'1');
-
 				if ($email_enable == '1') {
 					$message = ere_get_option($email_type, '');
 					$message =wpautop($message);
@@ -83,7 +82,6 @@ class ERE_Background_Emailer extends WP_Background_Process {
 						$message = str_replace('%' . $key, $val, $message);
 					}
 					$headers = apply_filters( "ere_contact_mail_header", array('Content-Type: text/html; charset=UTF-8'));
-
 					@wp_mail(
 						$email,
 						$subject,

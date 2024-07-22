@@ -1,13 +1,10 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 15/08/2017
- * Time: 08:14 AM
- */
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
+/**
+ * @var $data array
+ */
 global $post;
 $property_id=get_the_ID();
 $property_meta_data = get_post_custom($property_id);
@@ -39,19 +36,39 @@ $property_location = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_
 $property_address = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_address']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_address'][0] : '';
 $property_country = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_country']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_country'][0] : '';
 $property_zip = isset($property_meta_data[ERE_METABOX_PREFIX . 'property_zip']) ? $property_meta_data[ERE_METABOX_PREFIX . 'property_zip'][0] : '';
+
+$wrapper_classes = array(
+    'single-property-element',
+    'property-location',
+    'ere__single-property-element',
+    'ere__single-property-location'
+);
+
+$wrapper_class = join(' ', apply_filters('ere_single_property_location_wrapper_classes',$wrapper_classes));
+$item_class = apply_filters('ere_single_property_location_item_class','col-sm-6 col-12');
 ?>
-<div class="single-property-element property-location">
+<div class="<?php echo esc_attr($wrapper_class)?>">
     <div class="ere-heading-style2">
         <h2><?php esc_html_e('Address', 'essential-real-estate'); ?></h2>
     </div>
     <div class="ere-property-element">
+        <ul class="list-unstyled row ere__property-address-list">
+            <?php foreach ($data as $k => $v): ?>
+                <li class="<?php echo esc_attr($item_class)?> <?php echo esc_attr($k)?>">
+                    <div class="d-flex ere__property-location-item">
+                        <strong class="mr-2"><?php echo wp_kses_post($v['label'])?></strong>
+                        <span><?php echo wp_kses_post($v['content'])?></span>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ul>
         <?php if (!empty($property_address)): ?>
             <div class="property-address">
                 <strong><?php esc_html_e('Address:', 'essential-real-estate'); ?></strong>
                 <span><?php echo esc_html($property_address) ?></span>
             </div>
         <?php endif; ?>
-        <ul class="list-2-col">
+        <ul class="ere__list-2-col">
             <?php if (!empty($property_country)):
                 $property_country = ere_get_country_by_code($property_country); ?>
                 <li>

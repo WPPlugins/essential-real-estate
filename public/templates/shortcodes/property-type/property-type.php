@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
+/**
+ * Shortcode attributes
+ * @var $atts
+ */
 $property_type = $type_image = $image_size = $el_class = '';
 extract( shortcode_atts( array(
 	'property_type' => '',
@@ -16,11 +20,12 @@ $wrapper_classes = array(
 	'ere-property-type',
 	$el_class
 );
-
 $property_type = get_term_by( 'slug', $property_type, 'property-type', 'OBJECT' );
-if(!$property_type) return;
+if(! is_a($property_type,'WP_Term')) {
+    return;
+}
+
 $type_name = $property_type->name;
-$type_slug = $property_type->slug;
 $type_count = $property_type->count;
 
 $image_src = '';
@@ -44,15 +49,12 @@ if(!empty( $type_image )) {
 		list( $width, $height ) = getimagesize( $image_src );
 	}
 }
-
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-type');
 ?>
 <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>">
 	<div class="property-type-inner">
 		<div class="property-type-image">
 			<?php if (!empty($type_image)):?>
-				<a href="<?php echo esc_url( get_term_link( $type_slug, 'property-type' ) ); ?>" title="<?php echo esc_attr( $type_name ) ?>">
+				<a href="<?php echo esc_url( get_term_link( $property_type, 'property-type' ) ); ?>" title="<?php echo esc_attr( $type_name ) ?>">
 					<img width="<?php echo esc_attr( $width )?>" height="<?php echo esc_attr( $height )?>"
 				     src="<?php echo esc_url($image_src) ?>" alt="<?php echo esc_attr( $type_name ) ?>"
 				     title="<?php echo esc_attr( $type_name ) ?>">
@@ -61,7 +63,7 @@ wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-type');
 		</div>
 		<div class="property-type-info">
 			<div class="property-title">
-				<a href="<?php echo esc_url( get_term_link( $type_slug, 'property-type' ) ); ?>" title="<?php echo esc_attr( $type_name ) ?>">
+				<a href="<?php echo esc_url( get_term_link( $property_type, 'property-type' ) ); ?>" title="<?php echo esc_attr( $type_name ) ?>">
 					<?php echo esc_html( $type_name ); ?>
 				</a>
 			</div>

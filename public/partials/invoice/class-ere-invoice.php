@@ -88,7 +88,7 @@ if (!class_exists('ERE_Invoice')) {
 	        $total_money = apply_filters('ere_invoice_total_money', $total_money, $payment_type, $item_id, $payment_for, $payment_method);
 
             $time = time();
-            $invoice_date = date('Y-m-d H:i:s', $time);
+            $invoice_date = gmdate('Y-m-d H:i:s', $time);
 
             $ere_meta = array();
             $ere_meta['invoice_item_id'] = $item_id;
@@ -215,7 +215,13 @@ if (!class_exists('ERE_Invoice')) {
             if ( ! isset( $_POST['invoice_id'] ) || ! is_numeric( $_POST['invoice_id'] ) ) {
                 return;
             }
+            $nonce = isset($_POST['nonce']) ? ere_clean(wp_unslash($_POST['nonce'])) : '';
+            if (!wp_verify_nonce($nonce,'ere_print_invoice')) {
+                return;
+            }
+
             $invoice_id = absint(ere_clean(wp_unslash($_POST['invoice_id'])) ) ;
+
             $isRTL = 'false';
             if(isset( $_POST['isRTL'] ))
             {

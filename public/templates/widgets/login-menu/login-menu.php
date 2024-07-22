@@ -34,7 +34,7 @@ if(!is_user_logged_in()):?>
     ?>
     <div class="user-dropdown">
         <span class="user-display-name"><i class="fa fa-user"></i><span class="hidden-xs"><?php echo esc_html($user_login); ?></span></span>
-        <ul class="user-dropdown-menu list-group">
+        <ul class="user-dropdown-menu list-group p-0">
             <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
                 <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_profile') echo ' active' ?>">
                     <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-info-circle"></i><?php esc_html_e('My Profile', 'essential-real-estate'); ?></a>
@@ -84,7 +84,7 @@ if(!is_user_logged_in()):?>
 
             <li class="list-group-item">
                 <?php $permalink=get_permalink(); ?>
-                <a href="<?php echo wp_logout_url( $permalink ); ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
+                <a href="<?php echo esc_url(wp_logout_url( $permalink )) ; ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
             </li>
         </ul>
     </div>

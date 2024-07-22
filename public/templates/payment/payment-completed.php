@@ -20,22 +20,23 @@ if ($payment_method == 1) {
         ?>
         <div class="row">
             <div class="col-md-6 col-sm-12">
-                <div class="panel panel-default">
-                    <div class="panel-heading"><?php esc_html_e('My Order', 'essential-real-estate'); ?></div>
-                    <ul class="list-group">
-                        <li class="list-group-item"><?php esc_html_e('Order Number', 'essential-real-estate'); ?>
-                            <strong class="pull-right"><?php echo esc_html($order_id); ?></strong></li>
-                        <li class="list-group-item"><?php esc_html_e('Date', 'essential-real-estate'); ?>
-                            <strong class="pull-right"><?php echo get_the_date('', $order_id); ?></strong></li>
-                        <li class="list-group-item"><?php esc_html_e('Total', 'essential-real-estate'); ?>
-                            <strong class="pull-right"><?php echo wp_kses_post(ere_get_format_money($invoice_meta['invoice_item_price'])) ; ?></strong></li>
-                        <li class="list-group-item"><?php esc_html_e('Payment Method', 'essential-real-estate'); ?>
-                            <strong class="pull-right">
+                <div class="card ere-card">
+                    <div class="card-header"><h5 class="card-title m-0"><?php esc_html_e('My Order', 'essential-real-estate'); ?></h5></div>
+                    <ul class="list-group p-0">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <?php esc_html_e('Order Number', 'essential-real-estate'); ?>
+                            <strong><?php echo esc_html($order_id); ?></strong></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center"><?php esc_html_e('Date', 'essential-real-estate'); ?>
+                            <strong><?php echo get_the_date('', $order_id); ?></strong></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center"><?php esc_html_e('Total', 'essential-real-estate'); ?>
+                            <strong><?php echo wp_kses_post(ere_get_format_money($invoice_meta['invoice_item_price'])) ; ?></strong></li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center"><?php esc_html_e('Payment Method', 'essential-real-estate'); ?>
+                            <strong>
                                 <?php echo esc_html(ERE_Invoice::get_invoice_payment_method($invoice_meta['invoice_payment_method'])) ;  ?>
                             </strong>
                         </li>
-                        <li class="list-group-item"><?php esc_html_e('Payment Type', 'essential-real-estate'); ?>
-                            <strong class="pull-right">
+                        <li class="list-group-item d-flex justify-content-between align-items-center"><?php esc_html_e('Payment Type', 'essential-real-estate'); ?>
+                            <strong>
                                 <?php echo esc_html(ERE_Invoice::get_invoice_payment_type($invoice_meta['invoice_payment_type']));  ?>
                             </strong>
                         </li>

@@ -1,15 +1,11 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 7/15/2017
- * Time: 11:20 PM
- * @var $css_class_field
- * @var $request_garage
- */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+/**
+ * @var $css_class_field
+ */
+$request_garage = isset($_GET['garage']) ? ere_clean(wp_unslash($_GET['garage']))  : '';
 $garage_list = ere_get_option('garage_list','1,2,3,4,5,6,7,8,9,10');
 $garage_array = explode( ',', $garage_list );
 ?>

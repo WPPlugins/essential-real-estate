@@ -183,7 +183,7 @@ if ( ! class_exists( 'ERE_Vc_map' ) ) {
 						'heading'          => esc_html__( 'Image Size', 'essential-real-estate' ),
 						'description'      => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 , Zic Zac: 290x270 (Not Include Unit, Space)).', 'essential-real-estate' ),
 						'param_name'       => 'image_size',
-						'std'              => '330x180',
+						'std'              => ere_get_loop_property_image_size_default(),
 						'edit_field_class' => 'vc_col-sm-6 vc_column'
 					),
 					array(
@@ -377,7 +377,7 @@ if ( ! class_exists( 'ERE_Vc_map' ) ) {
 						'heading'     => esc_html__( 'Image Size', 'essential-real-estate' ),
 						'description' => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate' ),
 						'param_name'  => 'image_size',
-						'std'         => '330x180'
+						'std'         => ere_get_loop_property_image_size_default()
 					),
 					array(
 						'type'             => 'dropdown',
@@ -1840,20 +1840,6 @@ if ( ! class_exists( 'ERE_Vc_map' ) ) {
 						'group'      => esc_html__( 'Heading Options', 'essential-real-estate' )
 					),
 					array(
-						'type'        => 'dropdown',
-						'heading'     => esc_html__( 'Text Align', 'essential-real-estate' ),
-						'param_name'  => 'heading_text_align',
-						'description' => esc_html__( 'Select heading alignment.', 'essential-real-estate' ),
-						'value'       => array(
-							esc_html__( 'Left', 'essential-real-estate' )   => 'text-left',
-							esc_html__( 'Center', 'essential-real-estate' ) => 'text-center',
-							esc_html__( 'Right', 'essential-real-estate' )  => 'text-right',
-						),
-						'std'         => 'text-left',
-						'dependency'  => array( 'element' => 'include_heading', 'value' => 'true' ),
-						'group'       => esc_html__( 'Heading Options', 'essential-real-estate' )
-					),
-					array(
 						'type'        => 'textfield',
 						'heading'     => __( 'Extra class name', 'essential-real-estate' ),
 						'param_name'  => 'el_class',
@@ -1945,6 +1931,75 @@ if ( ! class_exists( 'ERE_Vc_map' ) ) {
 				'icon'     => 'fa fa-save',
 				'category' => esc_html__( 'ERE Shortcode', 'essential-real-estate' )
 			) );
+
+            vc_map( array(
+                'name'     => esc_html__( 'Nearby Places', 'essential-real-estate' ),
+                'base'     => 'ere_nearby_places',
+                'icon'     => 'fa fa-map-marker',
+                'category' => esc_html__( 'ERE Shortcode', 'essential-real-estate' ),
+                'params' => array(
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Latitude', 'essential-real-estate'),
+                        'param_name' => 'lat',
+                        'value' => '',
+                        'admin_label' => true,
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Longitude', 'essential-real-estate'),
+                        'param_name' => 'lng',
+                        'value' => '',
+                        'admin_label' => true,
+                        'edit_field_class' => 'vc_col-sm-6 vc_column'
+                    ),
+                    array(
+                        'type' => 'dropdown',
+                        'heading' => esc_html__('Rank by', 'essential-real-estate'),
+                        'param_name' => 'rank_by',
+                        'value' => array(
+                            esc_html__('Prominence', 'essential-real-estate') => 'default',
+                            esc_html__('Distance', 'essential-real-estate') => 'distance'
+                        ),
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Radius', 'essential-real-estate'),
+                        'param_name' => 'radius',
+                        'value' => '5000',
+                        'dependency' => array('element' => 'rank_by', 'value' => 'default'),
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                    ),
+                    array(
+                        'type' => 'dropdown',
+                        'heading' => esc_html__('Near by places distance in', 'essential-real-estate'),
+                        'param_name' => 'distance_in',
+                        'value' => array(
+                            esc_html__('Meter', 'essential-real-estate') => 'm',
+                            esc_html__('Km', 'essential-real-estate') => 'km',
+                            esc_html__('Mile', 'essential-real-estate') => 'mi',
+                        ),
+                        'std' => 'km',
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                    ),
+                    array(
+                        'type' => 'textfield',
+                        'heading' => esc_html__('Map Height', 'essential-real-estate'),
+                        'param_name' => 'map_height',
+                        'value' => 475,
+                        'edit_field_class' => 'vc_col-sm-6 vc_column',
+                    ),
+                    array(
+                        'type'        => 'textfield',
+                        'heading'     => esc_html__( 'Extra class name', 'essential-real-estate' ),
+                        'param_name'  => 'el_class',
+                        'description' => esc_html__( 'Style particular content element differently - add a class name and refer to it in custom CSS.', 'essential-real-estate' ),
+                    )
+                )
+            ));
+
 		}
 
 		/**
@@ -1991,11 +2046,13 @@ if ( ! class_exists( 'ERE_Vc_map' ) ) {
 
 			return array(
 				'type'        => 'ere_selectize',
+                /* translators: %s: taxonomy title */
 				'heading'     => sprintf( esc_html__( 'Narrow %s', 'essential-real-estate' ), esc_html( $heading ) ),
 				'param_name'  => $param_name,
 				'value'       => $taxonomies,
 				'multiple'    => true,
 				'std'         => '',
+                /* translators: %s: taxonomy title */
 				'description' => sprintf( esc_html__( 'Enter %s by names to narrow output.', 'essential-real-estate' ), esc_html( $heading ) )
 			);
 		}

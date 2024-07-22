@@ -1,10 +1,10 @@
 <?php
-/**
- * @var $total_post
- */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+/**
+ * @var $total_post
+ */
 ?>
 <div class="ere-heading">
     <h2><?php esc_html_e('Agents', 'essential-real-estate') ?>

@@ -17,6 +17,7 @@
 		height: 0;
 		z-index: -1;
 		background-color: #fff;
+		color: #222;
 		min-width: 250px;
 		i {
 			width: 20px;
@@ -24,7 +25,6 @@
 
 		a {
 			display: block;
-			color: #222;
 		}
 		&:hover {
 			opacity: 1;

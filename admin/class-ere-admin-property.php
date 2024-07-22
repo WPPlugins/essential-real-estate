@@ -63,10 +63,10 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 					}
 					break;
 				case 'type':
-					echo ere_admin_taxonomy_terms( $post->ID, 'property-type', 'property' );
+                    echo wp_kses_post(ere_admin_taxonomy_terms( $post->ID, 'property-type', 'property' ));
 					break;
 				case 'status':
-					echo ere_admin_taxonomy_terms( $post->ID, 'property-status', 'property' );
+					echo wp_kses_post(ere_admin_taxonomy_terms( $post->ID, 'property-status', 'property' ));
 					break;
 				case 'price':
 					$price = get_post_meta( $post->ID, ERE_METABOX_PREFIX . 'property_price', true );
@@ -401,7 +401,8 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 					$selected      = isset( $_GET[ $taxonomy ] ) ? $_GET[ $taxonomy ] : '';
 					$info_taxonomy = get_taxonomy( $taxonomy );
 					wp_dropdown_categories( array(
-						'show_option_all' => sprintf( esc_html__( 'All %s', 'essential-real-estate' ), esc_html( $info_taxonomy->label ) ),
+                        /* translators: %s: taxonomy label */
+						'show_option_all' => sprintf( esc_html__( 'All %s', 'essential-real-estate' ),  $info_taxonomy->label ),
 						'taxonomy'        => $taxonomy,
 						'name'            => $taxonomy,
 						'orderby'         => 'name',

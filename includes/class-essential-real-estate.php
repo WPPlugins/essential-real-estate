@@ -109,8 +109,11 @@ if (!class_exists('Essential_Real_Estate')) {
             $ere_background_emailer= new ERE_Background_Emailer();
             $this->forms = new ERE_Forms();
 
+            require_once ERE_PLUGIN_DIR . 'includes/class-ere-query.php';
 
 	        require_once ERE_PLUGIN_DIR . 'includes/functions/functions.php';
+
+            require_once ERE_PLUGIN_DIR . 'includes/map/map.php';
 
 			do_action('ere_include_library');
         }
@@ -309,7 +312,6 @@ if (!class_exists('Essential_Real_Estate')) {
             $plugin_public = ERE_Public::getInstance();
 
             $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
-            $this->loader->add_action('wp_footer', $plugin_public, 'enqueue_styles_rtl');
 	        $this->loader->add_action('wp_footer', $plugin_public, 'print_tmpl_template');
             $this->loader->add_action('init', $plugin_public, 'register_assets');
 	        $this->loader->add_action('init', $plugin_public, 'register_assets_google_map',8);
@@ -491,7 +493,16 @@ if (!class_exists('Essential_Real_Estate')) {
             $this->loader->add_action('deleted_comment', $agent, 'delete_review',10,1);
             $this->loader->add_action('transition_comment_status', $agent, 'approve_review', 10, 3);
             add_action('admin_init',array($this,'set_current_lang_ajax'));
+            add_filter('body_class',array($this,'body_class'));
 
+        }
+
+        public function body_class($classes) {
+            $is_rtl  = ere_is_rtl();
+            if ($is_rtl) {
+                $classes[] = 'rtl';
+            }
+            return $classes;
         }
 
         public function set_current_lang_ajax() {

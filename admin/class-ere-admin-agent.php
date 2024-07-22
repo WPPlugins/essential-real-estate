@@ -155,9 +155,13 @@ if ( ! class_exists( 'ERE_Admin_Agent' ) ) {
 			if ( 'agent' != $post->post_type ) {
 				return;
 			}
+
+
 			if ( ! isset( $_POST[ ERE_METABOX_PREFIX . 'agent_email' ] ) ) {
 				return;
 			}
+
+
 			$user_as_agent = ere_get_option( 'user_as_agent', 1 );
 			if ( $user_as_agent ) {
 				$agent_description    = isset( $_POST[ ERE_METABOX_PREFIX . 'agent_description' ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ ERE_METABOX_PREFIX . 'agent_description' ] ) ) : '';
@@ -263,7 +267,8 @@ if ( ! class_exists( 'ERE_Admin_Agent' ) ) {
 				$selected      = isset( $_GET[ $taxonomy ] ) ? ere_clean( wp_unslash( $_GET[ $taxonomy ] ) ) : '';
 				$info_taxonomy = get_taxonomy( $taxonomy );
 				wp_dropdown_categories( array(
-					'show_option_all' => sprintf( esc_html__( 'All %s', 'essential-real-estate' ), esc_html( $info_taxonomy->label ) ),
+                    /* translators: %s:  label of taxonomy */
+					'show_option_all' => sprintf( esc_html__( 'All %s', 'essential-real-estate' ),  $info_taxonomy->label ),
 					'taxonomy'        => $taxonomy,
 					'name'            => $taxonomy,
 					'orderby'         => 'name',

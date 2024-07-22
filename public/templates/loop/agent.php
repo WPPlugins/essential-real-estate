@@ -89,7 +89,8 @@ if ( preg_match( '/\d+x\d+/', $custom_agent_image_size ) ) {
 				<?php endif; ?>
 				<span class="agent-total-properties"><?php
 					$total_property = $ere_property->get_total_properties_by_user( $agent_id, $agent_user_id );
-					printf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number( $total_property ) );
+                    /* translators: %s: Number of property. */
+					echo esc_html(sprintf( _n( '%s property', '%s properties', $total_property, 'essential-real-estate' ), ere_get_format_number( $total_property ) ));
 					?></span>
 				<?php if ( ! empty( $agent_description ) ): ?>
 					<p class="agent-description"><?php echo wp_kses_post( $agent_description ) ?></p>

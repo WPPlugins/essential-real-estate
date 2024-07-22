@@ -1,18 +1,3 @@
-.property-element-inline,
-.agency-element-inline {
-	display: table;
-	width: 100%;
-	> div {
-		display: table-cell;
-		vertical-align: top;
-		&:last-child {
-			text-align: right;
-		}
-	}
-}
-.property-info-item-tooltip {
-	display: inline-block;
-}
 .position-inline {
 	display: inline-block;
 }
@@ -24,6 +9,8 @@
 {
 	border-bottom-left-radius: 2em !important;
 	border-bottom-right-radius: 2em !important;
+	border-top-left-radius: 0 !important;
+	border-top-right-radius: 0 !important;
 }
 #ere_save_search i{
 	padding-left: 5px;
@@ -40,11 +27,7 @@
 {
 	position: absolute;
 }
-.advanced-saved-searches
-{
-	border-top: 2px solid var(--ere-color-accent);
-	text-align: center;
-}
+
 .ere-recaptcha-wrap
 {
 	margin-bottom: 15px;
@@ -81,39 +64,6 @@ li.dotted-left {
 {
 	margin-top: 30px;
 }
-
-ul.ere-property-list
-{
-	list-style-type: none;
-	padding: 0;
-	margin: 0;
-
-	strong
-	{
-		display: inline-block;
-		width: 50%;
-	}
-
-	span
-	{
-		display: inline;
-		width: 50%;
-	}
-
-	li
-	{
-		padding: 8px 15px;
-		&:nth-child(odd) {
-			background: #f8f8f8;
-		}
-	}
-}
-
-
-#property_price_on_call
-{
-	margin-right: 5px;
-}
 .ere-link-more
 {
 	font-style: italic;
@@ -125,22 +75,13 @@ ul.ere-property-list
 }
 
 
-.agent-info h2.agent-name{
-	font-size: 18px;
-	font-weight: 600;
-	margin-bottom: 0;
-}
-.property-price-prefix,.property-price-postfix
-{
-	font-size: 12px;
-	color: var(--ere-color-accent);
-}
+
 .property-info-header .property-price-prefix,.property-info-header .property-price-postfix{
 	font-size: 14px;
 }
-.property-type i, .property-location i, .property-type-list i,.property-agent i,.property-date i,.property-views-count i,
-.property-info-header .property-info span.fa,.property-count span,.agent-info i,.ere-link-more,.ere-widget-listing-property-taxonomy i,.user-dropdown i,.address-marker i,.ere-my-saved-search-item i,
-span.total-properties,.ere-dashboard-logout i,.attachment-file-type,.open-on-google-maps,.walk-score-more-detail,.ere-my-property-address i,.ere-my-property-total-views i,.ere-my-property-date i {
+.property-type i, .property-location i, .property-type-list i,.property-agent i,
+.property-info-header .property-info span.fa,.property-count span,.agent-info i,.ere-link-more,.user-dropdown i,.address-marker i,.ere-my-saved-search-item i,
+span.total-properties,.ere-dashboard-logout i,.attachment-file-type,.walk-score-more-detail {
 	color: var(--ere-color-accent);
 }
 .ere-link-more{
@@ -172,17 +113,9 @@ span.total-properties,.ere-dashboard-logout i,.attachment-file-type,.open-on-goo
 {
 	margin-bottom: 40px;
 }
-.agency-title
-{
-	font-size: 18px;
-}
 
 .ere-wire-transfer-info
 {
 	display: none;
 }
 
-h2.property-title
-{
-	font-size: 18px;
-}

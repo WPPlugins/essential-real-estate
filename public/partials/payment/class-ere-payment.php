@@ -76,6 +76,7 @@ if (!class_exists('ERE_Payment')) {
                          'zipCode' => true,
                          'billingAddress' => true,
                          'name' => esc_html__( 'Pay with Credit Card', 'essential-real-estate' ),
+                         /* translators: %s: Package name. */
                          'description' => wp_kses_post(sprintf(__('%s Package Payment', 'essential-real-estate'),$package_name))
                      )
                  )
@@ -334,7 +335,7 @@ if (!class_exists('ERE_Payment')) {
                     'sku' => 'Paid Listing',
                 );
             }
-            $jsonEncode = json_encode($payment);
+            $jsonEncode = wp_json_encode($payment);
             $json_response = $this->execute_paypal_request($url, $jsonEncode, $access_token);
             $payment_approval_url = $payment_execute_url = '';
             foreach ($json_response['links'] as $link) {
@@ -416,7 +417,7 @@ if (!class_exists('ERE_Payment')) {
                 'sku' => $package_name . ' ' . esc_html__('Payment Package', 'essential-real-estate'),
             );
 
-            $jsonEncode = json_encode($payment);
+            $jsonEncode = wp_json_encode($payment);
             $json_response = $this->execute_paypal_request($url, $jsonEncode, $access_token);
             $payment_approval_url = $payment_execute_url = '';
             foreach ($json_response['links'] as $link) {
@@ -755,7 +756,7 @@ if (!class_exists('ERE_Payment')) {
                     $payment_execute = array(
                         'payer_id' => $payerId
                     );
-                    $json = json_encode($payment_execute);
+                    $json = wp_json_encode($payment_execute);
                     $json_response = $this->execute_paypal_request($payment_execute_url, $json, $token);
                     delete_user_meta($user_id, ERE_METABOX_PREFIX . 'paypal_transfer');
                     if ($json_response['state'] == 'approved') {

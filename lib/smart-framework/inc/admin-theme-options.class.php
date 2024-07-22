@@ -553,7 +553,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 						<section>
 							<h5><?php esc_html_e( 'Export Options', 'g5-core' ); ?></h5>
 							<div class="gsf-theme-options-backup-export">
-								<textarea readonly><?php echo esc_textarea(base64_encode( json_encode( $options ) )); ?></textarea>
+								<textarea readonly><?php echo esc_textarea(base64_encode( wp_json_encode( $options ) )); ?></textarea>
 								<button type="button"
 								        class="button"><?php esc_html_e( 'Download Data File', 'g5-core' ); ?></button>
 							</div>
@@ -654,13 +654,13 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$options = get_option($this->getOptionPresetName($option_name, $current_preset));
 			header( 'Content-Description: File Transfer' );
 			header( 'Content-type: application/txt' );
-			header( 'Content-Disposition: attachment; filename="smart_framework_' . $option_name . '_backup_' . date( 'd-m-Y' ) . '.json"' );
+			header( 'Content-Disposition: attachment; filename="smart_framework_' . $option_name . '_backup_' . gmdate( 'd-m-Y' ) . '.json"' );
 			header( 'Content-Transfer-Encoding: binary' );
 			header( 'Expires: 0' );
 			header( 'Cache-Control: must-revalidate' );
 			header( 'Pragma: public' );
 
-			echo wp_kses_post(base64_encode(json_encode($options)));
+			echo wp_kses_post(base64_encode(wp_json_encode($options)));
 			die();
 		}
 
@@ -897,9 +897,6 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			}
 		}
 
-		public function saveDefaultOptions1($option_name, $preset_name = '') {
-
-		}
 
 		public function saveDefaultOptions($page, $preset_name = '') {
 			$default_options = array();

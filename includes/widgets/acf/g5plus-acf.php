@@ -11,6 +11,10 @@ if (!defined('ABSPATH')) {
 if (!class_exists('GF_Acf_Widget_Fields')) {
     class GF_Acf_Widget_Fields
     {
+        public $field = '';
+        public $extra = '';
+        public $value = '';
+        public $widget = '';
         function __construct($widget, $value)
         {
             $this->widget = $widget;

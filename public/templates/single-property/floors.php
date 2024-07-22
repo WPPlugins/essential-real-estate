@@ -1,15 +1,15 @@
 <?php
-/**
- * @var $property_floors
- */
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
+/**
+ * @var $property_floors
+ */
 ?>
 <div class="single-property-element property-floors-tab property-tab ere-tabs">
         <?php $index = 0; ?>
         <div class="ere-property-element">
-            <ul id="ere-floors-tabs" class="nav nav-tabs">
+            <ul data-tabcollapse id="ere-floors-tabs" class="nav nav-tabs">
                 <?php foreach ($property_floors as $floor): ?>
                     <?php
 	                    $nav_link_classes = array('nav-link');
@@ -35,14 +35,14 @@ if (!defined('ABSPATH')) {
                     if (is_array($get_image_src) && count($get_image_src) > 0) {
                         $image_src = $get_image_src[0];
                     }
-                    $floor_size = $floor[ERE_METABOX_PREFIX . 'floor_size'];
-                    $floor_size_postfix = $floor[ERE_METABOX_PREFIX . 'floor_size_postfix'];
-                    $floor_bathrooms = $floor[ERE_METABOX_PREFIX . 'floor_bathrooms'];
-                    $floor_price = $floor[ERE_METABOX_PREFIX . 'floor_price'];
-                    $floor_price_postfix = $floor[ERE_METABOX_PREFIX . 'floor_price_postfix'];
-                    $floor_bedrooms = $floor[ERE_METABOX_PREFIX . 'floor_bedrooms'];
-                    $floor_description = $floor[ERE_METABOX_PREFIX . 'floor_description'];
-                    $gallery_id = 'ere_floor-' . rand();
+                    $floor_size = $floor[ERE_METABOX_PREFIX . 'floor_size'] ?? '';
+                    $floor_size_postfix = $floor[ERE_METABOX_PREFIX . 'floor_size_postfix'] ?? '';
+                    $floor_bathrooms = $floor[ERE_METABOX_PREFIX . 'floor_bathrooms'] ?? '';
+                    $floor_price = $floor[ERE_METABOX_PREFIX . 'floor_price'] ?? '';
+                    $floor_price_postfix = $floor[ERE_METABOX_PREFIX . 'floor_price_postfix'] ?? '';
+                    $floor_bedrooms = $floor[ERE_METABOX_PREFIX . 'floor_bedrooms'] ?? '';
+                    $floor_description = $floor[ERE_METABOX_PREFIX . 'floor_description'] ?? '';
+                    $gallery_id = 'ere_floor-' . wp_rand();
 
 	                $tab_pane_classes = array('tab-pane fade');
 	                if ($index === 0) {
@@ -66,7 +66,7 @@ if (!defined('ABSPATH')) {
                                 <p><?php echo wp_kses_post($floor_description); ?></p>
                             </div>
                         <?php endif; ?>
-                        <ul class="list-2-col ere-property-list">
+                        <ul class="ere__list-2-col ere__list-bg-gray">
                             <?php if (isset($floor_size) && !empty($floor_size)): ?>
                                 <li>
                                     <strong><?php esc_html_e('Size', 'essential-real-estate'); ?></strong>

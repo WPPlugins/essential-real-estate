@@ -13,6 +13,7 @@ if (!is_user_logged_in()) {
     echo ere_get_template_html('global/access-denied.php', array('type' => 'not_login'));
     return;
 }
+
 $allow_submit = ere_allow_submit();
 if (!$allow_submit) {
     echo ere_get_template_html('global/access-denied.php', array('type' => 'not_allow_submit'));
@@ -52,9 +53,7 @@ if ($form == 'edit-property') {
 wp_enqueue_script('plupload');
 wp_enqueue_script('jquery-ui-sortable');
 wp_enqueue_script('jquery-geocomplete');
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property');
 wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_steps');
-wp_print_styles(ERE_PLUGIN_PREFIX . 'submit-property');
 ?>
 <section class="ere-property-multi-step">
     <?php

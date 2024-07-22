@@ -196,72 +196,51 @@ if ( ! class_exists( 'ERE_Admin_Invoice' ) ) {
 
 			if ( $typenow == $post_type ) {
 				//Invoice Status
-				$values = array(
-					'not_paid' => esc_html__( 'Not Paid', 'essential-real-estate' ),
-					'paid'     => esc_html__( 'Paid', 'essential-real-estate' ),
-				);
+                $values = array(
+                    '' => esc_html__('All Status', 'essential-real-estate'),
+                    'not_paid' => esc_html__('Not Paid', 'essential-real-estate'),
+                    'paid' => esc_html__('Paid', 'essential-real-estate'),
+                );
+                $current_v = isset( $_GET['invoice_status'] ) ? ere_clean( wp_unslash( $_GET['invoice_status'] ) ) : '';
 				?>
 				<select name="invoice_status">
-					<option value=""><?php echo esc_html__( 'All Status', 'essential-real-estate' ); ?></option>
-					<?php $current_v = isset( $_GET['invoice_status'] ) ? ere_clean( wp_unslash( $_GET['invoice_status'] ) ) : '';
-					foreach ( $values as $value => $label ) {
-						printf
-						(
-							'<option value="%s"%s>%s</option>',
-							$value,
-							$value == $current_v ? ' selected="selected"' : '',
-							$label
-						);
-					}
-					?>
+                    <?php foreach ($values as $k => $v): ?>
+                        <option <?php selected($k,$current_v) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_html($v)?></option>
+                    <?php endforeach; ?>
 				</select>
 				<?php
 				//Payment method
-				$values = array(
-					'Paypal'        => esc_html__( 'Paypal', 'essential-real-estate' ),
-					'Stripe'        => esc_html__( 'Stripe', 'essential-real-estate' ),
-					'Wire_Transfer' => esc_html__( 'Wire Transfer', 'essential-real-estate' ),
-					'Free_Package'  => esc_html__( 'Free Package', 'essential-real-estate' ),
-				);
+                $values = array(
+                    '' => esc_html__('All Payment Methods', 'essential-real-estate'),
+                    'Paypal' => esc_html__('Paypal', 'essential-real-estate'),
+                    'Stripe' => esc_html__('Stripe', 'essential-real-estate'),
+                    'Wire_Transfer' => esc_html__('Wire Transfer', 'essential-real-estate'),
+                    'Free_Package' => esc_html__('Free Package', 'essential-real-estate'),
+                );
+                $current_v = isset( $_GET['invoice_payment_method'] ) ? ere_clean( wp_unslash( $_GET['invoice_payment_method'] ) ) : '';
 				?>
 				<select name="invoice_payment_method">
-					<option value=""><?php echo esc_html__( 'All Payment Methods', 'essential-real-estate' ); ?></option>
-					<?php $current_v = isset( $_GET['invoice_payment_method'] ) ? ere_clean( wp_unslash( $_GET['invoice_payment_method'] ) ) : '';
-					foreach ( $values as $value => $label ) {
-						printf
-						(
-							'<option value="%s"%s>%s</option>',
-							$value,
-							$value == $current_v ? ' selected="selected"' : '',
-							$label
-						);
-					}
-					?>
+                    <?php foreach ($values as $k => $v): ?>
+                        <option <?php selected($k,$current_v) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_html($v)?></option>
+                    <?php endforeach; ?>
 				</select>
 				<?php
 				//Payment type
-				$values = array(
-					'Package'               => esc_html__( 'Package', 'essential-real-estate' ),
-					'Listing'               => esc_html__( 'Listing', 'essential-real-estate' ),
-					'Upgrade_To_Featured'   => esc_html__( 'Upgrade to Featured', 'essential-real-estate' ),
-					'Listing_With_Featured' => esc_html__( 'Listing with Featured', 'essential-real-estate' ),
-				);
+                $values = array(
+                    '' => esc_html__('All Payment Types', 'essential-real-estate'),
+                    'Package' => esc_html__('Package', 'essential-real-estate'),
+                    'Listing' => esc_html__('Listing', 'essential-real-estate'),
+                    'Upgrade_To_Featured' => esc_html__('Upgrade to Featured', 'essential-real-estate'),
+                    'Listing_With_Featured' => esc_html__('Listing with Featured', 'essential-real-estate'),
+                );
+                $current_v = isset( $_GET['invoice_payment_type'] ) ? ere_clean( wp_unslash( $_GET['invoice_payment_type'] ) ) : '';
 				?>
 				<select name="invoice_payment_type">
-					<option value=""><?php echo esc_html__( 'All Payment Types', 'essential-real-estate' ); ?></option>
-					<?php $current_v = isset( $_GET['invoice_payment_type'] ) ? ere_clean( wp_unslash( $_GET['invoice_payment_type'] ) ) : '';
-					foreach ( $values as $value => $label ) {
-						printf
-						(
-							'<option value="%s"%s>%s</option>',
-							$value,
-							$value == $current_v ? ' selected="selected"' : '',
-							$label
-						);
-					}
-					$invoice_user = isset( $_GET['invoice_user'] ) ? ere_clean( wp_unslash( $_GET['invoice_user'] ) ) : '';
-					?>
+                    <?php foreach ($values as $k => $v): ?>
+                        <option <?php selected($k,$current_v) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_html($v)?></option>
+                    <?php endforeach; ?>
 				</select>
+                <?php $invoice_user = isset( $_GET['invoice_user'] ) ? ere_clean( wp_unslash( $_GET['invoice_user'] ) ) : '';?>
 				<input type="text" placeholder="<?php echo esc_attr__( 'Buyer', 'essential-real-estate' ); ?>"
 				       name="invoice_user" value="<?php echo esc_attr( $invoice_user ); ?>">
 			<?php }

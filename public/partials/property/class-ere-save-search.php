@@ -46,7 +46,7 @@ if (!class_exists('ERE_Save_Search')) {
 
             $nonce = isset($_REQUEST['ere_save_search_ajax']) ? ere_clean(wp_unslash($_REQUEST['ere_save_search_ajax'])) : '';
             if( !wp_verify_nonce( $nonce, 'ere_save_search_nonce_field' ) ) {
-                echo json_encode(array(
+                echo wp_json_encode(array(
                     'success' => false,
                     'message' => esc_html__("Permission error!", 'essential-real-estate'),
                 ));
@@ -81,7 +81,7 @@ if (!class_exists('ERE_Save_Search')) {
                 )
             );
 
-            echo json_encode( array( 'success' => true, 'msg' => esc_html__('Save successfully', 'essential-real-estate') ) );
+            echo wp_json_encode( array( 'success' => true, 'msg' => esc_html__('Save successfully', 'essential-real-estate') ) );
             wp_die();
         }
         public function get_total_save_search(){

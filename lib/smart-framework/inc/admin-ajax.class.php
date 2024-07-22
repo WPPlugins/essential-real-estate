@@ -66,7 +66,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 					'label' => $post->post_title
 				);
 			}
-			echo json_encode($ret);
+			echo wp_json_encode($ret);
 			die();
 		}
 
@@ -148,7 +148,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 					'subsets'      => isset($font['subsets']) ? $font['subsets'] : array(),
 				);
 			}
-			echo json_encode(apply_filters('gsf_font_list', $fonts));
+			echo wp_json_encode(apply_filters('gsf_font_list', $fonts));
 			die();
 
 		}
@@ -156,7 +156,7 @@ if (!class_exists('GSF_Inc_Admin_Ajax')) {
 		public function getFontIcons() {
 			check_ajax_referer(GSF()->helper()->getNonceVerifyKey());
 
-			echo json_encode(GSF()->helper()->getFontIcons());
+			echo wp_json_encode(GSF()->helper()->getFontIcons());
 			die();
 		}
 	}

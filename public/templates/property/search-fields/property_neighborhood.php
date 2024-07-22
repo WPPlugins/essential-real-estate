@@ -1,15 +1,11 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 7/15/2017
- * Time: 11:20 PM
- * @var $css_class_field
- * @var $request_neighborhood
- */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+/**
+ * @var $css_class_field
+ */
+$request_neighborhood = isset($_GET['neighborhood']) ? ere_clean(wp_unslash($_GET['neighborhood']))  : '';
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <select name="neighborhood" class="ere-property-neighborhood-ajax search-field form-control" title="<?php esc_attr_e('Property Neighborhoods', 'essential-real-estate'); ?>" data-selected="<?php echo esc_attr($request_neighborhood); ?>" data-default-value="">

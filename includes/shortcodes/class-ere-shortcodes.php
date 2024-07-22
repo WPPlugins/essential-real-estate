@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 08/11/2016
- * Time: 10:30 SA
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -66,9 +60,10 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 				wp_enqueue_script( 'isotope' );
 			}
 
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-gallery' );
 			wp_enqueue_script( 'imageLoaded' );
 			wp_enqueue_script( ERE_PLUGIN_PREFIX . 'property_gallery' );
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel');
+
 
 			return ere_get_template_html( 'shortcodes/property-gallery/property-gallery.php', array( 'atts' => $atts ) );
 		}
@@ -81,8 +76,6 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_carousel_shortcode( $atts ) {
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-carousel' );
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property' );
 
 			return ere_get_template_html( 'shortcodes/property-carousel/property-carousel.php', array( 'atts' => $atts ) );
 		}
@@ -95,8 +88,7 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_slider_shortcode( $atts ) {
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-slider' );
-
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel');
 			return ere_get_template_html( 'shortcodes/property-slider/property-slider.php', array( 'atts' => $atts ) );
 		}
 
@@ -123,8 +115,6 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 				wp_enqueue_script( ERE_PLUGIN_PREFIX . 'search_js' );
 			}
 
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-search' );
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property' );
 
 			$enable_filter_location = ere_get_option( 'enable_filter_location', 0 );
 			if ( $enable_filter_location == 1 ) {
@@ -150,8 +140,6 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 
 
 			wp_enqueue_script( ERE_PLUGIN_PREFIX . 'search_map' );
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-search-map' );
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property' );
 
 			return ere_get_template_html( 'shortcodes/property-search-map/property-search-map.php', array( 'atts' => $atts ) );
 		}
@@ -171,7 +159,6 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 			}
 
 			wp_enqueue_script( ERE_PLUGIN_PREFIX . 'advanced_search_js' );
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-advanced-search' );
 
 			return ere_get_template_html( 'shortcodes/property-advanced-search/property-advanced-search.php', array( 'atts' => $atts ) );
 		}
@@ -184,6 +171,7 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_mini_search_shortcode( $atts ) {
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'mini_search_js');
 			return ere_get_template_html( 'shortcodes/property-mini-search/property-mini-search.php', array( 'atts' => $atts ) );
 		}
 
@@ -195,8 +183,6 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_featured_shortcode( $atts ) {
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property-featured' );
-			wp_enqueue_style( ERE_PLUGIN_PREFIX . 'property' );
 			wp_enqueue_script( ERE_PLUGIN_PREFIX . 'property_featured' );
 
 			return ere_get_template_html( 'shortcodes/property-featured/property-featured.php', array( 'atts' => $atts ) );
@@ -221,6 +207,7 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_shortcode( $atts ) {
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel');
 			return ere_get_template_html( 'shortcodes/property/property.php', array( 'atts' => $atts ) );
 		}
 

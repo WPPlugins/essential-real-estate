@@ -2268,18 +2268,18 @@ select {
 		text-align: right;
 	}
 }
-.ere-property-map .infoBox > img {
+#map-property-single .infoBox > img {
 	padding: 3px 0 0 3px;
 }
-.ere-property-map .item-thumb {
+#map-property-single .item-thumb {
 	float: right;
 	margin-left: 12px;
 	margin-right: 0;
 }
-.ere-property-map .item-thumb img {
+#map-property-single .item-thumb img {
 	float: right;
 }
-.ere-property-map .item-body .address-marker i {
+#map-property-single .item-body .address-marker i {
 	margin-left: 10px;
 	margin-right: 0;
 }

@@ -45,7 +45,7 @@ $author_vimeo_url     = isset( $current_author_meta[ ERE_METABOX_PREFIX . 'autho
 			}
 		}
 		?>
-		<div class="agent-avatar col-md-3 col-sm-12">
+		<div class="ere__single-agent-avatar agent-avatar col-lg-3">
 			<img width="<?php echo esc_attr( $width ) ?>"
 			     height="<?php echo esc_attr( $height ) ?>"
 			     src="<?php echo esc_url( $avatar_src ) ?>"
@@ -53,12 +53,12 @@ $author_vimeo_url     = isset( $current_author_meta[ ERE_METABOX_PREFIX . 'autho
 			     alt="<?php echo esc_attr( $author_name ) ?>"
 			     title="<?php echo esc_attr( $author_name ) ?>">
 		</div>
-		<div class="agent-content col-md-9 col-sm-12">
-			<div class="agent-content-top agent-title">
+		<div class="agent-content col-lg-9">
+			<div class="agent-content-top">
 				<?php if ( ! empty( $author_name ) ): ?>
-					<h2 class="agent-name"><?php echo esc_html( $author_name ) ?></h2>
+					<h2 class="ere__single-agent-title agent-title"><?php echo esc_html( $author_name ) ?></h2>
 				<?php endif; ?>
-				<div class="agent-social">
+				<div class="ere__single-agent-social agent-social">
 					<?php if ( ! empty( $author_facebook_url ) ): ?>
 						<a title="Facebook" href="<?php echo esc_url( $author_facebook_url ); ?>">
 							<i class="fa fa-facebook"></i>
@@ -101,7 +101,7 @@ $author_vimeo_url     = isset( $current_author_meta[ ERE_METABOX_PREFIX . 'autho
 					<?php endif; ?>
 				</div>
 				<?php if ( ! empty( $author_position ) ): ?>
-					<span class="fs-16 fw-medium"><?php echo esc_html( $author_position ) ?></span>
+					<span class="ere__single-agent-position agent-position fs-16 fw-medium"><?php echo esc_html( $author_position ) ?></span>
 				<?php endif; ?>
 			</div>
 			<div class="agent-contact agent-info">

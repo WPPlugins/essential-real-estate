@@ -438,7 +438,7 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 		 * @param $object
 		 */
 		public function invoice_payment_status( $object ) {
-			wp_nonce_field( plugin_basename( __FILE__ ), 'ere_invoice_nonce_field' );
+			wp_nonce_field(  'ere_invoice','ere_invoice_nonce' );
 			$payment_status = get_post_meta( $object->ID, ERE_METABOX_PREFIX . 'invoice_payment_status', true );
 			?>
 			<div class="ere_meta_control custom_sidebar_js">
@@ -482,9 +482,11 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 				return FALSE;
 			}
 
-			if ( ! isset( $_POST['ere_invoice_nonce_field'] ) || ! wp_verify_nonce( ere_clean( wp_unslash( $_POST['ere_invoice_nonce_field'] ) ), plugin_basename( __FILE__ ) ) ) {
+			if ( ! isset( $_POST['ere_invoice_nonce'] ) || ! wp_verify_nonce( ere_clean( wp_unslash( $_POST['ere_invoice_nonce'] ) ), 'ere_invoice' ) ) {
 				return false;
 			}
+
+
 			if ( $post->post_type == 'invoice' && isset( $_POST['ere'] ) ) {
 				$post_type = get_post_type_object( $post->post_type );
 				if ( ! current_user_can( $post_type->cap->edit_post, $post_id ) ) {
@@ -559,6 +561,10 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 			if ( (defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE) || is_int( wp_is_post_revision( $post ) ) || is_int( wp_is_post_autosave( $post ) ) ) {
 				return FALSE;
 			}
+
+            if ( ! isset( $_POST['ere_property_meta_nonce'] ) || ! wp_verify_nonce( ere_clean( wp_unslash( $_POST['ere_property_meta_nonce'] ) ), 'ere_property_meta' ) ) {
+                return false;
+            }
 
 			if ( ! is_admin() ) {
 				return false;
@@ -673,6 +679,7 @@ if ( ! class_exists( 'ERE_Admin_Setup_Metaboxes' ) ) {
 			?>
 			<div id="property-country-<?php echo esc_attr( $property_country ); ?>"
 			     class="selectdiv ere-property-select-meta-box-wrap">
+                <?php wp_nonce_field(  'ere_property_meta','ere_property_meta_nonce' ); ?>
 				<select id="ere[ere_property_country]" name="ere[ere_property_country]"
 				        class="widefat ere-property-country-ajax">
 					<?php

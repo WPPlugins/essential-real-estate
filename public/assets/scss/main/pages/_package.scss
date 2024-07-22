@@ -2,10 +2,14 @@
 {
 	&.active {
 		box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
-		border-color: #fb6a19;
-		> .panel-heading {
-			background-color: #fb6a19;
-			color: #ffffff;
+		border-color: var(--ere-color-accent);
+		> .card-header {
+			background-color: var(--ere-color-accent);
+			color: var(--ere-color-accent-foreground);
+			.card-title {
+				color: inherit;
+			}
+
 		}
 	}
 }
@@ -16,9 +20,4 @@
 	sup {
 		font-size: 60%;
 	}
-}
-
-
-.list-group {
-	padding-left: 0 !important;
 }

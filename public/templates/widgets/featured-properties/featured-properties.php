@@ -67,83 +67,38 @@ $args['meta_query'][] = array(
     'compare' => '=',
 );
 $data = new WP_Query($args);
-wp_print_styles(ERE_PLUGIN_PREFIX . 'property');
 
 $owl_attributes = array(
 	'items' => 1,
 	'dots' => true,
 	'nav' => false,
-	'autoplay' => true,
+	'autoplay' => false,
 	'loop' => true,
 	'responsive' => array()
 );
 ?>
-<div class="list-featured-properties" >
-    <div class="owl-carousel" data-plugin-options="<?php echo esc_attr(json_encode($owl_attributes)) ?>">
+<div class="list-featured-properties ere-property property-grid">
+    <div class="owl-carousel ere__owl-carousel" data-plugin-options="<?php echo esc_attr(wp_json_encode($owl_attributes)) ?>">
         <?php if ($data->have_posts()):
             while ($data->have_posts()): $data->the_post();
-                $attach_id = get_post_thumbnail_id();
-                $width = 370;
-                $height = 180;
-                $image_src = ere_image_resize_id($attach_id, $width, $height, true);
-                $no_image_src = ERE_PLUGIN_URL . 'public/assets/images/no-image.jpg';
-                $default_image = ere_get_option('default_property_image', '');
-                if ($default_image != '') {
-                    if (is_array($default_image) && $default_image['url'] != '') {
-                        $resize = ere_image_resize_url($default_image['url'], $width, $height, true);
-                        if ($resize != null && is_array($resize)) {
-                            $no_image_src = $resize['url'];
-                        }
-                    }
-                }
-                $property_link = get_the_permalink();
-                $property_id = get_the_ID();
-                $property_label = get_the_terms($property_id, 'property-label');
+                $image_size = apply_filters('ere_widget_featured_properties_image_size','370x180') ;
                 ?>
                 <div class="property-item">
                     <div class="property-inner">
-                        <div class="property-image">
-                            <img width="<?php echo esc_attr($width) ?>" height="<?php echo esc_attr($height) ?>"
-                                 src="<?php echo esc_url($image_src) ?>"
-                                 onerror="this.src = '<?php echo esc_url($no_image_src) ?>';"
-                                 alt="<?php the_title(); ?>"
-                                 title="<?php the_title(); ?>">
-
-                            <div class="property-action block-center">
-                                <div class="block-center-inner">
-                                    <?php
-                                    /**
-                                     * ere_property_action hook.
-                                     *
-                                     * @hooked property_social_share - 5
-                                     * @hooked property_favorite - 10
-                                     * @hooked property_compare - 15
-                                     */
-                                    do_action('ere_property_action'); ?>
-                                </div>
-                                <a class="property-link" href="<?php echo esc_url($property_link); ?>"
-                                   title="<?php the_title(); ?>"></a>
-                            </div>
-                            <?php if ($property_label): ?>
-                                <div class="property-label">
-                                    <?php foreach ($property_label as $label_item): ?>
-                                        <p class="label-item"><span><?php echo esc_html($label_item->name) ?></span>
-                                        </p>
-                                    <?php endforeach; ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
+                        <?php ere_template_loop_property_thumbnail(array(
+                            'image_size' => $image_size
+                        ));?>
                         <div class="property-item-content">
-	                        <?php ere_template_loop_property_title($property_id); ?>
-	                        <?php ere_template_loop_property_price($property_id); ?>
-	                        <?php ere_template_loop_property_location($property_id); ?>
+	                        <?php ere_template_loop_property_title(); ?>
+	                        <?php ere_template_loop_property_price(); ?>
+	                        <?php ere_template_loop_property_location(); ?>
                         </div>
                     </div>
                 </div>
                 <?php
             endwhile;
         else: ?>
-            <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
+            <?php ere_get_template('loop/content-none.php'); ?>
         <?php endif; ?>
     </div>
     <?php if(isset($instance['link']) && !empty($instance['link'])):?>

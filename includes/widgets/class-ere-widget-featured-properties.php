@@ -10,8 +10,8 @@ if ( ! class_exists( 'ERE_Widget_Featured_Properties' ) ) {
 		 * Constructor.
 		 */
 		public function __construct() {
-			$this->widget_cssclass    = 'ere_widget ere_widget_featured_properties ere-property';
-			$this->widget_description = esc_html__( "Display the Recent Properties.", 'essential-real-estate' );
+			$this->widget_cssclass    = 'ere_widget ere_widget_featured_properties';
+			$this->widget_description = esc_html__( "Display the Featured Properties.", 'essential-real-estate' );
 			$this->widget_id          = 'ere_widget_featured_properties';
 			$this->widget_name        = esc_html__( 'ERE Featured Properties', 'essential-real-estate' );
 			$this->settings           = array(

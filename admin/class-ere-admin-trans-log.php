@@ -156,14 +156,14 @@ if ( ! class_exists( 'ERE_Admin_Trans_Log' ) ) {
 
 			if ( $typenow == $post_type ) {
 				//Invoice Status
-				$values    = array(
-					'succeeded' => esc_html__( 'Succeeded', 'essential-real-estate' ),
-					'failed'    => esc_html__( 'Failed', 'essential-real-estate' ),
-				);
+                $values = array(
+                    '' => esc_html__('All Status', 'essential-real-estate'),
+                    'succeeded' => esc_html__('Succeeded', 'essential-real-estate'),
+                    'failed' => esc_html__('Failed', 'essential-real-estate'),
+                );
 				$current_v = isset( $_GET['trans_log_status'] ) ? ere_clean( wp_unslash( $_GET['trans_log_status'] ) ) : '';
 				?>
 				<select name="trans_log_status">
-					<option value=""><?php _e( 'All Status', 'essential-real-estate' ); ?></option>
 					<?php foreach ( $values as $k => $v ): ?>
 						<option value="<?php echo esc_attr( $k ) ?>" <?php selected( $k, $current_v ) ?>><?php echo esc_html( $v ) ?></option>
 					<?php endforeach; ?>
@@ -171,16 +171,16 @@ if ( ! class_exists( 'ERE_Admin_Trans_Log' ) ) {
 				</select>
 				<?php
 				//Payment method
-				$values    = array(
-					'Paypal'        => esc_html__( 'Paypal', 'essential-real-estate' ),
-					'Stripe'        => esc_html__( 'Stripe', 'essential-real-estate' ),
-					'Wire_Transfer' => esc_html__( 'Wire Transfer', 'essential-real-estate' ),
-					'Free_Package'  => esc_html__( 'Free Package', 'essential-real-estate' ),
-				);
+                $values = array(
+                    '' => esc_html__('All Payment Methods', 'essential-real-estate'),
+                    'Paypal' => esc_html__('Paypal', 'essential-real-estate'),
+                    'Stripe' => esc_html__('Stripe', 'essential-real-estate'),
+                    'Wire_Transfer' => esc_html__('Wire Transfer', 'essential-real-estate'),
+                    'Free_Package' => esc_html__('Free Package', 'essential-real-estate'),
+                );
 				$current_v = isset( $_GET['trans_log_payment_method'] ) ? ere_clean( wp_unslash( $_GET['trans_log_payment_method'] ) ) : '';
 				?>
 				<select name="trans_log_payment_method">
-					<option value=""><?php _e( 'All Payment Methods', 'essential-real-estate' ); ?></option>
 					<?php foreach ( $values as $k => $v ): ?>
 						<option value="<?php echo esc_attr( $k ) ?>" <?php selected( $k, $current_v ) ?>><?php echo esc_html( $v ) ?></option>
 					<?php endforeach; ?>
@@ -188,23 +188,24 @@ if ( ! class_exists( 'ERE_Admin_Trans_Log' ) ) {
 				</select>
 				<?php
 				//Payment type
-				$values    = array(
-					'Package'               => esc_html__( 'Package', 'essential-real-estate' ),
-					'Listing'               => esc_html__( 'Listing', 'essential-real-estate' ),
-					'Upgrade_To_Featured'   => esc_html__( 'Upgrade to Featured', 'essential-real-estate' ),
-					'Listing_With_Featured' => esc_html__( 'Listing with Featured', 'essential-real-estate' ),
-				);
+                $values = array(
+                    '' => esc_html__('All Payment Types', 'essential-real-estate'),
+                    'Package' => esc_html__('Package', 'essential-real-estate'),
+                    'Listing' => esc_html__('Listing', 'essential-real-estate'),
+                    'Upgrade_To_Featured' => esc_html__('Upgrade to Featured', 'essential-real-estate'),
+                    'Listing_With_Featured' => esc_html__('Listing with Featured', 'essential-real-estate'),
+                );
 				$current_v = isset( $_GET['trans_log_payment_type'] ) ? ere_clean( wp_unslash( $_GET['trans_log_payment_type'] ) ) : '';
 				?>
 				<select name="trans_log_payment_type">
-					<option value=""><?php _e( 'All Payment Types', 'essential-real-estate' ); ?></option>
 					<?php foreach ( $values as $k => $v ): ?>
 						<option value="<?php echo esc_attr( $k ) ?>" <?php selected( $k, $current_v ) ?>><?php echo esc_html( $v ) ?></option>
 					<?php endforeach; ?>
-					<?php
-					$trans_log_user = isset( $_GET['trans_log_user'] ) ? ere_clean( wp_unslash( $_GET['trans_log_user'] ) ) : '';
-					?>
+
 				</select>
+                <?php
+                $trans_log_user = isset( $_GET['trans_log_user'] ) ? ere_clean( wp_unslash( $_GET['trans_log_user'] ) ) : '';
+                ?>
 				<input type="text" placeholder="<?php esc_attr_e( 'Buyer', 'essential-real-estate' ); ?>"
 				       name="trans_log_user" value="<?php echo esc_attr( $trans_log_user ); ?>">
 			<?php }

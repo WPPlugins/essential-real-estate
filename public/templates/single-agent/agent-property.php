@@ -41,7 +41,7 @@ $total_property = $ere_property->get_total_properties_by_user( $agent_id, $agent
 
 ?>
 <?php if ( $total_property > 0 ): ?>
-	<div class="single-agent-element agent-properties">
+	<div class="single-agent-element agent-properties ere__single-agent-element ere__single-agent-property">
 		<div class="ere-heading">
 			<h2><?php esc_html_e( 'My properties', 'essential-real-estate' ); ?>
 				<sub>(<?php echo ere_get_format_number( $total_property ); ?>)</sub></h2>
