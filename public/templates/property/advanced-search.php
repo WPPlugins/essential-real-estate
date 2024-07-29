@@ -54,9 +54,8 @@ $property_item_class[] = 'ere-item-wrap';
 $_atts =  [
     'item_amount' => $custom_property_items_amount
 ];
-
-$enable_advanced_search_status_tab = ere_get_option( 'enable_advanced_search_status_tab', '1' );
-if (filter_var($enable_advanced_search_status_tab, FILTER_VALIDATE_BOOLEAN)) {
+$enable_advanced_search_form = ere_get_option( 'enable_advanced_search_form', '1' );
+if (filter_var($enable_advanced_search_form, FILTER_VALIDATE_BOOLEAN)) {
     $_atts['status'] = ere_get_property_status_default_value();
 }
 $args =  ere_get_property_query_args($_atts);

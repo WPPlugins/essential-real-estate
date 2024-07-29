@@ -167,7 +167,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
 	        $configs = &$args['args'];
 	        $meta_values = $this->getMetaValue($configs);
 	        GSF()->helper()->setFieldLayout(isset($configs['layout']) ? $configs['layout'] : 'inline');
-            wp_nonce_field('gsf_meta_box','gsf_meta_box');
 	        GSF()->helper()->renderFields($configs, $meta_values);
         }
 
@@ -177,9 +176,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
 		        return;
 	        }
 
-            if (!isset($_REQUEST['gsf_meta_box']) || !wp_verify_nonce(wp_unslash($_REQUEST['gsf_meta_box']),'gsf_meta_box')) {
-                return;
-            }
 
 	        // Dont' save meta boxes for revisions or autosaves.
 	        if ( (defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE) || is_int( wp_is_post_revision( $post_id ) ) || is_int( wp_is_post_autosave( $post_id ) ) ) {
@@ -250,14 +246,14 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
         private function isMetaPage($screen = null) {
             if ( ! ( $screen instanceof WP_Screen ) )
             {
-                $screen = GSF_Inc_Helper::getInstance()->get_current_screen();
+                $screen = get_current_screen();
             }
             return 'post' == $screen->base && in_array( $screen->post_type, $this->post_types );
         }
 
         private function getCurrentPostType() {
             $post_type = '';
-            $screen = GSF_Inc_Helper::getInstance()->get_current_screen();
+            $screen = get_current_screen();
             if ($screen != null) {
                 $post_type = $screen->post_type;
             }

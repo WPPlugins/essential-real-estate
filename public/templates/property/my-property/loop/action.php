@@ -25,9 +25,9 @@ $my_properties_page_link = ere_get_permalink('my_properties');
         $item_attributes['data-toggle'] = "tooltip";
         $item_attributes['data-placement'] = "bottom";
         $item_attributes['title'] = $v['tooltip'];
-        $item_attributes['class'] = sprintf("ere__btn-dashboard-action ere__btn-dashboard-action-%s",$k);
+        $item_attributes['class'] = sprintf("ere__btn-dashboard-action %s",$k);
         ?>
-        <li class="ere__loop-my-property-action-<?php echo esc_attr($k)?>">
+        <li class="<?php echo esc_attr($k)?>">
             <a <?php ere_render_html_attr($item_attributes) ?>><?php echo esc_html($v['label'])?></a>
         </li>
     <?php endforeach; ?>

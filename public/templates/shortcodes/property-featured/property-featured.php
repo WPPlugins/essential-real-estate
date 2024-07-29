@@ -32,10 +32,6 @@ extract(shortcode_atts(array(
 	'el_class' => ''
 ), $atts));
 
-if (!in_array($layout_style,array('property-cities-filter','property-list-two-columns','property-single-carousel','property-sync-carousel'))) {
-    $layout_style = 'property-cities-filter';
-}
-
 $wrapper_styles = array();
 $property_item_class = array();
 $property_content_class = array('property-content-wrap');
@@ -130,7 +126,6 @@ $args = ere_get_property_query_args($_atts);
 $args = apply_filters('ere_shortcodes_property_featured_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
-
 ere_get_template('shortcodes/property-featured/layout/' . $layout_style . '.php',
     array(
         'layout_style' => $layout_style,

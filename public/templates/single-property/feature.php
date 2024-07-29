@@ -22,7 +22,12 @@ $parents_items = array();
 $multi_level = false;
 
 $hide_empty_features = ere_get_option('hide_empty_features', 1);
-$parents = array();
+$map_feature = array();
+foreach ($all_features as $k =>  $v){
+    $map_feature[$v->term_id] = $v;
+}
+
+
 foreach ($all_features as $term) {
     if (0 == $term->parent) {
         if (!isset($parents_items[$term->term_id])) {
@@ -33,26 +38,18 @@ foreach ($all_features as $term) {
         }
     } else {
         $multi_level = true;
-        $parents[$term->term_id] = $term->parent;
+        if (!isset($parents_items[$term->parent])) {
+            $parents_items[$term->parent] = array(
+                'term' => $map_feature[$term->parent],
+                'child' => array()
+            );
+        }
+        $parents_items[$term->parent]['child'][] = $term;
     }
+
 };
-
-foreach ($parents as $k => $v) {
-	$parent_id = $v;
-	while (isset($parents[$parent_id])) {
-		$parents[$k] = $parents[$parent_id];
-		$parent_id = $parents[$parent_id];
-	}
-}
-
-foreach ($all_features as $term) {
-    if (0 != $term->parent) {
-        $parent_id = $parents[$term->term_id];
-        $parents_items[$parent_id]['child'][] = $term;
-    }
-}
-
 $property_archive_link = get_post_type_archive_link('property');
+
 
 $wrapper_classes = array(
     'single-property-element',
@@ -99,6 +96,10 @@ $wrapper_class = join(' ', apply_filters('ere_single_property_feature_wrapper_cl
                         <?php endforeach; ?>
                     </div>
                     <?php $child_content = ob_get_clean(); ?>
+
+                    <?php if ($found_child) {
+                        echo ob_get_clean();
+                    } ?>
                 <?php endif; ?>
 
                 <?php ob_start(); ?>

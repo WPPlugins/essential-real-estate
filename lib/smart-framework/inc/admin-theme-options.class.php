@@ -278,14 +278,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function makeDefaultOption() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
             $page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
@@ -294,6 +287,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$option_name = $configs['option_name'];
@@ -320,7 +314,8 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			 */
 			do_action("gsf_after_change_options/{$option_name}", $options, '');
 
-            wp_send_json_success(esc_html__('Make default option success!', 'smart-framework'));
+			echo 1;
+			die();
 		}
 
 		/**
@@ -391,14 +386,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		}
 
 		public function createPresetOptions() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
@@ -410,6 +398,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$enable_preset = isset($configs['preset']) ? $configs['preset'] : false;
@@ -423,7 +412,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$this->current_section = $current_section_id;
 
 			if (!$enable_preset) {
-                wp_send_json_error(__('Preset is disabled', 'smart-framework'));
+				die();
 			}
 
 			$theme = wp_get_theme();
@@ -457,7 +446,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				$configs['option_name'] = $this->getOptionPresetName($option_name, $new_preset_name);
 			}
 
-            ob_start();
+
 			GSF()->helper()->setFieldLayout(isset($configs['layout']) ? $configs['layout'] : 'inline');
 			GSF()->helper()->getTemplate('admin/templates/theme-options-start',
 				array(
@@ -475,19 +464,11 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			GSF()->helper()->getTemplate('admin/templates/theme-options-end', array(
 				'is_exists_section' => isset($configs['section'])
 			));
-            $data =  ob_get_clean();
-            wp_send_json_success($data);
+			die();
 		}
 
 		public function ajaxThemeOption() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
@@ -497,6 +478,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$current_section_id = isset($_POST['_current_section']) ? GSF()->helper()->sanitize_text($_POST['_current_section']) : '';
@@ -517,7 +499,6 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 				$configs['page_title'] = $option_keys[$current_preset];
 				$configs['option_name'] = $this->getOptionPresetName($option_name, $current_preset);
 			}
-            ob_start();
 			GSF()->helper()->setFieldLayout(isset($configs['layout']) ? $configs['layout'] : 'inline');
 			GSF()->helper()->getTemplate('admin/templates/theme-options-start',
 				array(
@@ -535,8 +516,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			GSF()->helper()->getTemplate('admin/templates/theme-options-end', array(
 				'is_exists_section' => isset($configs['section'])
 			));
-            $data = ob_get_clean();
-            wp_send_json_success($data);
+			die();
 		}
 
 		public function importPopup() {
@@ -589,14 +569,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		 * Save Options
 		 */
 		public function saveOptions() {
-            if (
-                empty($_POST['_wpnonce']) ||
-                ! wp_verify_nonce($_POST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+            check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
@@ -605,16 +578,16 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
             $capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 
-            if ( ! current_user_can($capability) ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+            if (!current_user_can($capability)) {
+				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+                die();
+			}
 
 			$option_name = $configs['option_name'];
 			$current_section = isset($_POST['_current_section']) ? GSF()->helper()->sanitize_text($_POST['_current_section']) : '';
 
 			$config_keys = GSF()->helper()->getConfigKeys($configs, $current_section);
+			$field_default = GSF()->helper()->getConfigDefault($configs);
 			$config_options = array();
 			foreach ($config_keys as $meta_id => $field_meta) {
 				$field_type = isset($field_meta['type']) ? $field_meta['type'] : 'text';
@@ -664,13 +637,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 		 * Export theme options
 		 */
 		public function exportThemeOption() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-
-                wp_die(__('Access denied', 'smart-framework'), 403);
-            }
+            check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_GET['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_GET['_current_preset']);
@@ -678,7 +645,8 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
-                wp_die(__('Access denied', 'smart-framework'), 403);
+				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$option_name = $configs['option_name'];
@@ -693,21 +661,14 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			header( 'Pragma: public' );
 
 			echo wp_kses_post(base64_encode(wp_json_encode($options)));
-			wp_die();
+			die();
 		}
 
 		/**
 		 * Import Options
 		 */
 		public function importThemeOptions() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
@@ -716,23 +677,20 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$option_name = $configs['option_name'];
 
 			if (!isset($_POST['backup_data'])) {
-                wp_send_json_error(
-                    esc_html__('No import data', 'smart-framework')
-                );
+				return;
 			}
 
 			$backup_data = GSF()->helper()->sanitize_text($_POST['backup_data']);
 
 			$backup = json_decode(base64_decode($backup_data), true);
 			if (($backup == null) || !is_array($backup)) {
-                wp_send_json_error(
-                    esc_html__('Invalid import format', 'smart-framework')
-                );
+				return;
 			}
 
 			$options = get_option($this->getOptionPresetName($option_name, $current_preset));
@@ -769,20 +727,12 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			 */
 			do_action("gsf_after_change_options/{$option_name}", $options, $current_preset);
 
-            wp_send_json_success(
-                esc_html__('Import options done', 'smart-framework')
-            );
+			echo 1;
+			die();
 		}
 
 		public function resetThemeOptions() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = isset($_POST['_current_preset']) ?  GSF()->helper()->sanitize_text($_POST['_current_preset']) : '';
@@ -791,6 +741,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$option_name = $configs['option_name'];
@@ -819,19 +770,13 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			 */
 			do_action("gsf_after_change_options/{$option_name}", $options, $current_preset);
 
-            wp_send_json_success(__('Theme options reset successfully', 'smart-framework'));
+			echo 1;
+			die();
 
 		}
 
 		public function resetSectionOptions() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = isset($_POST['_current_preset']) ? GSF()->helper()->sanitize_text($_POST['_current_preset']) : '';
@@ -840,13 +785,14 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$option_name = $configs['option_name'];
 			$section = GSF()->helper()->sanitize_text($_POST['section']);
-            if ( empty($page) || empty($section) ) {
-                wp_send_json_error(__('Invalid request data', 'smart-framework'));
-            }
+			if (empty($section)) {
+				return;
+			}
 
 			$option_default = GSF()->helper()->getConfigDefault($configs, $section);
 
@@ -878,17 +824,11 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			 */
 			do_action("gsf_after_change_options/{$option_name}", $options, $current_preset);
 
-            wp_send_json_success(__('Section reset successfully', 'smart-framework'));
+			echo 1;
+			die();
 		}
 		public function deletePreset() {
-            if (
-                empty($_REQUEST['_wpnonce']) ||
-                ! wp_verify_nonce($_REQUEST['_wpnonce'], 'gsf_theme_options_management')
-            ) {
-                wp_send_json_error(
-                    esc_html__('Access Deny!', 'smart-framework')
-                );
-            }
+			check_ajax_referer('gsf_theme_options_management');
 
 			$page = GSF()->helper()->sanitize_text($_POST['_current_page']);
 			$current_preset = GSF()->helper()->sanitize_text($_POST['_current_preset']);
@@ -897,6 +837,7 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			$capability = isset($configs['permission']) ? $configs['permission'] : 'manage_options';
 			if (!current_user_can($capability)) {
 				wp_send_json_error(esc_html__('Access Deny!', 'smart-framework'));
+				die();
 			}
 
 			$option_name = $configs['option_name'];
@@ -914,7 +855,8 @@ if (!class_exists('GSF_Inc_Admin_Theme_Options')) {
 			 */
 			do_action('gsf_after_delete_preset', $option_name, $current_preset);
 
-            wp_send_json_success(__('Preset deleted successfully', 'smart-framework'));
+			echo 1;
+			die();
 		}
 
 		private function enqueueOptionsAssets(&$configs) {

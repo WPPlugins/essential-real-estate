@@ -27,7 +27,7 @@ $status = array(
             }
             $item_count = ERE_Property::getInstance()->get_total_my_properties($k);
         ?>
-        <li class="ere__my-property-filter-<?php echo esc_attr($item_class)?>">
+        <li class="<?php echo esc_attr($item_class)?>">
             <a href="<?php echo esc_url($item_link)?>" title="<?php echo esc_attr($v)?>"><?php echo esc_html(sprintf('%s (%d)',$v,$item_count)) ?></a>
         </li>
     <?php endforeach; ?>

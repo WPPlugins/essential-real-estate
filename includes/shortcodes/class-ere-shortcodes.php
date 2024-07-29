@@ -108,9 +108,18 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 			}
 
 			if ( $map_search_enable == 'true' ) {
+				wp_enqueue_script( 'google-map' );
+				wp_enqueue_script( 'markerclusterer' );
 				wp_enqueue_script( ERE_PLUGIN_PREFIX . 'search_js_map' );
 			} else {
 				wp_enqueue_script( ERE_PLUGIN_PREFIX . 'search_js' );
+			}
+
+
+			$enable_filter_location = ere_get_option( 'enable_filter_location', 0 );
+			if ( $enable_filter_location == 1 ) {
+				wp_enqueue_style( 'select2_css' );
+				wp_enqueue_script( 'select2_js' );
 			}
 
 			return ere_get_template_html( 'shortcodes/property-search/property-search.php', array( 'atts' => $atts ) );
@@ -124,7 +133,14 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_search_map_shortcode( $atts ) {
+			wp_enqueue_script( 'google-map' );
+			wp_enqueue_script( 'markerclusterer' );
+			wp_enqueue_style( 'select2_css' );
+			wp_enqueue_script( 'select2_js' );
+
+
 			wp_enqueue_script( ERE_PLUGIN_PREFIX . 'search_map' );
+
 			return ere_get_template_html( 'shortcodes/property-search-map/property-search-map.php', array( 'atts' => $atts ) );
 		}
 
@@ -136,7 +152,14 @@ if ( ! class_exists( 'ERE_Shortcode' ) ) {
 		 * @return string
 		 */
 		public function property_advanced_search_shortcode( $atts ) {
+			$enable_filter_location = ere_get_option( 'enable_filter_location', 0 );
+			if ( $enable_filter_location == 1 ) {
+				wp_enqueue_style( 'select2_css' );
+				wp_enqueue_script( 'select2_js' );
+			}
+
 			wp_enqueue_script( ERE_PLUGIN_PREFIX . 'advanced_search_js' );
+
 			return ere_get_template_html( 'shortcodes/property-advanced-search/property-advanced-search.php', array( 'atts' => $atts ) );
 		}
 

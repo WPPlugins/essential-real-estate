@@ -4,12 +4,6 @@
   height: var(--ere-map-height);
 }
 
-.ere__map-canvas {
-  .gm-svpc img {
-    max-width: unset;
-  }
-}
-
 .ere__map-popup {
   background: #fff;
   @include box_shadow(0 0 8px rgba(0, 0, 0, .53));
