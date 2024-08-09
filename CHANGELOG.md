@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.3 - August 09, 2024
+* Fix: issue template single property feature
+
 ### 5.0.2 - August 09, 2024
 * Fix error template single property feature
 
