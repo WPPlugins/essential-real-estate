@@ -167,7 +167,7 @@ if (!class_exists('ERE_Public')) {
             );
             wp_localize_script(ERE_PLUGIN_PREFIX . 'profile', 'ere_profile_vars', $user_profile_data);
             //Property
-            wp_register_script(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property' . $min_suffix . '.js', array('jquery', 'plupload', 'jquery-ui-sortable', 'jquery-validate', 'jquery-geocomplete'), ERE_PLUGIN_VER, true);
+            wp_register_script(ERE_PLUGIN_PREFIX . 'property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-property' . $min_suffix . '.js', array('jquery', 'plupload', 'jquery-ui-sortable', 'jquery-validate', 'jquery-geocomplete','select2_js'), ERE_PLUGIN_VER, true);
 
             $googlemap_zoom_level = ere_get_option('googlemap_zoom_level', '12');
             $google_map_style = ere_get_option('googlemap_style', '');

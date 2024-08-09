@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.2 - August 09, 2024
+* Fix error template single property feature
+
 ### 5.0.1 - July 29, 2024
 * Fix: Update ere customer role
 

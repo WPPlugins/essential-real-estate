@@ -430,7 +430,6 @@ function ere_get_format_number($number,$decimals = 0)
 if (!function_exists('ere_image_resize_url')) {
     function ere_image_resize_url($url, $width = NULL, $height = NULL, $crop = true, $retina = false)
     {
-
         global $wpdb;
 
         if (empty($url))
@@ -453,9 +452,11 @@ if (!function_exists('ere_image_resize_url')) {
 
         // Get the image file path
         $file_path = wp_parse_url($url);
+
         $file_path = sanitize_text_field($_SERVER['DOCUMENT_ROOT']) . $file_path['path'];
         $wp_upload_folder = wp_upload_dir();
         $wp_upload_folder = $wp_upload_folder['basedir'];
+
         $file_path = explode('/uploads/', $file_path);
         if (is_array($file_path)) {
             if (count($file_path) > 1) {
@@ -470,8 +471,7 @@ if (!function_exists('ere_image_resize_url')) {
         // Check for Multisite
         if (is_multisite()) {
             global $blog_id;
-            $blog_details = get_blog_details($blog_id);
-            $file_path = str_replace($blog_details->path . 'files/', '/wp-content/blogs.dir/' . $blog_id . '/files/', $file_path);
+            $file_path = str_replace("/sites/{$blog_id}/sites/{$blog_id}/", "/sites/{$blog_id}/", $file_path);
         }
 
         // Destination width and height variables
@@ -491,8 +491,6 @@ if (!function_exists('ere_image_resize_url')) {
             return new WP_Error('bmp_mime_type', esc_html__('Image is BMP. Please use either JPG or PNG.', 'essential-real-estate'), $url);
         }
 
-        // Suffix applied to filename
-        $suffix = "{$dest_width}x{$dest_height}";
 
 	    $file_name = "{$name}-{$suffix}.{$ext}";
 	    $file_name = sanitize_file_name($file_name);
