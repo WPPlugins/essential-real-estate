@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.4 - August 21, 2024
+* Fix: issue don't display action hidden in page my-property
+
 ### 5.0.3 - August 09, 2024
 * Fix: issue template single property feature
 
