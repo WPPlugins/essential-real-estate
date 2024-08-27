@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.5 - August 27, 2024
+* Remove link author property
+
 ### 5.0.4 - August 21, 2024
 * Fix: issue don't display action hidden in page my-property
 

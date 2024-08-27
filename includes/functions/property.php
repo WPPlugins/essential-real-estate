@@ -390,13 +390,10 @@ function ere_get_agent_info_of_property($property_id) {
         } else {
             $agent_name = $user_info->first_name . ' ' . $user_info->last_name;
         }
-
-        $author_agent_id = get_the_author_meta( ERE_METABOX_PREFIX . 'author_agent_id', $user_id );
-        $agent_status    = get_post_status( $author_agent_id );
-        if ( $agent_status == 'publish' ) {
+        if ( !empty($author_agent_id) && (get_post_status( $author_agent_id ) == 'publish') ) {
             $agent_link = get_the_permalink( $author_agent_id );
         } else {
-            $agent_link = get_author_posts_url( $user_id );
+            $agent_link = '#';
         }
 
     } elseif ( $agent_display_option == 'other_info' ) {
@@ -472,15 +469,14 @@ function ere_get_agent_contact_info_of_property($property_id) {
         }
 
         $author_agent_id = get_the_author_meta( ERE_METABOX_PREFIX . 'author_agent_id', $user_id );
-        $agent_status    = get_post_status( $author_agent_id );
-        if ($agent_status == 'publish') {
+        if (!empty($author_agent_id) && (get_post_status( $author_agent_id ) == 'publish') ) {
             $agent_position = esc_html__( 'Property Agent', 'essential-real-estate' );
             $agent_type = esc_html__( 'Agent', 'essential-real-estate' );
             $agent_link = get_the_permalink($author_agent_id);
         } else {
             $agent_position = esc_html__( 'Property Seller', 'essential-real-estate' );
             $agent_type = esc_html__( 'Seller', 'essential-real-estate' );
-            $agent_link = get_author_posts_url($user_id);
+            $agent_link = '#';
         }
 
         $email = $user_info->user_email;
