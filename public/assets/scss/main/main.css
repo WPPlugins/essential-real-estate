@@ -1063,6 +1063,10 @@
   height: var(--ere-map-height);
 }
 
+.ere__map-canvas .gm-svpc img {
+  max-width: unset;
+}
+
 .ere__map-popup {
   background: #fff;
   -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.53);
@@ -1288,15 +1292,6 @@ span.total-properties, .ere-dashboard-logout i, .attachment-file-type, .walk-sco
 }
 .form-search-wrap.form-search-wrap .other-features-list h4 {
   color: var(--ere-color-heading);
-}
-.form-search-wrap.form-search-wrap .search-advanced-info,
-.form-search-wrap.form-search-wrap .other-features-list {
-  clear: both;
-  display: none;
-}
-.form-search-wrap.form-search-wrap .search-advanced-info.ere-display-block,
-.form-search-wrap.form-search-wrap .other-features-list.ere-display-block {
-  display: block;
 }
 .form-search-wrap.form-search-wrap .submit-search-form {
   text-align: right;

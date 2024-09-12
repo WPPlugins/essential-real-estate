@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.6 - September 12, 2024
+* Update shortcode search map
+
 ### 5.0.5 - August 27, 2024
 * Remove link author property
 

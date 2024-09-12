@@ -161,9 +161,17 @@ if ( ! class_exists( 'ERE_Query' ) ) {
 					$keyword_tax_query = $this->get_tax_query_keyword( $keyword );
 				} else {
 					$this->_query_args['s'] = $keyword;
+                    $this->set_parameter( wp_kses_post(sprintf( __( 'Keyword: <strong>%s</strong>', 'essential-real-estate' ), $keyword )));
 				}
 
 			}
+
+            $title = isset($_REQUEST['title']) ? ere_clean(wp_unslash($_REQUEST['title']))  : $this->_atts['title'];
+            if (!empty($title)) {
+                $this->_query_args['s'] = $title;
+                /* translators: %s: parameter address */
+                $this->set_parameter( wp_kses_post(sprintf( __( 'Title: <strong>%s</strong>', 'essential-real-estate' ), $title )));
+            }
 
 			$_meta_query = $this->_query_args['meta_query'] ?? '';
 			$this->_query_args['meta_query'] = array(
