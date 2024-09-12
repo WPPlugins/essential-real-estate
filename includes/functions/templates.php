@@ -873,11 +873,12 @@ function ere_template_property_advanced_search_form($parameters,$search_query) {
         return;
     }
 
+    $enable_advanced_search_status_tab = ere_get_option( 'enable_advanced_search_status_tab', '1' );
     $property_price_field_layout = ere_get_option( 'advanced_search_price_field_layout', '0' );
     $property_size_field_layout  = ere_get_option( 'advanced_search_size_field_layout', '0' );
     $property_land_field_layout  = ere_get_option( 'advanced_search_land_field_layout', '0' );
     $shortcode_attr = array(
-        'layout'                   => "tab",
+        'layout'                   =>  "tab",
         'column'                   => 3,
         'color_scheme'             => "color-dark",
         'status_enable'            => "true",
@@ -908,6 +909,9 @@ function ere_template_property_advanced_search_form($parameters,$search_query) {
         $shortcode_attr["{$k}_enable"] = "true";
     }
     $enable_saved_search = ere_get_option('enable_saved_search', 1);
+    if (!filter_var($enable_advanced_search_status_tab, FILTER_VALIDATE_BOOLEAN)) {
+        $shortcode_attr['layout'] = '';
+    }
     ere_get_template('property/advanced-search-form.php', array(
         'atts' => $shortcode_attr,
         'enable_saved_search' => $enable_saved_search,

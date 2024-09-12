@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.7 - September 12, 2024
+* Add option enable/disable status tab in advanced search form
+
 ### 5.0.6 - September 12, 2024
 * Update shortcode search map
 

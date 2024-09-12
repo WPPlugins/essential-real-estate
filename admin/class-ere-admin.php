@@ -2929,6 +2929,16 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 									),
 									'default' => '1',
 								),
+                                array(
+                                    'id'      => 'enable_advanced_search_status_tab',
+                                    'title'   => esc_html__( 'Enable Status Tab', 'essential-real-estate' ),
+                                    'type'    => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__( 'Enabled', 'essential-real-estate' ),
+                                        '0' => esc_html__( 'Disabled', 'essential-real-estate' ),
+                                    ),
+                                    'default' => '1',
+                                ),
 								array(
 									'id'       => 'advanced_search_price_field_layout',
 									'title'    => esc_html__( 'Property Price Field Layout', 'essential-real-estate' ),
