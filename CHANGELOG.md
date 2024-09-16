@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.0.8 - September 16, 2024
+* Fix enqueue js select2 in shortcode property search map
+
 ### 5.0.7 - September 12, 2024
 * Add option enable/disable status tab in advanced search form
 

@@ -14,8 +14,6 @@ $default_country = ere_get_option('default_country', 'US');
 $default_city = ere_get_option('default_city', '');
 $googlemap_coordinate_default = ere_get_option('googlemap_coordinate_default', '-33.868419,151.193245');
 list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlemap_coordinate_default,',')) ? explode( ',', $googlemap_coordinate_default ) : array('', '');
-wp_enqueue_style( 'select2_css');
-wp_enqueue_script('select2_js');
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
@@ -23,8 +21,6 @@ wp_enqueue_script('select2_js');
     </div>
     <div class="property-fields property-location">
         <div class="row">
-
-
         <?php if (!in_array("property_map_address", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
