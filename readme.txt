@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 6.6.2
-Stable tag: 5.2.1
+Stable tag: 5.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,9 +87,9 @@ Yes! it's always will be free.
 == Screenshots ==
 
 1. Essential Real Esate Options: all features of plugin, where user can use to setting.
-2. Add New Property screen shot on backend
+2. Add New Property screenshot on backend
 3. Manage Agents: display how to manage Agents on backend
-4. Approve Property: screen shot show how to approved a Property(when setting need Approved mode) on backend
+4. Approve Property: screenshot show how to approved a Property(when setting need Approved mode) on backend
 5. Invoice for print when user payment
 6. Add new Property on frontend
 7. User management features on frontend
@@ -98,6 +98,11 @@ Yes! it's always will be free.
 10. Listing properties with features on frontend
 
 == Changelog ==
+= 5.2.2 =
+* Fix widget ERE Listing Property Taxonomy
+* Fix vulnerable to Local File Inclusion
+
+
 = 5.2.1 =
 * Fix vulnerable to Local File Inclusion
 
