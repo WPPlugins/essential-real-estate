@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.2.3 - January 27, 2026
+* Fix font management
+
 ### 5.2.2 - July 02, 2025
 * Fix widget ERE Listing Property Taxonomy
 * Fix vulnerable to Local File Inclusion
