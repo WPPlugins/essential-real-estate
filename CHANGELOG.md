@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.2.4 - January 28, 2026
+* Fix authorization to authenticated in plugin option
+
 ### 5.2.3 - January 27, 2026
 * Fix font management
 
