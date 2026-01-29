@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.2.5 - January 29, 2026
+* Fix missing icon wishlist
+
 ### 5.2.4 - January 28, 2026
 * Fix authorization to authenticated in plugin option
 
