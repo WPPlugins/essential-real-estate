@@ -1,5 +1,8 @@
 Changelog
 =========
+### 5.2.6 - February 03, 2026
+* Fix shortcode compare
+
 ### 5.2.5 - January 29, 2026
 * Fix missing icon wishlist
 
