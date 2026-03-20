@@ -770,9 +770,8 @@
                         $('.ere_image_360_url').val(response.full_image);
                         $('.ere_image_360_id').val(response.attachment_id);
                         var plugin_url = $('#ere_property_image_360_view').attr('data-plugin-url');
-                        var _iframe = $('<iframe width="100%" height="200" scrolling="no" allowfullscreen></iframe>')
-                            .attr('src', plugin_url + 'public/assets/packages/vr-view/index.html?image=' + encodeURIComponent(response.full_image));
-                        $('#ere_property_image_360_view').empty().append(_iframe);
+                        var _iframe = '<iframe width="100%" height="200" scrolling="no" allowfullscreen src="' + plugin_url + 'public/assets/packages/vr-view/index.html?image=' + response.full_image + '"></iframe>';
+                        $('#ere_property_image_360_view').html(_iframe);
                     }
                 });
             };

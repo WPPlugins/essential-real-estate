@@ -13,7 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @var $facebook
  * @var $twitter
  * @var $linkedin
- * @var $tiktok
  * @var $pinterest
  * @var $instagram
  * @var $skype
@@ -26,7 +25,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @var $desc
  * @var $user_id
  * @var $agent_id
- * @var $property_id
  */
 $wrapper_classes = array(
     'single-property-element',
@@ -77,7 +75,7 @@ $contact_forms_class = join(' ', $contact_forms_classes);
                         <?php endif; ?>
                         <?php if (!empty($twitter)): ?>
                             <a title="<?php echo esc_attr__('Twitter','essential-real-estate'); ?>" href="<?php echo esc_url( $twitter ); ?>">
-                                <i class="fa-brands fa-x-twitter"></i>
+                                <i class="fa fa-twitter"></i>
                             </a>
                         <?php endif; ?>
                         <?php if (!empty($skype)): ?>
@@ -88,11 +86,6 @@ $contact_forms_class = join(' ', $contact_forms_classes);
                         <?php if (!empty($linkedin)): ?>
                             <a title="<?php echo esc_attr__('Linkedin','essential-real-estate'); ?>" href="<?php echo esc_url( $linkedin ); ?>">
                                 <i class="fa fa-linkedin"></i>
-                            </a>
-                        <?php endif; ?>
-                        <?php if (!empty($tiktok)): ?>
-                            <a title="<?php echo esc_attr__('Tiktok','essential-real-estate'); ?>" href="<?php echo esc_url( $tiktok ); ?>">
-                                <i class="fa-brands fa-tiktok"></i>
                             </a>
                         <?php endif; ?>
                         <?php if (!empty($pinterest)): ?>
@@ -230,8 +223,8 @@ $contact_forms_class = join(' ', $contact_forms_classes);
                         </div>
                     </div>
                     <input type="hidden" name="action" id="contact_agent_with_property_url_action" value="ere_contact_agent_ajax">
-                    <input type="hidden" name="contact_type" value="property">
-                    <input type="hidden" name="contact_id" value="<?php echo esc_attr( isset( $property_id ) ? $property_id : get_the_ID() ); ?>">
+                    <input type="hidden" name="target_email" value="<?php echo esc_attr( $email ); ?>">
+                    <input type="hidden" name="property_url" value="<?php echo esc_url(get_permalink()) ; ?>">
                     <?php wp_nonce_field('ere_contact_agent_ajax_nonce', 'ere_security_contact_agent'); ?>
                 </form>
             </div>
