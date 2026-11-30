@@ -1,15 +1,12 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 7/15/2017
- * Time: 11:20 PM
- * @var $css_class_field
- * @var $request_address
- */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+/**
+ * @var $css_class_field
+ * @var $request_address
+ */
+$request_address = isset($_GET['address']) ? ere_clean(wp_unslash($_GET['address'] )) : '';
 ?>
 <div class="<?php echo esc_attr($css_class_field); ?> form-group">
     <input type="text" class="ere-location form-control search-field" data-default-value=""

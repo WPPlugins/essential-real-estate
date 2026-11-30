@@ -2,7 +2,27 @@
 /**
  * @var $custom_property_image_size
  * @var $property_item_class
+ * @var $property_image_class
+ * @var $property_item_content_class
  */
+
+if (!isset($property_item_class)) {
+    $property_item_class = array();
+}
+
+if (!isset($property_image_class)) {
+	$property_image_class = array();
+}
+
+if (!isset($property_item_content_class)) {
+	$property_item_content_class = array();
+}
+
+if (!isset($custom_property_image_size)) {
+    $custom_property_image_size = ere_get_option( 'archive_property_image_size', ere_get_loop_property_image_size_default() );
+}
+
+
 /**
  * ere_before_loop_property hook.
  */
@@ -15,7 +35,7 @@ do_action( 'ere_before_loop_property' );
  *
  * @hooked loop_property - 10
  */
-do_action( 'ere_loop_property', $property_item_class, $custom_property_image_size);
+do_action( 'ere_loop_property', $property_item_class, $custom_property_image_size, $property_image_class , $property_item_content_class);
 /**
  * ere_after_loop_property hook.
  */

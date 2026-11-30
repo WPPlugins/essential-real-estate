@@ -68,8 +68,8 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'type' => 'select',
                         'multiple'=>true,
                         'title' => esc_html__('Select Features:', 'essential-real-estate'),
-                        'options' => $this->get_all_taxonomies('property-features'),
-                        'require' => array('element' => 'taxonomy', 'compare'=>'=','value' => array('features'))
+                        'options' => $this->get_all_taxonomies('property-feature'),
+                        'require' => array('element' => 'taxonomy', 'compare'=>'=','value' => array('feature'))
                     ),
                     array(
                         'name' => 'neighborhoods',
@@ -109,6 +109,13 @@ if (!class_exists('ERE_Widget_Listing_Property_Taxonomy')) {
                         'std' => '0',
                         'title' => esc_html__('Show Count Item?', 'essential-real-estate')
                     ),
+	                array(
+		                'name' => 'hide_empty',
+		                'type' => 'checkbox',
+		                'value-inline' => true,
+		                'std' => '0',
+		                'title' => esc_html__('Hide Empty Item?', 'essential-real-estate')
+	                ),
                     array(
                         'name' => 'color_scheme',
                         'type' => 'select',

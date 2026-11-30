@@ -14,9 +14,8 @@ do_action( 'ere_before_main_content' );
 global $post, $taxonomy_title, $taxonomy_name;
 
 $custom_property_layout_style = ere_get_option('archive_property_layout_style', 'property-grid');
-
 $custom_property_items_amount = ere_get_option('archive_property_items_amount', '6');
-$custom_property_image_size = ere_get_option( 'archive_property_image_size', '330x180' );
+$custom_property_image_size = ere_get_option( 'archive_property_image_size', ere_get_loop_property_image_size_default() );
 $custom_property_columns = ere_get_option('archive_property_columns', '3');
 $custom_property_columns_gap = ere_get_option('archive_property_columns_gap', 'col-gap-30');
 $custom_property_items_md = ere_get_option('archive_property_items_md', '3');
@@ -25,9 +24,12 @@ $custom_property_items_xs = ere_get_option('archive_property_items_xs', '1');
 $custom_property_items_mb = ere_get_option('archive_property_items_mb', '1');
 
 $property_item_class = array();
+ERE_Compare::open_session();
 
-if (isset($_SESSION["property_view_as"]) && !empty($_SESSION["property_view_as"]) && in_array($_SESSION["property_view_as"], array('property-list', 'property-grid'))) {
-    $custom_property_layout_style = $_SESSION["property_view_as"];
+$ss_property_view_as = isset($_SESSION["property_view_as"]) ? sanitize_text_field(wp_unslash($_SESSION["property_view_as"])) : '';
+
+if (in_array($ss_property_view_as, array('property-list', 'property-grid'))) {
+    $custom_property_layout_style = $ss_property_view_as;
 }
 
 $wrapper_classes = array(
@@ -54,74 +56,14 @@ $wrapper_classes[] = 'columns-sm-' . $custom_property_items_sm;
 $wrapper_classes[] = 'columns-xs-' . $custom_property_items_xs;
 $wrapper_classes[] = 'columns-mb-' . $custom_property_items_mb;
 $property_item_class[] = 'ere-item-wrap';
-$args = array(
-    'posts_per_page' => $custom_property_items_amount,
-    'post_type' => 'property',
-    'orderby'   => array(
-        'menu_order'=>'ASC',
-        'date' =>'DESC',
-    ),
-    'offset' => (max(1, get_query_var('paged')) - 1) * $custom_property_items_amount,
-    'ignore_sticky_posts' => 1,
-    'post_status' => 'publish'
-);
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_price', 'd_price', 'a_date', 'd_date', 'featured', 'most_viewed'))) {
-    if ($_GET['sortby'] == 'a_price') {
-        $args['orderby'] = 'meta_value_num';
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
-        $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_price') {
-        $args['orderby'] = 'meta_value_num';
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_price';
-        $args['order'] = 'DESC';
-    } else if ($_GET['sortby'] == 'featured') {
-        $args['orderby'] = array(
-            'meta_value_num' => 'DESC',
-            'date' => 'DESC',
-        );
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
-    }
-    else if ($_GET['sortby'] == 'most_viewed') {
-        $args['orderby'] = 'meta_value_num';
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_views_count';
-        $args['order'] = 'DESC';
-    }
-    else if ($_GET['sortby'] == 'a_date') {
-        $args['orderby'] = 'date';
-        $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_date') {
-        $args['orderby'] = 'date';
-        $args['order'] = 'DESC';
-    }
-}
-else{
-    $featured_toplist = ere_get_option('featured_toplist', 1);
-    if($featured_toplist!=0)
-    {
-        $args['orderby'] = array(
-            'menu_order'=>'ASC',
-            'meta_value_num' => 'DESC',
-            'date' => 'DESC',
-        );
-        $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';
-    }
-}
-$property_status=ere_get_property_status_search();
-$property_status_arr = array();
-if ($property_status) {
-    foreach ($property_status as $property_stt) {
-        $property_status_arr[] = $property_stt->slug;
-    }
-}
-$tax_query = array();
-if (isset($_GET['status']) && in_array($_GET['status'], $property_status_arr) && $taxonomy_name != 'property-status') {
-    $tax_query[] = array(
-        'taxonomy' => 'property-status',
-        'field' => 'slug',
-        'terms' => explode(',', ere_clean(wp_unslash($_GET['status']))),
-        'operator' => 'IN'
-    );
-}
+
+$_atts =  [
+    'item_amount' => $custom_property_items_amount
+];
+
+$query_args = [];
+$tax_query = [];
+
 if (is_tax()) {
     $current_term = get_term_by('slug', get_query_var('term'), get_query_var('taxonomy'));
     $taxonomy_title = $current_term->name;
@@ -134,88 +76,65 @@ if (is_tax()) {
         );
     }
 }
-
-$tax_count = count($tax_query);
-if ($tax_count > 0) {
-    $args['tax_query'] = array(
+if (count($tax_query) > 0) {
+    $query_args['tax_query'] = [
         'relation' => 'AND',
-        $tax_query
-    );
+        $tax_query,
+    ];
 }
+
+
+
 $author_id = $agent_id = '';
-if (isset($_GET['user_id']) ||isset($_GET['agent_id']) ) {
-    if (isset($_GET['user_id'])) {
-        $author_id = ere_clean(wp_unslash($_GET['user_id']));
+$_user_id = isset($_GET['user_id']) ? ere_clean(wp_unslash($_GET['user_id'])) : '';
+$_agent_id = isset($_GET['agent_id']) ? ere_clean(wp_unslash($_GET['agent_id'])) : '';
+if (($_user_id != '' ) || ($_agent_id != '') ) {
+    if ($_user_id != '') {
+        $author_id = $_user_id;
         $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $author_id);
     }
-    if (isset($_GET['agent_id'])) {
-        $agent_id = ere_clean(wp_unslash($_GET['agent_id']));
+    if ($_agent_id != '') {
+        $agent_id = $_agent_id;
         $author_id = get_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_user_id', true);
     }
-    if (!empty($author_id) && $author_id > 0 && !empty($agent_id) && $agent_id > 0) {
-        $args['meta_query'] = array(
-            'relation' => 'OR',
-            array(
-                'key' => ERE_METABOX_PREFIX . 'property_agent',
-                'value' => $agent_id,
-                'compare' => '='
-            ),
-            array(
-                'key' => ERE_METABOX_PREFIX . 'property_author',
-                'value' => $author_id,
-                'compare' => '='
-            )
-        );
-    } else {
-        if (!empty($author_id) && $author_id > 0) {
-            $args['author'] = $author_id;
-        } else if (!empty($agent_id) && $agent_id > 0) {
-            $args['meta_query'] = array(
-                array(
-                    'key' => ERE_METABOX_PREFIX . 'property_agent',
-                    'value' => $agent_id,
-                    'compare' => '='
-                )
-            );
-        }
-    }
 }
+$_atts['author_id'] = $author_id;
+$_atts['agent_id'] = $agent_id;
+$args = ere_get_property_query_args($_atts,$query_args);
+$args = apply_filters('ere_property_archive_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
-
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'property');
-wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-property');
-
-$min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-property', ERE_PLUGIN_URL . 'public/assets/js/property/ere-archive-property' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
     <div class="ere-archive-property-wrap ere-property-wrap">
         <?php do_action('ere_archive_property_before_main_content'); ?>
         <div class="ere-archive-property archive-property">
             <div class="above-archive-property">
-                <?php do_action('ere_archive_property_heading', $total_post, $taxonomy_title, $agent_id, $author_id); ?>
-                <?php do_action('ere_archive_property_action', $taxonomy_name); ?>
+                <?php
+                /**
+                 * Hook: ere_before_archive_property.
+                 *
+                 * @hooked ere_template_archive_property_heading - 10
+                 * @hooked ere_template_archive_property_action - 15
+                 */
+                do_action('ere_before_archive_property', $total_post, $taxonomy_title, $agent_id, $author_id);
+                ?>
             </div>
-            <div class="<?php echo join(' ', $wrapper_classes) ?>">
+            <div class="<?php echo esc_attr(join(' ', $wrapper_classes))?>">
                 <?php if ($data->have_posts()) :
                     while ($data->have_posts()): $data->the_post(); ?>
                         <?php ere_get_template('content-property.php', array(
                             'property_item_class' => $property_item_class,
                             'custom_property_image_size' => $custom_property_image_size
                         )); ?>
-
-
                     <?php endwhile;
                 else: ?>
-                    <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
+                    <?php ere_get_template('loop/content-none.php'); ?>
                 <?php endif; ?>
-                <div class="clearfix"></div>
-                <?php
-                $max_num_pages = $data->max_num_pages;
-                ere_get_template('global/pagination.php', array('max_num_pages' => $max_num_pages));
-                wp_reset_postdata(); ?>
             </div>
+            <?php
+            $max_num_pages = $data->max_num_pages;
+            ere_get_template('global/pagination.php', array('max_num_pages' => $max_num_pages));
+            wp_reset_postdata(); ?>
         </div>
         <?php do_action('ere_archive_property_after_main_content'); ?>
     </div>

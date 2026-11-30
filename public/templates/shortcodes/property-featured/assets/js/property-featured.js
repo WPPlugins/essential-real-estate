@@ -1,8 +1,9 @@
+var ERE_property_featured = ERE_property_featured || {};
 (function ($) {
 	"use strict";
 	var checkFilter = true,
 		isRTL = $('body').hasClass('rtl');
-	var ERE_property_featured = {
+	ERE_property_featured = {
 		vars: {
 			filter_id: '',
 			property_items: []
@@ -14,14 +15,15 @@
 			this.cityFilterScrollBar();
 			var $propertySyncWrap = $('.property-sync-content-wrap');
 			$propertySyncWrap.each(function () {
-				ERE_property_featured.syncPropertyCarousel($(this));
+				var $this = $(this);
+				ERE_property_featured.syncPropertyCarousel($this);
 			});
 			this.calcPaddingTopBottom();
 			setTimeout( this.calcPaddingTopBottom,300 );
 			setTimeout( this.calcPaddingTopBottom,1000 );
 		},
 		filterCarousel: function () {
-			var property_owl_filter = $('[data-filter-type="carousel"]');
+			var property_owl_filter = $('.ere-property-featured [data-filter-type="carousel"]');
 			property_owl_filter.each(function () {
 				var objectClick = $('a', $(this));
 				ERE_property_featured.executeFilter(objectClick);
@@ -160,8 +162,9 @@
 				if ($this.outerHeight() > 530 ) {
 					$this.css('height', '530px');
 					$this.css('overflow-y', 'auto');
-					if ($.isFunction($.fn.perfectScrollbar)) {
-						$this.perfectScrollbar({
+
+					if (typeof(PerfectScrollbar) !== 'undefined') {
+						new PerfectScrollbar(this, {
 							wheelSpeed: 0.5,
 							suppressScrollX: true
 						});
@@ -177,6 +180,7 @@
 			$sliderMain.owlCarousel({
 				items: 1,
 				nav: false,
+				navElement : 'div',
 				dots:false,
 				loop: false,
 				smartSpeed: 500,
@@ -188,6 +192,7 @@
 			}).owlCarousel({
 				items : 1,
 				nav:true,
+				navElement : 'div',
 				navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
 				dots: false,
 				rtl: isRTL,
@@ -220,14 +225,13 @@
 				$sliderMain.data('owl.carousel').to(number, 500, true);
 			}
 
-			$sliderThumb.on("click", ".owl-item", function(e){
-				e.preventDefault();
-				if ($(this).hasClass('current')) return;
-				var number = $(this).index();
-				$sliderMain.data('owl.carousel').to(number, 500, true);
-			});
+
+			setTimeout(function (){
+				window.dispatchEvent(new Event('resize'));
+			},500);
 		},
 		calcPaddingTopBottom: function () {
+			return;
 			$('.main-content-inner', '.property-sync-carousel').each(function () {
 				var $this = $(this),
 					$thisHeight = $this.height(),
@@ -248,6 +252,8 @@
 		}
 	};
 	$(document).ready(function () {
-		ERE_property_featured.init();
+		if (!$('body').hasClass('elementor-editor-active')) {
+			ERE_property_featured.init();
+		}
 	});
 })(jQuery);

@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-$property_id = isset($_GET['property_id']) ? absint(wp_unslash($_GET['property_id']))  : 0;
+$property_id = isset($_GET['property_id']) ? absint(ere_clean(wp_unslash($_GET['property_id'])))  : 0;
 $terms_conditions = ere_get_option('payment_terms_condition');
 $enable_paypal = ere_get_option('enable_paypal',1);
 $enable_stripe = ere_get_option('enable_stripe',1);
@@ -15,10 +15,10 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
     <div class="col-md-6 col-sm-12">
         <div class="ere-payment-for panel panel-default">
             <div class="ere-package-title panel-heading"><?php esc_html_e('Choose Option', 'essential-real-estate'); ?></div>
-            <ul class="list-group">
+            <ul class="list-group p-0">
                 <li class="list-group-item">
             <span
-                class="badge"><?php echo ere_get_format_money($price_per_listing); ?></span>
+                class="badge"><?php echo wp_kses_post(ere_get_format_money($price_per_listing)); ?></span>
                     <label>
                         <input type="radio" class="ere_payment_for" name="ere_payment_for" value="1" checked>
                         <?php esc_html_e('Submission standard', 'essential-real-estate'); ?>
@@ -26,7 +26,7 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                 </li>
                 <li class="list-group-item">
             <span
-                class="badge"><?php echo ere_get_format_money($price_per_listing_with_featured); ?></span>
+                class="badge"><?php echo wp_kses_post(ere_get_format_money($price_per_listing_with_featured)); ?></span>
                     <label>
                         <input type="radio" class="ere_payment_for" name="ere_payment_for" value="2">
                         <?php esc_html_e('Submission with featured', 'essential-real-estate'); ?>
@@ -38,7 +38,8 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                 <li class="list-group-item list-group-item-info">
                     <?php
                     $number_expire_days=ere_get_option('number_expire_days',0);
-                    printf( _n( 'Note: Number expire days: <strong>%s day</strong>', 'Note: Number expire days: <strong>%s days</strong>', $number_expire_days, 'essential-real-estate' ), $number_expire_days );
+                    /* translators: %s: Number expire days. */
+                    echo wp_kses_post(sprintf( _n( 'Note: Number expire days: <strong>%s day</strong>', 'Note: Number expire days: <strong>%s days</strong>', $number_expire_days, 'essential-real-estate' ), $number_expire_days ));
                     ?>
                 </li>
                 <?php endif;?>
@@ -86,10 +87,11 @@ $price_per_listing_with_featured = intval($price_per_listing) + intval($price_fe
                     echo wpautop($html_info); ?>
                 </div>
             <?php endif; ?>
+	        <?php do_action('ere_select_payment_method', 1) ?>
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo esc_attr($property_id); ?>">
 
-        <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php echo (wp_kses_post(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'),get_permalink($terms_conditions)))); ?></p>
+        <p class="terms-conditions"><i class="fa fa-hand-o-right"></i> <?php /* translators: %s: link terms & conditions of page . */ echo wp_kses_post(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> first', 'essential-real-estate'),get_permalink($terms_conditions))); ?></p>
         <button id="ere_payment_listing" type="button"
                 class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>
     </div>
