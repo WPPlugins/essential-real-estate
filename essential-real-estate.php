@@ -3,7 +3,7 @@
  * Plugin Name: Essential Real Estate
  * Plugin URI: https://wordpress.org/plugins/essential-real-estate
  * Description: The latest plugins Real Estate you want. Completely all features, easy customize and override layout, functions. Supported global payment, build market, single, list property, single agent...etc. All fields are defined dynamic, they will help you can build any kind of Real Estate website.
- * Version: 1.2.4
+ * Version: 5.3.9
  * Author: G5Theme
  * Author URI: http://themeforest.net/user/g5theme
  * Text Domain: essential-real-estate
@@ -11,7 +11,7 @@
  * License: GPLv2 or later
  */
 /*
-Copyright 2016-2017 by G5Theme
+Copyright 2016-2018 by G5Theme
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -28,7 +28,7 @@ if (!defined('WPINC')) {
 }
 
 if (!defined('ERE_PLUGIN_VER')) {
-    define('ERE_PLUGIN_VER', '1.2.4');
+    define('ERE_PLUGIN_VER', '5.3.9');
 }
 if (!defined('ERE_PLUGIN_FILE')) {
     define('ERE_PLUGIN_FILE', __FILE__);
@@ -63,8 +63,17 @@ if (!defined('ERE_OPTIONS_NAME')) {
 }
 if (!defined('ERE_AJAX_URL')) {
     $ajax_url = admin_url('admin-ajax.php', 'relative');
+    $my_current_lang = apply_filters( 'wpml_current_language', NULL );
+    if ($my_current_lang) {
+        $ajax_url = add_query_arg( 'ere_wpml_lang', $my_current_lang, $ajax_url );
+    }
     define('ERE_AJAX_URL', $ajax_url);
 }
+
+if (!defined('ERE_ROUNDING_PRECISION')) {
+    define('ERE_ROUNDING_PRECISION', 6);
+}
+
 /**
  * The code that runs during plugin activation.
  */
@@ -100,11 +109,14 @@ require ERE_PLUGIN_DIR . 'includes/class-essential-real-estate.php';
  */
 ERE()->run();
 
-if (!class_exists('GSF_SmartFramework')) {
-    add_filter('gsf_plugin_url', 'ere_plugin_url', 1);
-    function ere_plugin_url()
-    {
-        return ERE_PLUGIN_URL . 'includes/smart-framework/';
+add_filter('gsf_google_map_api_url', 'ere_google_map_api_url', 1);
+function ere_google_map_api_url()
+{
+    $googlemap_ssl = ere_get_option('googlemap_ssl', 0);
+    $googlemap_api_key = ere_get_option('googlemap_api_key', 'AIzaSyBqmFdSPp4-iY_BG14j_eUeLwOn9Oj4a4Q');
+    if (esc_html($googlemap_ssl) == 1 || is_ssl()) {
+        return 'https://maps-api-ssl.google.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key);
+    } else {
+        return 'http://maps.googleapis.com/maps/api/js?libraries=places&language=' . get_locale() . '&key=' . esc_html($googlemap_api_key);
     }
-    require_once ERE_PLUGIN_DIR . 'includes/smart-framework/smart-framework.php';
 }

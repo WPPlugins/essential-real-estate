@@ -1478,7 +1478,10 @@ th {
 	margin-left: 5px;
 	margin-right: auto
 }
-
+.badge {
+  margin-left: auto;
+  margin-right: 3px;
+}
 .alert-dismissable, .alert-dismissible {
 	padding-left: 35px;
 	padding-right: 15px
@@ -1659,29 +1662,24 @@ select {
 }
 
 // Archive Agent
-.above-archive-agent .archive-agent-action {
+.above-archive-agent .archive-agent-action,.agency-action {
 	text-align: left;
 }
 
-.above-archive-agent .archive-agent-action .archive-agent-action-item:first-child {
+.above-archive-agent .archive-agent-action .archive-agent-action-item:first-child,.agency-action .agency-action-item:first-child  {
 	margin-left: 5px;
 	margin-right: 0;
 }
 
-.above-archive-agent .archive-agent-action .sort-agent {
+.above-archive-agent .archive-agent-action .sort-agent,.agency-action .sort-agency {
 	text-align: right;
 }
 
-.archive-agent-action .sort-agent {
-	margin-left: 5px;
-	margin-right: 0;
-}
-
-.archive-agent-action .sort-agent a:after {
+.archive-agent-action .sort-agent a:after,.agency-action .sort-agency a:after {
 	content: '\200E';
 }
 
-.archive-agent-action .sort-agent span:after {
+.archive-agent-action .sort-agent span:after ,.agency-action .sort-agency span:after{
 	left: 20px;
 	right: auto;
 }
@@ -1799,11 +1797,6 @@ select {
 	margin-left: 0;
 }
 
-.archive-property-action .sort-property {
-	margin-left: 5px;
-	margin-right: 0;
-}
-
 .archive-property-action .sort-property span:after {
 	left: 20px;
 	right: auto;
@@ -1911,19 +1904,6 @@ select {
 .property-info-action .property-main-info .property-location i {
 	margin-left: 5px;
 	margin-right: 0;
-}
-
-.property-info-action .property-main-info .property-status span {
-	padding-right: 20px;
-	padding-left: 15px;
-}
-
-.property-info-action .property-main-info .property-status span:before {
-	left: 100%;
-	right: auto;
-	border-left-width: 10px;
-	border-left-style: solid;
-	border-right: none;
 }
 
 @media (max-width: 767px) {
@@ -2216,7 +2196,7 @@ select {
 			}
 		}
 	}
-	.property-labels {
+	.property-label {
 		right: 0;
 		left: auto;
 		p {
@@ -2417,10 +2397,6 @@ select {
 				border-left: 1px solid #fff;
 				border-right: none;
 			}
-			.ps-scrollbar-y-rail {
-				left: 10px !important;
-				right: auto !important;
-			}
 		}
 		.property-content-inner {
 			padding-right: 15px;
@@ -2443,19 +2419,6 @@ select {
 		.property-price {
 			margin-left: 17px;
 			margin-right: 0;
-		}
-		.property-status {
-			span {
-				padding-right: 20px;
-				padding-left: 15px;
-				&:before {
-					left: 100%;
-					right: auto;
-					border-left-width: 10px;
-					border-left-style: solid;
-					border-right: none;
-				}
-			}
 		}
 		.property-location {
 			i {
@@ -2684,10 +2647,6 @@ select {
 	}
 }
 .ere-search-properties,.ere-property-advanced-search {
-  input[type="text"] {
-	padding-right: 15px;
-	padding-left: 0;
-  }
   .other-features-wrap .enable-other-features a {
 	i {
 	  margin-right: 0;
@@ -2709,11 +2668,6 @@ select {
 }
 // Shortcode Property Search
 .ere-search-properties {
-	.infoBox {
-		> img {
-			padding: 10px 0 0 10px;
-		}
-	}
 	.item-thumb {
 		float: right;
 		margin-left: 12px;
@@ -2890,19 +2844,6 @@ select {
 					padding-right: 20px;
 					padding-left: 0;
 				}
-				.property-status {
-					span {
-						padding-right: 20px;
-						padding-left: 15px;
-						&:before {
-							left: 100%;
-							right: auto;
-							border-left-width: 10px;
-							border-left-style: solid;
-							border-right: none;
-						}
-					}
-				}
 			}
 			.property-info {
 				padding: 8px 23px 0 20px;
@@ -2939,21 +2880,6 @@ select {
 	}
 	&.pagination-image {
 		.property-inner {
-			.property-main-info {
-				.property-status {
-					span {
-						padding-right: 20px;
-						padding-left: 15px;
-						&:before {
-							left: 100%;
-							right: auto;
-							border-left-width: 10px;
-							border-left-style: solid;
-							border-left: none;
-						}
-					}
-				}
-			}
 			.property-info {
 				> div {
 					text-align: right;
@@ -3018,7 +2944,7 @@ select {
 	margin-left: 0;
 }
 
-// Taxonomy Agencies
+// Taxonomy Agency
 .agency-single-info .agency-data-item {
 	margin-left: 50px;
 	margin-right: 0;
@@ -3087,12 +3013,6 @@ select {
 			}
 		}
 	}
-}
-
-// Main.css G5-REAL ESTATE
-.gmnoprint {
-	right: 0 !important;
-	left: auto !important;
 }
 
 .ere-item-wrap {
@@ -3220,7 +3140,10 @@ select {
 	margin-left: 5px;
 	margin-right: 0;
 }
-
+.ere-dashboard-logout i {
+  padding-right: 0;
+  padding-left: 5px;
+}
 .ere-dashboard-actions {
 	padding-right: 0 !important;
 }
@@ -3242,7 +3165,17 @@ select {
 .ere-my-invoices .view {
 	text-align: left;
 }
-
+@media screen and (max-width: 768px) {
+  .ere-my-invoices table tr td:not(.view):before{
+	float: right;
+  }
+  .ere-my-invoices table tbody td, .ere-my-invoices table tbody th {
+	padding-right: 10px;
+  }
+  .ere-my-invoices table tr td {
+	text-align: left !important;
+  }
+}
 .list-group {
 	padding-right: 0 !important;
 }
@@ -3292,31 +3225,26 @@ select {
 	text-align: right;
 }
 
-.compare-tables.table-striped .property-inner .property-labels {
+.compare-tables.table-striped .property-inner .property-label {
 	right: 18px;
 	left: auto;
 }
 
-.compare-tables.table-striped .property-inner .property-labels p {
+.compare-tables.table-striped .property-inner .property-label p {
 	text-align: right;
 }
 
-.compare-tables.table-striped .property-inner .property-labels p .property-label-bg {
-	padding-right: 20px;
-	padding-left: 15px;
+.compare-tables.table-striped .property-inner .property-label p .property-label-bg {
+	padding-right: 10px;
+	padding-left: 5px;
 }
 
-.compare-tables.table-striped .property-inner .property-labels p .property-label-bg span {
+.compare-tables.table-striped .property-inner .property-label p .property-label-bg span {
 	right: 100%;
 	left: auto;
+	border-right: 7px solid #fb6a19;
+    border-left: none;
 }
-
-.compare-tables.table-striped .property-location {
-	text-align: left;
-	padding-right: 10px;
-	padding-left: 0;
-}
-
 .compare-tables.table-striped .title-list-check {
 	padding-right: 21px;
 	padding-left: 0;
@@ -3331,42 +3259,64 @@ select {
 
 // Google Map Direction
 .ere-google-map-directions .ere-directions {
-	right: 120px;
+	right: 0;
 	left: auto;
 }
 
-@media (max-width: 767px) {
-	.ere-google-map-directions .ere-directions {
-		right: 10px;
-		left: auto;
-	}
-}
-
-.property-media .gallery-item-actions > * {
+.property-media .media-item-actions > * {
 	margin-left: 5px;
 	margin-right: 0;
 }
 
 // near by place
+li.dotted-right {
+  float: left;
+}
+
+li.dotted-left + li.dotted-right:before {
+  right: auto;
+  left: 0;
+}
+
+li.dotted-left {
+  padding-right: 0;
+  padding-left: 10px;
+}
 .near-location-info li span {
 	padding-right: 10px;
 	padding-left: 0;
 }
 
-li.left {
-	float: left;
+/* walk score */
+.walkscore-wrap ul.walkscore-list
+{
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+ul.walkscore-list li span.walkscore-score
+{
+  float: right;
 }
 
-li.right + li.left:before {
-	right: 0;
-	left: auto;
+ul.walkscore-list li .walkscore-info
+{
+  padding-left: 0;
+  padding-right: 45px;
 }
 
-li.right {
-	padding-left: 10px;
-	padding-right: 0;
+.walkscore-logo
+{
+  right: auto;
+  left: 0;
 }
 
+.walk-score-more-detail
+{
+  right: auto;
+  left: 0;
+}
+//
 .add-sort-table .radio label {
 	margin-left: 20px;
 	margin-right: 0;
@@ -3384,7 +3334,7 @@ li.right {
 	padding-right: 0;
 }
 
-.property-thumb > span {
+.media-thumb-wrap > span {
 	float: right;
 }
 
@@ -3566,7 +3516,194 @@ li.right {
 	left: 0;
   }
 }
-.ere-my-properties .property-status {
+.ere-my-properties span.ere-property-status
+{
   left: auto;
+  right: 0;
+}
+.ere-my-properties span.ere-property-featured
+{
+  right: auto;
+  left: 0;
+}
+.ere-dashboard-nav .badge{
+  float: left;
+}
+.ere-dashboard-nav li a i {
+  margin-right: auto;
+  margin-left: 8px;
+}
+.ere-dashboard-nav li.active a {
+  border-left: 0;
+  border-right: 3px solid #fb6a19;
+  margin-left: 0;
+  margin-right: -3px;
+}
+.ere-post-thumb {
+  float: right;
+}
+.ere-post-content {
+  margin-right: 170px;
+  margin-left: auto;
+}
+.single-property-area .property-location .open-on-google-maps
+{
+  position: absolute;
+  right: auto;
+  left: 0;
+}
+#property_price_on_call
+{
+  margin-right: 0;
+  margin-left: 5px;
+}
+.ere-property-multi-step
+{
+  .ere-step-nav
+  {
+	.ere-btn-prev
+	{
+	  float: right;
+	}
+	.ere-btn-next,input[type='submit']
+	{
+	  float: left;
+	}
+  }
+}
+button.ere-btn-arrow {
+  padding: 0 25px 0 5px;
+  &:after
+  {
+	border-top: 17px solid transparent;
+	border-bottom: 17px solid transparent;
+	border-right: 17px solid #222;
+	border-left: 0;
+	left: -17px;
+	right: auto;
+  }
+  &:before{
+	border-top: 17px solid transparent;
+	border-bottom: 17px solid transparent;
+	border-right: 17px solid white;
+	border-left: 0;
+	right: 0; left:auto;
+  }
+  &:first-child
+  {
+	padding-right: 10px;
+	padding-left: 5px;
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+  }
+  &:last-child {
+	padding-left: 10px;
+	padding-right: 25px;
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+  }
+  &.active:after,&:hover:after {
+	border-right-color: #fb6a19;
+  }
+}
+@media (max-width: 767px) {
+  button.ere-btn-arrow
+  {
+	padding: 0 25px 0 5px;
+	&:after
+	{
+	  border-top-width: 15px;
+	  border-bottom-width: 15px;
+	  border-right-width: 15px;
+	  left: -15px;
+	  right: auto;
+	}
+	&:before{
+	  border-top-width: 15px;
+	  border-bottom-width: 15px;
+	  border-right-width: 15px;
+	}
+	&:last-child {
+	  padding-right: 25px;
+	}
+  }
+}
+.ere-btn-next i, .ere-btn-prev i{
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  -ms-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+.property-attachments
+{
+  .media-thumb{
+	float: right;
+  }
+  .media-info{
+	padding: 0 15px 0 0;
+  }
+}
+.rating-wrap{
+  float: left;
+}
+.review-date:before
+{
+  margin-right: 0;
+  margin-left: 5px;
+}
+.ratings-summary{
+  margin-right: 0;
+  margin-left: 30px;
+}
+.agent-info .agent-agency a{
+  padding-right: 0;
+  padding-left: 10px;
+}
+.agent-info .agent-agency a:last-child{
+  padding-right: 0;
+}
+.agent-info .agent-agency a:first-child{
+  padding-left: 0;
+}
+div.ere-agent-single-wrap .agent-single-inner .agent-contact {
+  span,a {
+	display: inline-block;
+  }
+}
+
+.agency-info-value {
+  display: inline-block;
+}
+.above-archive-property .archive-property-action .archive-property-action-item:first-child, .ere-advanced-search-wrap .above-archive-property .ere-heading
+{
+  float: right;
+}
+.above-archive-property .archive-property-action .archive-property-action-item:last-child
+{
+  float: left;
+}
+.ere-advanced-search-wrap .above-archive-property .archive-property-action {
+  text-align: left;
+}
+.archive-property-action .sort-view-property .view-as,.archive-agent-action .sort-view-agent .view-as
+{
+  left: 0;
+  right: auto;
+}
+.archive-property-action .sort-property ul,.archive-agent-action .sort-agent ul {
+  left: 70px;
+  right: 0;
+}
+.archive-property-action .sort-property span,.archive-agent-action .sort-agent span {
+  margin-left: 70px;
+  margin-right: 0;
+}
+.rating-container .filled-stars {
+  left:auto;
   right: 0;
 }

@@ -1,23 +1,27 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 if(!is_user_logged_in()){
-    echo ere_get_template_html('global/dashboard-login.php');
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_login'));
     return;
 }
-$user_can_submit = ere_get_option('user_can_submit', 1);
-if ($user_can_submit!=1)
+$allow_submit=ere_allow_submit();
+if (!$allow_submit)
 {
-    wp_redirect(home_url());
+    echo ere_get_template_html('global/access-denied.php',array('type'=>'not_permission'));
+    return;
 }
-$package_id = isset($_GET['package_id']) ? $_GET['package_id'] : '';
-$property_id = isset($_GET['property_id']) ? $_GET['property_id'] : '';
-$is_upgrade = isset($_GET['is_upgrade']) ? $_GET['is_upgrade'] : '';
+$package_id = isset($_GET['package_id']) ? absint(ere_clean(wp_unslash($_GET['package_id'])))  : '';
+$property_id = isset($_GET['property_id']) ? absint(ere_clean(wp_unslash($_GET['property_id'])))  : '';
+$is_upgrade = isset($_GET['is_upgrade']) ? absint(ere_clean(wp_unslash($_GET['is_upgrade'])))  : '';
 if ($is_upgrade == 1) {
     $prop_featured = get_post_meta($property_id, ERE_METABOX_PREFIX . 'property_featured', true);
     if ($prop_featured == 1) {
         wp_redirect(home_url());
     }
 }
-if (empty($package_id) && empty($property_id)) {
+if (!ere_package_is_visible($package_id) && empty($property_id)) {
     wp_redirect(home_url());
 }
 $ere_property = new ERE_Property();

@@ -19,7 +19,7 @@ var ERE_Compare = ERE_Compare || {};
 			this.compare_listing();
 		},
 		register_event_compare: function () {
-			$('a.compare-property').on('click', function (e) {
+			$(document).on('click','a.compare-property', function (e) {
 				if (!$(this).hasClass('on-handle')) {
 					e.preventDefault();
 					var $this = $(this).addClass('on-handle'),
@@ -70,10 +70,6 @@ var ERE_Compare = ERE_Compare || {};
 							}
 							$this.removeClass('on-handle');
 							property_inner.removeClass('property-active-hover');
-						},
-						error: function (xhr) {
-							var err = eval("(" + xhr.responseText + ")");
-							console.log(err.Message);
 						}
 					});
 				}
@@ -151,9 +147,7 @@ var ERE_Compare = ERE_Compare || {};
 									}
 									$handle = true;
 								},
-								error: function (xhr) {
-									var err = eval("(" + xhr.responseText + ")");
-									console.log(err.Message);
+								error: function () {
 									$handle = true;
 								}
 							});
@@ -173,7 +167,7 @@ var ERE_Compare = ERE_Compare || {};
 			}
 		}
 	};
-	$(document).ready(function ($) {
+	$(document).ready(function () {
 		ERE_Compare.init();
 	});
 })(jQuery);

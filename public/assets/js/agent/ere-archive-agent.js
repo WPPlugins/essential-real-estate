@@ -1,46 +1,7 @@
 (function ($) {
 	'use strict';
-	$(document).ready(function ($) {
+	$(document).ready(function () {
 		function ere_archive_agent() {
-			$('.sort-by', '.archive-agent-action .sort-agent').on('click', function(event) {
-				var $this = $(this);
-				event.preventDefault();
-				if(!$this.next('ul').hasClass('active')) {
-					$this.next('ul').addClass('active');
-					$this.addClass('active');
-				} else {
-					$this.next('ul').removeClass('active');
-					$this.removeClass('active');
-				}
-				return false;
-			});
-			$('li', '.archive-agent-action .sort-agent').each(function() {
-				var $this = $(this);
-				if(window.location.href.indexOf("sortby="+$this.children().data('sortby')) > -1) {
-					$this.addClass('active');
-					$this.closest('ul').prev('span').html($this.children().html());
-				}
-				$this.on('click', 'a', function(event){
-					$(this).closest('ul').removeClass('active');
-					if($(this).parent().hasClass('active')) {
-						event.preventDefault();
-						return false;
-					} else {
-						$(this).closest('ul').prev('span').html($(this).html());
-					}
-				});
-			});
-			$(document).on('click', function (e) {
-				if ($(e.target).closest('.sort-agent').length == 0) {
-					$('ul', '.sort-agent').each(function () {
-						var $this = $(this);
-						if ($this.hasClass('active')) {
-							$this.removeClass('active');
-							$this.prev('span').removeClass('active');
-						}
-					});
-				}
-			});
 			$('span', '.archive-agent-action .view-as').each(function() {
 				var $this = $(this);
 				if(window.location.href.indexOf("view_as") > -1 ){
@@ -82,10 +43,7 @@
 							success: function () {
 								handle = true;
 							},
-							error: function (xhr) {
-								var err = eval("(" + xhr.responseText + ")");
-								console.log(err.Message);
-								$this.button('reset');
+							error: function () {
 								handle = true;
 							}
 						});

@@ -28,6 +28,7 @@ if (!class_exists('ERE_Register_Widgets')) {
 			require_once ERE_PLUGIN_DIR . 'includes/widgets/class-ere-widget-mortgage-calculator.php';
 			require_once ERE_PLUGIN_DIR . 'includes/widgets/class-ere-widget-top-agents.php';
 			require_once ERE_PLUGIN_DIR . 'includes/widgets/class-ere-widget-recent-properties.php';
+			require_once ERE_PLUGIN_DIR . 'includes/widgets/class-ere-widget-featured-properties.php';
 			require_once ERE_PLUGIN_DIR . 'includes/widgets/class-ere-widget-search-form.php';
 			require_once ERE_PLUGIN_DIR . 'includes/widgets/class-ere-widget-listing-property-taxonomy.php';
 		}
@@ -42,6 +43,7 @@ if (!class_exists('ERE_Register_Widgets')) {
 			register_widget('ERE_Widget_Mortgage_Calculator');
 			register_widget('ERE_Widget_Top_Agents');
 			register_widget('ERE_Widget_Recent_Properties');
+			register_widget('ERE_Widget_Featured_Properties');
 			register_widget('ERE_Widget_Search_Form');
 			register_widget('ERE_Widget_Listing_Property_Taxonomy');
 		}

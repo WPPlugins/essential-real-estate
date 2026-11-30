@@ -139,7 +139,7 @@ class ApiRequestor
             'uname' => $uname,
         );
         $defaultHeaders = array(
-            'X-Stripe-Client-User-Agent' => json_encode($ua),
+            'X-Stripe-Client-User-Agent' => wp_json_encode($ua),
             'User-Agent' => 'Stripe/v1 PhpBindings/' . Stripe::VERSION,
             'Authorization' => 'Bearer ' . $myApiKey,
         );

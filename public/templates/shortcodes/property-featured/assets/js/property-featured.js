@@ -1,8 +1,9 @@
+var ERE_property_featured = ERE_property_featured || {};
 (function ($) {
 	"use strict";
 	var checkFilter = true,
 		isRTL = $('body').hasClass('rtl');
-	var ERE_property_featured = {
+	ERE_property_featured = {
 		vars: {
 			filter_id: '',
 			property_items: []
@@ -14,26 +15,21 @@
 			this.cityFilterScrollBar();
 			var $propertySyncWrap = $('.property-sync-content-wrap');
 			$propertySyncWrap.each(function () {
-				ERE_property_featured.syncPropertyCarousel($(this));
+				var $this = $(this);
+				ERE_property_featured.syncPropertyCarousel($this);
 			});
 			this.calcPaddingTopBottom();
 			setTimeout( this.calcPaddingTopBottom,300 );
 			setTimeout( this.calcPaddingTopBottom,1000 );
 		},
 		filterCarousel: function () {
-			var property_owl_filter = $('[data-filter-type="carousel"]');
+			var property_owl_filter = $('.ere-property-featured [data-filter-type="carousel"]');
 			property_owl_filter.each(function () {
 				var objectClick = $('a', $(this));
 				ERE_property_featured.executeFilter(objectClick);
 			});
 		},
 		executeFilter: function (objectClick) {
-			$(objectClick).button({
-				loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-			});
-			$(objectClick).parent().next().children('select').children().button({
-				loadingText: '<span class="fa fa-spinner fa-spin"> Loading ...</span>'
-			});
 			objectClick.on('click', function (event) {
 				event.preventDefault();
 				var thisObject = $(this),
@@ -55,17 +51,28 @@
 						ere_property.css('height',ere_property.outerHeight());
 						if (typeof ERE_property_featured.vars.property_items[dataFilter + '-' + ERE_property_featured.vars.filter_id] == 'undefined') {
 							thisObject.css('width', thisObject.outerWidth());
-							select_filter.children().button('loading');
-							var $this = thisObject.button('loading'),
-								$ajax_url = objectClick.closest('.filter-wrap').data('admin-url');
+							var $ajax_url = objectClick.closest('.filter-wrap').data('admin-url');
 							$.ajax({
 								url: $ajax_url,
 								data: {
 									action: 'ere_property_featured_fillter_city_ajax',
-									layout_style: thisObject.parent().data('layout-style'),
+									layout_style: thisObject.parent().data('layout_style'),
+									property_type: thisObject.parent().data('property_type'),
+									property_status: thisObject.parent().data('property_status'),
+									property_feature: thisObject.parent().data('property_feature'),
+									property_cities : thisObject.parent().data('property_cities'),
+									property_state: thisObject.parent().data('property_state'),
+									property_neighborhood : thisObject.parent().data('property_neighborhood'),
+									property_label : thisObject.parent().data('property_label'),
+									color_scheme: thisObject.parent().data('color_scheme'),
+									item_amount : thisObject.parent().data('item_amount'),
+									image_size: thisObject.parent().data('image_size'),
+									include_heading: thisObject.parent().data('include_heading'),
+									heading_sub_title : thisObject.parent().data('heading_sub_title'),
+									heading_title : thisObject.parent().data('heading_title'),
+									heading_text_align : thisObject.parent().data('heading_text_align'),
 									property_city: thisObject.data('filter'),
-									item_amount: thisObject.parent().data('item-amount'),
-									color_scheme: thisObject.parent().data('color_scheme')
+									el_class: thisObject.parent().data('el_class')
 								},
 								success: function (html) {
 									var $newElems = $('.property-item', html);
@@ -88,19 +95,14 @@
 										thisObject.css('width', 'auto');
 									},100);
 									checkFilter = true;
-									$this.button('reset');
-									select_filter.children().button('reset');
 									select_filter.removeAttr('disabled');
 									select_filter.children('option').removeAttr('selected');
 									select_filter.children('option[value="' + dataFilter + '"]').attr('selected', 'selected');
-									
+
 									thisObject.parent().children('a').css('cursor', 'pointer');
 									thisObject.parent().children('.active-filter').css('cursor', 'not-allowed');
 								},
-								error: function (xhr) {
-									var err = eval("(" + xhr.responseText + ")");
-									console.log(err.Message);
-									$this.button('reset');
+								error: function () {
 									checkFilter = true;
 								}
 							});
@@ -160,8 +162,9 @@
 				if ($this.outerHeight() > 530 ) {
 					$this.css('height', '530px');
 					$this.css('overflow-y', 'auto');
-					if ($.isFunction($.fn.perfectScrollbar)) {
-						$this.perfectScrollbar({
+
+					if (typeof(PerfectScrollbar) !== 'undefined') {
+						new PerfectScrollbar(this, {
 							wheelSpeed: 0.5,
 							suppressScrollX: true
 						});
@@ -177,6 +180,7 @@
 			$sliderMain.owlCarousel({
 				items: 1,
 				nav: false,
+				navElement : 'div',
 				dots:false,
 				loop: false,
 				smartSpeed: 500,
@@ -188,6 +192,7 @@
 			}).owlCarousel({
 				items : 1,
 				nav:true,
+				navElement : 'div',
 				navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
 				dots: false,
 				rtl: isRTL,
@@ -220,14 +225,13 @@
 				$sliderMain.data('owl.carousel').to(number, 500, true);
 			}
 
-			$sliderThumb.on("click", ".owl-item", function(e){
-				e.preventDefault();
-				if ($(this).hasClass('current')) return;
-				var number = $(this).index();
-				$sliderMain.data('owl.carousel').to(number, 500, true);
-			});
+
+			setTimeout(function (){
+				window.dispatchEvent(new Event('resize'));
+			},500);
 		},
 		calcPaddingTopBottom: function () {
+			return;
 			$('.main-content-inner', '.property-sync-carousel').each(function () {
 				var $this = $(this),
 					$thisHeight = $this.height(),
@@ -248,6 +252,8 @@
 		}
 	};
 	$(document).ready(function () {
-		ERE_property_featured.init();
+		if (!$('body').hasClass('elementor-editor-active')) {
+			ERE_property_featured.init();
+		}
 	});
 })(jQuery);

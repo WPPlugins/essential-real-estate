@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('ERE_Admin_Texts')) {
 	class ERE_Admin_Texts
 	{
+        private $plugin_file;
 		public function __construct()
 		{
 			$this->plugin_file = plugin_basename(ERE_PLUGIN_FILE);
@@ -38,7 +39,7 @@ if (!class_exists('ERE_Admin_Texts')) {
 			if ($file !== $this->plugin_file) {
 				return $links;
 			}
-			$settings_link = '<a href="' . admin_url('themes.php?page=ere_options') . '">' . __('Settings', 'essential-real-estate') . '</a>';
+			$settings_link = '<a href="' . esc_url(admin_url('themes.php?page=ere_options')) . '">' . esc_html__('Settings', 'essential-real-estate') . '</a>';
 			array_unshift($links, $settings_link);
 			return $links;
 		}
@@ -56,8 +57,9 @@ if (!class_exists('ERE_Admin_Texts')) {
 			if ($file !== $this->plugin_file) {
 				return $links;
 			}
-			$links[] = '<a href="http://document.g5plus.net/essential-real-estate">' . __('Documentation', 'essential-real-estate') . '</a>';
-			$links[] = '<a href="https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme">' . __('Premium Theme', 'essential-real-estate') . '</a>';
+			$links[] = '<a target="_blank" href="http://document.g5plus.net/essential-real-estate">' . esc_html__('Documentation', 'essential-real-estate') . '</a>';
+			$links[] = '<a target="_blank" href="http://plugins.g5plus.net/ere/add-ons/">' . esc_html__('Add-ons', 'essential-real-estate') . '</a>';
+			$links[] = '<a target="_blank" href="https://themeforest.net/item/beyot-wordpress-real-estate-theme/19514964?ref=g5theme">' . esc_html__('Premium Theme', 'essential-real-estate') . '</a>';
 			$links = (array)apply_filters('ere_admin_plugin_meta_links', $links);
 			return $links;
 		}

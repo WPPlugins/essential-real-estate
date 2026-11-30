@@ -13,14 +13,14 @@
 			ERE.select_term();
 		},
 		filterCarousel: function () {
-			var property_owl_filter = $('[data-filter-type="carousel"]');
+			var property_owl_filter = $('.ere-property-gallery [data-filter-type="carousel"]');
 			property_owl_filter.each(function () {
 				var objectClick = $('a', $(this));
 				ERE_property_gallery.executeFilter('filterCarousel', objectClick);
 			});
 		},
 		filterRow: function () {
-			var property_filter = $('[data-filter-type="filter"]'),
+			var property_filter = $('.ere-property-gallery [data-filter-type="filter"]'),
 				itemSelector = property_filter.data('item'),
 				isRTL = $('body').hasClass('rtl');
 			if(typeof itemSelector == 'undefined') itemSelector = '.property-item';
@@ -73,12 +73,6 @@
 			});
 		},
 		executeFilter: function ($filter_style, objectClick) {
-			$(objectClick).button({
-				loadingText: '<span class="fa fa-spinner fa-spin"></span>'
-			});
-			$(objectClick).parent().next().children('select').children().button({
-				loadingText: '<span class="fa fa-spinner fa-spin"> Loading ...</span>'
-			});
 			objectClick.on('click', function (event) {
 				event.preventDefault();
 				var thisObject = $(this),
@@ -100,9 +94,11 @@
 						ere_property.css('height',ere_property.outerHeight());
 						if (typeof ERE_property_gallery.vars.property_items[dataFilter + '-' + ERE_property_gallery.vars.filter_id] == 'undefined') {
 							thisObject.css('width', thisObject.outerWidth());
-							select_filter.children().button('loading');
-							var $this = thisObject.button('loading'),
-								$ajax_url = objectClick.closest('.filter-inner').data('admin-url');
+							var property_type = thisObject.data('filter');
+							if('*' === property_type) {
+                                property_type = '';
+							}
+							var $ajax_url = objectClick.closest('.filter-inner').data('admin-url');
 							$.ajax({
 								url: $ajax_url,
 								data: {
@@ -110,7 +106,7 @@
 									is_carousel: thisObject.parent().data('is-carousel'),
 									columns_gap: thisObject.parent().data('columns-gap'),
 									columns: thisObject.parent().data('columns'),
-									property_type: thisObject.data('filter'),
+									property_type: property_type,
 									item_amount: thisObject.parent().data('item-amount'),
 									image_size: thisObject.parent().data('image-size'),
 									color_scheme: thisObject.parent().data('color_scheme')
@@ -147,8 +143,6 @@
 										thisObject.css('width', 'auto');
 									},100);
 									checkFilter = true;
-									$this.button('reset');
-									select_filter.children().button('reset');
 									select_filter.removeAttr('disabled');
 									select_filter.children('option').removeAttr('selected');
 									select_filter.children('option[value="' + dataFilter + '"]').attr('selected', 'selected');
@@ -156,10 +150,7 @@
 									thisObject.parent().children('a').css('cursor', 'pointer');
 									thisObject.parent().children('.active-filter').css('cursor', 'not-allowed');
 								},
-								error: function (xhr) {
-									var err = eval("(" + xhr.responseText + ")");
-									console.log(err.Message);
-									$this.button('reset');
+								error: function () {
 									checkFilter = true;
 								}
 							});
@@ -219,6 +210,8 @@
 		}
 	};
 	$(document).ready(function () {
-		ERE_property_gallery.init();
+		if (!$('body').hasClass('elementor-editor-active')) {
+			ERE_property_gallery.init();
+		}
 	});
 })(jQuery);
