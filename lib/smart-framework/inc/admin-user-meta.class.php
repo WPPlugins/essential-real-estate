@@ -39,7 +39,6 @@ if (!class_exists('GSF_Inc_Admin_User_Meta')) {
 
 		public function adminEnqueueStyles() {
 			wp_enqueue_media();
-			wp_enqueue_style('magnific-popup');
 			wp_enqueue_style(GSF()->assetsHandle('fields'));
 			wp_enqueue_style(GSF()->assetsHandle('user-meta'));
 
@@ -47,7 +46,6 @@ if (!class_exists('GSF_Inc_Admin_User_Meta')) {
 
 		public function adminEnqueueScripts() {
 			wp_enqueue_media();
-			wp_enqueue_script('magnific-popup');
 			wp_enqueue_script(GSF()->assetsHandle('fields'));
 			wp_enqueue_script(GSF()->assetsHandle('user-meta'));
 
@@ -115,12 +113,16 @@ if (!class_exists('GSF_Inc_Admin_User_Meta')) {
 
 			$meta_value = '';
 			foreach ($meta_field_keys as $meta_id => $field_meta) {
-				if (isset($_POST[$meta_id])) {
-					$meta_value = $_POST[$meta_id];
-				}
-				else {
-					$meta_value = $field_meta['empty_value'];
-				}
+				$field_type = isset($field_meta['type']) ? $field_meta['type'] : 'text';
+
+                if (in_array($field_type,array('text', 'ace_editor', 'textarea', 'editor', 'panel', 'repeater'))) {
+                    $meta_value = isset($_POST[$meta_id]) ? ($_POST[$meta_id]) : $field_meta['empty_value'];
+                }
+                else {
+                    $meta_value = isset($_POST[$meta_id]) ? GSF()->helper()->sanitize_text($_POST[$meta_id]) : $field_meta['empty_value'];
+                }
+
+				$meta_value = apply_filters('gsf_get_filed_value_on_save_option',$meta_value,$meta_id,$field_meta );
 				update_user_meta($user_id, $meta_id, $meta_value);
 			}
 		}

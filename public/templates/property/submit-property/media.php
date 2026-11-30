@@ -18,10 +18,8 @@ global $hide_property_fields;
         <div class="ere-property-gallery">
             <label class="media-gallery-title"><?php esc_html_e( 'Photo Gallery', 'essential-real-estate' ); ?></label>
             <div class="media-gallery">
-                <div class="row">
-                    <div id="property_gallery_thumbs_container">
-                    </div>
-                </div>
+	            <div id="property_gallery_thumbs_container" class="row">
+	            </div>
             </div>
             <div id="ere_gallery_plupload_container" class="media-drag-drop">
                 <h4>
@@ -37,10 +35,8 @@ global $hide_property_fields;
         <label class="media-attachments-title"><?php esc_html_e( 'File Attachments', 'essential-real-estate' ); ?></label>
         <div class="ere-property-attachments">
             <div class="media-attachments">
-                <div class="row">
-                    <div id="property_attachments_thumbs_container">
-                    </div>
-                </div>
+	            <div id="property_attachments_thumbs_container" class="row">
+	            </div>
             </div>
             <div id="ere_attachments_plupload_container" class="media-drag-drop">
                 <h4>
@@ -51,6 +47,7 @@ global $hide_property_fields;
                         class="btn btn-primary"><?php esc_html_e('Select Files', 'essential-real-estate'); ?></button>
                 <p><?php
                     $attachment_file_type=ere_get_option('attachment_file_type','pdf,txt,doc,docx');
+                    /* translators: %s: attachment file type. */
                     echo  wp_kses_post(sprintf(__('Allowed Extensions: <span class="attachment-file-type">%s</span>','essential-real-estate'),$attachment_file_type));
                     ?></p>
             </div>

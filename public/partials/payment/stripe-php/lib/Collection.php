@@ -58,7 +58,7 @@ class Collection extends ApiResource
 
     private function extractPathAndUpdateParams($params)
     {
-        $url = parse_url($this->url);
+        $url = wp_parse_url($this->url);
         if (!isset($url['path'])) {
             throw new Error\Api("Could not parse list url into parts: $url");
         }

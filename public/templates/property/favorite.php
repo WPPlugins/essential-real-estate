@@ -29,7 +29,7 @@ if ($key !== false) {
 	$title =esc_attr__('Add to Favorite', 'essential-real-estate');
 }
 ?>
-<a href="javascript:void(0)" class="property-favorite" data-property-id="<?php echo intval($property_id) ?>"
+<a href="javascript:void(0)" class="property-favorite" data-property-id="<?php echo esc_attr(intval($property_id))  ?>"
    data-toggle="tooltip"
    title="<?php echo esc_attr($title) ?>" data-title-not-favorite="<?php esc_attr_e('Add to Favorite', 'essential-real-estate') ?>" data-title-favorited="<?php esc_attr_e('It is my favorite', 'essential-real-estate'); ?>" data-icon-not-favorite="<?php echo esc_attr($icon_not_favorite)?>" data-icon-favorited="<?php echo esc_attr($icon_favorite)?>"><i
 			class="<?php echo esc_attr($css_class); ?>"></i></a>

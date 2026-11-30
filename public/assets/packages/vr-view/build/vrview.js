@@ -38932,7 +38932,7 @@ ViewerSelector.prototype.createH1_ = function(name) {
   s.fontWeight = 'bold';
   s.marginTop = 0;
   s.marginBottom = '24px';
-  h1.innerHTML = name;
+  h1.textContent = name;
   return h1;
 };
 
@@ -38957,7 +38957,7 @@ ViewerSelector.prototype.createChoice_ = function(id, name) {
   var label = document.createElement('label');
   label.style.marginLeft = '4px';
   label.setAttribute('for', id);
-  label.innerHTML = name;
+  label.textContent = name;
 
   div.appendChild(input);
   div.appendChild(label);
@@ -38967,7 +38967,7 @@ ViewerSelector.prototype.createChoice_ = function(id, name) {
 
 ViewerSelector.prototype.createButton_ = function(label, onclick) {
   var button = document.createElement('button');
-  button.innerHTML = label;
+  button.textContent = label;
   var s = button.style;
   s.float = 'right';
   s.textTransform = 'uppercase';
@@ -43288,10 +43288,10 @@ function showError(message, opt_title) {
 
   var error = document.querySelector('#error');
   error.classList.add('visible');
-  error.querySelector('.message').innerHTML = message;
+  error.querySelector('.message').textContent = message;
 
   var title = (opt_title !== undefined ? opt_title : 'Error');
-  error.querySelector('.title').innerHTML = title;
+  error.querySelector('.title').textContent = title;
 }
 
 function hideError() {
@@ -43465,7 +43465,7 @@ PhotosphereRenderer.prototype.onTextureLoaded_ = function(texture) {
 };
 
 PhotosphereRenderer.prototype.onTextureError_ = function(error) {
-  this.emit('error', 'Unable to load texture from ' + this.src);
+  this.emit('error', 'Unable to load texture.');
 };
 
 
@@ -43680,7 +43680,7 @@ SceneLoader.prototype.loadFromJson_ = function(url, callback) {
     try {
       var jsonObj = JSON.parse(this.response);
     } catch (e) {
-      that.emit('error', 'Invalid JSON at ' + url + '.');
+      that.emit('error', 'Invalid JSON.');
       return;
     }
     var labelObjects = {};
@@ -43739,6 +43739,15 @@ SceneLoader.prototype.loadScene = function(callback) {
   var image = Util.getQueryParameter('image');
   var video = Util.getQueryParameter('video');
   var object = Util.getQueryParameter('object');
+  // Only allow http(s) resources to be loaded.
+  var sources = [url, image, video, object,
+      Util.getQueryParameter('preview'), Util.getQueryParameter('audio')];
+  for (var i = 0; i < sources.length; i++) {
+    if (sources[i] && !Util.isSafeUrl(sources[i])) {
+      this.emit('error', 'Invalid scene parameter.');
+      return;
+    }
+  }
   if (url) {
     this.loadFromJson_(url);
   } else if (image || video || object) {
@@ -43769,6 +43778,16 @@ module.exports = SceneLoader;
  */
 
 Util = window.Util || {};
+
+// Returns true only for absolute or relative http(s) URLs.
+Util.isSafeUrl = function(src) {
+  if (typeof src !== 'string' || !src) {
+    return false;
+  }
+  var a = document.createElement('a');
+  a.href = src;
+  return a.protocol === 'http:' || a.protocol === 'https:';
+};
 
 Util.isDataURI = function(src) {
   return src && src.indexOf('data:') == 0;

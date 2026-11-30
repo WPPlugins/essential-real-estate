@@ -2126,10 +2126,6 @@ select {
 	border-left: 1px solid #fff;
 	border-right: none;
 }
-.ere-property-featured.property-cities-filter .filter-wrap .ps-scrollbar-y-rail {
-	left: 10px !important;
-	right: auto !important;
-}
 .ere-property-featured.property-cities-filter .property-content-inner {
 	padding-right: 15px;
 	padding-left: 30px;

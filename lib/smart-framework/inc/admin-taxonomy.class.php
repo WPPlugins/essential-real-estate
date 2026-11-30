@@ -36,7 +36,6 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 				return;
 			}
 			wp_enqueue_media();
-			wp_enqueue_style('magnific-popup');
 			wp_enqueue_style(GSF()->assetsHandle('fields'));
 			wp_enqueue_style(GSF()->assetsHandle('term-meta'));
 
@@ -47,7 +46,6 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 				return;
 			}
 			wp_enqueue_media();
-			wp_enqueue_script('magnific-popup');
 			wp_enqueue_script(GSF()->assetsHandle('fields'));
 			wp_enqueue_script(GSF()->assetsHandle('term-meta'));
 			wp_localize_script(GSF()->assetsHandle('fields'), 'GSF_META_DATA', array(
@@ -84,22 +82,39 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 						'name'                       => $name,
 						'singular_name'              => $singular_name,
 						'menu_name'                  => $label,
+                        /* translators: %s: label of taxonomy */
 						'search_items'               => sprintf(esc_html__('Search %s', 'smart-framework'), $label),
+                        /* translators: %s: label of taxonomy */
 						'popular_items'              => sprintf(esc_html__('Popular %s', 'smart-framework'), $label),
+                        /* translators: %s: label of taxonomy */
 						'all_items'                  => sprintf(esc_html__('All %s', 'smart-framework'), $label),
+                        /* translators: %s: singular name of taxonomy */
 						'parent_item'                => sprintf(esc_html__('Parent %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'parent_item_colon'          => sprintf(esc_html__('Parent %s:', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'edit_item'                  => sprintf(esc_html__('Edit %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'view_item'                  => sprintf(esc_html__('View %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'update_item'                => sprintf(esc_html__('Update %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'add_new_item'               => sprintf(esc_html__('Add New %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of taxonomy */
 						'new_item_name'              => sprintf(esc_html__('New %s New', 'smart-framework'), $singular_name),
+                        /* translators: %s: label of taxonomy */
 						'separate_items_with_commas' => sprintf(esc_html__('Separate %s with commas', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'add_or_remove_items'        => sprintf(esc_html__('Add or remove %s', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'choose_from_most_used'      => sprintf(esc_html__('Choose from the most used %s', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'not_found'                  => sprintf(esc_html__('No %s found.', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'no_terms'                   => sprintf(esc_html__('No %s', 'smart-framework'), strtolower($label)),
+                        /* translators: %s: label of taxonomy */
 						'items_list_navigation'      => sprintf(esc_html__('%s list navigation', 'smart-framework'), $label),
+                        /* translators: %s: label of taxonomy */
 						'items_list'                 => sprintf(esc_html__('%s list', 'smart-framework'), $label),
 					)
 				);
@@ -141,13 +156,20 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		public function ajaxMetaForm() {
-			$taxonomy = $_REQUEST['taxonomy'];
-			$this->termMetaDisplay($taxonomy, true);
+            if (!current_user_can('manage_categories')) {
+                die();
+            }
+            check_ajax_referer('gsf_term_meta');
+
+		    if (isset($_REQUEST['taxonomy'])) {
+			    $taxonomy = GSF()->helper()->sanitize_text($_REQUEST['taxonomy']);
+			    $this->termMetaDisplay($taxonomy, true);
+            }
 		}
 
 		public function termMetaAddDisplay($taxonomy) {
 			?>
-			<div class="gsf-term-meta-wrapper gsf-term-meta-add-new" data-taxonomy="<?php echo esc_attr($taxonomy); ?>">
+			<div class="gsf-term-meta-wrapper gsf-term-meta-add-new" data-nonce="<?php echo esc_attr(wp_create_nonce('gsf_term_meta')) ?>" data-taxonomy="<?php echo esc_attr($taxonomy); ?>">
 				<?php $this->termMetaDisplay($taxonomy, true); ?>
 			</div>
 			<?php
@@ -157,7 +179,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 			?>
 			<tr class="form-field">
 				<td colspan="2" style="padding: 0">
-					<div class="gsf-term-meta-wrapper gsf-term-meta-edit">
+					<div class="gsf-term-meta-wrapper gsf-term-meta-edit" data-nonce="<?php echo esc_attr(wp_create_nonce('gsf_term_meta')) ?>">
 						<?php $this->termMetaDisplay($taxonomy, false); ?>
 					</div>
 				</td>
@@ -203,7 +225,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
             }
             $meta_configs = &$this->getMetaConfig();
             $meta_field_keys = array();
-            $current_taxonomy = $_POST['taxonomy'];
+            $current_taxonomy = GSF()->helper()->sanitize_text($_POST['taxonomy']);
 
             $meta_default = array();
 
@@ -218,10 +240,17 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
             }
 
             foreach ($meta_field_keys as $meta_id => $field_meta) {
-                if (isset($_POST[$meta_id])) {
-                    $meta_value = $_POST[$meta_id];
-                    update_term_meta($term_id, $meta_id, $meta_value);
+	            $field_type = isset($field_meta['type']) ? $field_meta['type'] : 'text';
+
+                if (in_array($field_type,array('text', 'ace_editor', 'textarea', 'editor', 'panel', 'repeater'))) {
+                    $meta_value = isset($_POST[$meta_id]) ? ($_POST[$meta_id]) : $field_meta['empty_value'];
                 }
+                else {
+                    $meta_value = isset($_POST[$meta_id]) ? GSF()->helper()->sanitize_text($_POST[$meta_id]) : $field_meta['empty_value'];
+                }
+
+	            $meta_value = apply_filters('gsf_get_filed_value_on_save_option',$meta_value,$meta_id,$field_meta );
+	            update_term_meta($term_id, $meta_id, $meta_value);
             }
         }
 
@@ -231,7 +260,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 			}
 			$meta_configs = &$this->getMetaConfig();
 			$meta_field_keys = array();
-			$current_taxonomy = $_POST['taxonomy'];
+			$current_taxonomy = GSF()->helper()->sanitize_text($_POST['taxonomy']);
 
 			$meta_default = array();
 
@@ -246,12 +275,9 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 			}
 
 			foreach ($meta_field_keys as $meta_id => $field_meta) {
-				if (isset($_POST[$meta_id])) {
-					$meta_value = $_POST[$meta_id];
-				}
-				else {
-					$meta_value = $field_meta['empty_value'];
-				}
+				$meta_value = isset($_POST[$meta_id])
+                    ? GSF()->helper()->sanitize_text($_POST[$meta_id])
+                    : $field_meta['empty_value'];
 				update_term_meta($term_id, $meta_id, $meta_value);
 			}
 		}
@@ -264,7 +290,7 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		private function getMetaValue(&$configs) {
-			$id = isset($_GET['tag_ID']) ? $_GET['tag_ID'] : '0';
+			$id = isset($_GET['tag_ID']) ? GSF()->helper()->sanitize_text($_GET['tag_ID']) : '0';
 			$meta_values = array();
 			$config_keys = GSF()->helper()->getConfigKeys($configs);
 			$config_defaults = GSF()->helper()->getConfigDefault($configs);
@@ -299,19 +325,19 @@ if (!class_exists('GSF_Inc_Admin_Taxonomy')) {
 		}
 
 		private function isTermPage() {
-			$taxonomy = isset($_REQUEST['taxonomy']) ? $_REQUEST['taxonomy'] : '';
-			$action = isset($_REQUEST['action']) ? $_REQUEST['action'] : '';
+			$taxonomy = isset($_REQUEST['taxonomy']) ? GSF()->helper()->sanitize_text($_REQUEST['taxonomy']) : '';
+			$action = isset($_REQUEST['action']) ? GSF()->helper()->sanitize_text($_REQUEST['action']) : '';
 			if (empty($action)) {
-				$screen = get_current_screen();
+				$screen = GSF_Inc_Helper::getInstance()->get_current_screen();
 				$action = $screen->base;
 			}
 			return (('edit-tags' == $action) || ('term' == $action) || ('add-tag' == $action)) && in_array($taxonomy, $this->_taxonomies );
 		}
 
 		private function isNewPage() {
-			$action = isset($_REQUEST['action']) ? $_REQUEST['action'] : '';
+			$action = isset($_REQUEST['action']) ? GSF()->helper()->sanitize_text($_REQUEST['action']) : '';
 			if (empty($action)) {
-				$screen = get_current_screen();
+				$screen = GSF_Inc_Helper::getInstance()->get_current_screen();
 				$action = $screen->base;
 			}
 			return ($action === 'edit-tags');
