@@ -14,6 +14,7 @@ if (!class_exists('ERE_Shortcode_Property')) {
 		 */
 		public static function output( $atts )
 		{
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel');
 			return ere_get_template_html('shortcodes/property/property.php', array('atts' => $atts));
 		}
 	}

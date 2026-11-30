@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-$property_id = isset($_GET['property_id']) ? absint(wp_unslash($_GET['property_id'])) : 0;
+$property_id = isset($_GET['property_id']) ? absint(ere_clean(wp_unslash($_GET['property_id']))) : 0;
 $terms_conditions = ere_get_option('payment_terms_condition');
 $enable_paypal = ere_get_option('enable_paypal',1);
 $enable_stripe = ere_get_option('enable_stripe',1);
@@ -12,16 +12,15 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
 ?>
 <div class="row">
     <div class="col-md-6 col-sm-12">
-        <div class="ere-payment-for panel panel-default">
-            <div class="ere-package-title panel-heading"><?php esc_html_e('Choose Option', 'essential-real-estate'); ?></div>
-            <ul class="list-group">
-                <li class="list-group-item">
-            <span
-                class="badge"><?php echo ere_get_format_money($price_featured_listing); ?></span>
+        <div class="ere-payment-for card ere-card ere-package-item">
+            <div class="card-header"><h5 class="card-title m-0"><?php esc_html_e('Choose Option', 'essential-real-estate'); ?></h5></div>
+            <ul class="list-group p-0">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
                     <label>
-                        <input type="radio" class="ere_payment_for" name="ere_payment_for" value="1" checked>
+                        <input type="radio" class="ere_payment_for" name="ere_payment_for" value="3" checked>
                         <?php esc_html_e('Upgrade to Featured', 'essential-real-estate'); ?>
                     </label>
+                    <span class="badge"><?php echo wp_kses_post(ere_get_format_money($price_featured_listing)); ?></span>
                 </li>
             </ul>
         </div>
@@ -68,7 +67,7 @@ $price_featured_listing = ere_get_option('price_featured_listing',0);
         </div>
         <input type="hidden" id="ere_property_id" name="ere_property_id" value="<?php echo esc_attr($property_id); ?>">
         <p class="terms-conditions"
-           role="alert"><?php echo wp_kses_post(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> before click "Pay Now"', 'essential-real-estate'), get_permalink($terms_conditions))); ?></p>
+           role="alert"><?php /* translators: %s: Terms & Conditions link of page . */ echo wp_kses_post(sprintf(__('Please read <a target="_blank" href="%s"><strong>Terms & Conditions</strong></a> before click "Pay Now"', 'essential-real-estate'), get_permalink($terms_conditions))); ?></p>
         <button id="ere_upgrade_listing" type="button"
                 class="btn btn-success btn-submit"> <?php esc_html_e('Pay Now', 'essential-real-estate'); ?> </button>
     </div>

@@ -8,8 +8,15 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+$users_can_register = ERE_Login_Register::getInstance()->users_can_register();
+$login_text = esc_html__('Login','essential-real-estate');
+if ($users_can_register) {
+	$login_text = esc_html__('Login or Register','essential-real-estate');
+}
+
+
 if(!is_user_logged_in()):?>
-    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user"></i><span class="hidden-xs"><?php esc_html_e('Login or Register','essential-real-estate') ?></span></a>
+    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user"></i><span class="hidden-xs"><?php echo esc_html($login_text) ?></span></a>
 <?php else:
     global $current_user;
     wp_get_current_user();
@@ -27,54 +34,57 @@ if(!is_user_logged_in()):?>
     ?>
     <div class="user-dropdown">
         <span class="user-display-name"><i class="fa fa-user"></i><span class="hidden-xs"><?php echo esc_html($user_login); ?></span></span>
-        <ul class="user-dropdown-menu list-group">
+        <ul class="user-dropdown-menu list-group p-0">
             <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
-                <li class="list-group-item<?php if ($cur_menu == 'my_profile') echo ' active' ?>">
+                <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_profile') echo ' active' ?>">
                     <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-info-circle"></i><?php esc_html_e('My Profile', 'essential-real-estate'); ?></a>
                 </li>
             <?php endif;
             if ($allow_submit) :
                 if ($permalink = ere_get_permalink('my_properties')) : ?>
-                    <li class="list-group-item<?php if ($cur_menu == 'my_properties') echo ' active' ?>">
-                        <span class="badge"><?php echo esc_html($total_properties); ?></span>
+                    <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_properties') echo ' active' ?>">
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-list-alt"></i><?php esc_html_e('My Properties ', 'essential-real-estate'); ?></a>
+	                    <span class="badge badge-primary badge-pill"><?php echo esc_html($total_properties); ?></span>
                     </li>
                 <?php endif;
                 $paid_submission_type = ere_get_option( 'paid_submission_type','no');
                 if($paid_submission_type!='no'):
                     if ($permalink = ere_get_permalink('my_invoices')) : ?>
-                        <li class="list-group-item<?php if ($cur_menu == 'my_invoices') echo ' active' ?>">
-                            <span class="badge"><?php echo esc_html($total_invoices); ?></span>
+                        <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_invoices') echo ' active' ?>">
                             <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-credit-card"></i><?php esc_html_e('My Invoices ', 'essential-real-estate'); ?></a>
+	                        <span class="badge badge-primary badge-pill"><?php echo esc_html($total_invoices); ?></span>
                         </li>
                     <?php endif;
                 endif;
                 if ($permalink = ere_get_permalink('submit_property')) : ?>
-                    <li class="list-group-item">
+                    <li class="d-flex justify-content-between align-items-center list-group-item">
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-plus-circle"></i><?php esc_html_e('Submit New Property', 'essential-real-estate'); ?></a></li>
                 <?php endif;
             endif;
             $enable_favorite = ere_get_option('enable_favorite_property', 1);
             if($enable_favorite==1):
                 if ($permalink = ere_get_permalink('my_favorites')) : ?>
-                    <li class="list-group-item<?php if ($cur_menu == 'my_favorites') echo ' active' ?>">
-                        <span class="badge"><?php echo esc_html($total_favorite); ?></span>
+                    <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_favorites') echo ' active' ?>">
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-heart"></i><?php esc_html_e('My Favorites ', 'essential-real-estate'); ?></a>
+	                    <span class="badge badge-primary badge-pill"><?php echo esc_html($total_favorite); ?></span>
                     </li>
                 <?php endif;
             endif;
             $enable_saved_search = ere_get_option('enable_saved_search', 1);
             if($enable_saved_search==1):
                 if ($permalink = ere_get_permalink('my_save_search')) : ?>
-                    <li class="list-group-item<?php if ($cur_menu == 'my_save_search') echo ' active' ?>">
-                        <span class="badge"><?php echo esc_html($total_save_search); ?></span>
+                    <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_save_search') echo ' active' ?>">
                         <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-search"></i><?php esc_html_e('My Saved Searches', 'essential-real-estate'); ?></a>
+	                    <span class="badge badge-primary badge-pill"><?php echo esc_html($total_save_search); ?></span>
                     </li>
             <?php endif;
             endif; ?>
+
+            <?php do_action('ere_dashboard_navbar', $cur_menu, 'login_menu'); ?>
+
             <li class="list-group-item">
                 <?php $permalink=get_permalink(); ?>
-                <a href="<?php echo wp_logout_url( $permalink ); ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
+                <a href="<?php echo esc_url(wp_logout_url( $permalink )) ; ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
             </li>
         </ul>
     </div>

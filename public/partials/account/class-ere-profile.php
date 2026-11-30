@@ -8,7 +8,22 @@ if (!class_exists('ERE_Profile')) {
      */
     class ERE_Profile
     {
-        /**
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
+
+	    /**
          * Upload profile avatar
          */
         public function profile_image_upload_ajax()
@@ -17,16 +32,17 @@ if (!class_exists('ERE_Profile')) {
             $nonce = isset($_REQUEST['nonce']) ? ere_clean(wp_unslash($_REQUEST['nonce'])) : '';
             if (!wp_verify_nonce($nonce, 'ere_allow_upload_nonce')) {
                 $ajax_response = array('success' => false, 'reason' => esc_html__('Security check failed!', 'essential-real-estate'));
-                echo json_encode($ajax_response);
+                echo wp_json_encode($ajax_response);
                 wp_die();
             }
 
-            $submitted_file = $_FILES['ere_upload_file']; // WPCS: sanitization ok, input var ok.
+            $submitted_file = $_FILES['ere_upload_file'];
 
             $uploaded_image = wp_handle_upload($submitted_file, array('test_form' => false));
 
             if (isset($uploaded_image['file'])) {
                 $file_name = basename($submitted_file['name']);
+
                 $file_type = wp_check_filetype($uploaded_image['file']);
                 $attachment_details = array(
                     'guid' => $uploaded_image['url'],
@@ -48,12 +64,12 @@ if (!class_exists('ERE_Profile')) {
                     'attachment_id' => $attach_id
                 );
 
-                echo json_encode($ajax_response);
+                echo wp_json_encode($ajax_response);
                 wp_die();
 
             } else {
                 $ajax_response = array('success' => false, 'reason' => esc_html__('Image upload failed!!', 'essential-real-estate'));
-                echo json_encode($ajax_response);
+                echo wp_json_encode($ajax_response);
                 wp_die();
             }
         }
@@ -68,73 +84,72 @@ if (!class_exists('ERE_Profile')) {
             $user_id = $current_user->ID;
             check_ajax_referer('ere_update_profile_ajax_nonce', 'ere_security_update_profile');
 
-            $user_firstname = $user_lastname = $user_des = $user_position = $user_email = $user_mobile_number = $user_fax_number = $user_company = $user_office_number = $user_office_address = $user_licenses=$user_facebook_url = $user_twitter_url =  $user_linkedin_url = $user_pinterest_url = $user_instagram_url = $user_skype = $user_youtube_url = $user_vimeo_url = $user_website_url = '';
-            $profile_pic_id = '';
-
             // Update first name
-            if (!empty($_POST['user_firstname'])) {
-                $user_firstname = sanitize_text_field(wp_unslash($_POST['user_firstname']));
+	        $user_firstname = isset($_POST['user_firstname']) ? ere_clean(wp_unslash($_POST['user_firstname'])) : '';
+            if (!empty($user_firstname)) {
                 update_user_meta($user_id, 'first_name', $user_firstname);
             } else {
                 delete_user_meta($user_id, 'first_name');
             }
 
             // Update last name
-            if (!empty($_POST['user_lastname'])) {
-                $user_lastname = sanitize_text_field(wp_unslash($_POST['user_lastname']));
+	        $user_lastname = isset($_POST['user_lastname']) ? ere_clean(wp_unslash($_POST['user_lastname'])) : '';
+            if (!empty($user_lastname)) {
                 update_user_meta($user_id, 'last_name', $user_lastname);
             } else {
                 delete_user_meta($user_id, 'last_name');
             }
 
             // Update author_position
-            if (!empty($_POST['user_position'])) {
-                $user_position = sanitize_text_field(wp_unslash($_POST['user_position']));
+	        $user_position = isset($_POST['user_position']) ? ere_clean(wp_unslash($_POST['user_position'])) : '';
+            if (!empty($user_position)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_position', $user_position);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_position');
             }
             // Update author_fax_number
-            if (!empty($_POST['user_fax_number'])) {
-                $user_fax_number = sanitize_text_field(wp_unslash($_POST['user_fax_number']));
+	        $user_fax_number = isset($_POST['user_fax_number']) ? ere_clean(wp_unslash($_POST['user_fax_number'])) : '';
+            if (!empty($user_fax_number)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_fax_number', $user_fax_number);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_fax_number');
             }
             // Update author_company
-            if (!empty($_POST['user_company'])) {
-                $user_company = sanitize_text_field(wp_unslash($_POST['user_company']));
+	        $user_company = isset($_POST['user_company']) ? ere_clean(wp_unslash($_POST['user_company'])) : '';
+            if (!empty($user_company)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_company', $user_company);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_company');
             }
+
             // Update author_company
-            if (!empty($_POST['user_licenses'])) {
-                $user_licenses = sanitize_text_field(wp_unslash($_POST['user_licenses']));
+	        $user_licenses = isset($_POST['user_licenses']) ? ere_clean(wp_unslash($_POST['user_licenses'])) : '';
+            if (!empty($user_licenses)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_licenses', $user_licenses);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_licenses');
             }
-            if (!empty($_POST['user_office_address'])) {
-                $user_office_address = sanitize_text_field(wp_unslash($_POST['user_office_address']));
+
+	        $user_office_address = isset($_POST['user_office_address']) ? ere_clean(wp_unslash($_POST['user_office_address'])) : '';
+            if (!empty($user_office_address)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_office_address', $user_office_address);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_office_address');
             }
 
             // Update Phone
-            if (!empty($_POST['user_office_number'])) {
-                $user_office_number = sanitize_text_field(wp_unslash($_POST['user_office_number']));
+	        $user_office_number = isset($_POST['user_office_number']) ? ere_clean(wp_unslash($_POST['user_office_number'])) : '';
+            if (!empty($user_office_number)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_office_number', $user_office_number);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_office_number');
             }
 
             // Update Mobile
-            if (!empty($_POST['user_mobile_number'])) {
-                $user_mobile_number = sanitize_text_field(wp_unslash($_POST['user_mobile_number']));
+	        $user_mobile_number = isset($_POST['user_mobile_number']) ? ere_clean(wp_unslash($_POST['user_mobile_number'])) : '';
+            if (!empty($user_mobile_number)) {
                 if ( 0 < strlen( trim( preg_replace( '/[\s\#0-9_\-\+\/\(\)\.]/', '', $user_mobile_number ) ) ) ) {
-                    echo json_encode(array('success' => false, 'message' => esc_html__('The Mobile phone number you entered is not valid. Please try again.', 'essential-real-estate')));
+                    echo wp_json_encode(array('success' => false, 'message' => esc_html__('The Mobile phone number you entered is not valid. Please try again.', 'essential-real-estate')));
                     wp_die();
                 }
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_mobile_number', $user_mobile_number);
@@ -143,64 +158,72 @@ if (!class_exists('ERE_Profile')) {
             }
 
             // Update Skype
-            if (!empty($_POST['user_skype'])) {
-                $user_skype = sanitize_text_field(wp_unslash($_POST['user_skype']));
+	        $user_skype = isset($_POST['user_skype']) ? ere_clean(wp_unslash($_POST['user_skype'])) : '';
+            if (!empty($user_skype)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_skype', $user_skype);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_skype');
             }
 
             // Update facebook
-            if (!empty($_POST['user_facebook_url'])) {
-                $user_facebook_url = esc_url_raw(wp_unslash($_POST['user_facebook_url']));
+	        $user_facebook_url = isset($_POST['user_facebook_url']) ? sanitize_url(wp_unslash($_POST['user_facebook_url'])) : '';
+            if (!empty($user_facebook_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_facebook_url', $user_facebook_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_facebook_url');
             }
 
             // Update twitter
-            if (!empty($_POST['user_twitter_url'])) {
-                $user_twitter_url = esc_url_raw(wp_unslash($_POST['user_twitter_url']));
+	        $user_twitter_url = isset($_POST['user_twitter_url']) ? sanitize_url(wp_unslash($_POST['user_twitter_url'])) : '';
+            if (!empty($user_twitter_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_twitter_url', $user_twitter_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_twitter_url');
             }
 
             // Update linkedin
-            if (!empty($_POST['user_linkedin_url'])) {
-                $user_linkedin_url = esc_url_raw(wp_unslash($_POST['user_linkedin_url']));
+	        $user_linkedin_url = isset($_POST['user_linkedin_url']) ? sanitize_url(wp_unslash($_POST['user_linkedin_url'])) : '';
+            if (!empty($user_linkedin_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_linkedin_url', $user_linkedin_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_linkedin_url');
             }
 
+            // Update tiktok
+            $user_tiktok_url = isset($_POST['user_tiktok_url']) ? sanitize_url(wp_unslash($_POST['user_tiktok_url'])) : '';
+            if (!empty($user_tiktok_url)) {
+                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_tiktok_url', $user_tiktok_url);
+            } else {
+                delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_tiktok_url');
+            }
+
             // Update instagram
-            if (!empty($_POST['user_instagram_url'])) {
-                $user_instagram_url = esc_url_raw(wp_unslash($_POST['user_instagram_url']));
+	        $user_instagram_url = isset($_POST['user_instagram_url']) ? sanitize_url(wp_unslash($_POST['user_instagram_url'])) : '';
+            if (!empty($user_instagram_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_instagram_url', $user_instagram_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_instagram_url');
             }
 
             // Update pinterest
-            if (!empty($_POST['user_pinterest_url'])) {
-                $user_pinterest_url = esc_url_raw(wp_unslash($_POST['user_pinterest_url']));
+	        $user_pinterest_url = isset($_POST['user_pinterest_url']) ? sanitize_url(wp_unslash($_POST['user_pinterest_url'])) : '';
+            if (!empty($user_pinterest_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_pinterest_url', $user_pinterest_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_pinterest_url');
             }
 
             // Update youtube
-            if (!empty($_POST['user_youtube_url'])) {
-                $user_youtube_url = esc_url_raw(wp_unslash($_POST['user_youtube_url']));
+	        $user_youtube_url = isset($_POST['user_youtube_url']) ? sanitize_url(wp_unslash($_POST['user_youtube_url'])) : '';
+            if (!empty($user_youtube_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_youtube_url', $user_youtube_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_youtube_url');
             }
 
             // Update vimeo
-            if (!empty($_POST['user_vimeo_url'])) {
-                $user_vimeo_url = esc_url_raw(wp_unslash($_POST['user_vimeo_url']));
+	        $user_vimeo_url = isset($_POST['user_vimeo_url']) ? sanitize_url(wp_unslash($_POST['user_vimeo_url'])) : '';
+            if (!empty($user_vimeo_url)) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_vimeo_url', $user_vimeo_url);
             } else {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_vimeo_url');
@@ -208,8 +231,8 @@ if (!class_exists('ERE_Profile')) {
 
 
             // Update Profile Picture
-            if (!empty($_POST['profile_pic'])) {
-                $profile_pic_id = sanitize_text_field($_POST['profile_pic']);
+	        $profile_pic_id = isset($_POST['profile_pic']) ? ere_clean(wp_unslash($_POST['profile_pic'])) : '';
+            if (!empty($profile_pic_id)) {
                 $profile_pic = wp_get_attachment_url($profile_pic_id);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_custom_picture', $profile_pic);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_picture_id', $profile_pic_id);
@@ -218,42 +241,30 @@ if (!class_exists('ERE_Profile')) {
                 delete_user_meta($user_id, ERE_METABOX_PREFIX . 'author_picture_id');
             }
             // Update About
-            if (!empty($_POST['user_des'])) {
-                $user_des = wp_filter_post_kses($_POST['user_des']);
-                wp_update_user(array('ID' => $user_id, 'description' => $user_des));
-            } else {
-                $user_des = '';
-                wp_update_user(array('ID' => $user_id, 'description' => $user_des));
-            }
+	        $user_des = isset($_POST['user_des']) ? sanitize_textarea_field(wp_unslash($_POST['user_des'])) : '';
+	        wp_update_user(array('ID' => $user_id, 'description' => $user_des));
+
             // Update website
-            if (!empty($_POST['user_website_url'])) {
-                $user_website_url = esc_url_raw(wp_unslash($_POST['user_website_url']));
-                wp_update_user(array('ID' => $user_id, 'user_url' => $user_website_url));
-            } else {
-                $user_website_url = '';
-                wp_update_user(array('ID' => $user_id, 'user_url' => $user_website_url));
-            }
+	        $user_website_url = isset($_POST['user_website_url']) ? sanitize_url(wp_unslash($_POST['user_website_url'])) : '';
+	        wp_update_user(array('ID' => $user_id, 'user_url' => $user_website_url));
+
             // Update email
-            if (!empty($_POST['user_email'])) {
-                $user_email = sanitize_email(wp_unslash($_POST['user_email']));
+	        $user_email = isset($_POST['user_email']) ? sanitize_email(wp_unslash($_POST['user_email'])) : '';
+            if (!empty($user_email)) {
                 $user_email = is_email($user_email);
                 if (!$user_email) {
-                    echo json_encode(array('success' => false, 'message' => esc_html__('The Email you entered is not valid. Please try again.', 'essential-real-estate')));
+                    echo wp_json_encode(array('success' => false, 'message' => esc_html__('The Email you entered is not valid. Please try again.', 'essential-real-estate')));
                     wp_die();
                 } else {
                     $email_exists = email_exists($user_email);
                     if ($email_exists) {
                         if ($email_exists != $user_id) {
-                            echo json_encode(array('success' => false, 'message' => esc_html__('This Email is already used by another user. Please try a different one.', 'essential-real-estate')));
+                            echo wp_json_encode(array('success' => false, 'message' => esc_html__('This Email is already used by another user. Please try a different one.', 'essential-real-estate')));
                             wp_die();
                         }
-                    } else {
-                        $return = wp_update_user(array('ID' => $user_id, 'user_email' => $user_email));
-                        if (is_wp_error($return)) {
-                            $error = $return->get_error_message();
-                            echo esc_html($error);
-                            wp_die();
-                        }
+                    } elseif (strtolower($user_email) !== strtolower($current_user->user_email)) {
+                        // Do not switch the account email until the user proves ownership of the new address.
+                        $email_change_pending = $this->send_email_change_confirmation($user_id, $user_email);
                     }
                 }
             }
@@ -269,7 +280,7 @@ if (!class_exists('ERE_Profile')) {
                 }
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_description', $user_des);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_position', $user_position);
-                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_email', $user_email);
+                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_email', $current_user->user_email);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_mobile_number', $user_mobile_number);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_fax_number', $user_fax_number);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_company', $user_company);
@@ -279,6 +290,7 @@ if (!class_exists('ERE_Profile')) {
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $user_facebook_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $user_twitter_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $user_linkedin_url);
+                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_tiktok_url', $user_tiktok_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $user_pinterest_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $user_instagram_url);
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_skype', $user_skype);
@@ -287,7 +299,13 @@ if (!class_exists('ERE_Profile')) {
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_website_url', $user_website_url);
                 update_post_meta($agent_id, '_thumbnail_id', $profile_pic_id);
             }
-            echo json_encode(array('success' => true, 'message' => esc_html__('Profile updated', 'essential-real-estate')));
+            if (!empty($email_change_pending)) {
+                $message = esc_html__('Profile updated. A confirmation link has been sent to your new email address. Your email will be changed after you confirm it.', 'essential-real-estate');
+            } else {
+                $message = esc_html__('Profile updated', 'essential-real-estate');
+            }
+            echo wp_json_encode(array('success' => true, 'message' => $message));
+            do_action('ere_update_profile_ajax_success', $user_id);
             wp_die();
         }
 
@@ -306,8 +324,105 @@ if (!class_exists('ERE_Profile')) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_agent_id', '');
             }
             $ajax_response = array('success' => true, 'message' => esc_html__('Success!', 'essential-real-estate'));
-            echo json_encode($ajax_response);
+            echo wp_json_encode($ajax_response);
             wp_die();
+        }
+
+        public function register_user_as_agent($user_id) {
+			if (ere_is_agent()) {
+				$ajax_response = array('success' => true, 'message' => esc_html__('You are already an agent, you cannot register as an agent again!', 'essential-real-estate'));
+				return $ajax_response;
+			}
+
+			if (ere_is_agent_pending()) {
+				$ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered and is pending approval by an admin!', 'essential-real-estate'));
+				return $ajax_response;
+			}
+
+
+
+	        $user = get_user_by( 'id', $user_id );
+
+	        $full_name = $user->user_login;
+	        $agent_firstname = $user->first_name;
+	        $agent_lastname = $user->last_name;
+	        $agent_description = $user->description;
+	        if (!empty($agent_firstname) || !empty($agent_lastname)) {
+		        $full_name = $agent_firstname . ' ' . $agent_lastname;
+	        }
+	        $post_status = 'publish';
+	        $auto_approved_agent = ere_get_option('auto_approved_agent', 1);
+	        if ($auto_approved_agent != 1) {
+		        $post_status = 'pending';
+	        }
+	        //Insert Agent
+	        $agent_id = wp_insert_post(array(
+		        'post_title' => $full_name,
+		        'post_type' => 'agent',
+		        'post_status' => $post_status,
+		        'post_content' => $agent_description
+	        ));
+	        if ($agent_id > 0) {
+		        if ($auto_approved_agent != 1) {
+			        $args = array(
+				        'agent_name' => $full_name,
+				        'agent_url' => get_permalink($agent_id)
+			        );
+			        $admin_email = get_bloginfo('admin_email');
+			        ere_send_email($admin_email, 'admin_mail_approved_agent', $args);
+		        }
+		        update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_agent_id', $agent_id);
+		        $agent_email = $user->user_email;
+		        $agent_website_url = $user->user_url;
+		        $agent_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $user_id);
+		        $agent_fax_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_fax_number', $user_id);
+		        $agent_company = get_the_author_meta(ERE_METABOX_PREFIX . 'author_company', $user_id);
+		        $agent_licenses = get_the_author_meta(ERE_METABOX_PREFIX . 'author_licenses', $user_id);
+		        $agent_office_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_number', $user_id);
+		        $agent_office_address = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user_id);
+		        $agent_facebook_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_facebook_url', $user_id);
+		        $agent_twitter_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_twitter_url', $user_id);
+		        $agent_linkedin_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user_id);
+                $agent_tiktok_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_tiktok_url', $user_id);
+		        $agent_pinterest_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_pinterest_url', $user_id);
+		        $agent_instagram_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_instagram_url', $user_id);
+		        $agent_youtube_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_youtube_url', $user_id);
+		        $agent_vimeo_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_vimeo_url', $user_id);
+		        $agent_skype = get_the_author_meta(ERE_METABOX_PREFIX . 'author_skype', $user_id);
+		        $agent_position = get_the_author_meta(ERE_METABOX_PREFIX . 'author_position', $user_id);
+		        $author_picture_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_picture_id', $user_id);
+
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_user_id', $user_id);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_description', $agent_description);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_position', $agent_position);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_email', $agent_email);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_mobile_number', $agent_mobile_number);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_fax_number', $agent_fax_number);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_company', $agent_company);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_licenses', $agent_licenses);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_number', $agent_office_number);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_address', $agent_office_address);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $agent_facebook_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $agent_twitter_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $agent_linkedin_url);
+                update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_tiktok_url', $agent_tiktok_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $agent_pinterest_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $agent_instagram_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_skype', $agent_skype);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_youtube_url', $agent_youtube_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_vimeo_url', $agent_vimeo_url);
+		        update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_website_url', $agent_website_url);
+		        update_post_meta($agent_id, '_thumbnail_id', $author_picture_id);
+		        if ($auto_approved_agent != 1) {
+			        $ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered and is pending approval by an admin!', 'essential-real-estate'));
+		        } else {
+			        $ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered!', 'essential-real-estate'));
+		        }
+	        } else {
+		        $ajax_response = array('success' => true, 'message' => esc_html__('Failed!', 'essential-real-estate'));
+	        }
+
+            return $ajax_response;
         }
 
         /**
@@ -321,86 +436,12 @@ if (!class_exists('ERE_Profile')) {
                 global $current_user;
                 wp_get_current_user();
                 $user_id = $current_user->ID;
-                $full_name = $current_user->user_login;
-                $agent_firstname = $current_user->first_name;
-                $agent_lastname = $current_user->last_name;
-                $agent_description = $current_user->description;
-                if (!empty($agent_firstname) || !empty($agent_lastname)) {
-                    $full_name = $agent_firstname . ' ' . $agent_lastname;
-                }
-                $post_status = 'publish';
-                $auto_approved_agent = ere_get_option('auto_approved_agent', 1);
-                if ($auto_approved_agent != 1) {
-                    $post_status = 'pending';
-                }
-                //Insert Agent
-                $agent_id = wp_insert_post(array(
-                    'post_title' => $full_name,
-                    'post_type' => 'agent',
-                    'post_status' => $post_status,
-                    'post_content' => $agent_description
-                ));
-                if ($agent_id > 0) {
-                    if ($auto_approved_agent != 1) {
-                        $args = array(
-                            'agent_name' => $full_name,
-                            'agent_url' => get_permalink($agent_id)
-                        );
-                        $admin_email = get_bloginfo('admin_email');
-                        ere_send_email($admin_email, 'admin_mail_approved_agent', $args);
-                    }
-                    update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_agent_id', $agent_id);
-                    $agent_email = $current_user->user_email;
-                    $agent_website_url = $current_user->user_url;
-                    $agent_mobile_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_mobile_number', $user_id);
-                    $agent_fax_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_fax_number', $user_id);
-                    $agent_company = get_the_author_meta(ERE_METABOX_PREFIX . 'author_company', $user_id);
-                    $agent_licenses = get_the_author_meta(ERE_METABOX_PREFIX . 'author_licenses', $user_id);
-                    $agent_office_number = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_number', $user_id);
-                    $agent_office_address = get_the_author_meta(ERE_METABOX_PREFIX . 'author_office_address', $user_id);
-                    $agent_facebook_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_facebook_url', $user_id);
-                    $agent_twitter_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_twitter_url', $user_id);
-                    $agent_linkedin_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user_id);
-                    $agent_pinterest_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_pinterest_url', $user_id);
-                    $agent_instagram_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_instagram_url', $user_id);
-                    $agent_youtube_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_youtube_url', $user_id);
-                    $agent_vimeo_url = get_the_author_meta(ERE_METABOX_PREFIX . 'author_vimeo_url', $user_id);
-                    $agent_skype = get_the_author_meta(ERE_METABOX_PREFIX . 'author_skype', $user_id);
-                    $agent_position = get_the_author_meta(ERE_METABOX_PREFIX . 'author_position', $user_id);
-                    $author_picture_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_picture_id', $user_id);
 
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_user_id', $user_id);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_description', $agent_description);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_position', $agent_position);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_email', $agent_email);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_mobile_number', $agent_mobile_number);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_fax_number', $agent_fax_number);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_company', $agent_company);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_licenses', $agent_licenses);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_number', $agent_office_number);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_office_address', $agent_office_address);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $agent_facebook_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $agent_twitter_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $agent_linkedin_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $agent_pinterest_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $agent_instagram_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_skype', $agent_skype);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_youtube_url', $agent_youtube_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_vimeo_url', $agent_vimeo_url);
-                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_website_url', $agent_website_url);
-                    update_post_meta($agent_id, '_thumbnail_id', $author_picture_id);
-                    if ($auto_approved_agent != 1) {
-                        $ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered and is pending approval by an admin!', 'essential-real-estate'));
-                    } else {
-                        $ajax_response = array('success' => true, 'message' => esc_html__('You have successfully registered!', 'essential-real-estate'));
-                    }
-                } else {
-                    $ajax_response = array('success' => true, 'message' => esc_html__('Failed!', 'essential-real-estate'));
-                }
+	            $ajax_response = $this->register_user_as_agent($user_id);
             } else {
                 $ajax_response = array('success' => false, 'message' => esc_html__('Failed!', 'essential-real-estate'));
             }
-            echo json_encode($ajax_response);
+            echo wp_json_encode($ajax_response);
             wp_die();
         }
 
@@ -413,49 +454,119 @@ if (!class_exists('ERE_Profile')) {
             global $current_user;
             wp_get_current_user();
             $user_id = $current_user->ID;
-            $allowed_html = array();
 
             $oldpass = isset($_POST['oldpass']) ? ere_clean(wp_unslash($_POST['oldpass'])) : '';
             $newpass = isset($_POST['newpass']) ? ere_clean(wp_unslash($_POST['newpass'])) : '';
             $confirmpass = isset($_POST['confirmpass']) ? ere_clean(wp_slash($_POST['confirmpass'])) : '';
 
             if ($newpass == '' || $confirmpass == '') {
-                echo json_encode(array('success' => false, 'message' => esc_html__('New password or confirm password is blank', 'essential-real-estate')));
+                echo wp_json_encode(array('success' => false, 'message' => esc_html__('New password or confirm password is blank', 'essential-real-estate')));
                 wp_die();
             }
             if ($newpass != $confirmpass) {
-                echo json_encode(array('success' => false, 'message' => esc_html__('Passwords do not match', 'essential-real-estate')));
+                echo wp_json_encode(array('success' => false, 'message' => esc_html__('Passwords do not match', 'essential-real-estate')));
                 wp_die();
             }
 
             $user = get_user_by('id', $user_id);
             if ($user && wp_check_password($oldpass, $user->data->user_pass, $user_id)) {
                 wp_set_password($newpass, $user_id);
-                echo json_encode(array('success' => true, 'message' => esc_html__('Password Updated', 'essential-real-estate')));
+                echo wp_json_encode(array('success' => true, 'message' => esc_html__('Password Updated', 'essential-real-estate')));
             } else {
-                echo json_encode(array('success' => false, 'message' => esc_html__('Old password is not correct', 'essential-real-estate')));
+                echo wp_json_encode(array('success' => false, 'message' => esc_html__('Old password is not correct', 'essential-real-estate')));
             }
             wp_die();
         }
 
-        public function profile_update($user_id)
+        public function profile_update($user_id, $old_user_data = null)
         {
             $agent_id = get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id);
             if (!empty($agent_id)) {
                 update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_user_id', $user_id);
+                // Keep the agent email in sync with the (confirmed) account email
+                $user = get_userdata($user_id);
+                if ($user && is_a($old_user_data, 'WP_User') && ($old_user_data->user_email !== $user->user_email) && (get_post_type($agent_id) == 'agent')) {
+                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_email', $user->user_email);
+                }
             }
         }
 
         /**
+         * Send a confirmation link to the new email address. The account email is only changed after confirmation.
+         *
+         * @param $user_id
+         * @param $new_email
+         * @return bool
+         */
+        public function send_email_change_confirmation($user_id, $new_email)
+        {
+            $hash = wp_generate_password(32, false, false);
+            update_user_meta($user_id, ERE_METABOX_PREFIX . 'new_email', array(
+                'hash' => $hash,
+                'newemail' => $new_email,
+                'time' => time()
+            ));
+            $confirm_url = add_query_arg('ere_confirm_email', $hash, home_url('/'));
+            $site_name = wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
+            /* translators: %s: site name. */
+            $subject = sprintf(__('[%s] Confirm your new email address', 'essential-real-estate'), $site_name);
+            /* translators: %1$s: site name, %2$s: confirmation link. */
+            $message = sprintf(__("You recently requested to change the email address of your account on %1\$s.\n\nIf this is correct, please log in and click the following link to confirm the change:\n%2\$s\n\nThis link expires in 48 hours. If you did not request this, you can safely ignore this email.", 'essential-real-estate'), $site_name, $confirm_url);
+            return wp_mail($new_email, $subject, $message);
+        }
+
+        /**
+         * Handle the email change confirmation link
+         */
+        public function confirm_email_change()
+        {
+            if (empty($_GET['ere_confirm_email'])) {
+                return;
+            }
+            $hash = sanitize_text_field(wp_unslash($_GET['ere_confirm_email']));
+            if (!is_user_logged_in()) {
+                wp_safe_redirect(wp_login_url(add_query_arg('ere_confirm_email', $hash, home_url('/'))));
+                exit;
+            }
+            $user_id = get_current_user_id();
+            $pending = get_user_meta($user_id, ERE_METABOX_PREFIX . 'new_email', true);
+            $message = esc_html__('This email confirmation link is invalid or has expired.', 'essential-real-estate');
+            if (is_array($pending) && !empty($pending['hash']) && !empty($pending['newemail']) && hash_equals($pending['hash'], $hash)) {
+                delete_user_meta($user_id, ERE_METABOX_PREFIX . 'new_email');
+                if (time() - (int)$pending['time'] <= 2 * DAY_IN_SECONDS) {
+                    if (email_exists($pending['newemail'])) {
+                        $message = esc_html__('This Email is already used by another user. Please try a different one.', 'essential-real-estate');
+                    } else {
+                        $return = wp_update_user(array('ID' => $user_id, 'user_email' => $pending['newemail']));
+                        if (is_wp_error($return)) {
+                            $message = esc_html($return->get_error_message());
+                        } else {
+                            $message = esc_html__('Your email address has been changed.', 'essential-real-estate');
+                        }
+                    }
+                }
+            }
+            $profile_url = ere_get_permalink('my_profile');
+            wp_die($message, esc_html__('Email confirmation', 'essential-real-estate'), array(
+                'response' => 200,
+                'link_url' => $profile_url ? $profile_url : home_url('/'),
+                'link_text' => esc_html__('Back to profile', 'essential-real-estate'),
+            ));
+        }
+
+        /**
          * Check package available
+         *
          * @param $user_id
          * @return int
          */
         public function user_package_available($user_id)
         {
+            $package_available_result = 1;
+
             $package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user_id);
-            if (empty($package_id)) {
-                return 0;
+            if (!ere_package_is_visible($package_id)) {
+	            $package_available_result = 0;
             } else {
                 $ere_package = new ERE_Package();
                 $package_unlimited_time = get_post_meta($package_id, ERE_METABOX_PREFIX . 'package_unlimited_time', true);
@@ -463,15 +574,18 @@ if (!class_exists('ERE_Profile')) {
                     $expired_date = $ere_package->get_expired_time($package_id, $user_id);
                     $today = time();
                     if ($today > $expired_date) {
-                        return -1;
+	                    $package_available_result = -1;
                     }
                 }
-                $package_num_properties = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_listings', $user_id);
-                if ($package_num_properties != -1 && $package_num_properties < 1) {
-                    return -2;
+                if ($package_available_result != -1) {
+	                $package_num_properties = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_listings', $user_id);
+	                if ($package_num_properties != -1 && $package_num_properties < 1) {
+		                $package_available_result = -2;
+	                }
                 }
             }
-            return 1;
+
+            return apply_filters('ere_user_package_available', $package_available_result, $user_id);
         }
 
         public function custom_user_profile_fields($user)
@@ -576,6 +690,7 @@ if (!class_exists('ERE_Profile')) {
                         <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_agent_id') ; ?>"
                                    id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_agent_id') ; ?>"
                                    value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user->ID)); ?>"
+                                   <?php if (!current_user_can('edit_users')) { echo 'readonly'; } ?>
                                    class="regular-text"></td>
                     </tr>
                 </tbody>
@@ -584,7 +699,7 @@ if (!class_exists('ERE_Profile')) {
             $paid_submission_type = ere_get_option('paid_submission_type', 'no');
             if ($paid_submission_type == 'per_package'):
                 $package_id = get_the_author_meta(ERE_METABOX_PREFIX . 'package_id', $user->ID);
-                if ($package_id > 0):
+                if (ere_package_is_visible($package_id)):
                     $package_remaining_listings = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_listings', $user->ID);
                     $package_featured_remaining_listings = get_the_author_meta(ERE_METABOX_PREFIX . 'package_number_featured', $user->ID);
                     if ($package_remaining_listings == -1) {
@@ -671,6 +786,15 @@ if (!class_exists('ERE_Profile')) {
                                value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_linkedin_url', $user->ID)); ?>"
                                class="regular-text"></td>
                 </tr>
+                <tr class="author-tiktok-url-wrap">
+                    <th><label
+                                for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_tiktok_url') ; ?>"><?php echo esc_html__('Tiktok', 'essential-real-estate'); ?></label>
+                    </th>
+                    <td><input type="text" name="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_tiktok_url') ; ?>"
+                               id="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_tiktok_url') ; ?>"
+                               value="<?php echo esc_attr(get_the_author_meta(ERE_METABOX_PREFIX . 'author_tiktok_url', $user->ID)); ?>"
+                               class="regular-text"></td>
+                </tr>
                 <tr class="author-pinterest-url-wrap">
                     <th><label
                             for="<?php echo esc_attr(ERE_METABOX_PREFIX . 'author_pinterest_url'); ?>"><?php echo esc_html__('Pinterest', 'essential-real-estate'); ?></label>
@@ -719,13 +843,14 @@ if (!class_exists('ERE_Profile')) {
                 $author_mobile_number = isset($_POST[ERE_METABOX_PREFIX . 'author_mobile_number']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_mobile_number'])) : '';
                 $author_fax_number = isset($_POST[ERE_METABOX_PREFIX . 'author_fax_number']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_fax_number'])) : '';
                 $author_skype = isset($_POST[ERE_METABOX_PREFIX . 'author_skype']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_skype'])) : '';
-                $author_facebook_url = isset($_POST[ERE_METABOX_PREFIX . 'author_facebook_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_facebook_url'])) : '';
-                $author_twitter_url = isset($_POST[ERE_METABOX_PREFIX . 'author_twitter_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_twitter_url'])) : '';
-                $author_linkedin_url = isset($_POST[ERE_METABOX_PREFIX . 'author_linkedin_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_linkedin_url'])) : '';
-                $author_pinterest_url = isset($_POST[ERE_METABOX_PREFIX . 'author_pinterest_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_pinterest_url'])) : '';
-                $author_instagram_url = isset($_POST[ERE_METABOX_PREFIX . 'author_instagram_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_instagram_url'])) : '';
-                $author_youtube_url = isset($_POST[ERE_METABOX_PREFIX . 'author_youtube_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_youtube_url'])) : '';
-                $author_vimeo_url = isset($_POST[ERE_METABOX_PREFIX . 'author_vimeo_url']) ? esc_url_raw(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_vimeo_url'])) : '';
+                $author_facebook_url = isset($_POST[ERE_METABOX_PREFIX . 'author_facebook_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_facebook_url'])) : '';
+                $author_twitter_url = isset($_POST[ERE_METABOX_PREFIX . 'author_twitter_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_twitter_url'])) : '';
+                $author_linkedin_url = isset($_POST[ERE_METABOX_PREFIX . 'author_linkedin_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_linkedin_url'])) : '';
+                $author_tiktok_url = isset($_POST[ERE_METABOX_PREFIX . 'author_tiktok_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_tiktok_url'])) : '';
+                $author_pinterest_url = isset($_POST[ERE_METABOX_PREFIX . 'author_pinterest_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_pinterest_url'])) : '';
+                $author_instagram_url = isset($_POST[ERE_METABOX_PREFIX . 'author_instagram_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_instagram_url'])) : '';
+                $author_youtube_url = isset($_POST[ERE_METABOX_PREFIX . 'author_youtube_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_youtube_url'])) : '';
+                $author_vimeo_url = isset($_POST[ERE_METABOX_PREFIX . 'author_vimeo_url']) ? sanitize_url(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_vimeo_url'])) : '';
 
 
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_mobile_number', $author_mobile_number);
@@ -734,11 +859,17 @@ if (!class_exists('ERE_Profile')) {
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_facebook_url', $author_facebook_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_twitter_url', $author_twitter_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_linkedin_url', $author_linkedin_url);
+                update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_tiktok_url', $author_tiktok_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_pinterest_url', $author_pinterest_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_instagram_url', $author_instagram_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_youtube_url', $author_youtube_url);
                 update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_vimeo_url', $author_vimeo_url);
-                $agent_id = isset($_POST[ERE_METABOX_PREFIX . 'author_agent_id']) ? absint(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_agent_id'])) : 0;
+                // Only administrators may link a user to an agent; other users keep their current agent.
+                if (current_user_can('edit_users')) {
+                    $agent_id = isset($_POST[ERE_METABOX_PREFIX . 'author_agent_id']) ? absint(ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_agent_id']))) : 0;
+                } else {
+                    $agent_id = absint(get_the_author_meta(ERE_METABOX_PREFIX . 'author_agent_id', $user_id));
+                }
                 if ($agent_id > 0 && get_post_type($agent_id) == 'agent') {
 
                     $author_company = isset($_POST[ERE_METABOX_PREFIX . 'author_company']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_company'])) : '';
@@ -746,9 +877,15 @@ if (!class_exists('ERE_Profile')) {
                     $author_office_address = isset($_POST[ERE_METABOX_PREFIX . 'author_office_address']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_office_address'])) : '';
                     $author_office_number = isset($_POST[ERE_METABOX_PREFIX . 'author_office_number']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_office_number'])) : '';
                     $author_licenses = isset($_POST[ERE_METABOX_PREFIX . 'author_licenses']) ? ere_clean(wp_unslash($_POST[ERE_METABOX_PREFIX . 'author_licenses'])) : '';
-                    $description = isset($_POST['description']) ? wp_filter_post_kses($_POST['description']) : '';
-                    $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
-                    $agent_website_url = isset($_POST['url']) ? esc_url_raw(wp_unslash($_POST['url'])) : '';
+                    $description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+                    // Users changing their own email must confirm it first (WordPress core); keep the current one until then.
+                    $user_data = get_userdata($user_id);
+                    if (current_user_can('edit_users')) {
+                        $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+                    } else {
+                        $email = $user_data ? $user_data->user_email : '';
+                    }
+                    $agent_website_url = isset($_POST['url']) ? sanitize_url(wp_unslash($_POST['url'])) : '';
 
 
                     update_user_meta($user_id, ERE_METABOX_PREFIX . 'author_agent_id', $agent_id);
@@ -771,6 +908,7 @@ if (!class_exists('ERE_Profile')) {
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_facebook_url', $author_facebook_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_twitter_url', $author_twitter_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_linkedin_url', $author_linkedin_url);
+                    update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_tiktok_url', $author_tiktok_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_pinterest_url', $author_pinterest_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_instagram_url', $author_instagram_url);
                     update_post_meta($agent_id, ERE_METABOX_PREFIX . 'agent_youtube_url', $author_youtube_url);
