@@ -30,29 +30,28 @@ if (!class_exists('ERE_Vc_Param_Selectize')) {
 				$settings['param_name'],
 				"{$settings['type']}_field"
 			);
-			$field_class = implode(' ', array_filter($field_classes));
+			$field_class = implode(' ', $field_classes);
 			$multiple = isset($settings['multiple']) ? $settings['multiple'] : false;
 			$tags = isset($settings['tags']) ? $settings['tags'] : false;
+
 			$attributes = array(
-				'data-selectize="true"'
+				'data-selectize' => true
 			);
 
 			if (($multiple === true) || (($tags === true) && !empty($settings['value']) )) {
-				$attributes[] = 'multiple="multiple"';
+				$attributes['multiple'] = 'multiple';
 				if (!is_array($value)) {
 					$value = preg_split('/\,/', $value);
 				}
 			}
 
 			if ($tags === true) {
-				$attributes[] = 'data-tags="true"';
+				$attributes['data-tags'] = true;
 			}
 
 			if ((($multiple === true) || ($tags === true)) && !empty($settings['value'])) {
-				$attributes[] = "data-value='". (is_array($value) ? json_encode($value) : $value)  ."'";
+				$attributes['data-value'] = $value;
 			}
-
-			$attributes = implode(' ', array_filter($attributes));
 
 			$options = array();
 			if (!empty($settings['value'])) {
@@ -65,9 +64,9 @@ if (!class_exists('ERE_Vc_Param_Selectize')) {
 			?>
 			<div class="ere-vc-selectize-wrapper">
 				<?php if (($tags === true) && empty($settings['value'])): ?>
-					<input class="<?php echo esc_attr($field_class) ?>" <?php echo ($attributes); ?> value="<?php echo esc_attr($value); ?>" type="text" name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
+					<input class="<?php echo esc_attr($field_class) ?>" <?php ere_render_html_attr($attributes); ?> value="<?php echo esc_attr($value); ?>" type="text" name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
 				<?php else: ?>
-					<select class="<?php echo esc_attr($field_class) ?>" <?php echo ($attributes); ?> name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
+					<select class="<?php echo esc_attr($field_class) ?>" <?php ere_render_html_attr($attributes); ?> name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
 						<?php foreach ($options as $index => $data): ?>
 							<?php
 							if (is_numeric($index) && (is_string($data) || is_numeric($data))) {
@@ -80,16 +79,16 @@ if (!class_exists('ERE_Vc_Param_Selectize')) {
 								$option_value = $data;
 								$option_label = $index;
 							}
-							$selected = '';
 							if (!is_array($value)) {
 								$option_value_string = (string) $option_value;
 								$value_string = (string) $value;
-								if ( '' !== $value && $option_value_string === $value_string ) {
-									$selected = ' selected="selected"';
-								}
 							}
 							?>
-							<option value="<?php echo esc_attr($option_value) ?>" <?php echo ($selected) ?>><?php echo esc_html($option_label) ?></option>
+							<option value="<?php echo esc_attr($option_value) ?>"
+                                <?php if ('' !== $value && $option_value_string === $value_string): ?>
+                                    selected="selected"
+                                <?php endif; ?>
+                                ><?php echo esc_html($option_label) ?></option>
 						<?php endforeach; ?>
 					</select>
 				<?php endif; ?>
@@ -99,9 +98,9 @@ if (!class_exists('ERE_Vc_Param_Selectize')) {
 		}
 
 		public function enqueue_admin_resources() {
-			wp_enqueue_style('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.css', array(), '0.12.3');
-			wp_enqueue_style('selectize_default', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/css/selectize.default.css', array(), '0.12.3');
-			wp_enqueue_script('selectize', ERE_PLUGIN_URL . 'includes/smart-framework/assets/vendors/selectize/js/selectize.js', array('jquery'), '0.12.3', true);
+			wp_enqueue_style('selectize', ERE_PLUGIN_URL . 'lib/smart-framework/assets/vendors/selectize/css/selectize.css', array(), '0.12.3');
+			wp_enqueue_style('selectize_default', ERE_PLUGIN_URL . 'lib/smart-framework/assets/vendors/selectize/css/selectize.default.css', array(), '0.12.3');
+			wp_enqueue_script('selectize', ERE_PLUGIN_URL . 'lib/smart-framework/assets/vendors/selectize/js/selectize.js', array('jquery'), '0.12.3', true);
 		}
 	}
 	new ERE_Vc_Param_Selectize();

@@ -125,11 +125,9 @@ class StripeObject implements ArrayAccess, JsonSerializable
                     . "with the result returned by Stripe's API, "
                     . "probably as a result of a save(). The attributes currently "
                     . "available on this object are: $attrs";
-            error_log($message);
             return $nullval;
         } else {
             $class = get_class($this);
-            error_log("Stripe Notice: Undefined property of $class instance: $k");
             return $nullval;
         }
     }
@@ -263,9 +261,9 @@ class StripeObject implements ArrayAccess, JsonSerializable
     public function __toJSON()
     {
         if (defined('JSON_PRETTY_PRINT')) {
-            return json_encode($this->__toArray(true), JSON_PRETTY_PRINT);
+            return wp_json_encode($this->__toArray(true), JSON_PRETTY_PRINT);
         } else {
-            return json_encode($this->__toArray(true));
+            return wp_json_encode($this->__toArray(true));
         }
     }
 

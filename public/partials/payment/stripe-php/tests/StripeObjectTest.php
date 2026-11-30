@@ -92,7 +92,7 @@ class StripeObjectTest extends TestCase
         $s = new StripeObject();
         $s->foo = 'a';
 
-        $this->assertEquals('{"foo":"a"}', json_encode($s->__toArray()));
+        $this->assertEquals('{"foo":"a"}', wp_json_encode($s->__toArray()));
     }
 
     public function testReplaceNewNestedUpdatable()

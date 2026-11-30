@@ -23,10 +23,11 @@ jQuery(document).ready(function ($) {
             if(search_field !== []) {
                 for (var k in search_field){
                     if (search_field.hasOwnProperty(k)) {
-                        query_string += k+"="+search_field[k] + "&";
+                        query_string += k+"="+encodeURIComponent(search_field[k]) + "&";
                     }
                 }
             }
+
             query_string = query_string.substring('0', query_string.length - 1);
             window.location.href = search_url+query_string;
         });

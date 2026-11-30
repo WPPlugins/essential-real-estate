@@ -19,8 +19,10 @@ $column_sm = ere_get_option('archive_agent_column_sm', '2');
 $column_xs = ere_get_option('archive_agent_column_xs', '2');
 $column_mb = ere_get_option('archive_agent_column_mb', '1');
 
-if (isset($_SESSION["agent_view_as"]) && !empty($_SESSION["agent_view_as"]) && in_array($_SESSION["agent_view_as"], array('agent-list', 'agent-grid'))) {
-    $agent_layout_style = $_SESSION["agent_view_as"];
+ERE_Compare::open_session();
+$ss_agent_view_as = isset($_SESSION["agent_view_as"]) ? ere_clean(wp_unslash($_SESSION["agent_view_as"])) : '';
+if (in_array($ss_agent_view_as, array('agent-list', 'agent-grid'))) {
+    $agent_layout_style = $ss_agent_view_as;
 }
 
 $wrapper_classes = array(
@@ -39,28 +41,31 @@ $wrapper_classes[] = 'row columns-' . $column_lg . ' columns-md-' . $column_md .
 $args = array(
     'posts_per_page' => $posts_per_page,
     'post_type' => 'agent',
-    'orderby' => 'date',
-    'order' => 'DESC',
+    'orderby'   => array(
+        'menu_order'=>'ASC',
+        'date' =>'DESC',
+    ),
     'offset' => (max(1, get_query_var('paged')) - 1) * $posts_per_page,
     'ignore_sticky_posts' => 1,
     'post_status' => 'publish'
 );
-if (isset($_GET['sortby']) && in_array($_GET['sortby'], array('a_date','d_date','a_name','d_name'))) {
-    if ($_GET['sortby'] == 'a_date') {
+$sortby = isset($_GET['sortby']) ? ere_clean(wp_unslash($_GET['sortby'])) : '';
+if (in_array($sortby, array('a_date','d_date','a_name','d_name'))) {
+    if ($sortby == 'a_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'ASC';
-    } else if ($_GET['sortby'] == 'd_date') {
+    } else if ($sortby == 'd_date') {
         $args['orderby'] = 'date';
         $args['order'] = 'DESC';
-    }else if ($_GET['sortby'] == 'a_name') {
+    }else if ($sortby == 'a_name') {
         $args['orderby'] = 'post_title';
         $args['order'] = 'ASC';
-    }else if ($_GET['sortby'] == 'd_name') {
+    }else if ($sortby == 'd_name') {
         $args['orderby'] = 'post_title';
         $args['order'] = 'DESC';
     }
 }
-if ($agency != '') {
+if (!empty($agency)) {
     $args['tax_query'] = array(
         array(
             'taxonomy' => 'agency',
@@ -70,30 +75,29 @@ if ($agency != '') {
         )
     );
 }
-$keyword = '';
-if (isset ($_GET['agent_name'])) {
-    $keyword = trim($_GET['agent_name']);
-    if (!empty($keyword)) {
-        $args['s'] = $keyword;
-    }
+$keyword = isset($_GET['agent_name']) ? ere_clean(wp_unslash($_GET['agent_name'])) : '';
+if (!empty($keyword)) {
+	$args['s'] = $keyword;
 }
+
+$args = apply_filters('ere_agent_archive_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
 $wrapper_classes = implode(' ', array_filter($wrapper_classes));
-
-$min_suffix = ere_get_option('enable_min_css', 0) == 1 ? '.min' : '';
-wp_print_styles( ERE_PLUGIN_PREFIX . 'agent');
-wp_print_styles( ERE_PLUGIN_PREFIX . 'archive-agent');
-
-$min_suffix_js = ere_get_option('enable_min_js', 0) == 1 ? '.min' : '';
-wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-agent', ERE_PLUGIN_URL . 'public/assets/js/agent/ere-archive-agent' . $min_suffix_js . '.js', array('jquery'), ERE_PLUGIN_VER, true);
 ?>
     <div class="ere-archive-agent-wrap">
         <?php do_action('ere_archive_agent_before_main_content');?>
         <div class="ere-archive-agent">
-            <div class="above-archive-agent mg-bottom-60 sm-mg-bottom-40">
-                <?php do_action('ere_archive_agent_heading', $total_post); ?>
-                <?php do_action('ere_archive_agent_action', $keyword); ?>
+            <div class="above-archive-agent ere__archive-agent-above">
+                <?php
+                /**
+                 * Hook: ere_before_archive_agent.
+                 *
+                 * @hooked ere_template_archive_agent_heading - 5
+                 * @hooked ere_template_archive_agent_action - 15
+                 */
+                do_action('ere_before_archive_agent', $total_post);
+                ?>
             </div>
             <?php if ($data->have_posts()): ?>
                 <div class="<?php echo esc_attr($wrapper_classes) ?>">
@@ -106,7 +110,7 @@ wp_enqueue_script(ERE_PLUGIN_PREFIX . 'archive-agent', ERE_PLUGIN_URL . 'public/
                     <?php endwhile; ?>
                 </div>
             <?php else: ?>
-                <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
+                <?php ere_get_template('loop/content-none.php'); ?>
                 <?php
             endif; ?>
             <div class="clearfix"></div>

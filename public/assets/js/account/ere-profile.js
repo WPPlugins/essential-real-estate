@@ -4,7 +4,7 @@
         if (typeof ere_profile_vars !== "undefined") {
 
             var ajax_url = ere_profile_vars.ajax_url;
-            var upload_nonce = ere_profile_vars.upload_nonce;
+            var ajax_upload_url = ere_profile_vars.ajax_upload_url;
             var file_type_title = ere_profile_vars.file_type_title;
             var ere_site_url = ere_profile_vars.ere_site_url;
             var confirm_become_agent_msg=ere_profile_vars.confirm_become_agent_msg;
@@ -15,16 +15,13 @@
                 errorElement: "span", // wrap error elements in span not label
                 rules: {
                     user_firstname: {
-                        required: true,
-                        pattern: /^[a-zA-Z ]+/
+                        required: true
                     },
                     user_lastname: {
-                        required: true,
-                        pattern: /^[a-zA-Z ]+/
+                        required: true
                     },
                     user_email: {
-                        required: true,
-                        pattern: /^[\w\-\.\+]+\@[a-zA-Z0-9\.\-]+\.[a-zA-z0-9]{2,4}$/
+                        required: true
                     },
                     user_mobile_number: {
                         required: true
@@ -62,8 +59,8 @@
                             'user_office_address': $("#user_office_address").val(),
                             'user_facebook_url': $("#user_facebook_url").val(),
                             'user_twitter_url': $("#user_twitter_url").val(),
-                            'user_googleplus_url': $("#user_googleplus_url").val(),
                             'user_linkedin_url': $("#user_linkedin_url").val(),
+                            'user_tiktok_url': $("#user_tiktok_url").val(),
                             'user_pinterest_url': $("#user_pinterest_url").val(),
                             'user_instagram_url': $("#user_instagram_url").val(),
                             'user_skype': $("#user_skype").val(),
@@ -229,7 +226,7 @@
                 file_data_name: 'ere_upload_file',
                 container: 'ere_profile_plupload_container',
                 multi_selection: false,
-                url: ajax_url + "?action=ere_profile_image_upload_ajax&nonce=" + upload_nonce,
+                url: ajax_upload_url,
                 filters: {
                     mime_types: [
                         {title: file_type_title, extensions: "jpg,jpeg,gif,png"}
@@ -271,7 +268,7 @@
 
                 if (response.success) {
 
-                    var profileThumbHTML = '<img src="' + response.url + '" alt="" />' +
+                    var profileThumbHTML = '<img src="' + response.url + '"/>' +
                         '<input type="hidden" class="profile-pic-id" id="profile-pic-id" name="profile-pic-id" value="' + response.attachment_id + '"/>';
 
                     document.getElementById("holder-" + file.id).innerHTML = profileThumbHTML;

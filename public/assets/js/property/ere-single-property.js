@@ -1,19 +1,31 @@
+var ERE_SINGLE_PROPERTY = ERE_SINGLE_PROPERTY || {};
 (function ($) {
     'use strict';
-    $(document).ready(function () {
-        var isRTL = $('body').hasClass('rtl');
-        ERE.contact_agent_by_email();
-        function ere_single_property_gallery($propertyGalleryWrap){
-            var $sliderMain = $propertyGalleryWrap.find('.single-property-image-main'),
-                $sliderThumb = $propertyGalleryWrap.find('.single-property-image-thumb');
+
+    var $body = $('body'),
+        $window = $(window),
+        $document = $(document),
+        isRTL = $body.hasClass('rtl');
+
+    ERE_SINGLE_PROPERTY = {
+        init: function () {
+            var $propertyGalleryWrap = $('.property-gallery-wrap');
+            this.gallery($propertyGalleryWrap);
+            this.print();
+        },
+        gallery: function ($wrapper){
+            var $sliderMain = $wrapper.find('.single-property-image-main'),
+                $sliderThumb = $wrapper.find('.single-property-image-thumb');
 
             $sliderMain.owlCarousel({
                 items: 1,
                 nav:true,
+                navElement: 'div',
                 navText: ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],
                 dots:false,
                 loop: false,
                 smartSpeed: 500,
+                autoHeight: true,
                 rtl: isRTL
             }).on('changed.owl.carousel', syncPosition);
 
@@ -21,6 +33,7 @@
                 $sliderThumb.find(".owl-item").eq(0).addClass("current");
             }).owlCarousel({
                 items : 5,
+                navElement: 'div',
                 nav: false,
                 dots: false,
                 rtl: isRTL,
@@ -73,24 +86,22 @@
                 var number = $(this).index();
                 $sliderMain.data('owl.carousel').to(number, 500, true);
             });
-        }
-        var $propertyGalleryWrap = $('.property-gallery-wrap');
-        ere_single_property_gallery($propertyGalleryWrap);
-
-        function ere_property_print() {
+        },
+        print: function () {
+            var self = this;
             $('#property-print').on('click', function (e) {
                 e.preventDefault();
                 var $this = $(this),
                     property_id = $this.data('property-id'),
                     ajax_url = $this.data('ajax-url'),
-                    property_print_window = window.open('', 'Property Print Window', 'scrollbars=0,menubar=0,resizable=1,width=991 ,height=800');
+                    property_print_window = window.open('', ere_single_property_vars.localization.print_window_title, 'scrollbars=0,menubar=0,resizable=1,width=991 ,height=800');
                 $.ajax({
                     type: 'POST',
-                    url: ajax_url,
+                    url: ere_single_property_vars.ajax_url,
                     data: {
                         'action': 'property_print_ajax',
                         'property_id': property_id,
-                        'isRTL': $('body').hasClass('rtl') ? 'true' : 'false'
+                        'isRTL': isRTL
                     },
                     success: function (html) {
                         property_print_window.document.write(html);
@@ -100,6 +111,118 @@
                 });
             });
         }
-        ere_property_print();
+    };
+
+    ERE_SINGLE_PROPERTY.MAP = {
+        map: null,
+        marker: null,
+        autoComplete : null,
+        directionsService: null,
+        directionsDisplay: null,
+        id: 'ere__single_property_map',
+        elements : {
+            $wrap: null,
+            $input : null,
+            $total: null,
+            $number: null,
+            $btn: null,
+        },
+        lat: '',
+        lng: '',
+        init: function () {
+            this.elements.$wrap = $('.ere__single-property-map-directions');
+            if (this.elements.$wrap.length === 0) {
+                return;
+            }
+            this.elements.$input = this.elements.$wrap.find('.ere__spmd-input');
+            this.elements.$btn = this.elements.$wrap.find('.ere__spmd-btn');
+            this.elements.$total = this.elements.$wrap.find('.ere__spmd-total');
+            this.elements.$number = this.elements.$wrap.find('.ere__spmd-number');
+            this.setupMap();
+            this.direction();
+        },
+        setupMap: function () {
+            var self = this;
+            var t = ERE_MAP.getInstance(this.id);
+            self.map = t.instance;
+
+            self.autoComplete = new ERE_MAP.Autocomplete(self.elements.$input[0]);
+            self.autoComplete.change(function (e) {
+                if (e) {
+                    self.lat = e.latitude;
+                    self.lng = e.longitude;
+                }
+            });
+
+            if (self.map.markers) {
+                self.marker = self.map.markers[0];
+            }
+
+            self.directionsService = new ERE_MAP.DirectionsService();// new google.maps.DirectionsService;
+            self.directionsDisplay = new ERE_MAP.DirectionsRenderer();//new google.maps.DirectionsRenderer;
+
+        },
+        direction: function () {
+            var self = this;
+            self.elements.$btn.on('click',function (event){
+               event.preventDefault();
+               if (self.elements.$input.val() === '') {
+                   self.marker.show();
+                   self.directionsDisplay.clear();
+                   self.elements.$total.hide();
+                   return;
+               }
+
+                self.directionsDisplay.setMap(self.map);
+
+                var request = {
+                    origin: self.marker.getPosition(),
+                    destination: new ERE_MAP.LatLng(self.lat,self.lng),
+                };
+
+                self.directionsService.route(request, function(results) {
+                    if (results) {
+                        self.directionsDisplay.setDirections(results);
+                        self.marker.hide();
+                    }
+                });
+
+            });
+
+            self.directionsDisplay.change(function (results) {
+                self.getDistance(results);
+            });
+        },
+        getDistance: function (total){
+            var self = this;
+            var unit = 'm';
+            switch (ere_map_vars.units) {
+                case 'kilometre':
+                    total = total / 1000;
+                    unit = 'km';
+                    break;
+                case 'mile':
+                    total = total * 0.000621371;
+                    unit = 'mi';
+                    break;
+            }
+            self.elements.$number.html(total + ' ' + unit);
+            self.elements.$total.show();
+        }
+
+    };
+
+    $(document).on('maps:loaded', function () {
+        ERE_SINGLE_PROPERTY.MAP.init();
     });
+
+    $(document).ready(function () {
+        ERE_SINGLE_PROPERTY.init();
+    });
+
+
+
+
+
+
 })(jQuery);
