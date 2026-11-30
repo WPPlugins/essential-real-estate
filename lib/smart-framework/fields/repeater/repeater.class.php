@@ -16,9 +16,9 @@ if (!class_exists('GSF_Field_Repeater')) {
 					$count_clone = !is_array($this->_value) ? 1 : count($this->_value);
 					$count_clone = $count_clone > 0 ? $count_clone : 1;
 					?>
-					<div class="gsf-field-clone-wrapper gsf-field-repeater-clone <?php echo $this->isSort() ? 'gsf-field-clone-sortable' : '' ; ?>">
+					<div class="gsf-field-clone-wrapper gsf-field-repeater-clone <?php echo esc_attr($this->isSort() ? 'gsf-field-clone-sortable' : ''); ?>">
 						<?php for ($index = 0; $index < $count_clone; $index++): ?>
-							<div class="gsf-field-clone-item gsf-field-repeater-clone-item" data-clone-index="<?php echo $index; ?>">
+							<div class="gsf-field-clone-item gsf-field-repeater-clone-item" data-clone-index="<?php echo esc_attr($index); ?>">
 								<div class="gsf-field-content-inner">
 									<?php
 									$this->_cloneIndex = $index;
@@ -60,7 +60,7 @@ if (!class_exists('GSF_Field_Repeater')) {
 				$header_classes[] = 'gsf-field-repeater-is-sortable';
 			}
 			?>
-			<div class="<?php echo join(' ', $header_classes); ?>">
+			<div class="<?php echo esc_attr(join(' ', $header_classes)) ; ?>">
 				<?php
 			foreach ($this->_setting['fields'] as &$setting) {
 				if (empty($setting['type'])) {
@@ -151,7 +151,7 @@ if (!class_exists('GSF_Field_Repeater')) {
 				$header_classes[] = 'gsf-field-repeater-is-sortable';
 			}
 			?>
-			<div class="<?php echo join(' ', $header_classes); ?>">
+			<div class="<?php echo esc_attr(join(' ', $header_classes)); ?>">
 				<?php
 				foreach ($this->_setting['fields'] as &$setting) {
 					if (empty($setting['type'])) {
@@ -163,7 +163,7 @@ if (!class_exists('GSF_Field_Repeater')) {
 					$col = isset($setting['col']) ? $setting['col'] :  $this->getCol();
 					$desc = isset($setting['desc']) ? $setting['desc'] : '';
 					if (!empty($desc)) {
-						echo sprintf('<div class="gsf-col gsf-col-%s"><p class="gsf-desc">%s</p></div>', $col, $desc);
+						echo sprintf('<div class="gsf-col gsf-col-%s"><p class="gsf-desc">%s</p></div>', esc_attr($col), esc_html($desc));
 					}
 				}
 				?>

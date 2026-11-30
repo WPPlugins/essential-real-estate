@@ -6,11 +6,13 @@ $autoload = (int)$argv[1];
 $returnStatus = null;
 
 if (!$autoload) {
-    // Modify composer to not autoload Stripe
-    $composer = json_decode(file_get_contents('composer.json'), true);
+    require_once(ABSPATH . 'wp-admin/includes/file.php');
+    WP_Filesystem();
+    global $wp_filesystem;
+    $composer = wp_json_file_decode('composer.json',array('associative' => true));
     unset($composer['autoload']);
     unset($composer['require-dev']['squizlabs/php_codesniffer']);
-    file_put_contents('composer.json', json_encode($composer));
+    $wp_filesystem->put_contents('composer.json', wp_json_encode($composer), FS_CHMOD_FILE);
 }
 
 passthru('composer install', $returnStatus);
@@ -34,3 +36,4 @@ passthru("./vendor/bin/phpunit -c $config", $returnStatus);
 if ($returnStatus !== 0) {
     exit(1);
 }
+

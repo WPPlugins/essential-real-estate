@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by G5Theme.
- * User: trungpq
- * Date: 17/01/2017
- * Time: 01:58 PM
- */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
@@ -82,26 +76,27 @@ $payment_method = ERE_Invoice::get_invoice_payment_method($invoice_meta['invoice
 $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 ?>
 <div class="single-invoice-wrap">
-	<div class="home-page-info pull-left">
-		<?php if(!empty( $image_src )): ?>
-			<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
-				 width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
-		<?php endif; ?>
-	</div>
-	<div class="invoice-info pull-right">
-		<p class="invoice-id">
-			<span><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
-			<?php echo esc_html( $invoice_id ); ?>
-		</p>
-		<p class="invoice-date">
-			<span><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
-			<?php echo date_i18n(get_option('date_format'), strtotime($invoice_date)); ?>
-		</p>
-	</div>
-	<div class="clearfix"></div>
+    <div class="ere__single-invoice-header">
+        <div class="home-page-info">
+            <?php if(!empty( $image_src )): ?>
+                <img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
+                     width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
+            <?php endif; ?>
+        </div>
+        <div class="invoice-info">
+            <p class="invoice-id">
+                <span><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
+                <?php echo esc_html( $invoice_id ); ?>
+            </p>
+            <p class="invoice-date">
+                <span><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
+                <?php echo date_i18n(get_option('date_format'), strtotime($invoice_date)); ?>
+            </p>
+        </div>
+    </div>
 	<!-- Begin Agent Info -->
-	<div class="agent-info">
-		<div class="agent-main-info pull-left">
+	<div class="ere__single-invoice-agent agent-info">
+		<div class="agent-main-info">
 			<p><?php esc_html_e( 'To:', 'essential-real-estate' ) ?></p>
 			<?php if(!empty( $agent_name )): ?>
 				<div class="full-name">
@@ -116,7 +111,7 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 				</div>
 			<?php endif; ?>
 		</div>
-		<div class="agent-company-info pull-right">
+		<div class="agent-company-info">
 			<p><?php esc_html_e( 'From:', 'essential-real-estate' ) ?></p>
 			<?php if(!empty( $company_name )): ?>
 				<div class="company-name">
@@ -137,10 +132,9 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 				</div>
 			<?php endif; ?>
 		</div>
-		<div class="clearfix"></div>
 	</div>
 	<!-- End Agent Info -->
-	<div class="billing-info">
+	<div class="ere__single-invoice-billing billing-info">
 		<table>
 			<tbody>
 			<tr>
@@ -157,17 +151,19 @@ $total_price = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 			</tr>
 			<tr>
 				<th><?php esc_html_e( 'Total Price:', 'essential-real-estate' ); ?></th>
-				<td><?php echo esc_html( $total_price ); ?></td>
+				<td><?php echo wp_kses_post( $total_price ); ?></td>
 			</tr>
 			</tbody>
 		</table>
 	</div>
-	<div class="single-invoice-action">
+	<div class="ere__single-invoice-action single-invoice-action">
 		<?php if(ere_get_option('enable_print_invoice','1')=='1'):?>
-		<a href="javascript:void(0)" id="invoice-print" data-toggle="tooltip"
+		<a href="javascript:void(0)" id="invoice-print"
+           data-toggle="tooltip"
 		   title="<?php esc_attr_e( 'Print', 'essential-real-estate' ); ?>"
 		   data-invoice-id="<?php echo esc_attr( $invoice_id ); ?>"
-		   data-ajax-url="<?php echo ERE_AJAX_URL; ?>">
+           data-nonce="<?php echo esc_attr(wp_create_nonce('ere_print_invoice'))?>"
+		   data-ajax-url="<?php echo esc_url(ERE_AJAX_URL) ; ?>">
 			<i class="fa fa-print"></i>
 		</a>
 		<?php endif;?>

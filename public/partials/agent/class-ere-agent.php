@@ -8,6 +8,20 @@ if (!class_exists('ERE_Agent')) {
      */
     class ERE_Agent
     {
+	    /*
+		 * loader instances
+		 */
+	    private static $_instance;
+
+	    public static function getInstance()
+	    {
+		    if (self::$_instance == null) {
+			    self::$_instance = new self();
+		    }
+
+		    return self::$_instance;
+	    }
+
         /**
          * submit review
          */
@@ -18,19 +32,23 @@ if (!class_exists('ERE_Agent')) {
             wp_get_current_user();
             $user_id = $current_user->ID;
             $user = get_user_by('id', $user_id);
-            $agent_id = isset($_POST['agent_id']) ? absint(wp_unslash($_POST['agent_id'])) : -1;
+            $agent_id = isset($_POST['agent_id']) ? absint(ere_clean(wp_unslash($_POST['agent_id']))) : -1;
             $rating_value = isset($_POST['rating']) ? ere_clean(wp_unslash($_POST['rating'])) : '';
-            $my_review = $wpdb->get_row($wpdb->prepare("SELECT * FROM $wpdb->comments as comment INNER JOIN $wpdb->commentmeta AS meta WHERE comment.comment_post_ID = %d AND comment.user_id = %d  AND meta.meta_key = 'agent_rating' AND meta.comment_id = comment.comment_ID ORDER BY comment.comment_ID DESC",$agent_id,$user_id));
+            $message = isset($_POST['message']) ? wp_filter_post_kses($_POST['message']) : '';
+            if (empty($message)) {
+                wp_send_json_error(esc_html__('Message is Empty!','essential-real-estate'));
+            }
+            $my_review = ere_agent_get_review_by_user_id($agent_id,$user_id);
             $comment_approved = 1;
             $auto_publish_review_agent = ere_get_option( 'review_agent_approved_by_admin',0 );
             if ($auto_publish_review_agent == 1) {
                 $comment_approved = 0;
             }
             if ( $my_review === null ) {
-            	$data = Array();
+            	$data = array();
                 $user = $user->data;
                 $data['comment_post_ID'] = $agent_id;
-                $data['comment_content'] = isset($_POST['message']) ? wp_filter_post_kses($_POST['message']) : '';
+                $data['comment_content'] = $message;
                 $data['comment_date'] = current_time('mysql');
                 $data['comment_approved'] = $comment_approved;
                 $data['comment_author'] = $user->user_login;
@@ -44,17 +62,17 @@ if (!class_exists('ERE_Agent')) {
                     do_action('ere_agent_rating_meta',$agent_id,$rating_value);
                 }
             } else {
-                $data = Array();
+                $data = array();
                 $data['comment_ID'] = $my_review->comment_ID;
                 $data['comment_post_ID'] = $agent_id;
-                $data['comment_content'] = isset($_POST['message']) ? wp_filter_post_kses($_POST['message']) : '';
+                $data['comment_content'] = $message;
                 $data['comment_date'] = current_time('mysql');
                 $data['comment_approved'] = $comment_approved;
 
                 wp_update_comment($data);
-                update_comment_meta($my_review->comment_ID, 'agent_rating', $rating_value, $my_review->meta_value);
+                update_comment_meta($my_review->comment_ID, 'agent_rating', $rating_value, $my_review->rate);
                 if ($comment_approved == 1) {
-	                do_action('ere_agent_rating_meta',$agent_id,$rating_value,false,$my_review->meta_value);
+	                do_action('ere_agent_rating_meta',$agent_id,$rating_value,false,$my_review->rate);
                 }
             }
             wp_send_json_success();

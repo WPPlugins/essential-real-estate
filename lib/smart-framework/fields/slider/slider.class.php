@@ -33,17 +33,17 @@ if (!class_exists('GSF_Field_Slider')) {
 			$option = isset($this->_setting['js_options']) ? $this->_setting['js_options'] : array();
 			$option = wp_parse_args($option, $opt_default);
 			?>
-			<div class="gsf-field-slider-inner <?php echo ($is_range ? 'gsf-field-slider-range' : ''); ?>">
+			<div class="gsf-field-slider-inner <?php echo esc_attr($is_range ? 'gsf-field-slider-range' : ''); ?>">
 				<?php if ($is_range): ?>
 					<input data-field-control="" class="gsf-slider-from" type="text" pattern="(-)?[0-9]*"
 					       name="<?php $this->theInputName(); ?>[from]" value="<?php echo esc_attr($field_value['from']); ?>"/>
-					<div class="gsf-slider-place" data-options='<?php echo json_encode($option); ?>'></div>
+					<div class="gsf-slider-place" data-options="<?php echo esc_attr(wp_json_encode($option)); ?>"></div>
 					<input data-field-control="" class="gsf-slider-to" type="text" pattern="(-)?[0-9]*"
 					       name="<?php $this->theInputName(); ?>[to]" value="<?php echo esc_attr($field_value['to']); ?>"/>
 				<?php else: ?>
 					<input data-field-control="" class="gsf-slider" type="text" pattern="(-)?[0-9]*"
 					       name="<?php $this->theInputName(); ?>" value="<?php echo esc_attr($field_value); ?>"/>
-					<div class="gsf-slider-place" data-options='<?php echo json_encode($option); ?>'></div>
+					<div class="gsf-slider-place" data-options="<?php echo esc_attr(wp_json_encode($option)); ?>"></div>
 				<?php endif;?>
 			</div>
 		<?php

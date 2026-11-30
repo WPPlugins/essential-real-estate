@@ -11,37 +11,39 @@
 						var $this = $(this);
 						var href = $this.attr('href'),
 							data_paged = ERE.get_page_number_from_href(href),
-							data_contain = $this.closest('.agent-paging-wrap'),
-							agent_content = $this.closest('.ere-agent');
+							$wrapper = $this.closest('.ere-agent-wrap'),
+							$paging = $wrapper.find('.agent-paging-wrap'),
+							agent_content = $wrapper.find('.ere-agent'),
+							agent_wrap = $this.closest('.ere-agent-wrap');
 
 						$.ajax({
-							url: data_contain.data('admin-url'),
+							url: $paging.data('admin-url'),
 							data: {
 								action: 'ere_agent_paging_ajax',
-								layout: data_contain.data('layout'),
-								items: data_contain.data('items'),
-								item_amount: data_contain.data('item-amount'),
-								image_size: data_contain.data('image-size'),
-								show_paging: data_contain.data('show-paging'),
-								post_not_in: data_contain.data('post-not-in'),
+								layout: $paging.data('layout'),
+								items: $paging.data('items'),
+								item_amount: $paging.data('item-amount'),
+								image_size: $paging.data('image-size'),
+								show_paging: $paging.data('show-paging'),
+								post_not_in: $paging.data('post-not-in'),
 								paged: data_paged
 							},
 							success: function (html) {
 								var $newElems = $('.agent-item', html),
-									paging = $('.agent-paging-wrap', html);
+									$newPaging = $('.agent-paging-wrap', html);
 
 								agent_content.css('opacity', 0);
 
 								agent_content.html($newElems);
 								ERE.set_item_effect($newElems, 'hide');
-								var contentTop = agent_content.offset().top - 30;
+								var contentTop = agent_content.offset().top - 60;
 								$('html,body').animate({scrollTop: +contentTop + 'px'}, 500);
 								agent_content.css('opacity', 1);
 								agent_content.imagesLoaded(function () {
 									$newElems = $('.agent-item', agent_content);
 									ERE.set_item_effect($newElems, 'show');
-									paging.insertAfter(agent_content.children('div:last-child'));
-									paging.before('<div class="clearfix"></div>');
+									$paging.remove();
+									$wrapper.append($newPaging);
 									ere_agent_paging();
 									ere_agent_paging_control();
 								});

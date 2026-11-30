@@ -69,35 +69,16 @@
 
 
 /*
-
 ====== Popup Style ======
-
 */
-.gsf-popup-select-wrapper {
-	position: relative;
-	background: #FFF;
-	width: auto;
-	max-width: 760px;
-	margin: 0 auto;
-	overflow: auto;
-}
 .gsf-popup-select-wrapper * {
 	box-sizing: border-box;
 }
-.gsf-popup-select-content {
-	height: 570px;
-}
 
-.gsf-popup-select-header {
-	font-size: 1.2em;
-	background-color: #eee;
-	margin: 0;
-	padding: 15px;
-}
 .gsf-popup-select-listing {
 	position: relative;
-	height: 510px;
-	overflow: hidden;
+	max-height: 510px;
+	overflow: auto;
 	padding: 15px;
 }
 
@@ -147,22 +128,4 @@
 }
 .gsf-popup-select-item.active .current {
 	opacity: 1;
-}
-
-.gsf-popup-select-wrapper .ps-container>.ps-scrollbar-y-rail,
-.gsf-popup-select-wrapper .ps-container>.ps-scrollbar-y-rail>.ps-scrollbar-y {
-	width: 5px;
-	-webkit-border-radius: 0;
-	-moz-border-radius: 0;
-	border-radius: 0;
-}
-.gsf-popup-select-wrapper .ps-container:hover>.ps-scrollbar-y-rail:hover {
-	background-color: rgba(0,0,0,0.1);
-}
-.gsf-popup-select-wrapper .ps-container>.ps-scrollbar-y-rail>.ps-scrollbar-y {
-	background-color: #00a0d2!important;
-}
-.gsf-popup-select-wrapper .ps-container:hover>.ps-scrollbar-y-rail {
-	opacity: 1!important;
-	background-color: rgba(0,0,0,0.1)!important;
 }

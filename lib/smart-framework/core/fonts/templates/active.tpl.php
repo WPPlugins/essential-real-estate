@@ -1,12 +1,17 @@
 <script type="text/html" id="tmpl-gsf-active-fonts">
     <div class="gsf-font-active-container" id="active_fonts" style="display: block">
-        <form action="<?php echo admin_url('admin-ajax.php?action=gsf_save_active_font&_nonce=' . GSF()->helper()->getNonceValue()); ?>" method="post">
+        <form action="<?php echo esc_url(wp_nonce_url(admin_url('admin-ajax.php?action=gsf_save_active_font'), 'gsf_font_management', '_nonce')) ?>" method="post">
             <div class="gsf-font-active-items">
-                <# _.each(data.fonts.items, function(item, index) { #>
+                <# _.each(data.fonts.items, function(item, index) { console.log(item); #>
                     <div class="gsf-font-active-item" data-name="{{item.family}}">
                         <div class="gsf-font-active-item-header">
                             <h4>{{typeof(item.name) == 'undefined' ? item.family : item.name}}</h4>
-                            <a href="#" class="gsf-font-active-item-remove" title="<?php esc_html_e('Remove font!', 'smart-framework'); ?>">
+	                        <a href="#" class="gsf-font-item-change-font"
+	                           data-type="{{item.kind === 'webfonts#webfont' ? 'google' : item.kind}}"
+	                           title="<?php echo esc_attr__('Replace Font', 'smart-framework') ?>">
+		                        <i class="dashicons dashicons-randomize"></i>
+	                        </a>
+                            <a href="#" class="gsf-font-active-item-remove" title="<?php esc_attr_e('Remove font!', 'smart-framework'); ?>">
                                 <i class="dashicons dashicons-no-alt"></i>
                             </a>
                         </div>
@@ -15,7 +20,7 @@
                                 <p class="gsf-font-active-preview-title">
                                     <?php esc_html_e('Welcome to font preview!', 'smart-framework'); ?>
                                 </p>
-                                <p>​‌A​‌B​‌C​‌D​‌E​‌F​‌G​‌H​‌I​‌J​‌K​‌L​‌M​‌N​‌O​‌P​‌Q​‌R​‌S​‌T​‌U​‌V​‌W​‌X​‌Y​‌Z​‌a​‌b​‌c​‌d​‌e​‌f​‌g​‌h​‌i​‌j​‌k​‌l​‌m​‌n​‌o​‌p​‌q​‌r​‌s​‌t​‌u​‌v​‌w​‌x​‌y​‌z​‌1​‌2​‌3​‌4​‌5​‌6​‌7​‌8​‌9​‌0​‌‘​‌?​‌’​‌“​‌!​‌”​‌(​‌%​‌)​‌[​‌#​‌]​‌{​‌@​‌}​‌/​‌&​‌<​‌-​‌+​‌÷​‌×​‌=​‌>​‌®​‌©​‌$​‌€​‌£​‌¥​‌¢​‌:​‌;​‌,​‌.​‌*</p>
+                                <p class="gsf-font-active-preview-text">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890‘?’“!”(%)[#]{@}/&<-+÷×=>®©$€£¥¢:;,.*</p>
                             </div>
                             <input type="hidden" value="{{item.kind}}" name="font[{{index}}][kind]"/>
                             <div class="gsf-row">
