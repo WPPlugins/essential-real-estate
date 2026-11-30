@@ -221,7 +221,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				'supports'            => array( 'title', 'excerpt' ),
 				'menu_icon'           => 'dashicons-money',
 				'can_export'          => true,
-				'capabilities'        => $this->get_user_package_capabilities(),
+				//'capabilities'        => $this->get_user_package_capabilities(),
+                'capability_type' => 'user_package',
 				'map_meta_cap'        => true,
 				'exclude_from_search' => true,
 				'public'              => false,
@@ -234,7 +235,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				),
 				'supports'            => array( 'title', 'excerpt' ),
 				'menu_icon'           => 'dashicons-list-view',
-				'capabilities'        => $this->get_invoice_capabilities(),
+				//'capabilities'        => $this->get_invoice_capabilities(),
+                'capability_type' => 'invoice',
 				'map_meta_cap'        => true,
 				'exclude_from_search' => true,
 				'public'              => false,
@@ -248,7 +250,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				'supports'            => array( 'title', 'excerpt' ),
 				'menu_icon'           => 'dashicons-media-text',
 				'can_export'          => true,
-				'capabilities'        => $this->get_trans_log_capabilities(),
+				//'capabilities'        => $this->get_trans_log_capabilities(),
+                'capability_type' => 'trans_log',
 				'map_meta_cap'        => true,
 				'exclude_from_search' => true,
 				'public'              => false,
@@ -1034,8 +1037,13 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												'id'    => "{$meta_prefix}agent_linkedin_url",
 												'type'  => 'text',
 											),
+                                            array(
+                                                'title' => __( 'Tiktok URL', 'essential-real-estate' ),
+                                                'id'    => "{$meta_prefix}agent_tiktok_url",
+                                                'type'  => 'text',
+                                            ),
 										)
-									),
+									)
 								)
 							)
 						)
@@ -1621,6 +1629,11 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 								'id'    => "agency_linkedin_url",
 								'type'  => 'text',
 							),
+                            array(
+                                'title' => __( 'Tiktok URL', 'essential-real-estate' ),
+                                'id'    => "agency_tiktok_url",
+                                'type'  => 'text',
+                            )
 						)
 					),
 				)
@@ -2290,6 +2303,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 										'user_facebook_url'   => esc_html__( 'Facebook URL', 'essential-real-estate' ),
 										'user_twitter_url'    => esc_html__( 'Twitter URL', 'essential-real-estate' ),
 										'user_linkedin_url'   => esc_html__( 'Linkedin URL', 'essential-real-estate' ),
+                                        'user_tiktok_url'   => esc_html__( 'Tiktok URL', 'essential-real-estate' ),
 										'user_instagram_url'  => esc_html__( 'Instagram URL', 'essential-real-estate' ),
 										'user_pinterest_url'  => esc_html__( 'Pinterest URL', 'essential-real-estate' ),
 										'user_youtube_url'    => esc_html__( 'Youtube URL', 'essential-real-estate' ),
@@ -2929,6 +2943,16 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 									),
 									'default' => '1',
 								),
+                                array(
+                                    'id'      => 'enable_advanced_search_status_tab',
+                                    'title'   => esc_html__( 'Enable Status Tab', 'essential-real-estate' ),
+                                    'type'    => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__( 'Enabled', 'essential-real-estate' ),
+                                        '0' => esc_html__( 'Disabled', 'essential-real-estate' ),
+                                    ),
+                                    'default' => '1',
+                                ),
 								array(
 									'id'       => 'advanced_search_price_field_layout',
 									'title'    => esc_html__( 'Property Price Field Layout', 'essential-real-estate' ),

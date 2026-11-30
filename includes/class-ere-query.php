@@ -8,7 +8,7 @@ if ( ! class_exists( 'ERE_Query' ) ) {
 		private static $_instance;
 		private $parameters = [];
 
-		private $_atts = [];
+		public $_atts = [];
 
 		private $_query_args = [];
 
@@ -85,7 +85,7 @@ if ( ! class_exists( 'ERE_Query' ) ) {
 				'min-land-area' => '',
 				'max-land-area' => '',
 				'property_identity' => '',
-				'features' => '',
+				'other_features' => '',
 				'item_amount' => '',
 				'paged' => 1,
 				'sortby' => '',
@@ -161,9 +161,17 @@ if ( ! class_exists( 'ERE_Query' ) ) {
 					$keyword_tax_query = $this->get_tax_query_keyword( $keyword );
 				} else {
 					$this->_query_args['s'] = $keyword;
+                    $this->set_parameter( wp_kses_post(sprintf( __( 'Keyword: <strong>%s</strong>', 'essential-real-estate' ), $keyword )));
 				}
 
 			}
+
+            $title = isset($_REQUEST['title']) ? ere_clean(wp_unslash($_REQUEST['title']))  : $this->_atts['title'];
+            if (!empty($title)) {
+                $this->_query_args['s'] = $title;
+                /* translators: %s: parameter address */
+                $this->set_parameter( wp_kses_post(sprintf( __( 'Title: <strong>%s</strong>', 'essential-real-estate' ), $title )));
+            }
 
 			$_meta_query = $this->_query_args['meta_query'] ?? '';
 			$this->_query_args['meta_query'] = array(
@@ -742,12 +750,11 @@ if ( ! class_exists( 'ERE_Query' ) ) {
 		}
 
 		public function get_tax_query_feature( $tax_query ) {
-			$features = isset( $_REQUEST['features'] ) ?  wp_unslash( $_REQUEST['features'] )  : $this->_atts['features'];
+			$features = isset( $_REQUEST['other_features'] ) ?  wp_unslash( $_REQUEST['other_features'] )  : $this->_atts['other_features'];
 			if ( ! empty( $features )) {
-				if (is_string($features) && strpos($features,';')) {
-					$features = explode(';',$features);
-				}
-
+                if (!is_array($features)) {
+                    $features = explode(';',$features);
+                }
 				$tax_query[] = array(
 					'taxonomy' => 'property-feature',
 					'field'    => 'slug',

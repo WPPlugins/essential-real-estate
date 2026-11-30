@@ -40,15 +40,6 @@
     color: var(--ere-color-heading);
   }
 
-  .search-advanced-info,
-  .other-features-list {
-    clear: both;
-    display: none;
-
-    &.ere-display-block {
-      display: block;
-    }
-  }
 
   .submit-search-form {
     text-align: right;

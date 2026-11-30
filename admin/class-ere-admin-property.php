@@ -45,6 +45,8 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 			return $new_columns;
 		}
 
+
+
 		/**
 		 * Display custom column for properties
 		 *
@@ -173,6 +175,8 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
 
 			return $vars;
 		}
+
+
 
 		/**
 		 * Modify property slug
@@ -466,6 +470,10 @@ if ( ! class_exists( 'ERE_Admin_Property' ) ) {
             check_ajax_referer('ere_featured_property');
 
 			$property_id = isset( $_GET['id'] ) ? ere_clean( wp_unslash( $_GET['id'] ) ) : 0;
+
+            if (!current_user_can('manage_options')) {
+                wp_die(esc_html__('Permission denied', 'essential-real-estate'));
+            }
 
 			$is_featured = get_post_meta( $property_id, ERE_METABOX_PREFIX . 'property_featured', true );
 			if ( $is_featured == 1 ) {

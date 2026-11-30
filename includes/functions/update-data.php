@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 function ere_update_add_customer_role() {
-	if (get_option('ere_update_add_customer_role', 'updated') !== 'updated') {
+	if (get_option('ere_update_add_customer_role', '') !== 'updated') {
 		$args = array(
 			'role' => 'subscriber'
 		);
