@@ -10,6 +10,7 @@ var ERE = ERE || {};
         dec_point= ere_main_vars.dec_point,
         thousands_sep= ere_main_vars.thousands_sep;
     ERE = {
+        _ajax_process: false,
         init: function () {
             this.register_pattern_validator();
             this.show_wire_transfer_info();
@@ -24,10 +25,19 @@ var ERE = ERE || {};
             this.execute_nav();
             // Property Slider
             this.execute_slider_nav();
-            var $property_sync_wrap = $('.pagination-image.ere-property-slider');
-            this.sync_property_carousel($property_sync_wrap);
+            //var $property_sync_wrap = $('.pagination-image.ere-property-slider');
+            //this.sync_property_carousel($property_sync_wrap);
+            this.sc_sync_property_carousel();
+
             this.light_gallery();
             this.contact_agent_by_email();
+            this.tab_collapse();
+            this.start_rating();
+            this.submit_rating();
+            this.mortgage_calculator();
+            this.login();
+            this.register();
+            this.showHidePassword();
         },
         show_wire_transfer_info: function(){
             $('input[type=radio][name=ere_payment_method]').on('change', function() {
@@ -77,7 +87,13 @@ var ERE = ERE || {};
             return s.join(dec);
         },
         tooltip: function () {
-            $('[data-toggle="tooltip"]').tooltip();
+            //$('[data-toggle="tooltip"]').tooltip();
+            $('[data-toggle="tooltip"]').each(function () {
+                var configs = {
+                    container: $(this).parent()
+                };
+                $(this).tooltip(configs);
+            });
         },
         login_modal: function () {
             $("#ere_signin_modal").modal('show');
@@ -95,13 +111,29 @@ var ERE = ERE || {};
             return new RegExp(pattern).test($href_default) ? new RegExp(pattern).exec($href_default)[0] : 1;
         },
         view_gallery: function () {
-            $(document).on('click','.property-view-gallery', function (e) {
-                e.preventDefault();
+            var _self = this;
+            $(document).on('click','.property-view-gallery',function (event){
+                event.preventDefault();
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
                 var $this = $(this),
-                    property_id = $this.attr('data-property-id');
-                var $parent = $this.parent();
-                if (!$this.parent().hasClass('on-handle')) {
-                    $this.parent().addClass('on-handle');
+                    property_id = $this.attr('data-property-id'),
+                    $icon = $this.find('i'),
+                    gallery = $this.data('gallery'),
+                    $wrap = $this.closest('.property-inner');
+                if ($icon.length) {
+                    $icon.data('class', $icon.attr('class'));
+                }
+
+                if (typeof gallery !== 'undefined') {
+                    _self._ajax_process = false;
+                    $this.lightGallery({
+                        hash: false,
+                        thumbnail:false,
+                        dynamic: true,
+                        dynamicEl: gallery,
+                    });
+                } else {
                     $.ajax({
                         type: 'post',
                         url: ajax_url,
@@ -111,19 +143,41 @@ var ERE = ERE || {};
                             'property_id': property_id
                         },
                         beforeSend: function () {
-                            $this.children('i').addClass('fa-spinner fa-spin');
+                            $wrap.addClass('property-active-hover');
+                            $icon.attr('class','fa fa-spinner fa-spin');
                         },
-                        success: function (data) {
-                            $parent.html(data);
-                            $parent.lightGallery({thumbnail:false});
-                            $(".btn-view-gallery-" + property_id + "").trigger("click");
+                        success: function (response) {
+                            if (response.success) {
+                                var _data = [];
+                                for (var i = 0; i < response.data.length; i++) {
+                                    _data.push({
+                                        'src': response.data[i],
+                                    });
+                                }
+
+                                if (typeof gallery === 'undefined') {
+                                    $this.data('gallery', _data);
+                                }
+
+                                $this.lightGallery({
+                                    hash: false,
+                                    thumbnail:false,
+                                    dynamic: true,
+                                    dynamicEl: _data,
+                                });
+                            }
+                            $wrap.removeClass('property-active-hover');
+                            _self._ajax_process = false;
+                            $icon.attr('class', $icon.data('class'));
                         },
                         error: function () {
-                            $this.children('i').removeClass('fa-spinner fa-spin');
-                            $this.parent().removeClass('on-handle');
+                            _self._ajax_process = false;
+                            $icon.attr('class', $icon.data('class'));
+                            $wrap.removeClass('property-active-hover');
                         }
                     });
                 }
+
             });
         },
         favorite: function () {
@@ -136,7 +190,8 @@ var ERE = ERE || {};
                         title_not_favorite = $this.attr('data-title-not-favorite'),
                         icon_not_favorite = $this.attr('data-icon-not-favorite'),
                         title_favorited = $this.attr('data-title-favorited'),
-                        icon_favorited = $this.attr('data-icon-favorited');
+                        icon_favorited = $this.attr('data-icon-favorited'),
+                        icon_current = $this.attr('class');
                     $.ajax({
                         type: 'post',
                         url: ajax_url,
@@ -146,25 +201,24 @@ var ERE = ERE || {};
                             'property_id': property_id
                         },
                         beforeSend: function () {
-                            $this.children('i').addClass('fa-spinner fa-spin');
+                            $this.children('i').attr("class", "fa fa-spinner fa-spin");
                         },
                         success: function (data) {
                             if ((typeof(data.added) == 'undefined') ||(data.added==-1)) {
                                 ERE.login_modal();
                             }
                             if (data.added==1) {
-                                $this.children('i').removeClass(icon_not_favorite).addClass(icon_favorited);
+                                $this.children('i').attr("class", icon_favorited);
                                 $this.attr('title', title_favorited);
                             } else if (data.added==0) {
-                                $this.children('i').removeClass(icon_favorited).addClass(icon_not_favorite);
+                                $this.children('i').attr("class", icon_not_favorite);
                                 $this.attr('title', title_not_favorite);
                             }
-                            $this.children('i').removeClass('fa-spinner fa-spin');
                             $this.removeClass('on-handle');
                             property_inner.removeClass('property-active-hover');
                         },
                         error: function () {
-                            $this.children('i').removeClass('fa-spinner fa-spin');
+                            $this.children('i').attr("class", icon_current);
                             $this.removeClass('on-handle');
                             property_inner.removeClass('property-active-hover');
                         }
@@ -200,13 +254,15 @@ var ERE = ERE || {};
                                 'subHtml': subHtml
                             });
                         });
+
                         $this.lightGallery({
                             hash: false,
                             galleryId: galleryId,
                             dynamic: true,
                             dynamicEl: _data,
                             thumbWidth: 80,
-                            index: $index
+                            index: $index,
+                            loadYoutubeThumbnail: false
                         })
                     }
                 });
@@ -333,71 +389,44 @@ var ERE = ERE || {};
             });
         },
         contact_agent_by_email: function() {
-            $(document).on('click','.agent-contact-btn',function (event) {
+            var _self = this;
+            $('.ere__btn-submit-contact-form').on('click',function (event){
                 event.preventDefault();
                 var $this = $(this),
-                    $form = $(this).parents('form'),
-                    name = $('[name="sender_name"]', $form).val(),
-                    phone = $('[name="sender_phone"]', $form).val(),
-                    sender_email = $('[name="sender_email"]', $form).val(),
-                    message = $('[name="sender_msg"]', $form).val(),
-                    error = false;
-                if(name == null || name.length === 0) {
-                    $('.name-error', $form).removeClass('hidden');
-                    error = true;
-                } else if(!$('.name-error', $form).hasClass('hidden')) {
-                    $('.name-error', $form).addClass('hidden');
+                    $form = $this.closest('form');
+                if ($form[0].checkValidity() === false) {
+                    $form.addClass('was-validated');
+                    return;
                 }
-                if(phone == null || phone.length === 0) {
-                    $('.phone-error', $form).removeClass('hidden');
-                    error = true;
-                } else if(!$('.phone-error', $form).hasClass('hidden')) {
-                    $('.phone-error', $form).addClass('hidden');
-                }
+                var $message = $form.find('.ere__message');
 
-                var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-
-                if(sender_email==null || sender_email.length === 0 || !re.test(sender_email)) {
-                    $('.email-error', $form).removeClass('hidden');
-                    if(sender_email.trim().length !== 0 && !re.test(sender_email)) {
-                        $('.email-error', $form).text($('.email-error', $form).data('not-valid'));
-                    } else {
-                        $('.email-error', $form).text($('.email-error', $form).data('error'));
-                    }
-                    error = true;
-                } else if(!$('.email-error', $form).hasClass('hidden')) {
-                    $('.email-error', $form).addClass('hidden');
-                }
-                if(message==null || message.length === 0) {
-                    $('.message-error', $form).removeClass('hidden');
-                    error = true;
-                } else if(!$('.message-error', $form).hasClass('hidden')) {
-                    $('.message-error', $form).addClass('hidden');
-                }
-                if(!error) {
-                    $.ajax({
-                        type: 'post',
-                        url: ajax_url,
-                        dataType: 'json',
-                        data: $form.serialize(),
-                        beforeSend: function () {
-                            $('.form-messages', $form).html('<span class="success text-success"> ' + sending_text + '</span>');
-                        },
-                        success: function (response) {
-                            if (response.success) {
-                                $('.form-messages', $form).html('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
-
-                            } else {
-                                if (typeof ere_reset_recaptcha == 'function') {
-                                    ere_reset_recaptcha();
-                                }
-                                $('.form-messages', $form).html('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
+                $.ajax({
+                    type: 'post',
+                    url: ajax_url,
+                    dataType: 'json',
+                    data: $form.serialize(),
+                    beforeSend: function () {
+                        $message.html('<span class="success text-success"> ' + sending_text + '</span>');
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $message.html('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
+                        } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
                             }
-                        },
-                        error: function () {
+                            $message.html('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
                         }
-                    });
-                }
+                    },
+                    complete: function(){
+                        _self._ajax_process = false;
+                    },
+                    error: function () {
+
+                    }
+                });
             });
         },
 
@@ -492,8 +521,14 @@ var ERE = ERE || {};
                     }
                     if(this_elm.hasClass('owl-move-nav-par-with-heading') && this_elm.find('.ere-heading').length > 0
                         && !this_elm.find('.ere-heading').hasClass('heading-contain-owl-nav')) {
-                        this_elm.find('.ere-heading').addClass('heading-contain-owl-nav');
-                        this_elm.find('.owl-nav').addClass('owl-nav-top-right').insertAfter(this_elm.find('.ere-heading').children('h2'));
+                        this_elm.find('.ere-heading').addClass('heading-contain-owl-nav owl-nav-inline');
+
+                        if (this_elm.find('.has-view-all').length > 0) {
+                            this_elm.find('.ere-heading').addClass('owl-nav-size-sm');
+                        }
+
+
+                        this_elm.find('.owl-nav').insertAfter(this_elm.find('.ere-heading').children('h2'));
                     }
                 });
             });
@@ -511,11 +546,13 @@ var ERE = ERE || {};
                     if (navigation_wrap.length > 0 && nav.length > 0) {
                         nav.detach().appendTo(navigation_wrap);
                     }
+                    navigation_wrap.addClass('owl-nav-inline');
                     ERE.ere_calc_column_padding(navigation_wrap, $('.property-item', $this));
                 });
             });
         },
         ere_calc_column_padding: function(navigation_wrap, carousel_item) {
+            return;
             if(navigation_wrap.height() < carousel_item.height()) {
                 var padding = Math.floor((carousel_item.height() - navigation_wrap.height()) / 2);
                 navigation_wrap.css({
@@ -526,6 +563,7 @@ var ERE = ERE || {};
         },
 
         execute_slider_nav: function() {
+            return;
             $('.ere-property-slider.navigation-middle').each(function () {
                 ERE.ere_calc_nav_top($('.owl-carousel', $(this)));
                 $('.owl-carousel', $(this)).on('owlInitialized',function() {
@@ -545,6 +583,12 @@ var ERE = ERE || {};
                 top = Math.floor((wrap_height - content_height) / 2);
             nav.css('top', top + 'px');
         },
+        sc_sync_property_carousel: function () {
+            var _self = this;
+            $('.pagination-image.ere-property-slider').each(function (index,element){
+                _self.sync_property_carousel($(element));
+            });
+        },
         sync_property_carousel: function($propertySyncWrap) {
             var isRTL = $('body').hasClass('rtl'),
                 $sliderMain = $propertySyncWrap.find('.property-content-slider'),
@@ -559,7 +603,6 @@ var ERE = ERE || {};
                 smartSpeed: 500,
                 rtl: isRTL
             }).on('changed.owl.carousel', syncPosition);
-
             $sliderThumb.on('initialized.owl.carousel', function () {
                 $sliderThumb.find(".owl-item").eq(0).addClass("current");
             }).owlCarousel({
@@ -616,6 +659,334 @@ var ERE = ERE || {};
                 var number = $(this).index();
                 $sliderMain.data('owl.carousel').to(number, 500, true);
             });
+        },
+        tab_collapse: function () {
+            $('[data-tabcollapse]').tabCollapse();
+        },
+        start_rating: function () {
+            var isRTL = $('body').hasClass('rtl');
+            $('.ere__start-rating').each(function (){
+                var $this = $(this);
+                var defaults = {
+                    step: 1,
+                    showClear: false,
+                    showCaption:false,
+                    filledStar: '<i class="fa fa-star"></i>',
+                    emptyStar: '<i class="fa fa-star-o"></i>',
+                    clearButton: '<i class="fa fa-minus-circle"></i>',
+                    rtl: isRTL,
+
+                };
+                // Security: only accept plain numeric/boolean/text options from data-options, never HTML (filledStar, emptyStar, clearButton...).
+                var options = $this.data("options"), safeOptions = {};
+                if ($.isPlainObject(options)) {
+                    $.each(options, function (key, value) {
+                        if ($.inArray(key, ['filledStar', 'emptyStar', 'clearButton', 'starCaptions', 'starCaptionClasses', 'clearCaption', 'defaultCaption', 'containerClass', 'theme']) !== -1) {
+                            return;
+                        }
+                        if ((typeof value === 'number' && isFinite(value)) || typeof value === 'boolean' ||
+                            (typeof value === 'string' && /^[A-Za-z0-9_\s.,%:-]{0,100}$/.test(value))) {
+                            safeOptions[key] = value;
+                        }
+                    });
+                }
+                var config = $.extend({}, defaults, safeOptions);
+                $this.rating(config);
+            });
+        },
+        submit_rating: function (){
+            var _self = this;
+            $('.ere__btn-submit-rating').on('click', function (event) {
+                event.preventDefault();
+                var $this = $(this),
+                    $form = $this.closest('form');
+                if ($form[0].checkValidity() === false) {
+                    $form.addClass('was-validated');
+                    return;
+                }
+
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
+                $.ajax({
+                    type: 'POST',
+                    url: ajax_url,
+                    data: $form.serialize(),
+                    dataType: 'json',
+                    beforeSend: function( ) {
+                        $this.children('i').remove();
+                        $this.append('<i class="fa fa-spinner fa-spin"></i>');
+                    },
+                    success: function(res) {
+                        if (res.success) {
+                            window.location.reload();
+                        }
+                    },
+                    complete: function(){
+                        _self._ajax_process = false;
+                        $this.children('i').attr("class", "fa fa-check")
+                    }
+                });
+            });
+        },
+        mortgage_calculator: function (){
+            var _self = this;
+            $('.ere__btn-submit-mortgage-calculator').on('click',function (event){
+                event.preventDefault();
+                var $this = $(this),
+                    $form = $this.closest('form');
+                if ($form[0].checkValidity() === false) {
+                    $form.addClass('was-validated');
+                    return;
+                }
+
+                var $sale_price = $form.find('[name="sale_price"]'),
+                    $down_payment = $form.find('[name="down_payment"]'),
+                    $term_years = $form.find('[name="term_years"]'),
+                    $interest_rate = $form.find('[name="interest_rate"]'),
+                    sale_price = $sale_price.val(),
+                    down_payment = $down_payment.val(),
+                    term_years = parseInt($term_years.val(),10),
+                    interest_rate = parseFloat($interest_rate.val(),10) / 100,
+                    interest_rate_month = interest_rate / 12,
+                    interest_rate_bi_weekly = interest_rate / 26,
+                    interest_rate_weekly = interest_rate / 52,
+                    number_of_payments_month = term_years * 12,
+                    number_of_payments_bi_weekly = term_years * 26,
+                    number_of_payments_weekly = term_years * 52,
+                    loan_amount = sale_price - down_payment,
+                    monthly_payment = parseFloat((loan_amount * interest_rate_month) / (1 - Math.pow(1 + interest_rate_month, -number_of_payments_month))).toFixed(2),
+                    bi_weekly_payment = parseFloat((loan_amount * interest_rate_bi_weekly) / (1 - Math.pow(1 + interest_rate_bi_weekly, -number_of_payments_bi_weekly))).toFixed(2),
+                    weekly_payment = parseFloat((loan_amount * interest_rate_weekly) / (1 - Math.pow(1 + interest_rate_weekly, -number_of_payments_weekly))).toFixed(2);
+
+                if (monthly_payment === 'NaN') {
+                    monthly_payment = 0;
+                }
+                if (bi_weekly_payment === 'NaN') {
+                    bi_weekly_payment = 0;
+                }
+                if (weekly_payment === 'NaN') {
+                    weekly_payment = 0;
+                }
+
+
+                loan_amount =  ERE.number_format(loan_amount);
+                monthly_payment = ERE.number_format(monthly_payment);
+                bi_weekly_payment = ERE.number_format(bi_weekly_payment);
+                weekly_payment = ERE.number_format(weekly_payment);
+                if (ere_main_vars.currency_position === 'before') {
+                    loan_amount =  ere_main_vars.currency + loan_amount;
+                    monthly_payment =  ere_main_vars.currency + monthly_payment;
+                    bi_weekly_payment =  ere_main_vars.currency + bi_weekly_payment;
+                    weekly_payment =  ere_main_vars.currency + weekly_payment;
+                } else {
+                    loan_amount = loan_amount +  ere_main_vars.currency;
+                    monthly_payment = monthly_payment +  ere_main_vars.currency;
+                    bi_weekly_payment = bi_weekly_payment +  ere_main_vars.currency;
+                    weekly_payment = weekly_payment +  ere_main_vars.currency;
+                }
+
+                var template = wp.template('ere__mc_template');
+                var content = template({
+                    loan_amount: loan_amount,
+                    years: term_years,
+                    monthly_payment: monthly_payment,
+                    bi_weekly_payment: bi_weekly_payment,
+                    weekly_payment: weekly_payment
+                });
+
+                if ($form.find('.ere__mc-result').length) {
+                    $form.find('.ere__mc-result').remove();
+                }
+                $form.append(content);
+
+            });
+        },
+        login: function () {
+            var _self = this;
+            $('.ere-login-button').on('click',function (event){
+                event.preventDefault();
+                var $this = $(this),
+                    $form = $this.closest('form');
+                if ($form[0].checkValidity() === false) {
+                    $form.addClass('was-validated');
+                    return;
+                }
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
+
+                var $message = $form.find('.ere_messages');
+                var $redirect_url = $this.data('redirect-url');
+
+
+                $.ajax({
+                    type: 'post',
+                    url: ajax_url,
+                    dataType: 'json',
+                    data: $form.serialize(),
+                    beforeSend: function () {
+                        $message.html('<span class="success text-success"> ' + loading_text + '</span>');
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $message.html('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
+                            if ($redirect_url === '') {
+                                window.location.reload();
+                            }
+                            else {
+                                window.location.href = $redirect_url;
+                            }
+                        } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
+                            }
+                            $message.html('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
+                        }
+                    },
+                    complete: function(){
+                        _self._ajax_process = false;
+                    },
+                    error: function () {
+
+                    }
+                });
+            });
+
+            $('.ere_forgetpass').on('click',function (event){
+                event.preventDefault();
+                var $this = $(this),
+                    $form = $this.closest('form');
+                if ($form[0].checkValidity() === false) {
+                    $form.addClass('was-validated');
+                    return;
+                }
+
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
+
+                var $message = $form.find('.ere_messages');
+
+                $.ajax({
+                    type: 'post',
+                    url: ajax_url,
+                    dataType: 'json',
+                    data: $form.serialize(),
+                    beforeSend: function () {
+                        $message.html('<span class="success text-success"> ' + loading_text + '</span>');
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $message.html('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
+                        } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
+                            }
+                            $message.html('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
+                        }
+                    },
+                    complete: function(){
+                        _self._ajax_process = false;
+                    },
+                    error: function () {
+
+                    }
+                });
+            });
+
+            $('.ere-reset-password').on('click',function (event){
+                event.preventDefault();
+                var $this = $(this),
+                    $login_wrap = $this.closest('.ere-login-wrap'),
+                    $reset_password_wrap = $login_wrap.next('.ere-reset-password-wrap');
+                $login_wrap.slideUp('slow');
+                $reset_password_wrap.slideDown('slow');
+                $reset_password_wrap.find('.reset_password_user_login').focus();
+            });
+
+            $('.ere-back-to-login').on('click',function (event){
+                event.preventDefault();
+                var $this = $(this),
+                    $reset_password_wrap = $this.closest('.ere-reset-password-wrap'),
+                    $login_wrap = $reset_password_wrap.prev('.ere-login-wrap');
+
+                $reset_password_wrap.slideUp('slow')
+                $login_wrap.slideDown('slow');
+                $login_wrap.find('.login_user_login').focus();
+            });
+
+            $('#ere_signin_modal').on('shown.bs.modal hide.bs.modal', function () {
+                $('.ere-back-to-login', $('#ere_signin_modal')).click();
+            });
+        },
+        register: function (){
+            var _self = this;
+            $('.ere-register-button').on('click',function (event){
+                event.preventDefault();
+                var $this = $(this),
+                    $form = $this.closest('form');
+                if ($form[0].checkValidity() === false) {
+                    $form.addClass('was-validated');
+                    return;
+                }
+                if (_self._ajax_process) return;
+                _self._ajax_process = true;
+
+                var $message = $form.find('.ere_messages');
+                var $redirect_url = $this.data('redirect-url');
+
+
+                $.ajax({
+                    type: 'post',
+                    url: ajax_url,
+                    dataType: 'json',
+                    data: $form.serialize(),
+                    beforeSend: function () {
+                        $message.html('<span class="success text-success"> ' + loading_text + '</span>');
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $message.html('<span class="success text-success"><i class="fa fa-check"></i> ' + response.message + '</span>');
+                            if ($redirect_url === '') {
+                                setTimeout(function () {
+                                    $("#ere_login_modal_tab").click();
+                                }, 4000);
+                            }
+                            else {
+                                window.location.href = $redirect_url;
+                            }
+                        } else {
+                            if (typeof ere_reset_recaptcha == 'function') {
+                                ere_reset_recaptcha();
+                            }
+                            $message.html('<span class="error text-danger"><i class="fa fa-close"></i> ' + response.message + '</span>');
+                        }
+                    },
+                    complete: function(){
+                        _self._ajax_process = false;
+                    },
+                    error: function () {
+
+                    }
+                });
+            });
+        },
+        showHidePassword: function () {
+            $('.ere__show-password').on('click', function (e) {
+                e.preventDefault();
+                var $this = $(this),
+                    $wrap = $this.closest('.input-group'),
+                    $input_pass = $wrap.find('.ere__password');
+
+                var $icon = $(this).find('i');
+                if ($input_pass.attr('type') === 'password') {
+                    $input_pass.attr('type', 'text');
+                    $icon.removeClass('fa-eye');
+                    $icon.addClass('fa-eye-slash');
+                } else {
+                    $input_pass.attr('type', 'password');
+                    $icon.removeClass('fa-eye-slash');
+                    $icon.addClass('fa-eye');
+                }
+            });
         }
     };
     $(document).ready(function () {
@@ -625,8 +996,9 @@ var ERE = ERE || {};
         setTimeout( ERE.execute_nav, 20);
         setTimeout( function(){
             ERE.execute_slider_nav();
-            var $property_sync_wrap = $('.pagination-image.ere-property-slider');
-            ERE.sync_property_carousel($property_sync_wrap);
+            //var $property_sync_wrap = $('.pagination-image.ere-property-slider');
+            //ERE.sync_property_carousel($property_sync_wrap);
+            ERE.sc_sync_property_carousel();
         }, 10);
     });
 })(jQuery);

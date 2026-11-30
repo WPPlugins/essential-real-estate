@@ -14,6 +14,7 @@ if (!class_exists('ERE_Shortcode_Property_Advanced_Search')) {
 		 */
 		public static function output( $atts )
 		{
+			wp_enqueue_script(ERE_PLUGIN_PREFIX . 'advanced_search_js');
 			return ere_get_template_html('shortcodes/property-advanced-search/property-advanced-search.php', array('atts' => $atts));
 		}
 	}

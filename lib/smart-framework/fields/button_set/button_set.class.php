@@ -23,7 +23,7 @@ if (!class_exists('GSF_Field_Button_Set')) {
 			$allowClear = (!isset($this->_setting['multiple']) || !$this->_setting['multiple'])
 						&& (isset($this->_setting['allow_clear']) && $this->_setting['allow_clear']);
 			?>
-			<div class="gsf-field-button_set-inner" <?php echo ($is_multiple ? 'data-multiple="true"': ''); ?>>
+			<div class="gsf-field-button_set-inner" <?php GSF()->helper()->render_attr_iff($is_multiple, 'data-multiple', 'true'); ?>>
 				<?php foreach ($this->_setting['options'] as $key => $value): ?>
 					<?php $key = (string)$key; ?>
 					<label>
@@ -32,7 +32,7 @@ if (!class_exists('GSF_Field_Button_Set')) {
 						<?php else: ?>
 							<input data-field-control="" type="radio" name="<?php $this->theInputName(); ?>" value="<?php echo esc_attr($key); ?>" <?php GSF()->helper()->theChecked($key, $field_value) ?>/>
 						<?php endif;?>
-						<span class="<?php echo ($allowClear ? 'gsf-allow-clear' : ''); ?>"><?php echo esc_html($value); ?></span>
+						<span class="<?php echo esc_attr($allowClear ? 'gsf-allow-clear' : ''); ?>"><?php echo esc_html($value); ?></span>
 					</label>
 				<?php endforeach;?>
 			</div>

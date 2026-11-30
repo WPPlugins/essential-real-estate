@@ -23,7 +23,7 @@ if ( ! class_exists( 'GSF_Field_DateTimePicker' ) ) {
 			?>
 			<div class="gsf-field-text-inner">
 				<input autocomplete="off" type="text" class="gsf-date-time-picker"
-				       data-options="<?php echo esc_attr( json_encode( $option ) ) ?>" data-field-control
+				       data-options="<?php echo esc_attr(wp_json_encode( $option )) ?>" data-field-control
 				       name="<?php $this->theInputName(); ?>" value="<?php echo esc_attr( $field_value ) ?>"/>
 			</div>
 			<?php

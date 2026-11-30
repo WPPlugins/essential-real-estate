@@ -1,14 +1,450 @@
 Changelog
 =========
+### 5.3.9 - November 30, 2026
+* Security: Fix reflected DOM-based Cross-Site Scripting in the bundled VR View viewer (public/assets/packages/vr-view) via the url and image query parameters, reported via Patchstack. Error messages are now written as plain text and no longer include the requested URL
+* Security: VR View only loads url, image, video, object, preview and audio parameters that are http(s) URLs. Scene label and button text is written as plain text
+* Security: VR View page now sends a Content Security Policy (script-src 'self') and the unused inline script was removed
+* Security: The 360 image preview in the front-end property form builds its iframe with an encoded image URL instead of concatenated HTML
+* Note: Please clear your page cache / CDN cache after updating so visitors load the new vrview.js and ere-property.js
+
+### 5.3.8 - November 25, 2026
+* Security: Fix stored DOM-based Cross-Site Scripting via Owl Carousel options (data-plugin-options, e.g. navElement) injected into the front-end property description by users with the ere_customer role, reported via Wordfence
+* Security: HTML submitted from the front-end (property description, custom textarea fields, floor plans, other contact description, property reviews) no longer keeps data-* attributes or the class names used by plugin/theme scripts (ere__*, ere-*, g5plus__*, owl-*). Other HTML (text formatting, links, images, style, other classes) is kept as before. Editing from wp-admin is not affected
+* Security: Carousels (.ere__owl-carousel) ignore unsafe options read from data-plugin-options: navElement, itemElement, stageElement, responsiveBaseElement, dotsData. navContainer/dotsContainer only accept a simple selector (.class or #id), navText only accepts plain text or an empty `<i class="..."></i>` / `<span class="..."></span>` icon, other text options only accept letters, numbers and basic punctuation
+* Security: Review star rating ignores HTML options (filledStar, emptyStar, clearButton, captions, theme) read from data-options
+* Note: Existing properties are not modified. Administrators should check existing properties for injected markup (search property content and custom fields for "plugin-options", "ere__owl-carousel" or "onerror") and check the Users list for unknown administrator accounts
+* Note: If you customized carousel options through the ere_*_owl_options filters or template overrides, check that they still apply. Custom navText HTML (other than an icon tag), dotsData and the *Element options are now ignored
+* Note: Please clear your page cache / CDN cache after updating so visitors load the new ere-carousel.js and ere-main.js
+* Developer: New functions ere_kses_user_content(), ere_filter_user_content_kses(), ere_sanitize_filter_user_content_kses(), filters ere_user_content_allowed_html, ere_user_content_reserved_class_pattern and JS method ERE_Carousel.sanitizeOptions()
+
+### 5.3.7
+* Security: Fix stored Cross-Site Scripting via property title in property listing images and single property gallery (alt/title attributes), reported via Wordfence
+* Security: Escape property title in map popups, search map results and Google Maps directions
+* Note: Themes overriding loop/property-image.php or single-property/gallery.php should replace the_title() with the_title_attribute() in alt/title attributes
+
+### 5.3.6
+* Security: Fix incomplete patch for arbitrary email sending in contact agent form - the recipient is now resolved server-side from the property, agent or agency (CVE-2026-90964 bypass, reported by Aabideen Bangash via WPScan)
+* Security: Contact messages for properties using "Other contact" by non-privileged authors are sent to the author's account email. To keep sending to the "Other contact" email, use the filter ere_trust_property_other_contact_mail
+* Security: Changing the account email from the front-end profile now requires confirmation from the new address
+* Security: When "Enable password" is on, new accounts must be activated from the link sent to their email before they can log in. Administrators can activate accounts manually from Users list. Accounts never activated within 48 hours are removed when someone registers the same username or email
+* Security: Fix non-admin users overwriting any agent's details from the wp-admin profile page
+* Security: Rate limit contact form submissions (10 per 10 minutes per visitor IP and recipient, filter: ere_contact_agent_rate_limit)
+* Note: Themes overriding global/contact-form.php or single-property/contact-agent.php must replace the target_email hidden field with contact_type and contact_id
+* Note: Please clear your page cache after updating so contact forms use the new fields
+
+### 5.3.5
+* Security: Fix unauthenticated disclosure of unpublished properties in print property
+* Security: Fix unauthenticated disclosure of unpublished property images in gallery and compare
+* Security: Fix arbitrary email sending in contact agent form
+* Security: Fix free package activation for paid packages
+* Security: Fix missing authorization in print invoice
+* Security: Fix arbitrary attachment deletion in property form
+* Security: Fix missing authorization when editing property from front-end form
+
+### 5.3.4
+* Security: Fix authenticated PHP Object Injection in saved search (reported by Wordfence)
+* Security: Escape saved search parameters output
+
+### 5.3.3 - June 01, 2026
+* Fix Missing Authorization in function property feature
+
+### 5.3.2 - April 20, 2026
+* Fix agent position in single property
+
+### 5.3.1 - April 14, 2026
+* Fix get_posts when using wpml in smart-framework
+
+### 5.3.0 - April 09, 2026
+* Fix shortcode in gutenberg editor
+
+### 5.2.9 - March 30, 2026
+* Fix missing fontawesome
+
+### 5.2.8 - March 25, 2026
+* Add social profile tiktok for agent and angency
+* Update fontawesome version 6.6.0
+
+### 5.2.7 - March 20, 2026
+* Fix function ere_get_format_number
+
+### 5.2.6 - February 03, 2026
+* Fix shortcode compare
+
+### 5.2.5 - January 29, 2026
+* Fix missing icon wishlist
+
+### 5.2.4 - January 28, 2026
+* Fix authorization to authenticated in plugin option
+
+### 5.2.3 - January 27, 2026
+* Fix font management
+
+### 5.2.2 - July 02, 2025
+* Fix widget ERE Listing Property Taxonomy
+* Fix vulnerable to Local File Inclusion
+
+### 5.2.1 - March  10, 2025
+* Fix vulnerable to Local File Inclusion
+
+### 5.2.0 - March  03, 2025
+* Fix widget mortgage calculator
+
+### 5.1.9 - January  07, 2025
+* Fix error CSRF in setup pages
+
+### 5.1.8 - December 20, 2024
+* Fix query property by features
+
+### 5.1.7 - December 09, 2024
+* Fix capabilities for post_types: "trans_log", "invoice" and "user_package"
+
+### 5.1.6 - November 29, 2024
+* Fix error verify captcha register user
+
+### 5.1.5 - November 14, 2024
+* Fix save meta-box in smart-framework
+
+### 5.1.4 - November 12, 2024
+* Fix Quick edit in custom post type
+
+### 5.1.3 - October 21, 2024
+* Fix function Additional details in property page
+
+### 5.1.2 - October 15, 2024
+* Fix issue send mail
+
+### 5.1.1 - October 14, 2024
+* Fix function Additional details in property page
+
+### 5.1.0 - October 02, 2024
+* Fix function 'ere_image_resize_url'
+
+### 5.0.9 - September 27, 2024
+* Fix qr code in property print page
+
+### 5.0.8 - September 16, 2024
+* Fix enqueue js select2 in shortcode property search map
+
+### 5.0.7 - September 12, 2024
+* Add option enable/disable status tab in advanced search form
+
+### 5.0.6 - September 12, 2024
+* Update shortcode search map
+
+### 5.0.5 - August 27, 2024
+* Remove link author property
+
+### 5.0.4 - August 21, 2024
+* Fix: issue don't display action hidden in page my-property
+
+### 5.0.3 - August 09, 2024
+* Fix: issue template single property feature
+
+### 5.0.2 - August 09, 2024
+* Fix error template single property feature
+
+### 5.0.1 - July 29, 2024
+* Fix: Update ere customer role
+
+### 5.0.0 - July 22, 2024
+* Improved property search form in shortcode property-search, property-advanced-search, property-search-map
+* Improved css shortcode property-search, property-advanced-search, property-search-map
+* Improved query property in archive property and shortcode property-search, property-advanced-search, property-search-map
+* Improved property search field
+* Improved archive property
+* Fix title popup save-search-modal
+* Improved css dashboard pages
+* Improved css package item
+* Add filters in my favorites pages
+* Add hook 'ere_update_profile_ajax_success'
+* Improved shortcode property
+* Add template heading
+* Add hook 'ere_loop_property_heading', 'ere_after_loop_property_heading' in template loop/property.php
+* Add filter 'ere_loop_property_image_size_default'
+* Improved shortcode property-carousel
+* Improved css page archive property
+* Fix shortcode agency error when logo is empty
+* Improved shortcode property-mini-search
+* Change action 'ere_advanced_search_before_main_content' to action 'ere_before_advanced_search'
+* Improved shortcode property gallery
+* Improved shortcode property slider
+* Improved shortcode property type
+* Improved css shortcode agent
+* Improved shortcode property featured
+* Improved css single agent page
+* Improved review in single agent page and single agent page
+* Improved css widget agent
+* Improved single property page
+* Update widget mortgage-calculator
+* Update widget listing-property-taxonomy
+* Update shortcode agency
+* Update single agency page
+* Update my property page
+* Update css submit property page
+* Update login, register page
+* Update rtl css
+* Add shortcode nearby place
+* Update shortcode property map
+* Add filter 'ere_get_measurement_units_land_area', 'ere_get_measurement_units'
+
+### 4.4.5 - July 01, 2024
+* Fix: Security issue remove attachment in submit property shortcode
+* Fix: Adding capability checks
+* Update: Ere Customer Role
+* Add: function ere_is_cap_customer
+
+### 4.4.4 - June 24, 2024
+* Fix: Security issue remove attachment in submit property shortcode
+* Add filter: ere_get_measurement_units
+* Add filer: ere_get_measurement_units_land_area
+
+### 4.4.3 - June 04,2024
+* Add action: ere_update_profile_ajax_success
+* Add action: ere_relist_per_package_done
+* Add filter: ere_check_edit_property_for_per_package
+* Update: issue send mail in mailer background process
+* Fix: Security issue remove attachment in submit property shortcode
+* Fix: XSS security issue in property map shortcode
+
+### 4.4.2 - December 21,2023
+* Fix don't display additional fields in single property
+
+### 4.4.1 - December 15,2023
+* improve template single property features tab
+
+### 4.4.0 - December 14,2023
+* Fixed: Prevent users with limited privileges on the site, like subscribers, from momentarily uploading malicious PHP files disguised as ZIP archives, which may lead to remote code execution.
+* Fixed: Apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Stored XSS attacks.
+* Fixed: apply proper capability checks on its AJAX actions, which among other things, don't allow attackers with a subscriber account to conduct Denial of Service attacks.
+
+### 4.3.5 - December 04,2023
+* Fix template property title
+
+### 4.3.4 - November 30,2023
+* Add template ere_template_loop_property_price, ere_template_loop_property_title, ere_template_loop_property_location
+* Fix style property tabs
+
+### 4.3.2 - November 13,2023
+* Fix page payment redirect to homepage
+
+### 4.3.1 - November 01,2023
+* Check package is visible
+
+### 4.3.0 - October 24,2023
+* Fix display property feature in single property page
+
+### 4.2.9 - October 18,2023
+* Fix error javascript in compare page
+
+### 4.2.8 - October 13,2023
+* Fix display duplicate Captcha at login form
+
+### 4.2.7 - October 10,2023
+* Remove option "enable_social_login"
+* Change css to scss file main.css
+
+### 4.2.6 - September 21,2023
+* Fix error of registering as agent multiple times
+
+### 4.2.5 - August 16,2023
+* Fix auto height gallery property
+
+### 4.2.4 - August 03,2023
+* Fix error action view gallery of property
+* Fix style property label
+
+### 4.2.3 - June 13,2023
+* Update template socialshare
+
+### 4.2.2 - June 12,2023
+* Add method set_messsage for class ERE_Shortcodes
+
+### 4.2.1 - June 09,2023
+* Add filter: ere_user_package_available
+* Add action: ere_submit_property_done
+* Add payment type in payment completed page
+
+### 4.2.0 - May 29,2023
+* Fix edit link in field selectize smart framework
+
+### 4.1.9 - May 24,2023
+* Add action hook: ere_register_user_success
+* Change class: ERE_Profile
+
+### 4.1.8 - May 15,2023
+* Fix translation text in file ere-property.js
+
+### 4.1.7 - May 10,2023
+* Fix save post meta when preview change
+
+### 4.1.6 - May 10,2023
+* Fix error remove property price when preview change
+
+### 4.1.5 - April 27,2023
+* Add function remove featured of property in my property page
+
+### 4.1.4 - April 05,2023
+* Add: Action ere_include_library
+* Add: Filter ere_invoice_total_money
+* Add: Filter ere_get_invoice_payment_type
+* Add: Filter ere_trans_log_total_money
+
+### 4.1.3 - December 19,2022
+* Fix issue background field
+
+### 4.1.2 - December 15,2022
+* Update field typography
+
+### 4.1.1 - December 14,2022
+* Fix issue sanitizes text data
+
+### 4.1.0 - December 12,2022
+* Update google font
+
+### 4.0.9 - December 08,2022
+* Fix display single property floor
+
+### 4.0.8 - December 08,2022
+* Fix issue sanitize panel value and repeater value
+
+### 4.0.7 - December 05,2022
+* Fix sanitize_url payment return link
+
+### 4.0.6 - December 02,2022
+* Fix: issue single property tab (overview, featured, ect...)
+
+### 4.0.5 - November 30,2022
+* Fix: issue sanitize_text_field for html content
+
+### 4.0.4 - November 29,2022
+* Fix: render html attr boolean type
+
+### 4.0.3 - November 26,2022
+* Fix: issue taxonomy metabox in property page
+
+### 4.0.2 - November 25,2022
+* Fix: owl responsive issue
+
+### 4.0.1 - November 24,2022
+* Add filter wp_kses_allowed_html: allow svg tag
+* Fix: condition issue in theSelected and theChecked
+* Add new action: ere_insert_user_package
+
+### 4.0.0 - November 21,2022
+* Fix Reflected Cross-Site Scripting issue.
+* Update: out of date libraries
+* Remove: Libraries that are no longer maintained are not permitted
+* Remove: Calling files remotely
+* Fix: Variables and options must be escaped when echo'd
+* Don't use calls like // phpcs:ignore and // WPCS: XSS ok."
+
+### 3.9.6 - November 17,2022
+* Fix Reflected Cross-Site Scripting issue.
+* encodeURIComponent property search
+
+### 3.9.5 - October 06,2022
+* Fix widget top agent order by total property in elementor editor
+
+### 3.9.4 - October 04,2022
+* Fix widget top agent order by total property
+
+### 3.9.3 - August 24,2022
+* Fix warning empty property location
+
+### 3.9.2 - July 21,2022
+* Fix display Property Media in submit property page
+
+### 3.9.1 - July 13,2022
+* Fix function ere_is_agent
+
+### 3.9.0 - May 04,2022
+* Update function make property feature in property list admin
+
+### 3.8.9 - April 22,2022
+* Change register google map assets
+
+### 3.8.8 - April 19,2022
+* Fix tooltip
+
+### 3.8.7 - April 02,2022
+* Fix ajax shortocde property
+
+### 3.8.6 - April 02,2022
+* Fix ajax shortocde property gallery
+
+### 3.8.5 - April 02,2022
+* Fix don't display map in shortcode property search
+
+### 3.8.4 - March 28,2022
+* Fix enqueue script in shortcode Property Slider
+
+### 3.8.3 - March 28,2022
+* Fix enqueue script in shortcode Property Carousel
+
+### 3.8.2 - March 25,2022
+* Update filter css field for shortcode Property Search
+
+### 3.8.1 - March 24,2022
+* Fix enqueue script in shortcode Property Search
+* Fix enqueue script in shortcode Property Gallery
+* Fix enqueue script in shortcode Property Featured
+* Fix enqueue script in shortcode Property Advanced Search
+
+### 3.8.0 - March 22,2022
+* Fix enqueue script in shortcode Property Search Map
+
+### 3.7.9 - February 08,2022
+* Fix display custom field in search form
+
+### 3.7.8 - January 20,2022
+* Fix shortcode property search
+
+### 3.7.7 - January 20,2022
+* Add filter: ere_property_vars
+* Add filter: ere_main_vars
+
+### 3.7.6 - January 06, 2022
+* Update 10 icon file type in property attachment
+
+### 3.7.5 - December 23, 2021
+* Fix show single property video with domain "https://youtu.be/"
+
+### 3.7.4 - November 22, 2021
+* Fix error show property price when change config Decimal Separator
+
+### 3.7.3 - November 17, 2021
+* Fix show additional fields in advanced search form
+
+### 3.7.2 - November 08, 2021
+* Fix not display property_status in function print property
+
+### 3.7.1 - November 02, 2021
+* Fix autoplaytimeout in shortcode property_gallery
+
+### 3.7.0 - September 30, 2021
+* Fix redirect loop when login page same home page
+
+### 3.6.9 - August 16, 2021
+* Fix order by menu order when show property featured top list
+
+### 3.6.8 - August 05, 2021
+* Update shortcode property, property carousel
+
+### 3.6.7 - August 03, 2021
+* Fix widget "ERE Listing Property Taxonomy" for WordPress 5.8
+
+### 3.6.6 - August 02, 2021
+* Fix change font
+
 ### 3.6.5 - June 29, 2021
-* Compatible with WooCommerce 5.8
+* Compatible with WordPress 5.8
 
 ### 3.6.4 - June 16, 2021
 * Fix translation addition fields width wpml in backend
 
 ### 3.6.3 - June 08, 2021
 * Fix search with language Greek
-* Fix upload image with wpml 
+* Fix upload image with wpml
 
 ### 3.6.2 - June 05, 2021
 * Disable scroll when search ajax
@@ -80,22 +516,22 @@ Changelog
 * Improve upload property image gallery
 
 #### 3.4.0 - January 27, 2021
-* Update required fields in page submit property 
+* Update required fields in page submit property
 
 #### 3.3.9 - January 25, 2021
-* Update search custom fields 
+* Update search custom fields
 
 #### 3.3.8 - January 15, 2021
-* Change config register post type trans_log, invoice, user_package, package 
+* Change config register post type trans_log, invoice, user_package, package
 
 #### 3.3.7 - January 15, 2021
-* Fix get my listing in page agent detail 
+* Fix get my listing in page agent detail
 
 #### 3.3.6 - January 04, 2021
-* Update setup admin page 
+* Update setup admin page
 
 #### 3.3.5 - January 04, 2021
-* Fix order by most viewed property 
+* Fix order by most viewed property
 
 #### 3.3.4 - December 30, 2020
 * Fix style button next and prev owl-carousel 2.3.4
@@ -142,10 +578,10 @@ Changelog
 * Add action hook: ere_dashboard_navbar
 
 #### 3.2.1 - September 19, 2020
-* Fix display country, state and neighborhood in admin property  
+* Fix display country, state and neighborhood in admin property
 
 #### 3.2.0 - September 19, 2020
-* Remove Taxonomy Parent for property status, property label, property feature  
+* Remove Taxonomy Parent for property status, property label, property feature
 
 #### 3.1.9 - September 10, 2020
 * Fix save empty value in smart-framework
@@ -166,13 +602,13 @@ Changelog
 * Update: Display multi level for property type
 
 #### 3.1.3 - August 14, 2020
-* Fix: error query property 
+* Fix: error query property
 
 #### 3.1.2 - August 12, 2020
 * Update: update order by property featured
 
 #### 3.1.1 - August 11, 2020
-* Update: fix url close info-box with https 
+* Update: fix url close info-box with https
 
 #### 3.1.0 - August 10, 2020
 * Update: fix display currency in search field price slider
@@ -187,10 +623,10 @@ Changelog
 * Fix: remove package of user when delete user package in backend
 * Fix: api rest and loopback error when click site health
 * Fix: layout meta package and agency
-* Fix: field switch and checkbox in smart-framework 
+* Fix: field switch and checkbox in smart-framework
 
 #### 3.0.6 - July 17, 2020
-* Fix: enqueue resource light gallery 
+* Fix: enqueue resource light gallery
 
 #### 3.0.5 - July 10, 2020
 * Fix: warning addition detail
@@ -219,7 +655,7 @@ Changelog
 * Update google captcha for login form default
 
 #### 2.0.7 - April 28, 2020
-* Fix schedule set listing expire  
+* Fix schedule set listing expire
 
 #### 2.0.6 - April 16, 2020
 * Update load  price slider for all status
@@ -232,7 +668,7 @@ Changelog
 
 #### 2.0.3 - April 09, 2020
 * Fix upload gallery in frontend submit
-* Fix allow zoom map on mobile 
+* Fix allow zoom map on mobile
 
 #### 2.0.2 - April 07, 2020
 * Update display agent description in shortcode allow html
@@ -244,7 +680,7 @@ Changelog
 * Fix display property size format decimals
 
 #### 1.9.9 - March 19, 2020
-* Fix submit property with Woocommerce Membership plugin 
+* Fix submit property with Woocommerce Membership plugin
 
 #### 1.9.8 - March 18, 2020
 * Fix advanced search with other features
@@ -292,10 +728,10 @@ Changelog
 * Fix: default location on add new property page
 
 #### 1.8.4 - October 14, 2019
-* Fix: Change status comment of agent and property 
+* Fix: Change status comment of agent and property
 
 #### 1.8.3 - September 19, 2019
-* Fix: Find location on add new property page 
+* Fix: Find location on add new property page
 
 #### 1.8.2 - August 31, 2019
 * Fix: Display content on infoBox google map
@@ -628,7 +1064,7 @@ Changelog
 * Fix: upload image and allow sort image via frontend
 
 #### 1.0.6 - April 7, 2017
-* Allow to input float number of property area, size,... via backend 
+* Allow to input float number of property area, size,... via backend
 * Fix mising property status field on feature add shortcode from editor, fix empty address when edit property via frontend
 
 #### 1.0.5 - March 27, 2017

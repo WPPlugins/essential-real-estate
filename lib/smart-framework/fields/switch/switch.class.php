@@ -16,7 +16,7 @@ if (!class_exists('GSF_Field_Switch')) {
 			$on_text = isset($this->_setting['on_text']) ? $this->_setting['on_text'] : esc_html__('On', 'smart-framework');
 			$off_text = isset($this->_setting['off_text']) ? $this->_setting['off_text'] : esc_html__('Off', 'smart-framework');
 			?>
-			<div class="gsf-field-switch-inner <?php echo ($value_inline ? 'value-inline' : ''); ?>">
+			<div class="gsf-field-switch-inner <?php echo esc_attr($value_inline ? 'value-inline' : ''); ?>">
 				<label>
 					<input data-field-control="" type="checkbox" <?php GSF()->helper()->theChecked('on', $field_value) ?>
 					       name="<?php $this->theInputName(); ?>"

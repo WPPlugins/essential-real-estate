@@ -7,11 +7,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="stylesheet" href="style.css">
-		<script>
-
-
-		</script>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+    <link rel="stylesheet" href="style.css?ver=5.3.9">
 	</head>
 	<body>
     <div id="error" class="dialog">
@@ -20,6 +17,6 @@
         <p class="message">An unknown error occurred.</p>
       </div>
     </div>
-    <script src="build/vrview.js"></script>
+    <script src="build/vrview.js?ver=5.3.9"></script>
 	</body>
 </html>
