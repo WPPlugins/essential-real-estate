@@ -12,7 +12,7 @@ if (!class_exists('ERE_Widget_Recent_Properties')) {
 		 */
 		public function __construct()
 		{
-			$this->widget_cssclass = 'ere_widget ere_widget_recent_properties ere-property';
+			$this->widget_cssclass = 'ere_widget ere_widget_recent_properties';
 			$this->widget_description = esc_html__("Display the Recent Properties.", 'essential-real-estate');
 			$this->widget_id = 'ere_widget_recent_properties';
 			$this->widget_name = esc_html__('ERE Recent Properties', 'essential-real-estate');

@@ -46,8 +46,18 @@ if ( ! class_exists( 'ERE_Form_Edit_Property' ) ) {
 		 * Submit Step
 		 */
 		public function submit() {
+            if (!is_user_logged_in()) {
+                echo ere_get_template_html('global/access-denied.php', array('type' => 'not_login'));
+                return;
+            }
+
+			if (!ere_is_cap_customer()) {
+				echo ere_get_template_html( 'global/access-denied.php', array( 'type' => 'not_permission' ) );
+
+				return;
+			}
 			if ( empty( $this->property_id ) ) {
-				echo wpautop( __( 'Invalid listing', 'essential-real-estate' ) );
+				echo esc_html__( 'Invalid listing', 'essential-real-estate' );
 
 				return;
 			}
@@ -72,6 +82,13 @@ if ( ! class_exists( 'ERE_Form_Edit_Property' ) ) {
 
 				return;
 			}
+
+			if (!ere_is_cap_customer()) {
+				echo ere_get_template_html( 'global/access-denied.php', array( 'type' => 'not_permission' ) );
+
+				return;
+			}
+
 			try {
 				if ( wp_verify_nonce( ere_clean( wp_unslash( $_POST['ere_submit_property_nonce_field'] ) ), 'ere_submit_property_action' ) ) {
 					$property_id = apply_filters( 'ere_submit_property', array() );

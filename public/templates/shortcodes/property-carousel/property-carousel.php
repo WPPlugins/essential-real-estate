@@ -1,11 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 /**
  * Shortcode attributes
  * @var $atts
  */
-if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly
-}
 $property_type = $property_status = $property_feature = $property_city = $property_state = $property_neighborhood =
 $property_label = $property_featured = $item_amount = $columns_gap=$image_size = $color_scheme = $include_heading = $heading_sub_title = $heading_title = $el_class = '';
 extract(shortcode_atts(array(
@@ -19,7 +19,7 @@ extract(shortcode_atts(array(
     'property_featured' => '',
     'item_amount' => '6',
     'columns_gap' => 'col-gap-0',
-    'image_size' => '330x180',
+    'image_size' => ere_get_loop_property_image_size_default(),
     'color_scheme' => 'color-dark',
     'include_heading' => '',
     'heading_sub_title' => '',
@@ -31,10 +31,14 @@ $property_item_class = array('property-item');
 $property_content_class = array('property-content');
 
 $wrapper_classes = array(
-    'ere-property-carousel ere-property property-carousel clearfix',
+	'ere-property-carousel',
+	'ere-property',
+	'property-carousel',
+	'owl-nav-inline',
     $color_scheme,
-    $el_class
+	$el_class
 );
+
 if ($columns_gap == 'col-gap-30') {
     $col_gap = 30;
 } elseif ($columns_gap == 'col-gap-20') {
@@ -44,7 +48,7 @@ if ($columns_gap == 'col-gap-30') {
 } else {
     $col_gap = 0;
 }
-$property_content_class[] = 'owl-carousel manual';
+$property_content_class[] = 'owl-carousel ere__owl-carousel';
 
 $owl_attributes = array(
 	'dots' => false,
@@ -69,97 +73,39 @@ $owl_attributes = array(
 	)
 );
 
-$args = array(
-    'posts_per_page' => ($item_amount > 0) ? $item_amount : -1,
-    'post_type' => 'property',
-    'post_status' => 'publish',
-    'orderby'   => array(
-        'menu_order'=>'ASC',
-        'date' =>'DESC',
-    ),
+
+$_atts =  array(
+    'item_amount' => ($item_amount > 0) ? $item_amount : -1,
+    'featured' => $property_featured
 );
-$featured_toplist = ere_get_option('featured_toplist', 1);
-if($featured_toplist!=0)
-{
-    /*$args['orderby'] = array(
-        'menu_order'=>'ASC',
-        'meta_value_num' => 'DESC',
-        'date' => 'DESC',
-    );
-    $args['meta_key'] = ERE_METABOX_PREFIX . 'property_featured';*/
-	$args['ere_orderby_featured'] = true;
-}
-if (!empty($property_type) || !empty($property_status) || !empty($property_feature) || !empty($property_city)
-    || !empty($property_state) || !empty($property_neighborhood) || !empty($property_label)
-) {
-    $args['tax_query'] = array();
-    if (!empty($property_type)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-type',
-            'field' => 'slug',
-            'terms' => explode(',', $property_type),
-            'operator' => 'IN'
-        );
-    }
-    if (!empty($property_status)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-status',
-            'field' => 'slug',
-            'terms' => explode(',', $property_status),
-            'operator' => 'IN'
-        );
-    }
-    if (!empty($property_feature)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-feature',
-            'field' => 'slug',
-            'terms' => explode(',', $property_feature),
-            'operator' => 'IN'
-        );
-    }
-    if (!empty($property_city)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-city',
-            'field' => 'slug',
-            'terms' => explode(',', $property_city),
-            'operator' => 'IN'
-        );
-    }
-    if (!empty($property_state)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-state',
-            'field' => 'slug',
-            'terms' => explode(',', $property_state),
-            'operator' => 'IN'
-        );
-    }
-    if (!empty($property_neighborhood)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-neighborhood',
-            'field' => 'slug',
-            'terms' => explode(',', $property_neighborhood),
-            'operator' => 'IN'
-        );
-    }
-    if (!empty($property_label)) {
-        $args['tax_query'][] = array(
-            'taxonomy' => 'property-label',
-            'field' => 'slug',
-            'terms' => explode(',', $property_label),
-            'operator' => 'IN'
-        );
-    }
+
+if (!empty($property_type)) {
+    $_atts['type'] = explode(',', $property_type);
 }
 
-if ($property_featured == 'true') {
-    $args['meta_query'] = array(
-        array(
-            'key' => ERE_METABOX_PREFIX . 'property_featured',
-            'value' => true,
-            'compare' => '=',
-        )
-    );
+if (!empty($property_status)) {
+    $_atts['status'] = explode(',', $property_status);
 }
+
+if (!empty($property_feature)) {
+    $_atts['features'] = explode(',', $property_feature);
+}
+if (!empty($property_city)) {
+    $_atts['city'] = explode(',', $property_city);
+}
+
+if (!empty($property_state)) {
+    $_atts['state'] = explode(',', $property_state);
+}
+if (!empty($property_neighborhood)) {
+    $_atts['neighborhood'] = explode(',', $property_neighborhood);
+}
+
+if (!empty($property_label)) {
+    $_atts['label'] = explode(',', $property_label);
+}
+
+$args = ere_get_property_query_args($_atts);
 $args = apply_filters('ere_shortcodes_property_carousel_query_args',$args);
 $data = new WP_Query($args);
 $total_post = $data->found_posts;
@@ -167,33 +113,28 @@ $total_post = $data->found_posts;
 <div class="ere-property-wrap">
     <div class="<?php echo esc_attr(join(' ', $wrapper_classes))  ?>">
         <div class="navigation-wrap">
-            <?php if ($include_heading) :
-                $heading_class=$color_scheme;
-                ?>
-                <div class="ere-heading <?php echo esc_attr($heading_class); ?>">
-                    <?php if (!empty($heading_title)): ?>
-                        <h2><?php echo esc_html($heading_title); ?></h2>
-                    <?php endif; ?>
-                    <?php if (!empty($heading_sub_title)): ?>
-                        <p><?php echo esc_html($heading_sub_title); ?></p>
-                    <?php endif; ?>
-                </div>
-            <?php endif; ?>
+            <?php
+                if ($include_heading) {
+                    ere_template_heading(array(
+                        'heading_title' => $heading_title,
+                        'heading_sub_title' => $heading_sub_title,
+                        'color_scheme' => $color_scheme
+                    ));
+                }
+            ?>
         </div>
-        <div class="<?php echo esc_attr(join(' ', $property_content_class)) ?>"
-             data-callback="owl_callback" data-plugin-options="<?php echo esc_attr(json_encode($owl_attributes)) ?>">
-            <?php if ($data->have_posts()) :
-                while ($data->have_posts()): $data->the_post();
-		                ere_get_template('content-property.php', array(
-			                'custom_property_image_size' => $image_size,
-			                'property_item_class' => $property_item_class,
-		                ));
-                    ?>
-
-                <?php endwhile;
-            else: ?>
-                <div class="item-not-found"><?php esc_html_e('No item found', 'essential-real-estate'); ?></div>
-            <?php endif; ?>
+        <div class="<?php echo esc_attr(join(' ', $property_content_class)) ?>" data-callback="owl_callback" data-plugin-options="<?php echo esc_attr(wp_json_encode($owl_attributes)) ?>">
+           <?php  if ($data->have_posts())  {
+                while ($data->have_posts()) {
+                    $data->the_post();
+                    ere_get_template('content-property.php', array(
+                        'custom_property_image_size' => $image_size,
+                        'property_item_class' => $property_item_class,
+                    ));
+                }
+           } else {
+               ere_get_template('loop/content-none.php');
+           } ?>
         </div>
         <?php wp_reset_postdata(); ?>
     </div>

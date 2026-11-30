@@ -14,14 +14,13 @@ $default_country = ere_get_option('default_country', 'US');
 $default_city = ere_get_option('default_city', '');
 $googlemap_coordinate_default = ere_get_option('googlemap_coordinate_default', '-33.868419,151.193245');
 list( $lat, $long ) =  (!empty($googlemap_coordinate_default) && strpos($googlemap_coordinate_default,',')) ? explode( ',', $googlemap_coordinate_default ) : array('', '');
-wp_enqueue_style( 'select2_css');
-wp_enqueue_script('select2_js');
 ?>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Property Location', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="property-fields property-location row">
+    <div class="property-fields property-location">
+        <div class="row">
         <?php if (!in_array("property_map_address", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
@@ -104,13 +103,14 @@ wp_enqueue_script('select2_js');
             </div>
         <?php } ?>
     </div>
-
+    </div>
 </div>
 <div class="property-fields-wrap">
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Google Map Location', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="property-fields property-location row">
+    <div class="property-fields property-location">
+        <div class="row">
         <div class="col-sm-9">
             <div class="map_canvas" id="map" style="height: 300px">
             </div>
@@ -131,6 +131,7 @@ wp_enqueue_script('select2_js');
                 <a id="reset" href="#"
                    style="display:none;"><?php esc_html_e('Reset Marker', 'essential-real-estate'); ?></a>
             </div>
+        </div>
         </div>
     </div>
 </div>

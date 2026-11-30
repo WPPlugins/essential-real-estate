@@ -20,12 +20,13 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Details', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-detail row">
+    <div class="property-fields property-detail">
+        <div class="row">
         <?php if (!in_array("property_size", $hide_property_fields)) {?>
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_size"><?php echo wp_kses_post(sprintf(__('Size (%s) %s', 'essential-real-estate'),$measurement_units,ere_required_field('property_size'))); ?></label>
+                        for="property_size"><?php /* translators: %1$s: measurement units; %2$s: string required field (*). */ echo wp_kses_post(sprintf(__('Size (%1$s) %2$s', 'essential-real-estate'),$measurement_units,ere_required_field('property_size'))); ?></label>
                     <input type="number" id="property_size" class="form-control" name="property_size"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_size'])) {
                                echo esc_attr($property_meta_data[ERE_METABOX_PREFIX . 'property_size'][0]);
@@ -38,7 +39,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_land"><?php echo wp_kses_post(sprintf(esc_html__('Land Area (%s) %s', 'essential-real-estate'),$measurement_units_land_area, ere_required_field('property_land'))); ?></label>
+                        for="property_land"><?php /* translators: %1$s: measurement units; %2$s: string required field (*). */  echo wp_kses_post(sprintf(esc_html__('Land Area (%1$s) %2$s', 'essential-real-estate'),$measurement_units_land_area, ere_required_field('property_land'))); ?></label>
                     <input type="number" id="property_land" class="form-control" name="property_land"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_land'])) {
                                echo esc_attr($property_meta_data[ERE_METABOX_PREFIX . 'property_land'][0]);
@@ -102,7 +103,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
         <?php if (!in_array("property_garage_size", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_garage_size"><?php echo wp_kses_post(sprintf(esc_html__('Garages Size (%s)', 'essential-real-estate'),$measurement_units)); ?></label>
+                    <label for="property_garage_size"><?php /* translators: %s: measurement units. */ echo wp_kses_post(sprintf(esc_html__('Garages Size (%s)', 'essential-real-estate'),$measurement_units)); ?></label>
                     <input type="number" id="property_garage_size" class="form-control" name="property_garage_size"
                            value="<?php if (isset($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'])) {
                                echo esc_attr($property_meta_data[ERE_METABOX_PREFIX . 'property_garage_size'][0]);
@@ -132,6 +133,7 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
                 </div>
             </div>
         <?php } ?>
+
         <?php
         $additional_fields = ere_render_additional_fields();
         if(count($additional_fields)>0) {
@@ -242,59 +244,60 @@ $additional_feature_value = get_post_meta($property_data->ID, ERE_METABOX_PREFIX
             }
         }
         ?>
-    </div>
-    <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
-        <div class="add-tab-row">
-            <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
-            <table class="additional-block">
-                <thead>
-                <tr>
-                    <td class="ere-column-action"></td>
-                    <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
-                    <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
-                    <td class="ere-column-action"></td>
-                </tr>
-                </thead>
-                <tbody id="ere_additional_details">
-                <?php
-                if (!empty($additional_features)) {
-                    for ($i = 0; $i < $additional_features; $i++) { ?>
-                        <tr>
-                            <td>
-                                <span class="sort-additional-row"><i class="fa fa-navicon"></i></span>
-                            </td>
-                            <td>
-                                <input class="form-control" type="text"
-                                       name="additional_feature_title[<?php echo esc_attr($i); ?>]"
-                                       id="additional_feature_title_<?php echo esc_attr($i); ?>"
-                                       value="<?php echo esc_attr($additional_feature_title[$i]); ?>">
-                            </td>
-                            <td>
-                                <input class="form-control" type="text"
-                                       name="additional_feature_value[<?php echo esc_attr($i); ?>]"
-                                       id="additional_feature_value_<?php echo esc_attr($i); ?>"
-                                       value="<?php echo esc_attr($additional_feature_value[$i]); ?>">
-                            </td>
-
-                            <td>
-                                    <span data-remove="<?php echo esc_attr($i); ?>" class="remove-additional-feature"><i
-                                            class="fa fa-remove"></i></span>
-                            </td>
-                        </tr>
-                    <?php }; ?>
-                <?php } ?>
-                </tbody>
-                <tfoot>
-                <tr>
-                    <td></td>
-                    <td colspan="3">
-                        <button type="button" data-increment="<?php echo esc_attr($additional_features - 1); ?>"
-                                class="add-additional-feature"><i
-                                class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
-                    </td>
-                </tr>
-                </tfoot>
-            </table>
         </div>
-    <?php } ?>
+        <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
+            <div class="add-tab-row">
+                <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
+                <table class="additional-block">
+                    <thead>
+                    <tr>
+                        <td class="ere-column-action"></td>
+                        <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
+                        <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
+                        <td class="ere-column-action"></td>
+                    </tr>
+                    </thead>
+                    <tbody id="ere_additional_details">
+                    <?php
+                    if (!empty($additional_features)) {
+                        for ($i = 0; $i < $additional_features; $i++) { ?>
+                            <tr>
+                                <td>
+                                    <span class="sort-additional-row"><i class="fa fa-navicon"></i></span>
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text"
+                                           name="additional_feature_title[<?php echo esc_attr($i); ?>]"
+                                           id="additional_feature_title_<?php echo esc_attr($i); ?>"
+                                           value="<?php echo esc_attr($additional_feature_title[$i]); ?>">
+                                </td>
+                                <td>
+                                    <input class="form-control" type="text"
+                                           name="additional_feature_value[<?php echo esc_attr($i); ?>]"
+                                           id="additional_feature_value_<?php echo esc_attr($i); ?>"
+                                           value="<?php echo esc_attr($additional_feature_value[$i]); ?>">
+                                </td>
+
+                                <td>
+                                    <span data-remove="<?php echo esc_attr($i); ?>" class="remove-additional-feature"><i
+                                                class="fa fa-remove"></i></span>
+                                </td>
+                            </tr>
+                        <?php }; ?>
+                    <?php } ?>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td></td>
+                        <td colspan="3">
+                            <button type="button" data-increment="<?php echo esc_attr($additional_features - 1); ?>"
+                                    class="add-additional-feature"><i
+                                        class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
+                        </td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+        <?php } ?>
+    </div>
 </div>

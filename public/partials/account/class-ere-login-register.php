@@ -38,12 +38,12 @@ if (!class_exists('ERE_Login_Register')) {
             }
 
             if( empty( $user_login ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('The username field is empty.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('The username field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
 
             if( empty( $user_password ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('The password field is empty.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('The password field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
 
@@ -70,7 +70,7 @@ if (!class_exists('ERE_Login_Register')) {
 
 	        $user = wp_signon( $credentials, false );
             if ( is_wp_error( $user ) ) {
-                echo json_encode( array(
+                echo wp_json_encode( array(
                     'success' => false,
                     'message' => $user->get_error_messages() )
                 );
@@ -81,7 +81,7 @@ if (!class_exists('ERE_Login_Register')) {
                 do_action('set_current_user');
                 global $current_user;
                 $current_user = wp_get_current_user();
-                echo json_encode( array( 'success' => true, 'message' => esc_html__('Login successful, redirecting...', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => true, 'message' => esc_html__('Login successful, redirecting...', 'essential-real-estate') ) );
 
             }
             wp_die();
@@ -102,36 +102,40 @@ if (!class_exists('ERE_Login_Register')) {
             $term_condition = ( $term_condition == 'on') ? true : false;
 
             if( !$term_condition ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('You need to agree with terms & conditions.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('You need to agree with terms & conditions.', 'essential-real-estate') ) );
                 wp_die();
             }
             $user_login = sanitize_user( $user_login );
             if( empty( $user_login ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('The username field is empty.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('The username field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
             if( strlen( $user_login ) < 3 ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('Minimum 3 characters required', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('Minimum 3 characters required', 'essential-real-estate') ) );
                 wp_die();
             }
             if ( ! validate_username( $user_login ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('Please enter a valid account username.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('Please enter a valid account username.', 'essential-real-estate') ) );
                 wp_die();
             }
+            // Free the username of an account that was never activated
+            $this->delete_expired_unverified_user( username_exists( $user_login ) );
             if( username_exists( $user_login ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('This username is already registered.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('This username is already registered.', 'essential-real-estate') ) );
                 wp_die();
             }
             if( empty( $email ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('The email field is empty.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('The email field is empty.', 'essential-real-estate') ) );
                 wp_die();
             }
              if( !is_email( $email ) ) {
-                 echo json_encode( array( 'success' => false, 'message' => esc_html__('Invalid email address.', 'essential-real-estate') ) );
+                 echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('Invalid email address.', 'essential-real-estate') ) );
                  wp_die();
              }
+            // Free the email of an account that was never activated (e.g. registered by someone else)
+            $this->delete_expired_unverified_user( email_exists( $email ) );
             if( email_exists( $email ) ) {
-                echo json_encode( array( 'success' => false, 'message' => esc_html__('This email address is already registered.', 'essential-real-estate') ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('This email address is already registered.', 'essential-real-estate') ) );
                 wp_die();
             }
             //recaptcha
@@ -141,12 +145,12 @@ if (!class_exists('ERE_Login_Register')) {
                 $user_pass_retype  = isset($_POST['user_password_retype']) ? ere_clean(wp_unslash($_POST['user_password_retype'])) : '';
 
                 if ($user_pass == '' || $user_pass_retype == '' ) {
-                    echo json_encode( array( 'success' => false, 'message' => esc_html__('The password field is empty!', 'essential-real-estate') ) );
+                    echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('The password field is empty!', 'essential-real-estate') ) );
                     wp_die();
                 }
 
                 if ($user_pass !== $user_pass_retype ){
-                    echo json_encode( array( 'success' => false, 'message' => esc_html__('Passwords don\'t match', 'essential-real-estate') ) );
+                    echo wp_json_encode( array( 'success' => false, 'message' => esc_html__('Passwords don\'t match', 'essential-real-estate') ) );
                     wp_die();
                 }
             }
@@ -159,18 +163,156 @@ if (!class_exists('ERE_Login_Register')) {
             $user_id = wp_create_user( $user_login, $user_password, $email );
 
             if ( is_wp_error($user_id) ) {
-                echo json_encode( array( 'success' => false, 'message' => $user_id ) );
+                echo wp_json_encode( array( 'success' => false, 'message' => $user_id ) );
                 wp_die();
             } else {
-                if( $enable_password) {
-                    echo json_encode( array( 'success' => true, 'message' => esc_html__('Your account was created, you can login now!', 'essential-real-estate') ) );
+                // A user-chosen password does not prove ownership of the email address: require activation by email
+                $require_verification = $enable_password && apply_filters( 'ere_register_require_email_verification', true, $user_id );
+                if ( $require_verification ) {
+                    $this->send_verification_email( $user_id );
+                }
+                if( $enable_password && $require_verification ) {
+                    echo wp_json_encode( array( 'success' => true, 'message' => esc_html__('Your account was created. Please check your email and click the activation link before logging in.', 'essential-real-estate') ) );
+                } elseif( $enable_password) {
+                    echo wp_json_encode( array( 'success' => true, 'message' => esc_html__('Your account was created, you can login now!', 'essential-real-estate') ) );
                 } else {
-                    echo json_encode( array( 'success' => true, 'message' => esc_html__('A generated password was sent to your email, please check email!', 'essential-real-estate') ) );
+                    echo wp_json_encode( array( 'success' => true, 'message' => esc_html__('A generated password was sent to your email, please check email!', 'essential-real-estate') ) );
                 }
                 $this-> wp_new_user_notification( $user_id, $user_password );
+
+	            $wp_user_object = new WP_User($user_id);
+	            $wp_user_object->set_role('ere_customer');
+
+				do_action('ere_register_user_success', $user_id);
             }
             wp_die();
         }
+
+        /**
+         * Send the account activation link to the account email address
+         *
+         * @param $user_id
+         * @return bool
+         */
+        public function send_verification_email( $user_id ) {
+            $user = get_userdata( $user_id );
+            if ( ! $user ) {
+                return false;
+            }
+            $hash = wp_generate_password( 32, false, false );
+            update_user_meta( $user_id, ERE_METABOX_PREFIX . 'email_verify', array(
+                'hash' => $hash,
+                'sent' => time()
+            ) );
+            $verify_url = add_query_arg( array( 'ere_verify_email' => $hash, 'uid' => $user_id ), home_url( '/' ) );
+            $site_name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+            /* translators: %s: site name. */
+            $subject = sprintf( __( '[%s] Activate your account', 'essential-real-estate' ), $site_name );
+            /* translators: %1$s: site name, %2$s: username, %3$s: activation link. */
+            $message = sprintf( __( "An account was created on %1\$s with this email address (username: %2\$s).\n\nTo activate the account, please click the following link:\n%3\$s\n\nThis link expires in 48 hours. If you did not create this account, you can safely ignore this email and it will be removed.", 'essential-real-estate' ), $site_name, $user->user_login, $verify_url );
+            return wp_mail( $user->user_email, $subject, $message );
+        }
+
+        /**
+         * Block login of accounts whose email address has not been verified yet
+         *
+         * @param WP_User|WP_Error $user
+         * @param string $password
+         * @return WP_User|WP_Error
+         */
+        public function check_email_verified( $user, $password ) {
+            if ( ! is_a( $user, 'WP_User' ) ) {
+                return $user;
+            }
+            $verify = get_user_meta( $user->ID, ERE_METABOX_PREFIX . 'email_verify', true );
+            if ( empty( $verify ) ) {
+                return $user;
+            }
+            // Wrong password: let WordPress report it as usual
+            if ( ! wp_check_password( $password, $user->user_pass, $user->ID ) ) {
+                return $user;
+            }
+            // Re-send the activation link, at most once every 5 minutes
+            if ( ! is_array( $verify ) || empty( $verify['sent'] ) || ( time() - (int) $verify['sent'] > 5 * MINUTE_IN_SECONDS ) ) {
+                $this->send_verification_email( $user->ID );
+            }
+            return new WP_Error( 'ere_email_unverified', esc_html__( 'Your account has not been activated yet. Please click the activation link we sent to your email address.', 'essential-real-estate' ) );
+        }
+
+        /**
+         * Handle the account activation link
+         */
+        public function verify_email_link() {
+            if ( empty( $_GET['ere_verify_email'] ) || empty( $_GET['uid'] ) ) {
+                return;
+            }
+            $user_id = absint( wp_unslash( $_GET['uid'] ) );
+            $hash = sanitize_text_field( wp_unslash( $_GET['ere_verify_email'] ) );
+            $verify = get_user_meta( $user_id, ERE_METABOX_PREFIX . 'email_verify', true );
+            $message = esc_html__( 'This activation link is invalid or has expired. Please log in to receive a new activation link.', 'essential-real-estate' );
+            if ( is_array( $verify ) && ! empty( $verify['hash'] ) && hash_equals( $verify['hash'], $hash ) && ( time() - (int) $verify['sent'] <= 2 * DAY_IN_SECONDS ) ) {
+                delete_user_meta( $user_id, ERE_METABOX_PREFIX . 'email_verify' );
+                do_action( 'ere_user_email_verified', $user_id );
+                $message = esc_html__( 'Your account has been activated. You can log in now.', 'essential-real-estate' );
+            } elseif ( empty( $verify ) && get_userdata( $user_id ) ) {
+                $message = esc_html__( 'Your account is already activated.', 'essential-real-estate' );
+            }
+            wp_die( $message, esc_html__( 'Account activation', 'essential-real-estate' ), array(
+                'response'  => 200,
+                'link_url'  => home_url( '/' ),
+                'link_text' => esc_html__( 'Back to home', 'essential-real-estate' ),
+            ) );
+        }
+
+        /**
+         * Delete an account that was registered more than 48 hours ago and never activated,
+         * so its username / email address can be registered again by their real owner.
+         *
+         * @param int|false $user_id
+         */
+        private function delete_expired_unverified_user( $user_id ) {
+            if ( empty( $user_id ) || ! get_user_meta( $user_id, ERE_METABOX_PREFIX . 'email_verify', true ) ) {
+                return;
+            }
+            $user = get_userdata( $user_id );
+            if ( ! $user || ( time() - strtotime( $user->user_registered . ' UTC' ) <= 2 * DAY_IN_SECONDS ) || count_user_posts( $user_id ) > 0 || count_user_posts( $user_id, 'property' ) > 0 ) {
+                return;
+            }
+            require_once ABSPATH . 'wp-admin/includes/user.php';
+            wp_delete_user( $user_id );
+        }
+
+        /**
+         * Users list: allow administrators to activate an account manually
+         *
+         * @param array $actions
+         * @param WP_User $user
+         * @return array
+         */
+        public function user_row_actions( $actions, $user ) {
+            if ( current_user_can( 'edit_user', $user->ID ) && get_user_meta( $user->ID, ERE_METABOX_PREFIX . 'email_verify', true ) ) {
+                $url = wp_nonce_url( add_query_arg( array( 'action' => 'ere_activate_user', 'user_id' => $user->ID ), admin_url( 'admin-post.php' ) ), 'ere_activate_user_' . $user->ID );
+                $actions['ere_activate_user'] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Activate (email not verified)', 'essential-real-estate' ) . '</a>';
+            }
+            return $actions;
+        }
+
+        /**
+         * Manually activate an account from the Users list
+         */
+        public function admin_activate_user() {
+            $user_id = isset( $_GET['user_id'] ) ? absint( wp_unslash( $_GET['user_id'] ) ) : 0;
+            check_admin_referer( 'ere_activate_user_' . $user_id );
+            if ( ! current_user_can( 'edit_user', $user_id ) ) {
+                wp_die( esc_html__( 'You are not allowed to edit this user.', 'essential-real-estate' ) );
+            }
+            delete_user_meta( $user_id, ERE_METABOX_PREFIX . 'email_verify' );
+            do_action( 'ere_user_email_verified', $user_id );
+            $redirect = wp_get_referer();
+            wp_safe_redirect( $redirect ? $redirect : admin_url( 'users.php' ) );
+            exit;
+        }
+
         /**
          * user notification
          * @param $user_id
@@ -208,7 +350,7 @@ if (!class_exists('ERE_Login_Register')) {
             $user_login = isset($_POST['user_login']) ? ere_clean(wp_unslash($_POST['user_login'])) : '';
 
             if ( empty( $user_login ) ) {
-                echo json_encode(array( 'success' => false, 'message' => esc_html__('Enter a username or email address.', 'essential-real-estate') ) );
+                echo wp_json_encode(array( 'success' => false, 'message' => esc_html__('Enter a username or email address.', 'essential-real-estate') ) );
                 wp_die();
             }
             //recaptcha
@@ -216,7 +358,7 @@ if (!class_exists('ERE_Login_Register')) {
             if ( strpos( $user_login, '@' ) ) {
                 $user_data = get_user_by( 'email', trim( $user_login ) );
                 if ( empty( $user_data ) ) {
-                    echo json_encode(array('success' => false, 'message' => esc_html__('There is no user registered with that email address.', 'essential-real-estate')));
+                    echo wp_json_encode(array('success' => false, 'message' => esc_html__('There is no user registered with that email address.', 'essential-real-estate')));
                     wp_die();
                 }
             } else {
@@ -224,7 +366,7 @@ if (!class_exists('ERE_Login_Register')) {
                 $user_data = get_user_by('login', $login);
 
                 if ( !$user_data ) {
-                    echo json_encode(array( 'success' => false, 'message' => esc_html__('Invalid username', 'essential-real-estate') ) );
+                    echo wp_json_encode(array( 'success' => false, 'message' => esc_html__('Invalid username', 'essential-real-estate') ) );
                     wp_die();
                 }
             }
@@ -233,30 +375,33 @@ if (!class_exists('ERE_Login_Register')) {
             $key = get_password_reset_key( $user_data );
 
             if ( is_wp_error( $key ) ) {
-                echo json_encode(array( 'success' => false, 'message' => $key ) );
+                echo wp_json_encode(array( 'success' => false, 'message' => $key ) );
                 wp_die();
             }
 
             $message = esc_html__('Someone has requested a password reset for the following account:', 'essential-real-estate' ) . "\r\n\r\n";
             $message .= network_home_url( '/' ) . "\r\n\r\n";
+            /* translators: %s: username */
             $message .= sprintf(esc_html__('Username: %s', 'essential-real-estate'), $user_login) . "\r\n\r\n";
             $message .= esc_html__('If this was a mistake, just ignore this email and nothing will happen.', 'essential-real-estate') . "\r\n\r\n";
             $message .= esc_html__('To reset your password, visit the following address:', 'essential-real-estate') . "\r\n\r\n";
             $message .= '<' . network_site_url("wp-login.php?action=rp&key=$key&login=" . rawurlencode($user_login), 'login') . ">\r\n";
 
-            if ( is_multisite() )
+            if ( is_multisite() ) {
                 $blogname = $GLOBALS['current_site']->site_name;
-            else
+            } else {
                 $blogname = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
+            }
 
+            /* translators: %s: site name */
             $title = sprintf( esc_html__('[%s] Password Reset', 'essential-real-estate'), $blogname );
             $title = apply_filters( 'retrieve_password_title', $title, $user_login, $user_data );
             $message = apply_filters( 'retrieve_password_message', $message, $key, $user_login, $user_data );
             if ( $message && !wp_mail( $user_email, wp_specialchars_decode( $title ), $message ) ) {
-                echo json_encode(array('success' => false, 'message' => esc_html__('The email could not be sent.', 'essential-real-estate') . "<br />\n" . esc_html__('Possible reason: your host may have disabled the mail() function.', 'essential-real-estate')));
+                echo wp_json_encode(array('success' => false, 'message' => esc_html__('The email could not be sent.', 'essential-real-estate') . "<br />\n" . esc_html__('Possible reason: your host may have disabled the mail() function.', 'essential-real-estate')));
                 wp_die();
             } else {
-                echo json_encode(array('success' => true, 'message' => esc_html__('Please, Check your email', 'essential-real-estate') ));
+                echo wp_json_encode(array('success' => true, 'message' => esc_html__('Please, Check your email', 'essential-real-estate') ));
                 wp_die();
             }
         }
@@ -337,6 +482,14 @@ if (!class_exists('ERE_Login_Register')) {
 		    }
 	    }
 
+	    /**
+	     * Check users can register
+	     * @return bool
+	     */
+		public function users_can_register() {
+			$enable_register_tab = ere_get_option( 'enable_register_tab', 1 );
+			return $enable_register_tab == 1;
+		}
+
     }
 }
-new ERE_Login_Register();

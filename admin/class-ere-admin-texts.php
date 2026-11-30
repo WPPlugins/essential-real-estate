@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('ERE_Admin_Texts')) {
 	class ERE_Admin_Texts
 	{
+        private $plugin_file;
 		public function __construct()
 		{
 			$this->plugin_file = plugin_basename(ERE_PLUGIN_FILE);

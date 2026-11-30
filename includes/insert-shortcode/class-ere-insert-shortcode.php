@@ -83,7 +83,9 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 
 			return array(
 				'type'   => 'ere_selectize',
+                /* translators: %s: taxonomy title */
 				'title'  => sprintf( esc_html__( 'Narrow %s', 'essential-real-estate' ), esc_html( $title ) ),
+                /* translators: %s: taxonomy title */
 				'desc'   => sprintf( esc_html__( 'Enter %s by names to narrow output.', 'essential-real-estate' ), esc_html( $title ) ),
 				'values' => $taxonomies
 			);
@@ -117,7 +119,7 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 			//Image with Animation
 			$ere_shortcodes['ere_property']                 = array(
 				'type'  => 'custom',
-				'title' => esc_html__( 'Property', 'essential-real-estate' ),
+				'title' => esc_html__( 'Properties', 'essential-real-estate' ),
 				'attr'  => array(
 					'layout_style'          => array(
 						'type'    => 'select',
@@ -225,7 +227,7 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 						'type'    => 'text',
 						'title'   => esc_html__( 'Image Size', 'essential-real-estate' ),
 						'desc'    => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 , Zic Zac: 290x270 (Not Include Unit, Space)).', 'essential-real-estate' ),
-						'default' => '330x180'
+						'default' => ere_get_loop_property_image_size_default()
 					),
 					'columns_gap'           => array(
 						'type'     => 'select',
@@ -343,7 +345,7 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 						'type'    => 'text',
 						'title'   => esc_html__( 'Image Size', 'essential-real-estate' ),
 						'desc'    => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space)).', 'essential-real-estate' ),
-						'default' => '330x180'
+						'default' => ere_get_loop_property_image_size_default()
 					),
 					'columns_gap'           => array(
 						'type'    => 'select',
@@ -1352,18 +1354,6 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 						'title'    => esc_html__( 'Sub Title', 'essential-real-estate' ),
 						'required' => array( 'element' => 'include_heading', 'value' => 'true' )
 					),
-					'heading_text_align' => array(
-						'type'     => 'select',
-						'title'    => esc_html__( 'Text Align', 'essential-real-estate' ),
-						'desc'     => esc_html__( 'Select title alignment.', 'essential-real-estate' ),
-						'values'   => array(
-							'text-left'   => esc_html__( 'Left', 'essential-real-estate' ),
-							'text-center' => esc_html__( 'Center', 'essential-real-estate' ),
-							'text-right'  => esc_html__( 'Right', 'essential-real-estate' )
-						),
-						'default'  => 'text-left',
-						'required' => array( 'element' => 'include_heading', 'value' => 'true' )
-					),
 					'el_class'           => array(
 						'type'  => 'text',
 						'title' => esc_html__( 'Extra class name', 'essential-real-estate' ),
@@ -1430,6 +1420,60 @@ if ( ! class_exists( 'ERE_Insert_Shortcode' ) ) {
 				'type'  => 'custom',
 				'title' => esc_html__( 'My Saved Searches', 'essential-real-estate' )
 			);
+            $ere_shortcodes['ere_nearby_places'] = array(
+                'type'  => 'custom',
+                'title' => esc_html__( 'NearBy Places', 'essential-real-estate' ),
+                'attr'  => array(
+                    'lat'           => array(
+                        'type'    => 'text',
+                        'title'   => esc_html__( 'Latitude', 'essential-real-estate' ),
+                        'default' => ''
+                    ),
+                    'lng'           => array(
+                        'type'    => 'text',
+                        'title'   => esc_html__( 'Longitude', 'essential-real-estate' ),
+                        'default' => ''
+                    ),
+                    'rank_by'           => array(
+                        'type'    => 'select',
+                        'title'   => esc_html__( 'Rank by', 'essential-real-estate' ),
+                        'values'   => array(
+                            'default' => esc_html__('Prominence', 'essential-real-estate'),
+                            'distance' => esc_html__('Distance', 'essential-real-estate'),
+                        ),
+                        'default' => 'default'
+                    ),
+                    'radius'           => array(
+                        'type'    => 'text',
+                        'title'   => esc_html__( 'Radius', 'essential-real-estate' ),
+                        'default' => '5000',
+                        'required' => array(
+                            'element' => 'rank_by',
+                            'value'   => array( 'default')
+                        )
+                    ),
+                    'distance_in'           => array(
+                        'type'    => 'select',
+                        'title'   => esc_html__( 'Near by places distance in', 'essential-real-estate' ),
+                        'values'   => array(
+                            'm' => esc_html__('Meter', 'essential-real-estate'),
+                            'km' => esc_html__('Km', 'essential-real-estate'),
+                            'mi' => esc_html__('Mile', 'essential-real-estate'),
+                        ),
+                        'default' => 'km'
+                    ),
+                    'map_height'           => array(
+                        'type'    => 'text',
+                        'title'   => esc_html__( 'Map Height', 'essential-real-estate' ),
+                        'default' => 475,
+                    ),
+                    'el_class'           => array(
+                        'type'    => 'text',
+                        'title'   => esc_html__( 'Extra class name', 'essential-real-estate' ),
+                        'default' => '',
+                    ),
+                )
+            );
 
 			ere_get_admin_template('/includes/insert-shortcode/templates/shortcode-popup.php', array(
 				'ere_shortcodes' => $ere_shortcodes

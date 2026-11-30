@@ -20,9 +20,10 @@ if (!class_exists('ERE_Shortcode_Property_Gallery')) {
 				wp_enqueue_script('isotope');
 			}
 
-			wp_enqueue_style(ERE_PLUGIN_PREFIX . 'property-gallery');
 			wp_enqueue_script('imageLoaded');
 			wp_enqueue_script(ERE_PLUGIN_PREFIX . 'property_gallery');
+
+            wp_enqueue_script(ERE_PLUGIN_PREFIX . 'owl_carousel');
 
 			return ere_get_template_html('shortcodes/property-gallery/property-gallery.php', array('atts' => $atts));
 		}

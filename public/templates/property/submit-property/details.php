@@ -16,11 +16,12 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e('Property Details', 'essential-real-estate'); ?></h2>
     </div>
-    <div class="property-fields property-detail row">
+    <div class="property-fields property-detail">
+        <div class="row">
         <?php if (!in_array("property_size", $hide_property_fields)) { ?>
             <div class="col-sm-4">
                 <div class="form-group">
-                    <label for="property_size"><?php echo wp_kses_post(sprintf(__('Size (%s) %s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size'))); ?></label>
+                    <label for="property_size"><?php /* translators: %1$s: measurement units; %2$s: string required field (*). */ echo wp_kses_post(sprintf(__('Size (%1$s) %2$s', 'essential-real-estate'), $measurement_units, ere_required_field('property_size'))); ?></label>
                     <input type="number" id="property_size" class="form-control" name="property_size" value="">
                 </div>
             </div>
@@ -30,7 +31,7 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_land"><?php echo wp_kses_post(sprintf(__('Land Area (%s) %s', 'essential-real-estate'), $measurement_units_land_area, ere_required_field('property_land'))); ?></label>
+                        for="property_land"><?php /* translators: %1$s: measurement units; %2$s: string required field (*). */  echo wp_kses_post(sprintf(__('Land Area (%1$s) %2$s', 'essential-real-estate'), $measurement_units_land_area, ere_required_field('property_land'))); ?></label>
                     <input type="number" id="property_land" class="form-control" name="property_land" value="">
                 </div>
             </div>
@@ -78,7 +79,7 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
             <div class="col-sm-4">
                 <div class="form-group">
                     <label
-                        for="property_garage_size"><?php echo wp_kses_post(sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units)); ?></label>
+                        for="property_garage_size"><?php /* translators: %s: measurement units. */ echo wp_kses_post(sprintf(__('Garages Size (%s)', 'essential-real-estate'), $measurement_units)); ?></label>
                     <input type="number" id="property_garage_size" class="form-control" name="property_garage_size"
                            value="">
                 </div>
@@ -195,32 +196,34 @@ $measurement_units_land_area = ere_get_measurement_units_land_area();
             }
         }
         ?>
-    </div>
-    <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
-        <div class="add-tab-row">
-            <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
-            <table class="additional-block">
-                <thead>
-                <tr>
-                    <td class="ere-column-action"></td>
-                    <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
-                    <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
-                    <td class="ere-column-action"></td>
-                </tr>
-                </thead>
-                <tbody id="ere_additional_details">
-                </tbody>
-                <tfoot>
-                <tr>
-                    <td></td>
-                    <td colspan="3">
-                        <button type="button" data-increment="-1" class="add-additional-feature"><i
-                                class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
-                    </td>
-                </tr>
-                </tfoot>
-            </table>
-
         </div>
-    <?php } ?>
+        <?php if (!in_array("additional_details", $hide_property_fields)) { ?>
+            <div class="add-tab-row">
+                <h4><?php esc_html_e('Additional details', 'essential-real-estate'); ?></h4>
+                <table class="additional-block">
+                    <thead>
+                    <tr>
+                        <td class="ere-column-action"></td>
+                        <td><label><?php esc_html_e('Title', 'essential-real-estate'); ?></label></td>
+                        <td><label><?php esc_html_e('Value', 'essential-real-estate'); ?></label></td>
+                        <td class="ere-column-action"></td>
+                    </tr>
+                    </thead>
+                    <tbody id="ere_additional_details">
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td></td>
+                        <td colspan="3">
+                            <button type="button" data-increment="-1" class="add-additional-feature"><i
+                                        class="fa fa-plus"></i> <?php esc_html_e('Add New', 'essential-real-estate'); ?></button>
+                        </td>
+                    </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        <?php } ?>
+    </div>
+
 </div>

@@ -12,10 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-							aria-hidden="true">&times;</span></button>
-				<h4 class="modal-title"
-				    id="SaveSearchModalLabel"><?php esc_html_e( 'Saved Search', 'essential-real-estate' ); ?></h4>
+				<h5 class="modal-title mb-0" id="SaveSearchModalLabel"><?php esc_html_e( 'Saved Search', 'essential-real-estate' ); ?></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
 			</div>
 			<div class="modal-body">
 				<div class="alert alert-info" role="alert">
@@ -32,13 +31,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<input type="hidden" name="ere_params"
 						       value="<?php echo esc_attr(base64_encode( $parameters )); ?>">
 						<input type="hidden" name="ere_query"
-						       value="<?php echo esc_attr(base64_encode( serialize( $search_query ))); ?>">
+						       value="<?php echo esc_attr(base64_encode( wp_json_encode( $search_query ))); ?>">
 						<input type="hidden" name="ere_url" value="<?php echo esc_url( sanitize_url($_SERVER['REQUEST_URI']) ) ?>">
 						<input type="hidden" name="action" value='ere_save_search_ajax'>
 						<input type="hidden" name="ere_save_search_ajax"
-						       value="<?php echo wp_create_nonce( 'ere_save_search_nonce_field' ) ?>">
-						<small id="parameters"
-						       class="form-text text-muted"><?php echo wp_kses_post( sprintf( esc_html__( 'Parameters: %s', 'essential-real-estate' ), $parameters ) ); ?></small>
+						       value="<?php echo esc_attr(wp_create_nonce( 'ere_save_search_nonce_field' ))  ?>">
+						<small id="parameters" class="form-text text-muted">
+                            <?php
+                                /* translators: %s: parameters save search. */
+                                echo wp_kses_post( sprintf( esc_html__( 'Parameters: %s', 'essential-real-estate' ), $parameters ) );
+                            ?>
+                        </small>
 					</div>
 				</form>
 			</div>

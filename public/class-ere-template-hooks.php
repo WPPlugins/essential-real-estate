@@ -48,37 +48,31 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 
 			//Archive Property
 			$this->loader->add_action( 'ere_archive_property_before_main_content', $this, 'archive_property_search', 10 );
-			$this->loader->add_action( 'ere_archive_property_heading', $this, 'archive_property_heading', 10, 4 );
-			$this->loader->add_action( 'ere_archive_property_action', $this, 'archive_property_action', 10, 1 );
+			//$this->loader->add_action( 'ere_archive_property_heading', $this, 'archive_property_heading', 10, 4 );
+			//$this->loader->add_action( 'ere_archive_property_action', $this, 'archive_property_action', 10, 1 );
 			$this->loader->add_action( 'ere_loop_property', $this, 'loop_property', 10, 4 );
-			//Advanced Search
-			$this->loader->add_action( 'ere_advanced_search_before_main_content', $this, 'advanced_property_search', 10 );
+
 			//Archive Agent
 			$this->loader->add_action( 'ere_archive_agent_heading', $this, 'archive_agent_heading', 10, 1 );
 			$this->loader->add_action( 'ere_archive_agent_action', $this, 'archive_agent_action', 10, 1 );
 			$this->loader->add_action( 'ere_loop_agent', $this, 'loop_agent', 10, 3 );
 
 			//Single Property
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_header', 5 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_gallery', 10 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_description', 15 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_location', 20 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_features', 25 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_floors', 30 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_attachments', 35 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_map_directions', 40 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_nearby_places', 45 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_walk_score', 50 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_contact_agent', 55 );
-			$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_footer', 90 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_header', 5 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_description', 15 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_location', 20 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_attachments', 35 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_map_directions', 40 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_nearby_places', 45 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_walk_score', 50 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_contact_agent', 55 );
+			//$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_footer', 90 );
 
 			$enable_comments_reviews_property = ere_get_option( 'enable_comments_reviews_property', 1 );
 			if ( $enable_comments_reviews_property == 1 ) {
 				$this->loader->add_action( 'ere_single_property_after_summary', $this, 'comments_template', 95 );
 			}
-			if ( $enable_comments_reviews_property == 2 ) {
-				$this->loader->add_action( 'ere_single_property_summary', $this, 'single_property_reviews', 95 );
-			}
+
 
 			//Single Agent
 			$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_info', 5 );
@@ -87,9 +81,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			if ( $enable_comments_reviews_agent == 1 ) {
 				$this->loader->add_action( 'ere_single_agent_summary', $this, 'comments_template', 15 );
 			}
-			if ( $enable_comments_reviews_agent == 2 ) {
-				$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_reviews', 15 );
-			}
+
 			$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_property', 20 );
 			$this->loader->add_action( 'ere_single_agent_summary', $this, 'single_agent_other', 30 );
 
@@ -99,9 +91,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 
 			//Single Invoice
 			$this->loader->add_action( 'ere_single_invoice_summary', $this, 'single_invoice', 10 );
-			//Taxonomy
-			$this->loader->add_action( 'ere_taxonomy_agency_summary', $this, 'taxonomy_agency_detail', 10 );
-			$this->loader->add_action( 'ere_taxonomy_agency_agents', $this, 'taxonomy_agency_agents', 10, 1 );
+
 			//Property Action
 			$this->loader->add_action( 'ere_property_action', $this, 'property_view_gallery', 5 );
 			$this->loader->add_action( 'ere_property_action', $this, 'property_favorite', 10 );
@@ -136,50 +126,6 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			}
 		}
 
-		/**
-		 * advanced_property_search
-		 */
-		public function advanced_property_search() {
-			$enable_advanced_search_form = ere_get_option( 'enable_advanced_search_form', '1' );
-			if ( $enable_advanced_search_form == '1' ) {
-				$property_price_field_layout = ere_get_option( 'advanced_search_price_field_layout', '0' );
-				$property_size_field_layout  = ere_get_option( 'advanced_search_size_field_layout', '0' );
-				$property_land_field_layout  = ere_get_option( 'advanced_search_land_field_layout', '0' );
-				$shortcode_attr = array(
-					'layout'                   => "tab",
-					'column'                   => 3,
-					'color_scheme'             => "color-dark",
-					'status_enable'            => "true",
-					'type_enable'              => "true",
-					'keyword_enable'           => "true",
-					'title_enable'             => "true",
-					'address_enable'           => "true",
-					'country_enable'           => "true",
-					'state_enable'             => "true",
-					'city_enable'              => "true",
-					'neighborhood_enable'      => "true",
-					'rooms_enable'             => "true",
-					'bedrooms_enable'          => "true",
-					'bathrooms_enable'         => "true",
-					'price_enable'             => "true",
-					'price_is_slider'          => ( $property_price_field_layout == '1' ) ? 'true' : 'false',
-					'area_enable'              => "true",
-					'area_is_slider'           => ( $property_size_field_layout == '1' ) ? 'true' : 'false',
-					'land_area_enable'         => "true",
-					'land_area_is_slider'      => ( $property_land_field_layout == '1' ) ? 'true' : 'false',
-					'label_enable'             => "true",
-					'garage_enable'            => "true",
-					'property_identity_enable' => "true",
-					'other_features_enable'    => "true",
-				);
-				$additional_fields      = ere_get_search_additional_fields();
-				foreach ( $additional_fields as $k => $v ) {
-					$shortcode_attr["{$k}_enable"] = "true";
-				}
-
-				echo ere_do_shortcode( 'ere_property_advanced_search', $shortcode_attr );
-			}
-		}
 
 		/**
 		 * property_sidebar
@@ -234,7 +180,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 		 * @param $total_post
 		 */
 		public function archive_agent_heading( $total_post ) {
-			ere_get_template( 'archive-agent/heading.php', array( 'total_post' => $total_post ) );
+			ere_get_template( 'archive-agent/bak/heading.php', array( 'total_post' => $total_post ) );
 		}
 
 		/**
@@ -243,7 +189,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 		 * @param $keyword
 		 */
 		public function archive_agent_action( $keyword ) {
-			ere_get_template( 'archive-agent/action.php', array( 'keyword' => $keyword ) );
+			ere_get_template( 'archive-agent/bak/action.php', array( 'keyword' => $keyword ) );
 		}
 
 		/**
@@ -288,22 +234,19 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 		 * single_property_footer
 		 */
 		public function single_property_footer() {
-			ere_get_template( 'single-property/footer.php' );
+			ere_get_template( 'single-property/bak/footer.php' );
 		}
 
-		/**
-		 * single_property_reviews
-		 */
-		public function single_property_reviews() {
-			ere_get_template( 'single-property/review.php' );
-		}
 
-		/**
-		 * single_property_gallery
-		 */
-		public function single_property_gallery() {
-			ere_get_template( 'single-property/gallery.php' );
-		}
+
+
+        /**
+         * single_property_gallery
+         */
+        public function single_property_gallery()
+        {
+            ere_get_template('single-property/gallery.php');
+        }
 
 		/**
 		 * single_property_description
@@ -326,25 +269,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			ere_get_template( 'single-property/location.php' );
 		}
 
-		/**
-		 * single_property_features
-		 */
-		public function single_property_features() {
-			ere_get_template( 'single-property/features.php' );
-		}
 
-		/**
-		 * single_property_floors
-		 */
-		public function single_property_floors() {
-			global $post;
-			$property_meta_data    = get_post_custom( $post->ID );
-			$property_floors       = get_post_meta( $post->ID, ERE_METABOX_PREFIX . 'floors', true );
-			$property_floor_enable = isset( $property_meta_data[ ERE_METABOX_PREFIX . 'floors_enable' ] ) ? $property_meta_data[ ERE_METABOX_PREFIX . 'floors_enable' ][0] : '';
-			if ( $property_floor_enable && $property_floors ) {
-				ere_get_template( 'single-property/floors.php', array( 'property_floors' => $property_floors ) );
-			}
-		}
 
 		/**
 		 * single_property_map_directions
@@ -364,7 +289,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			global $post;
 			$enable_nearby_places = ere_get_option( 'enable_nearby_places', 1 );
 			if ( $enable_nearby_places == 1 ) {
-				ere_get_template( 'single-property/nearby-places.php', array( 'property_id' => $post->ID ) );
+				ere_get_template( 'single-property/bak/nearby-places.php', array( 'property_id' => $post->ID ) );
 			}
 		}
 
@@ -375,7 +300,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			global $post;
 			$enable_walk_score = ere_get_option( 'enable_walk_score', 0 );
 			if ( $enable_walk_score == 1 ) {
-				ere_get_template( 'single-property/walk-score.php', array( 'property_id' => $post->ID ) );
+				ere_get_template( 'single-property/bak/walk-score.php', array( 'property_id' => $post->ID ) );
 			}
 		}
 
@@ -397,12 +322,12 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			if ( in_array( 'contact', $property_form_sections ) ) {
 				$hide_contact_information_if_not_login = ere_get_option( 'hide_contact_information_if_not_login', 0 );
 				if ( $hide_contact_information_if_not_login == 0 ) {
-					ere_get_template( 'single-property/contact-agent.php' );
+					ere_get_template( 'single-property/bak/contact-agent.php' );
 				} else {
 					if ( is_user_logged_in() ) {
-						ere_get_template( 'single-property/contact-agent.php' );
+						ere_get_template( 'single-property/bak/contact-agent.php' );
 					} else {
-						ere_get_template( 'single-property/contact-agent-not-login.php' );
+						ere_get_template( 'single-property/bak/contact-agent-not-login.php' );
 					}
 				}
 			}
@@ -415,12 +340,7 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			ere_get_template( 'single-agent/agent-info.php' );
 		}
 
-		/**
-		 * single_agent_reviews
-		 */
-		public function single_agent_reviews() {
-			ere_get_template( 'single-agent/review.php' );
-		}
+
 
 		/**
 		 * single_agent_property
@@ -463,21 +383,9 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 			ere_get_template( 'single-invoice/invoice.php' );
 		}
 
-		/**
-		 * taxonomy_agency_detail
-		 */
-		public function taxonomy_agency_detail() {
-			ere_get_template( 'taxonomy/agency-detail.php' );
-		}
 
-		/**
-		 * taxonomy_agency_agents
-		 *
-		 * @param $agency_term_slug
-		 */
-		public function taxonomy_agency_agents( $agency_term_slug ) {
-			ere_get_template( 'taxonomy/agency-agents.php', array( 'agency_term_slug' => $agency_term_slug ) );
-		}
+
+
 
 		/**
 		 * Social Share
@@ -508,10 +416,9 @@ if ( ! class_exists( 'ERE_Template_Hooks' ) ) {
 		 * comments_template
 		 */
 		public function comments_template() {
-			// If comments are open or we have at least one comment, load up the comment template
-			if ( comments_open() || get_comments_number() ) :
-				comments_template();
-			endif;
+			if ( comments_open() || get_comments_number() ) {
+                comments_template();
+            }
 		}
 
 

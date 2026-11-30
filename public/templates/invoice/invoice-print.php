@@ -14,13 +14,6 @@ if ( $the_post->post_type != 'invoice' ) {
 }
 wp_enqueue_script( 'jquery' );
 wp_add_inline_script( 'jquery', "jQuery(window).on('load',function(){ print(); });" );
-wp_enqueue_style( ERE_PLUGIN_PREFIX . 'single-invoice' );
-
-if ( $isRTL == 'true' ) {
-	wp_enqueue_style( ERE_PLUGIN_PREFIX . 'invoice-print-rtl' );
-}
-
-
 // Actions
 remove_action( 'wp_head', '_wp_render_title_tag', 1 );
 remove_action( 'wp_head', 'wp_resource_hints', 2 );
@@ -43,9 +36,11 @@ add_action( 'wp_enqueue_scripts', 'ere_dequeue_assets_print_invoice', 9999 );
 function ere_dequeue_assets_print_invoice() {
 	foreach ( wp_styles()->registered as $k => $v ) {
 		if ( ! in_array( $k, array(
-			'bootstrap',
-			ERE_PLUGIN_PREFIX . 'single-invoice',
-			ERE_PLUGIN_PREFIX . 'invoice-print-rtl'
+            'bootstrap',
+            'font-awesome',
+            'star-rating',
+            ERE_PLUGIN_PREFIX . 'main',
+            ERE_PLUGIN_PREFIX . 'main-rtl'
 		) ) ) {
 			unset( wp_styles()->registered[ $k ] );
 		}
@@ -115,28 +110,30 @@ $total_price     = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 <head>
 	<?php wp_head(); ?>
 </head>
-<body>
+<body <?php body_class(); ?>>
 	<div class="single-invoice-wrap">
-		<div class="home-page-info pull-left">
-			<?php if ( ! empty( $image_src ) ): ?>
-				<img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
-				     width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
-			<?php endif; ?>
-		</div>
-		<div class="invoice-info pull-right">
-			<p class="invoice-id">
-				<span><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
-				<?php echo esc_html( $invoice_id ); ?>
-			</p>
-			<p class="invoice-date">
-				<span><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
-				<?php echo esc_html(date_i18n( get_option( 'date_format' ), strtotime( $invoice_date ) )) ; ?>
-			</p>
-		</div>
-		<div class="clearfix"></div>
+        <div class="ere__single-invoice-header">
+            <div class="home-page-info">
+                <?php if ( ! empty( $image_src ) ): ?>
+                    <img src="<?php echo esc_url( $image_src ) ?>" alt="<?php echo esc_attr( $page_name ) ?>"
+                         width="<?php echo esc_attr( $width ) ?>" height="<?php echo esc_attr( $height ) ?>">
+                <?php endif; ?>
+            </div>
+            <div class="invoice-info">
+                <p class="invoice-id">
+                    <span><?php esc_html_e( 'Invoice ID: ', 'essential-real-estate' ); ?></span>
+                    <?php echo esc_html( $invoice_id ); ?>
+                </p>
+                <p class="invoice-date">
+                    <span><?php esc_html_e( 'Date: ', 'essential-real-estate' ); ?></span>
+                    <?php echo esc_html(date_i18n( get_option( 'date_format' ), strtotime( $invoice_date ) )) ; ?>
+                </p>
+            </div>
+        </div>
+
 		<!-- Begin Agent Info -->
-		<div class="agent-info">
-			<div class="agent-main-info pull-left">
+		<div class="ere__single-invoice-agent agent-info">
+			<div class="agent-main-info">
 				<p><?php esc_html_e( 'To:', 'essential-real-estate' ) ?></p>
 				<?php if ( ! empty( $agent_name ) ): ?>
 					<div class="full-name">
@@ -151,7 +148,7 @@ $total_price     = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 					</div>
 				<?php endif; ?>
 			</div>
-			<div class="agent-company-info pull-right">
+			<div class="agent-company-info">
 				<p><?php esc_html_e( 'From:', 'essential-real-estate' ) ?></p>
 				<?php if ( ! empty( $company_name ) ): ?>
 					<div class="company-name">
@@ -172,10 +169,9 @@ $total_price     = ere_get_format_money( $invoice_meta['invoice_item_price'] );
 					</div>
 				<?php endif; ?>
 			</div>
-			<div class="clearfix"></div>
 		</div>
 		<!-- End Agent Info -->
-		<div class="billing-info">
+		<div class="ere__single-invoice-billing billing-info">
 			<table>
 				<tbody>
 					<tr>

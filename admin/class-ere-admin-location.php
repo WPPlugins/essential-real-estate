@@ -50,24 +50,22 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 
 		public function add_form_fields_property_city( $taxonomy ) {
 			$default_country = ere_get_option( 'default_country', 'US' );
+            wp_nonce_field('ere_property_city_meta','ere_property_city_meta_nonce');
+            $countries = ere_get_selected_countries();
 			?>
 			<div id="property-country" class="form-field term-group selectdiv ere-property-select-meta-box-wrap">
 				<label for="property_city_country"><?php esc_html_e( 'Country', 'essential-real-estate' ); ?></label>
-				<select id="property_city_country" name="property_city_country"
-				        class="postform ere-property-country-ajax">
-					<?php
-					$countries = ere_get_selected_countries();
-					foreach ( $countries as $key => $country ):
-						echo '<option ' . selected( $default_country, $key, false ) . ' value="' . esc_attr( $key ) . '">' . esc_html( $country ) . '</option>';
-					endforeach;
-					?>
+				<select id="property_city_country" name="property_city_country" class="postform ere-property-country-ajax">
+                    <?php foreach ($countries as $k => $v): ?>
+                        <option <?php selected($k,$default_country) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_attr($v)?></option>
+                    <?php endforeach; ?>
 				</select>
 			</div>
 			<div id="property-state" class="form-field term-group selectdiv ere-property-select-meta-box-wrap">
 				<label for="property_city_state"><?php esc_html_e( 'Province / State', 'essential-real-estate' ); ?></label>
 				<select id="property_city_state" name="property_city_state" data-slug="0"
 				        class="postform ere-property-state-ajax">
-					<option value=""><?php esc_html_e( 'None', 'essential-real-estate' ); ?></option>
+					<option selected value=""><?php esc_html_e( 'None', 'essential-real-estate' ); ?></option>
 					<?php
 					$terms = get_categories(
 						array(
@@ -78,16 +76,21 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 							'parent'     => 0
 						)
 					);
-					foreach ( $terms as $term ): ?>
-						<option
-								value="<?php echo esc_attr( $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option>
-					<?php endforeach; ?>
+					?>
+                    <?php foreach ($terms as $term): ?>
+                        <option  value="<?php echo esc_attr($term->term_id)?>"><?php echo esc_attr($term->name)?></option>
+                    <?php endforeach; ?>
 				</select>
 			</div>
 			<?php
 		}
 
 		public function save_property_city_meta( $term_id, $tt_id ) {
+
+            if ( empty( $_POST['ere_property_city_meta_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['ere_property_city_meta_nonce'] ), 'ere_property_city_meta' ) ) {
+                return;
+            }
+
 			if ( isset( $_POST['property_city_country'] ) && ! empty( $_POST['property_city_country'] ) ) {
 				$property_city_country = sanitize_title( wp_unslash( $_POST['property_city_country'] ) );
 				add_term_meta( $term_id, 'property_city_country', strtoupper( $property_city_country ), true );
@@ -101,6 +104,8 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 		public function edit_form_fields_property_city( $term, $taxonomy ) {
 			$property_city_country = get_term_meta( $term->term_id, 'property_city_country', true );
 			$property_city_state   = get_term_meta( $term->term_id, 'property_city_state', true );
+            wp_nonce_field('ere_property_city_meta','ere_property_city_meta_nonce');
+            $countries = ere_get_selected_countries();
 			?>
 			<tr id="property-country" class="form-field term-group-wrap ere-property-select-meta-box-wrap">
 				<th scope="row"><label
@@ -108,12 +113,9 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 				</th>
 				<td><select class="postform ere-property-country-ajax" id="property_city_country"
 				            name="property_city_country">
-						<?php
-						$countries = ere_get_selected_countries();
-						foreach ( $countries as $key => $country ):
-							echo '<option ' . selected( $property_city_country, $key, false ) . ' value="' . esc_attr( $key ) . '">' . esc_html( $country ) . '</option>';
-						endforeach;
-						?>
+                        <?php foreach ($countries as $k => $v): ?>
+                            <option <?php selected($k,$property_city_country) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_attr($v)?></option>
+                        <?php endforeach; ?>
 					</select></td>
 			</tr>
 			<tr id="property-state" class="form-field term-group-wrap ere-property-select-meta-box-wrap">
@@ -134,15 +136,20 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 								'parent'     => 0
 							)
 						);
-						foreach ( $terms as $term ):
-							echo '<option ' . selected( $property_city_state, $term->term_id, false ) . ' value="' . esc_attr( $term->term_id ) . '">' . esc_html( $term->name ) . '</option>';
-						endforeach; ?>
-					</select></td>
+						?>
+                        <?php foreach ($terms as $term): ?>
+                            <option <?php selected($term->term_id,$property_city_state) ?> value="<?php echo esc_attr($term->term_id)?>"><?php echo esc_attr($term->name)?></option>
+                        <?php endforeach; ?>
+					</select>
+                </td>
 			</tr>
 			<?php
 		}
 
 		public function update_property_city_meta( $term_id, $tt_id ) {
+            if ( empty( $_POST['ere_property_city_meta_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['ere_property_city_meta_nonce'] ), 'ere_property_city_meta' ) ) {
+                return;
+            }
 			if ( isset( $_POST['property_city_country'] ) && ! empty( $_POST['property_city_country'] ) ) {
 				$property_city_country = sanitize_title( wp_unslash( $_POST['property_city_country'] ) );
 				update_term_meta( $term_id, 'property_city_country', strtoupper( $property_city_country ) );
@@ -202,17 +209,16 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 		//property-neighborhood
 		public function add_form_fields_property_neighborhood( $taxonomy ) {
 			$default_country = ere_get_option( 'default_country', 'US' );
+            $countries = ere_get_selected_countries();
+            wp_nonce_field('ere_property_neighborhood_meta','ere_property_neighborhood_meta_nonce');
 			?>
 			<div id="property-country" class="form-field term-group selectdiv ere-property-select-meta-box-wrap">
 				<label for="property_neighborhood_country"><?php esc_html_e( 'Country', 'essential-real-estate' ); ?></label>
 				<select id="property_neighborhood_country" name="property_neighborhood_country"
 				        class="postform ere-property-country-ajax">
-					<?php
-					$countries = ere_get_selected_countries();
-					foreach ( $countries as $key => $country ):
-						echo '<option ' . selected( $default_country, $key, false ) . ' value="' . esc_attr( $key ) . '">' . esc_html( $country ) . '</option>';
-					endforeach;
-					?>
+                    <?php foreach ($countries as $k => $v): ?>
+                        <option <?php selected($k,$default_country) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_attr($v)?></option>
+                    <?php endforeach; ?>
 				</select>
 			</div>
 			<div id="property-state" class="form-field term-group selectdiv ere-property-select-meta-box-wrap">
@@ -230,10 +236,10 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 							'parent'     => 0
 						)
 					);
-					foreach ( $terms_state as $term ): ?>
-						<option
-								value="<?php echo esc_attr( $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option>
-					<?php endforeach; ?>
+					?>
+                    <?php foreach ($terms_state as $term): ?>
+                        <option  value="<?php echo esc_attr($term->term_id)?>"><?php echo esc_attr($term->name)?></option>
+                    <?php endforeach; ?>
 				</select>
 			</div>
 			<div id="property-city" class="form-field term-group selectdiv ere-property-select-meta-box-wrap">
@@ -251,16 +257,20 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 							'parent'     => 0
 						)
 					);
-					foreach ( $terms_city as $term ): ?>
-						<option
-								value="<?php echo esc_attr( $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option>
-					<?php endforeach; ?>
+					?>
+                    <?php foreach ($terms_city as $term): ?>
+                        <option  value="<?php echo esc_attr($term->term_id)?>"><?php echo esc_attr($term->name)?></option>
+                    <?php endforeach; ?>
 				</select>
 			</div>
 			<?php
 		}
 
 		public function save_property_neighborhood_meta( $term_id, $tt_id ) {
+            if ( empty( $_POST['ere_property_neighborhood_meta_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['ere_property_neighborhood_meta_nonce'] ), 'ere_property_neighborhood_meta' ) ) {
+                return;
+            }
+
 			if ( isset( $_POST['property_neighborhood_country'] ) && ! empty( $_POST['property_neighborhood_country'] ) ) {
 				$property_neighborhood_country = sanitize_title( wp_unslash( $_POST['property_neighborhood_country'] ) );
 				add_term_meta( $term_id, 'property_neighborhood_country', strtoupper( $property_neighborhood_country ), true );
@@ -279,6 +289,8 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 			$property_neighborhood_country = get_term_meta( $term->term_id, 'property_neighborhood_country', true );
 			$property_neighborhood_state   = get_term_meta( $term->term_id, 'property_neighborhood_state', true );
 			$property_neighborhood_city    = get_term_meta( $term->term_id, 'property_neighborhood_city', true );
+            $countries = ere_get_selected_countries();
+            wp_nonce_field('ere_property_neighborhood_meta','ere_property_neighborhood_meta_nonce');
 			?>
 			<tr id="property-country" class="form-field term-group-wrap ere-property-select-meta-box-wrap">
 				<th scope="row"><label
@@ -286,12 +298,10 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 				</th>
 				<td><select class="postform ere-property-country-ajax" id="property_neighborhood_country"
 				            name="property_neighborhood_country">
-						<?php
-						$countries = ere_get_selected_countries();
-						foreach ( $countries as $key => $country ):
-							echo '<option ' . selected( $property_neighborhood_country, $key, false ) . ' value="' . esc_attr( $key ) . '">' . esc_html( $country ) . '</option>';
-						endforeach;
-						?>
+                        <?php foreach ($countries as $k => $v): ?>
+                            <option <?php selected($k,$property_neighborhood_country) ?> value="<?php echo esc_attr($k)?>"><?php echo esc_attr($v)?></option>
+                        <?php endforeach; ?>
+
 					</select></td>
 			</tr>
 			<tr id="property-state" class="form-field term-group-wrap ere-property-select-meta-box-wrap">
@@ -312,9 +322,10 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 								'parent'     => 0
 							)
 						);
-						foreach ( $terms_state as $term ):
-							echo '<option ' . selected( $property_neighborhood_state, $term->term_id, false ) . ' value="' . esc_attr( $term->term_id ) . '">' . esc_html( $term->name ) . '</option>';
-						endforeach; ?>
+						?>
+                        <?php foreach ($terms_state as $term): ?>
+                            <option <?php selected($term->term_id,$property_neighborhood_state) ?> value="<?php echo esc_attr($term->term_id)?>"><?php echo esc_attr($term->name)?></option>
+                        <?php endforeach; ?>
 					</select></td>
 			</tr>
 			<tr id="property-city" class="form-field term-group-wrap ere-property-select-meta-box-wrap">
@@ -335,15 +346,19 @@ if ( ! class_exists( 'ERE_Admin_Location' ) ) {
 								'parent'     => 0
 							)
 						);
-						foreach ( $terms_city as $term ):
-							echo '<option ' . selected( $property_neighborhood_city, $term->term_id, false ) . ' value="' . esc_attr( $term->term_id ) . '">' . esc_html( $term->name ) . '</option>';
-						endforeach; ?>
+						?>
+                        <?php foreach ($terms_city as $term): ?>
+                            <option <?php selected($term->term_id,$property_neighborhood_city) ?> value="<?php echo esc_attr($term->term_id)?>"><?php echo esc_attr($term->name)?></option>
+                        <?php endforeach; ?>
 					</select></td>
 			</tr>
 			<?php
 		}
 
 		public function update_property_neighborhood_meta( $term_id, $tt_id ) {
+            if ( empty( $_POST['ere_property_neighborhood_meta_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['ere_property_neighborhood_meta_nonce'] ), 'ere_property_neighborhood_meta' ) ) {
+                return;
+            }
 			if ( isset( $_POST['property_neighborhood_country'] ) && ! empty( $_POST['property_neighborhood_country'] ) ) {
 				$property_neighborhood_country = sanitize_title( wp_unslash( $_POST['property_neighborhood_country'] ) );
 				update_term_meta( $term_id, 'property_neighborhood_country', strtoupper( $property_neighborhood_country ) );

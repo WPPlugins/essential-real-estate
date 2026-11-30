@@ -8,8 +8,15 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
+$users_can_register = ERE_Login_Register::getInstance()->users_can_register();
+$login_text = esc_html__('Login','essential-real-estate');
+if ($users_can_register) {
+	$login_text = esc_html__('Login or Register','essential-real-estate');
+}
+
+
 if(!is_user_logged_in()):?>
-    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user"></i><span class="hidden-xs"><?php esc_html_e('Login or Register','essential-real-estate') ?></span></a>
+    <a href="javascript:void(0)" class="login-link topbar-link" data-toggle="modal" data-target="#ere_signin_modal"><i class="fa fa-user"></i><span class="hidden-xs"><?php echo esc_html($login_text) ?></span></a>
 <?php else:
     global $current_user;
     wp_get_current_user();
@@ -27,7 +34,7 @@ if(!is_user_logged_in()):?>
     ?>
     <div class="user-dropdown">
         <span class="user-display-name"><i class="fa fa-user"></i><span class="hidden-xs"><?php echo esc_html($user_login); ?></span></span>
-        <ul class="user-dropdown-menu list-group">
+        <ul class="user-dropdown-menu list-group p-0">
             <?php if ($permalink = ere_get_permalink('my_profile')) : ?>
                 <li class="d-flex justify-content-between align-items-center list-group-item<?php if ($cur_menu == 'my_profile') echo ' active' ?>">
                     <a href="<?php echo esc_url($permalink); ?>"><i class="fa fa-info-circle"></i><?php esc_html_e('My Profile', 'essential-real-estate'); ?></a>
@@ -77,7 +84,7 @@ if(!is_user_logged_in()):?>
 
             <li class="list-group-item">
                 <?php $permalink=get_permalink(); ?>
-                <a href="<?php echo wp_logout_url( $permalink ); ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
+                <a href="<?php echo esc_url(wp_logout_url( $permalink )) ; ?>"><i class="fa fa-sign-out"></i><?php esc_html_e('Logout', 'essential-real-estate');?></a>
             </li>
         </ul>
     </div>

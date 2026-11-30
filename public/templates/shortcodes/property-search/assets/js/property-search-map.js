@@ -73,22 +73,6 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             });
             this.register_slider_filter();
             this.set_slider_value();
-            $('.other-features-wrap .btn-other-features', css_class_wrap).on('click', function (event) {
-                event.preventDefault();
-                $('.other-features-list', css_class_wrap).slideToggle();
-                $(this).toggleClass('show');
-                if ($(this).hasClass('show') == true) {
-                    $('input[name="features-search"]', css_class_wrap).attr('value', '1');
-                    $(this).find('i').removeClass('fa-chevron-down');
-                    $(this).find('i').addClass('fa-chevron-up');
-                }
-                else {
-                    $('input[name="features-search"]', css_class_wrap).attr('value', '0');
-                    $(this).find('i').removeClass('fa-chevron-up');
-                    $(this).find('i').addClass('fa-chevron-down');
-                }
-                ERE_Property_Map_Search.search_on_change();
-            });
             $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).on('register.again', function () {
                 $(".ere-sliderbar-filter.ere-sliderbar-price", css_class_wrap).each(function () {
                     var slider_filter = $(this);
@@ -220,7 +204,7 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
                     }
                 });
                 if (other_features !== '') {
-                    other_features = other_features.substring('0', other_features.length - 1);
+                    other_features = other_features.substring(0, other_features.length - 1);
                     search_field['other_features'] = other_features;
                 }
                 if (search_field !== []) {
@@ -428,15 +412,17 @@ var ERE_Property_Map_Search = ERE_Property_Map_Search || {};
             label = search_form.find('select[name="label"]').val();
             garage = search_form.find('select[name="garage"]').val();
             property_identity = search_form.find('input[name="property_identity"]').val();
-            features_enable = search_form.find('input[name="features-search"]').val();
-            if (features_enable == '1') {
-                features = '';
-                search_form.find('.other-features-list input[type=checkbox]:checked').each(function () {
-                    features += $(this).val() + ';';
-                });
-                if (features != '') {
-                    features = features.substring(0, features.length - 1);
+
+            features = '';
+            $('[name="other_features"]', search_form).each(function () {
+                var $this = $(this),
+                    value = $this.attr('value');
+                if ($this.is(':checked')) {
+                    features += value + ";";
                 }
+            });
+            if (features !== '') {
+                features = features.substring(0, features.length - 1);
             }
 
 

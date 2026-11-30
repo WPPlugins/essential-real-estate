@@ -32,7 +32,7 @@ if ( ! empty( $agency ) ) {
 	$agency = implode( ",", $agency );
 }
 ?>
-<div class="single-agent-element agent-other">
+<div class="single-agent-element ere__single-agent-element agent-other ere__single-agent-other-agent">
 	<div class="ere-heading">
 		<h2><?php esc_html_e( 'Other Agents', 'essential-real-estate' ); ?></h2>
 	</div>

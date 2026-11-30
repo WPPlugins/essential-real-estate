@@ -18,7 +18,8 @@ $property_price_short = ere_format_localized_price($property_price_short);
     <div class="ere-heading-style2 property-fields-title">
         <h2><?php esc_html_e( 'Property Price', 'essential-real-estate' ); ?></h2>
     </div>
-    <div class="property-fields property-price row">
+    <div class="property-fields property-price">
+        <div class="row">
         <?php
         if (!in_array("property_price", $hide_property_fields)) {
             $enable_price_unit=ere_get_option('enable_price_unit', '1');
@@ -34,7 +35,7 @@ $property_price_short = ere_format_localized_price($property_price_short);
                         echo esc_html(ere_get_option('currency_sign', '')) . ' ';?>  </label>
 	                <input pattern="<?php echo esc_attr($property_price_short_format)?>" type="text" id="property_price_short" class="form-control" name="property_price_short"
 	                       value="<?php echo esc_attr($property_price_short)?>">
-	                <small class="form-text text-muted"><?php echo sprintf(esc_html__('Example Value: 12345%s05','essential-real-estate'),$dec_point)  ?></small>
+	                <small class="form-text text-muted"><?php /* translators: %s: decimal point. */ echo sprintf(esc_html__('Example Value: 12345%s05','essential-real-estate'),$dec_point)  ?></small>
                 </div>
             </div>
             <?php if($enable_price_unit=='1'){?>
@@ -75,16 +76,14 @@ $property_price_short = ere_format_localized_price($property_price_short);
         <?php
         if (!in_array("property_price_on_call", $hide_property_fields)) {?>
             <div class="col-sm-12">
-                <div class="form-group">
-                    <div class="checkbox">
-                        <label>
-                            <input type="checkbox" id="property_price_on_call" name="property_price_on_call" <?php
-                            if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_on_call'] ) && $property_meta_data[ERE_METABOX_PREFIX. 'property_price_on_call'][0]=='1') echo ' checked="checked"'?>
-                                ><?php esc_html_e( 'Price on Call', 'essential-real-estate' ); echo ere_required_field( 'property_price_on_call' ); ?>
-                        </label>
-                    </div>
+                <div class="form-group form-check">
+                    <input type="checkbox" class="form-check-input" id="property_price_on_call" name="property_price_on_call" <?php
+                    if( isset( $property_meta_data[ERE_METABOX_PREFIX. 'property_price_on_call'] ) && $property_meta_data[ERE_METABOX_PREFIX. 'property_price_on_call'][0]=='1') echo ' checked="checked"'?>
+                    >
+                    <label class="form-check-label" for="property_price_on_call"><?php esc_html_e( 'Price on Call', 'essential-real-estate' ); echo ere_required_field( 'property_price_on_call' ); ?></label>
                 </div>
             </div>
         <?php } ?>
+    </div>
     </div>
 </div>

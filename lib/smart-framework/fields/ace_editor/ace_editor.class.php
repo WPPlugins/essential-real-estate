@@ -46,7 +46,7 @@ if (!class_exists('GSF_Field_Ace_Editor')) {
 				<textarea data-field-control="" name="<?php $this->theInputName(); ?>" class="gsf-hidden-field "
 				          data-mode="<?php echo esc_attr($mode); ?>"
 				          data-theme="<?php echo esc_attr($theme); ?>"
-				          data-options="<?php echo esc_attr(json_encode($settings)); ?>"><?php echo esc_textarea($field_value); ?></textarea>
+				          data-options="<?php echo esc_attr(wp_json_encode($settings)); ?>"><?php echo esc_textarea($field_value); ?></textarea>
 				<pre class="gsf-ace-editor" id="<?php echo esc_attr($editor_id); ?>"><?php echo htmlspecialchars($field_value); ?></pre>
 			</div>
 		<?php

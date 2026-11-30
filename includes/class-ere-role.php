@@ -22,10 +22,22 @@ if (!class_exists('ERE_Role')) {
 				$wp_roles = new WP_Roles();
 			}
 
+			$ere_customer_capability_type = 'property';
 			// Customer role
 			add_role( 'ere_customer', esc_html__( 'ERE Customer', 'essential-real-estate' ), array(
-				'read' 					=> true
-			) );
+				'read' 					=> true,
+				// Property
+				"edit_{$ere_customer_capability_type}",
+				"read_{$ere_customer_capability_type}",
+				"delete_{$ere_customer_capability_type}",
+				"edit_{$ere_customer_capability_type}s",
+				"read_private_{$ere_customer_capability_type}s",
+				"delete_{$ere_customer_capability_type}s",
+				"delete_private_{$ere_customer_capability_type}s",
+				"delete_published_{$ere_customer_capability_type}s",
+				"edit_private_{$ere_customer_capability_type}s",
+				"edit_published_{$ere_customer_capability_type}s",
+			));
 
 			$capabilities = self::get_core_capabilities();
 

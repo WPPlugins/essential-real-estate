@@ -1,26 +1,27 @@
 <?php
-/**
- * @var $property_floors
- */
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
-if (is_array($property_floors) && count($property_floors) > 0):
-    wp_enqueue_script('bootstrap-tabcollapse'); ?>
-    <div class="single-property-element property-floors-tab property-tab">
+/**
+ * @var $property_floors
+ */
+?>
+<div class="single-property-element property-floors-tab property-tab ere-tabs">
         <?php $index = 0; ?>
         <div class="ere-property-element">
-            <ul id="ere-floors-tabs" class="nav nav-tabs">
+            <ul data-tabcollapse id="ere-floors-tabs" class="nav nav-tabs">
                 <?php foreach ($property_floors as $floor): ?>
                     <?php
 	                    $nav_link_classes = array('nav-link');
 	                    if ($index === 0) {
 	                    	$nav_link_classes[] = 'active';
 	                    }
+						$floor_name = (isset($floor[ERE_METABOX_PREFIX . 'floor_name']) && !empty($floor[ERE_METABOX_PREFIX . 'floor_name'])) ? $floor[ERE_METABOX_PREFIX . 'floor_name'] : esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1);
 	                 ?>
-                    <li>
+                    <li class="nav-item">
 	                    <a class="<?php echo esc_attr(join(' ',$nav_link_classes)) ?>" data-toggle="tab" href="#ere-floor-<?php echo esc_attr($index); ?>">
-                            <?php echo !empty($floor[ERE_METABOX_PREFIX . 'floor_name']) ? esc_html($floor[ERE_METABOX_PREFIX . 'floor_name']) : (esc_html__('Floor', 'essential-real-estate') . ' ' . ($index + 1)) ?></a>
+                            <?php echo esc_html($floor_name)?>
+	                    </a>
                     </li>
                     <?php $index++; ?>
                 <?php endforeach; ?>
@@ -28,23 +29,28 @@ if (is_array($property_floors) && count($property_floors) > 0):
             <div class="tab-content">
                 <?php $index = 0; ?>
                 <?php foreach ($property_floors as $floor):
-                    $image_id = $floor[ERE_METABOX_PREFIX . 'floor_image']['id'];
+                    $image_id =  $floor[ERE_METABOX_PREFIX . 'floor_image']['id'];
                     $image_src = '';
                     $get_image_src = wp_get_attachment_image_src($image_id, 'full');
                     if (is_array($get_image_src) && count($get_image_src) > 0) {
                         $image_src = $get_image_src[0];
                     }
-                    $floor_size = $floor[ERE_METABOX_PREFIX . 'floor_size'];
-                    $floor_size_postfix = $floor[ERE_METABOX_PREFIX . 'floor_size_postfix'];
-                    $floor_bathrooms = $floor[ERE_METABOX_PREFIX . 'floor_bathrooms'];
-                    $floor_price = $floor[ERE_METABOX_PREFIX . 'floor_price'];
-                    $floor_price_postfix = $floor[ERE_METABOX_PREFIX . 'floor_price_postfix'];
-                    $floor_bedrooms = $floor[ERE_METABOX_PREFIX . 'floor_bedrooms'];
-                    $floor_description = $floor[ERE_METABOX_PREFIX . 'floor_description'];
-                    $gallery_id = 'ere_floor-' . rand();
+                    $floor_size = $floor[ERE_METABOX_PREFIX . 'floor_size'] ?? '';
+                    $floor_size_postfix = $floor[ERE_METABOX_PREFIX . 'floor_size_postfix'] ?? '';
+                    $floor_bathrooms = $floor[ERE_METABOX_PREFIX . 'floor_bathrooms'] ?? '';
+                    $floor_price = $floor[ERE_METABOX_PREFIX . 'floor_price'] ?? '';
+                    $floor_price_postfix = $floor[ERE_METABOX_PREFIX . 'floor_price_postfix'] ?? '';
+                    $floor_bedrooms = $floor[ERE_METABOX_PREFIX . 'floor_bedrooms'] ?? '';
+                    $floor_description = $floor[ERE_METABOX_PREFIX . 'floor_description'] ?? '';
+                    $gallery_id = 'ere_floor-' . wp_rand();
+
+	                $tab_pane_classes = array('tab-pane fade');
+	                if ($index === 0) {
+		                $tab_pane_classes[] = 'show active';
+	                }
+
                     ?>
-                    <div id="ere-floor-<?php echo esc_attr($index) ?>"
-                         class="tab-pane fade<?php if ($index === 0): ?> show active<?php endif; ?>">
+                    <div id="ere-floor-<?php echo esc_attr($index) ?>" class="<?php echo esc_attr(join(' ',$tab_pane_classes)) ?>">
                         <?php if (!empty($image_src)): ?>
                             <div class="floor-image ere-light-gallery mg-bottom-20">
                                 <img src="<?php echo esc_url($image_src); ?>" alt="<?php the_title_attribute(); ?>">
@@ -60,7 +66,7 @@ if (is_array($property_floors) && count($property_floors) > 0):
                                 <p><?php echo wp_kses_post($floor_description); ?></p>
                             </div>
                         <?php endif; ?>
-                        <ul class="list-2-col ere-property-list">
+                        <ul class="ere__list-2-col ere__list-bg-gray">
                             <?php if (isset($floor_size) && !empty($floor_size)): ?>
                                 <li>
                                     <strong><?php esc_html_e('Size', 'essential-real-estate'); ?></strong>
@@ -103,10 +109,4 @@ if (is_array($property_floors) && count($property_floors) > 0):
                 <?php endforeach; ?>
             </div>
         </div>
-        <script type="text/javascript">
-            jQuery(document).ready(function ($) {
-                $('#ere-floors-tabs').tabCollapse();
-            });
-        </script>
     </div>
-<?php endif; ?>

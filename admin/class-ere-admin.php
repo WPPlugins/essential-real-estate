@@ -137,6 +137,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				'exclude_from_search'       => true,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true,
+                /* translators: %s: number of post expired */
 				'label_count'               => _n_noop( 'Expired <span class="count">(%s)</span>', 'Expired <span class="count">(%s)</span>', 'essential-real-estate' ),
 			) );
 			register_post_status( 'hidden', array(
@@ -146,6 +147,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				'exclude_from_search'       => true,
 				'show_in_admin_all_list'    => true,
 				'show_in_admin_status_list' => true,
+                /* translators: %s: number of post hidden */
 				'label_count'               => _n_noop( 'Hidden <span class="count">(%s)</span>', 'Hidden <span class="count">(%s)</span>', 'essential-real-estate' ),
 			) );
 		}
@@ -160,7 +162,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 		public function register_post_type( $post_types ) {
 			$post_types ['property']     = apply_filters( 'ere_register_post_type_property', array(
 				'label'           => esc_html__( 'Properties', 'essential-real-estate' ),
-				'singular_name'   => esc_html__( 'Property', 'essential-real-estate' ),
+				'singular_name'   => esc_html__( 'Properties ', 'essential-real-estate' ),
 				'rewrite'         => array(
 					'slug' => apply_filters( 'ere_property_slug', 'property' ),
 				),
@@ -219,7 +221,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				'supports'            => array( 'title', 'excerpt' ),
 				'menu_icon'           => 'dashicons-money',
 				'can_export'          => true,
-				'capabilities'        => $this->get_user_package_capabilities(),
+				//'capabilities'        => $this->get_user_package_capabilities(),
+                'capability_type' => 'user_package',
 				'map_meta_cap'        => true,
 				'exclude_from_search' => true,
 				'public'              => false,
@@ -232,7 +235,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				),
 				'supports'            => array( 'title', 'excerpt' ),
 				'menu_icon'           => 'dashicons-list-view',
-				'capabilities'        => $this->get_invoice_capabilities(),
+				//'capabilities'        => $this->get_invoice_capabilities(),
+                'capability_type' => 'invoice',
 				'map_meta_cap'        => true,
 				'exclude_from_search' => true,
 				'public'              => false,
@@ -246,7 +250,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 				'supports'            => array( 'title', 'excerpt' ),
 				'menu_icon'           => 'dashicons-media-text',
 				'can_export'          => true,
-				'capabilities'        => $this->get_trans_log_capabilities(),
+				//'capabilities'        => $this->get_trans_log_capabilities(),
+                'capability_type' => 'trans_log',
 				'map_meta_cap'        => true,
 				'exclude_from_search' => true,
 				'public'              => false,
@@ -360,6 +365,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												array(
 													'id'           => "{$meta_prefix}property_price_short",
 													'title'        => esc_html__( 'Price', 'essential-real-estate' ),
+                                                    /* translators: %s: decimal point*/
 													'desc'         => sprintf( esc_html__( 'Example Value: 12345%s05', 'essential-real-estate' ), $dec_point ),
 													'type'         => 'text',
 													'pattern'      => "{$format_number}",
@@ -430,6 +436,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 											'fields' => array(
 												array(
 													'id'      => "{$meta_prefix}property_size",
+                                                    /* translators: %s: measurement units */
 													'title'   => wp_kses_post( sprintf( __( 'Size (%s)', 'essential-real-estate' ), $measurement_units ) ),
 													'desc'    => esc_html__( 'Example Value: 200', 'essential-real-estate' ),
 													'type'    => 'text',
@@ -438,6 +445,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												),
 												array(
 													'id'      => "{$meta_prefix}property_land",
+                                                    /* translators: %s: measurement units */
 													'title'   => wp_kses_post( sprintf( __( 'Land Area (%s)', 'essential-real-estate' ), $measurement_units_land_area ) ),
 													'desc'    => esc_html__( 'Example Value: 2000', 'essential-real-estate' ),
 													'type'    => 'text',
@@ -492,6 +500,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												),
 												array(
 													'id'      => "{$meta_prefix}property_garage_size",
+                                                    /* translators: %s: measurement units */
 													'title'   => wp_kses_post( sprintf( esc_html__( 'Garages Size (%s)', 'essential-real-estate' ), $measurement_units ) ),
 													'type'    => 'text',
 													'pattern' => "{$format_number}",
@@ -567,6 +576,9 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 											'title'         => esc_html__( 'Property Location at Google Map', 'essential-real-estate' ),
 											'desc'          => esc_html__( 'Drag the google map marker to point your property location. You can also use the address field above to search for your property', 'essential-real-estate' ),
 											'type'          => 'map',
+                                            'js_options' => array(
+                                                    'zoom' => absint(ere_get_option('googlemap_zoom_level',8))
+                                            ),
 											'default'       => ere_get_option( 'googlemap_coordinate_default', '-33.868419, 151.193245' ),
 											'address_field' => "{$meta_prefix}property_address",
 										),
@@ -1025,8 +1037,13 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												'id'    => "{$meta_prefix}agent_linkedin_url",
 												'type'  => 'text',
 											),
+                                            array(
+                                                'title' => __( 'Tiktok URL', 'essential-real-estate' ),
+                                                'id'    => "{$meta_prefix}agent_tiktok_url",
+                                                'type'  => 'text',
+                                            ),
 										)
-									),
+									)
 								)
 							)
 						)
@@ -1612,6 +1629,11 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 								'id'    => "agency_linkedin_url",
 								'type'  => 'text',
 							),
+                            array(
+                                'title' => __( 'Tiktok URL', 'essential-real-estate' ),
+                                'id'    => "agency_tiktok_url",
+                                'type'  => 'text',
+                            )
 						)
 					),
 				)
@@ -2242,20 +2264,6 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 							'required'  => array( 'user_as_agent', '=', '1' )
 						),
 						array(
-							'id'       => 'enable_social_login',
-							'title'    => esc_html__( 'Enable Social Login', 'essential-real-estate' ),
-							'subtitle' => sprintf( __( 'Please activate %s WordPress Social Login %s plugin', 'essential-real-estate' ),
-								'<a href="https://wordpress.org/plugins/wordpress-social-login/" target="_blank">',
-								'</a>'
-							),
-							'type'     => 'button_set',
-							'options'  => array(
-								'1' => esc_html__( 'Yes', 'essential-real-estate' ),
-								'0' => esc_html__( 'No', 'essential-real-estate' ),
-							),
-							'default'  => '1',
-						),
-						array(
 							'id'      => 'enable_register_tab',
 							'title'   => esc_html__( 'Enable Register tab on Login & Register popup', 'essential-real-estate' ),
 							'type'    => 'button_set',
@@ -2295,6 +2303,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 										'user_facebook_url'   => esc_html__( 'Facebook URL', 'essential-real-estate' ),
 										'user_twitter_url'    => esc_html__( 'Twitter URL', 'essential-real-estate' ),
 										'user_linkedin_url'   => esc_html__( 'Linkedin URL', 'essential-real-estate' ),
+                                        'user_tiktok_url'   => esc_html__( 'Tiktok URL', 'essential-real-estate' ),
 										'user_instagram_url'  => esc_html__( 'Instagram URL', 'essential-real-estate' ),
 										'user_pinterest_url'  => esc_html__( 'Pinterest URL', 'essential-real-estate' ),
 										'user_youtube_url'    => esc_html__( 'Youtube URL', 'essential-real-estate' ),
@@ -2317,7 +2326,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 		private function property_option() {
 			return apply_filters( 'ere_register_option_property', array(
 				'id'     => 'ere_property_option',
-				'title'  => esc_html__( 'Property', 'essential-real-estate' ),
+				'title'  => esc_html__( 'Properties', 'essential-real-estate' ),
 				'icon'   => 'dashicons dashicons-building',
 				'fields' => array_merge(
 					apply_filters( 'ere_register_option_property_top', array() ),
@@ -2362,28 +2371,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 									'type'    => 'sortable',
 									'title'   => esc_html__( 'Submission Form Layout Manager', 'essential-real-estate' ),
 									'desc'    => esc_html__( 'Drag and drop layout manager, to quickly organize your property submission form layout', 'essential-real-estate' ),
-									'options' => array(
-										'title_des' => esc_html__( 'Title & Description', 'essential-real-estate' ),
-										'location'  => esc_html__( 'Property Location', 'essential-real-estate' ),
-										'type'      => esc_html__( 'Property Type', 'essential-real-estate' ),
-										'price'     => esc_html__( 'Property Price', 'essential-real-estate' ),
-										'features'  => esc_html__( 'Property Features', 'essential-real-estate' ),
-										'details'   => esc_html__( 'Property Details', 'essential-real-estate' ),
-										'media'     => esc_html__( 'Property Media', 'essential-real-estate' ),
-										'floors'    => esc_html__( 'Floor Plans', 'essential-real-estate' ),
-										'contact'   => esc_html__( 'Contact Information', 'essential-real-estate' ),
-									),
-									'default' => array(
-										'title_des',
-										'location',
-										'type',
-										'price',
-										'features',
-										'details',
-										'media',
-										'floors',
-										'contact'
-									)
+									'options' => ere_get_property_form_section_config(),
+									'default' => ere_get_property_form_section_config_default()
 								),
 								array(
 									'id'       => 'location_dropdowns',
@@ -2658,25 +2647,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 									'title'   => esc_html__( 'Search Fields', 'essential-real-estate' ),
 									'desc'    => esc_html__( 'Drag and drop layout manager, to quickly organize your form search layout', 'essential-real-estate' ),
 									'options' => ere_get_search_form_fields_config(),
-									'default' => array(
-										'property_status',
-										'property_type',
-										'property_title',
-										'property_address',
-										'property_country',
-										'property_state',
-										'property_city',
-										'property_neighborhood',
-										'property_bedrooms',
-										'property_bathrooms',
-										'property_price',
-										'property_size',
-										'property_land',
-										'property_label',
-										'property_garage',
-										'property_identity',
-										'property_feature'
-									)
+									'default' => ere_get_search_form_fields_config_default()
 								),
 							)
 						),
@@ -2972,6 +2943,16 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 									),
 									'default' => '1',
 								),
+                                array(
+                                    'id'      => 'enable_advanced_search_status_tab',
+                                    'title'   => esc_html__( 'Enable Status Tab', 'essential-real-estate' ),
+                                    'type'    => 'button_set',
+                                    'options' => array(
+                                        '1' => esc_html__( 'Enabled', 'essential-real-estate' ),
+                                        '0' => esc_html__( 'Disabled', 'essential-real-estate' ),
+                                    ),
+                                    'default' => '1',
+                                ),
 								array(
 									'id'       => 'advanced_search_price_field_layout',
 									'title'    => esc_html__( 'Property Price Field Layout', 'essential-real-estate' ),
@@ -3043,7 +3024,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 									'title'    => esc_html__( 'Image Size', 'essential-real-estate' ),
 									'subtitle' => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space))', 'essential-real-estate' ),
 									'id'       => 'search_property_image_size',
-									'default'  => '330x180',
+									'default'  => ere_get_loop_property_image_size_default(),
 								),
 								array(
 									'id'       => 'search_property_columns',
@@ -3518,7 +3499,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 								'linkedin'  => esc_html__( 'Linkedin', 'essential-real-estate' ),
 								'tumblr'    => esc_html__( 'Tumblr', 'essential-real-estate' ),
 								'pinterest' => esc_html__( 'Pinterest', 'essential-real-estate' ),
-								'whatsup'   => esc_html__( 'WhatsUp', 'essential-real-estate' )
+								'whatsup'   => esc_html__( 'WhatsApp', 'essential-real-estate' )
 							),
 
 							//See how default has changed? you also don't need to specify opts that are 0.
@@ -3630,7 +3611,6 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 							'type'     => 'text',
 							'default'  => '5000',
 							'required' => array(
-								array( 'nearby_places_rank_by', '=', 'default' ),
 								array( 'enable_nearby_places', '=', '1' )
 							)
 						),
@@ -3700,17 +3680,17 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												"electrician"            => esc_html__( 'Electrician', 'essential-real-estate' ),
 												"electronics_store"      => esc_html__( 'Electronics Store', 'essential-real-estate' ),
 												"embassy"                => esc_html__( 'Embassy', 'essential-real-estate' ),
-												"establishment"          => esc_html__( 'Establishment', 'essential-real-estate' ),
+												//"establishment"          => esc_html__( 'Establishment', 'essential-real-estate' ),
 												"finance"                => esc_html__( 'Finance', 'essential-real-estate' ),
 												"fire_station"           => esc_html__( 'Fire Station', 'essential-real-estate' ),
 												"florist"                => esc_html__( 'Florist', 'essential-real-estate' ),
-												"food"                   => esc_html__( 'Food', 'essential-real-estate' ),
+												//"food"                   => esc_html__( 'Food', 'essential-real-estate' ),
 												"gas_station"            => esc_html__( 'Gas Station', 'essential-real-estate' ),
 												"grocery_or_supermarket" => esc_html__( 'Grocery', 'essential-real-estate' ),
 												"gym"                    => esc_html__( 'Gym', 'essential-real-estate' ),
 												"hair_care"              => esc_html__( 'Hair Care', 'essential-real-estate' ),
 												"hardware_store"         => esc_html__( 'Hardware Store', 'essential-real-estate' ),
-												"health"                 => esc_html__( 'Health', 'essential-real-estate' ),
+												//"health"                 => esc_html__( 'Health', 'essential-real-estate' ),
 												"home_goods_store"       => esc_html__( 'Home Goods Store', 'essential-real-estate' ),
 												"hospital"               => esc_html__( 'Hospital', 'essential-real-estate' ),
 												"jewelry_store"          => esc_html__( 'Jewelry Store', 'essential-real-estate' ),
@@ -3723,7 +3703,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 												"night_club"             => esc_html__( 'Night Club', 'essential-real-estate' ),
 												"park"                   => esc_html__( 'Park', 'essential-real-estate' ),
 												"pharmacy"               => esc_html__( 'Pharmacy', 'essential-real-estate' ),
-												"place_of_worship"       => esc_html__( 'Place Of Worship', 'essential-real-estate' ),
+												//"place_of_worship"       => esc_html__( 'Place Of Worship', 'essential-real-estate' ),
 												"plumber"                => esc_html__( 'Plumber', 'essential-real-estate' ),
 												"police"                 => esc_html__( 'Police', 'essential-real-estate' ),
 												"post_office"            => esc_html__( 'Post Office', 'essential-real-estate' ),
@@ -3857,7 +3837,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 					apply_filters( 'ere_register_option_comments_reviews_main', array(
 						array(
 							'id'     => 'section_comments_reviews_property',
-							'title'  => esc_html__( 'Property', 'essential-real-estate' ),
+							'title'  => esc_html__( 'Properties', 'essential-real-estate' ),
 							'type'   => 'group',
 							'fields' => array(
 								array(
@@ -4012,6 +3992,14 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 							'subtitle' => esc_html__( 'Enter your google maps api key', 'essential-real-estate' ),
 							'default'  => 'AIzaSyBqmFdSPp4-iY_BG14j_eUeLwOn9Oj4a4Q'
 						),
+                        array(
+                            'id'      => 'googlemap_autocomplete_types',
+                            'title'   => esc_html__( 'Autocomplete returns results for', 'essential-real-estate' ),
+                            'desc'    => esc_html__( 'Determine what kind of features should be searched by autocomplete.', 'essential-real-estate' ),
+                            'type'    => 'select',
+                            'options' => ere_get_google_map_autocomplete_types(),
+                            'default' => 'geocode'
+                        ),
 						array(
 							'id'         => 'googlemap_zoom_level',
 							'type'       => 'slider',
@@ -4034,15 +4022,25 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 							),
 							'default'  => '1',
 						),
+                        array(
+                            'id'       => 'googlemap_skin',
+                            'title'    => esc_html__( 'Google Map Skins', 'essential-real-estate' ),
+                            'subtitle' => esc_html__( 'Select skin for google map', 'essential-real-estate' ),
+                            'type'     => 'select',
+                            'options'  => ere_get_google_map_skins(),
+                            'default'  => ''
+                        ),
 						array(
 							'id'       => 'googlemap_style',
 							'type'     => 'ace_editor',
 							'title'    => esc_html__( 'Style for Google Map', 'essential-real-estate' ),
-							'subtitle' => sprintf( __( 'Use %s https://snazzymaps.com/ %s to create styles', 'essential-real-estate' ),
+                            /* translators: %1$s, %2$s is replaced with "string" */
+							'subtitle' => sprintf( __( 'Use %1$s https://snazzymaps.com/ %2$s to create styles', 'essential-real-estate' ),
 								'<a href="https://snazzymaps.com/" target="_blank">',
 								'</a>'
 							),
-							'default'  => ''
+							'default'  => '',
+                            'required' => array( 'googlemap_skin', '=', 'custom' )
 						),
 						array(
 							'id'      => 'marker_icon',
@@ -4087,7 +4085,8 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 						array(
 							'id'           => 'enable_captcha',
 							'title'        => esc_html__( 'Enable Google Captcha', 'essential-real-estate' ),
-							'subtitle'     => sprintf( __( 'Enable Google Captcha to submit forms. To get reCAPTCHA site key and secret key for your website by %s signing up here %s', 'essential-real-estate' ),
+                            /* translators: %1$s, %2$s is replaced with "string" */
+							'subtitle'     => sprintf( __( 'Enable Google Captcha to submit forms. To get reCAPTCHA site key and secret key for your website by %1$s signing up here %2$s', 'essential-real-estate' ),
 								'<a href="https://www.google.com/recaptcha/admin" target="_blank">',
 								'</a>' ),
 							'type'         => 'checkbox_list',
@@ -4224,7 +4223,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 											'title'    => esc_html__( 'Image Size', 'essential-real-estate' ),
 											'subtitle' => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example : 330x180 (Not Include Unit, Space))', 'essential-real-estate' ),
 											'id'       => 'archive_property_image_size',
-											'default'  => '330x180',
+											'default'  => ere_get_loop_property_image_size_default(),
 										),
 										array(
 											'type'     => 'select',
@@ -4585,7 +4584,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 											'type'     => 'text',
 											'title'    => esc_html__( 'Image Size', 'essential-real-estate' ),
 											'subtitle' => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))', 'essential-real-estate' ),
-											'default'  => '330x180',
+											'default'  => ere_get_loop_property_image_size_default(),
 											'required' => array(
 												array( 'enable_property_of_agent', '=', array( '1' ) )
 											)
@@ -4943,7 +4942,7 @@ if ( ! class_exists( 'ERE_Admin' ) ) {
 											'type'     => 'text',
 											'title'    => esc_html__( 'Image Size', 'essential-real-estate' ),
 											'subtitle' => esc_html__( 'Enter image size ("thumbnail" or "full"). Alternatively enter size in pixels (Example: 280x180, 330x180, 380x180 (Not Include Unit, Space))', 'essential-real-estate' ),
-											'default'  => '330x180',
+											'default'  => ere_get_loop_property_image_size_default(),
 											'required' => array(
 												array( 'enable_property_of_agency', '=', array( '1' ) )
 											)

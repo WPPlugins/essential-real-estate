@@ -50,8 +50,12 @@ class ERE_Background_Emailer extends WP_Background_Process {
 			try {
 				$email=$callback['email'];
 				$email_type=$callback['email_type'];
-				$args = $callback['args'];
-				if ($args['user_lang']) {
+				$args = isset($callback['args']) ? $callback['args'] : array();
+				if (!is_array($args)) {
+					$args = array();
+				}
+
+				if (isset($args['user_lang']) && $args['user_lang']) {
 					do_action( 'wpml_switch_language', $args['user_lang'] );
 				}
 
@@ -68,10 +72,16 @@ class ERE_Background_Emailer extends WP_Background_Process {
 					$args ['website_url'] = get_option('siteurl');
 					$args ['website_name'] = get_option('blogname');
 					$args ['user_email'] = $email;
+
 					$user = get_user_by('email', $email);
-					$args ['username'] = $user->user_login;
+					if (is_a($user, 'WP_User')) {
+						$args ['username'] = $user->user_login;
+					}
 
 					foreach ($args as $key => $val) {
+						if ($val === null) {
+							continue;
+						}
 						$subject = str_replace('%' . $key, $val, $subject);
 						$message = str_replace('%' . $key, $val, $message);
 					}
