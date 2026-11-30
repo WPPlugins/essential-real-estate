@@ -192,6 +192,22 @@ h4.gsf-title input {
 	border: solid 1px #eee;
 	background-color: #fafafa;
 }
+.gsf-font-active-item-header a.gsf-font-item-change-font {
+	position: absolute;
+	top: 0;
+	right: 40px;
+	width: 40px;
+	text-align: center;
+	text-decoration: none;
+	line-height: 40px;
+	color: #666;
+	border-left: solid 1px #eee;
+}
+.gsf-font-active-item-header a.gsf-font-item-change-font:hover {
+	color: #135e96;
+}
+
+
 .gsf-font-active-item-remove {
 	position: absolute;
 	right: 0;
@@ -228,6 +244,9 @@ p.gsf-font-active-preview-title {
 	font-size: 18px;
 	letter-spacing: 0em;
 }
+p.gsf-font-active-preview-text {
+	word-break: break-all;
+}
 
 .gsf-variant label,
 .gsf-subset label {
@@ -245,41 +264,77 @@ p.gsf-font-active-preview-title {
 }
 
 /** Custom Font Popup **/
-#gsf-custom-font-popup {
-	width: 480px;
-	margin: auto;
-	background-color: #fff;
-}
-#gsf-custom-font-popup header {
-	background-color: #0073AA;
-	color: #fff;
-}
-#gsf-custom-font-popup header h4 {
-	padding: 15px 20px;
-	margin: 0;
-	font-size: 15px;
-}
-#gsf-custom-font-popup form {
-	padding: 20px;
-}
-#gsf-custom-font-popup label {
+.gsf-custom-font-popup label {
 	display: block;
 	font-weight: 700;
 	margin-bottom: 3px;
 }
-#gsf-custom-font-popup input {
+.gsf-custom-font-popup input {
 	width: 100%;
 }
-#gsf-custom-font-popup form > div {
+.gsf-custom-font-popup form > div {
 	display: block;
 	width: 100%;
 	margin-bottom: 10px;
 }
-#gsf-custom-font-popup p {
+.gsf-custom-font-popup p {
 	color: #777;
 	font-style: italic;
 	margin: 0 0 20px;
 }
-#gsf-custom-font-popup .mfp-close{
-	color: #fff;
+
+/* Popup css */
+.gsf-popup-wrap * {
+	box-sizing: border-box;
+}
+.gsf-popup-wrap {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(11,11,11,0.8);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+}
+.gsf-popup-inner {
+	width: 480px;
+	background-color: #fff;
+	border-radius: 5px;
+	display: flex;
+	flex-flow: column;
+}
+.gsf-popup-header {
+	border-bottom: solid 1px #d9d9d9;
+	padding: 10px 20px;
+	display: flex;
+	align-items: center;
+}
+.gsf-popup-header h4 {
+	margin: 0;
+	font-size: 1.5em;
+	line-height: 1.6;
+}
+span.gsf-popup-close {
+	margin-left: auto;
+	cursor: pointer;
+	padding: 10px;
+	width: 38px;
+	text-align: center;
+	font-size: 24px;
+}
+
+.gsf-popup-content {
+	padding: 20px;
+}
+.gsf-change-font-item {
+	display: flex;
+	padding: 10px 0;
+	border-bottom: dashed 1px #eee;
+	font-size: 16px;
+}
+.gsf-change-font-item span {
+	flex: 1 1 auto;
 }

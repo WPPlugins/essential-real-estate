@@ -11,7 +11,7 @@ if (!class_exists('GSF_Field_Custom')) {
 			$field_classes[] = 'gsf-field-' . $this->getType();
 			$template_file = $this->_setting['template'];
 			?>
-			<div <?php $this->theFieldAttribute()?> class="<?php echo join(' ', $field_classes); ?>">
+			<div <?php $this->theFieldAttribute()?> class="<?php echo esc_attr(join(' ', $field_classes)) ?>">
 				<?php
 				extract(array(
 					'field' => $this

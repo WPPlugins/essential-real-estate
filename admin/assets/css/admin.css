@@ -187,3 +187,8 @@
     background-color: #f9f9f9;
     cursor: move;
 }
+
+.taxonomy-property-label .form-field.term-parent-wrap,
+.taxonomy-property-status .form-field.term-parent-wrap {
+    display: none;
+}

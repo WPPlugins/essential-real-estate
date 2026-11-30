@@ -24,12 +24,12 @@ if (!class_exists('GSF_Field_File')) {
 			$field_value = $this->getFieldValue();
 			$field_value_arr = explode('|', $field_value);
 			$remove_text = esc_html__('Remove', 'smart-framework');
-			$lib_filter = '';
+			$lib_filter = array();
 			if (isset($this->_setting['lib_filter']) && !empty($this->_setting['lib_filter'])) {
-				$lib_filter = sprintf('data-lib-filter="%s"', esc_attr($this->_setting['lib_filter']));
+				$lib_filter['data-lib-filter'] = $this->_setting['lib_filter'];
 			}
 			?>
-			<div class="gsf-field-file-inner" data-remove-text="<?php echo esc_attr($remove_text); ?>" <?php echo ($lib_filter); ?>>
+			<div class="gsf-field-file-inner" data-remove-text="<?php echo esc_attr($remove_text); ?>" <?php GSF()->helper()->render_html_attr($lib_filter); ?>>
 				<input data-field-control="" type="hidden" name="<?php $this->theInputName(); ?>" value="<?php echo esc_attr($field_value); ?>"/>
 				<?php foreach ($field_value_arr as $file_id): ?>
 					<?php

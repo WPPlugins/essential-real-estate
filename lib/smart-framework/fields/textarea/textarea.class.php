@@ -17,21 +17,22 @@ if (!class_exists('GSF_Field_Textarea')) {
 			$attr = array();
 
 			$row = (isset($this->_setting['args']) && isset($this->_setting['args']['row'])) ? esc_attr($this->_setting['args']['row']) : '5';
-			$attr[] = sprintf('cols="%s"', esc_attr($row));
+
+			$attr['cols'] = $row;
 
 			if (isset($this->_setting['args']['col']) && (isset($this->_setting['args']['col']) !== '')) {
-				$attr[] = sprintf('rows="%s"', esc_attr($this->_setting['args']['col']));
+				$attr['rows'] = $this->_setting['args']['col'];
 			}
 			if (isset($this->_setting['is_required']) && ($this->_setting['is_required'] === true)) {
-				$attr[] = 'required="required"';
+				$attr['required'] = 'required';
 			}
 			if (isset($this->_setting['placeholder']) && ($this->_setting['placeholder'] !== '')) {
-				$attr[] = sprintf('placeholder="%s"', esc_attr($this->_setting['placeholder']));
+				$attr['placeholder'] = $this->_setting['placeholder'];
 			}
 			?>
 			<div class="gsf-field-textarea-inner">
 			<textarea data-field-control="" name="<?php $this->theInputName(); ?>"
-	            <?php echo join(' ', $attr); ?>><?php echo esc_textarea($field_value); ?></textarea>
+	            <?php GSF()->helper()->render_html_attr($attr); ?>><?php echo esc_textarea($field_value); ?></textarea>
 			</div>
 			<?php
 		}

@@ -46,7 +46,7 @@ if (!class_exists('GSF_Field_Checkbox_List')) {
 				$field_value = (array)$field_value;
 			}
 			?>
-			<div class="gsf-field-checkbox_list-inner <?php echo ($value_inline ? 'value-inline' : ''); ?>">
+			<div class="gsf-field-checkbox_list-inner <?php echo esc_attr($value_inline ? 'value-inline' : ''); ?>">
 				<?php foreach ($this->_setting['options'] as $key => $value): ?>
 					<label>
 						<input data-field-control="" type="checkbox"
@@ -69,5 +69,10 @@ if (!class_exists('GSF_Field_Checkbox_List')) {
 			$field_default = isset($this->_setting['default']) ? $this->_setting['default'] : array();
 			return $field_default;
 		}
+
+		function getEmptyValue() {
+			return array();
+		}
+
 	}
 }

@@ -75,19 +75,33 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
                     'labels'             => array(
                         'name'                  => $post_type_name,
                         'singular_name'         => $singular_name,
+                        /* translators: %s: singular name of post type */
                         'add_new_item'          => sprintf(__('Add New %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of post type */
                         'edit_item'             => sprintf(__('Edit %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of post type */
                         'new_item'              => sprintf(__('New %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: singular name of post type */
                         'view_item'             => sprintf(__('View %s', 'smart-framework'), $singular_name),
+                        /* translators: %s: post type name */
                         'search_items'          => sprintf(__('Search %s', 'smart-framework'), $post_type_name),
+                        /* translators: %s: post type name */
                         'not_found'             => sprintf(__('No %s found.', 'smart-framework'), strtolower($post_type_name)),
+                        /* translators: %s: post type name */
                         'not_found_in_trash'    => sprintf(__('No %s found in Trash.', 'smart-framework'), strtolower($post_type_name)),
+                        /* translators: %s: post type name */
                         'all_items'             => sprintf(__('All %s', 'smart-framework'), $post_type_name),
+                        /* translators: %s: post type name */
                         'archives'              => sprintf(__('%s Archives', 'smart-framework'), $post_type_name),
+                        /* translators: %s: singular name of post type */
                         'insert_into_item'      => sprintf(__('Insert into %s', 'smart-framework'), strtolower($singular_name)),
+                        /* translators: %s: singular name of post type */
                         'uploaded_to_this_item' => sprintf(__('Uploaded to this %s', 'smart-framework'), strtolower($singular_name)),
+                        /* translators: %s: post type name */
                         'filter_items_list'     => sprintf(__('Filter %s list', 'smart-framework'), strtolower($post_type_name)),
+                        /* translators: %s: post type name */
                         'items_list_navigation' => sprintf(__('%s list navigation', 'smart-framework'), $post_type_name),
+                        /* translators: %s: post type name */
                         'items_list'            => sprintf(__('%s list', 'smart-framework'), $post_type_name),
                     )
                 );
@@ -121,7 +135,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
                 return;
             }
             wp_enqueue_media();
-            wp_enqueue_style('magnific-popup');
             wp_enqueue_style(GSF()->assetsHandle('fields'));
 
         }
@@ -131,7 +144,6 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
                 return;
             }
             wp_enqueue_media();
-            wp_enqueue_script('magnific-popup');
             wp_enqueue_script(GSF()->assetsHandle('fields'));
             //wp_enqueue_script(GSF()->assetsHandle('meta-box'));
 
@@ -153,18 +165,27 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
          */
         public function metaBoxDisplayCallback($post, $args) {
 	        $configs = &$args['args'];
-
 	        $meta_values = $this->getMetaValue($configs);
 	        GSF()->helper()->setFieldLayout(isset($configs['layout']) ? $configs['layout'] : 'inline');
+            wp_nonce_field('gsf_meta_box','gsf_meta_box');
 	        GSF()->helper()->renderFields($configs, $meta_values);
         }
 
         public function saveMetaBoxes($post_id) {
-            if (empty($_POST) || (!isset($_POST['_wpnonce']))) {
+	        // $post_id and $post are required
+	        if ( empty($post_id)) {
+		        return;
+	        }
+
+            if (!isset($_REQUEST['gsf_meta_box']) || !wp_verify_nonce(wp_unslash($_REQUEST['gsf_meta_box']),'gsf_meta_box')) {
                 return;
             }
-            $wpnonceKey = "update-post_{$post_id}";
-            if (!wp_verify_nonce($_POST['_wpnonce'],$wpnonceKey)) return;
+
+	        // Dont' save meta boxes for revisions or autosaves.
+	        if ( (defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE) || is_int( wp_is_post_revision( $post_id ) ) || is_int( wp_is_post_autosave( $post_id ) ) ) {
+		        return;
+	        }
+
 
             $meta_configs = &$this->getMetaConfig();
             $meta_field_keys = array();
@@ -178,12 +199,19 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
             }
 	        $meta_field_keys = apply_filters('gsf_save_metabox_meta_field_keys', $meta_field_keys, $post_id, $current_post_type);
 
-            foreach ($meta_field_keys as $meta_id => $field_meta) {
-                if (isset($_POST[$meta_id])) {
-                    $meta_value = $_POST[$meta_id];
-	                update_post_meta($post_id, $meta_id, $meta_value);
+	        foreach ($meta_field_keys as $meta_id => $field_meta) {
+		        $field_type = isset($field_meta['type']) ? $field_meta['type'] : 'text';
+
+                if (in_array($field_type,array('text', 'ace_editor', 'textarea', 'editor', 'panel', 'repeater'))) {
+                    $meta_value = isset($_POST[$meta_id]) ? ($_POST[$meta_id]) : $field_meta['empty_value'];
                 }
-            }
+                else {
+                    $meta_value = isset($_POST[$meta_id]) ? GSF()->helper()->sanitize_text($_POST[$meta_id]) : $field_meta['empty_value'];
+                }
+
+		        $meta_value = apply_filters('gsf_get_filed_value_on_save_option',$meta_value,$meta_id,$field_meta );
+		        update_post_meta($post_id, $meta_id, $meta_value);
+	        }
         }
 
         public function getMetaValue(&$configs) {
@@ -222,14 +250,14 @@ if (!class_exists('GSF_Inc_Admin_Meta_Boxes')) {
         private function isMetaPage($screen = null) {
             if ( ! ( $screen instanceof WP_Screen ) )
             {
-                $screen = get_current_screen();
+                $screen = GSF_Inc_Helper::getInstance()->get_current_screen();
             }
             return 'post' == $screen->base && in_array( $screen->post_type, $this->post_types );
         }
 
         private function getCurrentPostType() {
             $post_type = '';
-            $screen = get_current_screen();
+            $screen = GSF_Inc_Helper::getInstance()->get_current_screen();
             if ($screen != null) {
                 $post_type = $screen->post_type;
             }

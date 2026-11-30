@@ -69,7 +69,7 @@ if (!class_exists('GSF_Inc_Custom_Css')) {
         }
 
         public function renderCustomCss() {
-            echo sprintf('<script>jQuery("style#gsf-custom-css").append("%s");</script>',$this->getCss());
+            echo sprintf('<script>jQuery("style#gsf-custom-css").append(%s);</script>',wp_json_encode($this->getCss()));
         }
 	}
 }

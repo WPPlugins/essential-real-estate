@@ -150,7 +150,7 @@ class CustomerTest extends TestCase
             array("card" => array(
                 "number" => "4242424242424242",
                 "exp_month" => 5,
-                "exp_year" => date('Y') + 3,
+                "exp_year" => gmdate('Y') + 3,
                 "cvc" => "314"
             ))
         );
@@ -188,7 +188,7 @@ class CustomerTest extends TestCase
             array("card" => array(
                 "number" => "4242424242424242",
                 "exp_month" => 5,
-                "exp_year" => date('Y') + 3,
+                "exp_year" => gmdate('Y') + 3,
                 "cvc" => "314"
             ))
         );
@@ -217,7 +217,7 @@ class CustomerTest extends TestCase
             array("card" => array(
                 "number" => "4242424242424242",
                 "exp_month" => 5,
-                "exp_year" => date('Y') + 3,
+                "exp_year" => gmdate('Y') + 3,
                 "cvc" => "314"
             ))
         );
@@ -256,7 +256,7 @@ class CustomerTest extends TestCase
             array("card" => array(
                 "number" => "4242424242424242",
                 "exp_month" => 5,
-                "exp_year" => date('Y') + 3,
+                "exp_year" => gmdate('Y') + 3,
                 "cvc" => "314"
             ))
         );

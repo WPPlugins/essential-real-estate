@@ -1,4 +1,7 @@
 <?php
+/**
+ * @version 3.1.5
+ */
 if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly
 }
@@ -97,7 +100,7 @@ if (!class_exists('GSF_Framework')) {
 		}
 
 		public function pluginVer() {
-			return '2.0';
+			return '3.1.5';
 		}
 
 		/**
@@ -158,7 +161,7 @@ if (!class_exists('GSF_Framework')) {
 								0 => array(
 									0 => 'project',
 									1 => array(
-										'name' => esc_html__('Smart Framework', 'Smart Framework'),
+										'name' => esc_html__('Smart Framework', 'smart-framework'),
 										'slug' => 'smart-framework',
 									),
 									2 => array(

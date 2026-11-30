@@ -30,28 +30,28 @@ if (!class_exists('ERE_Vc_Param_Selectize')) {
 				$settings['param_name'],
 				"{$settings['type']}_field"
 			);
-			$field_class = implode(' ', array_filter($field_classes));
+			$field_class = implode(' ', $field_classes);
 			$multiple = isset($settings['multiple']) ? $settings['multiple'] : false;
 			$tags = isset($settings['tags']) ? $settings['tags'] : false;
+
 			$attributes = array(
-				'data-selectize="true"'
+				'data-selectize' => true
 			);
 
 			if (($multiple === true) || (($tags === true) && !empty($settings['value']) )) {
-				$attributes[] = 'multiple="multiple"';
+				$attributes['multiple'] = 'multiple';
 				if (!is_array($value)) {
 					$value = preg_split('/\,/', $value);
 				}
 			}
 
 			if ($tags === true) {
-				$attributes[] = 'data-tags="true"';
+				$attributes['data-tags'] = true;
 			}
 
 			if ((($multiple === true) || ($tags === true)) && !empty($settings['value'])) {
-				$attributes[] = "data-value='". esc_attr((is_array($value) ? json_encode($value) : $value)) ."'";
+				$attributes['data-value'] = $value;
 			}
-
 
 			$options = array();
 			if (!empty($settings['value'])) {
@@ -64,9 +64,9 @@ if (!class_exists('ERE_Vc_Param_Selectize')) {
 			?>
 			<div class="ere-vc-selectize-wrapper">
 				<?php if (($tags === true) && empty($settings['value'])): ?>
-					<input class="<?php echo esc_attr($field_class) ?>" <?php echo implode(' ', array_filter($attributes)); ?> value="<?php echo esc_attr($value); ?>" type="text" name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
+					<input class="<?php echo esc_attr($field_class) ?>" <?php ere_render_html_attr($attributes); ?> value="<?php echo esc_attr($value); ?>" type="text" name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
 				<?php else: ?>
-					<select class="<?php echo esc_attr($field_class) ?>" <?php echo implode(' ', array_filter($attributes)); ?> name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
+					<select class="<?php echo esc_attr($field_class) ?>" <?php ere_render_html_attr($attributes); ?> name="<?php echo esc_attr($settings['param_name']) ?>" id="<?php echo esc_attr($settings['param_name']) ?>">
 						<?php foreach ($options as $index => $data): ?>
 							<?php
 							if (is_numeric($index) && (is_string($data) || is_numeric($data))) {

@@ -1,11 +1,32 @@
 var ERE_Property_Search = ERE_Property_Search || {};
 (function ($) {
     'use strict';
-    var ajax_url = ere_search_vars.ajax_url;
-    var price_is_slider = ere_search_vars.price_is_slider;
+    var ajax_url = '';// ere_search_vars.ajax_url;
+    var price_is_slider = '';// ere_search_vars.price_is_slider;
     var css_class_wrap = '.ere-search-properties';
     ERE_Property_Search = {
         init: function () {
+            if ($(css_class_wrap).length === 0) {
+                return;
+            }
+
+            if ($(css_class_wrap).hasClass('ere-search-properties-map')) {
+                return;
+            }
+
+            if (typeof ($(css_class_wrap).data('options')) !== "undefined") {
+                window['ere_search_vars'] = $(css_class_wrap).data('options');
+            }
+
+            if (typeof (ere_search_vars) === "undefined") {
+                return;
+            }
+
+
+            ajax_url = ere_search_vars.ajax_url;
+            price_is_slider = ere_search_vars.price_is_slider;
+
+
             var enable_filter_location=ere_search_vars.enable_filter_location;
             if(enable_filter_location=='1')
             {
@@ -49,21 +70,6 @@ var ERE_Property_Search = ERE_Property_Search || {};
             });
             this.register_slider_filter();
             this.set_slider_value();
-            $('.other-features-wrap .btn-other-features', css_class_wrap).on('click', function (event) {
-                event.preventDefault();
-                $('.other-features-list', css_class_wrap).slideToggle();
-                $(this).toggleClass('show');
-                if ($(this).hasClass('show') == true) {
-                    $('input[name="features-search"]', css_class_wrap).attr('value', '1');
-                    $(this).find('i').removeClass('fa-chevron-down');
-                    $(this).find('i').addClass('fa-chevron-up');
-                }
-                else {
-                    $('input[name="features-search"]', css_class_wrap).attr('value', '0');
-                    $(this).find('i').removeClass('fa-chevron-up');
-                    $(this).find('i').addClass('fa-chevron-down');
-                }
-            });
         },
         get_states_by_country: function () {
             var $this = $(".ere-property-country-ajax", css_class_wrap);
@@ -174,16 +180,17 @@ var ERE_Property_Search = ERE_Property_Search || {};
                     }
                 });
                 if (other_features !== '') {
-                    other_features = other_features.substring('0', other_features.length - 1);
+                    other_features = other_features.substring(0, other_features.length - 1);
                     search_field['other_features'] = other_features;
                 }
                 if (search_field !== []) {
                     for (var k in search_field) {
                         if (search_field.hasOwnProperty(k)) {
-                            query_string += k + "=" + search_field[k] + "&";
+                            query_string += k + "=" + encodeURIComponent(search_field[k]) + "&";
                         }
                     }
                 }
+
                 query_string = query_string.substring('0', query_string.length - 1);
                 window.location.href = search_url + query_string;
             });
@@ -210,22 +217,22 @@ var ERE_Property_Search = ERE_Property_Search || {};
                     $container.attr('data-max', y);
                     $container.find('input.min-input-request').attr('value', x);
                     $container.find('input.max-input-request').attr('value', y);
+
                     if ($container.find('span').hasClass("not-format")) {
-                        if (ere_main_vars.currency_position === 'before') {
-                            min_text =  ere_main_vars.currency + x;
-                            max_text = ere_main_vars.currency + y;
-                        } else {
-                            min_text = x +  ere_main_vars.currency;
-                            max_text = y + ere_main_vars.currency;
-                        }
+                        min_text =  x;
+                        max_text =  y;
+                    } else {
+                        min_text =  ERE.number_format(x);
+                        max_text = ERE.number_format(y);
                     }
-                    else {
+
+                    if ($container.hasClass('ere-sliderbar-price')) {
                         if (ere_main_vars.currency_position === 'before') {
-                            min_text =  ere_main_vars.currency + ERE.number_format(x);
-                            max_text = ere_main_vars.currency + y;
+                            min_text =  ere_main_vars.currency + min_text;
+                            max_text = ere_main_vars.currency + max_text;
                         } else {
-                            min_text = ERE.number_format(x) +  ere_main_vars.currency;
-                            max_text = ERE.number_format(y) + ere_main_vars.currency;
+                            min_text = min_text +  ere_main_vars.currency;
+                            max_text = max_text + ere_main_vars.currency;
                         }
                     }
 
@@ -290,6 +297,8 @@ var ERE_Property_Search = ERE_Property_Search || {};
         }
     };
     $(document).ready(function () {
-        ERE_Property_Search.init();
+        if (!$('body').hasClass('elementor-editor-active')) {
+            ERE_Property_Search.init();
+        }
     });
 })(jQuery);
