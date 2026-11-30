@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: real estate, agency, agent, realtor, property
 Requires at least: 4.5
 Tested up to: 7.1
-Stable tag: 5.3.8
+Stable tag: 5.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,13 @@ Yes! it's always will be free.
 Security release (stored XSS via carousel options in front-end property submissions). Existing content is not changed: check existing properties and admin accounts. Custom carousel navText/dotsData options may be ignored. Clear page/CDN cache after updating.
 
 == Changelog ==
+= 5.3.9 =
+* Security: Fix reflected DOM-based Cross-Site Scripting in the bundled VR View viewer (public/assets/packages/vr-view) via the url and image query parameters, reported via Patchstack. Error messages are now written as plain text and no longer include the requested URL
+* Security: VR View only loads url, image, video, object, preview and audio parameters that are http(s) URLs. Scene label and button text is written as plain text
+* Security: VR View page now sends a Content Security Policy (script-src 'self') and the unused inline script was removed
+* Security: The 360 image preview in the front-end property form builds its iframe with an encoded image URL instead of concatenated HTML
+* Note: Please clear your page cache / CDN cache after updating so visitors load the new vrview.js and ere-property.js
+
 = 5.3.8 =
 * Security: Fix stored DOM-based Cross-Site Scripting via Owl Carousel options (data-plugin-options, e.g. navElement) injected into the front-end property description by users with the ere_customer role, reported via Wordfence
 * Security: HTML submitted from the front-end (property description, custom textarea fields, floor plans, other contact description, property reviews) no longer keeps data-* attributes or the class names used by plugin/theme scripts (ere__*, ere-*, g5plus__*, owl-*). Other HTML (text formatting, links, images, style, other classes) is kept as before. Editing from wp-admin is not affected
